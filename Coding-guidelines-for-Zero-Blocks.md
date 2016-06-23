@@ -13,4 +13,4 @@ All component code should be as clean and readable as possible. In order to achi
       `templateUrl: 'list-template.html'`
 
 2. Keep all styles in separate .css files
-3. Component API methods should return promises
+3. Component API methods that invoke behaviors, which complete over time, such as animations, should return promises
