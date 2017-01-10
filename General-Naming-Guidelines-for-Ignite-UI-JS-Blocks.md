@@ -9,11 +9,11 @@
 7. Do name test specification files the same as the component they test (with a suffix of `.spec`; Example: `badge.component.spec.ts`) 
 8. Prefixes for Directives - 
 
-`@Directive({`
-
-  `selector: '[igxLabel]'`
-
-`})`
+```
+@Directive({
+    selector: '[igxLabel]
+})
+```
 
 **Coding Conventions:**
 
