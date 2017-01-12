@@ -31,6 +31,7 @@ As developer, I want:
 * manage how the filter affect the matched and the dissociable items
 * to be able to cancel the filtering 
 
+### End user
 As a end user, I want to:
 
 * type into an input field and the widget should filter its items on every change
