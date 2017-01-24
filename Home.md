@@ -7,4 +7,4 @@
 
 ### Components' Specifications
 * [igxFiltering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)
-* [Progressbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Progressbar-Specification)
+* [Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
