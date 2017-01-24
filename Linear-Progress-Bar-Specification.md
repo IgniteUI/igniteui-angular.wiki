@@ -14,9 +14,6 @@ As a citizen developer I want to be able to implement different linear progress 
 ```html
 <igx-linear-bar [striped]="false" [value]="currentValue" [max]="200">
 </igx-linear-bar>
-
-<igx-circular-bar (onProgressChanged)="f($event)" [value]="currentValue">
-</igx-circular-bar>
 ```
 
 ### End user
@@ -57,14 +54,12 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
  * `type` - should Set type of the linear bar. Possible options - `default`, `success`, `info`, `warning` and `danger`. 
  * `value` - should set value that indicates the completed bar position.
  * `stripped` -should set bar to have striped style.
-
-* `igx-linear-bar`
- * `max` - set maximum value that can be passed. Default `max` value is 100. 
- * `value` - set value that indicates the completed bar position. 
-
-* Common Methods
+ * `animate` - animation on progress bar
+* Methods
  * `getValue()` - get the progress value.
  * `getPercentValue()` - get the value in percentage.
+* Methods External
+ * `getValueInRange()` - validate passed value to progress bar to be in range between min(0) and max.
 * Events
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
