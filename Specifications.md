@@ -1,1 +1,0 @@
-Ignite UI JS Blocks specifications for all components
