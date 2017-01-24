@@ -8,3 +8,4 @@
 ### Components' Specifications
 * [igxFiltering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)
 * [Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
+* [Circular Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)
