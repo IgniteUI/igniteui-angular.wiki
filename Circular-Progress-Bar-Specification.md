@@ -66,9 +66,9 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
 
 
 ### ARIA support
-*Roles*: 
-role="progressbar"  
-*Attributes*: 
-aria-valuenow, 
-aria-valuemin, 
-aria-valuemax, 
+* `Roles`: 
+ * role="progressbar"  
+* `Attributes`: 
+ * aria-valuenow 
+ * aria-valuemin 
+ * aria-valuemax 
