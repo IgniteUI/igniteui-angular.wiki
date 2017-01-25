@@ -30,10 +30,14 @@ As an end user, I want to have circular progress bars, so that it matches the ov
 ### End User Experience 
 The circular progress indicator should always fill from 0% to 100% in clockwise direction and never decrease in value.
 ### Developer Experience
-Max: Maximum value that can be passed. 
-Value: Precise value between 0 and Max 
-Progress bar animation: Transition (CSS) 
-Background-color: styled through the CSS
+`Max`: Maximum value that can be passed.
+ 
+`Value`: Precise value between 0 and Max 
+
+`Progress bar animation`: Transition (CSS) 
+
+`Background-color`: styled through the CSS
+
 ### Globalization/Localization
 No localization options are envisaged.
 ### User Interface 
