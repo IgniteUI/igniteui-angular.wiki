@@ -50,7 +50,6 @@ The end user interface consists of:
 The end-user must not be able to change the circular progress bar value, max and size.
 
 ### API
-#### Options
 You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by passing an Options object to it. It should be able to override methods of Options object.
 
 * `igx-circular-bar`
