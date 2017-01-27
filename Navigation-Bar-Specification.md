@@ -19,21 +19,21 @@ As a citizen developer I want to add a Back Button icon to a nav bar. Back butto
 
 *Android*
 
-Image1
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/1.png" alt="Arrow image" width="40">
 
 *Ex.g.*
 
-Image2
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/2.png" alt="Fun times image" width="260">
 
 *iOS*
 
 Back icon and the title of the previous page or just "Back".
 
-Image3
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/3.png" alt="Back image" width="65">
 
 *Ex.g.*
 
-Image4
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/4.png" alt="Choose services image" width="300">
 
 ### Important developer stories
 #### Title
@@ -45,15 +45,15 @@ As a citizen developer I want to add a Title to a Navigational bar.
 Next to the Back Button, left Aligned to the bar.
 
 *Ex.g.*
- 
-Image5
+
+ <img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/2.png" alt="Fun times image" width="260">
 
 *iOS*
 Centered to the bar.
 
 *Ex.g.* 
 
-Image6
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/4.png" alt="Choose services image" width="300">
 
 ### Action Icons
 As a citizen developer I want to add an unlimited number of icons alighned on the right side of the bar by default. 
@@ -69,14 +69,16 @@ Back button disables Search
 
 *Eg.x.*
 
-Image7
+
+<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/7.png" alt="ada image" width="260">
 
 
 *iOS*
 Cancel disables back button, acts like a Back Button  
 
 *Ex.g.* 
-Image8
+
+![Search photos image](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/8.png)
 
 
 ### Nice-to-have developer stories 
