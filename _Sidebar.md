@@ -1,4 +1,4 @@
-Specifications
+### Specifications
 
 [igxFiltering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)
 
