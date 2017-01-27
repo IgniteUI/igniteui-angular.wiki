@@ -2,6 +2,13 @@
 
 A navigation bar is used to facilitate parent-child like navigational patterns within an app. A nav bar is placed above the content in a header/toolbar.  
 
+```html
+<igx-navbar [title]="currentView" actionButtonIcon="arrow_back" [isActionButtonVisible]="canGoBack()"
+     (onAction)="navigateBack()">
+</igx-navbar>
+
+```
+
 Goals: 
 * Minimal API, focused on providing maximum flexibility for common use cases 
 * Mobile only approach 
