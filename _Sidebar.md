@@ -9,4 +9,6 @@
 
 **[Navigation Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Bar-Specification)**
 
-**[Carousel Specification](IgniteUI/igniteui-js-blocks/wiki/Carousel-Specification)**
+**[Carousel Specification](/IgniteUI/igniteui-js-blocks/wiki/Carousel-Specification)**
+
+**[Badge Specification](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)**
