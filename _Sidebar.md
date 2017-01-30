@@ -12,3 +12,5 @@
 **[Carousel Specification](/IgniteUI/igniteui-js-blocks/wiki/Carousel-Specification)**
 
 **[Badge Specification](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)**
+
+**[Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)**
