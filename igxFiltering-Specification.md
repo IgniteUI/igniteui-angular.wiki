@@ -1,5 +1,3 @@
-#igxFilter Specification
-
 ## Overview
 igxFilter should represent filter functionality for data source of list-base widgets, like list, tabbar, carousel, etc or their items.
 
