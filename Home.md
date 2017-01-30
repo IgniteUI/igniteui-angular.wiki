@@ -12,3 +12,4 @@
 * [Avatar Specification](/IgniteUI/igniteui-js-blocks/wiki/Avatar-specification)
 * [Navigation Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Bar-Specification)
 * [Carousel Specification](IgniteUI/igniteui-js-blocks/wiki/Carousel-Specification)
+* [Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)
