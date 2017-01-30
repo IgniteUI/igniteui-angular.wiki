@@ -19,16 +19,26 @@
 ## User Stories 
 ### Developer
 
-As a developer I want to be able to provide a way to display ..
-
-
+As a developer I want:
+ * `igx-badge` to be used with other components like avatar, nav menus, list items etc.
+ * to manipulate the position of the badge.
+ * use different visual representation types like success badge or warning badge.
+ * to set different values like string, number, text or icon.
 
 ### End user
-Description
+As a end user, I want to:
+ * notice and determine status based on badge component color, value or position.
 
-##Acceptance criteria 
-1. example
-2. example
+## Acceptance criteria 
+1. Have badge that shows icon.
+
+2. Have badge that shows number as counter.
+
+3. Have badge that shows icon.
+
+4. Have the ability to change badge position
+
+5. Use different types of badge representations.
 
 ## Functionality
 ### End User Experience 
@@ -41,10 +51,6 @@ No localization options are envisaged.
 The end user interface consists of:
  
 1. 
-
-2. 
-
-3. 
 
 
 ### API
