@@ -38,8 +38,6 @@ The circular progress indicator should always fill from 0% to 100% in clockwise 
 
 `Background-color`: styled through the CSS
 
-### Globalization/Localization
-No localization options are envisaged.
 ### User Interface 
 The end user interface consists of: 
 
@@ -66,9 +64,12 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
 
 
 ### ARIA support
-* `Roles`: 
- * role="progressbar"  
-* `Attributes`: 
- * aria-valuenow 
- * aria-valuemin 
- * aria-valuemax 
+*Roles*: 
+* The linear bar has the `progressbar` role. https://www.w3.org/TR/wai-aria/roles#progressbar
+
+*Attributes*:
+
+The linear bar has the following attributes:
+* `aria-valuenow` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuenow
+* `aria-valuemin` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemin
+* `aria-valuemax` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemax
