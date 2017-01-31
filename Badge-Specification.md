@@ -72,11 +72,7 @@ The end user interface consists of:
 
 ### ARIA support
 * `Roles`: 
- * role="defaultbadge"
- * role="infotbadge"
- * role="successtbadge"
- * role="warningbadge"
- * role="errorbadge"
- * role for the icon: **icon**
+ * role="img"
 * `Attributes`: 
  * aria-label="badge"
+ * aria-roledescription="roleDescription"
