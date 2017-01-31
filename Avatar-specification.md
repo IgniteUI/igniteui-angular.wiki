@@ -43,8 +43,7 @@ The avatar should always display image, initials or icon.
 `src`: Set the image source of the avatar. 
 
 `size`: Set the size of the avatar to either *small*, *medium* or *large*.
-### Globalization/Localization
-No localization options are envisaged.
+
 ### User Interface 
 The end user interface consists of:
  
