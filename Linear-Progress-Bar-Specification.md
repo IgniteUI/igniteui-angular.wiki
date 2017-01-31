@@ -69,7 +69,8 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
 * The linear bar has the `progressbar` role. https://www.w3.org/TR/wai-aria/roles#progressbar
 
 *Attributes*:
+
 The linear bar has the following attributes:
-* `aria-valuenow` attribute. https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuenow
-* `aria-valuemin` attribute. https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemin
-* `aria-valuemax` attribute. https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemax
+* `aria-valuenow` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuenow
+* `aria-valuemin` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemin
+* `aria-valuemax` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemax
