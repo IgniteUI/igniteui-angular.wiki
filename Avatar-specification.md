@@ -70,8 +70,7 @@ You should be able to configure the `igx-avatar` by passing an Options object to
 
 ### ARIA support
 * `Roles`: 
- * role="initials"
- * role="image"
- * role="icon"  
+ * role="img"
 * `Attributes`: 
  * aria-label="avatar"
+ * aria-roledescription="roleDescription"
