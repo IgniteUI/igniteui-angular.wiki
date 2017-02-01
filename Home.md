@@ -11,6 +11,7 @@
 * [igxInput](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)
 * [igxLayout and igxFlex](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)
 * [igxButton](/IgniteUI/igniteui-js-blocks/wiki/igxButton-Specification)
+* [igxRipple](/IgniteUI/igniteui-js-blocks/wiki/igxRipple-Specification)
 * [Linear Progress Bar](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
 * [Circular Progress Bar](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)
 * [Avatar](/IgniteUI/igniteui-js-blocks/wiki/Avatar-specification)
