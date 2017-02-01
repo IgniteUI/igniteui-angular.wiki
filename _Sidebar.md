@@ -24,3 +24,5 @@
 **[Badge Specification](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)**
 
 **[Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)**
+
+**[Icon Specification](/IgniteUI/igniteui-js-blocks/wiki/Icon-Specification)**
