@@ -19,3 +19,4 @@
 * [Carousel](/IgniteUI/igniteui-js-blocks/wiki/Carousel-Specification)
 * [Badge](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)
 * [Dialog](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)
+* [Icon](/IgniteUI/igniteui-js-blocks/wiki/Icon-Specification)
