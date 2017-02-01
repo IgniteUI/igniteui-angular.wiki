@@ -7,6 +7,8 @@
 
 **[igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
 
+**[igxButton](/IgniteUI/igniteui-js-blocks/wiki/igxButton-Specification)**
+
 **[Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)**
 
 **[Circular Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)**
