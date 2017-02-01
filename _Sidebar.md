@@ -5,6 +5,8 @@
 
 **[igxInput Specification](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)**
 
+**[igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
+
 **[Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)**
 
 **[Circular Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)**
@@ -18,5 +20,3 @@
 **[Badge Specification](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)**
 
 **[Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)**
-
-**[igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
