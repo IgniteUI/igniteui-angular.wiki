@@ -9,6 +9,7 @@
 * [igxFiltering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)
 * [igxLabel Specification](/IgniteUI/igniteui-js-blocks/wiki/igxLabel-Specification)
 * [igxInput Specification](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)
+* [igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)
 * [Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
 * [Circular Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)
 * [Avatar Specification](/IgniteUI/igniteui-js-blocks/wiki/Avatar-specification)
