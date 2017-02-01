@@ -18,3 +18,5 @@
 **[Badge Specification](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)**
 
 **[Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)**
+
+**[igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
