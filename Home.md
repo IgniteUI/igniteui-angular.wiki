@@ -22,3 +22,4 @@
 * [Icon](/IgniteUI/igniteui-js-blocks/wiki/Icon-Specification)
 * [Switch](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)
 * [Radio](/IgniteUI/igniteui-js-blocks/wiki/Radio-Specification)
+* [Checkbox](/IgniteUI/igniteui-js-blocks/wiki/Checkbox-Specification)
