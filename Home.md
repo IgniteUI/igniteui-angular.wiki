@@ -20,4 +20,5 @@
 * [Badge](/IgniteUI/igniteui-js-blocks/wiki/Badge-Specification)
 * [Dialog](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)
 * [Icon](/IgniteUI/igniteui-js-blocks/wiki/Icon-Specification)
-* [Switch Specification](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)
+* [Switch](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)
+* [Radio](/IgniteUI/igniteui-js-blocks/wiki/Radio-Specification)
