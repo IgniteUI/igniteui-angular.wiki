@@ -30,3 +30,5 @@
 **[Switch Specification](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)**
 
 **[Radio Specification](/IgniteUI/igniteui-js-blocks/wiki/Radio-Specification)**
+
+**[Checkbox Specification](/IgniteUI/igniteui-js-blocks/wiki/Checkbox-Specification)**
