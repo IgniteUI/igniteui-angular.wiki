@@ -26,3 +26,5 @@
 **[Dialog Specification](/IgniteUI/igniteui-js-blocks/wiki/Dialog-Specification)**
 
 **[Icon Specification](/IgniteUI/igniteui-js-blocks/wiki/Icon-Specification)**
+
+**[Switch Specification](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)**
