@@ -34,3 +34,5 @@
 **[Checkbox Specification](/IgniteUI/igniteui-js-blocks/wiki/Checkbox-Specification)**
 
 **[Navigation Drawer Specification](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Drawer-Specification)**
+
+**[Toast Specification](/IgniteUI/igniteui-js-blocks/wiki/Toast-Specification)**
