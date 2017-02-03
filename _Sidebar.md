@@ -32,3 +32,5 @@
 **[Radio Specification](/IgniteUI/igniteui-js-blocks/wiki/Radio-Specification)**
 
 **[Checkbox Specification](/IgniteUI/igniteui-js-blocks/wiki/Checkbox-Specification)**
+
+**[Navigation Drawer Specification](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Drawer-Specification)**
