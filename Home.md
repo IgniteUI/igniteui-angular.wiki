@@ -23,5 +23,5 @@
 * [Switch](/IgniteUI/igniteui-js-blocks/wiki/Switch-Specification)
 * [Radio](/IgniteUI/igniteui-js-blocks/wiki/Radio-Specification)
 * [Checkbox](/IgniteUI/igniteui-js-blocks/wiki/Checkbox-Specification)
-* [Navigation Drawer Specification](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Drawer-Specification)
+* [Navigation Drawer](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Drawer-Specification)
 * [Toast](/IgniteUI/igniteui-js-blocks/wiki/Toast-Specification)
