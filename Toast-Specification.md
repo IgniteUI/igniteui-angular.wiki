@@ -56,15 +56,12 @@ The toast is a non-interactive component.
  * `displayTime` - The duration of time span in ms which the IgxToast component will be visible after it is being shown. Default value is 4000.
  * `isVisible` - The IgxToast component visual state state. Default value is false.
  * `message` - The message that will be shown message by the IgxToast component.
- * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
+ * `actionText`- The text of the IgxSnackbar component action
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
  * `hide()` - Hides the IgxToast component.
 * Events
- * `onShowing` - Event is thrown prior toast is shown.
- * `onShown` - Event is shown when toast is shown.
- * `onHiding` - Event is thrown prior toast hidden.
- * `onHidden` - Event is thrown when toast hidden
+ * `onAction`- The event that will be thrown when the action is executed, provides reference to the IgxSnackbar component as argument.
 
 ## ARIA support
 * `Roles`: 
