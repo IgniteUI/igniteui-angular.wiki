@@ -81,13 +81,13 @@ As a end user, I want to:
 
 **Methods**
 
-- Select - selects tab/panel and make them active/visualized/displayed
-- HideOnScroll - Hides the tabbar when the main content is scrolled.
+- `Select` - Selects tab/panel and make them active/visualized/displayed
+- `HideOnScroll` - Hides the tabbar when the main content is scrolled.
 
 **Events**
 
-- OnSelect - when tab is selected.
-- OnDeselect - when tab is deselected.
+- `OnSelect` - When tab is selected.
+- `OnDeselect` - When tab is deselected.
 
 
 ### ARIA support
