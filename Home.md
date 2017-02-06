@@ -27,3 +27,4 @@
 * [Toast](/IgniteUI/igniteui-js-blocks/wiki/Toast-Specification)
 * [Snackbar](/IgniteUI/igniteui-js-blocks/wiki/Snackbar-Specification)
 * [Tabbar](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)
+* [Card](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)
