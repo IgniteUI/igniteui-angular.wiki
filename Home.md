@@ -26,3 +26,4 @@
 * [Navigation Drawer](/IgniteUI/igniteui-js-blocks/wiki/Navigation-Drawer-Specification)
 * [Toast](/IgniteUI/igniteui-js-blocks/wiki/Toast-Specification)
 * [Snackbar](/IgniteUI/igniteui-js-blocks/wiki/Snackbar-Specification)
+* [Tabbar](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)
