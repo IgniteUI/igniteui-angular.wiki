@@ -38,3 +38,5 @@
 **[Toast Specification](/IgniteUI/igniteui-js-blocks/wiki/Toast-Specification)**
 
 **[Snackbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Snackbar-Specification)**
+
+**[Snackbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)**
