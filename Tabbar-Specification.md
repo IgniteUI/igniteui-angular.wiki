@@ -93,9 +93,9 @@ As a end user, I want to:
 ### ARIA support
 
 - Roles:
-	- Tabbar will need tablist role.
-	- Panel content area will need the tabpanel role.
-	- Tabs will need the tab role.
+	- Tabbar will need `tablist` role.
+	- Panel content area will need the `tabpanel` role.
+	- Tabs will need the `tab` role.
 - Attributes: 
-	- Include aria-controls to link each tab to its tabpanel.
-	- Maintain aria-selected state between tabs and tab contents.
+	- Include `aria-controls` to link each tab to its tabpanel.
+	- Maintain `aria-selected` state between tabs and tab contents.
