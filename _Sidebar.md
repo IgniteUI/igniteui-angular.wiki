@@ -40,3 +40,4 @@
 **[Snackbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Snackbar-Specification)**
 
 **[Tabbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)**
+**[Card Specification](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)**
