@@ -42,3 +42,5 @@
 **[Tabbar Specification](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)**
 
 **[Card Specification](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)**
+
+**[List Specification](/IgniteUI/igniteui-js-blocks/wiki/IgxList-Specification)**
