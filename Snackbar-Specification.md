@@ -34,8 +34,7 @@ The igx-snackbar is a material styled component
 
 ![Mark as read snackbar](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/1.png)
 
-![Connection timmed out snackbar](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-
-images/2.png)
+![Connection timmed out snackbar](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/2.png)
 
 ![Snackbar material layout guidelines ](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/3.png)
 
