@@ -41,9 +41,8 @@ A card example:
 ![New York City](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/card/wiki-images/2.png)
 ![Incipient Dawn](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/card/wiki-images/3.png)
 
-![Here](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/4.png)
-![Landscape](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-
-images/5.png)
+![Here](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/card/wiki-images/4.png)
+![Landscape](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/card/wiki-images/5.png)
 
 ### Developer Experience
 
