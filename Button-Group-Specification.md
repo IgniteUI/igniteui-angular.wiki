@@ -16,6 +16,7 @@ As a citizen developer, I want to add a button group to my application that supp
 ### End user
 1. As an end user, I want to have buttons in the same context grouped together to minimize the used area and inform the users that the buttons actions refer to a single logical area.
 2. As an end user, I want to have button groups that support:
+
 * Dropdown
 * Horizontal/vertical alignment
 * Toggling
