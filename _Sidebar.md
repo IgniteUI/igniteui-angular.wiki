@@ -44,3 +44,5 @@
 **[Card Specification](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)**
 
 **[List Specification](/IgniteUI/igniteui-js-blocks/wiki/IgxList-Specification)**
+
+**[Button Group Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)**
