@@ -29,3 +29,4 @@
 * [Tabbar](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)
 * [Card](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)
 * [IgxList](/IgniteUI/igniteui-js-blocks/wiki/IgxList-Specification)
+* [Button Group](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)
