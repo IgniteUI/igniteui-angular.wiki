@@ -6,12 +6,12 @@
 * [General Naming Guidelines](/IgniteUI/igniteui-js-blocks/wiki/General-Naming-Guidelines-for-Ignite-UI-JS-Blocks)
 
 ### Components' Specifications
-* [igxFiltering](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)
-* [igxLabel](/IgniteUI/igniteui-js-blocks/wiki/igxLabel-Specification)
-* [igxInput](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)
-* [igxLayout and igxFlex](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)
-* [igxButton](/IgniteUI/igniteui-js-blocks/wiki/igxButton-Specification)
-* [igxRipple](/IgniteUI/igniteui-js-blocks/wiki/igxRipple-Specification)
+* [Filtering](/IgniteUI/igniteui-js-blocks/wiki/Filtering-Specification)
+* [Label](/IgniteUI/igniteui-js-blocks/wiki/Label-Specification)
+* [Input](/IgniteUI/igniteui-js-blocks/wiki/Input-Specification)
+* [Layout and igxFlex](/IgniteUI/igniteui-js-blocks/wiki/Layout-and-igxFlex-Specifications)
+* [Button](/IgniteUI/igniteui-js-blocks/wiki/Button-Specification)
+* [Ripple](/IgniteUI/igniteui-js-blocks/wiki/Ripple-Specification)
 * [Linear Progress Bar](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
 * [Circular Progress Bar](/IgniteUI/igniteui-js-blocks/wiki/Circular-Progress-Bar-Specification)
 * [Avatar](/IgniteUI/igniteui-js-blocks/wiki/Avatar-specification)
