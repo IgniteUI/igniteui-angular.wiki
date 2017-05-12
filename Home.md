@@ -9,7 +9,7 @@
 * [Filtering](/IgniteUI/igniteui-js-blocks/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-js-blocks/wiki/Label-Specification)
 * [Input](/IgniteUI/igniteui-js-blocks/wiki/Input-Specification)
-* [Layout and igxFlex](/IgniteUI/igniteui-js-blocks/wiki/Layout-and-igxFlex-Specifications)
+* [Layout and igxFlex](/IgniteUI/igniteui-js-blocks/wiki/Layout-and-Flex-Specifications)
 * [Button](/IgniteUI/igniteui-js-blocks/wiki/Button-Specification)
 * [Ripple](/IgniteUI/igniteui-js-blocks/wiki/Ripple-Specification)
 * [Linear Progress Bar](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)
