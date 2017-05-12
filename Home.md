@@ -28,5 +28,5 @@
 * [Snackbar](/IgniteUI/igniteui-js-blocks/wiki/Snackbar-Specification)
 * [Tabbar](/IgniteUI/igniteui-js-blocks/wiki/Tabbar-Specification)
 * [Card](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)
-* [IgxList](/IgniteUI/igniteui-js-blocks/wiki/IgxList-Specification)
+* [List](/IgniteUI/igniteui-js-blocks/wiki/List-Specification)
 * [Button Group](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)
