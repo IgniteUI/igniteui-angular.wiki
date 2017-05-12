@@ -1,15 +1,15 @@
 ### Specifications
-**[igxFiltering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)**
+**[Filtering Specification](/IgniteUI/igniteui-js-blocks/wiki/igxFiltering-Specification)**
 
-**[igxLabel Specification](/IgniteUI/igniteui-js-blocks/wiki/igxLabel-Specification)**
+**[Label Specification](/IgniteUI/igniteui-js-blocks/wiki/igxLabel-Specification)**
 
-**[igxInput Specification](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)**
+**[Input Specification](/IgniteUI/igniteui-js-blocks/wiki/igxInput-Specification)**
 
-**[igxLayout and igxFlex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
+**[Layout and Flex Spec](/IgniteUI/igniteui-js-blocks/wiki/igxLayout-and-igxFlex-Specifications)**
 
-**[igxButton Specification](/IgniteUI/igniteui-js-blocks/wiki/igxButton-Specification)**
+**[Button Specification](/IgniteUI/igniteui-js-blocks/wiki/igxButton-Specification)**
 
-**[igxRipple Specification](/IgniteUI/igniteui-js-blocks/wiki/igxRipple-Specification)**
+**[Ripple Specification](/IgniteUI/igniteui-js-blocks/wiki/igxRipple-Specification)**
 
 **[Linear Progress Bar Specification](/IgniteUI/igniteui-js-blocks/wiki/Linear-Progress-Bar-Specification)**
 
