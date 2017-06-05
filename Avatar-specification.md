@@ -16,7 +16,7 @@ As a developer I want to be able to provide a way to display certain image, init
 ### End user
 As an end user, I want to be given a visual representation of certain image, initials or icon.
 
-##Acceptance criteria 
+## Acceptance criteria 
 1. Have avatar that shows image. 
 2. Have avatar that shows initials as image. 
 3. Have avatar that shows *icon as image*. 
