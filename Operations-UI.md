@@ -3,10 +3,10 @@
 ## Description
 
 The `igxOperationsUI` facilitates functions that can be applied on a data container using DataUtils. A data container can be a list, a grid, cards. 
-
+ 
 ## User Stories 
 
-### As an user, I want to:
+#### As an end user, I want to:
 
 * know if I can operate on a data container with the help of an identification - icon, button.
 * know when I have engaged the igxOperationsUI with corresponding interactions.
@@ -22,22 +22,21 @@ The `igxOperationsUI` facilitates functions that can be applied on a data contai
 * close the ixgOperationsUI upon clicking on apply, cancel.
 * reset the functions using a Reset control (button).
 
+## User Interface
 
-![](https://i.imgur.com/VSk9TAY.png)
-![](https://i.imgur.com/cQJB6F7.png)
+![](https://i.imgur.com/JwmTUFY.png)
+![](https://i.imgur.com/HvN8wL0.png)
 
 ### As a developer, I want to:
-
-
-
-Consider mobile version with a dialog? 
-As a developer I want to be able to provide a way to use and customize button element, and use set different types.
-
-
+*
+*
+*
 
 ## Acceptance criteria 
-Limitations:
-## Functionality
+
+## Limitations:
+Consider mobile version with a dialog? 
 ### API
+### ARIA
 
 
