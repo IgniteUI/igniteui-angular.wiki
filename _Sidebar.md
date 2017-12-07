@@ -46,3 +46,5 @@
 **[List Specification](/IgniteUI/igniteui-js-blocks/wiki/List-Specification)**
 
 **[Button Group Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)**
+
+**[Operations UI](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Operations-UI)**
