@@ -30,3 +30,4 @@
 * [Card](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)
 * [List](/IgniteUI/igniteui-js-blocks/wiki/List-Specification)
 * [Button Group](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)
+* [Operations UI](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Operations-UI)
