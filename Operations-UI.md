@@ -28,14 +28,21 @@ The `igxOperationsUI` facilitates functions that can be applied on a data contai
 ![](https://i.imgur.com/HvN8wL0.png)
 
 ### As a developer, I want to:
-*
-*
-*
+* Provide my end-users with an intuitive UI for manipulating the data in my application's data display components.
+* Take advantage of a default UI for data manipulation.
+* Be able to change the UI through which data is manipulated.
+* Be able to provide the UI both inside the component's UI or outside of it.
 
 ## Acceptance criteria 
+The operations UI should provide intuitive defaults which allow end users to:
+1. Filter data according to different filtering conditions
+2. Configure the conditions
+3. Apply excel-style filtering
+4. Reflect the current filtering state
 
 ## Limitations:
 Consider mobile version with a dialog? 
+
 ### API
 ### ARIA
 
