@@ -20,7 +20,7 @@ The `component` allows you to choose between multiple options. /more like a menu
 The `component` should provide intuitive defaults which allow end users to:
 1. 
 ## Limitations:
-Following the 
+Following the https://material.io/guidelines/components/buttons.html#buttons-dropdown-buttons
 
 ### API
 ### ARIA
