@@ -35,7 +35,7 @@ Features and notes:
 * Disabled option
 * Keyboard navigation
 * Text and value key out of the box (combo)
-* ARIA
+
 * Events
 *  Filtered (combo)
 *  Selection changed (combo)
