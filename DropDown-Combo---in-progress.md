@@ -20,6 +20,7 @@ The `component` allows you to choose between multiple options. /more like a menu
 The `component` should provide intuitive defaults which allow end users to:
 1. 
 ## Limitations:
+Following the 
 
 ### API
 ### ARIA
@@ -27,17 +28,19 @@ The `component` should provide intuitive defaults which allow end users to:
 
 Features and notes:
 
-Single Selectio/Multiple Selection/Filtering/autocomplete
-Templating – Item templating
-Dropdown orientation
-Readonly option
-Disabled option
-Keyboard navigation
-Text and value key out of the box (combo)
-ARIA
-Events
- Filtered (combo)
- Selection changed (combo)
- Drop down open (dropdown, combo)
- Drop down closed (dropdown, combo)
+* Single Selectio/Multiple Selection/Filtering/autocomplete
+* Templating – Item templating
+* Dropdown orientation
+* Readonly option
+* Disabled option
+* Keyboard navigation
+* Text and value key out of the box (combo)
+* ARIA
+* Events
+*  Filtered (combo)
+*  Selection changed (combo)
+*  Drop down open (dropdown, combo)
+*  Drop down closed (dropdown, combo)
+
+
 
