@@ -10,7 +10,7 @@ The `DropDown` allows you to choose between multiple options in a togglable cont
 
 * open a dropdown, choose from it and close it.
 * open a dropdown when I select an anchor point.
-* close the dropdown when I make a selection withing the container/ have single and multuple selection
+* close the dropdown when I make a selection withing the container or and selection outside the container, selection on the anchor /have single and multiple selection and the same time/
 * container to see the container I choose from on top of the other UI I have. properly positioned base on the anchor point and viewport.
  
 
@@ -21,8 +21,9 @@ The `DropDown` allows you to choose between multiple options in a togglable cont
 * implement a hidden container.
 
 * open the dropdown container on an anchor selection. An anchor can be any UI element - an icon, a button, an input etc.
-* close the dropdown on second anchor selection or lose focus (selection outside the container).
-* close the dropdown on selection within the container.
+* close the dropdown on second anchor selection or and lose focus (selection outside the container).
+* close the dropdown on selection within the container by default. /multiple property for an object disables closing the container./
+* provide multiple and single selection in the container.
 
 * always have the open dropdown container on top of visible UI (prioritized). / scheme /
 * define position based on anchor./container and anchor angles and middle points, MD overlaps Simo?/
