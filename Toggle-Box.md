@@ -6,7 +6,9 @@
 
 #### As an end user, I want to:
 
-* open the `Toggle Box`, interact with it and close it.
+* open the `Toggle Box`.
+* interact with it the content in it.
+* close it.
 
 ## User Interface
 
@@ -17,13 +19,16 @@
 * define the background color.
 * define padding.
 * define min/max Height and min/max Width, when exceeded a scroll appears.
-* apply animation
+* apply animation.
 
 ----------------
 
 ## Acceptance criteria 
-The `component` should provide intuitive defaults which allow end users to:
-1. 
+The `Toggle Box` should provide intuitive defaults which allow end users to:
+
+1. Open it.
+2. Interact with it.
+3. Close it.
 
 ## Limitations:
 Following the https://material.io/guidelines/components/buttons.html#buttons-dropdown-buttons
@@ -35,9 +40,9 @@ Following the https://material.io/guidelines/components/buttons.html#buttons-dro
 
 ### API
 * Events
-*  Selection changed
-*  Drop down open 
-*  Drop down closed
+* Selection changed
+* Toggle Box open 
+* Toggle Box closed
 
 
 
