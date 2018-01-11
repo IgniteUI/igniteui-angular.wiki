@@ -31,4 +31,4 @@
 * [List](/IgniteUI/igniteui-js-blocks/wiki/List-Specification)
 * [Button Group](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)
 * [Operations UI](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Operations-UI)
-* [Dropdown](https://github.com/IgniteUI/igniteui-js-blocks/wiki/DropDown---IN-PROGRESS-progress)
+* [Toggle Box](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Toggle-Box)
