@@ -8,8 +8,10 @@ The `DropDown` allows you to choose between multiple options in a togglable cont
 
 #### As an end user, I want to:
 
-* open a menu, choose from and close it. /toggable/
-* container to be properly positioned base on the anchor point and viewport.
+* open a dropdown, choose from it and close it.
+* open a dropdown when I select an anchor point.
+* close the dropdown when I make a selection withing the container/ have single and multuple selection
+* container to see the container I choose from on top of the other UI I have. properly positioned base on the anchor point and viewport.
  
 
 ## User Interface
