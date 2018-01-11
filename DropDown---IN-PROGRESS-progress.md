@@ -2,7 +2,7 @@
 
 ## Description
 
-The `DropDown` allows you to choose between multiple options in a togglable container. Consists of an anchor and a container that can hold anything.
+The `DropDown` is a togglable container. Consists of trigger and a container that can hold anything.
  
 ## User Stories 
 
@@ -20,8 +20,8 @@ The `DropDown` allows you to choose between multiple options in a togglable cont
 ### As a developer, I want to:
 * implement a hidden container.
 
-* open the dropdown container on an anchor selection. An anchor can be any UI element - an icon, a button, an input etc.
-* close the dropdown on second anchor selection or and lose focus (selection outside the container).
+* open the dropdown container on an anchor selection. > A trigger can be any UI element - an icon, a button, an input etc.
+* close the dropdown on second trigger selection or and lose focus (selection outside the container).
 * close the dropdown on selection within the container by default. /multiple property for an object disables closing the container./
 * provide multiple and single selection in the container.
 
