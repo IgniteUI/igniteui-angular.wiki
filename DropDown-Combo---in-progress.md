@@ -2,7 +2,7 @@
 
 ## Description
 
-The `DropDown` allows you to choose between multiple options. Consists of an anchor and a container that can be anything.
+The `DropDown` allows you to choose between multiple options in a toggable container. Consists of an anchor and a container that can hold anything.
  
 ## User Stories 
 
@@ -17,16 +17,19 @@ The `DropDown` allows you to choose between multiple options. Consists of an anc
 
 ### As a developer, I want to:
 * implement a hidden container.
-### _Toggle_
-* open a container on an anchor selection. An anchor can be any UI element - an icon, a button, an input.
-* close on selection within the container or _anchor selection or lose focu_s, (selection outside the container)
 
-* always have the dropdown on top of visible UI, prioritized.
-* define a dropdown orientation. Only Up, only down, false on up and down.
-* define position opening based on viewport, so that the dropdown is always visible. /screenshots/
-* define position based on anchor
-* define min/maxH and min/maxW, when exeeded a scroll appears.**autoW**
-* make the dropdown read only or disabled
+* open the dropdown container on an anchor selection. An anchor can be any UI element - an icon, a button, an input etc.
+* close the dropdown on second anchor selection or lose focus (selection outside the container).
+* close the dropdown on selection within the container.
+
+* always have the open dropdown container on top of visible UI (prioritized). / scheme /
+* define position based on anchor./container and anchor angles and middle points, MD overlaps Simo?/
+default would be:  / scheme /
+* define position opening based on view, so that the dropdown is always visible. e.g. the anchor is moved to a view boundary, and if open by default it would not be visible. / scheme /
+
+* define min/maxH and min/maxW, when exceeded a scroll appears.**autoW**
+* have the dropdown read only or disabled
+* apply animation
 
 ----------------
 
