@@ -1,6 +1,4 @@
-# Toggle Box
-
-## Description
+# Description
 
 `Toggle Box` is a toggable container.
  
