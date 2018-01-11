@@ -2,7 +2,7 @@
 
 ## Description
 
-The `component` allows you to choose between multiple options. /more like a menu or more like a dropdown/ 
+The `DropDown` allows you to choose between multiple options. Consists of an anchor and a container that can be anything.
  
 ## User Stories 
 
@@ -14,10 +14,12 @@ The `component` allows you to choose between multiple options. /more like a menu
 
 ## User Interface
 
+
 ### As a developer, I want to:
 * implement a hidden container.
-open a container on an anchor click . anchor - any UI element.
-close on selection within the container or _anchor selection or lose focu_s, (selection outside the container)
+### _Toggle_
+* open a container on an anchor selection. An anchor can be any UI element - an icon, a button, an input.
+* close on selection within the container or _anchor selection or lose focu_s, (selection outside the container)
 
 * always have the dropdown on top of visible UI, prioritized.
 * define a dropdown orientation. Only Up, only down, false on up and down.
