@@ -1,37 +1,24 @@
-# DropDown
+# Toggle Box
 
 ## Description
 
-The `DropDown` is a togglable container. Consists of trigger and a container that can hold anything.
+`Toggle Box` is a toggable container.
  
 ## User Stories 
 
 #### As an end user, I want to:
 
-* open a dropdown, choose from it and close it.
-* open a dropdown when I select an anchor point. / hover? /
-* close the dropdown when I make a selection withing the container or and selection outside the container, selection on the anchor /have single and multiple selection and the same time/
-* container to see the dropdown on top of and within the viewport.
- 
+* open the `Toggle Box`, interact with it and close it.
 
 ## User Interface
 
-
 ### As a developer, I want to:
+
 * implement a hidden container.
-
-* open the dropdown container on an anchor selection. > A trigger can be any UI element - an icon, a button, an input etc.
-* close the dropdown on second trigger selection or and lose focus (selection outside the container).
-* close the dropdown on selection within the container by default. /multiple property for an object disables closing the container./
-* provide multiple and single selection in the container.
-
-* always have the open dropdown container on top of visible UI (prioritized). / scheme /
-* define position based on anchor./container and anchor angles and middle points, MD overlaps Simo?/
-default would be:  / scheme /
-* define position opening based on viewport and anchor position within it, so that the dropdown is always visible. e.g. the anchor is moved to a view boundary, and if open by default it would not be visible. / scheme /
-
-* define min/maxH and min/maxW, when exceeded a scroll appears.**autoW**
-* have the dropdown read only or disabled
+* allow the user to open it, interact with it and close it.
+* define the background color.
+* define padding.
+* define min/max Height and min/max Width, when exceeded a scroll appears.
 * apply animation
 
 ----------------
