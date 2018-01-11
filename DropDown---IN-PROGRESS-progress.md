@@ -2,7 +2,7 @@
 
 ## Description
 
-The `DropDown` allows you to choose between multiple options in a toggable container. Consists of an anchor and a container that can hold anything.
+The `DropDown` allows you to choose between multiple options in a togglable container. Consists of an anchor and a container that can hold anything.
  
 ## User Stories 
 
