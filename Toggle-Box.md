@@ -17,6 +17,7 @@
 * implement a hidden container.
 * allow the user to open it, interact with it and close it.
 * define the background color.
+* remove shadow.
 * define padding.
 * define min/max Height and min/max Width, when exceeded a scroll appears.
 * apply animation.
