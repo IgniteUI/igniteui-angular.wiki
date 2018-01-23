@@ -5,6 +5,7 @@
 ### User Stories
 
 As an user I want to search the data (simple filter - contains).
+
 As an end user I want to filter data on one or more data containers. 
 
 As an user I want to choose the filtering criteria I want to do:
@@ -43,19 +44,21 @@ As an user I want to choose the filtering criteria I want to do:
   * notEmpty
 
 
-As an user I want to type in a specific string/number/object in an input.
+As an user I want to type in a criteria in an input.
+
+As an user I want to have a default filtering condition set.
 
 As an user I want to choose the type of filtering.
 
-As an user I want to apply my filter immediately or on a selection
+As an user I want to apply my filter immediately or on a selection.
 
 As an user I want to have my input autocompleted.
 
 As an user I want to be able to quickly clear my filter.
 
-As an user I want if I input a filter criteria that does not apply to the data container to get a notification.
+As an user I want if I input a filter criteria that does not apply to the data container to get a notification.(if the user inputs a string but the data container consists only of numbers)
 
-Filter persist after any other operations - pain, grouping, sorting etc.
+As an user I want the filter to persist after any other operations - paging, grouping, sorting etc.
 
 As an end user I want to be notified if the filter has no results.
 
