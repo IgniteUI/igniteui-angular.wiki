@@ -8,7 +8,7 @@ As an user I want to search the data (simple filter - contains)
 
 As an end user I want to filter data on one or more data containers. 
 
-As an user I want to choose the type of filtering I want to do:
+As an user I want to choose the filtering criteria I want to do:
 
 
 * String
