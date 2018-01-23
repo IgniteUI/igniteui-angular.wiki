@@ -4,7 +4,7 @@
 
 ### User Stories
 
-As an user I want to search the data (simple filter - contains)
+As an user I want to search the data (simple filter - contains).
 
 As an end user I want to filter data on one or more data containers. 
 
