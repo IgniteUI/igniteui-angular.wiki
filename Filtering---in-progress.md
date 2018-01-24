@@ -69,13 +69,11 @@ As an user I want to create a custom filter.
 
 As I developer I want to enable the user to filter one or multiple data container.
 
-As I developer I want to quickly apply the type of filtering based on the type of the data in the container.
-e.g. If it’s numeric it should apply numeric type of filtering.
+As I developer I want to be able to programatically set filtering conditions.
 
-How our the filtering know the type of data that it is applied to, and what if there are multiple types of a data, like if you apply the filtering to an entire grid.
+_How the filtering know the type of data that it is applied to, and what if there are multiple types of a data, like if you apply the filtering to an entire grid._
 
 As I developer I want to have preset option of type of filters that I can apply to data (numeric, string, boolean)
-
 
 As I developer I want to disable filters or make them inactive.
 
