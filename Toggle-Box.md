@@ -14,7 +14,6 @@
 
 ### As a developer, I want to:
 
-* implement a hidden container.
 * allow the user to open it, interact with it and close it.
 * apply animation.
 
