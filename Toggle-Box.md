@@ -32,8 +32,8 @@ Following the https://material.io/guidelines/components/buttons.html#buttons-dro
 
 ### API
 * Events
-    * open 
-    * closed
+    * onOpen 
+    * onClose
 * Methods
     * open
     * close
