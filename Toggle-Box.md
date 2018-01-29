@@ -37,7 +37,7 @@ Following the https://material.io/guidelines/components/buttons.html#buttons-dro
 * Methods
     * open
     * close
-* Input
+* Inputs
     * isLoadedOpen
 
 
