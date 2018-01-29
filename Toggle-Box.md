@@ -16,10 +16,6 @@
 
 * implement a hidden container.
 * allow the user to open it, interact with it and close it.
-* define the background color.
-* remove shadow.
-* define padding.
-* define min/max Height and min/max Width, when exceeded a scroll appears.
 * apply animation.
 
 ----------------
@@ -35,13 +31,8 @@ The `Toggle Box` should provide intuitive defaults which allow end users to:
 Following the https://material.io/guidelines/components/buttons.html#buttons-dropdown-buttons
 
 
-### ARIA
-
-**### Keyboard navigation**
-
 ### API
 * Events
-* Selection changed
 * Toggle Box open 
 * Toggle Box closed
 
