@@ -32,8 +32,8 @@ Following the https://material.io/guidelines/components/buttons.html#buttons-dro
 
 ### API
 * Events
-    * Toggle Box open 
-    * Toggle Box closed
+    * open 
+    * closed
 * Methods
     * open
     * close
