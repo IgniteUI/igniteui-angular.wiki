@@ -1,6 +1,17 @@
 # Time Picker
 
-`Time Picker` is an editor allowing the selection of the time portion of a date.
+##Description
+The `Time Picker` is the editor for selecting the time portion of a date.
+
+###User Stories
+####As an end user, I want to
+
+###User Interface
+
+###Developer Stories
+####As a developer, I want to
+
+
 
 Default time to render a hint text
 
