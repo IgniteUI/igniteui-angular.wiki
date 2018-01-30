@@ -1,6 +1,7 @@
 # Time Picker
 
-'Time Picker'
+`Time Picker` is an editor allowing the selection of the time portion of a date.
+
 Default time to render a hint text
 
 Hours/Minutes/Seconds
