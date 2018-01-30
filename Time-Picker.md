@@ -1,5 +1,6 @@
 # Time Picker
 
+'Time Picker'
 Default time to render a hint text
 
 Hours/Minutes/Seconds
