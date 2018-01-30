@@ -14,6 +14,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 
 ### User Interface
 
+
 ### Developer Stories
 
 #### As a developer, I want to
@@ -27,6 +28,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * be able to set a custom step for incrementing each portion of the time, different than the default 1
 * have the time automatically set to the default value when the user clears the time
 * set one range for each portion of the time which would limit the user selection in just that range
+* be able to embed a time picker within another components e.g. in a grid with a date column that is formatted to only show the hour part or a list used as a collection of settings
 
 ## Limitations
 
