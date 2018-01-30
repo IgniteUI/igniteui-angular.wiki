@@ -15,7 +15,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 
 ### User Interface
-![](https://ibb.co/koXKM6)
+![](https://image.ibb.co/icNx8m/Angular_Time_Picker.png)
 
 ### Developer Stories
 
