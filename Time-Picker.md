@@ -1,6 +1,10 @@
 The `Time Picker` is the editor for selecting the time portion of a date. It accepts as input a properly formatted combination of Hours, Minutes and Seconds.
 
+***
+
 ### User Stories
+
+***
 
 #### As an end user, I want to
 
