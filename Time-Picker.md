@@ -1,37 +1,27 @@
 # Time Picker
 
 ## Description
-The `Time Picker` is the editor for selecting the time portion of a date.
+
+The `Time Picker` is the editor for selecting the time portion of a date. It accepts as input a properly formatted combination of Hours, Minutes and Seconds.
 
 ### User Stories
+
 #### As an end user, I want to
+
+* be able to increment each portion of the time separately i.e. Hours, Minutes and Seconds
 
 ### User Interface
 
 ### Developer Stories
+
 #### As a developer, I want to
 
-
-
-Default time to render a hint text
-
-Hours/Minutes/Seconds
-
-## Format
-
-12H/24H	+ Meridian labels based on locale. To override you must supply an array like ['AM', 'PM']
-
-Whether the hours column is padded with a 0.
-
-## Increment
-
-Hours Step
-Minutes Step
-Seconds step - option to show seconds only
-
-
-Dependant or not on each other or not.
-
+* be able to set the default time which is rendered as a hint
+* use the time format according to the user locale
+* have support for 12H/24H + Meridian labels also based on locale
+* be able to override the user locale
+* be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03:32 or 09:03:32
+* be able to set a custom step for incrementing each portion of the time, different than the default 1
 
 ## Clear
 
