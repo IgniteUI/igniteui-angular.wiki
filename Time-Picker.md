@@ -15,7 +15,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 
 ### User Interface
-![](https://infragisticsinc297-my.sharepoint.com/:i:/g/personal/sivanov_infragistics_com/EcV4RTx1ffZNvBg6_Fw5w5QBabiRDr3wOOCj-O1Q6y1TUw?e=94OuAg)
+![](https://ibb.co/koXKM6)
 
 ### Developer Stories
 
