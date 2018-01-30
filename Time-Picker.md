@@ -6,6 +6,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 
 #### As an end user, I want to
 
+* select the date from a dropdown list with preset times or from a dropdown with incrementable time portions
 * be able to increment each portion of the time separately i.e. Hours, Minutes and Seconds
 * be able to increment the time portion where the caret currently is
 * be able to increment when scrolling the mouse wheel up and decrement when scrolling the mouse wheel down
@@ -16,13 +17,14 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * have a visual cue about the portion of the time that is currently in focus
 
 ### User Interface
-![](https://image.ibb.co/dvAnr6/Angular_Time_Picker.png)
+![](https://image.ibb.co/kwf6Jm/Angular_Time_Picker.png)
 
 ### Developer Stories
 
 #### As a developer, I want to
 
 * be able to switch the `Time Picker` between one of the following states: `enabled`, `disabled`, `read-only`
+* be able to select the time picking interaction between the following modes: `dropdown list` and `dropdown increments`
 * be able to set the default time which is rendered as a hint
 * use the time format according to the user locale
 * have support for 12H/24H + Meridian labels also based on locale
