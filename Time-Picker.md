@@ -9,8 +9,8 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * select the date from the default dropdown list with preset times or from a dropdown with incrementable time portions as an alternative
 * be able to increment each portion of the time separately i.e. Hours and Minutes
 * be able to increment the time portion where the caret currently is
-* be able to increment when scrolling the mouse wheel up and decrement when scrolling the mouse wheel down
-* be able to increment with the keyboard arrow up key and decrement with the arrow down key
+* be able to increment when scrolling the mouse wheel down and decrement when scrolling the mouse wheel up
+* be able to increment with the keyboard arrow down key and decrement with the arrow up key
 * be able to use the keyboard navigation available in other inputs and pickers
 * clear the time I have entered all at once
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
