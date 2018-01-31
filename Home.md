@@ -32,3 +32,4 @@
 * [Button Group](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)
 * [Operations UI](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Operations-UI)
 * [Toggle Box](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Toggle-Box)
+* [Time Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Time-Picker)
