@@ -6,7 +6,7 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 
 #### As an end user, I want to
 
-* select the date from a dropdown list with preset times or from a dropdown with incrementable time portions
+* select the date from the default dropdown list with preset times or from a dropdown with incrementable time portions as an alternative
 * be able to increment each portion of the time separately i.e. Hours and Minutes
 * be able to increment the time portion where the caret currently is
 * be able to increment when scrolling the mouse wheel up and decrement when scrolling the mouse wheel down???
@@ -40,9 +40,9 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 
 ***
 
-## Limitations
+## Sample Scenarios
 
-* timezone info 
+Google calendar web and mobile apps
 
 http://www.onlinecode.org/angular-material-datetimepicker-demo/
 
