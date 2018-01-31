@@ -1,4 +1,4 @@
-The `Time Picker` is the editor for selecting the time portion of a date. It accepts as input a properly formatted combination of Hours, Minutes and Seconds.
+The `Time Picker` is the editor for selecting the time portion of a date. It accepts as input a properly formatted combination of `Hours` and `Minutes`.
 
 ***
 
@@ -6,8 +6,8 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 
 #### As an end user, I want to
 
-* select the date from a dropdown list with preset times, ?? from a dropdown with incrementable time portions ??, or from a dropdown with touch-friendly incrementable time portions
-* be able to increment each portion of the time separately i.e. Hours, Minutes and Seconds
+* select the date from a dropdown list with preset times, from a dropdown with incrementable time portions
+* be able to increment each portion of the time separately i.e. Hours and Minutes
 * be able to increment the time portion where the caret currently is
 * be able to increment when scrolling the mouse wheel up and decrement when scrolling the mouse wheel down
 * be able to increment with the keyboard arrow up key and decrement with the arrow down key
