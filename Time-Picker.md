@@ -15,6 +15,8 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * clear the time I have entered all at once
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 * have a visual cue about the portion of the time that is currently in focus
+* mouse wheel on scroller??
+* 15 to 16
 
 ### User Interface
 ![](https://image.ibb.co/kYAb16/Angular_Time_Picker.png)
