@@ -1,8 +1,11 @@
-The `Time Picker` is the editor for selecting the time portion of a date. It accepts as input a properly formatted combination of Hours and Minutes.
+The `Time Picker` is the editor for selecting the time portion of a date. 
 
-***
+## Overview
+`igx-time-picker` accepts as input a properly formatted combination of Hours and Minutes.
 
-### User Stories
+## Objectives
+
+## User Stories
 
 #### As an end user, I want to
 
@@ -38,10 +41,13 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * set a time range, which would limit the user selection of the time portions so that they fit in just that range
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
 
-***
+### API
 
-## Not co
+## ARIA support
 
+## Scenarios not covered by `igx-time-picker`
+
+* Support for dates
 * Support for Meridian labels (GMT, EET etc.) based on locale via a separate control
 
 ## Sample Scenarios
