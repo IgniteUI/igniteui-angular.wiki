@@ -30,7 +30,6 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * be able to set the default time which is rendered as a hint
 * use the time format according to the user locale
 * have support for 12H/24H with AM/PM accordingly
-* have support for Meridian labels (GMT, EET etc.) also based on locale
 * be able to override the user locale with a custom format
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
 * be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 30 for Minutes
@@ -40,6 +39,10 @@ The `Time Picker` is the editor for selecting the time portion of a date. It acc
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
 
 ***
+
+## Not co
+
+* Support for Meridian labels (GMT, EET etc.) based on locale via a separate control
 
 ## Sample Scenarios
 
