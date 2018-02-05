@@ -4,7 +4,7 @@
 It is providing API for the most common use cases when it comes to perform side navigation, access to views and app navigation.
 
 ```html
-<ig-nav-drawer id="test"
+<igx-nav-drawer id="test"
     (opened)="logEvent($event)"
     (closed)="logEvent($event)"
     (opening)="logEvent($event)"
@@ -24,7 +24,7 @@ It is providing API for the most common use cases when it comes to perform side 
             <span class="hamburger" igxNavToggle="test" > &#9776; </span>
             <div *ngFor="let navItem of navItems"><img src="http://www.infragistics.com/assets/images/favicon.ico" width='16' /></div>
         </div>
-</ig-nav-drawer>
+</igx-nav-drawer>
 ```
 
 ## User Stories 
