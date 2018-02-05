@@ -8,53 +8,69 @@ As an user I want to search the data (simple filter - contains).
 
 As an end user I want to filter data on one or more data containers. 
 
-As an user I want to choose the filtering criteria I want to do:
+As an user I want to choose the filtering condition :
 
 
-* String
-  * startsWith
-  * endsWith
-  * contains
-  * doesNotContain
-  * Is empty
-  * Is not empty
-  * CaseSensitive
-  * Equals to
-  * Does not equals to
-  * Is null
-  * Is not null
+1.  String
+ * Starts With
+ * Ends With
+ * Contains
+ * Does Not Contain
+ * Equals to
+ * Does Not Equal to
+ * Is empty
+ * Is not empty
+ * Is null
+ * Is not null
 
-* Number
-  * greaterThan
-  * lessThan
-  * greaterThanOrEqualTo
-  * lessThanOrEqualTo
-  * between
-  * Is empty
-  * Is not empty
-  * Equals to
-  * Does not equals to
-  * Is null
-  * Is not null
+2.  Number
+ * GreaterThan
+ * LessThan
+ * GreaterThanOrEqualTo
+ * LessThanOrEqualTo
+ * Between	
+ * Equals to
+ * Does not equals to
+ * Is empty
+ * Is not empty
+ * Is null
+ * Is not null
 
 * Bolean/ Object
-  * null
-  * notNull
-  * empty
-  * notEmpty
+ * Is empty
+ * Is not empty
+ * Is null
+ * Is not null
+
+* Date
+
+ * Equals
+ * Before
+ * After
+ * Between
+ * Today
+ * Yesterday
+ * Tomorrow
+ * This month
+ * Last month
+ * Next month
+ * This year
+ * Last year
+ * Next year
 
 
-As an user I want to type in a criteria in an input.
+
+
 
 As an user I want to have a default filtering condition set.
 
-As an user I want to choose the type of filtering.
+As an user I want to type in a criteria in an input.
 
-As an user I want to apply my filter immediately or on a selection.
+As an user I want to apply my filter immediately, or on leave cell.
 
 As an user I want to have my input autocompleted.
 
-As an user I want to be able to quickly clear my filter.
+As an user I want to be able to quickly clear my filter./by menu in the dropdown or clear button in the input field/
 
 As an user I want if I input a filter criteria that does not apply to the data container to get a notification.(if the user inputs a string but the data container consists only of numbers)
 
@@ -62,7 +78,11 @@ As an user I want the filter to persist after any other operations - paging, gro
 
 As an end user I want to be notified if the filter has no results.
 
-As an user I want to create a custom filter.
+
+
+https://indigodesigned.com/share/run/qyx5xvdejr26#f=screen1
+
+
 
 
 ### Dev Stories
