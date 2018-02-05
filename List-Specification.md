@@ -3,11 +3,11 @@
 List is a building block of any complex UI used in almost every mobile application.
 
 	<igx-list>
-        <igx-list-header>Header 1</igx-list-header>
+        <igx-list-item isHeader="true">Header 1</igx-list-item>
         <igx-list-item>Item 1</igx-list-item>
         <igx-list-item>Item 2</igx-list-item>
         <igx-list-item>Item 3</igx-list-item>
-        <igx-list-header>Header 2</igx-list-header>
+        <igx-list-item isHeader="true">Header 2</igx-list-item>
         <igx-list-item>Item 4</igx-list-item>
         <igx-list-item>Item 5</igx-list-item>
         <igx-list-item>Item 6</igx-list-item>
@@ -28,29 +28,29 @@ As a developer I want to:
 - have a list items that can be reordered, so that the users can reorder the list items as they want.
 - be able provide data items to the list using an ngFor directive:
 
-		<ig-list>
-		  <ig-list-item *ngFor=”#apple of apples”>
+		<igx-list>
+		  <igx-list-item *ngFor=”#apple of apples”>
 		    {{apple.sweetLevel}}
-		  </ig-list-item>
-		</ig-list>
+		  </igx-list-item>
+		</igx-list>
 - be able display group headers by adding a special header item into the list:
 
-		<ig-list>
-		  <ig-list-header>Mildly Sweet</ig-list-header>
-		  <ig-list-item>Red Delicious</ig-list-item>
-		  <ig-list-item>Ambrosia</ig-list-item>
-		  <ig-list-item>Rome</ig-list-item>
+		<igx-list>
+		  <igx-list-item isHeader="true">Mildly Sweet</igx-list-item>
+		  <igx-list-item>Red Delicious</igx-list-item>
+		  <igx-list-item>Ambrosia</igx-list-item>
+		  <igx-list-item>Rome</igx-list-item>
 		
-		  <ig-list-header>Sweet</ig-list-header>
-		  <ig-list-item>Golden Delicious</ig-list-item>
-		  <ig-list-item>Cosmic Crisp</ig-list-item>
-		  <ig-list-item>Pinova</ig-list-item>
+		  <igx-list-item isHeader="true">Sweet</igx-list-item>
+		  <igx-list-item>Golden Delicious</igx-list-item>
+		  <igx-list-item>Cosmic Crisp</igx-list-item>
+		  <igx-list-item>Pinova</igx-list-item>
 		
-		  <ig-list-header>Super Sweet</ig-list-header>
-		  <ig-list-item>Gala</ig-list-item>
-		  <ig-list-item>Fuji</ig-list-item>
-		  <ig-list-item>Kiku</ig-list-item>
-		</ig-list>
+		  <igx-list-item isHeader="true">Super Sweet</igx-list-item>
+		  <igx-list-item>Gala</igx-list-item>
+		  <igx-list-item>Fuji</igx-list-item>
+		  <igx-list-item>Kiku</igx-list-item>
+		</igx-list>
 
 - be able to provide delete buttons so users can delete items from the list.
 - define on-swipe actions on a list level - options that should be displayed on item swipe
