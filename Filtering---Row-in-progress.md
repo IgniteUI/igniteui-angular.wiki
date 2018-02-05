@@ -11,7 +11,7 @@ As an end user I want to filter data on one or more data containers.
 As an user I want to choose the filtering condition :
 
 
-1.  String
+###  String
  * Starts With
  * Ends With
  * Contains
@@ -23,7 +23,7 @@ As an user I want to choose the filtering condition :
  * Is null
  * Is not null
 
-2.  Number
+###  Number
  * GreaterThan
  * LessThan
  * GreaterThanOrEqualTo
@@ -36,13 +36,13 @@ As an user I want to choose the filtering condition :
  * Is null
  * Is not null
 
-* Bolean/ Object
+### Bolean/ Object
  * Is empty
  * Is not empty
  * Is null
  * Is not null
 
-* Date
+### Date
 
  * Equals
  * Before
