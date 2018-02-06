@@ -1,0 +1,33 @@
+The `Grid` should support merging of columns, which would result in the rendering of the merged cells to suit an appropriate templated to accommodate the various fields and also will cause an according column header display. 
+
+## Overview
+
+
+## Objectives
+
+## User Stories
+
+#### As an end user, I want to
+
+* 
+
+### User Interface
+![]()
+
+### Developer Stories
+
+#### As a developer, I want to
+
+* 
+
+### API
+
+## ARIA support
+
+## Scenarios not covered
+
+* 
+
+## Sample Scenarios
+
+
