@@ -19,7 +19,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * clear the time I have entered all at once
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 * have a visual cue about the portion of the time that is currently in focus
-* be able to type in another value for a time portion with the keyboard e.g. I can type in 16 to update the minutes which will also change the dropdown values with the proper step amount in mind
+* be able to type in another value for a time portion with the keyboard e.g. I can type in 16 to update the minutes which will not change the dropdown values
 
 ### User Interface
 ![](https://image.ibb.co/gBN8G6/Angular_Time_Picker.png)
