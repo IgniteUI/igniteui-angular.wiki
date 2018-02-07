@@ -22,7 +22,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to type in another value for a time portion with the keyboard e.g. I can type in 16 to update the minutes which will not change the dropdown values
 
 ### User Interface
-![](https://image.ibb.co/gBN8G6/Angular_Time_Picker.png)
+![](https://image.ibb.co/kaT6ac/Angular_Time_Picker.png)
 
 ### Developer Stories
 
@@ -36,7 +36,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to override the user locale with a custom format
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
 * be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 30 for Minutes
-* set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 (deafault) for hours or just "stay there as if they have reached a maximum allowable value"
+* set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 && AM to PM (default) for hours or just "stay there as if they have reached a maximum allowable value"
 * set whether increments carry over (default) from minutes to hours or not e.g. incrementing the minute portion from 59 to 00 also moves the hour to the next value
 * have the time automatically set to the default value when the user clears the time
 * set a time range, which would limit the user selection of the time portions so that they fit in just that range
