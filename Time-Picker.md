@@ -36,7 +36,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to override the user locale with a custom format
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
 * be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 30 for Minutes
-* set whether increments carry over or not e.g. incrementing the minute portion from 59 to 00 also moves the hour to the next value
+* set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 (deafault) for hours or just "stay there as if they have reached a maximum allowable value"
+* set whether increments carry over (default) from minutes to hours or not e.g. incrementing the minute portion from 59 to 00 also moves the hour to the next value
 * have the time automatically set to the default value when the user clears the time
 * set a time range, which would limit the user selection of the time portions so that they fit in just that range
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
