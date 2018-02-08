@@ -28,6 +28,7 @@ On following B keypresses after reaching the last item that starts with a B, the
 Dev.
 ## Keyboard Navigation
 ## Accessibility
+https://www.w3.org/TR/wai-aria-1.1/#aria-selected
 ## Limitations
 ## API
 
