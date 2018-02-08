@@ -1,0 +1,47 @@
+The `igx-grid` should support "grouping" of selected columns visualized through accordingly rendered nesting of column headers.
+
+## Overview
+Two or more `igx-grid` columns can be selected and specified as belonging to a conceptual group, which results in the rendering of an additional header above the existing ones to signify the conceptual entity.
+
+## Objectives
+
+## User Stories
+
+#### As an end user, I want to
+
+* have a clear visual indication about the created groups
+* be able to interact with groups the same way I am able to interact with columns
+* be able to create/destroy groups from existing columns which I find to be one conceptual entity
+* be able to create/destroy groups consisting from already existing groups and columns which I find to be one conceptual entity
+
+### User Interface
+![]()
+
+### Developer Stories
+
+#### As a developer, I want to
+
+* be able to put two or more columns in a group, which will result in rendering them next to one another with a common header on top of their individual ones
+* be able to nest groups into other groups as deep as I need to
+* have the grid respond appropriately when a group is created by adjusting the height of the header of ordinary columns and less-nested groups
+* include the creation and destruction of multicolumn headers a non-data operation in the operations UI
+* provide contextual operations UI for the group as a whole, as well as for each individual column or group under it
+
+### Integration scenarios
+* Showing and hiding of a group all at once should be possible through the operations UI
+* Movement and pinning(freezing) of a group altogether should be possible through the operations UI
+* The above scenarios should also be possible for the groups within other group in scenarios with deeper nesting
+* Column virtualization should treat a group under a multicolumn header as a standard column
+
+### API
+
+## ARIA support
+
+## Scenarios not covered
+
+* 
+
+## Sample Scenarios
+
+https://www.igniteui.com/grid/collapsible-column-groups
+
