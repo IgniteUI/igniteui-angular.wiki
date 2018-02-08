@@ -27,6 +27,11 @@ On following B keypresses after reaching the last item that starts with a B, the
 
 Dev.
 ## Keyboard Navigation
+
+Down Arrow: Focus next option
+Up Arrow: Focus previous option
+Enter or Space: Select focused item
+
 ## Accessibility
 https://www.w3.org/TR/wai-aria-1.1/#aria-selected
 ## Limitations
