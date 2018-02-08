@@ -14,6 +14,8 @@ Two or more `igx-grid` columns can be selected and specified as belonging to a c
 * be able to create/destroy groups from existing columns which I find to be one conceptual entity
 * be able to create/destroy groups consisting from already existing groups and columns which I find to be one conceptual entity
 
+image::https://image.ibb.co/cqvBBH/Multi_Column_Headers.png[Multi Column Headers Design]
+
 ### User Interface
 ![](https://image.ibb.co/cqvBBH/Multi_Column_Headers.png)
 
