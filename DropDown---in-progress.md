@@ -23,7 +23,7 @@ e.g. Based on the alphabetical order of items a B keypress selects the first ite
 * when opened, attempt to vertically align the currently selected menu item with the list item. The currently selected menu item is highlighted. 
 
 On following B keypresses after reaching the last item that starts with a B, the selection loops back to the first
-![](https://d2qgd7zjsyaf7z.cloudfront.net/4k/xt/9b/2z/xe/0h/bmzryk/project/assets/screen%20shot%202018-02-08%20at%2012.48.56.png?Expires=1518259796&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnFnZDd6anN5YWY3ei5jbG91ZGZyb250Lm5ldC80ay94dC85Yi8yei94ZS8waC9ibXpyeWsvKiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTUxODI1OTc5Nn19fV19&Signature=jAQOAsFvtxaUQ99zZ3s78aHkJ-Es9-RQo4zJpnY7XMXXeSk0beGrpXvtC8rRjWEAVhIod56yRCstx3Jil9BGuua8yYLwimfTdV6LSrrLqlbeAs7YFpMO0ee-UzTv14R7sQY2YhgIIZsseqQZLF5afYzbU5qvQkuu4k~80pag4icqMJ4vHDD2d6D7EytO9HsdTd2Za6NDlgLwWbUCeR4xIPMwvIXCAHycQLzbo3WK7FE0jjfiEtV5Y6Gb3ILkB4fl41ZW9UuSNPFEs8TIJvtHb9znNXrSvyMgg3rAQoBwqcaayM-ROqm8xJb1Ghb47-MhWTPKBK8YlcOtgSDGWHZdhg__&Key-Pair-Id=APKAJE7FO3GJQZIY6SPQ)
+![](https://d2qgd7zjsyaf7z.cloudfront.net/r7/k8/e6/rv/dn/pv/25r2tc/project/assets/screen%20shot%202018-02-08%20at%2012.50.41.png?Expires=1518259879&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnFnZDd6anN5YWY3ei5jbG91ZGZyb250Lm5ldC9yNy9rOC9lNi9ydi9kbi9wdi8yNXIydGMvKiIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTUxODI1OTg3OX19fV19&Signature=NjhvO~KVKYHcGJSegdUx7amw5rYcaaxcwdufUgHc-D3y~jOMlRjwzakE2Zcn8E2YCCidvXGj6yofT~xXlKgMsMqP9qOOFTsqSQixGY76KuF8Bd1GtqwetcUOvjSA04qxDAO~s1-5IBpsx8u-ByFx3OKZpgPAWAuUtKdCerha1kaS6~xRmnX-OYPnb1-EyE18YUyCfXNP3D~NvFijx-BpGbfzXRU5zSVJVHvYh8ks~wKrVYMqt~af0CffKckni0FN1DeLnFAvbi1Eeda~~74AdP0E-9EO6c-P-61Qg8~w13D8abRcYDbDRpa1uObx~4EWhzYNqNmVxNuReWgDYtx5Aw__&Key-Pair-Id=APKAJE7FO3GJQZIY6SPQ)
 
 Dev.
 ## Keyboard Navigation
@@ -44,4 +44,3 @@ The Hight of the element can be programatically set. Default : X
 
 https://material-components-web.appspot.com/select.html
 https://material.angular.io/components/select/overview
-
