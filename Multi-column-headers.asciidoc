@@ -1,4 +1,4 @@
-The `Grid` should support merging of columns, which would result in the rendering of the merged cells to suit an appropriate templated to accommodate the various fields and also will cause an according column header display. 
+The `Grid` should support "grouping" of selected columns rendered as an additional header cell appearing above the header cells for this group.
 
 ## Overview
 
