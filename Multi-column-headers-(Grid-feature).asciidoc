@@ -15,13 +15,13 @@ Two or more `igx-grid` columns can be selected and specified as belonging to a c
 * be able to create/destroy groups consisting from already existing groups and columns which I find to be one conceptual entity
 
 ### User Interface
-![]()
+![](https://image.ibb.co/d9CzWH/Screen_Shot_2018_02_08_at_4_12_30_PM.png)
 
 ### Developer Stories
 
 #### As a developer, I want to
 
-* be able to put two or more columns in a group, which will result in rendering them next to one another with a common header on top of their individual ones
+* be able to put two or more columns in a group, which will result in rendering them next to one another with a common header above their individual ones
 * be able to nest groups into other groups as deep as I need to
 * have the grid respond appropriately when a group is created by adjusting the height of the header of ordinary columns and less-nested groups
 * include the creation and destruction of multicolumn headers a non-data operation in the operations UI
