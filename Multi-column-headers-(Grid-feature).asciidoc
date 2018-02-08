@@ -17,6 +17,8 @@ Two or more `igx-grid` columns can be selected and specified as belonging to a c
 ### User Interface
 ![](https://image.ibb.co/hgxYrH/Multi_Column_Headers.png)
 
+image::https://image.ibb.co/hgxYrH/Multi_Column_Headers.png[Image]
+
 ### Developer Stories
 
 #### As a developer, I want to
