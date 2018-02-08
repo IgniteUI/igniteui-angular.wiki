@@ -29,7 +29,9 @@ Dev.
 ## Keyboard Navigation
 
 Down Arrow: Focus next option
+
 Up Arrow: Focus previous option
+
 Enter or Space: Select focused item
 
 ## Accessibility
