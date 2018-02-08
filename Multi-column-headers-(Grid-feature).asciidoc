@@ -15,7 +15,7 @@ Two or more `igx-grid` columns can be selected and specified as belonging to a c
 * be able to create/destroy groups consisting from already existing groups and columns which I find to be one conceptual entity
 
 ### User Interface
-![](https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/68dd54ca-60cf-4ef7-898b-26d7cbe48ec7/10-dithering-opt.jpg)
+![](https://image.ibb.co/cqvBBH/Multi_Column_Headers.png)
 
 ### Developer Stories
 
