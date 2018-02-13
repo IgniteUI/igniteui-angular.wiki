@@ -9,6 +9,7 @@ The progress bar aims at expanding the Ignite UI JS Blocks control set. It is pr
 ### Developer
 
 As a citizen developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
+
 As a citizen developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application. 
 
 ```html
@@ -17,13 +18,13 @@ As a citizen developer I want to be able to implement different linear progress 
 ```
 
 ### End user
-As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage, so that I can know how much of the task/action was done. 
+As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage or any other indication, so that I can know how much of the task/action was done. 
 As an end user, I want to have linear progress bars with different styles, so that it matches the overall look and feel of the application 
 
 ##Acceptance criteria 
 1. Have linear progressive bar that shows only increasing action. 
 2. The progress bar must have a type (Default, Warning, Danger, Info, Success) changing its background color. 
-3. The progress bar must indicate the current state as percentage. 
+3. The progress bar must indicate the current state as percentage and display it as such or any other way. 
 4. The progress should have transition animation. 
 5. The linear progress bar should support different styling – stripped and solid color. 
 6. Value and max must be configurable through the API. 
