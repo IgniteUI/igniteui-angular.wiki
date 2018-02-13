@@ -87,9 +87,15 @@ https://indigodesigned.com/share/run/qyx5xvdejr26#f=screen1
 
 ### Dev Stories
 
-As I developer I want to enable the user to filter one or multiple data container.
+As I developer I want to enable the user to filter one or multiple data containers.
 
 As I developer I want to be able to programatically set filtering conditions.
+
+As a developer I want to have a default filtering condition set by corresponding types.
+
+e.g. the first condition for number = Equals / string = Contains etc.
+
+As a developer I want to be able to set filtering condition applied by default.
 
 _How the filtering know the type of data that it is applied to, and what if there are multiple types of a data, like if you apply the filtering to an entire grid._
 
