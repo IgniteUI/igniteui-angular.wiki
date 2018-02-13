@@ -1,6 +1,6 @@
 ## Overview
 
-Many modern applications require displaying big data in a way that is performant and seamless to the end user. For such scenarios, it is imperative to have a virtual rendering mechanism in place that allows the user to scroll through a large set of data smoothly with optimal performance.
+Many modern applications require displaying big data with high performance in a way that is seamless to the end user. For such scenarios, it is imperative to have a virtual rendering mechanism in place that allows the user to scroll through a large set of data smoothly with optimal performance.
 
 The idea is to provide smooth rendering and scrolling experience by reducing the number of DOM objects in-memory.
 
@@ -26,11 +26,11 @@ As an end user, I want:
 ## API
 ### Options
 Properties:
-* `igxVirtForOf `- the data to be virtualized (Type: `any[]`)
-* `igxVirtForScrolling` - specify the virtualization direction - `"horizontal"` or `"vertical"` it can be (Type: `string`)
-* `igxVirtForUseForScroll `- specify the container where the helper scrollbars will  be contained, it is useful when nesting the directive  (Type: `any`)
-* `igxVirtForContainerSize` - specifies the container size (Type: `any`)
-* `igxVirtForItemSize` - specifies the item size, when the virtualization is vertical it is used as height (Type: `any`)
+* `igxForOf `- the data to be virtualized (Type: `any[]`)
+* `igxForScrollOrientation` - specify the virtualization direction - `"horizontal"` or `"vertical"` it can be (Type: `string`)
+* `igxForScrollContainer `- specify the container where the helper scrollbars will  be contained, it is useful when nesting the directive  (Type: `any`)
+* `igxForContainerSize` - specifies the container size (Type: `any`)
+* `igxForItemSize` - specifies the item size, when the virtualization is vertical it is used as height (Type: `any`)
 
 Methods:
 * `scrollPrev`- loads the previous virtual page
