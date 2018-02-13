@@ -14,7 +14,7 @@ As an user I want to choose the filtering condition :
 ###  String
  * Starts With
  * Ends With
- * Contains
+ * Contains (default)
  * Does Not Contain
  * Equals to
  * Does Not Equal to
@@ -24,12 +24,14 @@ As an user I want to choose the filtering condition :
  * Is not null
 
 ###  Number
+ * Contains
+ * Does Not Contain
  * GreaterThan
  * LessThan
  * GreaterThanOrEqualTo
  * LessThanOrEqualTo
  * Between	
- * Equals to
+ * Equals to (default)
  * Does not equals to
  * Is empty
  * Is not empty
