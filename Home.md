@@ -35,3 +35,4 @@
 * [Time Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Time-Picker)
 * [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [DropDown](https://github.com/IgniteUI/igniteui-angular/wiki/Dropdown)
+* [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
