@@ -39,6 +39,9 @@ Following the https://material.io/guidelines/components/buttons.html#buttons-dro
     * close
 * Inputs
     * collapsed
+    * id
+    * closeOnOutsideClick
+    * IgxToggleAction(target)
 
 
 
