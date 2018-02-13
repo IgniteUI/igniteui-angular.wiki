@@ -18,10 +18,12 @@ As a citizen developer I want to be able to implement different linear progress 
 ```
 
 ### End user
+
 As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage or any other indication, so that I can know how much of the task/action was done. 
 As an end user, I want to have linear progress bars with different styles, so that it matches the overall look and feel of the application 
 
-##Acceptance criteria 
+## Acceptance criteria 
+
 1. Have linear progressive bar that shows only increasing action. 
 2. The progress bar must have a type (Default, Warning, Danger, Info, Success) changing its background color. 
 3. The progress bar must indicate the current state as percentage and display it as such or any other way. 
