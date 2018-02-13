@@ -24,7 +24,7 @@ On following B keypresses after reaching the last item that starts with a B, the
 
 * when opened, attempt to vertically align the currently selected menu item with the list item. The currently selected menu item is highlighted. Positions:
 
-
+/Users/sbozalieva/Desktop/Screen Shot 2018-02-08 at 12.48.15.png
 
 Dev.
 ## Keyboard Navigation
