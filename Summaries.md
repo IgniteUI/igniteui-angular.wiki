@@ -1,8 +1,19 @@
+
+
+
 As a developer, I want to:
 
 -	implement total summaries;
 -	apply a function on all values in a column, row, cell, entire grid;
--	apply custom function or use preset of functions for a summary;
+-	apply preset functions depending on the type of data in a column:
+
+Numeric - min, max, average, sum, count
+String - most common, less common, count 
+Date - latest, oldest, count
+
+count - counts all that are Not empty
+
+-	apply custom functions;
 
 **-	display the results ;**
 
@@ -45,3 +56,5 @@ Count - not empty
 -	that editing a cell will automatically update the total summaries;
 -	that hiding a column will hide its total summaries as well;
 -	NOT sorting to change my summaries values or position;
+
+https://www.igniteui.com/help/iggrid-enabling--column-summaries
