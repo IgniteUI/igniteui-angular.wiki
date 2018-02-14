@@ -1,21 +1,20 @@
-
-
-
 As a developer, I want to:
 
 -	implement total summaries;
--	apply a function on all values in a column, row, cell, entire grid;
+-	apply a function on all values in a column;
 -	apply preset functions depending on the type of data in a column:
 
 Numeric - min, max, average, sum, count
-String - most common, less common, count 
-Date - latest, oldest, count
+String - min occurrence, max occurrence, count 
+Date - latest, earliest, count
 
 count - counts all that are Not empty
 
--	apply custom functions;
 
 **-	display the results ;**
+
+v3
+-	apply custom functions;
 
 UI and Behaviour.
 -	display an icon that indicates column summary in each column header;
