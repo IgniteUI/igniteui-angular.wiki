@@ -47,4 +47,6 @@
 
 **[Button Group Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/Button-Group-Specification)**
 
-**[DropDown Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/DropDown---IN-PROGRESS-progress)**
+**[DropDown Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/DropDown)**
+
+**[DropDown Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries)
