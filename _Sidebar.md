@@ -49,4 +49,4 @@
 
 **[DropDown Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/DropDown)**
 
-**[Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries)
+**[Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries)**
