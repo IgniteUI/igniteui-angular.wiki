@@ -1,4 +1,4 @@
-## Welcome to the Ignite UI JS Blocks wiki!
+## Welcome to the Ignite UI for Angular wiki!
 
 ### You will find guidance and documentation here!
 
