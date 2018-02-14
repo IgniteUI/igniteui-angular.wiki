@@ -1,33 +1,40 @@
 As a developer, I want to:
 
--	implement total summaries;
--	apply a function on all values in a column;
--	apply preset functions depending on the type of data in a column:
+* implement summaries per column;
+* apply a function on all values in a column;
+* apply preset functions depending on the type of data in a column:
 
-Numeric - min, max, average, sum, count
-String - min occurrence, max occurrence, count 
-Date - latest, earliest, count
+  * `numeric`: min, max, average, sum, count
 
-count - counts all that are Not empty
+  * `string`: min occurrence, max occurrence, count 
 
+  * `date`: latest, earliest, count
 
-**-	display the results ;**
+/count - counts all cells that are Not empty/
 
-v3
--	apply custom functions;
+-	display the results
 
 UI and Behaviour.
--	display an icon that indicates column summary in each column header;
--	display the total summaries in a footer, to visually define it as a different part of the grid and positioned right above the pager;
--	display the different types of summaries on different rows in the footer or keep them on one row if there is one summary toggled on per column;
--	implement different types of summary options per each column;
--	Have defaults set per type of column
--	toggle on and off specific, single column, row or total summaries in a grid;
--	be able to add label to summaries that are not available or switched on;
--	be able to choose if I want to update the summaries based on filtered input and change the label accordingly;
+-	display an icon in the column header of columns that have summaries available;
+- provide multiple selection of predefined summary options in an `OperationUI`
+-	display the results of the summaries in a summary container positioned in the bottom-fixed of the grid. To visually define it as a different part of the grid and positioned right above the pager;
+
+-	implement different types of summary options per each column depending on the type of the data;
+-	have defaults set per type of data. And to be able to remove or add other defaults.
+
 -	can expect that if the column is movable the summaries will move accordingly;
 -	can expect that if the column is sorted the summaries will not change;
--	can expect that if a column is edited or deleted the summary will update accordingly;
+-	can expect that if a column/cell in a column is edited or deleted the summary will update accordingly;
+v3
+-support ingroupsummaries
+
+-implement custom functions
+
+-be able to choose if I want to update the summaries based on filtered input and change the label accordingly;
+
+-in the footer or keep them on one row if there is one summary toggled on per column;
+
+-toggle on and off specific, single column, row or total summaries in a grid;
 
 As an end user, I expect
 
