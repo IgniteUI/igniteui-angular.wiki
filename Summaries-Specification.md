@@ -28,16 +28,16 @@ Summaries allow you to display data summaries within its container.
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly
 * that sorting will not to change my summaries values
 
-TBA
-* the summary of the column to be re-calculated on applied filter
-* in case of filtered summary, the label to change (filtered summary) and to update the rest of the column 
-
 
 ## UI and Behaviour
 
-* display an icon in the column header of columns that have summaries available;
+* display an icon in the column header of columns that have summaries available
 * provide multiple selection of predefined summary options in an `OperationUI`
-
+* summaries's results are aligned as the data in the corresponding columns (left, right, centered).
+* each summary has a summary label(min/max etc)
+* all similar summaries are positioned in one row, e.g. min first row, max second row.
+* all summaries labels are left aligned.
+* the order of summary labels is corresponding to the order of the summaries in the switch on/off menu in the header.
 
 ### TBA
 
