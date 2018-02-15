@@ -39,7 +39,7 @@ Summaries allow you to display data summaries within its container.
 * all summaries labels are left aligned.
 * the order of summary labels is corresponding to the order of the summaries in the switch on/off menu in the header.
 
-![](https://infragisticsinc297.sharepoint.com/:i:/g/Groups/ProdDev/EUy5oOJkebNHkX0DusZINCABQRUWK9rlcl6lNUA9eEwIjw?e=kfmRip)
+![](https://github.com/IgniteUI/igniteui-angular/blob/97c27df931e47392c97e60294024129a76bc759f/5.png?raw=true)
 
 ### TBA
 
