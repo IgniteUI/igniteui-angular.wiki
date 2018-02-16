@@ -6,7 +6,7 @@ Summaries allow you to display data summaries within its container.
 * have automatically **preset defaults**, depending on the type of data in the column. And to be able to modify/edit/delete them:
 
   * `numeric`: min, max, average, sum, count
-  * `string`: min occurrence, max occurrence, count 
+  * `string`: count 
   * `date`: latest, earliest, count
 
 (count - counts all cells that are Not empty)
@@ -42,7 +42,7 @@ Summaries allow you to display data summaries within its container.
 ![](https://github.com/IgniteUI/igniteui-angular/blob/97c27df931e47392c97e60294024129a76bc759f/5.png?raw=true)
 
 ### TBA
-
+* support min occurrence/max occurrence for string  
 * support inGroups summaries
 * implement filtered summaries
 * change the position of the summary results (top, topfixed, bottom)
