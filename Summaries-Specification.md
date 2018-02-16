@@ -11,7 +11,6 @@ Summaries allow you to display data summaries within its container.
 
 (count - counts all cells that are Not empty)
 
- _provide UI for the user to toggle on and off **total summaries in a grid**_
   * provide UI to enable the user to **switch on and off summaries** per column per summary function.
   * display the **summary results** in a container. If the summaries are not switched on by default, the container is hidden. The container shows when summaries are switched on.
   * **position** the summary results in a container that is bottom fixed above the pager and below/above? the horizontal scroll.
