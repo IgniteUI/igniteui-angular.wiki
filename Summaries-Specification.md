@@ -51,6 +51,7 @@ https://indigodesigned.com/share/run/17zyd09zavb2#f=5
 
 ### Limitations
 ### Accessibility
+Support Keyboard 
 ### ARIA
 ### API
 
