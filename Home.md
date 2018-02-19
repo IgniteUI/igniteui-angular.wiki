@@ -36,3 +36,4 @@
 * [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [DropDown](https://github.com/IgniteUI/igniteui-angular/wiki/Dropdown-Specification)
 * [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
+* [Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
