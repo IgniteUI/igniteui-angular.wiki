@@ -33,5 +33,5 @@ Properties:
 * `igxForItemSize` - specifies the item size, when the virtualization is vertical it is used as height (Type: `any`)
 
 Methods:
-* `scrollPrev`- loads the previous virtual page
-* `scrollNext`-loads the next virtual page
+* `scrollPrevItem`- loads the previous virtual page
+* `scrollNextItem`-loads the next virtual page
