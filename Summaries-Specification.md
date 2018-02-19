@@ -39,6 +39,7 @@ Summaries allow you to display data summaries within its container.
 * the order of summary labels is corresponding to the order of the summaries in the switch on/off menu in the header.
 
 ![](https://github.com/IgniteUI/igniteui-angular/blob/97c27df931e47392c97e60294024129a76bc759f/5.png?raw=true)
+https://indigodesigned.com/share/run/17zyd09zavb2#f=5
 
 ### TBA
 * support min occurrence/max occurrence for string  
