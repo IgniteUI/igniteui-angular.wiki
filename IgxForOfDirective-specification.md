@@ -24,14 +24,39 @@ As an end user, I want:
 * to be able to scroll on touch devices any component that uses igx-virtual-directive, so that I can would be able to see all of the rows.
 
 ## API
-### Options
-Properties:
-* `igxForOf `- the data to be virtualized (Type: `any[]`)
-* `igxForScrollOrientation` - specify the virtualization direction - `"horizontal"` or `"vertical"` it can be (Type: `string`)
-* `igxForScrollContainer `- specify the container where the helper scrollbars will  be contained, it is useful when nesting the directive  (Type: `any`)
-* `igxForContainerSize` - specifies the container size (Type: `any`)
-* `igxForItemSize` - specifies the item size, when the virtualization is vertical it is used as height (Type: `any`)
 
-Methods:
-* `scrollPrevItem`- loads the previous virtual page
-* `scrollNextItem`-loads the next virtual page
+### Inputs
+
+| Name | Type | Description |
+| :--- |:--- | :--- |
+| igxForItemSize         | string          | The px-affixed size of the item along the axis of scrolling                                                                |
+| igxForScrollContainer  | string          | Only the strings `vertical` and `horizontal` are valid and specify the scroll orientation                                  |
+| igxForContainerSize    | string          | The px-affixed size of the container along the axis of scrolling                                                           |
+| igxForScrollContainer  | IgxForOf | Optionally pass the parent `igxForOf` instance to create a virtual template scrolling both horizontally and vertically     |
+
+### Outputs
+
+| Name | Description |
+| :--- | :--- |
+| *Event emitters* | *Notify for a change* |
+| OnChunkLoad  | Used on chunk loaded. Emits after a new chunk has been loaded.  |
+| OnChunkPreload  | Used on chunk loading to emit the current state information - startIndex, endIndex, totalCount. Can be used for implementing remote load on demand for the igxFor data. |
+
+### Accessors
+
+List of public accessors that the developers may use to get information from the `igxFor`:
+| Name | Type | Description |
+| :--- |:--- | :--- |
+| id | string | Unique identifier of the directive |
+| state | IgxForState | The current state of the directive it contains `startIndex` and `chunkSize` |
+| totalItemCount | number | The total count of the virtual data items, when using remote service |
+
+<div class="divider--half"></div>
+
+### Methods
+
+| Signature       | Description                     |
+| :-------------- | :------------------------------ |
+| scrollNext()  | Scrolls by one item into the  appropriate  next direction |
+| scrollPrev()  | Scrolls by one item into the  appropriate  previous direction|
+| scrollTo(index)  | Scrolls to the specified index |
