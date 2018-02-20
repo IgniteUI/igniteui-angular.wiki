@@ -3,29 +3,35 @@
 ### Contents
 Revision History
 
-1. Overview
-	-	Objectives 
-2. User Stories
+1. [Overview](#overview)
+	-	Objectives
+2. [User Stories](#user-stories)
 	-	Acceptance criteria
-3. Functionality
-3.1. End User Experience
-3.2. Developer Experience
-3.3. Globalization/Localization
-3.4. User Interface
-3.5. Navigation
-3.6. API
+3. [Functionality](#functionality)
+
+    3.1. End User Experience
+
+    3.2. Developer Experience
+
+    3.3. Globalization/Localization
+
+    3.4. User Interface
+
+    3.5. Navigation
+
+    3.6. API
 	-	Options
 	-	Methods
 	-	Events 
-4. ARIA support
-5. Assumptions and Limitations
-6. References
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
 
 
-----------
+
 
 ## Revision History
-## 1. Overview
+## <a name='overview'>1. Overview</a>
 > **Fill in if applicable**
  
 | Version | User |	Date | Notes |  
@@ -35,7 +41,7 @@ Revision History
 ### Objectives
 > **Define the high-level goals**
 
-## 2. User Stories 
+## <a name='user-stories'>2. User Stories</a>
 
 
 > **Elaborate more on the multi-facetted use cases**
@@ -60,14 +66,17 @@ End user:
 3.
 ...
 
-## 3. Functionality
+## <a name='functionality'>3. Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 
 3.1. End User Experience 
+
 3.2. Developer Experience 
+
 3.3. Globalization/Localization 
+
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
 3.4. User Interface
@@ -75,6 +84,7 @@ End user:
 > **Include a diagram linking the elements with the visual representation of the feature**
 
 3.5. Navigation
+
 3.6. API
 
 ### Options
@@ -94,14 +104,14 @@ End user:
 |--|--|--|--|
 |  |  |  |  |
 
-## 4. ARIA Support
+## <a name='aria-support'>4. ARIA Support</a>
 
 > **Specify only if applicable**
 
-## 5. Assumptions and Limitations 
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 |Assumption or Limitation|Notes|
 |--|--|
 |  |  |
 
-## 6. References
+## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics*
