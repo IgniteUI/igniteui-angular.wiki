@@ -1,33 +1,13 @@
 # {Feature name} Specification 
 
 ### Contents
-Revision History
 
 1. [Overview](#overview)
-	-	Objectives
 2. [User Stories](#user-stories)
-	-	Acceptance criteria
 3. [Functionality](#functionality)
-
-    3.1. End User Experience
-
-    3.2. Developer Experience
-
-    3.3. Globalization/Localization
-
-    3.4. User Interface
-
-    3.5. Navigation
-
-    3.6. API
-	-	Options
-	-	Methods
-	-	Events 
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
-
-
 
 
 ## Revision History
