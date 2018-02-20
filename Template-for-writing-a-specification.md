@@ -94,4 +94,4 @@ End user:
 |  |  |
 
 ## <a name='references'>6. References</a>
-> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics*
+> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
