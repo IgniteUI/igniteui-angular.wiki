@@ -4,6 +4,7 @@
 
 * [Coding Guidelines](/IgniteUI/igniteui-angular/wiki/Coding-guidelines-for-Ignite-UI-for-Angular)
 * [General Naming Guidelines](/IgniteUI/igniteui-angular/wiki/General-Naming-Guidelines-for-Ignite-UI-for-Angular)
+* [Template for writing a specification](/IgniteUI/igniteui-angular/wiki/Template-for-writing-a-specification)
 
 ### Components' Specifications
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
