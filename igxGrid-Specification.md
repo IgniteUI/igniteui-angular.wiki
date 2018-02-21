@@ -211,3 +211,69 @@ Description for all functionalities.
 
  - **Export to excel** - grid should provide the ability data to be exported into a Microsoft Excel document.
  
+ ## 3.2 End User Experience 
+
+The grid component must be responsive and have two display modes – list-like and grid-like layout. 
+
+The grid layout will: 
+
+ - have vertical and horizontal scroll if more rows/columns are available than could fit in the screen estate. 
+
+ - have hidden columns that by default are all columns that could not fit in the screen width (left most columns are visible by default). The user can select from a multi select drop down which columns to become visible. The developer could assign columns priority index, override the default logic and define the columns that must remain unhidden on small screen devices. 
+
+The list layout will: 
+
+ - transform the grid layout to a list when the width goes below listDisplayWidth. The following responsive vertical rendering logic is applied: 
+
+![grid-like-image](https://github.com/zdrawku/igniteui-angular/blob/md-images/demos/images/grid/grid-like.PNG)
+
+List-like layout:
+
+![list-like-image](https://github.com/zdrawku/igniteui-angular/blob/md-images/demos/images/grid/list-like.PNG)
+
+
+
+The header row (if header exists) becomes the left most column with repeating values. All other rows transpose into a column where the first cell for a gird row is snapped to the last cell of the previous grid row. 
+
+ - The list layout is only vertically scrollable. Column sorting must be disabled. Filtering is only available for the header columns. 
+
+ - If the combined cell content length exceeds the screen width, text is wrapped automatically. 
+
+## 3.2. Developer Experience 
+
+## 3.3. Globalization/Localization 
+
+The grid must support localization for different cultures/languages, though additional languages on top of English are out of scope.
+
+## 3.4. User Interface
+
+Sample grid layout
+
+![grid-layout-image](https://github.com/zdrawku/igniteui-angular/blob/md-images/demos/images/grid/grid-layout.PNG)
+
+## 3.5. Navigation
+
+The grid is scrollable on both axes using the igx-scroll functionalities. It supports keyboard, mouse and touch navigation. 
+
+
+Keyboard navigation: 
+
+ - **Arrow Keys** to navigate over the cells  
+
+ - **Page Up** scroll to top
+
+ - **Page Down** scroll to bottom
+
+ - **Tab** move the selection to next cell or next row if the last cell is reached
+
+ - **Shift + tab** move the selection to previous cell or previous row if the last cell is reached
+
+ - **Ctrl + left arrow key** move the selection to last row cell
+
+ - **Ctrl + Right arrow key** move the selection to first row cell
+
+ - **Enter** and **F2** to enter edit mode
+
+ - **Esc** to exit edit mode
+
+
