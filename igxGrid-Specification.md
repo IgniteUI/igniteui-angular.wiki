@@ -21,6 +21,8 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 
  - Row and Cell Selection
 
+ - Cell Merging
+
  - Collapsible column groups
 
  - Column hiding
@@ -150,5 +152,60 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 > Story 27: As an end user I expect, that hiding a column will hide its total summaries as well. 
 
 
+### Acceptance criteria
+The grid has the following achieved objectives:
 
+ - Sorting
 
+ - Filtering
+
+ - Editing
+
+ - Paging
+
+ - Virtualization - Row and column
+
+ - Templates
+
+ - Row and Cell Selection
+
+ - Column pinning
+
+ - Data-binding
+
+## 3. Functionality
+
+ - Sorting – the grid sorting must be configurable per column, alphabetically and in ascending/descending order. Clicking on the header of a sorted column, reverses the sorting order. 
+
+ - Filtering - filter on column level based on repeating cell values must be supported by the grid. For the initial version of the component, when the end-user clicks on the filter icon in the column header, he/she will see a container with dropdown and input element, and to be able to select [filtering condition](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) from the dropdown. The input element will be used to contain the filtering condition value. Action buttons will be provided - `Reset` and `Filter`. [Operations UI Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Operations-UI).
+
+ - Editing – cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. 
+
+ - Paging - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available.
+
+ - Virtualization – the grid must support row and column virtualization that will improve large data sets performance. [IgxForOfDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification).
+
+ - Grouping -
+
+ - Multi-column headers
+
+ - Templates – the grid cells must support template insertion to allow rich web content in the grid. 
+
+ - Selection – single row and multi-row selection must be supported by the grid. Selection type is set through an option and returns row id index or row data. 
+
+ - Cell merging – cell merging is a visual enhancement to the grid like in the igGrid. When enabled, rows with identical values in a column will merge for better readability. If the user rearranges the row sequence, the cells unmerge. 
+
+ - Collapsible column groups
+
+ - Column hiding – the grid should have the option for the user to select which columns are visible. In mobile view on small devices, only columns that fully fit in the screen estate and one that partially fits will be automatically selected in the column hiding menu. Should the user want to see additional columns, he/she must navigate to the column hiding menu and select/deselect columns. 
+
+ - Column Pinning – grid’s most-left columns and top rows must be lockable and remain at fixed position during scrolling. The setting which columns/rows are locked (i.e. Column pinning) must be exposed though an API property. Locked columns/rows could NOT be hidden or deleted. 
+
+ - Column moving – the column moving will be handled by a separate directive that will change column indices. 
+
+ - Column summary
+
+ - Data Binding – any type of services could be used for data binding. The Grid will focus on presenting data and delegate data access to a service.
+
+ - Export to excel
+ 
