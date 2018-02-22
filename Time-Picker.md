@@ -22,7 +22,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to type in another value for a time portion with the keyboard e.g. I can type in 16 to update the minutes which will not change the dropdown values
 
 ### User Interface
-![](https://image.ibb.co/kaT6ac/Angular_Time_Picker.png)
+![](https://image.ibb.co/iNdZoH/Time_Picker.png)
 
 ### Developer Stories
 
