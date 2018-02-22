@@ -289,9 +289,9 @@ Keyboard navigation:
 
 ## 3.6. API
 
-### Options
-
 > IgxGridCellComponent
+
+### Options
 
 |Name|Description|Type|
 |----|--|--|
@@ -300,7 +300,20 @@ Keyboard navigation:
 | cellTemplate | Use Angular template syntax to manage the content of the cell | TemplateRef<any> |
 | value | Used to set a new value on updating | any |
 
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 > IgxColumnComponent
+
+### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -321,7 +334,20 @@ Keyboard navigation:
 | sortingIgnoreCase |  | bool |
 | dataType |  | DataType |
 
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 > IgxGridComponent
+
+### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -340,7 +366,20 @@ Keyboard navigation:
 | oddRowCSS |  | string - default value is empty string |
 | rowHeight |  | number - default value '50' |
 
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 > IgxGridRowComponent
+
+### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -352,12 +391,36 @@ Keyboard navigation:
 | tabindex |  | number - default value is '0' |
 | focused |  | bool |
 
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
 > IgxGridHeaderComponent
+
+### Options
 
 |Name|Description|Type|
 |--|--|--|
 | column |  | IgxColumnComponent |
 | gridID |  | string |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
 
 > IgxGridFilterComponent
 
@@ -378,6 +441,8 @@ Keyboard navigation:
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+
 ## <a name='aria-support'>4. ARIA Support</a>
 
 > **Specify only if applicable**
