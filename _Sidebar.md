@@ -50,3 +50,5 @@
 **[DropDown Specification](https://github.com/IgniteUI/igniteui-js-blocks/wiki/DropDown-Specification)**
 
 **[Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)**
+
+**[Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)**
