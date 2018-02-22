@@ -39,4 +39,7 @@
 * [DropDown](https://github.com/IgniteUI/igniteui-angular/wiki/Dropdown-Specification)
 * [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
 * [Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
+
+### Directives' Specifications
+* [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
 * [Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)
