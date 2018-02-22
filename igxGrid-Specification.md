@@ -295,16 +295,16 @@ Keyboard navigation:
 #### Inputs
 
 |Name|Type|Description|
-|----|--|--|
-| column | IgxColumnComponent  | |
-| row | any  | |
+|:---|:--|:--|
+| column | IgxColumnComponent  | ? |
+| row | any  | ? |
 | cellTemplate | TemplateRef<any> | Use Angular template syntax to manage the content of the cell |
 | value | Used to set a new value on updating | any |
 
 #### Methods
 
 |Name|Description|
-|--|--|
+|:---|:--|
 | selected | Get/set if cell is selected |
 | focused | Get/set if cell is focused |
 | width | Get cell width |
@@ -324,7 +324,7 @@ Keyboard navigation:
 #### HostListener
 
 |Name|Description|
-|--|--|
+|:---|:--|
 | dblclick | Double click event |
 | focus | On focus event |
 | blur | On blur event |
@@ -340,31 +340,30 @@ Keyboard navigation:
 
 ### IgxColumnComponent
 
-#### Options
+#### Inputs
 
 |Name|Description|Type|
-|--|--|--|
-| field |  | string |
-| header |  | string |
-| sortable |  | bool |
-| editable |  | bool |
-| filterable |  | bool |
-| hidden |  | bool |
-| movable | | bool |
-| width | | string |
-| headerClasses | | string |
-| cellClasses | | string |
-| index | | number |
-| formatter |  | any |
-| filteringCondition |  | STRING_FILTERS enumeration |
-| filteringIgnoreCase |  | bool |
-| sortingIgnoreCase |  | bool |
-| dataType |  | DataType |
+|:---|:--|:--|
+| field | Data source field name | string |
+| header | Header text value | string |
+| sortable | Enables the sorting feature of the column | bool |
+| editable | Enables the editing feature of the column | bool |
+| filterable | Enables the filtering feature of the column | bool |
+| hidden | Enables the hiding feature of the column | bool |
+| width | Set column width | string |
+| headerClasses | Add styles to the header | string |
+| cellClasses | Add styles to the cell | string |
+| index | Set column index - order | number |
+| formatter | ? | any |
+| filteringCondition | Set filtering condition - `contains`, `startsWith`, `endsWith`, `doesNotContain`, `equals`, `doesNotEqual`, `null`, `notNull`, `empty`, `notEmpty` | STRING_FILTERS enumeration |
+| filteringIgnoreCase | Capital and lower-case letters distinguishing for filtering value | bool |
+| sortingIgnoreCase | Capital and lower-case letters distinguishing for sorting value | bool |
+| dataType | Set type of the column - `string`, `number`, `boolean`, `date` | DataType enumeration |
 
 #### Methods
 
 |Name|Description|Return type|Parameters|
-|--|--|--|--|
+|:---|:--|:--|:--|
 |  |  |  |  |
 
 #### Events
