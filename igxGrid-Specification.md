@@ -416,28 +416,25 @@ Keyboard navigation:
 
 ### IgxGridRowComponent
 
-#### Options
+#### Inputs
 
 |Name|Description|Type|
 |--|--|--|
-| rowData |  | any[] |
-| index |  | number |
-| gridID |  | string |
-| virtDirRow |  | IgxForOfDirective<any> |
-| cells |  | QueryList<IgxGridCellComponent> |
-| tabindex |  | number - default value is '0' |
-| focused |  | bool |
+| rowData | ? | any[] |
+| index | ? | number |
+| gridID | ? | string |
+| virtDirRow | ? | IgxForOfDirective<any> |
+| cells | ? | QueryList<IgxGridCellComponent> |
+| tabindex | ? | number - default value is '0' |
 
 #### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|--|
+| focused | Get/set row focus |
+| columns | Get all visible grid columns |
+| grid | Get Grid reference|
+| nativeElement | Get html element `nativeElement` reference | 
 
 ### IgxGridHeaderComponent
 
@@ -445,19 +442,14 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| column |  | IgxColumnComponent |
-| gridID |  | string |
+| column | ? | IgxColumnComponent |
+| gridID | ? | string |
 
 #### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|
+| width  | Get header width  |
 
 ### IgxGridFilterComponent
 
@@ -465,13 +457,15 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| column |  | IgxColumnComponent |
+| column | ? | IgxColumnComponent |
 
 #### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|
+|  |  |
+|  |  |
+|  |  |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
