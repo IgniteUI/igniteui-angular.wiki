@@ -316,55 +316,46 @@ Keyboard navigation:
 | cellClasses | | |
 | index | | |
 | formatter |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
+| filteringCondition |  |  |
+| filteringIgnoreCase |  |  |
+| sortingIgnoreCase |  |  |
+| dataType |  |  |
 
 > IgxGridComponent
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+|Name|Description|Type|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 > IgxGridRowComponent
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+|Name|Description|Type|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 > IgxGridHeaderComponent
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+|Name|Description|Type|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 > IgxGridFilterComponent
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+|Name|Description|Type|
+|--|--|--|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
 
 ### Methods
 
