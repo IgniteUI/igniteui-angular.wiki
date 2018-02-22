@@ -18,7 +18,7 @@
 
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+
 
 ## <a name='overview'>1. Overview</a>
 Grid's default styling follows Google's material design guidelines. Current grid version does not have hierarchical and tree grid features.
@@ -466,17 +466,26 @@ Keyboard navigation:
 | value | Get/set filtering value |
 | dataType | Get column data type  |
 | conditions | Get `DataType` conditions, `string`, `number`, `boolean`, `date` |
+| filter | Filter data |
+| isActive | Check if filter condition is active, receive one parameter |
+| clearFiltering | Clears value filter and filtering condition |
 
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-> **Specify only if applicable**
+WAI-ARIA Support
+In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The Grid has been designed so that it follows these guidelines.
+
+The list below provides details about what changes have been made to the Grid to support WAI-ARIA. Please note that no special settings are needed to leverage these changes, as they are all enabled by default.
+
+- `tabindex` attribute allows access to the elements through the use of TAB and SHIFT + TAB keys.
+- The Grid is decorated with a grid `role`.
+- `aria-selected` attributes indicates when the selection feature is enabled. 
+- `aria-describedby` set attributes with a value set to the id of the corresponding grid and column field that belongs to.
+format `gridID_columnField`.
+- `aria-readonly` attribute is used when certain cells are not editable.
+- each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
-
-## <a name='references'>6. References</a>
-> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
+- || -
 
