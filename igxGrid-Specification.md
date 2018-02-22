@@ -5,7 +5,12 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
- - [Api](#api)
+[3.1. End User Experience](#end-user-experience)
+[3.2. Globalization/Localization](#globalization-localization)
+[3.3. User Interface](#user-interface)
+[3.4. Navigation](#navigation)
+[3.5. API](#api)
+
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
@@ -223,7 +228,7 @@ Description for all functionalities.
 
  - **Export to excel** - grid should provide the ability data to be exported into a Microsoft Excel document.
  
- ## 3.2 End User Experience 
+ ## <a name='end-user-experience'>3.1 End User Experience</a>  
 
 The grid component must be responsive and have two display modes – list-like and grid-like layout. 
 
@@ -251,19 +256,18 @@ The header row (if header exists) becomes the left most column with repeating va
 
  - If the combined cell content length exceeds the screen width, text is wrapped automatically. 
 
-## 3.2. Developer Experience 
 
-## 3.3. Globalization/Localization 
+## <a name='globalization-localization'>3.2. Globalization/Localization</a> 
 
 The grid must support localization for different cultures/languages, though additional languages on top of English are out of scope.
 
-## 3.4. User Interface
+## <a name='user-interface'>3.3. User Interface</a>
 
 Sample grid layout
 
 ![grid-layout-image](https://github.com/zdrawku/igniteui-angular/blob/md-images/demos/images/grid/grid-layout.PNG)
 
-## 3.5. Navigation
+## <a name='navigation'>3.4. Navigation</a>
 
 The grid is scrollable on both axes using the igx-scroll functionalities. It supports keyboard, mouse and touch navigation. 
 
@@ -288,7 +292,7 @@ Keyboard navigation:
 
  - **Esc** to exit edit mode
 
-## <a name='api'>3.6. API</a>
+## <a name='api'>3.5. API</a>
 
 ### IgxGridCellComponent
 
