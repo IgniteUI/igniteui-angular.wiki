@@ -5,6 +5,7 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
+ - [Api](#api)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
@@ -287,11 +288,11 @@ Keyboard navigation:
 
  - **Esc** to exit edit mode
 
-## 3.6. API
+## <a name='api'>3.6. API</a>
 
-> IgxGridCellComponent
+### IgxGridCellComponent
 
-### Options
+#### Options
 
 |Name|Description|Type|
 |----|--|--|
@@ -300,20 +301,20 @@ Keyboard navigation:
 | cellTemplate | Use Angular template syntax to manage the content of the cell | TemplateRef<any> |
 | value | Used to set a new value on updating | any |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-> IgxColumnComponent
+### IgxColumnComponent
 
-### Options
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -334,20 +335,20 @@ Keyboard navigation:
 | sortingIgnoreCase |  | bool |
 | dataType |  | DataType |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-> IgxGridComponent
+### IgxGridComponent
 
-### Options
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -366,20 +367,20 @@ Keyboard navigation:
 | oddRowCSS |  | string - default value is empty string |
 | rowHeight |  | number - default value '50' |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-> IgxGridRowComponent
+### IgxGridRowComponent
 
-### Options
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
@@ -391,53 +392,52 @@ Keyboard navigation:
 | tabindex |  | number - default value is '0' |
 | focused |  | bool |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-> IgxGridHeaderComponent
+### IgxGridHeaderComponent
 
-### Options
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
 | column |  | IgxColumnComponent |
 | gridID |  | string |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-> IgxGridFilterComponent
+### IgxGridFilterComponent
+
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
 | column |  | IgxColumnComponent |
-|  |  |  |
-|  |  |  |
-|  |  |  |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
