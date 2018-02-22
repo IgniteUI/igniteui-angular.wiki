@@ -294,22 +294,33 @@ Keyboard navigation:
 > IgxGridCellComponent
 
 |Name|Description|Type|
-|--|--|--|--|--|
-| column |  |  |
-| row |  |  |
-| cellTemplate |  |  |
-| value |  |  |
+|----|--|--|
+| column | ? | IgxColumnComponent |
+| row | ? | any |
+| cellTemplate | Use Angular template syntax to manage the content of the cell | TemplateRef<any> |
+| value | Used to set a new value on updating | any |
 
 > IgxColumnComponent
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+|Name|Description|Type|
+|--|--|--|
+| field |  |  |
+| header |  |  |
+| sortable |  |  |
+| editable |  |  |
+| filterable |  |  |
+| hidden |  |  |
+| movable | | |
+| width | | |
+| headerClasses | | |
+| cellClasses | | |
+| index | | |
+| formatter |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+
 
 > IgxGridComponent
 
