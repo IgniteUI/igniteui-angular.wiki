@@ -217,7 +217,7 @@ Description for all functionalities.
 
  - **Selection** – single row and multi-row selection must be supported by the grid. Selection type is set through an option and returns row id index or row data. 
 
- - **Cell merging** – cell merging is a visual enhancement to the grid like in the igGrid. When enabled, rows with identical values in a column will merge for better readability. If the user rearranges the row sequence, the cells unmerge. 
+ - **Cell merging** – cell merging is a visual enhancement to the grid cell structure. When enabled, rows with identical values in a column will merge for better readability. If the user rearranges the row sequence, the cells unmerge. 
 
  - **Collapsible column groups** - grid should have Collapsible column groups functionality, part of the multi-column headers feature, which provides a way to collapse/expand a column group to a smaller set of data.
 
