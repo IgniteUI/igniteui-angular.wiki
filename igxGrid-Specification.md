@@ -301,15 +301,42 @@ Keyboard navigation:
 | cellTemplate | TemplateRef<any> | Use Angular template syntax to manage the content of the cell |
 | value | Used to set a new value on updating | any |
 
+#### Methods
+
+|Name|Description|
+|--|--|
+| selected | Get/set if cell is selected |
+| focused | Get/set if cell is focused |
+| width | Get cell width |
+| styleClasses | Get cell classes |
+| describedby | Get `attr.aria-describedby` |
+| readonly | Get if cell is `readonly` |
+| inEditMode | Get if cell is in edit mode, return type `bool` |
+| nativeElement | Get html element `nativeElement` reference |
+| columnIndex | Get cell's column index |
+| rowIndex | Get cell's row index | 
+| grid | Get reference to the Grid, return type `IgxGridComponent` | 
+| gridID | Get grid's ID | 
+| template | Get cell template, return type `TemplateRef<any>` | 
+| context | Return cell context - `cell value` and `cell` reference |
+| formatter | Get column formatter, return type `any` |
+
 #### HostListener
 
 |Name|Description|
 |--|--|
 | dblclick | Double click event |
-|  |  |
-|  |  |
-|  |  |
-
+| focus | On focus event |
+| blur | On blur event |
+| keydown.arrowleft | On arrow left press event |
+| keydown.control.arrowleft | On ctrl + arrowLeft press event |
+| keydown.arrowright | On arrow right press event |
+| keydown.control.arrowright | On ctrl + arrowRight press event |
+| keydown.arrowup | On arrow up press event |
+| keydown.arrowdown | On arrow down press event |
+| keydown.enter | On enter key press event, enter edit mode |
+| keydown.f2 | On F2 key press event, enter cell edit mode |
+| keydown.escape | On escape key press, exit cell edit mode |
 
 ### IgxColumnComponent
 
