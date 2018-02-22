@@ -1,4 +1,6 @@
 ### Specifications
+**[Grid Specification](/IgniteUI/igniteui-angular/wiki/igxGrid-Specification)
+
 **[Filtering Specification](/IgniteUI/igniteui-js-blocks/wiki/Filtering-Specification)**
 
 **[Label Specification](/IgniteUI/igniteui-js-blocks/wiki/Label-Specification)**
