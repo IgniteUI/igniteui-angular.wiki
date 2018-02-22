@@ -380,7 +380,7 @@ Keyboard navigation:
 
 ### IgxGridComponent
 
-#### Options
+#### Inputs
 
 |Name|Description|Type|
 |--|--|--|
@@ -453,7 +453,7 @@ Keyboard navigation:
 
 ### IgxGridFilterComponent
 
-#### Options
+#### Inputs
 
 |Name|Description|Type|
 |--|--|--|
@@ -463,14 +463,9 @@ Keyboard navigation:
 
 |Name|Description|
 |--|--|
-|  |  |
-|  |  |
-|  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+| value | Get/set filtering value |
+| dataType | Get column data type  |
+| conditions | Get `DataType` conditions, `string`, `number`, `boolean`, `date` |
 
 
 ## <a name='aria-support'>4. ARIA Support</a>
