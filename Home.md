@@ -7,6 +7,7 @@
 * [Template for writing a specification](/IgniteUI/igniteui-angular/wiki/Template-for-writing-a-specification)
 
 ### Components' Specifications
+* [Grid](/IgniteUI/igniteui-angular/wiki/igxGrid-Specification)
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
 * [Input](/IgniteUI/igniteui-angular/wiki/Input-Specification)
