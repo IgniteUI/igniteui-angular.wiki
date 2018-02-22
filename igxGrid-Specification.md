@@ -304,55 +304,66 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| field |  |  |
-| header |  |  |
-| sortable |  |  |
-| editable |  |  |
-| filterable |  |  |
-| hidden |  |  |
-| movable | | |
-| width | | |
-| headerClasses | | |
-| cellClasses | | |
-| index | | |
-| formatter |  |  |
-| filteringCondition |  |  |
-| filteringIgnoreCase |  |  |
-| sortingIgnoreCase |  |  |
-| dataType |  |  |
+| field |  | string |
+| header |  | string |
+| sortable |  | bool |
+| editable |  | bool |
+| filterable |  | bool |
+| hidden |  | bool |
+| movable | | bool |
+| width | | string |
+| headerClasses | | string |
+| cellClasses | | string |
+| index | | number |
+| formatter |  | any |
+| filteringCondition |  | STRING_FILTERS enumeration |
+| filteringIgnoreCase |  | bool |
+| sortingIgnoreCase |  | bool |
+| dataType |  | DataType |
 
 > IgxGridComponent
 
 |Name|Description|Type|
 |--|--|--|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| data |  | collection |
+| autoGenerate |  | bool |
+| id |  | string |
+| filteringLogic |  | FilteringLogic enumeration |
+| filteringExpressions |  |  |
+| paging |  | bool |
+| page |  | number |
+| perPage |  | number |
+| paginationTemplate |  | string |
+| height |  | number|
+| width |  | number |
+| evenRowCSS |  | string - default value is empty string |
+| oddRowCSS |  | string - default value is empty string |
+| rowHeight |  | number - default value '50' |
 
 > IgxGridRowComponent
 
 |Name|Description|Type|
 |--|--|--|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| rowData |  | any[] |
+| index |  | number |
+| gridID |  | string |
+| virtDirRow |  | IgxForOfDirective<any> |
+| cells |  | QueryList<IgxGridCellComponent> |
+| tabindex |  | number - default value is '0' |
+| focused |  | bool |
 
 > IgxGridHeaderComponent
 
 |Name|Description|Type|
 |--|--|--|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| column |  | IgxColumnComponent |
+| gridID |  | string |
 
 > IgxGridFilterComponent
 
 |Name|Description|Type|
 |--|--|--|
-|  |  |  |
+| column |  | IgxColumnComponent |
 |  |  |  |
 |  |  |  |
 |  |  |  |
