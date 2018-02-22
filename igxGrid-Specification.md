@@ -1,4 +1,15 @@
-## 1. Overview
+# igxGrid Specification
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
+
+## <a name='overview'>1. Overview</a>
 Grid's default styling follows Google's material design guidelines. Current grid version does not have hierarchical and tree grid features.
 
 ### Objectives
@@ -37,7 +48,7 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 
  - Export to excel
 
-## 2. User Stories
+## <a name='user-stories'>2. User Stories</a>
 
 ### Developer
 > Story 1: As a citizen developer, I want to implement a sortable grid control in my application, so that I give users the option to sort the column values alphabetically and in ascending/descending order. The scope of the sorting should be a single column since due to the fewer columns at hand there is no immediate need for multi-column sorting. 
@@ -173,7 +184,7 @@ The grid has the following achieved objectives:
 
  - Data-binding
 
-## 3. Functionality
+## <a name='functionality'>3. Functionality</a>
 
 Description for all functionalities.
 
@@ -276,4 +287,93 @@ Keyboard navigation:
 
  - **Esc** to exit edit mode
 
+## 3.6. API
+
+### Options
+
+> IgxGridCellComponent
+
+|Name|Description|Type|
+|--|--|--|--|--|
+| column |  |  |
+| row |  |  |
+| cellTemplate |  |  |
+| value |  |  |
+
+> IgxColumnComponent
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+> IgxGridComponent
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+> IgxGridRowComponent
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+> IgxGridHeaderComponent
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+> IgxGridFilterComponent
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+## <a name='aria-support'>4. ARIA Support</a>
+
+> **Specify only if applicable**
+
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>6. References</a>
+> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
 
