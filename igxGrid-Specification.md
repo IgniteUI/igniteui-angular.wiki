@@ -292,25 +292,24 @@ Keyboard navigation:
 
 ### IgxGridCellComponent
 
-#### Options
+#### Inputs
 
-|Name|Description|Type|
+|Name|Type|Description|
 |----|--|--|
-| column | ? | IgxColumnComponent |
-| row | ? | any |
-| cellTemplate | Use Angular template syntax to manage the content of the cell | TemplateRef<any> |
+| column | IgxColumnComponent  | |
+| row | any  | |
+| cellTemplate | TemplateRef<any> | Use Angular template syntax to manage the content of the cell |
 | value | Used to set a new value on updating | any |
 
-#### Methods
+#### HostListener
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|
+| dblclick | Double click event |
+|  |  |
+|  |  |
+|  |  |
 
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
 
 ### IgxColumnComponent
 
@@ -405,7 +404,7 @@ Keyboard navigation:
 
 ### IgxGridHeaderComponent
 
-#### Options
+#### Inputs
 
 |Name|Description|Type|
 |--|--|--|
