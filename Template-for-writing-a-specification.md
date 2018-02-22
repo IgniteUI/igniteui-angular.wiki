@@ -89,7 +89,7 @@ End user:
 > **Specify only if applicable**
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumption or Limitations|Notes|
+|Assumption | Limitation Notes|
 |--|--|
 |  |  |
 
