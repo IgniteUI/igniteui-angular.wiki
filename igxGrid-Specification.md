@@ -371,14 +371,12 @@ Keyboard navigation:
 
 #### Methods
 
-|Name|Description|Return type|Parameters|
-|:---|:--|:--|:--|
-|  |  |  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|:---|:--|
+| bodyTemplate | Get/set body template |
+| headerTemplate | Get/set header template  |
+| footerTemplate | Get/set footer template |
+| inlineEditorTemplate | Get/set inline editor template |
 
 ### IgxGridComponent
 
@@ -386,26 +384,28 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| data |  | collection |
-| autoGenerate |  | bool |
-| id |  | string |
-| filteringLogic |  | FilteringLogic enumeration |
-| filteringExpressions |  |  |
-| paging |  | bool |
-| page |  | number |
-| perPage |  | number |
-| paginationTemplate |  | string |
-| height |  | number|
-| width |  | number |
-| evenRowCSS |  | string - default value is empty string |
-| oddRowCSS |  | string - default value is empty string |
-| rowHeight |  | number - default value '50' |
+| data | Set data source to the grid | collection |
+| autoGenerate | Auto-generate columns | bool - default value `false` |
+| id | ID of the Grid, the structure is `igx-grid-${NEXT_ID++}` | string |
+| filteringLogic | Filtering logic of the Grid - values `And`, `Or`  | FilteringLogic enumeration |
+| filteringExpressions | Get/set filtering expression object - structure `fieldName`, `condition`, `searchVal` and `ignoreCase` | interface |
+| paging | Enables the paging feature of the grid | bool |
+| page | Get/set initially loaded page number  | number |
+| perPage | Get/set number of records rendered per page | number |
+| paginationTemplate | Set template syntax to manage the content of the cell | string |
+| height | Set Grid height | number|
+| width | Set Grid width | number |
+| evenRowCSS | CSS applied to even Grid rows | string - default value is empty string |
+| oddRowCSS | CSS applied to odd Grid rows | string - default value is empty string |
+| rowHeight | Set row height | number - default value '50' |
 
-#### Methods
+#### Outputs
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|
+| *Event emitters* | *Notify for a change* |
+|  |  |
+|  |  |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
