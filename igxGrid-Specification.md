@@ -305,8 +305,8 @@ Keyboard navigation:
 
 |Name|Type|Description|
 |:---|:--|:--|
-| column | IgxColumnComponent  | ? |
-| row | any  | ? |
+| column | IgxColumnComponent  |  |
+| row | any  |  |
 | cellTemplate | TemplateRef<any> | Use Angular template syntax to manage the content of the cell |
 | value | Used to set a new value on updating | any |
 
@@ -363,7 +363,7 @@ Keyboard navigation:
 | headerClasses | Add styles to the header | string |
 | cellClasses | Add styles to the cell | string |
 | index | Set column index - order | number |
-| formatter | ? | any |
+| formatter |  | any |
 | filteringCondition | Set filtering condition - `contains`, `startsWith`, `endsWith`, `doesNotContain`, `equals`, `doesNotEqual`, `null`, `notNull`, `empty`, `notEmpty` | STRING_FILTERS enumeration |
 | filteringIgnoreCase | Capital and lower-case letters distinguishing for filtering value | bool |
 | sortingIgnoreCase | Capital and lower-case letters distinguishing for sorting value | bool |
@@ -420,12 +420,12 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| rowData | ? | any[] |
-| index | ? | number |
-| gridID | ? | string |
-| virtDirRow | ? | IgxForOfDirective<any> |
-| cells | ? | QueryList<IgxGridCellComponent> |
-| tabindex | ? | number - default value is '0' |
+| rowData |  | any[] |
+| index |  | number |
+| gridID |  | string |
+| virtDirRow |  | IgxForOfDirective<any> |
+| cells |  | QueryList<IgxGridCellComponent> |
+| tabindex |  | number - default value is '0' |
 
 #### Methods
 
@@ -442,8 +442,8 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| column | ? | IgxColumnComponent |
-| gridID | ? | string |
+| column |  | IgxColumnComponent |
+| gridID |  | string |
 
 #### Methods
 
@@ -457,7 +457,7 @@ Keyboard navigation:
 
 |Name|Description|Type|
 |--|--|--|
-| column | ? | IgxColumnComponent |
+| column |  | IgxColumnComponent |
 
 #### Methods
 
@@ -487,5 +487,6 @@ format `gridID_columnField`.
 - each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-- || -
+
+-------------
 
