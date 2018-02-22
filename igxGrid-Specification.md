@@ -391,26 +391,28 @@ Keyboard navigation:
 | filteringExpressions | Get/set filtering expression object - structure `fieldName`, `condition`, `searchVal` and `ignoreCase` | interface |
 | paging | Enables the paging feature of the grid | bool |
 | page | Get/set initially loaded page number  | number |
-| perPage | Get/set number of records rendered per page | number |
+| perPage | Get/set number of records rendered per page | number - default value `15` |
 | paginationTemplate | Set template syntax to manage the content of the cell | string |
 | height | Set Grid height | number|
 | width | Set Grid width | number |
 | evenRowCSS | CSS applied to even Grid rows | string - default value is empty string |
 | oddRowCSS | CSS applied to odd Grid rows | string - default value is empty string |
 | rowHeight | Set row height | number - default value '50' |
+| sortingExpressions | Set sorting expressions | |
 
 #### Outputs
 
 |Name|Description|
 |--|--|
 | *Event emitters* | *Notify for a change* |
-|  |  |
-|  |  |
-
-#### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+| onSelection | Used on cell selection, emits after selection has been made. |
+| onEditDone | Used on cell editing is completed, emits after exiting of cell edit mode. |
+| onColumnInit | Used on column initialization, emits before column is initialized. |
+| onSortingDone | Used on column sorting, emits after sorting has been done. |
+| onFilteringDone | Used on column filtering, emits after fildering has been done. |
+| onPagingDone | Used on grid paging, emits after loading of a new page has been done. |
+| onRowAdded | Used on row adding, emits after new row has been added to the grid. |
+| onRowDeleted | Used on row deleting, emits after row has been deleted from the grid. |
 
 ### IgxGridRowComponent
 
