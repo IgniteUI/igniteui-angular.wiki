@@ -9,7 +9,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 #### As an end user, I want to
 
-* select the date from the default dropdown list with preset times or from a dropdown with incrementable time portions as an alternative
+* select the time from the default dialog with scrollable time portions or from a dropdown list with preset times
 * be able to increment each portion of the time separately i.e. Hours and Minutes
 * be able to increment the time portion where the caret currently is
 * be able to increment when scrolling the mouse wheel down and decrement when scrolling the mouse wheel up
@@ -18,8 +18,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to use the keyboard navigation available in other inputs and pickers
 * clear the time I have entered all at once
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
+* be able to type in values for time portions with the keyboard
 * have a visual cue about the portion of the time that is currently in focus
-* be able to type in another value for a time portion with the keyboard e.g. I can type in 16 to update the minutes which will not change the dropdown values
 
 ### User Interface
 ![](https://image.ibb.co/iNdZoH/Time_Picker.png)
@@ -29,13 +29,13 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 #### As a developer, I want to
 
 * be able to switch the `Time Picker` between one of the following states: `enabled`, `disabled`, `read-only`
-* be able to select the time picking interaction between the following modes: `dropdown list` and `dropdown scroll`
+* be able to select the time picking interaction between the following modes: `dialog picker` and `dropdown input`
 * be able to set the default time which is rendered as a hint
 * use the time format according to the user locale
 * have support for 12H/24H with AM/PM accordingly
 * be able to override the user locale with a custom format
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
-* be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 30 for Minutes
+* be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 1 for Minutes in dialog and 1 for Hours and 30 for Minutes in dropdown
 * set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 && AM to PM (default) for hours or just "stay there as if they have reached a maximum allowable value"
 * set whether increments carry over (default) from minutes to hours or not e.g. incrementing the minute portion from 59 to 00 also moves the hour to the next value
 * have the time automatically set to the default value when the user clears the time
