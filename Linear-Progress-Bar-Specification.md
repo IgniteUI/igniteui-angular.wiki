@@ -91,7 +91,7 @@ You should be able to configure the `igx-linear-bar` by passing an Options objec
 #### `igx-linear-bar` Methods External
  * `getValueInProperRange()` - validate passed value to to be in range between min(0) and max.
  * `convertInPercentage()` - converts value into percentage based on passed number and max value.
-#### `igx-linear-bar` Events
+#### `igx-linear-bar` Outputs
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
 
