@@ -40,7 +40,7 @@ As an end user, I want to have linear progress bars with different styles, so th
 6. Value and max must be configurable through the API.
 7. The default text value should be modifiable.
 8. The text of the progress bar should be able to be hidden.
-9. The text of the linear bar must have ability to change its alignment(start, center, end) and position(top, bottom).
+9. The text of the linear bar must have the ability to change its alignment(start, center, end) and position(top, bottom).
 
 ## Functionality
 ### End User Experience 
@@ -54,7 +54,7 @@ The linear progress indicator should always fill from 0% to 100% and never decre
 6. textAlign - Alignment of the text (start, center, end).
 7. textTop - determines whether the text should be positioned above the progress bar.
 8. textVisibility - determines whether the text should be visible.
-9. text - changes the default visible text value.
+9. text - changes the default text value.
 
 ### User Interface 
 The end user interface consists of: 
@@ -66,19 +66,26 @@ The end-user will not interact with the progress bar.
 
 ### API
 #### Options
-You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by passing an Options object to it. It should be able to override methods of Options object.
+You should be able to configure the `igx-linear-bar` by passing an Options object to it. It should be able to override methods of Options object.
 
-* `igx-linear-bar` properties
+* `igx-linear-bar` Inputs
  * `max` - should set maximum value that can be passed.
  * `type` - should Set type of the linear bar. Possible options - `default`, `success`, `info`, `warning` and `danger`. 
  * `value` - should set value that indicates the completed bar position.
  * `stripped` -should set bar to have striped style.
- * `animate` - animation on progress bar
-* Methods
- * `getValue()` - get the progress value.
- * `getPercentValue()` - get the value in percentage.
+ * `animate` - determines whether the animation is activated.
+ * `textAlign` - changes the alignment of the text.
+ * `textVisibility` - hide/show the text
+ * `textTop` - Text appears above the progress bar.
+ * `text` - Changes the default text value.
+* Getters
+ * `animate` - returns if the animation is activated.
+ * `max` - returns the max value.
+ * `value` - returns passed value.
+ * `valueInPercent` - returns passed value into percentage representation based on max value.
 * Methods External
- * `getValueInRange()` - validate passed value to progress bar to be in range between min(0) and max.
+ * `getValueInProperRange()` - validate passed value to to be in range between min(0) and max.
+ * `convertInPercentage()` - converts value into percentage based on passed number and max value.
 * Events
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
@@ -90,6 +97,5 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
 *Attributes*:
 
 The linear bar has the following attributes:
-* `aria-valuenow` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuenow
 * `aria-valuemin` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemin
 * `aria-valuemax` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemax
