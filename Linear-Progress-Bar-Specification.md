@@ -10,10 +10,18 @@ The progress bar aims at expanding the Ignite UI JS Blocks control set. It is pr
 
 As a citizen developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
 
-As a citizen developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application. 
+As a citizen developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application.
+
+As a developer I would like to hide, show, change the position and override the text which linear progress bar shows.
 
 ```html
 <igx-linear-bar [striped]="false" [value]="currentValue" [max]="200">
+</igx-linear-bar>
+```
+
+```html
+<igx-linear-bar [striped]="false" [value]="currentValue" [max]="200" 
+    [textVisibility]="true" [textTop]="true" [textAlign]="position">
 </igx-linear-bar>
 ```
 
