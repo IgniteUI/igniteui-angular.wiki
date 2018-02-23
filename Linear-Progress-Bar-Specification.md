@@ -39,7 +39,8 @@ As an end user, I want to have linear progress bars with different styles, so th
 5. The linear progress bar should support different styling – stripped and solid color. 
 6. Value and max must be configurable through the API.
 7. The default text value should be modifiable.
-8. The text of the linear bar must have ability to change its alignment(start, center, end) and position(top, bottom).
+8. The text of the progress bar should be able to be hidden.
+9. The text of the linear bar must have ability to change its alignment(start, center, end) and position(top, bottom).
 
 ## Functionality
 ### End User Experience 
