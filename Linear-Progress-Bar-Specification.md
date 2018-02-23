@@ -32,12 +32,14 @@ As an end user, I want to have linear progress bars with different styles, so th
 
 ## Acceptance criteria 
 
-1. Have linear progressive bar that shows only increasing action. 
+1. Have linear progressive bar that shows increasing and decreasing action. 
 2. The progress bar must have a type (Default, Warning, Danger, Info, Success) changing its background color. 
 3. The progress bar must indicate the current state as percentage and display it as such or any other way. 
 4. The progress should have transition animation. 
 5. The linear progress bar should support different styling – stripped and solid color. 
-6. Value and max must be configurable through the API. 
+6. Value and max must be configurable through the API.
+7. The default text value should be modifiable.
+8. The text of the linear bar must have ability to change its alignment(start, center, end) and position(top, bottom).
 
 ## Functionality
 ### End User Experience 
