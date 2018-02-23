@@ -68,7 +68,7 @@ The end-user will not interact with the progress bar.
 #### Options
 You should be able to configure the `igx-linear-bar` by passing an Options object to it. It should be able to override methods of Options object.
 
-* `igx-linear-bar` Inputs
+#### `igx-linear-bar` Inputs
  * `max` - should set maximum value that can be passed.
  * `type` - should Set type of the linear bar. Possible options - `default`, `success`, `info`, `warning` and `danger`. 
  * `value` - should set value that indicates the completed bar position.
@@ -78,15 +78,15 @@ You should be able to configure the `igx-linear-bar` by passing an Options objec
  * `textVisibility` - hide/show the text
  * `textTop` - Text appears above the progress bar.
  * `text` - Changes the default text value.
-* Getters
+#### `igx-linear-bar` Getters
  * `animate` - returns if the animation is activated.
  * `max` - returns the max value.
  * `value` - returns passed value.
  * `valueInPercent` - returns passed value into percentage representation based on max value.
-* Methods External
+#### `igx-linear-bar` Methods External
  * `getValueInProperRange()` - validate passed value to to be in range between min(0) and max.
  * `convertInPercentage()` - converts value into percentage based on passed number and max value.
-* Events
+#### `igx-linear-bar` Events
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
 
