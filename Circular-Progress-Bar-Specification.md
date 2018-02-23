@@ -35,7 +35,7 @@ The circular progress indicator should always fill from 0% to 100% in clockwise 
  
 `Value`: Precise value between 0 and Max 
 
-`Progress bar animation`: Transition (CSS)
+`animate`: Transition (CSS)
 
 `TextVisibility`: Hide/Show the text. 
 
