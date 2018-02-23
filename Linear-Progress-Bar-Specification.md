@@ -87,7 +87,7 @@ You should be able to configure the `igx-linear-bar` by passing an Options objec
  * `valueInPercent` - Converts passed value into percentage and put it in appropriate range between min and max values.
  * `animate` - Enable/Disabled the animation.
  * `max` - Sets maximum fill range of the progress bar.
- * `value` - Puts the value between min and max and update the progress bar indicator.
+ * `value` - Puts the value in range between min and max and update the progress bar indicator.
 #### `igx-linear-bar` Methods External
  * `getValueInProperRange(value, max, min)` - validate passed value to to be in range between min(0) and max.
  * `convertInPercentage(value, max)` - converts value into percentage based on passed number and max value.
