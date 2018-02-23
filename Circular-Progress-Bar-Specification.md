@@ -20,11 +20,12 @@ As a citizen developer I want to be able to implement a circular progress bar wi
 As an end user, I want to be given a visual representation of how much a task or an action has been completed, so that I can be better informed about its state. 
 As an end user, I want to have circular progress bars, so that it matches the overall look and feel of the application. 
 
-##Acceptance criteria 
+## Acceptance criteria 
 1. Have determinate circular progress bar that shows only increasing action.
 2. Have circular progressive bar that only increases in the clockwise direction starting from the position of 12 o’clock. 
 3. The progress should support transition animation and must dynamically display the progress percentage. 
 4. Value and Max must be configurable through the API.
+5. Text which shows the progress of the bar should be able to change its state to hidden.
 
 ## Functionality
 ### End User Experience 
@@ -34,7 +35,9 @@ The circular progress indicator should always fill from 0% to 100% in clockwise 
  
 `Value`: Precise value between 0 and Max 
 
-`Progress bar animation`: Transition (CSS) 
+`Progress bar animation`: Transition (CSS)
+
+`TextVisibility`: Hide/Show the text. 
 
 `Background-color`: styled through the CSS
 
@@ -50,16 +53,25 @@ The end-user must not be able to change the circular progress bar value, max and
 ### API
 You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by passing an Options object to it. It should be able to override methods of Options object.
 
-* `igx-circular-bar`
+#### `igx-circular-bar` Inputs
  * `max` - set maximum value that can be passed. Default `max` value is 100. 
  * `value` - set value that indicates the completed bar position. 
  * `animate` - animation on progress bar
-* Methods
- * `getValue()` - return passed value to progress bar to be in range between min(0) and max.
- * `getPercentValue()` - calculate the percentage based on passed value.
-* Methods External
- * `getValueInRange()` - validate passed value to progress bar to be in range between min(0) and max.
-* Events
+ * `textVisibility` - Show/Hide the text.
+#### `igx-circular-bar` Getters
+ * `animate` - returns if the animation is activated.
+ * `max` - returns the max value.
+ * `value` - returns passed value.
+ * `valueInPercent` - returns passed value into percentage representation based on max value.
+#### `igx-circular-bar` Setters
+ * `valueInPercent` - Converts passed value into percentage and put it in appropriate range between min and max values.
+ * `animate` - Enable/Disabled the animation.
+ * `max` - Sets maximum fill range of the progress bar.
+ * `value` - Puts the value between min and max and update the progress bar indicator.
+#### `igx-circular-bar` External Methods 
+ * `getValueInProperRange(value, max, min)` - validate passed value to to be in range between min(0) and max.
+ * `convertInPercentage(value, max)` - converts value into percentage based on passed number and max value.
+#### `igx-circular-bar` Getters
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
 
@@ -70,6 +82,5 @@ You should be able to configure the `igx-linear-bar` and `igx-circular-bar` by p
 *Attributes*:
 
 The circular bar has the following attributes:
-* `aria-valuenow` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuenow
 * `aria-valuemin` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemin
 * `aria-valuemax` - https://www.w3.org/TR/wai-aria/states_and_properties#aria-valuemax
