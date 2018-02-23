@@ -89,8 +89,8 @@ You should be able to configure the `igx-linear-bar` by passing an Options objec
  * `max` - Sets maximum fill range of the progress bar.
  * `value` - Puts the value between min and max and update the progress bar indicator.
 #### `igx-linear-bar` Methods External
- * `getValueInProperRange()` - validate passed value to to be in range between min(0) and max.
- * `convertInPercentage()` - converts value into percentage based on passed number and max value.
+ * `getValueInProperRange(value, max, min)` - validate passed value to to be in range between min(0) and max.
+ * `convertInPercentage(value, max)` - converts value into percentage based on passed number and max value.
 #### `igx-linear-bar` Outputs
  * `onProgressChanged` - exposed event, that could be handled to track progress changing 
 
