@@ -46,11 +46,16 @@ As an end user, I want to have linear progress bars with different styles, so th
 ### End User Experience 
 The linear progress indicator should always fill from 0% to 100% and never decrease in value.
 ### Developer Experience
-Max: Maximum value that can be passed. 
-Value: Precise value between 0 and Max (maximum value that can be passed to progress bar.) 
-Type of progress bars which sets the background color of the bar - Default, Warning, Danger, Info, Success 
-Progress bar animation - Transition (css) 
-Progress bar striped - Background-image (css-linear-gradients)
+1. max: Maximum value that can be passed. 
+2. value: Precise value between 0 and Max (maximum value that can be passed to progress bar.) 
+3. type of progress bars which sets the background color of the bar - Default, Warning, Danger, Info, Success 
+4. animate - Transition (css) 
+5. striped - Background-image (css-linear-gradients)
+6. textAlign - Alignment of the text (start, center, end).
+7. textTop - determines whether the text should be positioned above the progress bar.
+8. textVisibility - determines whether the text should be visible.
+9. text - changes the default visible text value.
+
 ### User Interface 
 The end user interface consists of: 
 1. Progress bar container 
