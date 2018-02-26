@@ -7,7 +7,16 @@
 * [Template for writing a specification](/IgniteUI/igniteui-angular/wiki/Template-for-writing-a-specification)
 
 ### Components' Specifications
+
+#### igxGrid
 * [Grid](/IgniteUI/igniteui-angular/wiki/igxGrid-Specification)
+* [GridExcelExporter](/IgniteUI/igniteui-angular/wiki/GridExcelExporter-Specification)
+* [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
+* [Summaries](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
+
+***
+
+
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
 * [Input](/IgniteUI/igniteui-angular/wiki/Input-Specification)
@@ -35,10 +44,8 @@
 * [Operations UI](https://github.com/IgniteUI/igniteui-angular/wiki/Operations-UI)
 * [Toggle Box](https://github.com/IgniteUI/igniteui-angular/wiki/Toggle-Box)
 * [Time Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Time-Picker)
-* [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [DropDown](https://github.com/IgniteUI/igniteui-angular/wiki/Dropdown-Specification)
 * [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
-* [Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
 
 ### Directives' Specifications
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
