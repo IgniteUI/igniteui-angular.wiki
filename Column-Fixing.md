@@ -43,9 +43,9 @@ End user:
 
 1. Programatically fix columns to the left or to the right. Adding a more than one fixed columns positions them to the left of right of the already fixed column.
 2. Have fixed Columns always on top while horizontal scrolling is applied.
-3. Set width of the columns (auto)
-4. Set max width of the Fixed container(s) as a property of the viewport of the grid.
-5. Provide API for custom UI.
+3. Provide API for custom UI.
+4. Set max width of the total fixed columns as a property of the viewport of the grid.%
+5. Set width of the total fixed columns (auto).
 ...
 
 ## <a name='functionality'>3. Functionality</a>
