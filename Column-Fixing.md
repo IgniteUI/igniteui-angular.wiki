@@ -12,7 +12,7 @@
 
 ## Revision History
 ## <a name='overview'>1. Overview</a>
-> **Fill in if applicable**
+Fixed Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
  
 | Version | User |	Date | Notes |  
 |--|--|--|--|
