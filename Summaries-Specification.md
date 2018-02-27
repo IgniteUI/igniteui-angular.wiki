@@ -46,10 +46,11 @@ https://indigodesigned.com/share/run/17zyd09zavb2#f=5
 * support null/empty occurrence, or vice-versa, unique values, % empty, % filled, % unique  
 * support inGroups summaries
 * implement filtered summaries
+	* For example, summarizing can be handled server side code or client side code 
+	* Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
 * change the position of the summary results (top, topfixed, bottom)
 * implement custom functions
-* * For example, summarizing can be handled server side code or client side code 
-* * Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
+
 * support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on
 
 ### Limitations
