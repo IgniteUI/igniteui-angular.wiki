@@ -19,7 +19,7 @@
 |  |  |	 |  |
 
 ### Objectives
-> **Define the high-level goals**
+> Allow the developer the programatically fix one or more columns to the left or right of the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -41,9 +41,11 @@ End user:
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
+1. Programatically fix columns to the left or to the right. Adding a more than one fixed columns positions them to the left of right of the already fixed column.
+2. Have fixed Columns always on top if Horizontal scrolling is applied.
+3. Set width of the columns (auto)
+4. Set max width of the Fix container(s) as a property of the viewport of the grid.
+5. 
 ...
 
 ## <a name='functionality'>3. Functionality</a>
@@ -61,7 +63,7 @@ End user:
 
 3.4. User Interface
 
-> **Include a diagram linking the elements with the visual representation of the feature**
+![](https://image.ibb.co/kxY3oH/Screen_Shot_2018_02_27_at_11_14_34.png)
 
 3.5. Navigation
 
