@@ -10,14 +10,6 @@
 6. [References](#references)
 
 
-## Revision History
-## <a name='overview'>1. Overview</a>
-> **Fill in if applicable**
- 
-| Version | User |	Date | Notes |  
-|--|--|--|--|
-|  |  |	 |  |
-
 ### Objectives
 > **Define the high-level goals**
 
