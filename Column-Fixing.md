@@ -19,7 +19,7 @@
 |  |  |	 |  |
 
 ### Objectives
-> Allow the developer the programatically fix one or more columns to the left or right of the grid.
+Allow the developer the programatically fix one or more columns to the left or right of the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
