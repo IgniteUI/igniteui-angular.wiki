@@ -1,4 +1,4 @@
-# Column Fixing Specification 
+# Column Pinning Specification 
 
 ### Contents
 
@@ -12,14 +12,14 @@
 
 ## Revision History
 ## <a name='overview'>1. Overview</a>
-Fixed Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
+Pinned Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
  
 | Version | User |	Date | Notes |  
 |--|--|--|--|
 |  |  |	 |  |
 
 ### Objectives
-Allow the developer the programatically fix one or more columns to the left or right of the grid.
+Allow the developer the programatically pin one or more columns to the left or right of the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -41,11 +41,11 @@ End user:
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1. Programatically fix columns to the left or to the right. Adding a more than one fixed columns positions them to the left of right of the already fixed column.
-2. Have fixed Columns always on top while horizontal scrolling is applied.
+1. Programatically pin columns to the left or to the right. Adding a more than one pinned columns positions them to the left of right of the already fixed column.
+2. Have pinned Columns always on top while horizontal scrolling is applied.
 3. Provide API for custom UI.
-4. Set max width of the total fixed columns as a property of the viewport of the grid.%
-5. Set width of the total fixed columns (auto).
+4. Set max width of the total pinned columns as a property of the viewport of the grid.%
+5. Set width of the total pinned columns (auto).
 ...
 
 ## <a name='functionality'>3. Functionality</a>
