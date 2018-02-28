@@ -19,10 +19,11 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * clear the time I have entered all at once
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 * be able to type in values for time portions with the keyboard
-* have a visual cue about the portion of the time that is currently in focus
+* have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
+* have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 
 ### User Interface
-![](https://image.ibb.co/iNdZoH/Time_Picker.png)
+![](http://image.ibb.co/id9RTH/Time_Picker.png)
 
 ### Developer Stories
 
@@ -41,6 +42,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have the time automatically set to the default value when the user clears the time
 * set a time range, which would limit the user selection of the time portions so that they fit in just that range
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
+* be able to set the number of items in the dropdown of the picker for the `dropdown input` mode only
 
 ### API
 
