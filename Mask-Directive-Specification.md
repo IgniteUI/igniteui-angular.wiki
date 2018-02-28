@@ -26,7 +26,9 @@ Static symbols (literals) in the mask pattern should also be supported.
 
 As a developer I want to be able specify the character used for the unfilled parts of the mask (prompt char).
 
-As a developer I want to be able to control the way the masked value is displayed (upon exiting edit mode).
+As a developer I want to be able to either include the mask literals in the underlying component value, or preserve its row value.  
+
+As a developer I want to be able to implement custom logic when the input value changes while the user interacts with the component. 
 
 ### End user
 The 'masked' value is formatted when the user interacts with the component by pasting, deleting or typing in the input field.
@@ -42,6 +44,24 @@ Use the directive on an input element.
 ```html
 <input type="text" igxInput [value]="1234567890" [igxMask]="'(000) 0000-000'"/>
 ```
+
+Include mask literals in the the underlying component value.
+```
+public myValue = "1234567890";
+public myMask = "(000) 0000-000";
+
+<input type="text" igxInput [value]="myValue" [igxMask]="myMask" [includeLiterals]="true"/>
+```
+![](http://image.ibb.co/fWxUVx/test.png)
+
+Exclude mask literals from the the underlying component value.
+```
+public myValue = "1234567890";
+public myMask = "(000) 0000-000";
+
+<input type="text" igxInput [value]="myValue" [igxMask]="myMask" [includeLiterals]="false"/>
+```
+![](http://image.ibb.co/fAixHc/format.png)
 
 ### API
 The following inputs are exposed:
