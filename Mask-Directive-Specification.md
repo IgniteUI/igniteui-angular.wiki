@@ -63,9 +63,41 @@ public myMask = "(000) 0000-000";
 ```
 ![](http://image.ibb.co/fAixHc/format.png)
 
+Implement custom logic when the value changes
+```
+myValue = "1234567890";
+myMask = "(000) 0000-000";
+row: string;
+formatted: string;
+
+handleValueChange(event) {
+  this.row = event.rowValue;
+  this.formatted = event.formattedVal;
+}
+
+
+<input type="text" igxInput [(ngModel)]="myValue" [igxMask]="myMask" (dataValueChange)="handleValueChange($event)"/>
+
+<div>Row value: {{row}}</div>
+<div>Formatted value: {{formatted}}</div>
+```
+
+![](http://image.ibb.co/gnpUFx/event.png)
+
 ### API
-The following inputs are exposed:
-* mask – a string representing the current mask to be applied;
-* promptChar – a placeholder character representing a fillable spot in the mask (default is underscore);
-* pipe – a custom pipe providing the opportunity to modify the displayed value;
+### Inputs
+
+| Name | Description |
+| :--- | :--- |
+| mask  | Represents the current mask |
+| promptChar | Placeholder character representing a fillable spot in the mask (default is underscore)  |
+| includeLiterals  | Indicates whether to include literals in the raw value |
+
+
+### Outputs
+
+| Name | Description |
+| :--- | :--- |
+| dataValueChange	| Fires each time the value changes  |
+
 
