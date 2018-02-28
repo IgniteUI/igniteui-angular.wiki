@@ -50,7 +50,7 @@ Include mask literals in the the underlying component value.
 public myValue = "1234567890";
 public myMask = "(000) 0000-000";
 
-<input type="text" igxInput [value]="myValue" [igxMask]="myMask" [includeLiterals]="true"/>
+<input type="text" igxInput [(ngModel)]="myValue" [igxMask]="myMask" [includeLiterals]="true"/>
 ```
 ![](http://image.ibb.co/fWxUVx/test.png)
 
@@ -59,7 +59,7 @@ Exclude mask literals from the the underlying component value.
 public myValue = "1234567890";
 public myMask = "(000) 0000-000";
 
-<input type="text" igxInput [value]="myValue" [igxMask]="myMask" [includeLiterals]="false"/>
+<input type="text" igxInput [(ngModel)]="myValue" [igxMask]="myMask" [includeLiterals]="false"/>
 ```
 ![](http://image.ibb.co/fAixHc/format.png)
 
