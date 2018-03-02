@@ -1,63 +1,120 @@
-Summaries allow you to display data summaries within its container.
+# Summaries Specification 
 
-### As a developer, I want to:
+### Contents
 
-* implement total summaries per column
-* have automatically **preset defaults**, depending on the type of data in the column. And to be able to modify/edit/delete them:
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
+
+
+### Objectives
+> Summaries allow you to display types of summaries within a data container.
+
+## <a name='user-stories'>2. User Stories</a>
+
+
+> **Elaborate more on the multi-facetted use cases**
+
+ As a citizen developer, I want to:
+* **implement summaries** per column, so that I can give the user quick access to data summaries.  
+* have already set **defaults summaries**, depending on the type of data in the column, so that I can save time:
 
   * `numeric`: min, max, average, sum, count
   * `string`: count 
   * `date`: latest, earliest, count
-
 (count - counts all cells that are Not empty)
 
-  * provide UI to enable the user to **switch on and off summaries** per column per summary function.
-  * display the **summary results** in a container. If the summaries are not switched on by default, the container is hidden. The container shows when summaries are switched on.
-  * **position** the summary results in a container that is bottom fixed above the pager and below/above? the horizontal scroll.
-
-### As an end user, I expect
-
-* to toggle on and off specific summaries of single column, or the entire grid
-* the summary of the column on to be a function of all column values, even if paging is applied
-* summaries to be relevant to the type of data per column
-* a summary result of a column shows a label and a value. Positioned right below the column in a summary results container
-* each summary should be positioned on a separate row
-* that if a column is moving the summaries move accordingly
-* that editing a cell will automatically update the total summaries
-* that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly
-* that sorting will not to change my summaries values
+* be able to modify/edit/delete the "default summaries", so that they fit my specific needs.
+* provide UI to enable the user to see the summaries per column per type of summary. The UI is visible only if summaries are switched on.
+* provide UI to enable the user to **switch on and off summaries** per column per summary function.
+* have the summaries UI **positioned** bottom fixed above the pager and above the horizontal scroll.
+...
 
 
-## UI and Behaviour
+As an user, I want to:
 
-* display an icon in the column header of columns that have summaries available
-* provide multiple selection of predefined summary options in an `OperationUI`
-* summaries's results are aligned as the data in the corresponding columns (left, right, centered).
-* each summary has a summary label(min/max etc)
-* all similar summaries are positioned in one row, e.g. min first row, max second row.
-* all summaries labels are left aligned.
-* the order of summary labels is corresponding to the order of the summaries in the switch on/off menu in the header.
+* to toggle on and off specific summaries of single column, or the entire grid.
+* summaries to be relevant to the type of data per column (numeric, string, data).
+* the summary of the column on to be a function of all column values, even if paging is applied.
+* a summary result of a column shows a label and a value. And is positioned right below the corresponding column in a summary UI.
+* summaries to be in displayed in a table layout.
+* that if a column is moving the summaries move accordingly.
+* that editing a cell will automatically update the total summaries.
+* that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
+* that sorting will not to change my summaries values.
+...
 
-![](https://github.com/IgniteUI/igniteui-angular/blob/97c27df931e47392c97e60294024129a76bc759f/5.png?raw=true)
-https://indigodesigned.com/share/run/17zyd09zavb2#f=5
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
+
+1.
+2.
+3.
 
 ### Additional Features Needed
+
 * support min occurrence/max occurrence for string
 * support null/empty occurrence, or vice-versa, unique values, % empty, % filled, % unique  
 * support inGroups summaries
 * implement filtered summaries
-	* For example, summarizing can be handled server side code or client side code 
+	* For example, summarising can be handled server side code or client side code 
 	* Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
 * change the position of the summary results (top, topfixed, bottom)
-* implement custom functions
+* implement custom functions.
+* support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on.
 
-* support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on
+## <a name='functionality'>3. Functionality</a>
 
-### Limitations
-### Accessibility
-Support Keyboard 
-### ARIA
-### API
+> **Describe behaviour, design, look and feel of the implemented feature. Always include visual mock-up**
 
+* each summary has a summary label(min/max etc)
+* all similar types of summaries are positioned in one row, e.g. min first row, max second row.
+* all summary labels are aligned at the start. Summaries aligned at the end.
 
-https://www.igniteui.com/help/iggrid-enabling--column-summaries
+3.1. End User Experience 
+
+3.2. Developer Experience 
+
+3.3. Globalization/Localization 
+
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+
+3.4. User Interface
+
+> **Include a diagram linking the elements with the visual representation of the feature**
+
+3.5. Navigation
+
+3.6. API
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+## <a name='aria-support'>4. ARIA Support</a>
+
+> **Specify only if applicable**
+
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>6. References</a>
+> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
