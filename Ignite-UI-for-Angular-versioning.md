@@ -8,7 +8,7 @@ Beta versions:
 
 `<Angular Major>.<Major>.<Minor>-beta.<Patch>`
 
-What this means is that breaking changes can be introduced between versions `5.2.x` and `5.3.x`, because 2 and 3 respectively are feature updates of Ignite UI for Angular against Angular 5.
+**NOTE**: What this means is that breaking changes can be introduced between versions `5.2.x` and `5.3.x`, because 2 and 3 respectively are feature updates of Ignite UI for Angular against Angular 5.
 
 # Examples
 
