@@ -16,8 +16,6 @@
 ## <a name='user-stories'>2. User Stories</a>
 
 
-> **Elaborate more on the multi-facetted use cases**
-
  As a citizen developer, I want to:
 * **implement summaries** per column, so that I can give the user quick access to data summaries.  
 * have already set **defaults summaries**, depending on the type of data in the column, so that I can save time:
@@ -70,9 +68,13 @@ As an user, I want to:
 
 > **Describe behaviour, design, look and feel of the implemented feature. Always include visual mock-up**
 
-* each summary has a summary label(min/max etc)
+* summaries are switch on per column
+* each summary type has a label(min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
-* all summary labels are aligned at the start. Summaries aligned at the end.
+* all summary labels are aligned at the start. Summaries results are aligned depending on type of the data in the corresponding column.
+
+![](https://image.ibb.co/dn8yv7/Screen_Shot_2018_03_02_at_17_29_12.png)
+
 
 3.1. End User Experience 
 
