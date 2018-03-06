@@ -1,4 +1,4 @@
-# Column Pinning Specification 
+# Column Pinning Specification
 
 ### Contents
 
@@ -13,10 +13,10 @@
 ## Revision History
 ## <a name='overview'>1. Overview</a>
 Pinned Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
- 
-| Version | User |	Date | Notes |  
-|--|--|--|--|
-|  |  |	 |  |
+
+| Version | User            | Date          | Notes     |
+|--------:|-----------------|---------------|-----------|
+| 0.1     | Stamen Stoychev | March 6, 2018 | API draft |
 
 ### Objectives
 Allow the developer the programatically pin one or more columns to the left or right of the grid.
@@ -28,8 +28,8 @@ Allow the developer the programatically pin one or more columns to the left or r
 
 Developer:
 
- - Story 1: As a citizen developer, I want…, so that I can…  
- - Story 2: As a citizen developer, I want…, so that I can…  
+ - Story 1: As a citizen developer, I want…, so that I can…
+ - Story 2: As a citizen developer, I want…, so that I can…
  - Story 3: As a citizen developer, I want…, so that I can…
 
 End user:
@@ -39,7 +39,7 @@ End user:
  - Story 3: As an end user, I want…, so that I can…
  - Story 4: As an end user, I want…, so that I can…
 
-### Acceptance criteria 
+### Acceptance criteria
 > **Must-have before we can consider the feature a sprint candidate**
 
 1. Programatically pin columns to the left or to the right. Adding a more than one pinned columns positions them to the left of right of the already fixed column.
@@ -54,11 +54,11 @@ End user:
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 
-3.1. End User Experience 
+3.1. End User Experience
 
-3.2. Developer Experience 
+3.2. Developer Experience
 
-3.3. Globalization/Localization 
+3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
@@ -72,29 +72,84 @@ End user:
 
 ### Options
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+1. `IgxGridColumnComponent`
+
+   | Name         | Description                                                                        | Type          | Default value | Valid values    |
+   |--------------|------------------------------------------------------------------------------------|---------------|---------------|-----------------|
+   | pinned       | Whether the column is pinned or not                                                | bool          | false         | true\|false     |
+   | pinLocation  | The column may be pinned either from the start or at the end of the scrolling area | `PinLocation` | Start         | Start\|End      |
+   | ~~pinnable~~ | ~~Specifies if the column can be pinned by the end-user from the UI~~              | ~~bool~~      | ~~false~~     | ~~true\|false~~ |
+
+**Note**: `PinLocation` is an enum that is loaded from `/core/utils`
+
+**Note**: `pinnable` should be used to enable UI for the feature. Without UI it should be skipped. Columns will always be pinnable from the API but it may disallow pinning based on grid configuration or other criteria.
+
+### Properties
+
+1. `IgxGridComponent`
+
+   | Name               | Description                                               | Type                        |
+   |--------------------|-----------------------------------------------------------|-----------------------------|
+   | pinnedStartColumns | (Get) The collection of columns pinned at the start.      | `Array<IgxColumnComponent>` |
+   | pinnedEndColumns   | (Get) The collection of columns pinned at the end.        | `Array<IgxColumnComponent>` |
+   | unpinnedColumns    | (Get) The collection of unpinned columns.                 | `Array<IgxColumnComponent>` |
+   | startPinnedWidth   | (Get) The total width of all columns pinned at the start. | number                      |
+   | endPinnedWidth     | (Get) The total width of all columns pinned at the end.   | number                      |
+   | unpinnedWidth      | (Get)  The total width of all unpinned columns.           | number                      |
+
+2. `IgxGridRowComponent`
+
+   | Name               | Description                                               | Type                        |
+   |--------------------|-----------------------------------------------------------|-----------------------------|
+   | pinnedStartColumns | (Get) The collection of columns pinned at the start.      | `Array<IgxColumnComponent>` |
+   | pinnedEndColumns   | (Get) The collection of columns pinned at the end.        | `Array<IgxColumnComponent>` |
+   | unpinnedColumns    | (Get) The collection of unpinned columns.                 | `Array<IgxColumnComponent>` |
+
+3. `IgxGridColumnComponent`
+
+   | Name         | Description                                                                                          | Type   |
+   |--------------|------------------------------------------------------------------------------------------------------|--------|
+   | visibleIndex | (Get) The visible index of the column including all pinned or unpinned columns before its position.  | number |
 
 ### Methods
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+1. `IgxGridComponent`
+
+   | Name        | Description                | Return type                                     | Parameters |
+   |-------------|----------------------------|-------------------------------------------------|--|
+   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   |  |
+   | unpinColumn | Unpin the specified column | `bool` - whether the unpin is successful or not |  |
+
+2. `IgxGridColumnComponent`
+
+   | Name  | Description       | Return type                                     | Parameters                                         |
+   |-------|-------------------|-------------------------------------------------|----------------------------------------------------|
+   | pin   | Pin this column   | `bool` - whether the pin is successful or not   | location: `PinLocation` - the location for pinning |
+   | unpin | Unpin this column | `bool` - whether the unpin is successful or not |                                                    |
+
+Pinning a column will not succeed if:
+* The new width of the pinned areas exceed the width of the grid
+* The grid does not meet the requirements for pinning to be enabled as specified in the [Assumptions and Limitations](#assumptions-and-limitations) section 
+* The column is already pinned on that location (or the default one)
+
+Unpinning a column will not succeed if:
+* The column is already unpinned 
+
+**Note** - `pin`|`unpin` use the `pinColumn`|`unpinColumn` `igxGridComponent` methods internally
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | true | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
 > **Specify only if applicable**
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
+| Assumptions | Limitation Notes|
 |--|--|
-|  |  |
+| Column Pinning is only available in grids with horizontal scrollbars | Pinning only makes sense when the grid can be scrolled horizontally |
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
