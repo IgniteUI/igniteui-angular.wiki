@@ -14,9 +14,10 @@
 ## <a name='overview'>1. Overview</a>
 Pinned Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
 
-| Version | User            | Date          | Notes     |
-|--------:|-----------------|---------------|-----------|
-| 0.1     | Stamen Stoychev | March 6, 2018 | API draft |
+| Version | User            | Date          | Notes                                   |
+|--------:|-----------------|---------------|-----------------------------------------|
+| 0.1     | Stamen Stoychev | March 6, 2018 | API draft                               |
+| 0.2     | Stamen Stoychev | March 7, 2018 | API changes, developer experience notes |
 
 ### Objectives
 Allow the developer the programatically pin one or more columns to the left or right of the grid.
@@ -53,10 +54,38 @@ End user:
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
-
 3.1. End User Experience
 
+End users are able to pin and therefore leave columns always visible while scrolling the grid horizontally achieving greater usability of the control. All features that are available for unpinned columns are available for pinned columns as well.
+
+End-users are not able to pin columns through the UI of the grid. Developers should supply their own UI for pinning and unpinning.
+
 3.2. Developer Experience
+
+Developers are able to programatically pin or unpin columns as long as the API requirements are met and none of the [limitations](#assumptions-and-limitations) apply to the application scenario.
+
+Pinning a column at the end of the scroll container is as easy as:
+
+```typescript
+import { PinLocation } from "igniteui-angular/core/utils";
+...
+const col = this.grid.getColumnByName(name);
+col.pin(PinLocation.End);
+```
+
+Developers can also subscribe to an event emitted before pinning completes to modify the order of the pinned columns. For example if column "Name" should always be pinned first:
+
+```html
+<igx-grid #grid [data]="localData" [autoGenerate]="true" (onColumnPinning)="columnPinning($event)"></igx-grid>
+```
+
+```typescript
+public columnPinning(event) {
+    if (event.column.field === "Name") {
+        event.insertAtIndex = 0;
+    }
+}
+```
 
 3.3. Globalization/Localization
 
@@ -67,6 +96,8 @@ End user:
 ![](https://image.ibb.co/kxY3oH/Screen_Shot_2018_02_27_at_11_14_34.png)
 
 3.5. Navigation
+
+Pinning columns modifies their order and in turn requires that navigation takes that into account. A new calculated property `visibleIndex` is introduced for the `IgxGridColumnComponent` that returns the index of the column in the context of the combined collection of pinned and unpinned ones. All navigation routines should use that to determine the next item to the left or right of the current one.
 
 3.6. API
 
@@ -88,14 +119,14 @@ End user:
 
 1. `IgxGridComponent`
 
-   | Name               | Description                                               | Type                        |
-   |--------------------|-----------------------------------------------------------|-----------------------------|
-   | pinnedStartColumns | (Get) The collection of columns pinned at the start.      | `Array<IgxColumnComponent>` |
-   | pinnedEndColumns   | (Get) The collection of columns pinned at the end.        | `Array<IgxColumnComponent>` |
-   | unpinnedColumns    | (Get) The collection of unpinned columns.                 | `Array<IgxColumnComponent>` |
-   | startPinnedWidth   | (Get) The total width of all columns pinned at the start. | number                      |
-   | endPinnedWidth     | (Get) The total width of all columns pinned at the end.   | number                      |
-   | unpinnedWidth      | (Get)  The total width of all unpinned columns.           | number                      |
+   | Name               | Description                                                    | Type                        |
+   |--------------------|----------------------------------------------------------------|-----------------------------|
+   | pinnedStartColumns | (Get) The collection of *visible* columns pinned at the start. | `Array<IgxColumnComponent>` |
+   | pinnedEndColumns   | (Get) The collection of *visible* columns pinned at the end.   | `Array<IgxColumnComponent>` |
+   | unpinnedColumns    | (Get) The collection of unpinned columns.                      | `Array<IgxColumnComponent>` |
+   | startPinnedWidth   | (Get) The total width of all columns pinned at the start.      | number                      |
+   | endPinnedWidth     | (Get) The total width of all columns pinned at the end.        | number                      |
+   | unpinnedWidth      | (Get) The total width of all unpinned columns.                 | number                      |
 
 2. `IgxGridRowComponent`
 
@@ -115,10 +146,10 @@ End user:
 
 1. `IgxGridComponent`
 
-   | Name        | Description                | Return type                                     | Parameters |
-   |-------------|----------------------------|-------------------------------------------------|--|
-   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   |  |
-   | unpinColumn | Unpin the specified column | `bool` - whether the unpin is successful or not |  |
+   | Name        | Description                | Return type                                     | Parameters                                     |
+   |-------------|----------------------------|-------------------------------------------------|------------------------------------------------|
+   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   | columnName: `string`, location?: `PinLocation` |
+   | unpinColumn | Unpin the specified column | `bool` - whether the unpin is successful or not | columnName: `string`                           |
 
 2. `IgxGridColumnComponent`
 
@@ -129,6 +160,7 @@ End user:
 
 Pinning a column will not succeed if:
 * The new width of the pinned areas exceed the width of the grid
+* The new width of the pinned areas when all pinned columns are unhidden will exceed the width of the grid
 * The grid does not meet the requirements for pinning to be enabled as specified in the [Assumptions and Limitations](#assumptions-and-limitations) section 
 * The column is already pinned on that location (or the default one)
 
@@ -140,7 +172,7 @@ Unpinning a column will not succeed if:
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | true | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
+| onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
@@ -150,6 +182,7 @@ Unpinning a column will not succeed if:
 | Assumptions | Limitation Notes|
 |--|--|
 | Column Pinning is only available in grids with horizontal scrollbars | Pinning only makes sense when the grid can be scrolled horizontally |
+| A grid with pinned columns will always have a minimal width that allows it to display its scroll container | 
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
