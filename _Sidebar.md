@@ -56,4 +56,4 @@
 
 **[Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)**
 
-**[Column Fixing Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Fixing)**
+**[Column Pinning Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)**
