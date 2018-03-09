@@ -20,16 +20,16 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | 0.2     | Stamen Stoychev | March 7, 2018 | API changes, developer experience notes |
 
 ### Objectives
-Allow the developer the programatically pin one or more columns to the left or right of the grid.
+Allow the developer the programatically pin one or more columns to the start or the end of the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 
 Developer:
 
- - Story 1: As a citizen developer, I want , so that I can…
- - Story 2: As a citizen developer, I want…, so that I can…
- - Story 3: As a citizen developer, I want…, so that I can…
+ - Story 1: As a citizen developer, I want to programatically pin/unpin a column to the start or the end of the grid , so that I can provide pinned columns for the user.
+ - Story 2: As a citizen developer, I want have a sufficient API, so that I can provide a custom UI for the end user.
+
 
 End user:
 
