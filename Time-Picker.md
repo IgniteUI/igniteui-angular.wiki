@@ -35,6 +35,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * use the time format according to the user locale
 * have support for 12H/24H with AM/PM accordingly
 * be able to override the user locale with a custom format
+* be able to enable/disable(default) the spining when incrementing/decrementing a time portion through a boolean option e.g. limitSpin
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
 * be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 1 for Minutes
 * set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 && AM to PM (default) for hours or just "stay there as if they have reached a maximum allowable value"
