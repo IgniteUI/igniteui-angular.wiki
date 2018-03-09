@@ -25,23 +25,32 @@ Allow the developer the programatically pin one or more columns to the left or r
 ## <a name='user-stories'>2. User Stories</a>
 
 
-> **Elaborate more on the multi-facetted use cases**
-
 Developer:
 
- - Story 1: As a citizen developer, I want…, so that I can…
+ - Story 1: As a citizen developer, I want , so that I can…
  - Story 2: As a citizen developer, I want…, so that I can…
  - Story 3: As a citizen developer, I want…, so that I can…
 
 End user:
 
- - Story 1: As an end user, I want to have a column/row pinned, so that I can see them all the time.
- - Story 2: As an end user, I want have columns/rows pinned to the start/end or top/bottom, so that I can position them according to my task.
- - Story 3: As an end user, I want…, so that I can…
- - Story 4: As an end user, I want…, so that I can…
+ - Story 1: As an end user, I want to have one or more columns **pinned**, so that I can see them all the time.
+ - Story 2: As an end user, I want have column pinned to the **start/end**, so that I can position them according to my task.
+ - Story 5: As an end user, I want to visually identify pinned columns, so that I can differentiate them from the rest of the grid.
+ - Story 6: As an end user, I want to have the pinned column always visible, so that I can see them all the time.
+ - Story 7: As an end user, I want to have the horizontal scroll next to the pinned columns area, so that I can scroll the corresponding area.
+ - Story 8: As an end user, I want a browser scroll to be applied to the entire grid if the viewport is below the min width of the grid, so that I can see the pinned columns pinned.
+- Story 9: As an end user, I want a pager to be applied to the entire grid, so that I can see the pinned columns pinned.
+- Story 10: As an end user, I want summaries for pinned columns to be styled as part of the pinned column, so that I can see them as such.
+- Story 11: As an end user, I want summaries/column headers and all appropriate for pinned columns to be styled as part of the pinned column, so that I can see them as such.
+- Story 12: As an end user, I don't want pin a column a part a multicolumn group, so that I can see them as part of a group. I want to pin the entire group.
+- Story 12: As an end user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
 
-### Acceptance criteria
-> **Must-have before we can consider the feature a sprint candidate**
+_TO CONSIDER_
+- Story 12: As an end user, I want to be able to move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
+
+
+
+### Acceptance criteria 
 
 1. Programatically pin columns to the left or to the right. Adding a more than one pinned columns positions them to the left of right of the already fixed column.
 2. Have pinned Columns always on top while horizontal scrolling is applied.
@@ -52,7 +61,6 @@ End user:
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 3.1. End User Experience
 
@@ -93,7 +101,7 @@ public columnPinning(event) {
 
 3.4. User Interface
 
-![](https://image.ibb.co/kxY3oH/Screen_Shot_2018_02_27_at_11_14_34.png)
+![screenshot-2018-3-7 the best fastest angular data grid in the world](https://user-images.githubusercontent.com/23053821/37152315-9c5ae2b0-22e1-11e8-80d5-4f4b237e91e4.png)
 
 3.5. Navigation
 
