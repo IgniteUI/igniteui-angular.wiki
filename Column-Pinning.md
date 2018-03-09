@@ -46,7 +46,7 @@ End user:
 - Story 12: As an end user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
 
 _TO CONSIDER_
-- Story 12: As an end user, I want to be able to move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
+- Story 12: As an end user, I want to be able to resizing/move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
 
 
 
