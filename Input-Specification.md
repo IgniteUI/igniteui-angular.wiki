@@ -19,20 +19,20 @@ Provides implementation of a simple common case, yet customisable input fields.
 
 Developer:
 
-* As a citizen developer, I want to add an input of different html types(date, datetime-local, email, month, number, password, search, tel, text, time, url, week) so that the user can enter different information in the app.
+* As a citizen developer, I want to add an  input of different html **types**(date, datetime-local, email, month, number, password, search, tel, text, time, url, week) so that the user can enter different information in the app.
 * As a developer, I want to add a **single-line** input, so that the user has an example of the input needed. 
 * As a developer, I want to add a **label** (floating-animated, fixed), so that the user would know what to enter. 
 * As a developer, I want to add a **placeholder**, so that the user has an example of the input needed. A placeholder can be used without or with a fixed label.
 * As a developer, I want to add a **hint** (left or/and right aligned), so that the user would have more details and updates (hints/errors) about this field.  The hint text can contain text or/and icons.
 * As a developer, I want to add a **line input or/and text-field box**, so that the user would know where to enter the text. 
-* As a developer, I want to add a **required* **input, so that the user wouldn’t miss those fields. 
+* As a developer, I want to add a **required*** input, so that the user wouldn’t miss those fields. 
 * As a developer, I want to add a **prefix and suffix**, so that I can make a compound input. 
 * As a developer, I want to have **states** and corresponding styles (enabled: idle & empty, hover, press, focus, idle & filled, error, disabled, read-only, valid/invalid, empty/filled )applied the entire input’s elements (divider, label, placeholder, hint text, line, field-box) so that I the user would know the state they are it. 
-* As a developer, I want to let the user submit the input, so that I can process the data. 
+* As a developer, I want to let the user **submit** the input, so that I can process the data. 
 * As a developer, I want to let receive events in every input, so that I can timely update the user (hint).
-* As a developer, I want to be able to make the prefix and suffix actionable, so that the user can further interact with it
-* As a developer, I want to implement a multi-text input, so that the user can enter multiple lines of text.
-* As a developer, I want to be able to add more properties and customise the input in terms of: max-min (length) values, read-only, add patterns so that I can adjust it to my needs. 
+* As a developer, I want to be able to make the prefix and suffix **actionable**, so that the user can further interact with it
+* As a developer, I want to implement a **multi-line** input, so that the user can enter multiple lines of text.
+* As a developer, I want to be able to add more properties and **customise** the input in terms of: max-min (length) values, read-only, add patterns so that I can adjust it to my needs. 
  
 
 End user:
@@ -57,7 +57,7 @@ End user:
 5. Provide label, hint text, placeholder.
 6. Corresponding animations and interactions.
 7. Support line input and text-field box.
-8. **Resizing the the text-field box**
+8. **Resizing the the input box**
 ...
 
 ## <a name='functionality'>3. Functionality</a>
