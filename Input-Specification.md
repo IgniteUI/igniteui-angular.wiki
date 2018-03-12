@@ -21,7 +21,7 @@ Developer:
 
 * As a citizen developer, I want to add an input of different html types(date, datetime-local, email, month, number, password, search, tel, text, time, url, week) so that the user can enter different information in the app.
 * As a developer, I want to add a **single-line** input, so that the user has an example of the input needed. 
-* As a developer, I want to add a **label ** (floating-animated, fixed), so that the user would know what to enter. 
+* As a developer, I want to add a **label** (floating-animated, fixed), so that the user would know what to enter. 
 * As a developer, I want to add a **placeholder**, so that the user has an example of the input needed. A placeholder can be used without or with a fixed label.
 * As a developer, I want to add a **hint** (left or/and right aligned), so that the user would have more details and updates (hints/errors) about this field.  The hint text can contain text or/and icons.
 * As a developer, I want to add a **line input or/and text-field box**, so that the user would know where to enter the text. 
