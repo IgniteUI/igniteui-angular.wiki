@@ -11,7 +11,7 @@
 
 
 ### Objectives
-Provide means for the citizen developers to implement a simple common case, yet customisable input fields with minimal efforts. 
+Provides implementation of a simple common case, yet customisable input fields. 
 
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -19,36 +19,45 @@ Provide means for the citizen developers to implement a simple common case, yet 
 
 Developer:
 
-* As a citizen developer, I want to add text-type input, so that the user can enter information in the app.
-* As a citizen developer, I want to add a text input, so that the user can enter information in the app.
-* As a citizen developer, I want to add an e-mail input, so that the user would enter e-mail address.
-* As a citizen developer, I want to add a password input, so that the user can enter his/her password in a masked. 
-* As a citizen developer, I want to add a search, so that the user would search a list. 
-* As a citizen developer, I want to add a URL, so that the user would enter url. 
-* As a citizen developer, I want to add a number counter, so that the user would set a number using up and down arrows. 
-* As a citizen developer, I want to add a disabled input, so that the user would know that this is not an active field yet. 
--------
-* As a citizen developer, I want to add a placeholder, so that the user has an example of the input needed. 
-* As a citizen developer, I want to add a label (floating, animated, fixed), so that the user would know what to enter. 
-* As a citizen developer, I want to add a required* input, so that the user wouldn’t miss those fields. 
-* As a citizen developer, I want to add a hint text, so that the user would have more details and updates (hints/errors) about this field. 
-* As a citizen developer, I want to add a reset, so that the user would go back to the initial values or clear the input. (search) 
-* As a citizen developer, I want to add (in-line) autocomplete, so that the user would search faster. (search) 
-* As a citizen developer, I want to add a prefix-/-infix-/-suffix, so that I can make a compound input. 
-* As a citizen developer, I want to add a character counter, so that I can track the number of characters. 
-* As a citizen developer, I want to have states applied the input’s divider, label, placeholder, hint text, so that I the user would know if the input is valid or not. 
-* As a citizen developer, I want to let the user submit the input, so that I can process the data. 
-* As a citizen developer, I want to be able to add more properties the input in terms of: max-min (length) values, read-only, add patterns so that I can adjust it to my needs. 
+* As a citizen developer, I want to add an input of different html types(text, number, date, email, password etc) so that the user can enter different information in the app.
+* As a developer, I want to add a **single-line** input, so that the user has an example of the input needed. 
+* As a developer, I want to add a **label **(floating-animated, fixed), so that the user would know what to enter. 
+* As a developer, I want to add a **placeholder**, so that the user has an example of the input needed. A placeholder can be used without or with a fixed label.
+* As a developer, I want to add a **hint** (left or/and right aligned), so that the user would have more details and updates (hints/errors) about this field.  The hint text can contain text or/and icons.
+* As a developer, I want to add a line input or/and text-field box, so that the user would know where to enter the text. 
+* As a developer, I want to add a required* input, so that the user wouldn’t miss those fields. 
+* As a developer, I want to add a prefix and suffix, so that I can make a compound input. 
+* As a developer, I want to have states (enabled: idle & empty, hover, press, focus, idle & filled, error, disabled, read-only, valid/invalid, empty/filled )applied the entire input’s elements (divider, label, placeholder, hint text, line, field-box) so that I the user would know the state they are it. 
+* As a developer, I want to let the user submit the input, so that I can process the data. 
+* As a developer, I want to let receive events in every input, so that I can timely update the user (hint).
+* As a developer, I want to be able to make the prefix and suffix actionable, so that the user can further interact with it
+* As a developer, I want to implement a multi-text input, so that the user can enter multiple lines of text.
+* As a developer, I want to be able to add more properties and customise the input in terms of: max-min (length) values, read-only, add patterns so that I can adjust it to my needs. 
+ 
 
 End user:
+* As an end user, I want enter characters in field, so that I can enter custom values in the application.
+* As an end user, I want to have visual indicator such as **input-line and field-box**, so that I will know where I can enter the characters.
+* As an end user, I want to have **states** such, so that I how I can interact with it.
+* As an end user, I want to a **label**, so that I know what I can enter in it. I want the label to have the corresponding properties to my needs.(floating, fixed)
+* As an end user, I want to a **placeholder**, so that I have an example of what to enter. I want the placeholder to hide on focus, so that I can enter my value.
+* As an end user, I want to have a **hint**, so that I have updates on my input such as counter, error messages etc. I want the hint to be aligned to the left or/and right accordingly.
+* As an end user, I want to have an **asterisk** glyph in the label, so that I would know that the input is required.
+* As an end user, I want to have prefix or/and suffix in the input, so that I would have more context.
+* As an end user, I want to have the prefix or/and suffix actionable in the input, so that I can perform quick action on the input.(clear input)
+* As an end user, I want to multiple lines of text in the input, so that I can add more characters and see them at the same time the input.(clear input)
 
- - Story 1: As an end user, I want…, so that I can…
 
 ### Acceptance criteria 
 
 1. Have input that is focusable.
-2. Have input that provides a way to type characters.
-3. Handle events like blur and focus.
+2. Handle events like blur and focus.
+3. Have input that provides a way to type characters.
+4. Have prefix**/-infix/**-suffix options.
+5. Provide label, hint text, placeholder.
+6. Corresponding animations and interactions.
+7. Support line input and text-field box.
+8. **Resizing the the text-field box**
 ...
 
 ## <a name='functionality'>3. Functionality</a>
@@ -103,3 +112,5 @@ An input is a text field where users enter specific information of different typ
 ## <a name='references'>6. References</a>
 
 https://material.angular.io/components/input/overview
+https://codepen.io/simeonoff/pen/dmyQqw
+https://material.io/guidelines/components/text-fields.html#text-fields-field-variations
