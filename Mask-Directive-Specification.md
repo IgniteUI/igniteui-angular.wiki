@@ -67,18 +67,18 @@ Implement custom logic when the value changes
 ```
 myValue = "1234567890";
 myMask = "(000) 0000-000";
-row: string;
+raw: string;
 formatted: string;
 
 handleValueChange(event) {
-  this.row = event.rowValue;
-  this.formatted = event.formattedVal;
+  this.raw = event.rawValue;
+  this.formatted = event.formattedValue;
 }
 
 
-<input type="text" igxInput [(ngModel)]="myValue" [igxMask]="myMask" (dataValueChange)="handleValueChange($event)"/>
+<input type="text" igxInput [(ngModel)]="myValue" [igxMask]="myMask" (onValueChange)="handleValueChange($event)"/>
 
-<div>Row value: {{row}}</div>
+<div>Row value: {{raw}}</div>
 <div>Formatted value: {{formatted}}</div>
 ```
 
@@ -98,6 +98,6 @@ handleValueChange(event) {
 
 | Name | Description |
 | :--- | :--- |
-| dataValueChange	| Fires each time the value changes  |
+| onValueChange	| Fires each time the value changes  |
 
 
