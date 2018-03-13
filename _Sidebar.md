@@ -6,7 +6,7 @@
 
 **[Label Specification](/IgniteUI/igniteui-js-blocks/wiki/Label-Specification)**
 
-**[Input Specification](/IgniteUI/igniteui-js-blocks/wiki/Input-Specification)**
+**[Input Group Specification](/IgniteUI/igniteui-angular/wiki/Input-Group-Specification)**
 
 **[Layout and Flex Spec](/IgniteUI/igniteui-js-blocks/wiki/Layout-and-Flex-Specifications)**
 
