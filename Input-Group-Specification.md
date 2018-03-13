@@ -27,7 +27,7 @@ Developer:
 * As a developer, I want to add a **line input or/and text-field box**, so that the user would know where to enter the text. 
 * As a developer, I want to add a **required*** input, so that the user wouldn’t miss those fields. 
 * As a developer, I want to add a **prefix and suffix**, so that I can make a compound input. 
-* As a developer, I want to have **states** and corresponding styles (enabled: idle & empty, hover, press, focus, idle & filled, error, disabled, read-only, valid/invalid, empty/filled )applied the entire input’s elements (divider, label, placeholder, hint text, line, field-box) so that the user would know the state they are in. 
+* As a developer, I want to have **states** and corresponding material design styles (enabled: idle & empty, hover, press, focus, idle & filled, error, disabled, read-only, valid/invalid, empty/filled )applied the entire input’s elements (divider, label, placeholder, hint text, line, field-box) so that the user would know the state they are in. 
 * As a developer, I want to timely inform the user about the input state through the hint text.
 * As a developer, I want to be able to make the prefix and suffix **actionable**, so that the user can further interact with it.
 * As a developer, I want to implement a **multi-line** input(textarea), so that the user can enter multiple lines of text.
@@ -36,7 +36,7 @@ Developer:
 End user:
 * As an end user, I want enter characters in field, so that I can have custom values in the application.
 * As an end user, I want to have visual indicator such as **bottom-line, box outline, or border outline**, so that I will know where I can enter the characters.
-* As an end user, I want to have **states**, so that I know how to interact with it.
+* As an end user, I want to have **states**, so that I know how to interact with the input group.
 * As an end user, I want to have a **label**, so that I can specify a label for the input. I want the label to have the corresponding properties to my needs(floating or fixed).
 * As an end user, I want to have a **hint** area, so that I get updates about my input such as counters, error/success messages, etc. I want the hint content to be aligned to the left and/or to the right accordingly.
 * As an end user, I want to have an **asterisk** glyph in the label, so that I would know that the input is required.
