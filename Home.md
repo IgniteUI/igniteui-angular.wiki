@@ -15,6 +15,7 @@
 * [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [Summaries](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
 * [Column Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)
+* [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
 ***
 
 
