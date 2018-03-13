@@ -20,7 +20,7 @@
 
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
-* [Input](/IgniteUI/igniteui-angular/wiki/Input-Specification)
+* [Input Group](/IgniteUI/igniteui-angular/wiki/Input-Group-Specification)
 * [Layout and Flex](/IgniteUI/igniteui-angular/wiki/Layout-and-Flex-Specifications)
 * [Button](/IgniteUI/igniteui-angular/wiki/Button-Specification)
 * [Ripple](/IgniteUI/igniteui-angular/wiki/Ripple-Specification)
