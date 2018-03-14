@@ -31,16 +31,30 @@ In case of **percentage units**, all columns width are adjusted to preserve the 
 
 * As a developer, I want to configure **minimum** and **maximum** allowable column widths, so that I can restrict the end users to resizing columns to specific sizes.
 
-* As a developer, I want to enable best fit (auto) sizing via double clicking the resize icon on the header – the column will be sized to the longest currently visible cell value, so that the user can see the entire content. more at [Assumptions and Limitations](#assumptions-and-limitations)
+* As a developer, I want to enable best **fit (auto) sizing** via double clicking the resize icon on the header – the column will be sized to the longest currently visible cell value, so that the user can see the entire content. more at [Assumptions and Limitations](#assumptions-and-limitations)
 
-* As a developer, I want to be able to style the resize indicator.
+* As a developer, I want to be able to **style** the resize indicator.
 
+* As a developer I want to enable columns resizing to **multicolumn headers**. 
 
+* As a developer I want to enable columns resizing to **multicolumn headers. 
+ 
 End user:
 
-* As an end user, I want to be able to resize columns via dragging the column header edge border.
-* As an end user, I want a visual clue that the column can be resized, when the mouse is positioned over the header edge.
-* As an end user, I want a visual clue (resize indicator) while dragging, so that I can have a resize preview.
+* As an end user, I want to be able to **resize columns**, so that I can adjust the size of the columns.
+
+* As an end user, I want to have **resize indicator**, when the mouse is positioned over the header side border, so that I would that I can resize the columns.
+
+* As an end user, I want to resize the columns by click, dragging and dropping the visual indicator.
+
+* As an end user, I want a *resize preview* while dragging, so that I can have a resize preview.
+
+* As an end user, I want to be able to resize the columns so that exceed the grid width, so that I can view columns resized to my needs. (**Excel-like way**)
+
+* As an end user, I want to **auto-size** a column by double clicking on resize indicator, so that I can see the column contate without it being truncated.
+
+* As an end user, I want to be able to resize columns with **multicolumn headers**, **pinning applied**, etc.
+
 
 ### Acceptance criteria 
 > 
@@ -55,6 +69,14 @@ End user:
 
 
 3.1. End User Experience 
+
+Ends users are able to resize columns to their needs, so that they can see more or less of certain columns. The resizing is done with click and drag of the resizing indicator. While dragging occurs there is a visual indication of the new position of the dragged border. Resizing applies at drag drop.(deffered resizing) The resizing affects the width of the grid.
+
+ When resizing a child column, the parent column should also be resized. Same for when resizing the parent column – child column should adjust their sizes proportionally.
+
+Pinned columns – pinned column can be resized but resizing will be limited to 80% of the overall grid width.**
+
+
 
 3.2. Developer Experience 
 
