@@ -45,11 +45,13 @@ End user:
 
 * As an end user, I want to have **resize indicator**, when the mouse is positioned over the header side border, so that I would that I can resize the columns.
 
-* As an end user, I want to resize the columns by click, dragging and dropping the visual indicator.
+* As an end user, I want to resize the columns by click, dragging and dropping the visual indicator, so that I can resize interactively.
 
-* As an end user, I want a *resize preview* while dragging, so that I can have a resize preview.
+* As an end user, I want a **resize preview* while dragging, so that I can have a resize preview.
 
-* As an end user, I want to be able to resize the columns so that exceed the grid width, so that I can view columns resized to my needs. (**Excel-like way**)
+* As an end user, I want to be able to resize the columns so that exceed the grid width, so that I am informed that I have exceeded the grid width. (**Excel-like way**)
+
+* As an end user, I want to be see a horizontal scoll when I excede, so that I can view columns resized to my needs. 
 
 * As an end user, I want to **auto-size** a column by double clicking on resize indicator, so that I can see the column contate without it being truncated.
 
@@ -72,9 +74,11 @@ End user:
 
 Ends users are able to resize columns to their needs, so that they can see more or less of certain columns. The resizing is done with click and drag of the resizing indicator. While dragging occurs there is a visual indication of the new position of the dragged border. Resizing applies at drag drop.(deffered resizing) The resizing affects the width of the grid.
 
- When resizing a child column, the parent column should also be resized. Same for when resizing the parent column – child column should adjust their sizes proportionally.
+ When resizing a child column, the parent header should also be resized. Same for when resizing the parent column – child column should adjust their sizes proportionally.
 
-Pinned columns – pinned column can be resized but resizing will be limited to 80% of the overall grid width.**
+**Pinned columns – pinned column can be resized but resizing will be limited to 80% of the overall grid width.**
+
+Summaries should be resized accordingly as part of the column at the same time.
 
 
 
