@@ -20,14 +20,21 @@ Provides deffered column resizing for the igxGrid.
 
 Developer:
 
-* As developer, I want to enable column resizing _entire grid?_ . I want to explicitly disable specific columns from being resized.
-* As a developer, I want to choose between resizing modes:
- - _by resizing a column_ it changes the width of the grid itself (a horizontal scrollbar appears if necessary)
- - resizing a column affects the next column's size and preserves the overall width of the grid
-* As a developer, I want to be notified when a column is resized, so that I can add custom logic.
-* As a developer, I want to configure minimum and maximum allowable column widths, so that I can restrict the end users to resizing columns to specific sizes.
-* As a developer, I want to enable best fit (auto) sizing via double clicking the resize icon on the header – the column will be sized to the longest currently visible cell value.
-* As a developer, I want to be able to size a column programmatically.
+* As developer, I want to **enable deffered resizing** per column, so that I can allow the user to modify their width. more at [Assumptions and Limitations](#assumptions-and-limitations)
+
+* As a developer, I want to allow a **Excel-like resizing** mode that changes the width of the grid itself, so that I can allow the user to have more freedom. The resizing affects all following columns and if the grid exceeds it's width, a horizontal scroll appears.
+
+In case of **percentage units**, all columns width are adjusted to preserve the overall width of the grid (this would be implemented internally). more at [Assumptions and Limitations](#assumptions-and-limitations)
+
+ 
+* As a developer, I want to be **notified** when a column is resized, so that I can add custom logic.
+
+* As a developer, I want to configure **minimum** and **maximum** allowable column widths, so that I can restrict the end users to resizing columns to specific sizes.
+
+* As a developer, I want to enable best fit (auto) sizing via double clicking the resize icon on the header – the column will be sized to the longest currently visible cell value, so that the user can see the entire content. more at [Assumptions and Limitations](#assumptions-and-limitations)
+
+* As a developer, I want to be able to style the resize indicator.
+
 
 End user:
 
@@ -36,11 +43,10 @@ End user:
 * As an end user, I want a visual clue (resize indicator) while dragging, so that I can have a resize preview.
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
+> 
 
-1.
-2.
-3.
+1. Deffered resizing.
+2. Resizing will affect the overall width of the grid.
 ...
 
 ## <a name='functionality'>3. Functionality</a>
@@ -91,4 +97,4 @@ End user:
 |  |  |
 
 ## <a name='references'>6. References</a>
-> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
+
