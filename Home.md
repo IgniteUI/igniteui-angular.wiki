@@ -15,12 +15,13 @@
 * [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [Summaries](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
 * [Column Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)
+* [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
 ***
 
 
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
-* [Input](/IgniteUI/igniteui-angular/wiki/Input-Specification)
+* [Input Group](/IgniteUI/igniteui-angular/wiki/Input-Group-Specification)
 * [Layout and Flex](/IgniteUI/igniteui-angular/wiki/Layout-and-Flex-Specifications)
 * [Button](/IgniteUI/igniteui-angular/wiki/Button-Specification)
 * [Ripple](/IgniteUI/igniteui-angular/wiki/Ripple-Specification)

@@ -6,7 +6,7 @@
 
 **[Label Specification](/IgniteUI/igniteui-js-blocks/wiki/Label-Specification)**
 
-**[Input Specification](/IgniteUI/igniteui-js-blocks/wiki/Input-Specification)**
+**[Input Group Specification](/IgniteUI/igniteui-angular/wiki/Input-Group-Specification)**
 
 **[Layout and Flex Spec](/IgniteUI/igniteui-js-blocks/wiki/Layout-and-Flex-Specifications)**
 
@@ -57,3 +57,5 @@
 **[Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)**
 
 **[Column Pinning Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)**
+
+**[Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing**
