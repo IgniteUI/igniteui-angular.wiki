@@ -81,13 +81,16 @@ With the `primaryKey` feature being implemented, all other functionality is expe
 
 ## User stories
 ```
-As a developer, I want to have the option to wrtie code that addresses and directly influences rows that are outside of the view port when using grid virtualization
+As a developer, I want to have the option to wrtie code that addresses and directly influences rows
+that are outside of the view port when using grid virtualization
 ```
 ---
 ```
-As a developer, I want to be able to easily reference of a row (regardless whether it is in the viewport or not, e.g. the grid might be filtered to exclude it) that matches an outside condition, e.g. get a reference for a user entered ID
+As a developer, I want to be able to easily reference of a row (regardless whether it is in the viewport or not, 
+e.g. the grid might be filtered to exclude it) that matches an outside condition, e.g. get a reference for a user entered ID
 ```
 ---
 ```
-As an end user, I would like to have persistent row selection that is not influenced with the row entering or exiting the viewport.
+As an end user, I would like to have persistent row selection that is not influenced with the row entering
+or exiting the viewport.
 ```
