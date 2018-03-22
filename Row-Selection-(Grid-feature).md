@@ -1,4 +1,4 @@
-# Row Selectors Specification
+# Row Selection Specification
 
 ### Contents
 
