@@ -78,9 +78,9 @@ Navigation between tab items (if needed) would be done by using scroll buttons o
 |--|--|--|--|--|
 | `selectedIndex` | The index of the selected tab. |  |  |  |
 | `selectedTab` | The last selected tab. |  |  |  |
-| `icon` | Defines the icon of a tab. |  |  |  |
-| `label` | Defines the label of a tab. |  |  |  |
-| `isDisabled` | Defines if the tab is enabled/disabled. |  |  |  |
+| `icon` | Set an icon of a tab. |  |  |  |
+| `label` | Set the label of a tab. |  |  |  |
+| `isDisabled` | Set if the tab is enabled/disabled. |  |  |  |
 
 
 ### Methods
