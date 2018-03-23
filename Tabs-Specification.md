@@ -87,7 +87,7 @@ Navigation between tab items (if needed) would be done by using scroll buttons o
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `select` | Selects tab/content and make them active/visualized/displayed |  |  |
+| `select` | Selects tab and its content. |  |  |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
