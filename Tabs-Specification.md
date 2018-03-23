@@ -1,0 +1,110 @@
+# Tabs Specification 
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [ARIA support](#aria-support)
+5. [References](#references)
+
+## <a name='overview'>1. Overview</a>
+
+`igx-tabs` component is used to organize or switch between similar data sets. It should be a wrapper component for `igx-tab-item` and `igx-tabs-group` that will represent respectively the container for the data and the tab header. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
+
+Tabs are ordered in a single row above their associated content. 
+
+	<igx-tabs>
+		<igx-tabs-group label="Tab 1">
+    		<h1>Tab 1 Content</h1>
+    		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    	</igx-tabs-group>
+    	<igx-tabs-group label="Tab 2">
+	    	<h1>Tab 2 Content</h1>
+	    	<p>Lorem ipsum dolor sit amet...</p>
+    	</igx-tabs-group>
+	</igx-tabs>
+
+### Objectives
+`igx-tabs` should follow the mobile-first approach and should be suitable for hybrid applications. Its
+`igx-tabs-group` should be associated with particular `igx-tab-item` and the tabs component should synchronize their states. The tabs definition should be achieved by a minimum code.
+
+## <a name='user-stories'>2. User Stories</a>
+
+Developer:
+
+ - Story 1: As a citizen developer, I want to display multiple tabs items with their associate groups in a tabs component and scroll them if they don't fit in.
+ - Story 2: As a citizen developer, I want to customize each tab with label, icon, both.
+ - Story 3: As a citizen developer, I want to have the option to set the currently selected tab item through code
+
+End user:
+
+ - Story 1: As an end user, I want to navigate between the tabs upon click. 
+ - Story 2: As an end user, I want to navigate between the invisible tabs using scroll when there are many tabs that don't fit the parent container. 
+ - Story 3: As an end user, I want to have customized tabs with label, icon or both.
+
+### Acceptance criteria 
+
+1. The tabs component should calculate its layout based on the Material guidelines.
+2. The tabs should be scrollable in the container through buttons, or "More" tab should be provided to list the not visible tabs and possibility to select specific tab.
+3. The developer should be able to determine whether the tab item is disabled.
+4. The developer should be able to customize the tab item by icon and label or custom template.
+5. The developer should be able to set random HTML content in a group.
+6. The developer should be able to specify explicitly the selected tab item through code.
+6. The end user should be able to select a tab item/group.
+7. The tabs and their content should synchronize their states: selected/disabled.
+
+## <a name='functionality'>3. Functionality</a>
+
+3.1. End User Experience 
+
+User should have top tabs navigation that is not limited to 3-4 tabs and can scroll when there are many tabs.
+
+3.2. Developer Experience 
+- The developer should be able to add multiple tab items. 
+- The developer should be able to specify the mechanism for tab positioning (fixed, content fit).  
+- The developer should be able to set enable/disable state to tabs items.
+- Tabs component should provided its current selected tab item and its index.
+
+3.3. Navigation
+
+Navigation between tab items (if needed) would be done by using scroll buttons or "More" items option. 
+
+3.6. API
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| `selectedIndex` | The index of the selected tab. |  |  |  |
+| `selectedTab` | The last selected tab. |  |  |  |
+| `icon` | Defines the icon of a tab. |  |  |  |
+| `label` | Defines the label of a tab. |  |  |  |
+| `isDisabled` | Defines if the tab is enabled/disabled. |  |  |  |
+
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+| `select` | Selects tab/content and make them active/visualized/displayed |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| `onTabItemSelected` | Emitted when the tab item is selected. |  |  |
+| `onTabItemDeselected` | Emitted when the tab item is deselected. |  |  |
+
+## <a name='aria-support'>4. ARIA Support</a>
+
+- Roles:
+	- Tabs has `tabs` role.
+	- Panel content area has `tabspanel` role.
+	- Tabs has `tabitem` role.
+- Attributes: 
+	- Include `aria-controls` to link each tab to its content.
+	- Maintain `aria-selected` state between tab item and tab item content.
+
+## <a name='references'>6. References</a>
+- https://material.io/guidelines/components/tabs.html 
+- https://material.angular.io/components/tabs/overview 
