@@ -32,16 +32,38 @@ Tabs are ordered in a single row above their associated content.
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
+As a citizen developer, I want to:
+ - display multiple tabs items with their associate groups in a tabs component and scroll them if they don't fit in.
+ - customize each tab with label, icon, both.
+ - have the option to set the currently selected tab item through code.
+ - be able to choose between 2 types of tabs:
+* fixed size. All tabs are equal size and fit the width of the tabs group.
+* content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
 
- - Story 1: As a citizen developer, I want to display multiple tabs items with their associate groups in a tabs component and scroll them if they don't fit in.
- - Story 2: As a citizen developer, I want to customize each tab with label, icon, both.
- - Story 3: As a citizen developer, I want to have the option to set the currently selected tab item through code
+ - to have two options when the tabs overflow of their container:
+* have scrollable tabs.
+* have a dropdown icon that shows the hidden content.
+
+
 
 End user:
+As an end user, I want to: 
+ - navigate between the tabs upon click. 
+ - navigate between the invisible tabs using scroll when there are many tabs that don't fit the parent container. 
+ - have customized tabs with label, icon or both.
 
- - Story 1: As an end user, I want to navigate between the tabs upon click. 
- - Story 2: As an end user, I want to navigate between the invisible tabs using scroll when there are many tabs that don't fit the parent container. 
- - Story 3: As an end user, I want to have customized tabs with label, icon or both.
+Width minimum and maximum (inclusive of padding)
+
+    Maximum (whichever fits and is smaller): 264dp or (the value of view size minus 56dp)
+    Minimum: 160dp for larger views, 72 dp for smaller views
+
+Height
+
+    48dp
+
+Alignment
+
+    Centered or aligned with left keyline
 
 ### Acceptance criteria 
 
