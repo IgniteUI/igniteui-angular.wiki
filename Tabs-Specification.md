@@ -26,12 +26,13 @@ Tabs are ordered in a single row above their associated content.
 	</igx-tabs>
 
 ### Objectives
-`igx-tabs` should follow the mobile-first approach and should be suitable for hybrid applications. Its
+
 `igx-tabs-group` should be associated with particular `igx-tab-item` and the tabs component should synchronize their states. The tabs definition should be achieved by a minimum code.
 
 ## <a name='user-stories'>2. User Stories</a>
 
-Developer:
+**Developer:**
+
 As a citizen developer, I want to:
  - display multiple tabs items with their associate groups in a tabs component and scroll them if they don't fit in.
  - customize each tab with label, icon, both.
@@ -41,12 +42,13 @@ As a citizen developer, I want to:
    * content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
 
  - to have two options when the tabs overflow of their container:
-  * have scrollable tabs.
-  * have a dropdown icon that shows the hidden content.
+   * have scrollable tabs.
+   * have a dropdown icon that shows the hidden content.
 
 
 
-End user:
+**End user:**
+
 As an end user, I want to: 
  - navigate between the tabs upon click. 
  - navigate between the invisible tabs using scroll when there are many tabs that don't fit the parent container. 
