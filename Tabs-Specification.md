@@ -37,12 +37,12 @@ As a citizen developer, I want to:
  - customize each tab with label, icon, both.
  - have the option to set the currently selected tab item through code.
  - be able to choose between 2 types of tabs:
-* fixed size. All tabs are equal size and fit the width of the tabs group.
-* content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
+   * fixed size. All tabs are equal size and fit the width of the tabs group.
+   * content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
 
  - to have two options when the tabs overflow of their container:
-* have scrollable tabs.
-* have a dropdown icon that shows the hidden content.
+  * have scrollable tabs.
+  * have a dropdown icon that shows the hidden content.
 
 
 
