@@ -26,7 +26,7 @@ The `igx-grid` should support selection of one or more rows, through a checkbox 
 ## <a name='user-stories'>2. User Stories</a>
 
 #### As an end user, I want to
-* to select/deselect grid columns, using a checkbox
+* to select/deselect grid rows, using a checkbox
 * to select/deselect checkbox, using space key
 * the checkbox column to be always the first column
 * the checkbox column to be always visible
