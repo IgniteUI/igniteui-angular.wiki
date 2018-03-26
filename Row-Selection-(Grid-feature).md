@@ -106,6 +106,7 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 
    | Name    | Description       | Return type                                        | Parameters |
    |---------|-------------------|----------------------------------------------------|------------|
+   | isSelected  |             | `bool` - whether the row is selected or not        |            |
    | select  | Select this row   | `bool` - whether the select is successful or not   |            |
    | deselect| Deselect this row | `bool` - whether the deselect is successful or not |            |
 
