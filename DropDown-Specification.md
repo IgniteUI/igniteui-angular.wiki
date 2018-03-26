@@ -5,7 +5,10 @@ Allows the user to choose a single option from a list. The list itself can be an
 > The dropdown element uses the Toggle box properties.
 
 As an user I want to 
-* **select a value** from a list.
+
+* **select a value** from a dropdown list.
+
+* have remembered the **last selected item** or have a preselected one.
 
 * know the current **state** of the dropdown is active, disabled, readonly or in focus.
 
@@ -13,7 +16,13 @@ As an user I want to
 
 * have a default selection already made.(empty one, a default one, or the first one in the list)
 
-*  change the selected values indefinitely.
+* change the selected values indefinitely.
+
+* have or not animations on dropdown open. 
+
+* have dropdown **opening positions** that are meaningful and dependent on my needs. 
+
+* have **separators** in the dropdown list, so that I have the items organized depening on my needs.
 
 * have to access the dropdown using just keyboard.
 
@@ -27,6 +36,17 @@ On following B keypresses after reaching the last item that starts with a B, the
 /Users/sbozalieva/Desktop/Screen Shot 2018-02-08 at 12.48.15.png
 
 Dev.
+* to be able to implement the dropdown to any kind of anchor.
+* to have the open the dropdown within the viewport.
+* set max(min) width of the dropdown.
+* set max  height, and if it is exeeded a vertical scroll schould appear.
+* to have verticall scroll if the dropwdown reaches a viewport edge.
+* to save the **last selected item**, or pre-select an item.
+* be able to select from **different animations or disable** all animation for the dropdown opening, so that the interaction is meaningful.
+* default **opening positions** (Top start, Top end, Bottom start, Bottom end)
+* be able to customize the opening position by **anrchor margins** (Top, Bottom, Left, Right) in pixels.
+* to add a **separator** in the dropdown items so that I can organize them better.
+
 ## Keyboard Navigation
 
 Down Arrow: Focus next option
