@@ -37,7 +37,7 @@ As a citizen developer, I want to:
  - display multiple tabs items with their associate groups in a tabs component and scroll them if they don't fit in.
  - customize each tab with label, icon, both.
  - have the option to set the currently selected tab item through code.
- - be able to choose between 2 types of tabs:
+ - be able to choose between 2 types of tabs using `type`:
    * fixed size. All tabs are equal size and fit the width of the tabs group.
    * content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
 
