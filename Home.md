@@ -11,7 +11,7 @@
 
 #### igxGrid
 * [Grid](/IgniteUI/igniteui-angular/wiki/igxGrid-Specification)
-* [GridExcelExporter](/IgniteUI/igniteui-angular/wiki/GridExcelExporter-Specification)
+* [IgxExcelExporterService](/IgniteUI/igniteui-angular/wiki/IgxExcelExporterService-Specification)
 * [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [Summaries](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
 * [Column Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)
