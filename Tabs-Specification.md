@@ -82,7 +82,17 @@ Alignment
 
 3.1. End User Experience 
 
-User should have top tabs navigation that is not limited to 3-4 tabs and can scroll when there are many tabs.
+**Scrollable Tabs**:
+As the tab items overflow the tabs container, a designated area appears at the start and at the end of the tabs container. The occucance visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start is empty, and at the end it has an arrow pointing to the end. After a scroll the first area is populated with an arrow pointing at the start. 
+
+In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the later is seen fully visible. 
+
+The scroll's range is done in pixels.
+
+
+**DropDown Menu**:
+
+
 
 3.2. Developer Experience 
 - The developer should be able to add multiple tab items. 
@@ -92,7 +102,13 @@ User should have top tabs navigation that is not limited to 3-4 tabs and can scr
 
 3.3. Navigation
 
-Navigation between tab items (if needed) would be done by using scroll buttons or "More" items option. 
+### Keyboard navigation
+LEFT_ARROW	Move focus to previous tab
+RIGHT_ARROW	Move focus to next tab
+HOME	Move focus to first tab
+END	Move focus to last tab
+RIGHT_ARROW	Move focus to next tab
+SPACE or ENTER	Switch to focused tab
 
 3.6. API
 
