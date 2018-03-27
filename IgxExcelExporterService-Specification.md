@@ -1,4 +1,4 @@
-Feature specification for the GridExcelExporter feature.
+Feature specification for the IgxExcelExporterService feature.
 
 ### Contents
 
