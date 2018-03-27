@@ -17,19 +17,19 @@
 ## <a name='user-stories'>2. User Stories</a>
 
 
-Developer:
+As a Developer I want to:
 
-* to be able to implement the dropdown to any kind of anchor.
+* be able to implement the dropdown to any kind of anchor.
 
-* to have the open the dropdown within the viewport.
+* have the open the dropdown within the viewport.
 
 * set max(min) width of the dropdown.
 
 * set max  height, and if it is exeeded a vertical scroll schould appear.
 
-* to have verticall scroll if the dropwdown reaches a viewport edge.
+* have verticall scroll if the dropwdown reaches a viewport edge.
 
-* to save the **last selected item**, or pre-select an item.
+* save the **last selected item**, or pre-select an item.
 
 
 * be able to select from **different animations or disable** all animation for the dropdown opening, so that the interaction is meaningful.
@@ -38,10 +38,10 @@ Developer:
 
 * be able to customize the opening position by **anrchor margins** (Top, Bottom, Left, Right) in pixels.
 
-* to add a **separator** in the dropdown items so that I can organize them better.
+* add a **separator** in the dropdown items so that I can organize them better.
 
 
-End user:
+As an End user I want to:
 
  * know the current **state** of the dropdown is active, disabled, readonly or in focus, so that I would I can interact with it.
 
@@ -135,4 +135,7 @@ https://www.w3.org/TR/wai-aria-1.1/#aria-selected
 |  |  |
 
 ## <a name='references'>6. References</a>
-> **Specify all referenced external sources**
+
+https://material-components-web.appspot.com/select.html
+https://material.angular.io/components/select/overview
+https://material.angular.io/components/menu/overview
