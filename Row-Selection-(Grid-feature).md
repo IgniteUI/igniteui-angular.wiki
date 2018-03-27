@@ -13,8 +13,8 @@
 
 | Version | User             | Date           | Notes                                     |
 |--------:|------------------|----------------|-------------------------------------------|
-| 0.1     | Nikolay Alipiev  | March 22, 2018 | Initial Draft                               |
-
+| 0.1     | Nikolay Alipiev  | March 22, 2018 | Initial Draft                             |
+| 0.2     | Nikolay Alipiev  | March 27, 2018 | API Renaming                              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -52,7 +52,7 @@ Users are able to select and deselect row, using a checkbox, that is pinned at t
 Enabling the row selection behavior in the grid is as easy as:
 
 ```html
-<igx-grid #grid [data]="localData" [selectable]="true"></igx-grid>
+<igx-grid #grid [data]="localData" [rowSelectable]="true"></igx-grid>
 ```
 
 Developers are able to programmatically select/deselect rows. The identification of the rows, happen according the the grid primaryKey.
@@ -60,20 +60,20 @@ Developers are able to programmatically select/deselect rows. The identification
 Selection of rows is as easy as:
 
 ```typescript
-this.grid.select([row1,row3,row5]);
+this.grid.selectRows([row1,row3,row5]);
 ```
 
 Developers can also subscribe to an event emitted before the row selection is copmleted:
 
 ```html
-<igx-grid #grid [data]="localData" [selectable]="true" (onRowSelection)="rowSelection($event)"></igx-grid>
+<igx-grid #grid [data]="localData" [rowSelectable]="true" (onRowSelection)="rowSelection($event)"></igx-grid>
 ```
 
 ```typescript
 public rowSelection(event) {
     const grid = event.row.grid;
-    grid.deselectAll();
-    grid.select([event.row]);
+    grid.deselectAllRows();
+    grid.selectRows([event.row]);
 }
 ```
 
@@ -88,7 +88,7 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
-   | selectable      | Enable row selection for the grid                 | boolean                     |
+   | rowSelectable   | Enable row selection for the grid                 | boolean                     |
 
 ### Methods
 
@@ -96,11 +96,11 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | getSelection | Get current selection state    | `Array<IgxRowComponent>`- array with selected rows| |
-   | select   | Select specified rows      | `bool`- whether the select was successful or not | `Array<IgxRowComponent>`, clearCurrentSelection: `boolean`    |
-   | deselect | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<IgxRowComponent>` |
-   | selectAll| Select all rows            | `bool`- whether the select is successful or not  |                          |
-   | deselectAll| Select all rows          | `bool`- whether the deselect is successful or not|                          |
+   | selectedRows | Get current selection state    | `Array<IgxRowComponent>`- array with selected rows| |
+   | selectRows   | Select specified rows      | `bool`- whether the select was successful or not | `Array<IgxRowComponent>`, clearCurrentSelection: `boolean`    |
+   | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<IgxRowComponent>` |
+   | selectAllRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
+   | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                          |
 
 2. `IgxGridRowComponent`
 
