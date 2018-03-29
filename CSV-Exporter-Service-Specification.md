@@ -4,7 +4,7 @@ Character separated values formats allow storing tabular data in plain text. A f
 # Objectives 
 Provide an option to export IgniteUI for Angular Grid component to a character separated values format. By default the resulting text file will fully represent the exported grid, meaning that it will contain the data from all the columns and rows visible to the end user, in the order they are shown. All the filtered out and hidden rows and columns shouldn't be a part of the exported file.
 
-However, we will also allow the developers to specify whether they want to honor of ignore certain features when exporting the grid. The developers will also be able to prevent the exporting of columns and rows that are visible in the grid and change exported values.
+However, we will also allow the developers to specify whether they want to honor or ignore certain features when exporting the grid. The developers will also be able to prevent the exporting of columns and rows that are visible in the grid and change exported values.
 
 Another option available to the developer will be to export arrays with homogeneous object, string, number or date data.
 
