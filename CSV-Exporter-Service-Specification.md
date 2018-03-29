@@ -13,20 +13,20 @@ We will only support ".csv", ".tsv" and ".tab" file formats and the exporter wil
 # User Stories
 ## Developer:
 
-As a developer, I want to provide options for exporting the IgxGridComponent.
-As a developer, I want to be able to specify a delimiter different from "," and "\t".
-As a developer, I want to be able to control which columns and rows are exported with options to change the exported data.
-As a developer, I want additional features that affect the UI of the grid to also be reflected in the exported data.
-As a developer, I want to be able to export homogeneous array data.
+* As a developer, I want to provide options for exporting the IgxGridComponent.
+* As a developer, I want to be able to specify a delimiter different from "," and "\t".
+* As a developer, I want to be able to control which columns and rows are exported with options to change the exported data.
+* As a developer, I want additional features that affect the UI of the grid to also be reflected in the exported data.
+* As a developer, I want to be able to export homogeneous array data.
 ## End user:
 
-As an end user, I want to be able to export the grid I am working on directly to plain text.
-As an end user, I want the exported grid data to closely represent the grid shown on the screen.
+* As an end user, I want to be able to export the grid I am working on directly to plain text.
+* As an end user, I want the exported grid data to closely represent the grid shown on the screen.
 
 ## Acceptance criteria
-Be able to export the IgxGrid and the resulting file to closely represent the grid.
-Be able to prevent any column or row from exporting.
-Be able to export homogeneous array data.
+* Be able to export the IgxGrid and the resulting file to closely represent the grid.
+* Be able to prevent any column or row from exporting.
+* Be able to export homogeneous array data.
 
 # Functionality
 The exporter will provide means of exporting the IgxGrid to .csv, .tsv and .tab files. 
