@@ -100,9 +100,8 @@ The scroll's range is done in pixels.
 - The developer should be able to set enable/disable state to tabs items.
 - Tabs component should provided its current selected tab item and its index.
 
-3.3. Navigation
+3.3. Keyboard navigation
 
-### Keyboard navigation
 LEFT_ARROW	Move focus to previous tab
 RIGHT_ARROW	Move focus to next tab
 HOME	Move focus to first tab
@@ -110,9 +109,9 @@ END	Move focus to last tab
 RIGHT_ARROW	Move focus to next tab
 SPACE or ENTER	Switch to focused tab
 
-3.6. API
+3.4. API
 
-### Options
+**Options**
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
@@ -123,13 +122,14 @@ SPACE or ENTER	Switch to focused tab
 | `isDisabled` | Set if the tab is enabled/disabled. |  |  |  |
 
 
-### Methods
+**Methods**
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 | `select` | Selects tab and its content. |  |  |
 
-### Events
+**Events**
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | `onTabItemSelected` | Emitted when the tab item is selected. |  |  |
@@ -145,6 +145,6 @@ SPACE or ENTER	Switch to focused tab
 	- Include `aria-controls` to link each tab to its content.
 	- Maintain `aria-selected` state between tab item and tab item content.
 
-## <a name='references'>6. References</a>
+## <a name='references'>5. References</a>
 - https://material.io/guidelines/components/tabs.html 
 - https://material.angular.io/components/tabs/overview 
