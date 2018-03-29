@@ -60,7 +60,7 @@
 
 **[Column Pinning Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)**
 
-**[Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing**
+**[Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)**
 
 **[Excel Exporter Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxExcelExporterService-Specification)**
 
