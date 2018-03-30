@@ -116,15 +116,14 @@ The scroll's range is done in pixels.
 
 **Options**
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| `selectedIndex` | The index of the selected tab. | number |  |  |
-| `selectedTab` | The last selected tab. | IgxTabItemComponent |  |  |
-| `icon` | Set an icon of a tab. | string |  |  |
-| `label` | Set the label of a tab. | string |  |  |
-| `isDisabled` | Set if the tab is enabled/disabled. | boolean |  |  |
-| `tabsType` | Set the tab item sizing mode. By default, the sizing type is `fixed` and all tabs have equal size to fit the view port. When `contentfit` is set, the tab item width is sized to its content in the range of min/max width. | TabsType |  |  |
-
+|Name|Description|Type|Default value|
+|--|--|--|--|
+| `selectedIndex` | The index of the selected tab. | number |  | 
+| `selectedTab` | The last selected tab. | IgxTabItemComponent |  |  
+| `icon` | Set an icon of a tab. | string |  | 
+| `label` | Set the label of a tab. | string |  |  
+| `isDisabled` | Set if the tab is enabled/disabled. | boolean |  | 
+| `tabsType` | Set the tab item sizing mode. By default, the sizing type is `fixed` and all tabs have equal size to fit the view port. When `contentfit` is set, the tab item width is sized to its content in the range of min/max width. | TabsType | fixed |  
 
 **Methods**
 
