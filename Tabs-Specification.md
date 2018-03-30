@@ -104,11 +104,10 @@ The scroll's range is done in pixels.
 
 |KEY|Description|
 |--|--|
-| LEFT_ARROW | Move focus to previous tab |
-| RIGHT_ARROW | Move focus to next tab |
+| LEFT ARROW | Move focus to previous tab |
+| RIGHT ARROW | Move focus to next tab |
 | TAB| Move focus to the next tab |
 | TAB + SHIFT| Move focus to the previous tab |
-| RIGHT_ARROW | Move focus to next tab |
 | HOME | Move focus to first tab |
 | END | Move focus to last tab |
 | SPACE or ENTER | Switch to focused tab |
