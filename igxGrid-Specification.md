@@ -399,6 +399,7 @@ Keyboard navigation:
 | oddRowCSS | CSS applied to odd Grid rows | string - default value is empty string |
 | rowHeight | Set row height | number - default value '50' |
 | sortingExpressions | Set sorting expressions | |
+| columnWidth| Set default column width| string - default value is null.|
 
 #### Outputs
 
