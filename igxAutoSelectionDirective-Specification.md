@@ -2,7 +2,7 @@
 `IgxAutoSelection` should select the element it is applied on.
 
 ```html
-<input type="text" [igxAutoFocus]="true" />
+<input type="text" [igxAutoSelect]="true" />
 ```
 
 ## User Stories
