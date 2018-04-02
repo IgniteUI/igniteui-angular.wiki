@@ -15,6 +15,7 @@
 |--------:|------------------|----------------|-------------------------------------------|
 | 0.1     | Nikolay Alipiev  | March 22, 2018 | Initial Draft                             |
 | 0.2     | Nikolay Alipiev  | March 27, 2018 | API Renaming                              |
+| 0.3     | Nikolay Alipiev  | April 2, 2018  | API Update (methods, events); add user stories for header checkbox; add other features integration paragraph;                                                     |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -31,7 +32,9 @@ The `igx-grid` should support selection of one or more rows, through a checkbox 
 * the checkbox column to be always the first column
 * the checkbox column to be always visible
 * to have checkbox in header that will select/deselect all visible rows
+* the header checkbox to have indeterminate state, which will be visible, when 1 or more, but but not all the rows are selected
 * preserver selection, even the selected rows are out of visual scope
+* filter grid data, then use the header checkbox to select all visible rows. When filter is cleared, then only the previously filtered items are selected 
 
 ### Developer Stories
 
@@ -60,7 +63,7 @@ Developers are able to programmatically select/deselect rows. The identification
 Selection of rows is as easy as:
 
 ```typescript
-this.grid.selectRows([row1,row3,row5]);
+this.grid.selectRows([rowID1,rowID3,rowID5]);
 ```
 
 Developers can also subscribe to an event emitted before the row selection is copmleted:
@@ -77,11 +80,18 @@ public rowSelection(event) {
 }
 ```
 
-3.3. Keyboard Interaction
+3.3 Other igxGrid features integration
+   - Filtering
+   - Sorting
+   - Paging
+
+Row selection should preserve selection, during data operations, like the one above. When a grid data is filtered and then header checkbox is selected, only the visible items should be added to the selection. The same is not valid for paging - when header checkbox is clicked then all the items on all the pages are selected.
+
+3.4. Keyboard Interaction
 
 As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
 
-3.4 API
+3.5 API
 ### Properties
 
 1. `IgxGridComponent`
@@ -96,11 +106,16 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | selectedRows | Get current selection state    | `Array<IgxRowComponent>`- array with selected rows| |
-   | selectRows   | Select specified rows      | `bool`- whether the select was successful or not | `Array<IgxRowComponent>`, clearCurrentSelection: `boolean`    |
-   | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<IgxRowComponent>` |
+   | selectedRows | Get current selection state    | `Array<any>`- array with selected rows' ID (primaryKey or rowData)| |
+   | selectedVisibleRows | Get current selection state    | `Array<IgxRowComponent>`- array with selected visible rows| |
+   | selectRows   | Select specified rows by ID      | `bool`- whether the select was successful or not | `Array<any>`, clearCurrentSelection: `boolean`    |   
+   | selectVisibleRows   | Select specified rows      | `bool`- whether the select was successful or not | `Array<IgxRowComponent>`, clearCurrentSelection: `boolean`    |
+   | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<any>` |
+   | deselectVisibleRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<IgxRowComponent>` |
    | selectAllRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
+   | selectAllVisibleRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
    | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                          |
+   | deselectAllVisibleRows| Select all rows          | `bool`- whether the deselect is successful or not|                          |
 
 2. `IgxGridRowComponent`
 
@@ -113,7 +128,7 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onRowSelection | Emitted when selection is changed, before the selection completes. | true | row: `IgxGridRowComponent`, selection: `Array<IgxRowComponent>`|
+| onRowSelection | Emitted when selection is changed, before the selection completes. | true | selection: `Array<any>`|
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
@@ -125,7 +140,9 @@ Following the Material Design Guidelines the following setting where omitted, to
 All the below can be achieved, using the row selection API.
 
 * the only mode of selection will be multiple
+ - single selection will be achieved using the onSelection event and its arguments that are holding not only cell, but also row data.
 * the only way to select row, will be through the checkbox.
 * checkbox will be always rendered (along with the header one)
 
 ## <a name='references'>6. References</a>
+[igxGrid Row Selection Issue](https://github.com/IgniteUI/igniteui-angular/issues/812)
