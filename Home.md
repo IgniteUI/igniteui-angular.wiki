@@ -54,3 +54,4 @@
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
 * [Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)
 * [IgxAutoSelection Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxAutoSelectionDirective-Specification)
+* [igxAutoFocus Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxAutoFocusDirective-Specification)
