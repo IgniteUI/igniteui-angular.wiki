@@ -7,10 +7,10 @@
 
 ## User Stories
 ### Developer
-As a developer I want to be able to force auto text range selection to any given element with text content.
+As a developer I want to be able to force auto text range selection to any focused element with text content.
 
 ### End User
-The selection goes to the element where directive is applied.
+As an end user I would like to be able to make text selection of given element with text content when it is focused.
 
 ## API
 
