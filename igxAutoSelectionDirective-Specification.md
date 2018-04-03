@@ -7,8 +7,7 @@
 
 ## User Stories
 ### Developer
-As a developer I want:
-* to be able to force auto selection to any given element.
+As a developer I want to be able to force auto selection to any given element.
 
 ### End User
 The selection goes to the element where directive is applied.
