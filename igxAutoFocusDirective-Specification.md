@@ -7,10 +7,10 @@
 
 ## User Stories
 ### Developer
-As a developer I want to be able to force auto focus to any given element.
+As a developer I want to be able to force auto focus to any given element whenever it appears into the DOM.
 
 ### End User
-The focus goes to the element where directive is applied.
+As an end user I would like to focus the element where directive is applied right after it appears into the DOM.
 
 ## API
 
