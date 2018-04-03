@@ -12,6 +12,9 @@ As a developer I want to be able to force auto text range selection to any focus
 ### End User
 As an end user I would like to be able to make text selection of given element with text content when it is focused.
 
+## Integration scenarios
+To trigger auto selection of igxGrid cell text value when we are in an edit mode.
+
 ## API
 
 ### Inputs
