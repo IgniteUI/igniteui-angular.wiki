@@ -9,11 +9,6 @@
 ### Developer
 As a developer I want:
 * to be able to force auto selection to any given element.
-* to be able to set the direction of the selection from back to front or vice versa.
-
-```html
-<input type="text" [igxAutoSelect]="true" [selectionDirection]="direction" />
-```
 
 ### End User
 The selection goes to the element where directive is applied.
@@ -24,7 +19,6 @@ The selection goes to the element where directive is applied.
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | igxAutoSelect | boolean | Determines whether the element should be auto selectable.
-| selectionDirection | selectionDirectionEnum | Determines from where to start to selection.
 
 ### Accessors
 | Name | Type | Description |
