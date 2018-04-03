@@ -7,7 +7,7 @@
 
 ## User Stories
 ### Developer
-As a developer I want to be able to force auto selection to any given element.
+As a developer I want to be able to force auto text range selection to any given element which contains ones.
 
 ### End User
 The selection goes to the element where directive is applied.
