@@ -12,6 +12,9 @@ As a developer I want to be able to force auto focus to any given element whenev
 ### End User
 As an end user I would like to focus the element where directive is applied right after it appears into the DOM.
 
+### Integration scenarios
+Automatically focusing the cell of igxGrid when we are entering into edit mode.
+
 ## API
 
 ### Inputs
