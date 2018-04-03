@@ -9,7 +9,7 @@
 ### Developer
 As a developer I want:
 * to be able to force auto selection to any given element.
-* to be able to set the direction of the selection from forward to backward or vice versa.
+* to be able to set the direction of the selection from backwards or forwards.
 
 ### End User
 The selection goes to the element where directive is applied.
