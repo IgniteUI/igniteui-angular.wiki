@@ -20,6 +20,7 @@ The selection goes to the element where directive is applied.
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | igxAutoSelect | boolean | Determines whether the element should be auto selectable.
+| selectionDirection | ISelectionDirection | Determines from where to start to selection.
 
 ### Accessors
 | Name | Type | Description |
