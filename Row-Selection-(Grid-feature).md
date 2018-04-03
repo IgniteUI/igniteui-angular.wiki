@@ -16,6 +16,7 @@
 | 0.1     | Nikolay Alipiev  | March 22, 2018 | Initial Draft                             |
 | 0.2     | Nikolay Alipiev  | March 27, 2018 | API Renaming                              |
 | 0.3     | Nikolay Alipiev  | April 2, 2018  | API Update (methods, events); add user stories for header checkbox; add other features integration paragraph;                                                     |
+| 0.4     | Nikolay Alipiev  | April 3, 2018  | Add user stories                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -33,16 +34,19 @@ The `igx-grid` should support selection of one or more rows, through a checkbox 
 * the checkbox column to be always visible
 * to have checkbox in header that will select/deselect all visible rows
 * the header checkbox to have indeterminate state, which will be visible, when 1 or more, but but not all the rows are selected
-* preserver selection, even the selected rows are out of visual scope
-* filter grid data, then use the header checkbox to select all visible rows. When filter is cleared, then only the previously filtered items are selected 
+* preserve selection, even the selected rows are out of visual scope
+* filter grid data, then use the header checkbox to select all visible rows. When filter is cleared, then only the previously filtered items are selected
+* if filtering is applied then header checkbox will show state only for the filtered items, and clicking the header checkbox will select all filtered items, and will make the header checkbox selected (not indeterminate state, because it will not be related to all the items)
+* if paging is enabled in the grid then selecting header checkbox will select all the rows on all the pages
 
 ### Developer Stories
 
 #### As a developer, I want to
 * get/set selected rows collection
+* get/set selected rows using their identifiers (primaryKey or rowData)
 * select/deselect all rows
 * be notified, when selection has changed
-* be able to cancel selection that is in progress
+* select/deselect single rowComponent
 
 ## <a name='functionality'>3. Functionality</a>
 
