@@ -102,15 +102,17 @@ The scroll's range is done in pixels.
 
 3.3. Keyboard navigation
 
-|KEY|Description|
+Tabs with Automatic Activation
+https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
+
+| Key | Function |
 |--|--|
-| LEFT ARROW | Move focus to previous tab |
-| RIGHT ARROW | Move focus to next tab |
-| TAB| Move focus to the next tab |
-| TAB + SHIFT| Move focus to the previous tab |
-| HOME | Move focus to first tab |
-| END | Move focus to last tab |
-| SPACE or ENTER | Switch to focused tab |
+| Tab | When focus moves into the tab list, places focus on the active tab element . When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tabpanel element|
+| Right Arrow | Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
+|Left Arrow| Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
+|Home| 	Moves focus to the first tab and activates it.|
+|End |	Moves focus to the last tab and activates it.|
+|Delete| Removes the tab from the tab list and places focus on the previous tab.|
 
 3.4. API
 
