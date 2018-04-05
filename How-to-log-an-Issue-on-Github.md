@@ -2,7 +2,7 @@
 
 Issues are used to keep track of bugs, enhancements, or other requests.
 
-Any GitHub user can create an issue in a public repository where issues have not been disabled.
+Any GitHub user can create an issue in a public repository where issues have not been disabled. Please follow the following versioning methods: https://github.com/IgniteUI/igniteui-angular/wiki/Ignite-UI-for-Angular-versioning
 
 You can open a new issue based on code from an existing pull request. 
 
