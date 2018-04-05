@@ -132,6 +132,8 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
    | select  | Select this row   | `bool` - whether the select is successful or not   |            |
    | deselect| Deselect this row | `bool` - whether the deselect is successful or not |            |
 
+*Note:* those the row methods/options will work only when rowSelectable is true
+
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
