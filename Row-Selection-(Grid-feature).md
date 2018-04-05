@@ -17,7 +17,8 @@
 | 0.2     | Nikolay Alipiev  | March 27, 2018 | API Renaming                              |
 | 0.3     | Nikolay Alipiev  | April 2, 2018  | API Update (methods, events); add user stories for header checkbox; add other features integration paragraph;                                                     |
 | 0.4     | Nikolay Alipiev  | April 3, 2018  | Add user stories                          |
-| 0.5     | Nikolay Alipiev  | April 4, 2018  | Add keyboard navigation; onRowEditing event args;                          |
+| 0.5     | Nikolay Alipiev  | April 4, 2018  | Add keyboard navigation; onRowEditing event args;|  
+| 0.6     | Nikolay Alipiev  | April 4, 2018  | Aria support                              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -139,8 +140,10 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
 *Note:* cell selection will trigger onSelection and not onRowSelection
 
 ## <a name='aria-support'>4. ARIA Support</a>
-
-Add aria attribute for the selected row.
+The following components gets the corresponding aria attributes
+*  row - aria-selected
+*  header checkbox - aria-checked, aria-label="Select all"/"Select all filtered"
+*  row checkbox - aria-checked, aria-label="Select row with key ${primaryKey}"/"Select row"; when primary key is omitted, then it's not possible to describe row as a string
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
