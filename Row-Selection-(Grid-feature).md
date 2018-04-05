@@ -17,6 +17,7 @@
 | 0.2     | Nikolay Alipiev  | March 27, 2018 | API Renaming                              |
 | 0.3     | Nikolay Alipiev  | April 2, 2018  | API Update (methods, events); add user stories for header checkbox; add other features integration paragraph;                                                     |
 | 0.4     | Nikolay Alipiev  | April 3, 2018  | Add user stories                          |
+| 0.5     | Nikolay Alipiev  | April 4, 2018  | Add keyboard navigation; onRowEditing event args;                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -94,6 +95,7 @@ Row selection should preserve selection, during data operations, like the one ab
 3.4. Keyboard Interaction
 
 As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
+Focusing the checkbox will apply focus state to the checkbox, while the container of the checkbox will not get the style of a selected cell.
 
 3.5 API
 ### Properties
@@ -132,7 +134,9 @@ As far as the default way to select a row is using, the checkbox, then focusing 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onRowSelection | Emitted when selection is changed, before the selection completes. | true | selection: `Array<any>`|
+| onRowSelection | Emitted when selection is changed, before the selection completes. | true | { selection: `Array<any>`, row: IgxRowComponent, rowID: any|
+
+*Note:* cell selection will trigger onSelection and not onRowSelection
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
