@@ -32,3 +32,6 @@ Automatically focusing the cell of igxGrid when we are entering into edit mode.
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | trigger | void | Triggers the focus of the element.
+
+## Assumptions and Limitations
+The host element for the directive should be focusable - i.e. it should be a native input element or an element with a `tabindex` attribute set.
