@@ -1,8 +1,8 @@
 ## Overview
-`IgxAutoFocus` should focus the element it is applied on.
+`IgxFocus` should focus the element it is applied on.
 
 ```html
- <input type="text" [igxAutoFocus]="true" />
+ <input type="text" [igxFocus]="true" />
 ```
 
 ## User Stories
@@ -20,7 +20,7 @@ Automatically focusing the cell of igxGrid when we are entering into edit mode.
 ### Inputs
 | Name | Type | Description |
 | :--- |:--- | :--- |
-| igxAutoFocus | boolean | Determines whether the element should be auto focusable
+| igxFocus | boolean | Determines whether the element should be focusable through the directive.
 
 ### Accessors
 | Name | Type | Description |
