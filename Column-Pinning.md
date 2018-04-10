@@ -44,6 +44,8 @@ End user:
  - Story 7: As an end user, I want summaries/column headers and all appropriate for pinned columns to be styled as part of the pinned column, so that I can see them as such.
  - Story 8: As an end user, I don't want pin a column a part a multicolumn group, so that I can see them as part of a group. I want to pin the entire group.
  - Story 9: As an end user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
+- Story 10: As an end user, I want to be able to see all the pinned columns within the grid viewport and at the same time see horizontal scroll, so that I can horizontally scroll the rest of the unpinned columns.
+
 
 _TO CONSIDER_
  - Story 10: As an end user, I want to be able to resizing/move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
@@ -65,6 +67,8 @@ _TO CONSIDER_
 3.1. End User Experience
 
 End users are able to pin and therefore leave columns always visible while scrolling the grid horizontally achieving greater usability of the control. All features that are available for unpinned columns are available for pinned columns as well.
+
+End users should be able to see at unpinned columns as at least 20% of the entire grid width, so that they are able to see the horizontal scroll.
 
 End-users are not able to pin columns through the UI of the grid. Developers should supply their own UI for pinning and unpinning.
 
