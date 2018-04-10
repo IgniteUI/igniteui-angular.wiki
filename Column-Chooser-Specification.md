@@ -17,3 +17,20 @@ As an end user, I want to:
 - show and hide grid columns via UI;
 - be able to search through the list of columns;
 - know how many columns are hidden at any given moment.
+
+# API
+## Options
+### Properties
+- title - should set the Column Chooser title. 
+Type: string
+- enableFilter - whether a filter input should be shown.
+Type: boolean
+- columns - a collection of ColumnChooserItems representing grid columns.
+Type: ColumnChooserItem[]
+
+### Methods
+- hideAllColumns - should uncheck all checkboxes and change columns' visibility to hidden.
+- showAllColumns - should check all checkboxes and change columns' visibility to visible.
+## Events
+- onColumnVisibilityChanged - it should be triggered when a column's visibility changes via the Column Chooser.
+- onColumnChooserOpening - it should be triggered before the Column Chooser is opened.
