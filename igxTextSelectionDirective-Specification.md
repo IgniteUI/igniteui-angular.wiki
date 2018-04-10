@@ -1,8 +1,8 @@
 ## Overview
-`IgxSelection` provides a way to trigger selection of text inside input elements.
+`IgxTextSelection` provides a way to trigger selection of text inside input elements.
 
 ```html
-<input type="text" [igxSelection]="true" />
+<input type="text" [IgxTextSelection]="true" />
 ```
 
 ## User Stories
@@ -20,7 +20,7 @@ To trigger auto selection of igxGrid cell text value when we are in an edit mode
 ### Inputs
 | Name | Type | Description |
 | :--- |:--- | :--- |
-| igxSelection | boolean | Determines whether the input element should be selectable through the directive.
+| IgxTextSelection| boolean | Determines whether the input element should be selectable through the directive.
 
 ### Accessors
 | Name | Type | Description |
