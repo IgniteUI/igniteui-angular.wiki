@@ -59,7 +59,7 @@ As end user I would like to:
 * Be able to use carousel indicators to navigate through the images.
 * Be able to stop, pause or play the image transition.
 
-##Acceptance criteria 
+## Acceptance criteria 
 1. Have carousel that shows image/set of images.
 2. Have carousel that should navigation button and image indicators.
 3. Have the ability to stop, pause or play the image transition.
