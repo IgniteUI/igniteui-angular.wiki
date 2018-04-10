@@ -19,6 +19,7 @@
 | 0.4     | Nikolay Alipiev  | April 3, 2018  | Add user stories                          |
 | 0.5     | Nikolay Alipiev  | April 4, 2018  | Add keyboard navigation; onRowEditing event args;|  
 | 0.6     | Nikolay Alipiev  | April 4, 2018  | Aria support                              |
+| 0.7     | Nikolay Alipiev  | April 10, 2018  | API Updates                              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -44,7 +45,6 @@ The `igx-grid` should support selection of one or more rows, through a checkbox 
 ### Developer Stories
 
 #### As a developer, I want to
-* get/set selected rows collection
 * get/set selected rows using their identifiers (primaryKey or rowData)
 * select/deselect all rows
 * be notified, when selection has changed
@@ -75,12 +75,12 @@ this.grid.selectRows([rowID1,rowID3,rowID5]);
 Developers can also subscribe to an event emitted before the row selection is copmleted:
 
 ```html
-<igx-grid #grid [data]="localData" [rowSelectable]="true" (onRowSelection)="rowSelection($event)"></igx-grid>
+<igx-grid #grid [data]="localData" [rowSelectable]="true" (onRowSelectionChange)="rowSelection(args)"></igx-grid>
 ```
 
 ```typescript
-public rowSelection(event) {
-    const grid = event.row.grid;
+public rowSelection(args) {
+    const grid = args.event.row.grid;
     grid.deselectAllRows();
     grid.selectRows([event.row]);
 }
@@ -90,6 +90,7 @@ public rowSelection(event) {
    - Filtering
    - Sorting
    - Paging
+   - Pinning
 
 Row selection should preserve selection, during data operations, like the one above. When a grid data is filtered and then header checkbox is selected, only the visible items should be added to the selection. The same is not valid for paging - when header checkbox is clicked then all the items on all the pages are selected.
 
@@ -114,32 +115,19 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
    | selectedRows | Get current selection state    | `Array<any>`- array with selected rows' ID (primaryKey or rowData)| |
-   | selectedVisibleRows | Get current selection state    | `Array<IgxRowComponent>`- array with selected visible rows| |
-   | selectRows   | Select specified rows by ID      | `bool`- whether the select was successful or not | `Array<any>`, clearCurrentSelection: `boolean`    |   
-   | selectVisibleRows   | Select specified rows      | `bool`- whether the select was successful or not | `Array<IgxRowComponent>`, clearCurrentSelection: `boolean`    |
+   | selectRows   | Select specified rows by ID      | `bool`- whether the select was successful or not | `Array<any>`, clearCurrentSelection: `boolean`    |
    | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<any>` |
-   | deselectVisibleRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<IgxRowComponent>` |
    | selectAllRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
-   | selectAllVisibleRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
-   | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                          |
-   | deselectAllVisibleRows| Select all rows          | `bool`- whether the deselect is successful or not|                          |
-
-2. `IgxGridRowComponent`
-
-   | Name    | Description       | Return type                                        | Parameters |
-   |---------|-------------------|----------------------------------------------------|------------|
-   | isSelected  |             | `bool` - whether the row is selected or not        |            |
-   | select  | Select this row   | `bool` - whether the select is successful or not   |            |
-   | deselect| Deselect this row | `bool` - whether the deselect is successful or not |            |
-
-*Note:* those row methods/options will work only when rowSelectable is true
+   | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                        |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onRowSelection | Emitted when selection is changed, before the selection completes. | true | { selection: `Array<any>`, row: IgxRowComponent, rowID: any|
+| onRowSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<any>`, newSelection: `Array<any>`, row?: IgxRowComponent, event: Event }|
 
-*Note:* cell selection will trigger onSelection and not onRowSelection
+*Note:* igx-grid selection API methods will not trigger this event
+
+*Note:* cell selection will trigger onSelection and not onRowSelectionChange
 
 ## <a name='aria-support'>4. ARIA Support</a>
 The following components gets the corresponding aria attributes
