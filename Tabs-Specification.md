@@ -83,7 +83,7 @@ Alignment
 3.1. End User Experience 
 
 **Scrollable Tabs**:
-As the tab items overflow the tabs container, a designated area appears at the start and at the end of the tabs container. The occucance visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start is empty, and at the end it has an arrow pointing to the end. After a scroll the first area is populated with an arrow pointing at the start. 
+As the tab items overflow the tabs container, a designated area appears at the start and at the end of the tabs container. The occucance visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end it has an arrow pointing to the end. After a scroll the first area is populated with an arrow pointing at the start. 
 
 In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the later is seen fully visible. 
 
