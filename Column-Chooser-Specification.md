@@ -21,12 +21,14 @@ As an end user, I want to:
 # API
 ## Options
 ### Properties
-- title - should set the Column Chooser title. 
-Type: string
-- enableFilter - whether a filter input should be shown.
-Type: boolean
 - columns - a collection of ColumnChooserItems representing grid columns.
 Type: ColumnChooserItem[]
+- enableFilter - whether a filter input should be shown.
+Type: boolean
+- filterColumnsPrompt - the prompt to be displayed in the filter input.
+Type: string
+- title - should set the Column Chooser title. 
+Type: string
 
 ### Methods
 - hideAllColumns - should uncheck all checkboxes and change columns' visibility to hidden.
