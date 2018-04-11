@@ -72,6 +72,7 @@ As an user, I want to:
 * each summary type has a label(min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
 * all summary labels are aligned at the start. Summaries results are aligned depending on type of the data in the corresponding column.
+* when filtering is applied, the sumamries are recalculated and show a function of the filtered data only.
 
 ![](https://image.ibb.co/dn8yv7/Screen_Shot_2018_03_02_at_17_29_12.png)
 
