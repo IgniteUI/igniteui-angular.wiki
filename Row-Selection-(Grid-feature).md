@@ -20,6 +20,7 @@
 | 0.5     | Nikolay Alipiev  | April 4, 2018  | Add keyboard navigation; onRowEditing event args;|  
 | 0.6     | Nikolay Alipiev  | April 4, 2018  | Aria support                              |
 | 0.7     | Nikolay Alipiev  | April 10, 2018  | API Updates                              |
+| 0.8     | Nikolay Alipiev  | April 13, 2018  | API Updates                              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -80,9 +81,8 @@ Developers can also subscribe to an event emitted before the row selection is co
 
 ```typescript
 public rowSelection(args) {
-    const grid = args.event.row.grid;
     grid.deselectAllRows();
-    grid.selectRows([event.row]);
+    grid.selectRows([rowID1, rowID2, rowID5]);
 }
 ```
 
@@ -125,15 +125,15 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
 |--|--|--|--|
 | onRowSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<any>`, newSelection: `Array<any>`, row?: IgxRowComponent, event: Event }|
 
-*Note:* igx-grid selection API methods will not trigger this event
+*Note:* igx-grid selection API methods will trigger this event
 
 *Note:* cell selection will trigger onSelection and not onRowSelectionChange
 
 ## <a name='aria-support'>4. ARIA Support</a>
 The following components gets the corresponding aria attributes
 *  row - aria-selected
-*  header checkbox - aria-checked, aria-label="Select all"/"Select all filtered"
-*  row checkbox - aria-checked, aria-label="Select row with key ${primaryKey}"/"Select row"; when primary key is omitted, then it's not possible to describe row as a string
+*  header checkbox - aria-checked, aria-label="(De)Select all"/"(De)Select all filtered"
+*  row checkbox - aria-checked, aria-label="(De)Select row with key ${primaryKey}"/"(De)Select row"; when primary key is omitted, then it's not possible to describe row as a string
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
