@@ -26,5 +26,5 @@ The highlight directive will be used to highlight searched strings in the IgxGri
 ### Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-| highlight | boolean | The text that should be highlighted and, optionally, if the search should be case sensitive or not (it defaults to false if it isn't specified). | Clears the existing highlight and highlight the searched text. Returns true if the element contains the searched text and false if it doesn't.
+| highlight | number | The text that should be highlighted and, optionally, if the search should be case sensitive or not (it defaults to false if it isn't specified). | Clears the existing highlight and highlight the searched text. Returns how many times the element contains the searched text. |
 | clearHighlight | void | N/A | Clears any existing highlight |
