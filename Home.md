@@ -19,6 +19,7 @@
 * [Column Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)
 * [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
 * [Row Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-(Grid-feature))
+* [Grid Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)
 ***
 
 
