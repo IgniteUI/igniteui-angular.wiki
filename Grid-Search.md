@@ -7,7 +7,7 @@
 3. [API](#api)
 
 ### Objectives
-> Add an API that would easily let the developer implement search functionality within the grid, which would be able to scroll and focus the first cell containing the specified string and highlight the rest of the cells containing that string.
+Add an API that would easily let the developer implement search functionality within the grid, which would be able to scroll and focus the first cell containing the specified string and highlight the rest of the cells containing that string.
 
 ## <a name='user-stories'>2. User Stories</a>
 
