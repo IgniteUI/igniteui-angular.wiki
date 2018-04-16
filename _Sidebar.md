@@ -67,3 +67,5 @@
 **[CSV Exporter Specification](https://github.com/IgniteUI/igniteui-angular/wiki/CSV-Exporter-Service-Specification)**
 
 **[IgxTextHighlight Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive)**
+
+**[Grid Search Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)**
