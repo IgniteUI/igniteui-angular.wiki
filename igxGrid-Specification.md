@@ -488,6 +488,8 @@ format `gridID_columnField`.
 - each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-
+|Name|Description|Status|
+|----|-----------|------|
+| Content Height Limitation | The browsers currently have height limitation for elements. Due to that,currently the total height of the rows shouldn't exceed the height limitation for the browsers. Otherwise there may be unexpected changes in behavior of the igxGrid | Fix planned |
 -------------
 
