@@ -45,6 +45,7 @@ As an end user, I want:
 ### Accessors
 
 List of public accessors that the developers may use to get information from the `igxFor`:
+
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | id | string | Unique identifier of the directive |
