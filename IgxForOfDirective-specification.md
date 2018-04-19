@@ -61,3 +61,9 @@ List of public accessors that the developers may use to get information from the
 | scrollNext()  | Scrolls by one item into the  appropriate  next direction |
 | scrollPrev()  | Scrolls by one item into the  appropriate  previous direction|
 | scrollTo(index)  | Scrolls to the specified index |
+
+## <a name='assumptions-and-limitations'>5. Limitations</a>
+
+| Name  | Description | Status |
+| :---- | :---------- | :----- |
+| Content Height Limitation | The browsers currently have height limitation for DOM elements. Due to that the total height of all rows shouldn't exceed the height limitation for the browsers. Otherwise there may be unexpected changes in behavior of the igxGrid. For example IE11 has height limitation of 1 533 916 pixels, which for rows with height 50px mean no more than 30 678 rows | Fix planned |
