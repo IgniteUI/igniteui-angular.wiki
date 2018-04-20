@@ -1,4 +1,4 @@
-# Dropdown Specification 
+# DropDown Specification
 
 ### Contents
 
@@ -9,138 +9,133 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
 
+## Revision History
+
+| Version | User               | Date           | Notes                                     |
+|--------:|--------------------|----------------|-------------------------------------------|
+| 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
+
+## <a name='overview'>1. Overview</a>
 
 ### Objectives
-> Allows the user to make a single selection from a list. The list itself consists of dropdown items.
-Тhe dropdown uses the [Toggle Box](https://github.com/IgniteUI/igniteui-angular/wiki/Toggle-Box) properties.
+The `igx-dropdown` should display a list of items and should support selection of a single item.
 
-Тhe dropdown should display a scrollable list of items which may be visually grouped. Clicking or tapping an item should select the item and should close the drop down. 
+he `igx-dropdown` should display a scrollable list of items which may be visually grouped. Clicking or tapping an item should select the item and should close the drop down. 
 
-The dropdown should appear above all other in-app UI elements.
+The `igx-dropdown` should appear above all other in-app UI elements.
 
 ## <a name='user-stories'>2. User Stories</a>
 
+#### As an end user, I want
+* to see a dropdown list of available choices
+* to select a choice using a mouse click
+* to select a choice using the SPACE and ENTER keys
+* to see the dropdown above all other elements on the page
+* to scroll the list of choices if they are too many
+* to see the choices grouped if applicable
+* to close the dropdown by selecting an item, by clicking outside the control or by pressing the ESC key
+* the dropdown to preserve selection
+* to have visual clue if a choice from the list is not selectable
+* to change the selected values indefinitely, so that I can change my choice.
+* to have or not animations on dropdown open, so that I have a meaningful interactions.
+* to have dropdown opening positions that are meaningful and dependent on my needs.
+* to have separators in the dropdown list, so that I have the items organized depening on my needs.
 
-As a Developer I want to:
+### Developer Stories
 
+#### As a developer, I want to
+* select an item
+* be notified, when selection has changed
 * be able to implement the dropdown to any kind of anchor.
-
-* have the open the dropdown within the viewport.
-
+* open the dropdown within the viewport.
 * set max(min) width of the dropdown.
-
-* set max  height, and if it is exeeded a vertical scroll schould appear.
-
+* set max height, and if it is exeeded a vertical scroll schould appear.
 * have verticall scroll if the dropwdown reaches a viewport edge.
+* be able to select from different animations or disable all animation for the dropdown opening, so that the interaction is meaningful.
+* default opening positions (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
+* be able to customize the opening position by anrchor margins (Top, Bottom, Left, Right) in pixels.
+* add a separator in the dropdown items so that I can organize them better.
 
-* save the **last selected item**, or pre-select an item.
-
-
-* be able to select from **different animations or disable** all animation for the dropdown opening, so that the interaction is meaningful.
-
-* default **opening positions** (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
-
-* be able to customize the opening position by **anrchor margins** (Top, Bottom, Left, Right) in pixels.
-
-* add a **separator** in the dropdown items so that I can organize them better.
-
-
-As an End user I want to:
-
- * know the current **state** of the dropdown is active, disabled, readonly or in focus, so that I would I can interact with it.
-
-* **select a value** (multiple ? combo) from a dropdown list, so that I can make a choice.
-
-* have a default selection already made,(empty one, a custom one, or the first one in the list), so that I have an set example.
-
-* have a **last selected item**, so that I won't need to pre-scroll to find it. 
-
-* change the selected values indefinitely, so that I can change my choice.
-
-* have or not animations on dropdown open, so that I have a meaningful interactions.
-
-* have dropdown **opening positions** that are meaningful and dependent on my needs. 
-
-* have **separators** in the dropdown list, so that I have the items organized depening on my needs.
-
-* have **different templates** in the dropdown items, so that I have the items depening on my needs:
-
-  * title
-  * checkbox and title
-  * title and right or left aligned icon (nested menus)
-
-
-* have to access the dropdown using just keyboard.
-
-* be able to choose values from the dropdown using **keyboard** and **loop selection**. 
-e.g. Based on the alphabetical order of items a B keypress selects the first item that starts with a B.
-
-On following B keypresses after reaching the last item that starts with a B, the selection loops back to the first
-
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
-
-1.
-2.
-3.
-...
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+3.1. End User Experience
 
+Users are able to select an item from a predefined list of items which is displayed in the application UI.
 
-3.1. End User Experience 
+3.2. Developer Experience
 
-3.2. Developer Experience 
+Developers are able to select items programatically like:
 
-3.3. Globalization/Localization 
+```typescript
+<igx-dropdown #dropdown [selectedItem]="2"></igx-dropdown>
+```
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+Developers can also subscribe to an event emitted before the item selection is copmleted:
 
-3.4. User Interface
+```typescript
+<igx-dropdown #dropdown (onSelection)="itemSelection(args)"></igx-dropdown>
+```
 
-> **Include a diagram linking the elements with the visual representation of the feature**
+3.3. Keyboard Navigation
 
-3.5. Navigation
+The default way to select an item from the dropdown is by mouse click. However, selection is also possible using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
 
-Down Arrow: Focus next option
+Pressing the Esc key is closing the dropdown and is not changing the selection.
 
-Up Arrow: Focus previous option
+Pressing the Home key is scrolling the list to the top.
+Pressing the End key is scrolling the list to the bottom.
+Pressing the PageUp/PageDown keys is moving the list up or down.
 
-Enter or Space: Select focused item
+3.4. API
+### Properties
 
-3.6. API
+ `IgxDropDownComponent`
 
-### Options
+   | Name            | Description                                       | Type                        |
+   |-----------------|---------------------------------------------------|-----------------------------|
+   | selectedItem    | Sets/Gets the selected item                       | string                      |
+   | tabIndex        | Sets the tab index of the control                 | number                      |
+   | zIndex          | Sets the `z-index` for the control                | number                      |
+   | ariaLabelledby  | Specifies the `aria-labelledby` attribute         | string                      |
+   | data            | Specifies the data the dropdown will render       | any                         |
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+   `IgxDropDownItemComponent`
 
-### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+   | Name            | Description                                       | Type                        |
+   |-----------------|---------------------------------------------------|-----------------------------|
+   | selected        | Defines is the given item is selected             | boolean                     |
+   | disabled        | Disables the given item                           | boolean                     |
+   | isHeader        | Defines if the item is a group header             | boolean                     |
+   | tabIndex        | Sets the tab index of the dropdown item           | number                      |
 
 ### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
 
-## <a name='aria-support'>4. ARIA Support</a>
+`IgxDropDownComponent`
+
+   | Name        | Description                                                             | Cancelable | Parameters |
+   |-------------|-------------------------------------------------------------------------|------------|------------|
+   | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event: Event } |
+
+   **Note**: igx-dropdown API `selectedItem` setter will trigger this event
+
+   ## <a name='aria-support'>4. ARIA Support</a>
+
+We provide the `ariaLabelledby` property which the developer may use to provide essentialinformation about the dropdown. If left empty, we should provide a default value.
+
+The following components gets the corresponding aria attributes
+*  dropdown - aria-labelledby
+*  dropdown item - aria-label="Select item ${value}
 
 https://www.w3.org/TR/wai-aria-1.1/#aria-selected
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
+
+* the only mode of selection will be single
+ - multiple selection is out of scope for the dropdown component and will be provided by another component.
+* moving the focus up and down via the keyboard will not change selection.
+* Pressing the Esc key will close the dropdown but will not update the selection.
 
 ## <a name='references'>6. References</a>
-
-https://material-components-web.appspot.com/select.html
-https://material.angular.io/components/select/overview
-https://material.angular.io/components/menu/overview
-https://material.io/guidelines/components/menus.html#menus-simple-menus
+[igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
+https://material-components-web.appspot.com/select.html https://material.angular.io/components/select/overview https://material.angular.io/components/menu/overview https://material.io/guidelines/components/menus.html#menus-simple-menus
