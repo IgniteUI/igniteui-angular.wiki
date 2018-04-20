@@ -11,8 +11,12 @@
 
 
 ### Objectives
-> Allows the user to make a single/multiple selection from a list. The list itself consists of dropdown items.
+> Allows the user to make a single selection from a list. The list itself consists of dropdown items.
 Тhe dropdown uses the [Toggle Box](https://github.com/IgniteUI/igniteui-angular/wiki/Toggle-Box) properties.
+
+Тhe dropdown should display a scrollable list of items which may be visually grouped. Clicking or tapping an item should select the item and should close the drop down. 
+
+The dropdown should appear above all other in-app UI elements.
 
 ## <a name='user-stories'>2. User Stories</a>
 
