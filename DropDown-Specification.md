@@ -20,7 +20,7 @@
 ### Objectives
 The `igx-dropdown` should display a list of items and should support selection of a single item.
 
-he `igx-dropdown` should display a scrollable list of items which may be visually grouped. Clicking or tapping an item should select the item and should close the drop down. 
+The `igx-dropdown` should display a scrollable list of items which may be visually grouped. Clicking or tapping an item should select the item and should close the drop down. 
 
 The `igx-dropdown` should appear above all other in-app UI elements.
 
@@ -85,7 +85,7 @@ Pressing the Esc key is closing the dropdown and is not changing the selection.
 
 Pressing the Home key is scrolling the list to the top.
 Pressing the End key is scrolling the list to the bottom.
-Pressing the PageUp/PageDown keys is moving the list up or down.
+Pressing the PageUp/PageDown keys is scrolling the list one page up/down.
 
 3.4. API
 ### Properties
@@ -98,7 +98,6 @@ Pressing the PageUp/PageDown keys is moving the list up or down.
    | tabIndex        | Sets the tab index of the control                 | number                      |
    | zIndex          | Sets the `z-index` for the control                | number                      |
    | ariaLabelledby  | Specifies the `aria-labelledby` attribute         | string                      |
-   | data            | Specifies the data the dropdown will render       | any                         |
 
    `IgxDropDownItemComponent`
 
@@ -115,13 +114,13 @@ Pressing the PageUp/PageDown keys is moving the list up or down.
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event: Event } |
+   | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event?: Event } |
 
    **Note**: igx-dropdown API `selectedItem` setter will trigger this event
 
    ## <a name='aria-support'>4. ARIA Support</a>
 
-We provide the `ariaLabelledby` property which the developer may use to provide essentialinformation about the dropdown. If left empty, we should provide a default value.
+We provide the `ariaLabelledby` property which the developer may use to provide essential information about the dropdown. If left empty, we should provide a default value.
 
 The following components gets the corresponding aria attributes
 *  dropdown - aria-labelledby
@@ -134,7 +133,7 @@ https://www.w3.org/TR/wai-aria-1.1/#aria-selected
 * the only mode of selection will be single
  - multiple selection is out of scope for the dropdown component and will be provided by another component.
 * moving the focus up and down via the keyboard will not change selection.
-* Pressing the Esc key will close the dropdown but will not update the selection.
+* Pressing the Esc key will close the dropdown, but will not update the selection.
 
 ## <a name='references'>6. References</a>
 [igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
