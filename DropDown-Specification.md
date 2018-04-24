@@ -106,7 +106,7 @@ Pressing the PageUp/PageDown keys is scrolling the list one page up/down.
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
    | selected        | Defines is the given item is selected             | boolean                     |
-   | disabled        | Disables the given item                           | boolean                     |
+   | isDisabled      | Disables the given item                           | boolean                     |
    | isHeader        | Defines if the item is a group header             | boolean                     |
    | tabIndex        | Sets the tab index of the dropdown item           | number                      |
 
