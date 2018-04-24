@@ -127,8 +127,7 @@ We provide the `ariaLabelledby` property which the developer may use to provide 
 The following components gets the corresponding aria attributes
 *  dropdown - aria-labelledby
 *  dropdown item - aria-label="Select item ${value}
-
-https://www.w3.org/TR/wai-aria-1.1/#aria-selected
+* selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
