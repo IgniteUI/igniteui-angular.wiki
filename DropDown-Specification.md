@@ -14,6 +14,7 @@
 | Version | User               | Date           | Notes                                     |
 |--------:|--------------------|----------------|-------------------------------------------|
 | 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
+| 0.2     | Milko Venkov  | April 25, 2018 | Add changes to API                             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -94,21 +95,33 @@ Pressing the PageUp/PageDown keys is scrolling the list one page up/down.
 
  `IgxDropDownComponent`
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   | selectedItem    | Sets/Gets the selected item                       | string                      |
-   | tabIndex        | Sets the tab index of the control                 | number                      |
-   | zIndex          | Sets the `z-index` for the control                | number                      |
-   | ariaLabelledby  | Specifies the `aria-labelledby` attribute         | string                      |
+   | Name            | Description                                       | Type                                |
+   |-----------------|---------------------------------------------------|-------------------------------------|
+   | selectedItem    | Sets/Gets the selected item                       | string                              |
+   | items           | Sets/Gets all the items                           | QueryList of IgxDropDownItemComponent |
+   | width           | Sets the tab width of the control                 | string                              |
+   | height          | Sets the tab height of the control                | string                              |
+   | tabIndex        | Sets the tab index of the control                 | number                              |
+   | zIndex          | Sets the `z-index` for the control                | number                              |
+   | ariaLabelledby  | Specifies the `aria-labelledby` attribute         | string                              |
 
    `IgxDropDownItemComponent`
 
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
-   | selected        | Defines is the given item is selected             | boolean                     |
+   | isSelected      | Defines if the given item is selected             | boolean                     |
    | isDisabled      | Disables the given item                           | boolean                     |
+   | isFocused       | Defines if the given item is focused              | boolean                     |
    | isHeader        | Defines if the item is a group header             | boolean                     |
    | tabIndex        | Sets the tab index of the dropdown item           | number                      |
+
+### Methods
+
+`IgxDropDownComponent`
+
+   | Name           | Description                | Parameters |
+   |----------------|----------------------------|------------|
+   | toggleDropDown |Toggles the drop down.      | none       |
 
 ### Events
 
