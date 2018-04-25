@@ -137,7 +137,7 @@ Pressing the End/Page Dowm key is scrolling the list to the bottom. The focus is
 We provide the `ariaLabelledby` property which the developer may use to provide essential information about the dropdown. If left empty, we should provide a default value.
 
 The following components gets the corresponding aria attributes
-*  dropdown - aria-labelledby
+*  dropdown - aria-labelledby (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute)
 *  dropdown item - aria-label="Select item ${value}
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
