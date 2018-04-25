@@ -96,7 +96,7 @@ Pressing the End/Page Dowm key is scrolling the list to the bottom. The focus is
 
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
-   | selectedItem    | Sets/Gets the selected item                       | string                              |
+   | selectedItem    | Sets/Gets the selected item                       | number                              |
    | items           | Sets/Gets all the items                           | QueryList of IgxDropDownItemComponent |
    | width           | Sets the tab width of the control                 | string                              |
    | height          | Sets the tab height of the control                | string                              |
