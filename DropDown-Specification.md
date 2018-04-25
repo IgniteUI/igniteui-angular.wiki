@@ -84,11 +84,9 @@ The default way to select an item from the dropdown is by mouse click. However, 
 
 Pressing the Esc key is closing the dropdown and is not changing the selection.
 
-Pressing the Home key is scrolling the list to the top. The focus is set to the first item which is not disabled or header.
+Pressing the Home/Page UP key is scrolling the list to the top. The focus is set to the first item which is not disabled or header.
 
-Pressing the End key is scrolling the list to the bottom. The focus is set to the last item which is not disabled or header.
-
-Pressing the PageUp/PageDown keys is scrolling the list one page up/down.
+Pressing the End/Page Dowm key is scrolling the list to the bottom. The focus is set to the last item which is not disabled or header.
 
 3.4. API
 ### Properties
