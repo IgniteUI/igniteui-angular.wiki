@@ -33,6 +33,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * to select a choice using the SPACE and ENTER keys
 * to see the dropdown above all other elements on the page
 * to scroll the list of choices if they are too many
+* to be able to scroll navigate through the items using UP and Down keys, PageUP/PageDown keys and Home/End keys.
 * to see the choices grouped if applicable
 * to close the dropdown by selecting an item, by clicking outside the control or by pressing the ESC key
 * the dropdown to preserve selection
