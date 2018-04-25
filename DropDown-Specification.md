@@ -14,7 +14,7 @@
 | Version | User               | Date           | Notes                                     |
 |--------:|--------------------|----------------|-------------------------------------------|
 | 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
-| 0.2     | Milko Venkov  | April 25, 2018 | Add changes to API                             |
+| 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                        |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -33,9 +33,9 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * to select a choice using the SPACE and ENTER keys
 * to see the dropdown above all other elements on the page
 * to scroll the list of choices if they are too many
-* to be able to scroll navigate through the items using UP and Down keys, PageUP/PageDown keys and Home/End keys.
+* to be able to scroll navigate through the items using Up/Down arrow keys and Home/End keys.
 * to see the choices grouped if applicable
-* to close the dropdown by selecting an item, by clicking outside the control or by pressing the ESC key
+* to close the dropdown by selecting an item or by pressing the ESC key
 * the dropdown to preserve selection
 * to have visual clue if a choice from the list is not selectable
 * to change the selected values indefinitely, so that I can change my choice.
@@ -51,11 +51,11 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * be able to implement the dropdown to any kind of anchor.
 * open the dropdown within the viewport.
 * set max(min) width of the dropdown.
-* set max height, and if it is exeeded a vertical scroll schould appear.
-* have verticall scroll if the dropwdown reaches a viewport edge.
-* be able to select from different animations or disable all animation for the dropdown opening, so that the interaction is meaningful.
+* set max height, and if it is exeeded a vertical scroll should appear.
+* have vertical scroll if the dropwdown reaches a viewport edge.
+* be able to select from different animations or disable all animation for the dropdown opening/closing, so that the interaction is meaningful.
 * default opening positions (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
-* be able to customize the opening position by anrchor margins (Top, Bottom, Left, Right) in pixels.
+* be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
 * add a separator in the dropdown items so that I can organize them better.
 
 
@@ -70,10 +70,10 @@ Users are able to select an item from a predefined list of items which is displa
 Developers are able to select items programatically like:
 
 ```typescript
-<igx-dropdown #dropdown [selectedItem]="2"></igx-dropdown>
+<igx-dropdown #dropdown [selectedItem]=2></igx-dropdown>
 ```
 
-Developers can also subscribe to an event emitted before the item selection is copmleted:
+Developers can also subscribe to an event emitted before the item selection is completed:
 
 ```typescript
 <igx-dropdown #dropdown (onSelection)="itemSelection(args)"></igx-dropdown>
@@ -85,9 +85,9 @@ The default way to select an item from the dropdown is by mouse click. However, 
 
 Pressing the Esc key is closing the dropdown and is not changing the selection.
 
-Pressing the Home/Page UP key is scrolling the list to the top. The focus is set to the first item which is not disabled or header.
+Pressing the Home key is scrolling the list and set the focus to the first item which is not disabled or header.
 
-Pressing the End/Page Dowm key is scrolling the list to the bottom. The focus is set to the last item which is not disabled or header.
+Pressing the End key is scrolling the list and set the focus to the last item which is not disabled or header.
 
 3.4. API
 ### Properties
@@ -97,7 +97,7 @@ Pressing the End/Page Dowm key is scrolling the list to the bottom. The focus is
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
    | selectedItem    | Sets/Gets the selected item                       | number                              |
-   | items           | Sets/Gets all the items                           | QueryList of IgxDropDownItemComponent |
+   | items           | Sets/Gets all the items                         | QueryList of IgxDropDownItemComponent |
    | width           | Sets the tab width of the control                 | string                              |
    | height          | Sets the tab height of the control                | string                              |
    | tabIndex        | Sets the tab index of the control                 | number                              |
@@ -147,6 +147,8 @@ The following components gets the corresponding aria attributes
  - multiple selection is out of scope for the dropdown component and will be provided by another component.
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
+* Dropdown will not handle page up and page down key actions.
+* Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle.
 
 ## <a name='references'>6. References</a>
 [igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
