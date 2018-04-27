@@ -18,6 +18,9 @@
 
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [Test Strategy](#test-strategy)
+7. [Test Plan](#test-plan)
+
 
 
 ## <a name='overview'>1. Overview</a>
@@ -199,43 +202,43 @@ The grid has the following achieved objectives:
 
 Description for all functionalities.
 
- - **Sorting** – the grid sorting must be configurable per column, alphabetically and in ascending/descending order. Clicking on the header of a sorted column, reverses the sorting order. 
+ - **Sorting** � the grid sorting must be configurable per column, alphabetically and in ascending/descending order. Clicking on the header of a sorted column, reverses the sorting order. 
 
  - **Filtering** - filter on column level based on repeating cell values must be supported by the grid. For the initial version of the component, when the end-user clicks on the filter icon in the column header, he/she will see a container with dropdown and input element, and to be able to select [filtering condition](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) from the dropdown. The input element will be used to contain the filtering condition value. Action buttons will be provided - `Reset` and `Filter`. [Operations UI Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Operations-UI).
 
- - **Editing** – cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. 
+ - **Editing** � cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. 
 
  - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available.
 
- - **Virtualization** – the grid must support row and column virtualization that will improve large data sets performance. [IgxForOfDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification).
+ - **Virtualization** � the grid must support row and column virtualization that will improve large data sets performance. [IgxForOfDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification).
 
  - **Grouping** - grid should support functionality that enables the user to employ the data in one or more columns in a grid as a primary and secondary criteria for organizing the records in the group in groups.
 
  - **Multi-column headers** - "grouping" of selected columns visualized through accordingly rendered nesting of column headers. [Multi column headers specifications](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature)).
 
- - **Templates** – the grid cells must support template insertion to allow rich web content in the grid. 
+ - **Templates** � the grid cells must support template insertion to allow rich web content in the grid. 
 
- - **Selection** – single row and multi-row selection must be supported by the grid. Selection type is set through an option and returns row id index or row data. 
+ - **Selection** � single row and multi-row selection must be supported by the grid. Selection type is set through an option and returns row id index or row data. 
 
- - **Cell merging** – cell merging is a visual enhancement to the grid cell structure. When enabled, rows with identical values in a column will merge for better readability. If the user rearranges the row sequence, the cells unmerge. 
+ - **Cell merging** � cell merging is a visual enhancement to the grid cell structure. When enabled, rows with identical values in a column will merge for better readability. If the user rearranges the row sequence, the cells unmerge. 
 
  - **Collapsible column groups** - grid should have Collapsible column groups functionality, part of the multi-column headers feature, which provides a way to collapse/expand a column group to a smaller set of data.
 
- - **Column hiding** – the grid should have the option for the user to select which columns are visible. In mobile view on small devices, only columns that fully fit in the screen estate and one that partially fits will be automatically selected in the column hiding menu. Should the user want to see additional columns, he/she must navigate to the column hiding menu and select/deselect columns. 
+ - **Column hiding** � the grid should have the option for the user to select which columns are visible. In mobile view on small devices, only columns that fully fit in the screen estate and one that partially fits will be automatically selected in the column hiding menu. Should the user want to see additional columns, he/she must navigate to the column hiding menu and select/deselect columns. 
 
- - **Column Pinning** – grid’s most-left columns and top rows must be lockable and remain at fixed position during scrolling. The setting which columns/rows are locked (i.e. Column pinning) must be exposed though an API property. Locked columns/rows could NOT be hidden or deleted. 
+ - **Column Pinning** � grid�s most-left columns and top rows must be lockable and remain at fixed position during scrolling. The setting which columns/rows are locked (i.e. Column pinning) must be exposed though an API property. Locked columns/rows could NOT be hidden or deleted. 
 
- - **Column moving** – the column moving will be handled by a separate directive that will change column indices. 
+ - **Column moving** � the column moving will be handled by a separate directive that will change column indices. 
 
  - **Column Summaries** - grid should allow displaying of data summaries within its container. [Summaries Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification).
 
- - **Data Binding** – any type of services could be used for data binding. The Grid will focus on presenting data and delegate data access to a service.
+ - **Data Binding** � any type of services could be used for data binding. The Grid will focus on presenting data and delegate data access to a service.
 
  - **Export to excel** - grid should provide the ability data to be exported into a Microsoft Excel document.
  
  ## <a name='end-user-experience'>3.1 End User Experience</a>  
 
-The grid component must be responsive and have two display modes – list-like and grid-like layout. 
+The grid component must be responsive and have two display modes � list-like and grid-like layout. 
 
 The grid layout will: 
 
@@ -488,5 +491,122 @@ format `gridID_columnField`.
 - each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+
+## <a name='test-strategy'>6. Test Strategy</a>
+
+### Virtulization feature
+
+#### Overview
+
+Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data.
+igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizonally (columns).
+It works by rendering only the data is currently visible in the grid. Elements outside of the visible viewport are loaded on demand as they are scrolled into view by the end-user.
+This feature is enabled by default, meaning that the grid will always virtualize the content that is not currently in the view.
+
+### Primary User scenarios
+
+* Critical scenario 0 - Verify only visible data is rendered. Verify the new data is rendered when you scroll outside the visible view port.
+* Critical scenario 1 - Verify vertical/horizontal scrollbar is visible and reflects the actual data size.
+* Critical scenario 2 - Verify you can scroll up/down/left/right via the scrollbar, via the mouse wheel and via touch interactions (on touch).
+* Critical scenario 3 - Verify headers, content and footer are in sync when you scroll or navigate horizontally - there should be no misalignments.
+* Critical scenario 4 - Verify all rows/columns can be scrolled into view with different height/width (%, px, none set) and rowHeight/columnWidth settings. Verify rows/cells are fully visible. Verify there are no unexpected white spaces.
+* Critical scenario 5 - Verify keyboard navigation works as expected vertically/horizontally.
+* Critical scenario 6 - Verify horizontal scrolling and navigation works as expected when columns have different widths. 
+* Critical scenario 7 - Verify remote virtualization capabilities (Note: Requires additional implementation of a service that will handle the remote requests by the user).
+
+
+
+### Primary Testing Environment
+
+OS: Windows 10 (Desktop), IPad (Touch)
+
+Browsers: Chrome, FireFox, Edge, IE, Safari
+
+### Basic Scenarios
+
+* Verify vertical/horizontal scrollbar renders when items exceed the available grid width/height.
+* Verify vertical/horizontal scrollbar does not render when items fit the available grid width/height. Verify that there is no whitespaces left where the scrollbar would have been.
+* Verify only the visible items are rendered in the grid.
+* Verify that the correct data is rendred when scrolling vertically/horizontally.
+* Verify there are no misalignments between header/content/footer cells when scrolling horizontally/vertically.
+* Verify scrolling horizontally/vertically works as expected when scrolling via the scrollbar, mouse wheel and via touch interactions.
+* Verify keyboard navigation works as expected in virtual grid.
+* Verify horizontal/vertical virtualization works as expected when grid width/height is in pixels.
+* Verify horizontal/vertical virtualization works as expected when grid width/height is in %.
+* Verify horizontal/vertical virtualization works as expected when grid width/height is not set.
+* Verify virtualization is disabled if width/height is explicitly set to null. In that case all items will be rendered.
+* Verify horizontal scrolling works as expected when columns have variable widths.
+* Verify vertical scrolling works as expected when setting a different rowHeight.
+* Verify that when grid has width/height in % and the window is resized horizontal/vertical virtualization works as expected.
+* Verify changing the data runtime is applied and rendered correctly in virtual grid.
+* Verify changing the columns runtime is applied and rendered correctly in virtual grid.
+
+### Integration Scenarios
+
+* Sorting
+    * Verify that after sorting is applied vertical virtualization works as expected. The new chunks of data loaded while scrolling reflect the correct sorted data.
+    * Verify that after sorting a column, scrolling vertically out of its view and then returning back to it persists its sorted state. Verify sorted state is not incorrectly transfered to another column.
+
+* Filtering
+    * Verify that after data is filtered vertical scrolling works as expected. Filtered records should be virtualized and you should be able to scroll through them.
+    * Verify that after filters are removed vertical scrolling works as expected.
+    * Verify that if a filter is open for a column, scrolling horizontally will close the filter.
+    * Verify that after data is filtered, scrolling horizontally out of the filtered column's view and then returning back to it persists its filtered state. Verify state is not incorrectly transfered to another column.
+
+* Editing
+
+    * Verify you can enter edit mode for a cell in virtual grid and that the displayed value matches the cell value.
+    * Verify editing ends when you start scrolling.
+    * Verify changes done via the editor are persisted when you scroll horizontally/vertically out of view and then return again.
+    * Verify vertical scrolling works after adding/removing records runtime.
+
+* Paging
+    * Verify horizontal/vertical virtualization works in grid that also has paging enabled. The current page data should be virtualized.
+
+* Templates
+    * Verify that if cell/header/footer are templated that the templates are properly updated with the new data when you scroll vertically/horizontally.
+
+* Row and Cell Selection
+
+    * Verify that after row is selected horizontally/vertically scrolling persists the selection.
+    * Verify that select/deselect via the header row selector all is applied to all rows, including those outside of the current view.
+    * Verify that header row selector is updated when selecting/deselecting rows in the grid and that scrolling horizontally/vertically persist that state.
+    * Verify cell selection works by clicking/tapping on a grid cell.
+    * Verify keyboard navigation with the arrow keys allows navigating from the start to the end of the grid cells/rows.
+
+* Column hiding
+    * Verify hidden columns are not displayed in virtual grid.
+    * Verify that hidden columns that have width don't affect the grid's horizontal scrolling.
+    * Verify that hiding columns runtime does not break horizontal scrolling.
+    * Verify horizontal scrollbar is updated when columns are hidden/shown and horizontal scrolling works as expected.
+
+* Column pinning
+    * Verify pinned column cell are updated correctly when vertically scrolling through the data.
+    * Verify horizontal scrollbar is displayed under the unfixed area.
+    * Verify keyboard navigation works when moving from pinned to unpinned area and vice versa.
+    * Verify horizontal scrollbar is updated when columns are pinned/unpinned and horizontal scrolling works as expected.
+
+* Column moving
+    * Verify keyboard navigation works as expected after column's order is changed.
+    * Verify horizontal virtualization works as expected after column's order is changed.
+
+* Column Summaries
+    * Verify vertical scrolling works as expected when summaries are enabled.
+    * Verify summaries summarise whole data when grid is virtualized.
+    * Verify summaries are synched with the content and headers when horizontally scrolling.
+    * Verify summaries show for correct column when horizontally scrolling and changing the visisble columns.
+    * Verify summaries have same height when scrolling horizontally through columns that have different summaries count.
+
+
+* Column resizing
+    * Verify that after dynamically resizing columns horizontal virtualization works as expected.
+    * Verify that after resizing column, scrolling that column out of view and then returning to it, its new width is persisted.
+    
+### API and Events
+
+* Events
+    * Verify that the onDataPreLoad event is fired before requesting a new chunk of data. Verify its parameters are correct and that it can be used to implement remote virtualization in the grid.
+
+## <a name='test-plan'>7. Test Plan </a>
 -------------
 
