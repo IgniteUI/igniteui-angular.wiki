@@ -38,6 +38,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * to close the dropdown by selecting an item or by pressing the ESC key
 * the dropdown to preserve selection
 * to have visual clue if a choice from the list is not selectable
+* to have visual clue if a choice from the list is selected, focused or hovered.
 * to change the selected values indefinitely, so that I can change my choice.
 * to have or not animations on dropdown open, so that I have a meaningful interactions.
 * to have dropdown opening positions that are meaningful and dependent on my needs.
