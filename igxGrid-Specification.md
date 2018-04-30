@@ -608,5 +608,36 @@ Browsers: Chrome, FireFox, Edge, IE, Safari
     * Verify that the onDataPreLoad event is fired before requesting a new chunk of data. Verify its parameters are correct and that it can be used to implement remote virtualization in the grid.
 
 ## <a name='test-plan'>7. Test Plan </a>
--------------
+
+### Test cases for auto-sizing
+ 1. Default rendering of data with 5 columns and 5 rows.
+ 2. Default rendering of data with 10 columns and 30 rows.
+ 3. Default rendering of data with 30 columns and 1000 rows.
+ 4. Default rendering of data with 150 columns and 20000 rows.
+ 5. Rendering of data with 5 columns and 5 rows where 2 of the columns have width set.
+ 6. Rendering of data with 5 columns and 30 rows where 3 of the columns have width set.
+ 7. Rendering of data with 30 columns and 1000 rows where 5 of the columns have width set.
+ 8. Rendering of data with 150 columns and 20000 rows where 5 of the columns have width set.
+
+Define new defaults for grid width/height:
+#### width 
+ - 100% - the grid should, by default, be spanning the container it's placed in.
+ - null - the grid should grow horizontally according to it's content, making all the content visible and not displaying a scrollbar in its container.
+
+#### columnWidth 
+ - null by default. The grid should be inferring from the number of columns and the container it's placed in, what the default column width should be set to.
+ - the grid should span all of its columns within the grid body, but not allowing columns to go below a certain width by default. The minimum width can be set to 136px, which is 10 columns displayed within a screen size of 1366px. 
+   - e.g.
+      - 5 columns in a 1600px wide viewport should be displayed by each column being 320px wide.
+      - 15 columns in a 1600px wide viewport should be displayed with a horizontal scrollbar and each column will be 136px wide - this will also be virtualized.
+ - when some, but not all, of the columns have explicit width set, and there's no defaultWidth provided, then the same calculations should be applied, but taking into account the width set for the columns with provided configuration.
+   - e.g.
+     - 5 columns in a 1600px wide viewport, with two of the columns set at 500px width, should be displayed by each column being 200px wide, except for the two that are 500px wide.
+     - 15 columns in a 1600px wide viewport, with two of the columns set at 500px width, should be displayed with a horizontal scrollbar and each column will be 136px wide, except for the two that are 500px wide - this will also be virtualized.
+
+#### height 
+ - 100% - if parent container = 0 then use the height of the viewport/window. 
+ - if rowHeight * rowCount <  height then set height = null.
+ - null - the grid should grow vertically according to it's content, making all the content visible and not displaying a scrollbar in its container.
+
 
