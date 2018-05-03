@@ -11,24 +11,23 @@
 
 
 ### Objectives
-> Provide means to add UI to the grid.
+Provides a centralized location (toolbar) for grid-related UI controls.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 As a developer, I want to:
 
-- implement a igxGridCaption, so that I can use it to add more UI to the grid itself.
-- have it positioned above the grid, above the multicolumn headers, so that the user would know that the interactions apply to all below the caption.
-- Have the width of the caption equal to the width of the grid(+scrolls), not scrollable.
+- instantiate a igxGridToolbar, so that I can customize the toolbar area of the grid
+- have the toolbar area positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
+- have the width of the toolbar equal to the width of the grid(+scrolls)
+- have the toolbar not scrollable but the content may wrap.
+- have right aligned buttons according to the features enabled on the grid (column hiding, column pinning, advanced filtering...)
 - be able to set H/ material 64dp card header height
-- Be able to add other components such as - labels, icons, buttons, dropdown, groupby templates and interact with them.
-- Be able to position components - centre, left or right aligned.
-
-
+- be able to specify a title which will be left aligned
 
 As an end user, I want to:
 
-- interact with the data in the grid thru an UI outside of the grid. 
+- interact with the UI in the toolbar area and control/configure the associated grid features. 
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
