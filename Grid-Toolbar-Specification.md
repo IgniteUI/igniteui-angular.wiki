@@ -1,4 +1,4 @@
-# Grid Caption Specification 
+# Grid Toolbar Specification 
 
 ### Contents
 
