@@ -135,7 +135,7 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
    | onOpen      | Emitted when the dropdown opens  | false |   |
    | onClose     | Emitted when the dropdown closes | false |   |
 
-   **Note**: igx-dropdown API `selectedItem` setter will trigger this event
+   **Note**: igx-dropdown API `selectedItem` setter will trigger the `onSelection` event
 
    ## <a name='aria-support'>4. ARIA Support</a>
 
