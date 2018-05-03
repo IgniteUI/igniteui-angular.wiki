@@ -15,6 +15,7 @@
 |--------:|--------------------|----------------|-------------------------------------------|
 | 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
 | 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                        |
+| 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                        |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -98,7 +99,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
    | selectedItem    | Sets/Gets the selected item                       | number                              |
-   | items           | Sets/Gets all the items                         | QueryList of IgxDropDownItemComponent |
+   | items           | Sets/Gets all the items                           | QueryList of IgxDropDownItemComponent |
+   | allowItemsFocus | Allows items to take focus                        | boolean                             |   
    | width           | Sets the tab width of the control                 | string                              |
    | height          | Sets the tab height of the control                | string                              |
    | tabIndex        | Sets the tab index of the control                 | number                              |
@@ -130,6 +132,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
    | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event?: Event } |
+   | onOpen      | Emitted when the dropdown opens  | false |   |
+   | onClose     | Emitted when the dropdown closes | false |   |
 
    **Note**: igx-dropdown API `selectedItem` setter will trigger this event
 
