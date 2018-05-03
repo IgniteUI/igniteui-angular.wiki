@@ -124,7 +124,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
    | Name           | Description                | Parameters |
    |----------------|----------------------------|------------|
    | toggleDropDown |Toggles the drop down.      | none       |
-
+   | setSelectedItem | Selects a dropdown item   | new selected item index |
+ 
 ### Events
 
 `IgxDropDownComponent`
