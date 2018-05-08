@@ -93,6 +93,10 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
 
 3.4. User Interface
 
+<img width="760" alt="components-menus-specs1-desktop" src="https://user-images.githubusercontent.com/21260963/39303245-0d5f3dba-495e-11e8-9489-bfe3e690fd21.png">
+
+<img width="760" alt="components-menus-specs4" src="https://user-images.githubusercontent.com/21260963/39303272-2c24d66a-495e-11e8-9091-3f02741de2f6.png">
+
 Desktop:
 H= 32px
 Тext does not wrap, suggest that it’s better to use a different component.
