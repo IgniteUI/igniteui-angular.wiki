@@ -1,0 +1,123 @@
+# Row Selection Specification
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [ARIA support](#aria-support)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
+
+## Revision History
+
+| Version | User             | Date           | Notes                                     |
+|--------:|------------------|----------------|-------------------------------------------|
+| 0.1     | Viktor Slavov  | May 8, 2018 | Initial Draft                             |
+
+## <a name='overview'>1. Overview</a>
+
+### Objectives
+The `igx-combo` provides a powerful input, combining features of the basic HTML `input`, `select` and the IgniteUI for Angular `igx-drop-down` controls
+
+## <a name='user-stories'>2. User Stories</a>
+
+#### As an end user, I want to:
+* have an input that allows me to select a single item from a dropdown menu
+* have an input that allows me to select multiple items from a dropdown menu:
+    - where each item marked as selected has a distinct visual
+    - where each item marked as selected has a distinct visual style as well as a checkbox
+* have an input that allows me to type in a value if I cannot find it in the listed options
+* to be able to easily empty the input after I have selected an item
+* to be able to easily empty the input after I have selected multiple items
+* to be able to easily remove an item from the input after I have selected multiple items without the need to open the dropdown
+* have my browser quickly load the list of items
+* be able to easily and quickly navigate through the list of items
+* be able to start typing in the input and have the suggested options filtered accordingly
+* be able to have the suggestions dropdown pop up by using my keyboard
+* be able to select and confirm one option from the dropdown by using my keyboard
+* be able to select and confirm multiple options from the dropdown by using my keyboard
+* be able to clear any selected options from the dropdown by using my keyboard
+* be able to close the dropdown without selecting anything
+* be able to close the dropdown without selecting anything by using my keyboard
+
+
+### Developer Stories
+
+#### As a developer, I want to
+* get/set the selection type of the input (single/multiple)
+* get/set whether the field is required (required: true/false)
+* get/set the value(s) that are selected (single/multiple/clear)
+* get/set the editing state of the input (read-only: true/false)
+* bind the control to an array of primitive values (string, number)
+* bind the control to an array of objects and:
+    - be able to specify which property should be used for the text value
+    - be able to specify which property should be used for the value
+* bind the control to a remote set of data 
+* specify a template for the way data should be visualized inside the dropdown
+* alter the data to which the control is bound during runtime
+* filter the data of the dropdown during runtime
+* sort the data of the dropdown during runtime
+* be notified, when the value of the input has changed
+* be notified, when the dropdown of the input is shown
+* be notified, when the user fires keyboard events inside of the input
+* be notified, when the user fires keyboard events inside of the input's dropdown
+
+## <a name='functionality'>3. Functionality</a>
+
+3.1. End User Experience
+
+Users are provided with an input field that has a dropdown with possible values. The user can choose a value from the dropdown (using either mouse or keyboard).
+The user can type into the input and the dropdown will display only the appropriate matching values. 
+Depending on the setup of the control, the user can also enter custom values. 
+Depending on the setup of the control, only a single value or multiple values can be selected.
+Values can be cleared.
+
+3.2. Developer Experience
+
+Adding a combo-box:
+
+```html
+<igx-combo #myCombo [data]="localData"></igx-combo>
+```
+
+3.3. Keyboard Interaction
+
+
+3.4 API
+### Properties
+
+1. `IgxComboComponent`
+
+   | Name            | Description                                       | Type                        |
+   |-----------------|---------------------------------------------------|-----------------------------|
+   |  `data`  | -- | -- |
+
+### Methods
+
+1. `IgxComboComponent`
+
+   | Name     | Description                | Return type                                       | Parameters           |
+   |----------|----------------------------|---------------------------------------------------|----------------------|
+   | `getSelection` | -- | -- | -- |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>` }|
+
+## <a name='aria-support'>4. ARIA Support</a>
+The following components gets the corresponding aria attributes:
+
+The igxCombo component without text or label should be given a meaningful label via aria-label or aria-labelledby.
+
+The igxCombo component has role="listbox" and options inside select have role="option".
+
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+
+Following the Material Design Guidelines the following setting were omitted, to allow easy configuration of the feature:
+
+###TBD
+
+## <a name='references'>6. References</a>
+[igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
