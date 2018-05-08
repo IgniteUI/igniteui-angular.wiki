@@ -91,7 +91,16 @@ Pressing the Home key is scrolling the list and set the focus to the first item 
 
 Pressing the End key is scrolling the list and set the focus to the last item which is not disabled or header.
 
-3.4. API
+3.4. User Interface
+
+Desktop:
+H= 32px
+Тext does not wrap, suggest that it’s better to use a different component.
+The dropdown enlarges to it’s maximum width and applies ellipsis.
+min= 2x64
+Max 7x64
+
+3.6. API
 ### Properties
 
  `IgxDropDownComponent`
