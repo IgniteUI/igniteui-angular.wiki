@@ -17,8 +17,7 @@ Provides a centralized location (toolbar) for grid-related UI controls.
 
 As a developer, I want to:
 
-- instantiate a igxGridToolbar, so that I can customize the toolbar area of the grid
-- have the toolbar area positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
+- enable the igxGridToolbar and have it positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
 - have the width of the toolbar equal to the width of the grid(+scrolls)
 - have the toolbar not scrollable but the content may wrap.
 - have right aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
@@ -46,6 +45,18 @@ As an end user, I want to:
 3.1. End User Experience 
 
 3.2. Developer Experience 
+
+- enabling the toolbar and setting a title
+```html
+<igxGrid [showToolbar]="true" toolbarTitle="Some title">
+</igxGrid>
+```
+- enabling exporting button
+```html
+<igxGrid [showToolbar]="true" [showToolbarExport]="true">
+</igxGrid>
+```
+
 
 3.3. Globalization/Localization 
 
