@@ -52,7 +52,7 @@
 * [Time Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Time-Picker)
 * [DropDown](https://github.com/IgniteUI/igniteui-angular/wiki/Dropdown-Specification)
 * [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
-* [Combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-(Component)
+* [Combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-(Component))
 
 ### Directives' Specifications
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
