@@ -21,7 +21,7 @@ As a developer, I want to:
 - have the toolbar area positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
 - have the width of the toolbar equal to the width of the grid(+scrolls)
 - have the toolbar not scrollable but the content may wrap.
-- have right aligned buttons according to the features enabled on the grid (column hiding, column pinning, advanced filtering, exporting to excel, exporting to CSV...)
+- have right aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
 - be able to set H/ material 64dp card header height
 - be able to specify a title which will be left aligned
 - be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) it
