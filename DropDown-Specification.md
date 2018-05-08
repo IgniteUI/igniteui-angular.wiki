@@ -175,7 +175,7 @@ The following components gets the corresponding aria attributes
 
 # <a name='tests'>6. Test Scenarios
 ## Manual
-* The dropdown shows in a timely manner with a big number of items
+* The dropdown shows/hides in a timely manner with a big number of items
 * Focus is changed in a timely manner when navigating via keyboard
 
 
