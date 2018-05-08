@@ -172,6 +172,12 @@ The following components gets the corresponding aria attributes
 * Dropdown will not handle page up and page down key actions.
 * Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle.
 
+# Test Scenarios
+## Manual
+* The dropdown shows in a timely manner with a big number of items
+* Focus is changed in a timely manner when navigating via keyboard
+
+
 ## <a name='references'>6. References</a>
 [igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
 https://material-components-web.appspot.com/select.html https://material.angular.io/components/select/overview https://material.angular.io/components/menu/overview https://material.io/guidelines/components/menus.html#menus-simple-menus
