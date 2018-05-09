@@ -31,6 +31,8 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 
 #### As an end user, I want
 * to see a dropdown list of available choices
+* to have a selection made by default
+* not to have a selected item by default
 * to select a choice using a mouse click
 * to select a choice using the SPACE and ENTER keys
 * to see the dropdown above all other elements on the page
