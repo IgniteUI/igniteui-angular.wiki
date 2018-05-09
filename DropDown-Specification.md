@@ -152,8 +152,8 @@ H of an item = 32px of an item
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
    | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event?: Event } |
-   | onOpen      | Emitted when the dropdown opens  | false |   |
-   | onClose     | Emitted when the dropdown closes | false |   |
+   | onOpened    | Emitted after the dropdown is opened  | false |   |
+   | onClosed     | Emitted after the dropdown is closed | false |   |
 
    **Note**: igx-dropdown API `selectedItem` setter will trigger the `onSelection` event
 
