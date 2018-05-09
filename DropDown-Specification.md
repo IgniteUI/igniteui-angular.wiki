@@ -159,11 +159,9 @@ H of an item = 32px of an item
 
    ## <a name='aria-support'>4. ARIA Support</a>
 
-We provide the `ariaLabelledby` property which the developer may use to provide essential information about the dropdown. If left empty, we should provide a default value.
+We provide the `aria-selected` property which lets the screen readers know if an item is selected or not.
 
 The following components gets the corresponding aria attributes
-*  dropdown - aria-labelledby (https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-labelledby_attribute)
-*  dropdown item - aria-label="Select item ${value}
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
