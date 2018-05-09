@@ -17,6 +17,7 @@
 | 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
 | 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                        |
 | 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                        |
+| 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -176,9 +177,13 @@ The following components gets the corresponding aria attributes
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
 
 # <a name='tests'>6. Test Scenarios
+## Automated
+* The user should be able to select an item by SPACE/ENTER keys and by click
+
 ## Manual
 * The dropdown shows/hides in a timely manner with a big number of items
 * Focus is changed in a timely manner when navigating via keyboard
+* The user may have more than one dropdown controls on the same page.
 
 
 ## <a name='references'>7. References</a>
