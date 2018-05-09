@@ -18,10 +18,16 @@
 
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test Strategy](#test-strategy)
-7. [Test Plan](#test-plan)
+6. [Test Scenarios](#test-scenarios)
 
+    6.1 [Virtualization](#virtualization)
 
+    * [Automation](#virt-test-automation)
+
+    * [Manual](#virt-test-manual)
+
+    6.2 [Auto-Sizing](#auto-sizing)
+    
 
 ## <a name='overview'>1. Overview</a>
 Grid's default styling follows Google's material design guidelines. Current grid version does not have hierarchical and tree grid features.
@@ -492,124 +498,108 @@ format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
-## <a name='test-strategy'>6. Test Strategy</a>
+## <a name='test-scenarios'>6. Test Scenarios</a>
 
-### Virtulization feature
-
-#### Overview
+### <a name='virtualization'> Virtualization </a>
 
 Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data.
 igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizonally (columns).
 It works by rendering only the data is currently visible in the grid. Elements outside of the visible viewport are loaded on demand as they are scrolled into view by the end-user.
 This feature is enabled by default, meaning that the grid will always virtualize the content that is not currently in the view.
 
-### Primary User scenarios
+#### <a name='virt-test-automation'>Automation</a>
 
-* Critical scenario 0 - Verify only visible data is rendered. Verify the new data is rendered when you scroll outside the visible view port.
-* Critical scenario 1 - Verify vertical/horizontal scrollbar is visible and reflects the actual data size.
-* Critical scenario 2 - Verify you can scroll up/down/left/right via the scrollbar, via the mouse wheel and via touch interactions (on touch).
-* Critical scenario 3 - Verify headers, content and footer are in sync when you scroll or navigate horizontally - there should be no misalignments.
-* Critical scenario 4 - Verify all rows/columns can be scrolled into view with different height/width (%, px, none set) and rowHeight/columnWidth settings. Verify rows/cells are fully visible. Verify there are no unexpected white spaces.
-* Critical scenario 5 - Verify keyboard navigation works as expected vertically/horizontally.
-* Critical scenario 6 - Verify horizontal scrolling and navigation works as expected when columns have different widths. 
-* Critical scenario 7 - Verify remote virtualization capabilities (Note: Requires additional implementation of a service that will handle the remote requests by the user).
+##### Basic
 
+* Only the visible items are rendered in the grid.
+* Correct data chunk is rendred when scrolling vertically/horizontally.
+* Keyboard navigation via arrow keys allows navigating vertically/horizontally outside of the current visible view port.
+* Horizontal scrolling and navigation allows viewing the columns in grid with variable widths.
+* Vertical/horizontal scrollbar renders when items exceed the available grid width/height.
+* Vertical/horizontal scrollbar does not render when items fit the available grid width/height.There are no whitespaces left where the scrollbar would be.
+* When grid width/height is in pixels/percentage/not set horizontal/vertical scrollbar renders correctly, scrolling renders the correct chunk of data and keyboard navigation works.
+* When grid width/height are set to null then virtualization is disabled - all records/columns are rendered.
+* When grid has width/height in % and the window is resized horizontal/vertical virtualization works as expected.
+* Changing the data runtime is applied and rendered correctly in virtual grid.
+* Changing the columns runtime is applied and rendered correctly in virtual grid.
+* Setting a differet rowHeight is applied to all rows and vertical virtualization works as expected.
 
-
-### Primary Testing Environment
-
-OS: Windows 10 (Desktop), IPad (Touch)
-
-Browsers: Chrome, FireFox, Edge, IE, Safari
-
-### Basic Scenarios
-
-* Verify vertical/horizontal scrollbar renders when items exceed the available grid width/height.
-* Verify vertical/horizontal scrollbar does not render when items fit the available grid width/height. Verify that there is no whitespaces left where the scrollbar would have been.
-* Verify only the visible items are rendered in the grid.
-* Verify that the correct data is rendred when scrolling vertically/horizontally.
-* Verify there are no misalignments between header/content/footer cells when scrolling horizontally/vertically.
-* Verify scrolling horizontally/vertically works as expected when scrolling via the scrollbar, mouse wheel and via touch interactions.
-* Verify keyboard navigation works as expected in virtual grid.
-* Verify horizontal/vertical virtualization works as expected when grid width/height is in pixels.
-* Verify horizontal/vertical virtualization works as expected when grid width/height is in %.
-* Verify horizontal/vertical virtualization works as expected when grid width/height is not set.
-* Verify virtualization is disabled if width/height is explicitly set to null. In that case all items will be rendered.
-* Verify horizontal scrolling works as expected when columns have variable widths.
-* Verify vertical scrolling works as expected when setting a different rowHeight.
-* Verify that when grid has width/height in % and the window is resized horizontal/vertical virtualization works as expected.
-* Verify changing the data runtime is applied and rendered correctly in virtual grid.
-* Verify changing the columns runtime is applied and rendered correctly in virtual grid.
-
-### Integration Scenarios
+##### Integration Scenarios
 
 * Sorting
-    * Verify that after sorting is applied vertical virtualization works as expected. The new chunks of data loaded while scrolling reflect the correct sorted data.
-    * Verify that after sorting a column, scrolling vertically out of its view and then returning back to it persists its sorted state. Verify sorted state is not incorrectly transfered to another column.
+    * After sorting is applied vertical virtualization works as expected. The new chunks of data loaded while scrolling reflect the correct sorted data.
+    * After sorting a column, scrolling vertically out of its view and then returning back to it persists its sorted state. Sorted state is not incorrectly transfered to another column.
 
 * Filtering
-    * Verify that after data is filtered vertical scrolling works as expected. Filtered records should be virtualized and you should be able to scroll through them.
-    * Verify that after filters are removed vertical scrolling works as expected.
-    * Verify that if a filter is open for a column, scrolling horizontally will close the filter.
-    * Verify that after data is filtered, scrolling horizontally out of the filtered column's view and then returning back to it persists its filtered state. Verify state is not incorrectly transfered to another column.
+    * After data is filtered vertical scrolling works as expected. Filtered records are virtualized and you can scroll through them.
+    * After filters are removed vertical scrolling works as expected.
+    * If a filter is open for a column, scrolling horizontally will close the filter.
+    * After data is filtered, scrolling horizontally out of the filtered column's view and then returning back to it persists its filtered state. State is not incorrectly transfered to another column.
 
 * Editing
 
-    * Verify you can enter edit mode for a cell in virtual grid and that the displayed value matches the cell value.
-    * Verify editing ends when you start scrolling.
-    * Verify changes done via the editor are persisted when you scroll horizontally/vertically out of view and then return again.
-    * Verify vertical scrolling works after adding/removing records runtime.
+    * You can enter edit mode for a cell in virtual grid and the displayed value matches the cell value.
+    * Editing ends when you start scrolling.
+    * Changes done via the editor are persisted when you scroll horizontally/vertically out of view and then return again.
+    * Vertical scrolling works after adding/removing records runtime.
 
 * Paging
-    * Verify horizontal/vertical virtualization works in grid that also has paging enabled. The current page data should be virtualized.
+    * Horizontal/vertical virtualization works in grid that also has paging enabled. The current page data is virtualized.
 
 * Templates
-    * Verify that if cell/header/footer are templated that the templates are properly updated with the new data when you scroll vertically/horizontally.
+    * If cells/headers/footers are templated that the templates are properly updated with the new data when you scroll vertically/horizontally.
 
 * Row and Cell Selection
 
-    * Verify that after row is selected horizontally/vertically scrolling persists the selection.
-    * Verify that select/deselect via the header row selector all is applied to all rows, including those outside of the current view.
-    * Verify that header row selector is updated when selecting/deselecting rows in the grid and that scrolling horizontally/vertically persist that state.
-    * Verify cell selection works by clicking/tapping on a grid cell.
-    * Verify keyboard navigation with the arrow keys allows navigating from the start to the end of the grid cells/rows.
+    * After row is selected horizontally/vertically scrolling persists the selection.
+    * Select/deselect via the header row selector is applied to all rows, including those outside of the current view.
+    * Header row selector is updated when selecting/deselecting rows in the grid and scrolling horizontally/vertically persist that state.
+    * Cell selection works by clicking/tapping on a grid cell.
+    * Keyboard navigation with the arrow keys allows navigating from the start to the end of the grid cells/rows.
 
 * Column hiding
-    * Verify hidden columns are not displayed in virtual grid.
-    * Verify that hidden columns that have width don't affect the grid's horizontal scrolling.
-    * Verify that hiding columns runtime does not break horizontal scrolling.
-    * Verify horizontal scrollbar is updated when columns are hidden/shown and horizontal scrolling works as expected.
+    * Hidden columns are not displayed in virtual grid.
+    * Hidden columns that have width don't affect the grid's horizontal scrolling.
+    * Hiding columns runtime does not break horizontal scrolling.
+    * Horizontal scrollbar is updated when columns are hidden/shown and horizontal scrolling works as expected.
 
 * Column pinning
-    * Verify pinned column cell are updated correctly when vertically scrolling through the data.
-    * Verify horizontal scrollbar is displayed under the unfixed area.
-    * Verify keyboard navigation works when moving from pinned to unpinned area and vice versa.
-    * Verify horizontal scrollbar is updated when columns are pinned/unpinned and horizontal scrolling works as expected.
+    * Pinned column cell are updated correctly when vertically scrolling through the data.
+    * Horizontal scrollbar is displayed under the unfixed area.
+    * Keyboard navigation works when moving from pinned to unpinned area and vice versa.
+    * Horizontal scrollbar is updated when columns are pinned/unpinned and horizontal scrolling works as expected.
 
 * Column moving
-    * Verify keyboard navigation works as expected after column's order is changed.
-    * Verify horizontal virtualization works as expected after column's order is changed.
+    * Keyboard navigation works as expected after column's order is changed.
+    * Horizontal virtualization works as expected after column's order is changed.
 
 * Column Summaries
-    * Verify vertical scrolling works as expected when summaries are enabled.
-    * Verify summaries summarise whole data when grid is virtualized.
-    * Verify summaries are synched with the content and headers when horizontally scrolling.
-    * Verify summaries show for correct column when horizontally scrolling and changing the visisble columns.
-    * Verify summaries have same height when scrolling horizontally through columns that have different summaries count.
+    * Vertical scrolling works as expected when summaries are enabled.
+    * Summaries summarise whole data when grid is virtualized.
+    * Summaries are synched with the content and headers when horizontally scrolling.
+    * Summaries show for correct column when horizontally scrolling and changing the visible columns.
+    * Summaries have same height when scrolling horizontally through columns that have different summaries count.
 
 
 * Column resizing
-    * Verify that after dynamically resizing columns horizontal virtualization works as expected.
-    * Verify that after resizing column, scrolling that column out of view and then returning to it, its new width is persisted.
-    
-### API and Events
+    * After dynamically resizing columns horizontal virtualization works as expected.
+    * After resizing column, scrolling that column out of view and then returning to it, its new width is persisted.
+
+##### API and Events
 
 * Events
-    * Verify that the onDataPreLoad event is fired before requesting a new chunk of data. Verify its parameters are correct and that it can be used to implement remote virtualization in the grid.
+    * onDataPreLoad event is fired before requesting a new chunk of data. Its parameters are correct and it can be used to implement remote virtualization in the grid.
 
-## <a name='test-plan'>7. Test Plan </a>
 
-### Test cases for auto-sizing
+#### <a name='virt-test-manual'>Manual</a>
+
+##### Basic
+* Grid vertical/horizontal scrollbar is visible and reflects the actual data size.
+* Grid can scroll up/down/left/right via the scrollbar, via the mouse wheel and via touch interactions.
+* There are no misalignments between header/content/footer cells when scrolling horizontally/vertically.
+* Last row/column can be scrolled into view with different height/width (%, px, none set) and rowHeight/columnWidth settings.
+
+### <a name='auto-sizing'>Auto-Sizing</a>
  1. Default rendering of data with 5 columns and 5 rows.
  2. Default rendering of data with 10 columns and 30 rows.
  3. Default rendering of data with 30 columns and 1000 rows.
