@@ -151,7 +151,8 @@ H of an item = 32px of an item
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection |Emitted when item selection is changing, before the selection completes. | true       | { oldSelection: string, newSelection: string, event?: Event } |
+   | onSelection |Emitted when item selection is changing, before the selection completes. | false| { oldSelection: string, newSelection: string, event?: Event } |
+   | onOpening   | Emitted beforethe dropdown is opened  | false |   |
    | onOpened    | Emitted after the dropdown is opened  | false |   |
    | onClosed     | Emitted after the dropdown is closed | false |   |
 
