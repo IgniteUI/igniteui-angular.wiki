@@ -38,6 +38,13 @@ Add an API that would easily let the developer implement search functionality wi
 |--|--|--|
 | lastSearchInfo | Contains information about the last performed search | ISearchInfo |
 
+### IgxGridCellComponent Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+| highlightText | Highlights all occurrences of a string in a given cell. Return how many times the searched string is contained in the cell | number | The string to search and, optionally, if the search should be case sensitive (defaults to false) |
+| clearHighlight | Removes all the highlights in the cell | void | N/A |
+
 ## <a name='test'>4. Test Scenarios</a>
 
 ### Automation
