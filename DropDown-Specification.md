@@ -194,6 +194,10 @@ The following components gets the corresponding aria attributes
 * Home key should focus the first enabled item
 * End key should focus the last enabled item
 * Key navigation through disabled items should skip the disabled items
+* Width and height can be changed at rutime
+* Disabled items cannot be focused 
+* Disabled items cannot be selected
+* Items do not loose focus when a disabled item is clicked
 
 ## Manual
 * The dropdown shows/hides in a timely manner with a big number of items
