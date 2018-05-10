@@ -34,9 +34,9 @@ Add an API that would easily let the developer implement search functionality wi
 
 ### IgxGridComponent Options
 
-|Name|Description|Type|
+|Name|Type|Description|
 |--|--|--|
-| lastSearchInfo | Contains information about the last performed search | ISearchInfo |
+| lastSearchInfo | ISearchInfo | Contains information about the last performed search |
 
 ### IgxGridCellComponent Methods
 
