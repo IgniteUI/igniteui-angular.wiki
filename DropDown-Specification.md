@@ -123,6 +123,7 @@ H of an item = 32px
    | width           | Sets/gets the tab width of the control            | string                              |
    | height          | Sets/gets the tab height of the control           | string                              |
    | id              | Sets/gets the dropdown's id                       | string                              |
+   | element         | Get dropdown html element                         | ElementRef                          |
 
    `IgxDropDownItemComponent`
 
