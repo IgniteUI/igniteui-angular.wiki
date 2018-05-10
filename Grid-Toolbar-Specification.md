@@ -7,7 +7,8 @@
 3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+6. [Test Scenarios](#test-scenarios)
+7. [References](#references)
 
 
 ### Objectives
@@ -53,7 +54,7 @@ As an end user, I want to:
 ```
 - enabling exporting button
 ```html
-<igxGrid [showToolbar]="true" [showToolbarExport]="true">
+<igxGrid [showToolbar]="true" [showToolbarExportExcel]="true" [showToolbarExportCsv]="true">
 </igxGrid>
 ```
 
@@ -96,5 +97,26 @@ As an end user, I want to:
 |--|--|
 |  |  |
 
-## <a name='references'>6. References</a>
+
+
+## <a name='test-scenarios'>6. Test Scenarios</a>
+
+### Automation
+* The toolbar should be visible only when it is enabled using the `showToolbar` property
+* The toolbar's title should be visible only if a value is set on the `toolbarTitle` property
+* The toolbar's export button should be visible only if one of the exporting buttons are enabled
+  - The toolbar export button's drop down should be visible when clicking on the export button
+  - Continuous clicking on the The toolbar export button's toggles the export drop down visibility
+* The CSV export button should be visible only if the `toolbarExportCsvButton` is set
+* The Excel export button should be visible only if the `toolbarExportExcelButton` is set
+* Clicking on the CSV export button emits an event
+  - If this event is not canceled an export operation with default parameters is initiated
+  - If this event is canceled the export operation is not initiated
+* Clicking on the Excel export button emits an event
+  - If this event is not canceled an export operation with default parameters is initiated
+  - If this event is canceled the export operation is not initiated
+
+
+
+## <a name='references'>7. References</a>
 > https://material.io/guidelines/components/data-tables.html#data-tables-specs
