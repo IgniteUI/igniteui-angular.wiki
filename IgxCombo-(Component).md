@@ -4,16 +4,18 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+3. [Test Scenarios](#test-scenarios)
+4. [Functionality](#functionality)
+5. [ARIA support](#aria-support)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 ## Revision History
 
 | Version | User             | Date           | Notes                                     |
 |--------:|------------------|----------------|-------------------------------------------|
-| 0.1     | Viktor Slavov  | May 8, 2018 | Initial Draft                             |
+| 0.1     | Viktor Slavov    | May 8, 2018    | Initial Draft                             |
+| 0.2     | Plamena Miteva   | May 10, 2018   | Test Scenarios                            |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -63,9 +65,64 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be notified, when the user fires keyboard events inside of the input
 * be notified, when the user fires keyboard events inside of the input's dropdown
 
-## <a name='functionality'>3. Functionality</a>
+## <a name='test-scenarios'>3. Test Scenarios</a>
 
-3.1. End User Experience
+### Automation
+* Dropdown menu popup gets displayed when 
+    - dropdown button is pressed
+    - ALT + Down Arrow keys are pressed
+    - user starts typing in the text box
+* When opened the dropdown popup can be closed by 
+    - pressing the dropdown button 
+    - pressing ALT + Up Arrow keys
+    - pressing ESC key  
+* onDropdownOpened is fired on opening the dropdown list
+* onDropdownClosed is fired on closing the dropdown list
+* Combo list gets filtered on every stroke while typing in the textbox
+* Closing the dropdown menu while typing selects the closest suggestion item and appends it to the text box
+* Clearing the filter textbox restores the initial combo dropdown list 
+* onFilterChange event is triggered on every user modification of the input value
+* Dropdown list appearance can be customized by applying igComboBoxTemplate
+* Pressing clear button while typing dismisses the input text
+* Read-only property controls user’s possibility to type in the textbox
+* Combo displays a default value or throws an exception when the required property is set to true and input value is not provided
+* When custom values are disabled, the combo input value is dismissed after
+    - pressing Enter key
+    - the component has lost focus
+    - pressing clear button
+* When custom values are enabled, the combo input preserves custom input value even after
+    - pressing Enter key
+    - the component has lost focus
+* Typing custom value that matches an item from the list selects it. 
+* In multi selection state if the typed custom value matches an already selected item, the component will remove the corresponding tag
+* In single selection mode an item from the dropdown list can be selected by 
+    - mouse picking
+    - keys navigation and then pressing Enter key
+    - checking item's check box
+* In multiple selection mode items from the dropdown list can be selected by  
+    - mouse picking while holding the Shift key 
+    - navigating with the up and down keys and pressing Enter key while holding the Shift key
+    - checking items' check boxes
+* In multiple selection mode the user can deselect an item by  
+    - deleting the item from the text box and then pressing Enter key   
+    - deselecting the item from the dropdown list with the mouse
+    - unchecking the item's check box
+* onSelectionChange event is triggered when an item is being selected or deselected
+* Selected items and their checkboxes are highlighted in the dropdown list
+* Clear button should empty the input
+* Combo can be bound to an array of primitive data
+* Combo can be bound to an array of objects
+* Combo can be bound to a remote service
+* Combo can be bound to an asynchronous pipe
+* Combo can be bound to a streaming of data
+
+### Manual
+* Browser loads the combo dropdown list with a big number of items in a timely manner
+* Scrolling the combo dropdown list with a big number of items is fast
+
+## <a name='functionality'>4. Functionality</a>
+
+4.1. End User Experience
 
 Users are provided with an input field that has a dropdown with possible values. The user can choose a value from the dropdown (using either mouse or keyboard).
 The user can type into the input and the dropdown will display only the appropriate matching values. 
@@ -73,7 +130,7 @@ Depending on the setup of the control, the user can also enter custom values.
 Depending on the setup of the control, only a single value or multiple values can be selected.
 Values can be cleared.
 
-3.2. Developer Experience
+4.2. Developer Experience
 
 Adding a combo-box:
 
@@ -81,10 +138,10 @@ Adding a combo-box:
 <igx-combo #myCombo [data]="localData"></igx-combo>
 ```
 
-3.3. Keyboard Interaction
+4.3. Keyboard Interaction
 
 
-3.4 API
+4.4 API
 ### Properties
 
 1. `IgxComboComponent`
@@ -106,18 +163,18 @@ Adding a combo-box:
 |--|--|--|--|
 | `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>` }|
 
-## <a name='aria-support'>4. ARIA Support</a>
+## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
 
 The igxCombo component without text or label should be given a meaningful label via aria-label or aria-labelledby.
 
 The igxCombo component has role="listbox" and options inside select have role="option".
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
 Following the Material Design Guidelines the following setting were omitted, to allow easy configuration of the feature:
 
 ###TBD
 
-## <a name='references'>6. References</a>
+## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
