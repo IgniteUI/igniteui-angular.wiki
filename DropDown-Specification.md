@@ -193,6 +193,7 @@ The following components gets the corresponding aria attributes
 * The dropdown should not change selection when setting it to non-existing item
 * Home key should focus the first enabled item
 * End key should focus the last enabled item
+* Key navigation through disabled items should skip the disabled items
 
 ## Manual
 * The dropdown shows/hides in a timely manner with a big number of items
