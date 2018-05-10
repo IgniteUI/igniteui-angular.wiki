@@ -104,9 +104,13 @@ As an end user, I want to:
 ### Automation
 * The toolbar should be visible only when it is enabled using the `showToolbar` property
 * The toolbar's title should be visible only if a value is set on the `toolbarTitle` property
+* The toolbar's column hiding button is visible only with the `enableColumnHiding` property is set.
+  - Clicking on the toolbar's column hiding button opens the column hiding popup
+  - Continuous clicking on the toolbar's column hiding button toggles the column hiding popup visibility
+  - The number of hidden columns in the column hiding button's text should match the hidden columns in the igxGrid
 * The toolbar's export button should be visible only if one of the exporting buttons are enabled
   - The toolbar export button's drop down should be visible when clicking on the export button
-  - Continuous clicking on the The toolbar export button's toggles the export drop down visibility
+  - Continuous clicking on the The toolbar export button toggles the export drop down visibility
 * The CSV export button should be visible only if the `toolbarExportCsvButton` is set
 * The Excel export button should be visible only if the `toolbarExportExcelButton` is set
 * Clicking on the CSV export button emits an event
