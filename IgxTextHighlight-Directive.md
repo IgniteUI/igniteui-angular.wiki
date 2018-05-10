@@ -1,11 +1,21 @@
-## Overview
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [API](#api)
+4. [Test Scenarios](#test)
+5. [Limitations](#limit)
+
+
+## <a name='overview'>1. Overview</a> 
 `IgxTextHighlightDirective ` provides a way to highlight text elements.
 
 ```html
 <div [igxTextHighlight]="highlightClass">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
 ```
 
-## User Stories
+## <a name='user-stories'>2. User Stories</a>
 ### Developer
 * As a developer I want to be able to highlight parts of the text in a certain element.
 * As a developer I want to be able to customize how the highlight looks like.
@@ -16,15 +26,27 @@
 ### Integration scenarios
 The highlight directive will be used to highlight searched strings in the IgxGridComponent.
 
-## API
+## <a name='api'>3. API</a>
 
 ### Inputs
 | Name | Type | Description |
 | :--- |:--- | :--- |
-| className | string | Determines the CSS class of the highlight elements, allowing the developer to provide custom CSS to customize the highlight.
+| cssClass| string | Determines the CSS class of the highlight elements, allowing the developer to provide custom CSS to customize the highlight. |
+| activeCssClass | string | Determines the CSS class of the active highlight element, allowing the developer to provide custom CSS to customize the active highlight.
+| groupName | string | Identifies the highlight within a unique group, allowing to have several different highlight groups each having their own active highlight.
+| value | any | The underlying value of the element that will be highlighted |
+| row | number | The index of the row on which the directive is currently on |
+| column | number | The index of the column on which the directive is currently on |
+| page | number | The index of the page on which the directive is currently on (used when the component containing the directive supports paging) |
 
 ### Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
 | highlight | number | The text that should be highlighted and, optionally, if the search should be case sensitive or not (it defaults to false if it isn't specified). | Clears the existing highlight and highlight the searched text. Returns how many times the element contains the searched text. |
 | clearHighlight | void | N/A | Clears any existing highlight |
+| activateIfNecessary | void | N/A | Activates the highlight if it is on the currently active row, column and page |
+
+## <a name='test'>4. Test Scenarios</a>
+
+### Automation
+* 
