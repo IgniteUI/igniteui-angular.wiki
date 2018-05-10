@@ -79,7 +79,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * onDropdownOpened is fired on opening the dropdown list
 * onDropdownClosed is fired on closing the dropdown list
 * Combo list gets filtered on every stroke while typing in the textbox
-* Pressing the Enter key after some text has been typed in the input selects the closest suggestion item and appends it to the text box
+* Pressing the Enter key after some text has been typed in the input selects the closest suggestion item from the filtered items list and appends it to the text box
 * Clearing the filter textbox restores the initial combo dropdown list 
 * onFilterChange event is triggered on every user modification of the input value
 * Dropdown list appearance can be customized by applying igComboBoxTemplate
