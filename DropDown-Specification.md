@@ -182,6 +182,15 @@ The following components gets the corresponding aria attributes
 # <a name='tests'>6. Test Scenarios
 ## Automated
 * The user should be able to select an item by SPACE/ENTER keys and by click
+* The selection can be changed indefinitely
+* The user can navigate through the items using Up/Down/Home/End keys
+* The dropdown should support disabled items
+* The items can be disabled/enabled at runtime
+* The dropdown should support headers
+* The dropdown should notify when the selection has changed
+* The dropdown should persist selection through scrolling
+* The Escape key should close the dropdown and should not change the selection
+
 
 ## Manual
 * The dropdown shows/hides in a timely manner with a big number of items
