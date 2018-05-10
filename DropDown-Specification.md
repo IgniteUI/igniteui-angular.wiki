@@ -125,7 +125,6 @@ H of an item = 32px of an item
    | height          | Sets the tab height of the control                | string                              |
    | tabIndex        | Sets the tab index of the control                 | number                              |
    | zIndex          | Sets the `z-index` for the control                | number                              |
-   | ariaLabelledby  | Specifies the `aria-labelledby` attribute         | string                              |
 
    `IgxDropDownItemComponent`
 
@@ -143,7 +142,9 @@ H of an item = 32px of an item
 
    | Name           | Description                | Parameters |
    |----------------|----------------------------|------------|
-   | toggleDropDown |Toggles the drop down.      | none       |
+   | toggle         |Toggles the drop down.      | none       |
+   | open           | Opens the drop down        | none       |
+   | close          | Closes the drop down       | none       |
    | setSelectedItem | Selects a dropdown item   | new selected item index |
  
 ### Events
