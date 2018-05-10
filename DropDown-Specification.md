@@ -18,6 +18,7 @@
 | 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                        |
 | 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                        |
 | 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios             |
+| 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -56,14 +57,13 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * be notified, when selection has changed
 * be able to implement the dropdown to any kind of anchor.
 * open the dropdown within the viewport.
-* set max(min) width of the dropdown.
-* set max height, and if it is exeeded a vertical scroll should appear.
+* set the width of the dropdown.
+* set the height, and if it is exceeded a vertical scroll should appear.
 * have vertical scroll if the dropwdown reaches a viewport edge.
 * be able to select from different animations or disable all animation for the dropdown opening/closing, so that the interaction is meaningful.
 * default opening positions (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
 * be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
 * add a separator in the dropdown items so that I can organize them better.
-
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -76,13 +76,13 @@ Users are able to select an item from a predefined list of items which is displa
 Developers are able to select items programatically like:
 
 ```typescript
-<igx-dropdown #dropdown [selectedItem]=2></igx-dropdown>
+igxDropDown.setSelectedItem(2);
 ```
 
 Developers can also subscribe to an event emitted before the item selection is completed:
 
 ```typescript
-<igx-dropdown #dropdown (onSelection)="itemSelection(args)"></igx-dropdown>
+<igx-dropdown #dropdown (onSelection)="itemSelection($event)"></igx-dropdown>
 ```
 
 3.3. Keyboard Navigation
@@ -105,11 +105,9 @@ Desktop:
 
 Min Width = 2x64
 Max WIdth 7x64
-H of an item = 32px of an item
+H of an item = 32px
 
-Тext does not wrap, if the max width is reached elipsis is applied.
-
-
+Тext does not wrap.
 
 3.6. API
 ### Properties
@@ -119,30 +117,35 @@ H of an item = 32px of an item
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
    | selectedItem    | Sets/Gets the selected item                       | number                              |
-   | items           | Sets/Gets all the items                           | QueryList of IgxDropDownItemComponent |
+   | items           | Gets all non-header items                         | IgxDropDownItemComponent[]          |
+   | headers         | Gets all header items                             | IgxDropDownItemComponent[]          |
    | allowItemsFocus | Allows items to take focus                        | boolean                             |   
-   | width           | Sets the tab width of the control                 | string                              |
-   | height          | Sets the tab height of the control                | string                              |
+   | width           | Sets/gets the tab width of the control            | string                              |
+   | height          | Sets/gets the tab height of the control           | string                              |
+   | id              | Sets/gets the dropdown's id                       | string                              |
 
    `IgxDropDownItemComponent`
 
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
-   | isSelected      | Defines if the given item is selected             | boolean                     |
-   | isDisabled      | Disables the given item                           | boolean                     |
-   | isFocused       | Defines if the given item is focused              | boolean                     |
-   | isHeader        | Defines if the item is a group header             | boolean                     |
+   | isSelected      | Gets if the given item is selected                | boolean                     |
+   | isDisabled      | Sets/gets if the given item is disabled           | boolean                     |
+   | isFocused       | Sets/gets if the given item is focused            | boolean                     |
+   | isHeader        | Sets/gets if the given item is header             | boolean                     |
+   | index           | Gets item index                                   | number                      |
+   | elementHeight   | Gets item element height                          | number                      |
+   | element         | Get item html element                             | ElementRef                  |
 
 ### Methods
 
 `IgxDropDownComponent`
 
-   | Name           | Description                | Parameters |
-   |----------------|----------------------------|------------|
-   | toggle         |Toggles the drop down.      | none       |
-   | open           | Opens the drop down        | none       |
-   | close          | Closes the drop down       | none       |
-   | setSelectedItem | Selects a dropdown item   | new selected item index |
+   | Name            | Description                | Parameters |
+   |-----------------|----------------------------|------------|
+   | toggle          | Toggles the dropdown       | none       |
+   | open            | Opens the dropdown         | none       |
+   | close           | Closes the dropdown        | none       |
+   | setSelectedItem | Select an item by index    | new selected item index |
  
 ### Events
 
@@ -150,12 +153,13 @@ H of an item = 32px of an item
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection |Emitted when item selection is changing, before the selection completes. | false| { oldSelection: string, newSelection: string, event?: Event } |
-   | onOpening   | Emitted beforethe dropdown is opened  | false |   |
-   | onOpened    | Emitted after the dropdown is opened  | false |   |
-   | onClosed     | Emitted after the dropdown is closed | false |   |
+   | onSelection |Emitted when item selection is changing, before the selection completes  | false      | { ISelectionEventArgs } |
+   | onOpening   | Emitted before the dropdown is opened                                   | false      |            |
+   | onOpened    | Emitted after the dropdown is opened                                    | false      |            |
+   | onClosing   | Emitted before the dropdown is closed                                   | false      |            |
+   | onClosed    | Emitted after the dropdown is closed                                    | false      |            |
 
-   **Note**: igx-dropdown API `selectedItem` setter will trigger the `onSelection` event
+   **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
 
    ## <a name='aria-support'>4. ARIA Support</a>
 
