@@ -1,4 +1,4 @@
-# Row Selection Specification
+# Combo Specification
 
 ### Contents
 
