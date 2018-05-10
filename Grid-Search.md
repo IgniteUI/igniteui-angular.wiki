@@ -8,8 +8,9 @@
 4. [Test Scenarios](#test)
 5. [Limitations](#limit)
 
-### Objectives
-Add an API that would easily let the developer implement search functionality within the grid, which would be able to scroll and focus the first cell containing the specified string and highlight the rest of the cells containing that string.
+## <a name='overview'>1. Overview</a>
+
+Add an API that would easily let the developer implement search functionality within the grid, which would be able to scroll to the first cell containing the specified string and highlight the all of the cells containing that string.
 
 ## <a name='user-stories'>2. User Stories</a>
 
