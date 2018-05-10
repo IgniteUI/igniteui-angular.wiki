@@ -123,8 +123,6 @@ H of an item = 32px of an item
    | allowItemsFocus | Allows items to take focus                        | boolean                             |   
    | width           | Sets the tab width of the control                 | string                              |
    | height          | Sets the tab height of the control                | string                              |
-   | tabIndex        | Sets the tab index of the control                 | number                              |
-   | zIndex          | Sets the `z-index` for the control                | number                              |
 
    `IgxDropDownItemComponent`
 
@@ -134,7 +132,6 @@ H of an item = 32px of an item
    | isDisabled      | Disables the given item                           | boolean                     |
    | isFocused       | Defines if the given item is focused              | boolean                     |
    | isHeader        | Defines if the item is a group header             | boolean                     |
-   | tabIndex        | Sets the tab index of the dropdown item           | number                      |
 
 ### Methods
 
