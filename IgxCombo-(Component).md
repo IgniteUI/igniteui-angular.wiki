@@ -107,6 +107,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
     - deleting the item from the text box and then pressing Enter key   
     - deselecting the item from the dropdown list with the mouse
     - unchecking the item's check box
+* When using key navigation to move up and down the items list in multi selection mode the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected or deselected
 * Selected items and their checkboxes are highlighted in the dropdown list
 * Clear button should empty the input
