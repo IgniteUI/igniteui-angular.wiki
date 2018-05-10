@@ -34,8 +34,9 @@ Add an API that would easily let the developer implement search functionality wi
 
 ### IgxGridComponent Options
 
-|Name|Description|Type
-| lastSearchInfo | Contains information about the last performed search | ISearchInfo
+|Name|Description|Type|
+|--|--|--|
+| lastSearchInfo | Contains information about the last performed search | ISearchInfo |
 
 ## <a name='test'>4. Test Scenarios</a>
 
