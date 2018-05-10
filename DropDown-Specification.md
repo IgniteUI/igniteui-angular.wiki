@@ -153,7 +153,7 @@ H of an item = 32px
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection |Emitted when item selection is changing, before the selection completes  | false      | { ISelectionEventArgs } |
+   | onSelection |Emitted when item selection is changing, before the selection completes  | false      | {ISelectionEventArgs} |
    | onOpening   | Emitted before the dropdown is opened                                   | false      |            |
    | onOpened    | Emitted after the dropdown is opened                                    | false      |            |
    | onClosing   | Emitted before the dropdown is closed                                   | false      |            |
