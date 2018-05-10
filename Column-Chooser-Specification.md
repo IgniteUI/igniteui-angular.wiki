@@ -1,15 +1,15 @@
 # Overview
-igxColumnChooser provides the means to alter grid's layout by changing columns' visibility in runtime.
+igxColumnHiding component provides UI to alter grid's layout by changing columns' visibility in run-time.
 ## Objectives
-igxColumnChooser should be a component that can be associated with the igxGrid. It should be customizable and should support toggling columns' visibility via checkboxes.
+igxColumnHiding should be a component that can be associated with the igxGrid. It should be customizable and should support toggling columns' visibility via checkboxes.
 # User Stories
 ## Developer
 As a developer, I want: 
 - to be able to programatically show and hide igxColumnChooser;
-- to be able to control which columns are listed;
 - to change the igxColumnChooser title;
 - to allow/disallow users to search through the list of columns;
-- to allow/disallow users to hide columns in run time.
+- to allow/disallow users to hide columns in run time;
+- to be able to host the column chooser out of the grid.
 
 ## End user
 As an end user, I want to:
@@ -20,31 +20,40 @@ As an end user, I want to:
 
 # API
 ## Options
-### Properties
-- columnItems - a collection of ColumnChooserItems representing grid columns.
-Type: ColumnChooserItem[]
+### Inputs
+- columnItems - a collection of IgxColumnChooserItems representing grid columns.
+Type: igxColumnChooserItem[]
 - columns - the grid columns.
 Type: QueryList<IgxColumnComponent>
+- columnDisplayOrder - whether the columns should be sorted Alphabetically or displayed in the order they appear in the grid. 
+Type: ColumnDisplayOrder(enum); Default: SameAsGrid
+- title - should set the Column Chooser title. 
+Type: string
 - enableFilter - whether a filter input should be shown.
 Type: boolean
 - filterColumnsPrompt - the prompt to be displayed in the filter input.
 Type: string
-- title - should set the Column Chooser title. 
+- filterCriteria - the value to filter by.
 Type: string
+- togglable - whether the Column Hiding UI should be displayed in a Toggle.
+Type: boolean
+- canHideAll - returns whether the Hide All button will be enabled.
+Type: boolean
+- canShowAll - returns whether the Show All button will be enabled.
+Type: boolean
 
 ### Methods
-- hideAllColumns - should uncheck all checkboxes and change columns' visibility to hidden.
-- showAllColumns - should check all checkboxes and change columns' visibility to visible.
+- hideAllColumns - should check all checkboxes and change columns' visibility to hidden.
+- showAllColumns - should uncheck all checkboxes and change columns' visibility to visible.
 ## Events
 - onColumnVisibilityChanged - it should be triggered when a column's visibility changes via the Column Chooser.
-- onColumnChooserOpening - triggered before the Column Chooser is opened.
-- onColumnChooserClosing - triggered before the Column Chooser is closed.
 
 # Test Scenarios
 ## Automation
 * Column chooser lists all columns of the associated grid in the same order
 * Column chooser title property controls what title would be displayed ("Column Chooser" by default)
-* Checkboxes' checked state reflects each column's visibility
+* The order of columns in Column Chooser is controlled by the columnDisplayOrder property
+* Checkboxes' checked state reflects each column's visibility (checked if hidden)
 * Columns' whose allowHiding is false are shown disabled
 * Visibility of columns' whose allowHiding=false cannot be toggled via Column Chooser UI
 * Changing columns' allowHiding value is reflected in Column Chooser UI
@@ -63,7 +72,7 @@ Type: string
   - initially, when all columns are visible or their allowHiding=false.
 * By default, Column Chooser displays a filter input with "Filter columns list … " text
 * "Filter columns list … " prompt can be changed via filterColumnsPrompt property
-* Columns list gets filtered while typing the in the filter input on every stroke
+* Columns list gets filtered while typing in the filter input on every stroke
 * Clearing the filter textbox restores the initial columns list
 * Show All & Hide All buttons operate over the filtered in columns only
 * enableFilter property controls whether the filter input is shown
