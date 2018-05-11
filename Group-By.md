@@ -66,7 +66,43 @@ The ability to group a column from the UI is enabled by setting its `groupable` 
 
 Columns that are not set as `groupable` may still have grouping applied through the API, however, their group area pins are disabled for interaction and the end-user is only allowed to expand/collapse their group rows.
 
-Both the current grouping applied and the groups expansion state are controllable through the grid's API.
+Both the current grouping applied and the groups expansion states are controllable through the grid's API.
+
+The grouping state is of type `Array<ISortingState>` (as grouping is the same as sorting on data level).
+
+```typescript
+export enum SortingDirection {
+    None = 0,
+    Asc = 1,
+    Desc = 2
+}
+
+export interface ISortingExpression {
+   fieldName: string;
+   dir: SortingDirection;
+   ignoreCase?: boolean;
+}
+```
+
+The input property `groupingExpressions` gets the current state and may be set to apply new one. The same may be achieved by the `groupBy` method which accepts two sets of parameters:
+
+```typescript
+grid.groupBy(fieldName, sortingDirection, ignoreCase);
+```
+
+That modifies an existing or adds a new grouping expression to the end of the list. Or:
+
+```typescript
+grid.groupBy(groupingExpressions);
+```
+
+That merges the passed expression list with the currently applied one.
+
+Group by works in conjuction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
+
+- The grouping expressions collection cannot contain fields that are also in the sorting expressions collection and vice versa.
+- The sorting pipe sorts by the grouping expressions collection in order before sorting by the sorting expressions collection.
+- When grouping a new expressions collection each field from it available in the sorting expressions collection will be removed from it.
 
 3.3. Globalization/Localization
 
@@ -131,8 +167,6 @@ Keyboard controls include the following:
 1. `aria-expanded` (`true`|`false`) for each group row
 2. `aria-describedby` (grid id and column name) for each group row
 3. `aria-selected` for selectable elements
-
-> **Specify only if applicable**
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes |
