@@ -16,6 +16,7 @@
 |--------:|------------------|----------------|-------------------------------------------|
 | 0.1     | Viktor Slavov    | May 8, 2018    | Initial Draft                             |
 | 0.2     | Plamena Miteva   | May 10, 2018   | Test Scenarios                            |
+| 0.3     | Nikolay Alipiev  | May 11, 2018   | Features and API                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -138,18 +139,54 @@ Adding a combo-box:
 ```html
 <igx-combo #myCombo [data]="localData"></igx-combo>
 ```
+4.3 Features
+* Data Binding
+  * Primitive Data
+  * Complex Data
+  * Remote Data
+* Value Binding
+* Custom Value
+* Virtual Drop Down Items
+* Multiple Selection with checkbox and Chips
+* Filtering
+  * Custom
+  * Diacritic
+  * Case sensivity
+* Autocomplete
+* Autosuggest
+* Grouping
+* Templates - item, header, footer, group, empty, add new item, action failure
+* Hierarchy
+* Cascading Combos
+* Forms support
+* Animations
 
-4.3. Keyboard Interaction
+4.4. Keyboard Interaction
+* Navigate through open drop down items - Arrow Up, Arrow Down
+* Select an item - Enter
+* Open/Close Drop Down - Alt + Arrow Up, Alt + Arrow Down, Ecs 
 
-
-4.4 API
+4.5 API
 ### Properties
 
 1. `IgxComboComponent`
 
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
-   |  `data`  | -- | -- |
+   |  `data`         | combo data source                                 | any                         |
+   |  `value`        | combo value                                       | string                      |
+   |  `allowCustomValue`        | enable/disables combo custom value     | boolean                     |
+   |  `valueField `  | combo value data source property                  | string                      |
+   |  `textField `   | combo text data source property                   | string                      |
+   |  `iconCss`      | combo item icon class                             | string                      |
+   |  `group`        | combo item group                                  | string                      |
+   |  `clearButton`        | enable/disables combo clear button          | boolean                     |
+   |  `disabled`        | enable/disables combo                          | boolean                     |
+   |  `readonly`        | enable/disables combo input                    | boolean                     |
+   |  `width `          | defines combo width                            | string                      |
+   |  `heigth`          | defines combo height                           | string                      |
+   |  `dropDownHeight ` | defines drop down height                       | string                      |
+   |  `listItemHeight ` | defines drop down item height                  | string                      |
 
 ### Methods
 
@@ -157,12 +194,27 @@ Adding a combo-box:
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | `getSelection` | -- | -- | -- |
+   | `open` | -- | -- | -- |
+   | `close` | -- | -- | -- |
+   | `toggle` | -- | -- | -- |
+   | `isOpen` | -- | -- | -- |
+   | `clear` | -- | -- | -- |
+   | `selectedItems` | -- | -- | -- |
+   | `selectedItems` | -- | -- | -- |
+   | `deslectItems` | -- | -- | -- |
+   | `selectAll` | -- | -- | -- |
+   | `deslectAll` | -- | -- | -- |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
+| `valueChange` | -- | -- | { oldValue: `any`, newValue: `any` }|
 | `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>` }|
+| `filterDone` | -- | -- | {  }|
+| `open` | -- | -- | {  }|
+| `close` | -- | -- | {  }|
+| `blur` | -- | -- | {  }|
+| `focus` | -- | -- | {  }|
 
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
