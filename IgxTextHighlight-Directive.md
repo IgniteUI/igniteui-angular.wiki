@@ -12,7 +12,9 @@
 `IgxTextHighlightDirective ` provides a way to highlight text elements.
 
 ```html
-<div [igxTextHighlight]="highlightClass">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+`<div igxTextHighlight id="content" [cssClass]="highlightClass" [activeCssClass]="activeHighlightClass" [groupName]="groupName" [value]="html" [column]="0" [row]="0" [page]="0">
+            {{html}}
+</div>`
 ```
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -45,8 +47,17 @@ The highlight directive will be used to highlight searched strings in the IgxGri
 | highlight | number | The text that should be highlighted and, optionally, if the search should be case sensitive or not (it defaults to false if it isn't specified). | Clears the existing highlight and highlight the searched text. Returns how many times the element contains the searched text. |
 | clearHighlight | void | N/A | Clears any existing highlight |
 | activateIfNecessary | void | N/A | Activates the highlight if it is on the currently active row, column and page |
+| setActiveHighlight (static)| void| The highlight group, the column, row and page of the directive and the index of the highlight | Activates the highlight at a given index (if such highlight exists) |
 
 ## <a name='test'>4. Test Scenarios</a>
 
 ### Automation
-* 
+* Highlight inputs are properly initialized
+* The highlight method properly highlights all instances of the searched string
+* The highlight method properly highlights all instances of the searched string - case sensitive
+* The clearHighlight method clears all existing highlights
+* The highlight and clearHighlight methods do not affect the underlying do structure and text content
+* The setActiveHighlight method properly activates the highlight at a given index
+* The highlight method gracefully handles erroneous searches (the searched text is null, undefined, etc.)
+* The highlights are properly updated when the underlying value has changed
+* The highlights are properly updated when the underlying value has changed - case sensitive
