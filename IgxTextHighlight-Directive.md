@@ -12,7 +12,9 @@
 `IgxTextHighlightDirective ` provides a way to highlight text elements.
 
 ```html
-<div [igxTextHighlight]="highlightClass">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+`<div igxTextHighlight id="content" [cssClass]="highlightClass" [activeCssClass]="activeHighlightClass" [groupName]="groupName" [value]="html" [column]="0" [row]="0" [page]="0">
+            {{html}}
+</div>`
 ```
 
 ## <a name='user-stories'>2. User Stories</a>
