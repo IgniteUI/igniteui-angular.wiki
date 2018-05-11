@@ -7,7 +7,8 @@
 3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+6. [Testing](#testing)
+7. [References](#references)
 
 
 ## Revision History
@@ -15,10 +16,24 @@
 | Version | User             | Date           | Notes                                     |
 |--------:|------------------|----------------|-------------------------------------------|
 | 0.1     | Stamen Stoychev  | May 9, 2018    | Initial draft                             |
+| 0.2     | Stamen Stoychev  | May 10, 2018   | API, keyboard nav, ARIA                   |
 
 ## <a name='overview'>1. Overview</a>
 
+igxGrid Group By allows developers to enable grouping of records based on equality of specified properties.  
+
 ### Objectives
+
+The feature includes the following :
+
+- Integration with sorting as grouping requires sorting to be performed on grouped columns
+- UI for choosing the property (column) to group by
+- UI for ungrouping columns
+- UI for expanding and collapsing of groups
+- Persistence of the groups expand/collapse states
+- UI for changing the sort order
+- Templating for the group records
+- Per-group summaries
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -40,6 +55,19 @@ End user:
 
 3.2. Developer Experience
 
+The ability to group a column from the UI is enabled by setting its `groupable` property.
+
+```html
+<igx-grid #grid1 [data]="data">
+    <igx-column *ngFor="let c of columns" [field]="c.field" [groupable]="true">
+    </igx-column>
+</igx-grid>
+```
+
+Columns that are not set as `groupable` may still have grouping applied through the API, however, their group area pins are disabled for interaction and the end-user is only allowed to expand/collapse their group rows.
+
+Both the current grouping applied and the groups expansion state are controllable through the grid's API.
+
 3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
@@ -48,12 +76,37 @@ End user:
 
 3.5. Navigation
 
+Elements from the grouping UI participate in the document's tab sequence. Both column pins in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and pins in the toolbar follow the toolbar's one.
+
+Keyboard controls include the following:
+
+- For pins in the toolbar
+   - `SPACE` toggles the sorting direction
+   - `DELETE` ungroups the column
+   - `=>` moves the column right in the grouping sequence if possble, does nothing otherwise
+   - `<=` moves the column left in the grouping sequence if possible, does nothing otherwise
+- For group rows
+   - `SPACE` toggles the expansion state of the group 
+
 3.6. API
 
 ### Options
 
-   | Name         | Description                                                                        | Type          | Default value | Valid values    |
-   |--------------|------------------------------------------------------------------------------------|---------------|---------------|-----------------|
+1. `IgxGridComponent`
+
+   | Name         | Description                                  | Type          | Default value   | Valid values    |
+   |--------------|----------------------------------------------|---------------| ---------------|-----------------|
+   | groupingExpressions | A list of expressions to group by | `Array<ISortingExpression>` |   `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
+   | groupingExpansionState | A list of expansions states based on a composite grouping key    consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ { fieldName: "Name", value: "Angela Seamons", expanded: true }]` |
+   | groupByDefaultExpanded | Controls whether created groups are rendered expanded or not |   `boolean` | `true` | `true`, `false` |
+   | ~~groupByIndentation~~ | ~~Pixel width spacing for each grouping level~~ | ~~`number`~~ | ~~30~~ | |
+
+2. `IgxGridColumnComponent`
+
+   | Name         | Description                                  | Type          | Default value   | Valid values    |
+   |--------------|----------------------------------------------|---------------| ---------------|-----------------|
+   | groupable | Controls if the column may be grouped through the UI | `boolean` | `false` | |
+
 
 ### Properties
 
@@ -64,12 +117,20 @@ End user:
 
 | Name        | Description                | Return type                                     | Parameters           |
 |-------------|----------------------------|-------------------------------------------------|----------------------|
+| groupBy | | | |
+| isExpandedGroup | | | |
+| toggleGroup | | | |
 
 ### Events
 | Name        | Description                | Cancelable                                      | Parameters           |
 |-------------|----------------------------|-------------------------------------------------|----------------------|
+| onGroupingDone | Fires after a new column is grouped or ungrouped | no | `ISortingExpression` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
+
+1. `aria-expanded` (`true`|`false`) for each group row
+2. `aria-describedby` (grid id and column name) for each group row
+3. `aria-selected` for selectable elements
 
 > **Specify only if applicable**
 
@@ -78,5 +139,11 @@ End user:
 |-------------|------------------|
 
 
-## <a name='references'>6. References</a>
+## <a name='testing'>6. Testing</a>
+
+### Test Strategy
+
+### Test Plan
+
+## <a name='references'>7. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
