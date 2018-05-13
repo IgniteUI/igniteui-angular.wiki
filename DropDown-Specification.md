@@ -203,6 +203,7 @@ The following components gets the corresponding aria attributes
 * The dropdown shows/hides in a timely manner with a big number of items
 * Focus is changed in a timely manner when navigating via keyboard
 * The user may have more than one dropdown controls on the same page.
+* The dropdown content should not "flicker" when opening
 
 
 ## <a name='references'>7. References</a>
