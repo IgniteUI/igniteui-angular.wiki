@@ -30,7 +30,7 @@ As an end user, I want to:
 | :--- |:--- | :--- |
 |columnItems| igxColumnHidingItem[]| The collection of IgxColumnHidingItems representing grid columns.|
 |columns| QueryList<IgxColumnComponent>| The collection of grid columns that will be manipulated.|
-|columnDisplayOrder|ColumnDisplayOrder(enumeration); Default: SameAsGrid| Whether the columns should be sorted Alphabetically or displayed in the order they appear in the grid.|
+|columnDisplayOrder|ColumnDisplayOrder enumeration; Default: SameAsGrid| Whether the columns should be sorted Alphabetically or displayed in the order they appear in the grid.|
 |title| string| The title to display.|
 |enableFilter| boolean| Whether a filter input should be shown.|
 |filterColumnsPrompt| string| The prompt to be displayed in the filter input.|
