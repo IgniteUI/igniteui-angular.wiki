@@ -17,6 +17,7 @@
 |--------:|------------------|----------------|-------------------------------------------|
 | 0.1     | Stamen Stoychev  | May 9, 2018    | Initial draft                             |
 | 0.2     | Stamen Stoychev  | May 10, 2018   | API, keyboard nav, ARIA                   |
+| 0.3     | Stamen Stoychev  | May 14, 2018   | Grouping/sorting sync rules               |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -84,7 +85,7 @@ export interface ISortingExpression {
 }
 ```
 
-The input property `groupingExpressions` gets the current state and may be set to apply new one. The same may be achieved by the `groupBy` method which accepts two sets of parameters:
+The input property `groupingExpressions` gets the current state and may be set to apply а new one. Similarly, users may call the `groupBy` method which accepts two sets of parameters with two distinct results:
 
 ```typescript
 grid.groupBy(fieldName, sortingDirection, ignoreCase);
@@ -96,13 +97,16 @@ That modifies an existing or adds a new grouping expression to the end of the li
 grid.groupBy(groupingExpressions);
 ```
 
-That merges the passed expression list with the currently applied one.
+Which replaces the current grouping expressions with the ones passed.
+
+***Note:*** This method can also be used to reset grouping by passing an empty array for its parameter. 
 
 Group by works in conjuction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
 - The grouping expressions collection cannot contain fields that are also in the sorting expressions collection and vice versa.
 - The sorting pipe sorts by the grouping expressions collection in order before sorting by the sorting expressions collection.
-- When grouping a new expressions collection each field from it available in the sorting expressions collection will be removed from it.
+- When grouping a new expressions collection each field from it available in the sorting expressions collection will be removed from it and put in its specified place in the grouping collection.
+- When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. Sorting may not remove grouped columns.
 
 3.3. Globalization/Localization
 
@@ -131,17 +135,17 @@ Keyboard controls include the following:
 1. `IgxGridComponent`
 
    | Name         | Description                                  | Type          | Default value   | Valid values    |
-   |--------------|----------------------------------------------|---------------| ---------------|-----------------|
-   | groupingExpressions | A list of expressions to group by | `Array<ISortingExpression>` |   `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
-   | groupingExpansionState | A list of expansions states based on a composite grouping key    consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ { fieldName: "Name", value: "Angela Seamons", expanded: true }]` |
-   | groupByDefaultExpanded | Controls whether created groups are rendered expanded or not |   `boolean` | `true` | `true`, `false` |
+   |--------------|----------------------------------------------|---------------| ----------------|-----------------|
+   | groupingExpressions    | A list of expressions to group by | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
+   | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ { fieldName: "Name", value: "Angela Seamons", expanded: true }]` |
+   | groupByDefaultExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
    | ~~groupByIndentation~~ | ~~Pixel width spacing for each grouping level~~ | ~~`number`~~ | ~~30~~ | |
 
 2. `IgxGridColumnComponent`
 
-   | Name         | Description                                  | Type          | Default value   | Valid values    |
-   |--------------|----------------------------------------------|---------------| ---------------|-----------------|
-   | groupable | Controls if the column may be grouped through the UI | `boolean` | `false` | |
+   | Name         | Description                                          | Type          | Default value | Valid values    |
+   |--------------|------------------------------------------------------|---------------| --------------|-----------------|
+   | groupable    | Controls if the column may be grouped through the UI | `boolean`     | `false`       |                 |
 
 
 ### Properties
@@ -151,16 +155,17 @@ Keyboard controls include the following:
 
 ### Methods
 
-| Name        | Description                | Return type                                     | Parameters           |
-|-------------|----------------------------|-------------------------------------------------|----------------------|
-| groupBy | | | |
-| isExpandedGroup | | | |
-| toggleGroup | | | |
+| Name            | Description                                                                         | Return type | Parameters           |
+|-----------------|-------------------------------------------------------------------------------------|-------------|----------------------|
+| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`      | field: `string`, direction: `SortingDirection` (`Asc`), ignoreCase: `boolean` (true) <br><hr> expressions: `Array<ISortingExpression>` |
+| isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`   | group: `IGroupByRecord` |
+| toggleGroup     | Toggles the expansion state of a group                                              | `void`      | group: `IGroupByRecord` |
 
 ### Events
-| Name        | Description                | Cancelable                                      | Parameters           |
-|-------------|----------------------------|-------------------------------------------------|----------------------|
-| onGroupingDone | Fires after a new column is grouped or ungrouped | no | `ISortingExpression` |
+
+| Name           | Description                                      | Cancelable | Parameters           |
+|----------------|--------------------------------------------------|------------|----------------------|
+| onGroupingDone | Fires after a new column is grouped or ungrouped | no         | `ISortingExpression` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
