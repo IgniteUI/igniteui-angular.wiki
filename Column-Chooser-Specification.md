@@ -43,8 +43,8 @@ As an end user, I want to:
 ### Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-|hideAllColumns||| Checks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to hidden.|
-|showAllColumns||| Unchecks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to visible.|
+|hideAllColumns|void|None| Checks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to hidden.|
+|showAllColumns|void|None| Unchecks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to visible.|
 
 ## Outputs
 | Name | Type | Description |
