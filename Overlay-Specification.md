@@ -32,6 +32,8 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 
 #### As a developer, I want to
 * show a drop down at desired position above all other page elements
+* show a date picker at desired position above all other page elements
+* show a time picker at desired position above all other page elements
 * show context menu at desired position above all other page elements
 * show tool tip at desired position above all other page elements
 * show dialog at desired position above all other page elements
