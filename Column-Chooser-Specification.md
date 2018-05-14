@@ -25,8 +25,7 @@ As an end user, I want to:
 - easily toggle the visibility of all columns.
 
 # API
-## Options
-### Inputs
+## Inputs
 | Name | Type | Description |
 | :--- |:--- | :--- |
 |columnItems| igxColumnHidingItem[]| The collection of IgxColumnHidingItems representing grid columns.|
@@ -40,7 +39,7 @@ As an end user, I want to:
 |canHideAll| boolean| Returns whether the Hide All button will be enabled.|
 |canShowAll| boolean| Returns whether the Show All button will be enabled.|
 
-### Methods
+## Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
 |hideAllColumns|void|None| Checks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to hidden.|
