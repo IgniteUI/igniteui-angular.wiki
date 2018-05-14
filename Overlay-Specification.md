@@ -12,9 +12,9 @@
 
 ## Revision History
 
-| Version | User               | Date           | Notes                                     |
-|--------:|--------------------|----------------|-------------------------------------------|
-| 0.1     | Milko Venkov       | April 25, 2018 | Initial Draft                             |
+| Version | User               | Date         | Notes                                     |
+|--------:|--------------------|--------------|-------------------------------------------|
+| 0.1     | Milko Venkov       | May 14, 2018 | Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
