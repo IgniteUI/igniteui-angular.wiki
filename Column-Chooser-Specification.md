@@ -48,7 +48,8 @@ As an end user, I want to:
 
 ## Outputs
 | Name | Type | Description |
-|onColumnVisibilityChanged|| Triggered when a column's visibility changes via the Column Hiding UI.|
+| :--- |:--- | :--- |
+|onColumnVisibilityChanged| EventEmitter<IColumnVisibilityChangedEventArgs>| Triggered when a column's visibility changes via the Column Hiding UI.|
 
 # Test Scenarios
 ## Automation
