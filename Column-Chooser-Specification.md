@@ -27,32 +27,28 @@ As an end user, I want to:
 # API
 ## Options
 ### Inputs
-- columnItems - a collection of IgxColumnChooserItems representing grid columns.
-Type: igxColumnChooserItem[]
-- columns - the grid columns.
-Type: QueryList<IgxColumnComponent>
-- columnDisplayOrder - whether the columns should be sorted Alphabetically or displayed in the order they appear in the grid. 
-Type: ColumnDisplayOrder(enum); Default: SameAsGrid
-- title - should set the Column Chooser title. 
-Type: string
-- enableFilter - whether a filter input should be shown.
-Type: boolean
-- filterColumnsPrompt - the prompt to be displayed in the filter input.
-Type: string
-- filterCriteria - the value to filter by.
-Type: string
-- togglable - whether the Column Hiding UI should be displayed in a Toggle.
-Type: boolean
-- canHideAll - returns whether the Hide All button will be enabled.
-Type: boolean
-- canShowAll - returns whether the Show All button will be enabled.
-Type: boolean
+| Name | Type | Description |
+| :--- |:--- | :--- |
+|columnItems| igxColumnHidingItem[]| The collection of IgxColumnHidingItems representing grid columns.|
+|columns| QueryList<IgxColumnComponent>| The collection of grid columns that will be manipulated.|
+|columnDisplayOrder|ColumnDisplayOrder(enum); Default: SameAsGrid| Whether the columns should be sorted Alphabetically or displayed in the order they appear in the grid.|
+|title| string| The title to display.|
+|enableFilter| boolean| Whether a filter input should be shown.|
+|filterColumnsPrompt| string| The prompt to be displayed in the filter input.|
+|filterCriteria| string| The value to filter the columns list by.|
+|togglable| boolean| Whether the Column Hiding UI should be displayed in a Toggle.|
+|canHideAll| boolean| Returns whether the Hide All button will be enabled.|
+|canShowAll| boolean| Returns whether the Show All button will be enabled.|
 
 ### Methods
-- hideAllColumns - should check all checkboxes and change columns' visibility to hidden.
-- showAllColumns - should uncheck all checkboxes and change columns' visibility to visible.
-## Events
-- onColumnVisibilityChanged - it should be triggered when a column's visibility changes via the Column Chooser.
+| Name | Type | Arguments | Description |
+| :--- |:--- | :--- | :--- |
+|hideAllColumns||| Checks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to hidden.|
+|showAllColumns||| Unchecks all checkboxes and changes all columns' /whose allowHiding=true/ visibility to visible.|
+
+## Outputs
+| Name | Type | Description |
+|onColumnVisibilityChanged|| Triggered when a column's visibility changes via the Column Hiding UI.|
 
 # Test Scenarios
 ## Automation
