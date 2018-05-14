@@ -155,11 +155,12 @@ Keyboard controls include the following:
 
 ### Methods
 
-| Name            | Description                                                                         | Return type | Parameters           |
-|-----------------|-------------------------------------------------------------------------------------|-------------|----------------------|
-| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`      | field: `string`, direction: `SortingDirection` (`Asc`), ignoreCase: `boolean` (true) <br><hr> expressions: `Array<ISortingExpression>` |
-| isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`   | group: `IGroupByRecord` |
-| toggleGroup     | Toggles the expansion state of a group                                              | `void`      | group: `IGroupByRecord` |
+| Name            | Description                                                                         | Return type      | Parameters                    |
+|-----------------|-------------------------------------------------------------------------------------|------------------|-------------------------------|
+| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`           | field: `string`, direction: `SortingDirection` (`Asc`), ignoreCase: `boolean` (true) <br><hr> expressions: `Array<ISortingExpression>` |
+| isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`        | group: `IGroupByRecord`       |
+| toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
+| getGroup        | Gets a group record by its composite key                                            | `IGroupByRecord` | field: `string`, value: `any` |
 
 ### Events
 
