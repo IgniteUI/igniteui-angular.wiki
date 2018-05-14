@@ -84,31 +84,27 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Clearing the filter textbox restores the initial combo dropdown list 
 * onFilterChange event is triggered on every user modification of the input value
 * Dropdown list appearance can be customized by applying igComboBoxTemplate
+* Combo's input text box is read-only and user is not able to type in
+* Combo displays a default value or throws an exception when the required property is set to true and input value is not provided (?)
+* When grouping is enabled, the dropdown displays correctly all groups and their items
+* When suggestions are enabled whenever the user modifies the input value, the combo automatically completes the user input with the first text match
+* When suggestions are enabled and the first text match does not begin with the current user input, the combo does not display any suggestions
+* When custom values are enabled, combo shows a 'Press enter to add' info icon on typing in the text input 
+* When custom values are enabled, pressing Enter key preserves the new item in the dropdown list
 * Pressing clear button while typing dismisses the input text
-* Read-only property controls user’s possibility to type in the textbox
-* Combo displays a default value or throws an exception when the required property is set to true and input value is not provided
-* When custom values are disabled, the combo input value is dismissed after
-    - pressing Enter key
-    - the component has lost focus
-    - pressing clear button
-* When custom values are enabled, the combo input preserves custom input value even after
-    - pressing Enter key
-    - the component has lost focus
-* Typing custom value that matches an item from the list selects it. 
-* In multi selection state if the typed custom value matches an already selected item, the component will remove the corresponding tag
-* In single selection mode an item from the dropdown list can be selected by 
-    - mouse picking
-    - keys navigation and then pressing Enter key
-    - checking item's check box
-* In multiple selection mode items from the dropdown list can be selected by  
-    - mouse picking while holding the Shift key 
-    - navigating with the up and down keys and pressing Enter key while holding the Shift key
-    - checking items' check boxes
-* In multiple selection mode the user can deselect an item by  
-    - deleting the item from the text box and then pressing Enter key   
-    - deselecting the item from the dropdown list with the mouse
+* Typing custom value that matches an item from the list selects it (will we allow duplicates?) 
+* In case the typed custom value matches an already selected item, the component will remove the corresponding tag(?)
+* All selected items are appended to the input textbox separated by comma
+* Deselected item is removed from the textbox
+* A dropdown list item can be selected by    
+    - navigating with the up and down keys and pressing Enter key 
+    - checking its check box
+* User can deselect an item by      
+    - navigating with the up and down keys and pressing Space key 
     - unchecking the item's check box
-* When using key navigation to move up and down the items list in multi selection mode the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
+* The SelectAll option selects/deselects all dropdown list items when checked/unchecked
+* When items are grouped user is able to select only list items, not the group headdings
+* When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected or deselected
 * Selected items and their checkboxes are highlighted in the dropdown list
 * Clear button should empty the input
