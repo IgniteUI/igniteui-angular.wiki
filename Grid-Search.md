@@ -58,13 +58,12 @@ Add an API that would easily let the developer implement search functionality wi
 * Additional highlight is added when a cell enters edit mode and the user enters the searched string
 * The active highlight persists when a cell enters and exits edit mode
 * The active highlight is moved to the next cell when a user enters edit mode and deletes the searched string from the cell content
-* The highlighted cells are still highlighted when the grid is sorted
 * The cell with active highlight is still highlighted after the grid is sorted
 * The findNext/findPrev methods successfully scroll the grid when paging is enabled
-* The highlighted cells are still highlighted after the grid's perPage property is changed while paging is enabled
 * The cell with active highlight is still highlighted after the grid's perPage property is changed while paging is enabled
-* The highlighted cells are still highlighted when the grid is filtered.
-* After a new filter is applied, the first occurrence of the searched string has the active highlight
+* The cell with active highlight is still highlighted after filtering is applied to the grid
+* The search results do not include hidden columns
+* The active highlight honors the visible columns order
 ### Manual
 * Test the performance of the findNext/findPrev methods when the grid has a lot of data
 
