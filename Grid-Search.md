@@ -58,17 +58,16 @@ Add an API that would easily let the developer implement search functionality wi
 * Additional highlight is added when a cell enters edit mode and the user enters the searched string
 * The active highlight persists when a cell enters and exits edit mode
 * The active highlight is moved to the next cell when a user enters edit mode and deletes the searched string from the cell content
-* The highlighted cells are still highlighted when the grid is sorted
 * The cell with active highlight is still highlighted after the grid is sorted
 * The findNext/findPrev methods successfully scroll the grid when paging is enabled
-* The highlighted cells are still highlighted after the grid's perPage property is changed while paging is enabled
 * The cell with active highlight is still highlighted after the grid's perPage property is changed while paging is enabled
-* The highlighted cells are still highlighted when the grid is filtered.
-* After a new filter is applied, the first occurrence of the searched string has the active highlight
+* The cell with active highlight is still highlighted after filtering is applied to the grid
+* The search results do not include hidden columns
+* The active highlight honors the visible columns order
 ### Manual
 * Test the performance of the findNext/findPrev methods when the grid has a lot of data
 
 ## <a name='limit'>5. Limitations</a>
 * When using custom templates the user will need to setup the template properly if they need the searching logic to work. This means that they will need to decorate the ng-template with igxTextHighlight directive and provide a container element around the text content of the template. Also they will need to properly bind the directive inputs providing the directive with a unique identifier for the grid, class name for the normal highlight, class name for the active highlight, binding to the cell value, cell's row index, cell's column index and cell's grid page. For more information for the IgxTextHighlight directive's inputs, please visit its [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive).
-* When filtering a grid with an active search, the active highlight will not be kept on its current cell, but will be moved on the first occurrence of the searched string.
+* The search will not work properly when using remote virtualization
 * When the text in the cell is too large to fit and the text we are looking for is cut off by the ellipsis, we will still scroll to the cell and include it in the match count, but nothing will be highlighted
