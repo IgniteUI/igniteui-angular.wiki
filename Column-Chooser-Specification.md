@@ -2,11 +2,11 @@
 igxColumnHiding component provides UI to alter grid's layout by changing columns' visibility in run-time via checkboxes.
 ## Declare ColumnHidingUI on your page
 ```html
-`<igx-column-chooser [columns]="grid1.columnList" [togglable]="false"></igx-column-chooser>`
+<igx-column-chooser [columns]="grid1.columnList" [togglable]="false"></igx-column-chooser>
 ```
 ## Enable ColumnHidingUI in igxGrid
 ```html
-`<igx-grid [data]="data" [columnHiding]="true"></igx-grid>`
+<igx-grid [data]="data" [columnHiding]="true"></igx-grid>
 ```
 # User Stories
 ## Developer
