@@ -71,14 +71,14 @@ Developers are able to show a html element at desired position.
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
 
-# <a name='aria-support'>4. ARIA support</a>
+## <a name='aria-support'>4. ARIA support</a>
 
-# <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
-# <a name='tests'>6. Test Scenarios
-## Automated
+## <a name='tests'>6. Test Scenarios
+### Automated
 
-## Manual
+### Manual
 
-# <a name='references'>7. References</a>
+## <a name='references'>7. References</a>
 https://material.io/design/environment/elevation.html#elevation-in-material-design
