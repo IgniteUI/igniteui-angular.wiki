@@ -72,7 +72,6 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Dropdown menu popup gets displayed when 
     - dropdown button is pressed
     - ALT + Down Arrow keys are pressed
-    - user starts typing in the text box
 * When opened the dropdown popup can be closed by 
     - pressing the dropdown button 
     - pressing ALT + Up Arrow keys
