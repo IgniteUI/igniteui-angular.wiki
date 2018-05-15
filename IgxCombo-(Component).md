@@ -79,6 +79,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
     - pressing ESC key  
 * onDropdownOpened is fired on opening the dropdown list
 * onDropdownClosed is fired on closing the dropdown list
+* Pressing Home key scrolls up to the first item of the dropdown list
+* Pressing End key scrolls down to the last item of the dropdown list
 * Combo list gets filtered on every stroke while typing in the textbox
 * Pressing the Enter key after some text has been typed in the input selects the closest suggestion item from the filtered items list and appends it to the text box
 * Clearing the filter textbox restores the initial combo dropdown list 
