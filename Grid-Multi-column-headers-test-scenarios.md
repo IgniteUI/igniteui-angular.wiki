@@ -1,0 +1,5 @@
+## Test Scenarios
+
+### Automation
+
+### Manual
