@@ -19,6 +19,7 @@
 | 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                        |
 | 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios             |
 | 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                          |
+| 0.6     | Milko Venkov       | May 15, 2018   | Updating the API                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -124,6 +125,7 @@ H of an item = 32px
    | height          | Sets/gets the tab height of the control           | string                              |
    | id              | Sets/gets the dropdown's id                       | string                              |
    | element         | Get dropdown html element                         | ElementRef                          |
+   | collapsed       | Gets if the dropdown is collapsed                 | bool                                |
 
    `IgxDropDownItemComponent`
 
