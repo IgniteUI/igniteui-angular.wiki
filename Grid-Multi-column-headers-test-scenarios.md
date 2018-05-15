@@ -4,12 +4,32 @@ Multi-column headers allow grouping columns by placing them under a common heade
 ## Test Scenarios
 
 ### Automation
+* Grid is rendered correctly whether Grid's width is defined or not (based on the context of the scenario).
+* Grid width is correct when Percent values are used.
+* Grid width is correctly rendered when `columnWidth` option is used (based on the context of the scenario).
+* Verify correct rendering whether Grid's height is defined or not (based on the context of the scenario).
+* Verify correct rendering when `autoGenerate` option is used.
+* Verify correct rendering when columns are defined in the component template.
+* Verify correct rendering when columns features are set on `initColumns` event:
+
+```typescript
+   public initColumns(event: IgxColumnComponent) {
+        const column: IgxColumnComponent = event;
+        if (column.field === "Name") {
+            column.filterable = true;
+            column.sortable = true;
+        ...
+```
+* Verify correct rendering when `rowHeight` is set.
+* Verify Grid's multu-column events are fired correctly.
+* Verify Group header's height is correct, based on the context of the scenario.
 * Grid headers are rendered with the following configuration: 
    * 1 header without child headers.
    * 1 parent header with 2 child headers (first does not have any childs and the second one has 2 childs)
    * 1 parent with 4 childs.
    * 2 more regular headers without any childs.
 * Headers' caption text should be correctly aligned (centered) with well distinguished header cell borders.
+* [TO DO] Add automation scenarios for combinations with Multi-column headers and the following features - Column Virtualization, Column Pinning, Column Moving, Column Hiding, Sorting, Filtering and Summaries.
 
 ### Manual
 * Grid loads in a timely manner with a big number of multi column headers/nested columns.
