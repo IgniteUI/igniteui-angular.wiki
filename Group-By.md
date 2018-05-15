@@ -7,7 +7,7 @@
 3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Testing](#testing)
+6. [Test Scenarios](#testing)
 7. [References](#references)
 
 
@@ -18,6 +18,7 @@
 | 0.1     | Stamen Stoychev  | May 9, 2018    | Initial draft                             |
 | 0.2     | Stamen Stoychev  | May 10, 2018   | API, keyboard nav, ARIA                   |
 | 0.3     | Stamen Stoychev  | May 14, 2018   | Grouping/sorting sync rules               |
+| 0.4     | Maya Kirova      | May 15, 2018   | Initial test scenarios                    |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -179,11 +180,52 @@ Keyboard controls include the following:
 |-------------|------------------|
 
 
-## <a name='testing'>6. Testing</a>
+## <a name='testing'>6. Test Scenarios</a>
 
-### Test Strategy
+### Automation
 
-### Test Plan
+#### Basic
+
+* GroupBy allows grouping by columns with different data types:  Number, String, Date and Boolean.
+* GroupBy allows grouping by multiple columns.
+* GroupBy allows expanding/collapsing groups.
+* GroupBy allows changing the order of the groupBy columns.
+* GroupBy allows setting initially expanded/collapsed state for group rows.
+* onGroupingDone event fires after a column is grouped/ungrouped and event args contains correct sorting expressions.
+* GroupBy allows setting a custom template for the group row content.
+* ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby, aria-selected.
+* Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Space key.
+
+#### Integration
+
+* Sorting
+    * When sorting is applied the data in the groups is sorted.
+* Paging 
+    * When paging is applied group rows are  included when slicing the data into different pages. Total record count and page size take into account the group rows.
+    * Expanding/Collapsing group rows recalculates the page count and total record count so that it takes into account the visible rows.
+* Virtualization
+    * Group rows are also virtualized.
+    * Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
+    * Group row expansion state is persisted when moving between different virtualization frames.
+    * Scrolling horizontally offsets the group rows so that they’re synced with the data cells.
+* Filtering
+    * Filtering filters by the data records and renders their related groups.
+* Selection
+    * Group rows cannot be selected, only focused.
+* Row Selectors
+    * No row selector is rendered for the group rows.
+    * Group rows are not selected when all data records are selected via the header checkbox.
+* Resizing
+    * Resizing a column does not break group rows layout.
+* Summaries
+    * Summaries take into account only the data records. Group rows are disregarded.
+* Hiding
+    * Hiding/Showing a column does not break group rows layout.
+* Pinning
+    * Pinning/Unpinning a column does not break group rows layout.
+* Updating
+    * After updating a cell that belongs to a grouped column record should remain in place until user re-applies grouping/sorting logic. After that it should be relocated in the correct group.
+
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
