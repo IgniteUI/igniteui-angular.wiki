@@ -212,6 +212,7 @@ Keyboard controls include the following:
     * Filtering filters by the data records and renders their related groups.
 * Selection
     * Group rows cannot be selected, only focused.
+    * Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
 * Row Selectors
     * No row selector is rendered for the group rows.
     * Group rows are not selected when all data records are selected via the header checkbox.
