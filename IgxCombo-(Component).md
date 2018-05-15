@@ -115,6 +115,12 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Combo can be bound to a remote service
 * Combo can be bound to an asynchronous pipe
 * Combo can be bound to a streaming of data
+* Combo applies all appropriate classes on initialization
+* "igx-combo__item--selected" class will be applied to all selected items
+* "igx-combo__item--disabled" class will be applied to all disabled items 
+* "igx-combo__item--focused" class will be applied to the focused item
+* "igx-combo__item--hovered" class will be applied to hovered item(?)
+* "igx-combo__group-header" class will be applied to all group headings when items are filtered   
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
