@@ -15,6 +15,7 @@
 | Version | User               | Date         | Notes                                     |
 |--------:|--------------------|--------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | May 14, 2018 | Initial Draft                             |
+| 0.2     | Plamena Miteva     | May 16, 2018 | Test Scenarios                            |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -79,8 +80,21 @@ Developers are able to show a html element at desired position.
 
 ## <a name='tests'>6. Test Scenarios
 ### Automated
+* Combo dropdown is displayed on the default position and over another page elements 
+* Combo list items are displayed correctly upon scrolling
+* Time picker dropdown is displayed on the default position and over another page elements if any
+* Time picker dropdown items are displayed correctly upon scrolling
+* Time picker default dialog is displayed on the default position and over another page elements if any
+* Time picker default dialog items are displayed correctly upon scrolling the mouse wheel to increment/decrement time portions
+* A tool tip is displayed on the default position and over another page elements
+* Tool tip text is rendered within the tool tip borders and over the tool tip overlay
+* Overlay receives notification on mouse scroll
+* Overlay receive notification on every key interaction
+* User can change the overlay background color, which does not affect the background color of its child elements
+* User can choose the position of the overlay
 
 ### Manual
+* Modal overlay disables the main window and returns to it after some user interaction
 
 ## <a name='references'>7. References</a>
 https://material.io/design/environment/elevation.html#elevation-in-material-design
