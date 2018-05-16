@@ -184,6 +184,7 @@ Adding a combo-box:
    |  `heigth`          | defines combo height                           | string                      |
    |  `dropDownHeight ` | defines drop down height                       | string                      |
    |  `listItemHeight ` | defines drop down item height                  | string                      |
+   |  `placeholder `    | defines the "empty value" text                 | string                      |
 
 ### Methods
 
