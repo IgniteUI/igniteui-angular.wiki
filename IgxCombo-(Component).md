@@ -17,6 +17,7 @@
 | 0.1     | Viktor Slavov    | May 8, 2018    | Initial Draft                             |
 | 0.2     | Plamena Miteva   | May 10, 2018   | Test Scenarios                            |
 | 0.3     | Nikolay Alipiev  | May 11, 2018   | Features and API                          |
+| 0.4     | Nikolay Alipiev  | May 11, 2018   | Features and API after first review       |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -33,8 +34,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * have an input that allows me to type in a value if I cannot find it in the listed options
 * to be able to easily empty the input after I have selected an item
 * to be able to easily empty the input after I have selected multiple items
-* to be able to easily remove an item from the input after I have selected multiple items without the need to open the dropdown
-* have my browser quickly load the list of items
+* to be able to easily remove an item from the input after I have selected multiple items without the need to open the dropdown - not expected from the igxCombo
+* have my browser quickly load lots of list items
 * be able to easily and quickly navigate through the list of items
 * be able to start typing in the input and have the suggested options filtered accordingly
 * be able to have the suggestions dropdown pop up by using my keyboard
@@ -48,7 +49,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 ### Developer Stories
 
 #### As a developer, I want to
-* get/set the selection type of the input (single/multiple)
+* get/set the selection type of the input (single/multiple) - only multiple selection mode with checkboxes
 * get/set whether the field is required (required: true/false)
 * get/set the value(s) that are selected (single/multiple/clear)
 * get/set the editing state of the input (read-only: true/false)
@@ -63,7 +64,6 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * sort the data of the dropdown during runtime
 * be notified, when the value of the input has changed
 * be notified, when the dropdown of the input is shown
-* be notified, when the user fires keyboard events inside of the input
 * be notified, when the user fires keyboard events inside of the input's dropdown
 
 ## <a name='test-scenarios'>3. Test Scenarios</a>
@@ -144,29 +144,27 @@ Adding a combo-box:
 ```
 4.3 Features
 * Data Binding
-  * Primitive Data
-  * Complex Data
+  * Local Data
   * Remote Data
 * Value Binding
 * Custom Value
+* Allow Adding Custom Value
 * Virtual Drop Down Items
-* Multiple Selection with checkbox and Chips
+* Multiple Selection with checkboxes (the only state)
+  * Selected items are separated with comma
+  * Selected items cannot be edited
+  * Selected items can be deselected only from checkboxes
+  * The search input is placed at the top of the drop down
+  * Select All at the top of all items
 * Filtering
-  * Custom
-  * Diacritic
-  * Case sensivity
-* Autocomplete
-* Autosuggest
 * Grouping
 * Templates - item, header, footer, group, empty, add new item, action failure
-* Hierarchy
 * Cascading Combos
 * Forms support
-* Animations
 
 4.4. Keyboard Interaction
-* Navigate through open drop down items - Arrow Up, Arrow Down
-* Select an item - Enter
+* Navigate through open drop down items - Arrow Up, Arrow Down, Page Down, Page Up, Home, End
+* Select an item - Enter (close dialog), Space ()
 * Open/Close Drop Down - Alt + Arrow Up, Alt + Arrow Down, Ecs 
 
 4.5 API
@@ -179,13 +177,9 @@ Adding a combo-box:
    |  `data`         | combo data source                                 | any                         |
    |  `value`        | combo value                                       | string                      |
    |  `allowCustomValue`        | enable/disables combo custom value     | boolean                     |
-   |  `valueField `  | combo value data source property                  | string                      |
-   |  `textField `   | combo text data source property                   | string                      |
-   |  `iconCss`      | combo item icon class                             | string                      |
-   |  `group`        | combo item group                                  | string                      |
-   |  `clearButton`        | enable/disables combo clear button          | boolean                     |
-   |  `disabled`        | enable/disables combo                          | boolean                     |
-   |  `readonly`        | enable/disables combo input                    | boolean                     |
+   |  `valueKey `    | combo value data source property                  | string                      |
+   |  `groupKey`        | combo item group                               | string                      |
+   |  `inputDisabled`        | enable/disables combo input               | boolean                     |
    |  `width `          | defines combo width                            | string                      |
    |  `heigth`          | defines combo height                           | string                      |
    |  `dropDownHeight ` | defines drop down height                       | string                      |
@@ -203,7 +197,7 @@ Adding a combo-box:
    | `isOpen` | -- | -- | -- |
    | `clear` | -- | -- | -- |
    | `selectedItems` | -- | -- | -- |
-   | `selectedItems` | -- | -- | -- |
+   | `selectItems` | -- | -- | -- |
    | `deslectItems` | -- | -- | -- |
    | `selectAll` | -- | -- | -- |
    | `deslectAll` | -- | -- | -- |
@@ -211,7 +205,7 @@ Adding a combo-box:
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| `valueChange` | -- | -- | { oldValue: `any`, newValue: `any` }|
+| `inputValueChange` | -- | -- | { oldValue: `any`, newValue: `any` }|
 | `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>` }|
 | `filterDone` | -- | -- | {  }|
 | `open` | -- | -- | {  }|
