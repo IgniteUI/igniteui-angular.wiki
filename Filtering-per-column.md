@@ -1,4 +1,4 @@
-# {Feature name} Specification 
+# Filtering per column Specification 
 
 ### Contents
 
