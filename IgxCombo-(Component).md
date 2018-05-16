@@ -199,7 +199,7 @@ Adding a combo-box:
    | `clear` | -- | -- | -- |
    | `selectedItems` | -- | -- | -- |
    | `selectItems` | -- | -- | -- |
-   | `deslectItems` | -- | -- | -- |
+   | `deselectItems` | -- | -- | -- |
    | `selectAll` | -- | -- | -- |
    | `deslectAll` | -- | -- | -- |
 
