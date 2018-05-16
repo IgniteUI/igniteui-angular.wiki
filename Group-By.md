@@ -225,9 +225,10 @@ Keyboard controls include the following:
 * Pinning
     * Pinning/Unpinning a column does not break group rows layout.
 * Updating
-    * After updating a cell that belongs to a grouped column record should remain in place until user re-applies grouping/sorting logic. After that it should be relocated in the correct group.
-    * Deleting all items from  a group should remove the group row as well.
-    * Adding new records should include them in the correct group.
+    * After updating a cell via the UI record should remain in the same group until user re-applies grouping/sorting logic. After that it should be relocated in the correct group.
+    * Deleting via the API all items from  a group should remove the group row as well.
+    * Adding new records via the API should include them in the correct group.
+    * Updating records via the API should move them to the correct group.
 
 
 
