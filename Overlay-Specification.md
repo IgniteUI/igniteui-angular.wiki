@@ -41,6 +41,8 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * be notified, when specific key was pressed
 * force an element to show at specific positions (Top start, Top end, Bottom start, Bottom end and so on)
 * force an element to show at specific position related to an anchor element (Top, Bottom, Left, Right and so on)
+* force the overlay to be or not in modal state
+* set some background color to the overlay
 
 ## <a name='functionality'>3. Functionality</a>
 
