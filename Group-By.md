@@ -104,10 +104,11 @@ Which replaces the current grouping expressions with the ones passed.
 
 Group by works in conjuction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
-- The grouping expressions collection cannot contain fields that are also in the sorting expressions collection and vice versa.
-- The sorting pipe sorts by the grouping expressions collection in order before sorting by the sorting expressions collection.
-- When grouping a new expressions collection each field from it available in the sorting expressions collection will be removed from it and put in its specified place in the grouping collection.
-- When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. Sorting may not remove grouped columns.
+- The grouping expression collection contains all grouping expression in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The soring expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
+
+- When grouping by a new expressions collection each related field will be added to the grouping expression collection. If it is already available in the sorting expressions collection then the order of the sorting expressions will be re-arranged so that the sort expressions added as a result of grouping are first and are therefore applied first.
+
+- When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. If the sort order is set to None then grouping is removed.
 
 3.3. Globalization/Localization
 
@@ -199,7 +200,9 @@ Keyboard controls include the following:
 #### Integration
 
 * Sorting
-    * When sorting is applied the data in the groups is sorted.
+    * When sorting is applied on a non-grouped field the data in the existing groups is sorted.
+    * When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None the grouping for that field is removed.
+    * When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
 * Paging 
     * When paging is applied group rows are  included when slicing the data into different pages. Total record count and page size take into account the group rows.
     * Expanding/Collapsing group rows recalculates the page count and total record count so that it takes into account the visible rows.
