@@ -19,6 +19,7 @@
 | 0.2     | Stamen Stoychev  | May 10, 2018   | API, keyboard nav, ARIA                   |
 | 0.3     | Stamen Stoychev  | May 14, 2018   | Grouping/sorting sync rules               |
 | 0.4     | Maya Kirova      | May 15, 2018   | Initial test scenarios                    |
+| 0.5     | Stamen Stoychev  | May 18, 2018   | GroupBy pipe spec                         |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -70,7 +71,7 @@ Columns that are not set as `groupable` may still have grouping applied through 
 
 Both the current grouping applied and the groups expansion states are controllable through the grid's API.
 
-The grouping state is of type `Array<ISortingState>` (as grouping is the same as sorting on data level).
+The grouping expressions collection is of type `Array<ISortingExpressions>` (as grouping is the same as sorting on data level).
 
 ```typescript
 export enum SortingDirection {
@@ -109,6 +110,63 @@ Group by works in conjuction with sorting. Grouping expressions are essentially 
 - When grouping by a new expressions collection each related field will be added to the grouping expression collection. If it is already available in the sorting expressions collection then the order of the sorting expressions will be re-arranged so that the sort expressions added as a result of grouping are first and are therefore applied first.
 
 - When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. If the sort order is set to None then grouping is removed.
+
+Grouping is achieved through a pipe that is **always** called after the sorting one. It has the following input structure:
+
+```typescript
+export class IgxGridGroupingPipe implements PipeTransform {
+    public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
+                     expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
+                     id: string, pipeTrigger: number): any[] {
+    }
+}
+```
+
+It requires both the list of expressions for grouping and the list of expansion states for groups as its output does not contain data records that are hidden because of their group being collapsed. The expand state has the following structure:
+
+```typescript
+export interface IGroupByExpandState {
+    fieldName: string;
+    value: any;
+    expanded: boolean;
+}
+```
+
+The first two properties work as a composite identifier for the group row.
+
+The expressions and expansion collections, the default expansion and the sorting strategy form the `IGroupingState` interface:
+
+```typescript
+export interface IGroupingState {
+    expressions: ISortingExpression[];
+    expansion: IGroupByExpandState[];
+    defaultExpanded: boolean;
+    strategy?: ISortingStrategy;
+}
+```
+
+Grouping itself is implemented as part of the sorting strategy further enforcing their connection. Users that implement custom sorting strategies can easily modify their groupby to work in tandem.
+
+```typescript
+export interface ISortingStrategy {
+    sort: (data: any[], expressions: ISortingExpression[]) => any[];
+    groupBy: (data: any[], expressions: ISortingExpression[],
+              expansion: IGroupByExpandState[], defaultExpanded: boolean) => any[];
+    compareValues: (a: any, b: any) => number;
+}
+```
+
+The output of the grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templeted through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
+
+```typescript
+export interface IGroupByRecord {
+    expression: ISortingExpression;
+    level: number;
+    records: any[];
+    value: any;
+}
+```
+
 
 3.3. Globalization/Localization
 
