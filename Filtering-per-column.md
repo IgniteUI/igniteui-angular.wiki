@@ -67,7 +67,12 @@ As an user, I want to
 
 3.4. User Interface
 
-> **Include a diagram linking the elements with the visual representation of the feature**
+![1](https://user-images.githubusercontent.com/23053821/40230145-2f61e4ce-5a9f-11e8-838d-455a735c2e60.png)
+![2](https://user-images.githubusercontent.com/23053821/40230144-2f20f4fa-5a9f-11e8-9d2a-fa3fe684c7c7.png)
+![3](https://user-images.githubusercontent.com/23053821/40231143-984a110c-5aa2-11e8-926a-bcfedc6c7d87.png)
+![4](https://user-images.githubusercontent.com/23053821/40231148-9b72f63c-5aa2-11e8-9482-7e105df1210a.png)
+![5](https://user-images.githubusercontent.com/23053821/40230139-2ea7465a-5a9f-11e8-85f3-cca8357a4092.png)
+![6](https://user-images.githubusercontent.com/23053821/40230138-2e87616e-5a9f-11e8-827b-cb5d2bf97dc1.png)
 
 3.5. Navigation
 
