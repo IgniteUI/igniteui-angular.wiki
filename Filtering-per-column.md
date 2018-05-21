@@ -95,6 +95,18 @@ As an user, I want to
 |--|--|--|--|
 |  |  |  |  |
 
+# Test Scenarios
+## Automation
+* Two or more conditions can be applied to a single column:
+  - number column; 
+  - string column;
+  - date column;
+* Two conditions can be applied to two columns at once
+* Clicking And or Or button shows second select and input for adding second condition
+* Adding two conditions to a single column trough API correctly updates the filter UI
+* After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
+* Clicking Reset button clears both conditions
+
 ## <a name='aria-support'>4. ARIA Support</a>
 
 > **Specify only if applicable**
