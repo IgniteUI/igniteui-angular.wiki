@@ -261,8 +261,9 @@ Keyboard controls include the following:
 
 * Sorting
     * When sorting is applied on a non-grouped field the data in the existing groups is sorted.
-    * When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None the grouping for that field is removed.
+    * When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None via the API the grouping for that field is removed.
     * When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
+   * When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
 * Paging 
     * When paging is applied group rows are  included when slicing the data into different pages. Total record count and page size take into account the group rows.
     * Expanding/Collapsing group rows recalculates the page count and total record count so that it takes into account the visible rows.
