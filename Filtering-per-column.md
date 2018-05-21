@@ -5,9 +5,10 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+4. [Test Scenarios](#test-scenarios)
+5. [ARIA support](#aria-support)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 
 ### Objectives
@@ -96,6 +97,7 @@ As an user, I want to
 |  |  |  |  |
 
 # Test Scenarios
+# <a name='test-scenarios'>4. Test Scenarios</a>
 ## Automation
 * One or more conditions can be applied to a single column:
   - number column; 
@@ -108,14 +110,14 @@ As an user, I want to
 * Clicking Reset button clears all conditions
 * After edit/remove first or second condition the grid is updated
 
-## <a name='aria-support'>4. ARIA Support</a>
+## <a name='aria-support'>5. ARIA Support</a>
 
 > **Specify only if applicable**
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
-## <a name='references'>6. References</a>
+## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
