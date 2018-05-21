@@ -71,6 +71,8 @@ Columns that are not set as `groupable` may still have grouping applied through 
 
 Both the current grouping applied and the groups expansion states are controllable through the grid's API.
 
+There is a group area rendered, when any of the columns is `groupable` or there are defined `groupingExpressions`. Also it can be rendered run-time, if the developer pushes a grouping expression.
+
 The grouping expressions collection is of type `Array<ISortingExpressions>` (as grouping is the same as sorting on data level).
 
 ```typescript
