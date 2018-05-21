@@ -103,9 +103,10 @@ As an user, I want to
   - date column;
 * Two conditions can be applied to two columns at once
 * Clicking And or Or button shows second select and input for adding second condition
-* Adding two conditions to a single column trough API correctly updates the filter UI
+* Adding two conditions to a single column trough API correctly updates the filter dialog
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
-* Clicking Reset button clears both conditions
+* Clicking Reset button clears all conditions
+* After edit/remove first or second condition the grid is updated
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
