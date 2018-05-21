@@ -97,7 +97,7 @@ As an user, I want to
 
 # Test Scenarios
 ## Automation
-* Two or more conditions can be applied to a single column:
+* One or more conditions can be applied to a single column:
   - number column; 
   - string column;
   - date column;
