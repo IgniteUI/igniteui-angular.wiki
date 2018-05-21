@@ -96,9 +96,8 @@ As an user, I want to
 |--|--|--|--|
 |  |  |  |  |
 
-# Test Scenarios
-# <a name='test-scenarios'>4. Test Scenarios</a>
-## Automation
+## <a name='test-scenarios'>4. Test Scenarios</a>
+### Automation
 * One or more conditions can be applied to a single column:
   - number column; 
   - string column;
