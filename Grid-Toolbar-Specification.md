@@ -45,6 +45,12 @@ As an end user, I want to:
 
 3.1. End User Experience 
 
+- have a toolbar title
+- have a column hiding button showing how many columns a currently hidden
+- be able to access the column hiding feature popup after clicking on the column hiding button
+- have an export button to access the exporting feature
+- be able to access the exporting popup with exporting options after pressing the export button
+
 3.2. Developer Experience 
 
 - enabling the toolbar and setting a title
