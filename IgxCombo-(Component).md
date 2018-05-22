@@ -122,7 +122,9 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * "igx-combo__item--disabled" class will be applied to all disabled items 
 * "igx-combo__item--focused" class will be applied to the focused item
 * "igx-combo__item--hovered" class will be applied to hovered item(?)
-* "igx-combo__group-header" class will be applied to all group headings when items are filtered   
+* "igx-combo__group-header" class will be applied to all group headings when items are filtered
+* Vertical scrollbar is not visible when the items fit inside the dropdown
+* Vertical scrollbar is visible when the items does not fit inside the dropdown 
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
