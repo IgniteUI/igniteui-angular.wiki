@@ -74,9 +74,11 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
     - The textbox is pressed
     - ALT + Down Arrow keys are pressed
 * When opened the dropdown popup can be closed by 
-    - pressing the dropdown button 
+    - pressing the dropdown button
+    - The textbox is pressed
     - pressing ALT + Up Arrow keys
-    - pressing ESC key  
+    - pressing ESC key
+* The dropdown can be closed without selecting anything
 * onDropdownOpened is fired on opening the dropdown list
 * onDropdownClosed is fired on closing the dropdown list
 * Pressing Home key scrolls up to the first item of the dropdown list
@@ -91,8 +93,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * When grouping is enabled, the dropdown displays correctly all groups and their items
 * When suggestions are enabled whenever the user modifies the input value, the combo automatically completes the user input with the first text match
 * When suggestions are enabled and the first text match does not begin with the current user input, the combo does not display any suggestions
-* When custom values are enabled, combo shows a 'Press enter to add' info icon on typing in the text input 
-* When custom values are enabled, pressing Enter key preserves the new item in the dropdown list
+* When custom values are enabled, combo shows a 'Press enter to add' info icon on typing in the text input (?)
+* When custom values are enabled, pressing Enter key preserves the new item in the dropdown list (?)
 * Pressing clear button while typing dismisses the input text
 * Typing custom value that matches an item from the list selects it (will we allow duplicates?) 
 * In case the typed custom value matches an already selected item, the component will remove the corresponding tag(?)
@@ -125,6 +127,9 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * "igx-combo__group-header" class will be applied to all group headings when items are filtered
 * Vertical scrollbar is not visible when the items fit inside the dropdown
 * Vertical scrollbar is visible when the items does not fit inside the dropdown 
+* Items are added to the textbox in the order they are selected
+* Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
+* The dropdown can be closed without selecting anything
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
