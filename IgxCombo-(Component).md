@@ -132,7 +132,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 Users are provided with an input field that has a dropdown with possible values. The user can choose a value from the dropdown (using either mouse or keyboard).
 The user can type into the input and the dropdown will display only the appropriate matching values. 
 Depending on the setup of the control, the user can also enter custom values. 
-Depending on the setup of the control, only a single value or multiple values can be selected.
+The user can select a single value or multiple values.
 Values can be cleared.
 
 4.2. Developer Experience
