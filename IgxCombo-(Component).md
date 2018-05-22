@@ -204,7 +204,7 @@ Adding a combo-box:
    | `selectItems` | -- | -- | -- |
    | `deselectItems` | -- | -- | -- |
    | `selectAll` | -- | -- | -- |
-   | `deslectAll` | -- | -- | -- |
+   | `deselectAll` | -- | -- | -- |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
