@@ -71,6 +71,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 ### Automation
 * Dropdown menu popup gets displayed when 
     - dropdown button is pressed
+    - The textbox is pressed
     - ALT + Down Arrow keys are pressed
 * When opened the dropdown popup can be closed by 
     - pressing the dropdown button 
@@ -129,8 +130,10 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 
 4.1. End User Experience
 
-Users are provided with an input field that has a dropdown with possible values. The user can choose a value from the dropdown (using either mouse or keyboard).
-The user can type into the input and the dropdown will display only the appropriate matching values. 
+Users are provided with an input field that has a dropdown with possible values. 
+The user can open the dropdown using the keyboard or by clicking the dropdown button or the textbox itself.
+The user can choose a value from the dropdown (using either mouse or keyboard).
+The user can type into the filtering input and the dropdown will display only the appropriate matching values. 
 Depending on the setup of the control, the user can also enter custom values. 
 The user can select a single value or multiple values.
 Values can be cleared.
