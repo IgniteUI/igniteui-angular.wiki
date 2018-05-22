@@ -115,6 +115,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Combo can be bound to a remote service
 * Combo can be bound to an asynchronous pipe
 * Combo can be bound to a streaming of data
+* Combo can be rendered when no data is provided
+* The data can be changed at runtime
 * Combo applies all appropriate classes on initialization
 * "igx-combo__item--selected" class will be applied to all selected items
 * "igx-combo__item--disabled" class will be applied to all disabled items 
