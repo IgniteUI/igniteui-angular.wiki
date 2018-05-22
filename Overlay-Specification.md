@@ -5,10 +5,9 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test scenarios](#tests)
-7. [References](#references)
+4. [Assumptions and Limitations](#assumptions-and-limitations)
+5. [Test scenarios](#tests)
+6. [References](#references)
 
 ## Revision History
 
@@ -16,6 +15,7 @@
 |--------:|--------------------|--------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | May 14, 2018 | Initial Draft                             |
 | 0.2     | Plamena Miteva     | May 16, 2018 | Test Scenarios                            |
+| 0.3     | Milko Venkov       | May 22, 2018 | Update API                                |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -56,29 +56,42 @@ Developers are able to show a html element at desired position.
 3.3. API
 ### Properties
 
- `IgxOverlay`
+ `PositioningStrategy`
 
-   | Name            | Description                                       | Type                                |
-   |-----------------|---------------------------------------------------|-------------------------------------|
+   | Name               | Description                                         | Type                                |
+   |--------------------|-----------------------------------------------------|-------------------------------------|
+   |relativePosition    | Absolute position where the component will be shown | RelativePosition                    |
+   |horizontalAlignment | Determines the horizontal alignment of the component| HorizontalAlignment                 |
+   |verticalAlignment   | Determines the vertical alignment of the component  | VerticalAlignment                   |
+
+ `RelativePosition`
+
+   | Name               | Description                                         | Type                                |
+   |--------------------|-----------------------------------------------------|-------------------------------------|
+   |left                | Absolute distance in px from to the left            | number                              |
+   |top                 | Absolute distance in px from to the top             | number                              |
 
 ### Methods
 
-`IgxOverlay`
+`Overlay Service`
 
    | Name            | Description                | Parameters |
    |-----------------|----------------------------|------------|
+   |showComponent    | Creates an instance of the provided component, attaches it to ApplicationRef, and shows it as a child element of OverlayElement                   |component, positioningStrategy?|
 ### Events
 
-`IgxOverlay`
+`Overlay Service`
 
-   | Name        | Description                                                             | Cancelable | Parameters |
-   |-------------|-------------------------------------------------------------------------|------------|------------|
+   | Name        | Description                        | Cancelable | Parameters |
+   |-------------|------------------------------------|------------|------------|
+   |onClick      | Emitted on mouse click             | false      |            |
+   |onScroll     | Emitted on mouse scroll            | false      |            |
+   |onKeyPress   | Emitted on key press               | false      |            |
 
-## <a name='aria-support'>4. ARIA support</a>
+## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
+Up to now there are no known limitations.
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-
-## <a name='tests'>6. Test Scenarios
+## <a name='tests'>5. Test Scenarios
 ### Automated
 * Combo dropdown is displayed on the default position and over another page elements 
 * Combo list items are displayed correctly upon scrolling
@@ -96,5 +109,5 @@ Developers are able to show a html element at desired position.
 ### Manual
 * Modal overlay disables the main window and returns to it after some user interaction
 
-## <a name='references'>7. References</a>
+## <a name='references'>6. References</a>
 https://material.io/design/environment/elevation.html#elevation-in-material-design
