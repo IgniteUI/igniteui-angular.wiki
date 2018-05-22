@@ -24,7 +24,7 @@ As a developer, I want to:
 - have right aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
 - be able to set H/ material 64dp card header height
 - be able to specify a title which will be left aligned
-- be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) it
+- be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them
 
 As an end user, I want to:
 
@@ -52,9 +52,28 @@ As an end user, I want to:
 <igxGrid [showToolbar]="true" toolbarTitle="Some title">
 </igxGrid>
 ```
-- enabling exporting button
+
+- configuring column hiding feature
 ```html
-<igxGrid [showToolbar]="true" [showToolbarExportExcel]="true" [showToolbarExportCsv]="true">
+<igxGrid
+  [showToolbar]="true"
+  [columnHiding]="true"
+  columnHidingText="Hidden"
+  columnHidingTitle="Column Hiding"
+>
+</igxGrid>
+```
+
+- configuring exporting feature
+```html
+<igxGrid
+  [showToolbar]="true"
+  [toolbarExportExcel]="true"
+  [toolbarExportCsv]="true"
+  exportText="Export"
+  exportExcelText="Export to Excel"
+  exportCsvText="Export to CSV"
+>
 </igxGrid>
 ```
 
