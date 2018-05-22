@@ -133,6 +133,10 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 * Column moving and remote virtualization.
 * Column moving and CRUD operations.
 * Column moving and auto generated columns.
+* Column moving and setting gird widths - reorder column and verify correct state when:
+  - column widths are not defined;
+  - mixed column widths - only some column widths are specified;
+  - grid width is not specified;
 
 
 
