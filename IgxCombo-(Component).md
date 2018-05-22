@@ -130,6 +130,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Items are added to the textbox in the order they are selected
 * Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
 * The dropdown can be closed without selecting anything
+* Escape key should clear the textbox input and close the dropdown list
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
