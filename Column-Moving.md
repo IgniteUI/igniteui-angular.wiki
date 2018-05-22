@@ -96,18 +96,43 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 ## <a name='test-scenarios'>3. Test Scenarios</a>
 
 ## Automation
-* Columns can be reordered programmatically.
+* Columns can be reordered programmatically. All columns collections (pinnedColumn, unpinnedColumn, columnList) are reset accordingly. Column index property - clarify?
 * Only movable columns' headers are draggable. All other headers are valid drop targets. All other parts of the grid are not valid drop targets (including row selector header).
 * Drop indicators are shown/hidden correctly on drag enter and drag leave.
-* Columns are reordered correctly after dragging/dropping the header on the desired position that is a valid drop target.
+* Columns are reordered correctly after dragging/dropping the header on the desired position that is a valid drop target. All columns collections (pinnedColumn, unpinnedColumn, columnList) are reset accordingly.
 * Column moving operation is canceled if dropping a header on a non-interactive area, that is not a valid drop target.
 * Hitting ESCAPE while dragging cancels the operation, columns are not reordered.
 * Actions performed on a header level are not broken after dragging/dropping a header: performing sorting, filtering, resizing is still possible after moving a column.
-* Column moving and selection - row/cells selection is preserved after reordering columns.
-* Column moving and paging - column moving affects all pages.
-* Column moving and sorting - sorting is preserved after reordering columns.
-* Column moving and filtering - filtering is preserved after reordering columns.
-* Column moving and summaries footer - summaries are also affected when reordering columns.
+* Column moving and keyboard navigation - reordering columns does not break keyboard navigation.
+* Column moving and selection - row/cells selection is preserved after reordering columns; selection still works properly after reordering columns;
+* Column moving and paging - column moving affects all pages; reorder columns on different pages;
+* Column moving and sorting - sorting is preserved after reordering columns; sorting still works properly after reordering columns;
+* Column moving and filtering - filtering is preserved after reordering columns; filtering still works properly after reordering columns;
+* Column moving and summaries footer - summaries (the footer cell) are affected when reordering columns. Enabling/disabling summaries works fine after reordering columns;
 * Column moving and resizing - column width is preserved after reordering columns. The size of the column can be changed after reordering which does not break the overall state of the grid (virtualization, cells alignment, etc.).
+* Column moving and editing - clarify what should happen if dragging a column and a cell belonging to it is being edited; editing still works properly after reordering columns;
+* Column moving and pinning:
+  - reorder pinned columns;
+  - reorder unpinned columns;
+  - pin a column via drag/drop inside pinned columns area;
+  - unpin a column via drag/drop outside pinned column area;
+  - pinning via drag/drop is forbidden if pinned area will exceed the max allowed width;
+  - pinning programatically and interactively via drag/drop work fine together;
+* Drag/drop column outside the view port via holding the dragged header over the right or left edge of the grid:
+  - holding the dragged header over the right/left edge of the grid - automatic scroll is performed, column can be dropped 
+  among the new columns that were previously out view; automatic scrolling stops once the dragged header goes away from 
+  the right/left edge of the grid;
+  edge;
+  - virtualization behaves correctly after dropping the column: column widths are preserved; thumb position and size is
+  recalculated appropriately; data, header and footer cells do not get misaligned; horizontal scrolling works accordingly; 
+  keyboard navigation;
+* Column moving and multi column headers - reordering only columns on the same level.
+* Column moving and hiding/showing columns in run-time. Column moving when having initially hidden columns.
+* Column moving and group-by - to be clarified upon feature completion.
+* Column moving events fire correctly with correct values of the event arguments. Cancelable events can be canceled.
+* Column moving and remote virtualization.
+* Column moving and CRUD operations.
+* Column moving and auto generated columns.
+
 
 
