@@ -256,6 +256,8 @@ Keyboard controls include the following:
 * GroupBy allows setting a custom template for the group row content.
 * ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby, aria-selected.
 * Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Space key.
+* Group area is rendered when groupBy API method is invoked
+* Group area is rendered when there is a groupable column
 
 #### Integration
 
