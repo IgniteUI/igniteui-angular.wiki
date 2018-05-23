@@ -69,3 +69,5 @@
 **[IgxTextHighlight Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive)**
 
 **[Grid Search Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)**
+
+**[Column Moving Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)**
