@@ -106,7 +106,9 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 * Column moving operation is canceled if dropping a header on a non-interactive area, that is not a valid drop target.
 * Hitting ESCAPE while dragging cancels the operation, columns are not reordered.
 * Actions that can be performed on a header cell are not broken after dragging/dropping a header: sorting, filtering, 
- resizing actions are still possible after moving a column.
+ resizing actions are still possible after moving a column. 
+* Header templates - drop indicators show/hide correctly if headers use custom templates; header actions (sorting. 
+  filtering. resizing, etc.) are not broken after drag/drop.
 * Drag/drop column outside the view port via holding the dragged header over the right or left edge of the grid:
   - holding the dragged header over the right/left edge of the grid - automatic scroll is performed, column can be dropped 
   among the new columns that were previously out view; automatic scrolling stops once the dragged header goes away from 
