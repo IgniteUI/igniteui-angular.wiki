@@ -108,6 +108,10 @@ As an user, I want to
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
 * Clicking Reset button clears all conditions
 * After edit/remove first or second condition the grid is updated
+* Unselecting And/Or:
+ - hides second condition UI
+ - removes the second filter expression
+ - preserve the values in the second condition UI
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
