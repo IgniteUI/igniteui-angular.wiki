@@ -1,20 +1,11 @@
-# Grid Toolbar Specification 
+The IgxGrid's toolbar is located at the top of the IgxGrid matching its size and contains other grid-related controls.
 
-### Contents
+## Objectives
+The IgxGrid's toolbar is used to provide a centralized location for grid-related UI controls.
 
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test Scenarios](#test-scenarios)
-7. [References](#references)
+## User Stories
 
-
-### Objectives
-Provides a centralized location (toolbar) for grid-related UI controls.
-
-## <a name='user-stories'>2. User Stories</a>
+### Developer
 
 As a developer, I want to:
 
@@ -26,24 +17,17 @@ As a developer, I want to:
 - be able to specify a title which will be left aligned
 - be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them
 
+### End user
+
 As an end user, I want to:
 
 - interact with the UI in the toolbar area and control/configure the associated grid features. 
 
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
+## Acceptance criteria 
 
-1.
-2.
-3.
-...
+## Functionality
 
-## <a name='functionality'>3. Functionality</a>
-
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
-
-3.1. End User Experience 
+### End User Experience 
 
 - have a toolbar title
 - have a column hiding button showing how many columns a currently hidden
@@ -51,7 +35,7 @@ As an end user, I want to:
 - have an export button to access the exporting feature
 - be able to access the exporting popup with exporting options after pressing the export button
 
-3.2. Developer Experience 
+### Developer Experience 
 
 - enabling the toolbar and setting a title
 ```html
@@ -84,17 +68,18 @@ As an end user, I want to:
 ```
 
 
-3.3. Globalization/Localization 
+## Globalization/Localization 
 
+The components used in the toolbar does not have any predefined text labels. There are properties for configuring all textual content of the toolbar.
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. User Interface
+## User Interface
 
-> **Include a diagram linking the elements with the visual representation of the feature**
+The end user interface of the toolbar contain UI controls used to configure the IgxGrid's features.
 
-3.5. Navigation
+## Navigation
 
-3.6. API
+## API
 
 ### Options
 
@@ -113,18 +98,8 @@ As an end user, I want to:
 |--|--|--|--|
 |  |  |  |  |
 
-## <a name='aria-support'>4. ARIA Support</a>
 
-> **Specify only if applicable**
-
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
-
-
-
-## <a name='test-scenarios'>6. Test Scenarios</a>
+## Test Scenarios
 
 ### Automation
 * The toolbar should be visible only when it is enabled using the `showToolbar` property
@@ -147,5 +122,5 @@ As an end user, I want to:
 
 
 
-## <a name='references'>7. References</a>
+## References
 > https://material.io/guidelines/components/data-tables.html#data-tables-specs
