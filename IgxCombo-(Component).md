@@ -190,9 +190,9 @@ Adding a combo-box:
    |  `data`         | combo data source                                 | any                         |
    |  `value`        | combo value                                       | string                      |
    |  `allowCustomValue`        | enable/disables combo custom value     | boolean                     |
-   |  `valueKey `    | combo value data source property                  | string                      |
-   |  `groupKey`        | combo item group                               | string                      |
-   |  `inputDisabled`        | enable/disables combo input               | boolean                     |
+   |  `valueField `    | combo value data source property                  | string                      |
+   |  `displayField `    | combo text data source property                  | string                      |
+   |  `groupField`        | combo item group                               | string                      |
    |  `width `          | defines combo width                            | string                      |
    |  `heigth`          | defines combo height                           | string                      |
    |  `dropDownHeight ` | defines drop down height                       | string                      |
