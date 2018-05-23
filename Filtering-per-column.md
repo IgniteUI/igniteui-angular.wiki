@@ -109,9 +109,9 @@ As an user, I want to
 * Clicking Reset button clears all conditions
 * After edit/remove first or second condition the grid is updated
 * Unselecting And/Or:
- - hides second condition UI
- - removes the second filter expression
- - preserve the values in the second condition UI
+  - hides second condition UI
+  - removes the second filter expression
+  - preserve the values in the second condition UI
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
