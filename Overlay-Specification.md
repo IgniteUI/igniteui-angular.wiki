@@ -16,6 +16,7 @@
 | 0.1     | Milko Venkov       | May 14, 2018 | Initial Draft                             |
 | 0.2     | Plamena Miteva     | May 16, 2018 | Test Scenarios                            |
 | 0.3     | Milko Venkov       | May 22, 2018 | Update API                                |
+| 0.4     | Milko Venkov       | May 23, 2018 | Update References and API                 |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -56,6 +57,13 @@ Developers are able to show a html element at desired position.
 3.3. API
 ### Properties
 
+ `OverlayService`
+
+   | Name               | Description                                         | Type                                |
+   |--------------------|-----------------------------------------------------|-------------------------------------|
+   |isModal             | Determines if the overlay should be in modal mode   | boolean                             |
+   |transparancy        | Determines how transparent should be the overlay    | number                              |
+
  `PositioningStrategy`
 
    | Name               | Description                                         | Type                                |
@@ -78,6 +86,10 @@ Developers are able to show a html element at desired position.
    | Name            | Description                | Parameters |
    |-----------------|----------------------------|------------|
    |showComponent    | Creates an instance of the provided component, attaches it to ApplicationRef, and shows it as a child element of OverlayElement                   |component, positioningStrategy?|
+   |hideComponent    | Remove the provided component, deattaches it from ApplicationRef, and destroys its Html elements                   
+                                                  |component, positioningStrategy?|
+
+
 ### Events
 
 `Overlay Service`
@@ -110,4 +122,14 @@ Up to now there are no known limitations.
 * Modal overlay disables the main window and returns to it after some user interaction
 
 ## <a name='references'>6. References</a>
-https://material.io/design/environment/elevation.html#elevation-in-material-design
+Angular Material CDK - overlay and portal categories
+https://material.angular.io/cdk/categories
+
+Angular Material GitHub repository
+https://github.com/angular/material2
+
+Angular Material Overlay
+https://github.com/angular/material2/tree/master/src/cdk/overlay
+
+Angular Material Portal
+https://github.com/angular/material2/tree/master/src/cdk/portal
