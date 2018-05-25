@@ -86,8 +86,7 @@ Developers are able to show a html element at desired position.
    | Name            | Description                | Parameters |
    |-----------------|----------------------------|------------|
    |showComponent    | Creates an instance of the provided component, attaches it to ApplicationRef, and shows it as a child element of OverlayElement                   |component, positioningStrategy?|
-   |hideComponent    | Remove the provided component, deattaches it from ApplicationRef, and destroys its Html elements                   
-                                                  |component, positioningStrategy?|
+   |hideComponent    | Remove the provided component, deattaches it from ApplicationRef, and destroys its Html elements                                                   |component, positioningStrategy?|
 
 
 ### Events
