@@ -131,6 +131,10 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
 * The dropdown can be closed without selecting anything
 * Escape key should clear the textbox input and close the dropdown list
+* The SPACE key is not allowed inside the filtering box
+* When no results are filtered, the 'Select All' checkbox should not be visible
+* When no results are filtered for a group, the group header should not be visible
+* After adding a custom value, the 'Select All' checkbox should appear checked
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
