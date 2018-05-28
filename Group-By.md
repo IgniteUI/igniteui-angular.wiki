@@ -254,8 +254,8 @@ Keyboard controls include the following:
 * GroupBy allows setting initially expanded/collapsed state for group rows.
 * onGroupingDone event fires after a column is grouped/ungrouped and event args contains correct sorting expressions.
 * GroupBy allows setting a custom template for the group row content.
-* ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby, aria-selected.
-* Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Space key.
+* ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby.
+* Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
 * Group area is rendered when groupBy API method is invoked
 * Group area is rendered when there is a groupable column
 
@@ -267,18 +267,22 @@ Keyboard controls include the following:
     * When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
    * When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
 * Paging 
-    * When paging is applied group rows are  included when slicing the data into different pages. Total record count and page size take into account the group rows.
-    * Expanding/Collapsing group rows recalculates the page count and total record count so that it takes into account the visible rows.
+    * When paging is applied the data is split based on the data records only. Page count and page size are calculated based on the data records, group records are not included.
+    * Expanding/Collapsing group rows does not affect the page count/page size.
+    * Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
+    * If a group spans multiple pages, expanding/collapsing that group should change its expand/collapse state on all relevant pages.
 * Virtualization
-    * Group rows are also virtualized.
+    * Group rows are virtualized.
     * Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
     * Group row expansion state is persisted when moving between different virtualization frames.
-    * Scrolling horizontally offsets the group rows so that they’re synced with the data cells.
+    * Group rows remain static when scrolling horizontally so that their content is always visible.
 * Filtering
     * Filtering filters by the data records and renders their related groups.
 * Selection
-    * Group rows cannot be selected, only focused.
+    * Group rows cannot be selected, only focused, when clicked or navigated into.
     * Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
+    * When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
+    * When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
 * Row Selectors
     * No row selector is rendered for the group rows.
     * Group rows are not selected when all data records are selected via the header checkbox.
