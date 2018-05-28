@@ -149,10 +149,6 @@ Users can move through the chips using the arrow keys and select/deselect them w
 | removable | Defines if the chip should render remove button and throw remove events | boolean | false |
 | selectable | Defines if the chip can be selected on click or throught navigation | boolean | false |
 | selected | Sets/Gets selected state of the chip if selectable | boolean | false |
-| minWidth  | Defines minimum width for the chip | number | undefined |
-| minHeight | Defines minimum height for the chip | number | undefined |
-| maxWidth  | Defines maximum width for the chip | number | undefined |
-| maxHeight | Defines maximum height for the chip | number | undefined |
 
 #### Methods
 
