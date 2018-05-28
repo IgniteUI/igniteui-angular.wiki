@@ -6,11 +6,17 @@ Multi-column headers allow grouping columns by placing them under a common heade
 ## Test Scenarios
 
 ### Automation
-* Grid is rendered correctly whether Grid's width is defined or not (based on the context of the scenario).
-* Grid width is correct when Percent values are used.
-* Grid width is correctly rendered when `columnWidth` option is used (based on the context of the scenario).
-* Verify correct rendering whether Grid's height is defined or not (based on the context of the scenario).
-* Verify correct rendering when `autoGenerate` option is used.
+* Verify a single multi-column header is rendered properly when grid's width is:
+  * defined in pixels;
+  * defined in percentages;
+  * not defined;
+* Verify multi-column headers are rendered properly when:
+  * Grid width is defined in pixels;
+  * Grid width is defined in percentages;
+  * Grid width is not defined;
+  * `columnWidth` option is defined;
+* Verify correct rendering whether Grid's height is defined or not.
+* Verify correct rendering when `autoGenerate` option is defined or not.
 * Verify correct rendering when columns are defined in the component template.
 * Verify correct rendering when columns features are set on `initColumns` event:
 
@@ -22,9 +28,9 @@ Multi-column headers allow grouping columns by placing them under a common heade
             column.sortable = true;
         ...
 ```
-* Verify correct rendering when `rowHeight` is set.
-* Verify Grid's multi-column events are fired correctly.
-* Verify Group header's height is correct, based on the context of the scenario.
+* Verify correct multi-column header rendering when `rowHeight` is set.
+* [TBD] Verify Grid's multi-column events are fired correctly.
+* Verify Group header's height is correct when defines.
 * Verify correct rendering of header elements on horizontal and vertical scrolling.
 * Grid headers are rendered with the following configuration: 
    * One header without child headers.
