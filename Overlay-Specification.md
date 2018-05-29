@@ -138,7 +138,7 @@ Test with several different fixed window sizes.
     *When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
         *for Scroll Strategy None: it should be partially hidden and no scrolling possible.
         *for Scroll Strategy closingScrollStrategy: it should be partially hidden and no scrolling possible. The component changes state to closed when reaching the threshold (example: expanded DropDown collapses).
-        *for Scroll Strategy Block: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
+        *for Scroll Strategy Fixed: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
         *for Scroll Strategy Repositioning: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
@@ -170,7 +170,7 @@ Test with several different fixed window sizes.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
 
-3) **Block**
+3) **Fixed**
 * When scrolling, the component stays static and only the background scrolls.
 * The component state stays the same ( expanded DropDown remains expanded ).
 
