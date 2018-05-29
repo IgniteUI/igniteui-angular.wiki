@@ -62,7 +62,7 @@ As an user, I want to
 
 3.2. Developer Experience 
 
-In order to turn on the filtering filterable should be set to true to the column which we want to make filterable.
+In order to turn on the filtering, 'filterable' Input should be set to true to the column, which we want to make filterable.
 
 3.3. Globalization/Localization 
 
