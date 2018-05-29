@@ -166,7 +166,7 @@ Test with several different fixed window sizes.
 * The component shown in igx-overlay do not change its state. For example, an expanded DropDown stays expanded during a scrolling attempt.  
 
 2) **closingScrollStrategy /closeOnScroll** (Uses a tolerance and closes an expanded component upon scrolling if the tolerance is exceeded.(example: DropDown or Dialog component collapse/closes after scrolling 10px for example.)
-* No scrolling happens.
+* Till tolerance scrolling happens.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
 
