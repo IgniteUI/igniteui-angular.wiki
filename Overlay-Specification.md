@@ -142,7 +142,7 @@ Test with several different fixed window sizes.
         *for Scroll Strategy Absolute: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
-3) **AutoPositin** (fit the shown component into the visible window. Can set excluding rectangle )
+3) **AutoPosition** (fit the shown component into the visible window.)
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
