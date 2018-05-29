@@ -139,7 +139,7 @@ Test with several different fixed window sizes.
         *for Scroll Strategy None: it should be partially hidden and no scrolling possible.
         *for Scroll Strategy closingScrollStrategy: it should be partially hidden and no scrolling possible. The component changes state to closed when reaching the threshold (example: expanded DropDown collapses).
         *for Scroll Strategy Fixed: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
-        *for Scroll Strategy Repositioning: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
+        *for Scroll Strategy Absolute: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
 3) **AutoPositin** (fit the shown component into the visible window. Can set excluding rectangle )
@@ -174,7 +174,7 @@ Test with several different fixed window sizes.
 * When scrolling, the component stays static and only the background scrolls.
 * The component state stays the same ( expanded DropDown remains expanded ).
 
-**4) Repositioning**
+**4) Absolute**
 
 * Scrolls everything.
 * Components persist states (open/closed).
