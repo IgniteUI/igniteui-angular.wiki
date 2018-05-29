@@ -1,4 +1,17 @@
-# Revision history
+## TOC
+- [Revision history](#revision-history)
+- [Overview](#overview)
+    - [Objectives](#objectives)
+- [User Stories](#user-stories)
+    - [Developer](#developer)
+- [API](#api)
+- [ARIA Support](#aria-support)
+- [Test Scenarios](#test-scenarios)
+    - [Automation](#automation)
+    - [Manual](#manual)
+
+
+## Revision history
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
