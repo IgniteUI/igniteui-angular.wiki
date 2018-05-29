@@ -15,7 +15,7 @@
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Zdravko Kolev       | May 23, 2018 | Initial implementation  |
+| 0.1       | Zdravko Kolev       | May 23, 2018 | Initial implementation of test scenarios  |
 | 0.2       | Zdravko Kolev       | May 29, 2018 | Adding more integration scenarios and manual automation cases |
 
 
