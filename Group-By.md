@@ -170,8 +170,8 @@ export interface IGroupByRecord {
 }
 ```
 When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
-What this button does under the hood is to clear the groupdingExpansionState and changes the value of groupByDefaultExpanded.
-When clicking the button the groups are going to be collapse or expand depending on the current groupByDefaultExpanded value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
+What this button does under the hood is to clear the `groupdingExpansionState` and changes the value of `groupByDefaultExpanded`.
+When clicking the button the groups are going to be collapse or expand depending on the current `groupByDefaultExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
 
 3.3. Globalization/Localization
 
