@@ -39,6 +39,12 @@ Add an API that would easily let the developer implement search functionality wi
 |--|--|--|
 | lastSearchInfo | ISearchInfo | Contains information about the last performed search |
 
+### IgxColumnComponent Options
+
+|Name|Type|Description|
+|--|--|--|
+| searchable | boolean | Determines whether the column is included in the search. If set to false, the cell values for this column will not be included in the results of the search API of the grid (defaults to true) |
+
 ### IgxGridCellComponent Methods
 
 |Name|Description|Return type|Parameters|
