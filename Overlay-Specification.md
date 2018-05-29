@@ -108,7 +108,7 @@ Test with several different fixed window sizes.
 
 **I. Positioning Strategy**
 
-1) **Global** (show components in the window center).
+1) **Center** (show components in the window center).
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.
 
