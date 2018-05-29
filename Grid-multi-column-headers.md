@@ -40,14 +40,11 @@ image::https://image.ibb.co/bF6Wdx/Multi_Column_Headers.png[design]
 * The above scenarios should also be possible for the groups within other group in scenarios with deeper nesting
 * Column virtualization should treat a group under a multicolumn header as a standard column
 
-### API
-*
+## API
 
 ## ARIA support
-*
 
 ## Scenarios not covered
-*
 
 
 ## Test Scenarios
