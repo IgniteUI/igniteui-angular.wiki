@@ -189,10 +189,7 @@ Test with several different fixed window sizes.
     * clicking outside the component it collapses/closes (DropDown, DatePicker, NavBar etc.)
 
 **IV. Keyboard interaction:**
-1) Tab – focus. Pressing Tab in the igx-overlay should have the same behavior for the shown components as if the components are outside of an  igx-overlay.
-2) Arrow Keys.
-* If the focus is in the igx-overlay, should scroll where scrollbars are available to scroll into view.
-3) PageUp/PageDown/Home/End keys, should scroll where scrollbars are available to scroll into view.(based on the scroll strategy set)
+1) Escape
 
 **V. General:**
 
