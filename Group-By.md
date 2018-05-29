@@ -20,6 +20,7 @@
 | 0.3     | Stamen Stoychev  | May 14, 2018   | Grouping/sorting sync rules               |
 | 0.4     | Maya Kirova      | May 15, 2018   | Initial test scenarios                    |
 | 0.5     | Stamen Stoychev  | May 18, 2018   | GroupBy pipe spec                         |
+| 0.6     | Deyan Kamburov   | May 29, 2018   | GroupBy toggle groups button              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -168,7 +169,9 @@ export interface IGroupByRecord {
     value: any;
 }
 ```
-
+When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
+What this button does under the hood is to clear the groupdingExpansionState and changes the value of groupByDefaultExpanded.
+When clicking the button the groups are going to be collapse or expand depending on the current groupByDefaultExpanded value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
 
 3.3. Globalization/Localization
 
