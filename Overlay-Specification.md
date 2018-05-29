@@ -105,8 +105,10 @@ Up to now there are no known limitations.
 ## <a name='tests'>5. Test Scenarios
 ### Automated
 Test with several different fixed window sizes.
+
 **I. Positioning Strategy**
-1) **Global **(show components in the window center).
+
+1) **Global** (show components in the window center).
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.
 
@@ -124,7 +126,7 @@ Test with several different fixed window sizes.
 * If the shown component is bigger than the visible window, than it should be centered and the corresponding scrollbars should appear.
 
 
-2) **ConnectedPositioningStrategy **(show components based on a specified position base point, horizontal and vertical alignment)
+2) **ConnectedPositioningStrategy** (show components based on a specified position base point, horizontal and vertical alignment)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
 * The shown component is inside the igx-overlay as a last child.
@@ -140,7 +142,7 @@ Test with several different fixed window sizes.
         *for Scroll Strategy Repositioning: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
-3) **AutoPosition **(fit the shown component into the visible window. Can set excluding rectangle )
+3) **AutoPositin** (fit the shown component into the visible window. Can set excluding rectangle )
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
@@ -172,7 +174,8 @@ Test with several different fixed window sizes.
 * When scrolling, the component stays static and only the background scrolls.
 * The component state stays the same ( expanded DropDown remains expanded ).
 
-4) **Repositioning **
+**4) Repositioning**
+
 * Scrolls everything.
 * Components persist states (open/closed).
  
@@ -191,8 +194,10 @@ Test with several different fixed window sizes.
 * If the focus is in the igx-overlay, should scroll where scrollbars are available to scroll into view.
 3) PageUp/PageDown/Home/End keys, should scroll where scrollbars are available to scroll into view.(based on the scroll strategy set)
 
-**V. General: **
+**V. General:**
+
 **1) Css:**
+
 * All appropriate css classes should be applied on igx-overlay initialization. (“class overlay”, incl. position, width, height, etc.)
 * All css properties set should be actually applied.
 * Css leaking: From igx-overlay to the inner components (greyed out modal).
