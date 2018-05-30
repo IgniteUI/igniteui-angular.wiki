@@ -12,7 +12,8 @@
 
 
 ### Objectives
-> Provide filtering per column and correspoding user interface.
+
+Provide filtering per column and correspoding user interface.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -25,9 +26,7 @@ As a citizen developer, I want:
  - Story 2: …, so that I can…  
  - Story 3: …, so that I can…
 
-As an end user, I want:
-
-As an user, I want to
+As an user, I want to:
 
 - have a filtering UI, so that I can filter the data in the grid.
 - access that UI from the header icon corresponding to the column I want to filter.
@@ -56,13 +55,19 @@ As an user, I want to
 ## <a name='functionality'>3. Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+![4](https://user-images.githubusercontent.com/23053821/40231148-9b72f63c-5aa2-11e8-9482-7e105df1210a.png)
 
 
 3.1. End User Experience 
 
-3.2. Developer Experience 
+The component offers filtering by two conditions with or without values. As the user chooses to apply filters on the grid they have to choose the first condition, input custom value if needed. 
 
-In order to turn on the filtering, 'filterable' Input should be set to true to the column, which we want to make filterable.
+If they need a second condition to be applied the user chooses the condition on/and from a toggle button and the second condition group appears. Untoggling one of the condition buttons (AND / OR) deactivates and resets the second condition.
+
+The filter is applied instantly. The entire filter can be reset or the dropdown closed.
+
+
+3.2. Developer Experience 
 
 3.3. Globalization/Localization 
 
