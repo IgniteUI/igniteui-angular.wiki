@@ -71,3 +71,5 @@
 **[Grid Search Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)**
 
 **[Column Moving Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)**
+
+**[Group By Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By)**
