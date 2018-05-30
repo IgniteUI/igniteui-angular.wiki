@@ -10,6 +10,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft |
 | 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update|
+| 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs|
 
 # Overview
 
@@ -26,28 +27,27 @@ with the default editing templates provided by the grid and/or the ones supplied
 1. As a developer, I want to be able to provide my own custom template for editing.
     - This feature is already supported. *Note*:
 2. As a developer, I want to be able to override the default behavior for commiting/discarding changes:
-    - **TBD**
+    - The current version won't provide the ability to set different keys for entering/exiting edit mode.
 3. As a developer, I want to be able to override the behavior of keyboard navigation/interaction with the cell editing:
-    - **TBD**
+    - The current version won't provide the ability to overide the behavior of keyboard navigation/interaction with the cell editing.
 
 ### End user
 1. As an end user, I want to be able to enter in edit mode when an editable cell is focused.
     - *Through mouse interaction*: double clicking on the cell transitions it into edit mode.
     - *Keyboard interaction*: Pressing `Enter` or `F2` transitions it into edit mode.
-    - **TBD** *On start typing*: Consider eintering edit mode when typing focused cell.
 2. As an end user, I want the default input editors to be focused when the cell transitions into edit mode.
     - *String data type*: Already supported.
     - *Number data type*: Already supported.
     - *Date data type*: Currently the `igx-datepicker's` input cannot be focused and does not react on keyboard interactions.
-                        **TBD**: Implement the missing functionality as well as the ability to open the datepicker dialog with the `Space` key.
+    - Add ability to open the datepicker dialog with the `Space` key.
     - *Boolean data type*: The `igx-checkbox` supports focus but does not expose an API to trigger it programmatically.
 3. As an end user, I want to commit the changes to the cell value when I:
     - Press the `Enter` key - Already supported.
-    - Press the `F2` key - **TBD** Already supported, enter/exit edit mode, depending on the cell state.
+    - Press the `F2` key - Already supported, enter/exit edit mode, depending on the cell state.
     - Press the `Tab` key - Currently not supported but a common behavior in most data grids. `Tab` press should commit and moves to the next cell, and put it in edit mode.
         - *Note*: This can potentially clash with editing templates provided by the user where there are more than one focusable elements in the template. Should we just keep it for our default templates, expose some way of overriding the "default" behavior
         or something else entirely.
     - Commit the new value on blur
 4. As an end user, I want to discard the changes to the cell value when I:
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
-    - On blur - Won't discard, `Blur` commits.
+    - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
