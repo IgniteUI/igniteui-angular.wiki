@@ -172,12 +172,12 @@ Test with several different fixed window sizes.
 
 3) **Fixed**
 * When scrolling, the component stays static and only the background scrolls.
-* The component state stays the same ( expanded DropDown remains expanded ).
+* Component persist open state ( expanded DropDown remains expanded ).
 
 **4) Absolute**
 
 * Scrolls everything.
-* Components persist states (open/closed).
+* Components persist open state.
  
 **III. Interaction property**
 1) **Modal**
@@ -189,7 +189,7 @@ Test with several different fixed window sizes.
     * clicking outside the component it collapses/closes (DropDown, DatePicker, NavBar etc.)
 
 **IV. Keyboard interaction:**
-1) Escape
+1) Escape - closes (DropDown, DIalog, etc.).
 
 **V. General:**
 
@@ -202,7 +202,6 @@ Test with several different fixed window sizes.
 
 
 ### Manual
-* Modal overlay disables the main window and returns to it after some user interaction
 
 ## <a name='references'>6. References</a>
 Angular Material CDK - overlay and portal categories
