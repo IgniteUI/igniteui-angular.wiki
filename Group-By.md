@@ -57,6 +57,36 @@ End user:
 
 3.1. End User Experience
 
+### Default view of the Group By Bar
+![00-grouping_default](https://user-images.githubusercontent.com/13866657/40421472-bdcbca92-5e94-11e8-86ed-8d135d92ae41.png)
+
+### Dragging a header changes the look of the group by bar
+![01-grouping_draggingacolumn](https://user-images.githubusercontent.com/13866657/40421473-bdec3566-5e94-11e8-80c5-47e272078964.png)
+
+### By default, all groups are minimized
+![02-grouping_allgroupsminimized](https://user-images.githubusercontent.com/13866657/40421475-be293542-5e94-11e8-8e12-b882f4b47bb2.png)
+
+### When the groups are expanded. 
+Note there is an icon in the header that collapses/expands groups
+![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40421474-be0b6792-5e94-11e8-8992-244d857f7a1c.png)
+
+### While a second column is dragged
+![03-grouping_dragasecondcolumn](https://user-images.githubusercontent.com/13866657/40421476-be471058-5e94-11e8-9c64-44d41cf80686.png)
+
+### Two groups
+![04-grouping_twogroups](https://user-images.githubusercontent.com/13866657/40421477-be69b644-5e94-11e8-858e-e63b49eb6a71.png)
+
+### Two groups expanded
+![04-grouping_twogroups_expanded](https://user-images.githubusercontent.com/13866657/40421795-c124cd5a-5e95-11e8-90f5-f850aadb7411.png)
+
+### Pinning Included
+![05-grouping_withpinning](https://user-images.githubusercontent.com/13866657/40421478-be8833f8-5e94-11e8-8726-e57124640f30.png)
+
+### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering.
+![06-grouping_toolbar](https://user-images.githubusercontent.com/13866657/40421479-beaac85a-5e94-11e8-9b37-c1669758c063.png)
+
+## VD Specification
+
 ### One Group
 ![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40716643-55414a3c-6412-11e8-8d4f-7162fafeb034.png)
 
