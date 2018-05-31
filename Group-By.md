@@ -21,6 +21,7 @@
 | 0.4     | Maya Kirova      | May 15, 2018   | Initial test scenarios                    |
 | 0.5     | Stamen Stoychev  | May 18, 2018   | GroupBy pipe spec                         |
 | 0.6     | Deyan Kamburov   | May 29, 2018   | GroupBy toggle groups button              |
+| 0.7     | Martin Pavlov    | May 31, 2018   | Adding visual designs                     |
 
 ## <a name='overview'>1. Overview</a>
 
