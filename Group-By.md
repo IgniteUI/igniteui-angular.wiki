@@ -57,6 +57,15 @@ End user:
 
 3.1. End User Experience
 
+### One Group
+![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40716643-55414a3c-6412-11e8-8d4f-7162fafeb034.png)
+
+### Two Groups with Row Selection
+![06-grouping_rowselect](https://user-images.githubusercontent.com/13866657/40716907-2cc12d88-6413-11e8-9e75-f8ae3534b309.png)
+
+### Two Groups
+![04-grouping_twogroups_expanded](https://user-images.githubusercontent.com/13866657/40716645-557f58d6-6412-11e8-8a28-025a15e142ff.png)
+
 3.2. Developer Experience
 
 The ability to group a column from the UI is enabled by setting its `groupable` property.
