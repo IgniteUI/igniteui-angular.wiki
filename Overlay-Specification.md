@@ -131,15 +131,15 @@ Test with several different fixed window sizes.
 * igx-overlay covers the whole window 100% width and height.
 * The shown component is inside the igx-overlay as a last child.
 * the shown component is positioned according to the options passed (base point / Left, Center, Right / Top, Middle, Bottom).
-* If using a ConnectedPositioningStrategy without an option, the omitted default to (Window center point, Center, Middle).
+* If using a ConnectedPositioningStrategy without passing options, the omitted default to (Window center point, Center, Middle).
     * When adding more than one component to show in igx-overlay:
         * When adding a new instance of component with the same options, it is rendered exactly on top of the previous one.
-        * When adding a new component it should be rendered where expected based on the options.
-    *When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
-        *for Scroll Strategy None: it should be partially hidden and no scrolling possible.
-        *for Scroll Strategy closingScrollStrategy: it should be partially hidden and no scrolling possible. The component changes state to closed when reaching the threshold (example: expanded DropDown collapses).
-        *for Scroll Strategy Fixed: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
-        *for Scroll Strategy Absolute: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
+* When adding a new component it should be rendered where expected based on the options.
+* When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
+    * for Scroll Strategy None: it should be partially hidden and no scrolling possible.
+    * for Scroll Strategy closingScrollStrategy: it should be partially hidden and no scrolling possible. The component changes state to closed when reaching the threshold (example: expanded DropDown collapses).
+    * for Scroll Strategy Fixed: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
+    * for Scroll Strategy Absolute: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
 3) **AutoPosition** (fit the shown component into the visible window.)
