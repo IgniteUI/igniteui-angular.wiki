@@ -36,6 +36,8 @@ Provides deffered column resizing for the igxGrid - a deferred update shows the 
 
 * As an end user, I want to resize the columns by click, then dragging and dropping the visual indicator, so that I can resize interactively. 
 
+* As an end user, I want to  have a visual indicator of the initial state of the border that I am resizing  while dragging the new location, so that I can resize interactively. 
+
 * As an end user, I want to **auto-size** a column by double clicking on resize indicator.
 
 * As an end user, I want to be able to resize columns with **multi-column headers**, as well as **pinned column**.
