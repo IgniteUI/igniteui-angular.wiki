@@ -132,8 +132,8 @@ Test with several different fixed window sizes.
 * The shown component is inside the igx-overlay as a last child.
 * the shown component is positioned according to the options passed (base point / Left, Center, Right / Top, Middle, Bottom).
 * If using a ConnectedPositioningStrategy without passing options, the omitted default to (Window center point, Center, Middle).
-    * When adding more than one component to show in igx-overlay:
-        * When adding a new instance of component with the same options, it is rendered exactly on top of the previous one.
+* When adding more than one component to show in igx-overlay:
+    * When adding a new instance of component with the same options, it is rendered exactly on top of the previous one.
 * When adding a new component it should be rendered where expected based on the options.
 * When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
     * for Scroll Strategy None: it should be partially hidden and no scrolling possible.
