@@ -179,7 +179,7 @@ Test with several different fixed window sizes.
 * Scrolls everything.
 * Components persist open state.
  
-**III. Interaction **
+**III. Interaction**
 1) **Modal**
 * When igx-overlay is set as modal, the igx-overlay applies a greyed our mask layer and interaction is allowed only for the shown component (dialog window only).  This includes mouse and keyboard interactions (Tab allows changing focus only through the component shown inside igx-overlay and it’s children. Esc key closes the dialog and Enter selects. PageUp/PageDown/Home/End keys do nothing. -->  behavior [example](https://www.w3.org/TR/2017/NOTE-wai-aria-practices-1.1-20171214/examples/dialog-modal/dialog.html).
     * When reaching the last focusable element start from the first one again (looping).
