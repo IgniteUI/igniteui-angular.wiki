@@ -157,7 +157,7 @@ Test with several different fixed window sizes.
 
         * When the options used will not fit the component in the window and AutoPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when AutoPosition is used to fit the component) 
 * When adding a component like Menu that has a sub-menu near the visible window, upon opening the submenu, no scrollbar will appear but the submenus are rearranged in order to fit in the visible window. 
-    * If the width/height allows, the submenu should be show in the window and if not, it should be positioned taking an excluding rectangle that the strategy will provide (so it does not overlap with the main menu).
+    * If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
 
 **II. Scroll Strategy**
 1) **None**
