@@ -32,9 +32,10 @@ with the default editing templates provided by the grid and/or the ones supplied
     - The current version won't provide the ability to overide the behavior of keyboard navigation/interaction with the cell editing.
 
 ### End user
-1. As an end user, I want to be able to enter in edit mode when an editable cell is focused.
+1. As an end user, I want to be able to enter in edit mode when an editable cell is focused. 
     - *Through mouse interaction*: double clicking on the cell transitions it into edit mode.
     - *Keyboard interaction*: Pressing `Enter` or `F2` transitions it into edit mode.
+    - *Single click*: will enter edit mode only if the previous selected cell was in edit mode and currently selected cell is editable. If the previous selected cell wasn't in edit mode, *single click* will select the cell (without entering edit mode).
 2. As an end user, I want the default input editors to be focused when the cell transitions into edit mode.
     - *String data type*: Already supported.
     - *Number data type*: Already supported.
@@ -44,7 +45,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 3. As an end user, I want to commit the changes to the cell value when I:
     - Press the `Enter` key - Already supported.
     - Press the `F2` key - Already supported, enter/exit edit mode, depending on the cell state.
-    - Press the `Tab` key - Currently not supported but a common behavior in most data grids. `Tab` press should commit and moves to the next cell, and put it in edit mode.
+    - Press the `Tab` key - Currently not supported but a common behavior in most data grids. `Tab` press should commit and moves to the next cell, and put it in edit mode if the cell is editable.
         - *Note*: This can potentially clash with editing templates provided by the user where there are more than one focusable elements in the template. Should we just keep it for our default templates, expose some way of overriding the "default" behavior
         or something else entirely.
     - Commit the new value on blur
