@@ -146,9 +146,9 @@ Which replaces the current grouping expressions with the ones passed.
 
 ***Note:*** This method can also be used to reset grouping by passing an empty array for its parameter. 
 
-Group by works in conjuction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
+Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
-- The grouping expression collection contains all grouping expression in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The soring expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
+- The grouping expression collection contains all grouping expression in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The sorting expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
 
 - When grouping by a new expressions collection each related field will be added to the grouping expression collection. If it is already available in the sorting expressions collection then the order of the sorting expressions will be re-arranged so that the sort expressions added as a result of grouping are first and are therefore applied first.
 
@@ -199,7 +199,7 @@ export interface ISortingStrategy {
 }
 ```
 
-The output of the grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templeted through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
+The output of the grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templated through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
 
 ```typescript
 export interface IGroupByRecord {
@@ -209,9 +209,15 @@ export interface IGroupByRecord {
     value: any;
 }
 ```
+
+Default or initial expand or collapse state of the groups is defined by the `groupByDefaultExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
+
+Each row current expand/collapse state is kept in `groupingExpansionState` option. 
+
 When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
-What this button does under the hood is to clear the `groupdingExpansionState` and changes the value of `groupByDefaultExpanded`.
+What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupByDefaultExpanded`.
 When clicking the button the groups are going to be collapse or expand depending on the current `groupByDefaultExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
+
 
 3.3. Globalization/Localization
 
@@ -228,7 +234,7 @@ Keyboard controls include the following:
 - For pins in the toolbar
    - `SPACE` toggles the sorting direction
    - `DELETE` ungroups the column
-   - `=>` moves the column right in the grouping sequence if possble, does nothing otherwise
+   - `=>` moves the column right in the grouping sequence if possible, does nothing otherwise
    - `<=` moves the column left in the grouping sequence if possible, does nothing otherwise
 - For group rows
    - `SPACE` toggles the expansion state of the group 
