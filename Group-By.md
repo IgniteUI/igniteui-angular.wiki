@@ -307,6 +307,10 @@ Keyboard controls include the following:
 * Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
 * Group area is rendered when groupBy API method is invoked
 * Group area is rendered when there is a groupable column
+* GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
+* GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
+* GroupBy allows reordering chips and reflect their state to the groups state accordingly
+* GroupBy should allow changing the grouping direction of the groups from the chips
 
 #### Integration
 
