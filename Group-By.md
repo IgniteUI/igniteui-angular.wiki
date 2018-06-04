@@ -130,10 +130,10 @@ export interface ISortingExpression {
 }
 ```
 
-The input property `groupingExpressions` gets the current state and may be set to apply а new one. Similarly, users may call the `groupBy` method which accepts two sets of parameters with two distinct results:
+The input property `groupingExpressions` gets the current state and may be set to apply а new one. Similarly, users may call the `groupBy` method which accepts two sets of parameters (ISortingExpression or Array<ISortingExpression>) with two distinct results:
 
 ```typescript
-grid.groupBy(fieldName, sortingDirection, ignoreCase);
+grid.groupBy({fieldName: fieldName, dir: sortingDirection, ignoreCase: ignoreCase);
 ```
 
 That modifies an existing or adds a new grouping expression to the end of the list. Or:
@@ -144,7 +144,19 @@ grid.groupBy(groupingExpressions);
 
 Which replaces the current grouping expressions with the ones passed.
 
-***Note:*** This method can also be used to reset grouping by passing an empty array for its parameter. 
+Grouping can be cleared via the `clearGrouping` API method.The method can be called with no parameter, in which case all grouping in the grid will be cleared, or the name of the field for which to clear grouping.
+
+To clear all grouping in the grid: 
+
+```typescript
+grid.clearGrouping();
+```
+
+To clear grouping from a particular column by its field name:
+
+```typescript
+grid.clearGrouping(fieldName);
+```
 
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
@@ -210,13 +222,13 @@ export interface IGroupByRecord {
 }
 ```
 
-Default or initial expand or collapse state of the groups is defined by the `groupByDefaultExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
+Default or initial expand or collapse state of the groups is defined by the `groupsExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
 
 Each row current expand/collapse state is kept in `groupingExpansionState` option. 
 
 When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
-What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupByDefaultExpanded`.
-When clicking the button the groups are going to be collapse or expand depending on the current `groupByDefaultExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
+What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupsExpanded`.
+When clicking the button the groups are going to be collapse or expand depending on the current `groupsExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
 
 
 3.3. Globalization/Localization
@@ -249,7 +261,7 @@ Keyboard controls include the following:
    |--------------|----------------------------------------------|---------------| ----------------|-----------------|
    | groupingExpressions    | A list of expressions to group by | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
    | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ { fieldName: "Name", value: "Angela Seamons", expanded: true }]` |
-   | groupByDefaultExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
+   | groupsExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
    | ~~groupByIndentation~~ | ~~Pixel width spacing for each grouping level~~ | ~~`number`~~ | ~~30~~ | |
 
 2. `IgxGridColumnComponent`
@@ -268,7 +280,8 @@ Keyboard controls include the following:
 
 | Name            | Description                                                                         | Return type      | Parameters                    |
 |-----------------|-------------------------------------------------------------------------------------|------------------|-------------------------------|
-| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`           | field: `string`, direction: `SortingDirection` (`Asc`), ignoreCase: `boolean` (true) <br><hr> expressions: `Array<ISortingExpression>` |
+| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`           | `ISortingExpression` <br><hr> expressions: `Array<ISortingExpression>` |
+| clearGrouping | Clears grouping for the whole grid or for a particular column by its fieldName | `void` | name?:`string`
 | isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`        | group: `IGroupByRecord`       |
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
 | getGroup        | Gets a group record by its composite key                                            | `IGroupByRecord` | field: `string`, value: `any` |
