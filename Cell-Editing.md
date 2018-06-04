@@ -49,7 +49,7 @@ with the default editing templates provided by the grid and/or the ones supplied
         - *Note*: This can potentially clash with editing templates provided by the user where there are more than one focusable elements in the template. Should we just keep it for our default templates, expose some way of overriding the "default" behavior
         or something else entirely.
     - Commit the new value on blur
-    - **[TBD]** Should the changes be committed on horizontal/vertical scrolling of the grid? [Example](https://jsfiddle.net/2nt5bq8q/). Should the cell remain in edit mode?
+    - **[TBD]** Should the changes be committed on horizontal/vertical scrolling of the grid? [Example](https://jsfiddle.net/2nt5bq8q/1/). Should the cell remain in edit mode?
 4. As an end user, I want to discard the changes to the cell value when I:
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
