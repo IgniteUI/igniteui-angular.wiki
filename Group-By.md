@@ -324,6 +324,7 @@ Keyboard controls include the following:
 * GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
 * GroupBy allows reordering chips and reflect their state to the groups state accordingly
 * GroupBy should allow changing the grouping direction of the groups from the chips
+* GroupBy should render disabled non-interactable chip for column that does not allow grouping.
 
 #### Integration
 
