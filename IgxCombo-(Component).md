@@ -18,6 +18,7 @@
 | 0.2     | Plamena Miteva   | May 10, 2018   | Test Scenarios                            |
 | 0.3     | Nikolay Alipiev  | May 11, 2018   | Features and API                          |
 | 0.4     | Nikolay Alipiev  | May 11, 2018   | Features and API after first review       |
+| 0.5     | Nikolay Alipiev  | June 6, 2018   | Features and API Update                   |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -197,8 +198,10 @@ Adding a combo-box:
    |  `width `          | defines combo width                            | string                      |
    |  `heigth`          | defines combo height                           | string                      |
    |  `dropDownHeight ` | defines drop down height                       | string                      |
-   |  `listItemHeight ` | defines drop down item height                  | string                      |
+   |  `dropDownWidth ` | defines drop down width                       | string                      |
+   |  `dropDownItemHeight ` | defines drop down item height                  | string                      |
    |  `placeholder `    | defines the "empty value" text                 | string                      |
+   |  `collapsed`       | gets drop down state                           | boolean                      |
 
 ### Methods
 
@@ -206,22 +209,25 @@ Adding a combo-box:
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | `open` | -- | -- | -- |
-   | `close` | -- | -- | -- |
-   | `toggle` | -- | -- | -- |
-   | `isOpen` | -- | -- | -- |
-   | `clear` | -- | -- | -- |
-   | `selectedItems` | -- | -- | -- |
-   | `selectItems` | -- | -- | -- |
-   | `deselectItems` | -- | -- | -- |
-   | `selectAll` | -- | -- | -- |
-   | `deselectAll` | -- | -- | -- |
+   | `open` | Opens drop down | -- | -- |
+   | `close` | Closes drop down | -- | -- |
+   | `toggle` | Toggles drop down | -- | -- |
+   | `clear` | Clear combo's selection | -- | -- |
+   | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
+   | `selectItems` |   | |`Array<any>`, clearCurrentSelection: `boolean` |
+   | `deselectItems` | -- | -- | `Array<any>` |
+   | `selectAll` | Select all items | -- | -- |
+   | `deselectAll` | Deselect all items | -- | -- |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event }|
-| `searchValueChange` | -- | -- | { oldValue: `any`, newValue: `any`, event: Event }|
+| `searchInput` | -- | -- | { oldValue: `any`, newValue: `any`, event: Event }|
+| `dropDownOpening` | -- | -- | { event: Event }|
+| `dropDownOpened` | -- | -- | { event: Event }|
+| `dropDownClosing` | -- | -- | { event: Event }|
+| `dropDownClosed` | -- | -- | { event: Event }|
 
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
