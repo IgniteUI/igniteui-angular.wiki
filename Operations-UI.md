@@ -80,7 +80,7 @@ The `igxOperationsUIComponent` facilitates functions that can be applied on a `i
 | pinnable | boolean | Determines whether or not the pin option will be shown in the operations UI |
 | summarizable | boolean | Determines whether or not the summary option will be shown in the operations UI |
 | defaultUIOperation | DefaultUIOperation | Determines what the UI option for this column will be (defaults to operaitions UI menu) |
-| operationItems | IOperationItem[] | An array containing the custom actions for this columns, defined by the developer |
+| customOperationItems | IOperationItem[] | An array containing the custom actions for this columns, defined by the developer |
 
 ## <a name='test'>6. Test plan
 
