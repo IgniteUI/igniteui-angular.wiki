@@ -214,10 +214,10 @@ Adding a combo-box:
    | `toggle` | Toggles drop down | -- | -- |
    | `clear` | Clear combo's selection | -- | -- |
    | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
-   | `selectItems` |   | |`Array<any>`, clearCurrentSelection: `boolean` |
-   | `deselectItems` | -- | -- | `Array<any>` |
-   | `selectAll` | Select all items | -- | -- |
-   | `deselectAll` | Deselect all items | -- | -- |
+   | `selectItems` | Select defined items  | |`Array<any>`, clearCurrentSelection: `boolean` |
+   | `deselectItems` | Deselect defined items | -- | `Array<any>` |
+   | `selectAllItems` | Select all items | -- | -- |
+   | `deselectAllItems` | Deselect all items | -- | -- |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
