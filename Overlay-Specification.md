@@ -41,7 +41,7 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * show dialog at desired position above all other page elements
 * be notified, when mouse scroll happens
 * be notified, when specific key was pressed
-* force an element to show at specific positions (Top start, Top end, Bottom start, Bottom end and so on)
+* force an element to show at specific positions (Top, Bottom, Center and so on)
 * force an element to show at specific position related to an anchor element (Top, Bottom, Left, Right and so on)
 * force the overlay to be or not in modal state
 * set some background color to the overlay
@@ -52,7 +52,7 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 
 3.2. Developer Experience
 
-Developers are able to show a html element at desired position.
+Developers are able to show a Component or ElementRef at desired position.
 
 3.3. API
 ### Properties
@@ -160,7 +160,7 @@ Test with several different fixed window sizes.
     * If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
 
 **II. Scroll Strategy**
-1) **None**
+1) **NoOperation**
 * The component do not scroll with the window. The event is canceled. No scrolling happens.
 
 * The component shown in igx-overlay do not change its state. For example, an expanded DropDown stays expanded during a scrolling attempt.  
