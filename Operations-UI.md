@@ -35,6 +35,34 @@ The `igxOperationsUIComponent` facilitates functions that can be applied on a `i
 * to be able to plug custom options in the operations UI menu.
 * to be able to specify what the default UI operation will be when I don't want to show the operation UI.
 
+## <a name='user-stories'>3. Functionality
+
+Operation UI is a dropdown that by default holds the following list of data operations that can be applied on the data grid per column:
+
+- Summaries 
+- Filter
+- GroupBy
+- Hiding
+- Pinning
+- Filtering is pending till Advanced Filtering is developed.
+
+If more than one feature applied on a column, the icon "more" appears in the header and it toggles menu with the corresponding list of features.
+
+The developer can disable features from displaying in the operationsUI. As they can add custom menuitems in it with a provided template.
+
+If there is just one feature left to be shown the operations UI the header in the icon represents the corresponding feature.
+
+ex.g.
+
+_Customer Number:_ GroupBy
+_Photo:_ None
+_Name:_ Pinning, Hiding, GroupBy, Show Summaries
+_Position:_ Pinning
+_Company:_ Filtering
+_Filtering:_ Summaries
+
+![opui](https://user-images.githubusercontent.com/23053821/41041967-27caec7e-69a9-11e8-922f-083693c74075.png)
+
 ## <a name='acceptance-criteria'>4. Acceptance criteria 
 * Have a dropdown menu, which can be displayed with a single click from a toggle inside the grid's column header.
 * Have each option in this menu do it's function.
