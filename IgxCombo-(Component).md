@@ -216,8 +216,8 @@ Adding a combo-box:
    | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
    | `selectItems` | Select defined items  | |`Array<any>`, clearCurrentSelection: `boolean` |
    | `deselectItems` | Deselect defined items | -- | `Array<any>` |
-   | `selectAllItems` | Select all items | -- | -- |
-   | `deselectAllItems` | Deselect all items | -- | -- |
+   | `selectAllItems` | Select all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` selects **all** values|
+   | `deselectAllItems` | Deselect all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` deselects **all** values |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
