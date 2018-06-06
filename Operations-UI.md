@@ -15,8 +15,7 @@ The `igxOperationsUIComponent` facilitates functions that can be applied on a `i
 
 ## <a name='overview'>2. User Interface
 
-![](https://i.imgur.com/JwmTUFY.png)
-![](https://i.imgur.com/HvN8wL0.png)
+![opui](https://user-images.githubusercontent.com/23053821/41041967-27caec7e-69a9-11e8-922f-083693c74075.png)
  
 ## <a name='user-stories'>3. User Stories 
 
@@ -55,13 +54,31 @@ If there is just one feature left to be shown the operations UI the header in th
 ex.g.
 
 _Customer Number:_ GroupBy
+
 _Photo:_ None
+
 _Name:_ Pinning, Hiding, GroupBy, Show Summaries
+
 _Position:_ Pinning
+
 _Company:_ Filtering
+
 _Filtering:_ Summaries
 
 ![opui](https://user-images.githubusercontent.com/23053821/41041967-27caec7e-69a9-11e8-922f-083693c74075.png)
+
+Functions per features:
+
+* Filtering from the OpUI toggles Advanced Filtering (not developed yet), with pre-populated selection for the column. **Requires igxGridToolbar**
+Filtering from the Header toggles standard Filtering per Column or Row Filtering (not developed yet).
+
+* Pinning from the OpUI / Header Icon pins the column. As it updates the text and icon to UnPin.
+
+* Show Summaries from the OpUI / Header Icon displays available summaries for that column. As it updates the text and icon to Hide Summaries.
+
+* GroupBy from the OpUI / Header Icon Groups By the column (order of grouping?). As it updates the text and icon to UnGroup. **Requires igxGroupbyUI**
+
+* Hiding a Column from the OpUI / Header Icon updates the Hiding UI in the toolbar. **Requires igxGridToolbar**
 
 ## <a name='acceptance-criteria'>4. Acceptance criteria 
 * Have a dropdown menu, which can be displayed with a single click from a toggle inside the grid's column header.
