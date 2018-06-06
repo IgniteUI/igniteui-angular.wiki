@@ -17,6 +17,7 @@
 | 0.2     | Plamena Miteva     | May 16, 2018 | Test Scenarios                            |
 | 0.3     | Milko Venkov       | May 22, 2018 | Update API                                |
 | 0.4     | Milko Venkov       | May 23, 2018 | Update References and API                 |
+| 0.5     | Ivaylo Ganchev     | May 29, 2018 | Add Specific Strategy Based Test Scenarios|
 
 ## <a name='overview'>1. Overview</a>
 
