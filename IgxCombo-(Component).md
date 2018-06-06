@@ -212,7 +212,6 @@ Adding a combo-box:
    | `open` | Opens drop down | -- | -- |
    | `close` | Closes drop down | -- | -- |
    | `toggle` | Toggles drop down | -- | -- |
-   | `clear` | Clear combo's selection | -- | -- |
    | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
    | `selectItems` | Select defined items  | |`Array<any>`, clearCurrentSelection: `boolean` |
    | `deselectItems` | Deselect defined items | -- | `Array<any>` |
