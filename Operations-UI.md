@@ -45,11 +45,12 @@ Operation UI is a dropdown that by default holds the following list of data oper
 - Pinning
 - Filtering is pending till Advanced Filtering is developed.
 
-If more than one feature applied on a column, the icon "more" appears in the header and it toggles menu with the corresponding list of features.
+If the user adds just one feature besides sorting (filtering, summaries, group by, moving, pinning, hiding), the column header adds a corresponding icon with predefined interaction.
+
+If more than one feature applied on a column, the more_material icon appears in the header and it toggles menu with the corresponding menulist of features.
 
 The developer can disable features from displaying in the operationsUI. As they can add custom menuitems in it with a provided template.
 
-If there is just one feature left to be shown the operations UI the header in the icon represents the corresponding feature.
 
 ex.g.
 
