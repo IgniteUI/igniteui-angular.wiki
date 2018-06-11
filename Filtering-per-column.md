@@ -22,9 +22,9 @@ Provide filtering per column and correspoding user interface.
 
 As a citizen developer, I want:
 
- - Story 1: to be able to provide filtering per colunm, so that the users can operate with the data in the grid. 
- - Story 2: …, so that I can…  
- - Story 3: …, so that I can…
+ - to be able to provide filtering per column, so that the users can operate with the data in the grid. 
+ - to be able to provide second condition to the column, so that the users can have complex filtering. 
+ - to be able to provide a way to change logic operator between conditions, so that the users can have the exact results they need.
 
 As an user, I want to:
 
