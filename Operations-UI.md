@@ -70,7 +70,7 @@ _Filtering:_ Summaries
 
 Functions per features:
 
-* Filtering from the OpUI toggles Advanced Filtering (not developed yet), with pre-populated selection for the column. **Requires igxGridToolbar**
+* Filtering from the OpUI toggles Advanced Filtering or Row Filtering(not developed yet), with pre-populated selection for the column. **Requires igxGridToolbar**
 Filtering from the Header toggles standard Filtering per Column or Row Filtering (not developed yet).
 
 * Pinning from the OpUI / Header Icon pins the column. As it updates the text and icon to UnPin.
