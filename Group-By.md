@@ -137,7 +137,19 @@ The input property `groupingExpressions` gets the current state and may be set t
 grid.groupBy(expression: ISortingExpression | Array<ISortingExpression>);
 ```
 
-Grouping can be cleared for all or a single column with the `clearGrouping` method.
+Grouping can be cleared via the `clearGrouping` API method.The method can be called with no parameter, in which case all grouping in the grid will be cleared, or the name of the field for which to clear grouping.
+
+To clear all grouping in the grid: 
+
+```typescript
+grid.clearGrouping();
+```
+
+To clear grouping from a particular column by its field name:
+
+```typescript
+grid.clearGrouping(fieldName);
+```
 
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
@@ -257,11 +269,11 @@ Keyboard controls include the following:
 
 1. `IgxGridComponent`
 
-   | Name         | Description                                  | Type          | Default value   | Valid values    |
-   |--------------|----------------------------------------------|---------------| ----------------|-----------------|
-   | groupingExpressions    | A list of expressions to group by | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
-   | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ [{ fieldName: "Name", value: "Angela Seamons" }], expanded: true }]` |
-   | groupsExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
+   | Name                   | Description                                  | Type          | Default value   | Valid values    |
+   |------------------------|----------------------------------------------|---------------| ----------------|-----------------|
+   | groupingExpressions    | A list of expressions to group by            | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
+   | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of list of the column names and value uniquely identifying a group row | `Array<IGroupByExpandState>` | `null` | `[ [{ fieldName: "Name", value: "Angela Seamons" }], expanded: true }]` |
+   | groupsExpanded         | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
 
 2. `IgxGridColumnComponent`
 
@@ -320,6 +332,11 @@ Keyboard controls include the following:
 * Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
 * Group area is rendered when groupBy API method is invoked
 * Group area is rendered when there is a groupable column
+* GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
+* GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
+* GroupBy allows reordering chips and reflect their state to the groups state accordingly
+* GroupBy should allow changing the grouping direction of the groups from the chips
+* GroupBy should render disabled non-interactable chip for column that does not allow grouping.
 
 #### Integration
 

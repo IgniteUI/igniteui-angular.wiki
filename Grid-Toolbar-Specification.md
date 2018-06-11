@@ -58,8 +58,8 @@ As an end user, I want to:
 ```html
 <igxGrid
   [showToolbar]="true"
-  [toolbarExportExcel]="true"
-  [toolbarExportCsv]="true"
+  [exportExcel]="true"
+  [exportCsv]="true"
   exportText="Export"
   exportExcelText="Export to Excel"
   exportCsvText="Export to CSV"

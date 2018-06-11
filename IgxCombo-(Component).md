@@ -18,6 +18,7 @@
 | 0.2     | Plamena Miteva   | May 10, 2018   | Test Scenarios                            |
 | 0.3     | Nikolay Alipiev  | May 11, 2018   | Features and API                          |
 | 0.4     | Nikolay Alipiev  | May 11, 2018   | Features and API after first review       |
+| 0.5     | Nikolay Alipiev  | June 6, 2018   | Features and API Update                   |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -34,7 +35,6 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * have an input that allows me to type in a value if I cannot find it in the listed options
 * to be able to easily empty the input after I have selected an item
 * to be able to easily empty the input after I have selected multiple items
-* to be able to easily remove an item from the input after I have selected multiple items without the need to open the dropdown - not expected from the igxCombo
 * have my browser quickly load lots of list items
 * be able to easily and quickly navigate through the list of items
 * be able to start typing in the input and have the suggested options filtered accordingly
@@ -61,7 +61,6 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * specify a template for the way data should be visualized inside the dropdown
 * alter the data to which the control is bound during runtime
 * filter the data of the dropdown during runtime
-* sort the data of the dropdown during runtime
 * be notified, when the value of the input has changed
 * be notified, when the dropdown of the input is shown
 * be notified, when the user fires keyboard events inside of the input's dropdown
@@ -71,20 +70,19 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 ### Automation
 * Dropdown menu popup gets displayed when 
     - dropdown button is pressed
-    - The textbox is pressed
-    - ALT + Down Arrow keys are pressed
+    - The combo itself is pressed
+    - Down Arrow key is pressed
 * When opened the dropdown popup can be closed by 
     - pressing the dropdown button
     - The textbox is pressed
-    - pressing ALT + Up Arrow keys
-    - pressing ESC key
+    - when focus is in the search input - Up Arrow key
+    - pressing ESC or Enter key
 * The dropdown can be closed without selecting anything
 * onDropdownOpened is fired on opening the dropdown list
 * onDropdownClosed is fired on closing the dropdown list
 * Pressing Home key scrolls up to the first item of the dropdown list
 * Pressing End key scrolls down to the last item of the dropdown list
 * Combo list gets filtered on every stroke while typing in the textbox
-* Pressing the Enter key after some text has been typed in the input selects the closest suggestion item from the filtered items list and appends it to the text box
 * Clearing the filter textbox restores the initial combo dropdown list 
 * onFilterChange event is triggered on every user modification of the input value
 * Dropdown list appearance can be customized by applying igComboBoxTemplate
@@ -177,12 +175,12 @@ Adding a combo-box:
 * Grouping
 * Templates - item, header, footer, group, empty, add new item, action failure
 * Cascading Combos
-* Forms support
+* Forms support - Template Driven and Reactive Forms
 
 4.4. Keyboard Interaction
-* Navigate through open drop down items - Arrow Up, Arrow Down, Page Down, Page Up, Home, End
-* Select an item - Enter (close dialog), Space ()
-* Open/Close Drop Down - Alt + Arrow Up, Alt + Arrow Down, Ecs 
+* Navigate through open drop down items - Arrow Up, Arrow Down, Home, End
+* Select an item - Space ()
+* Open/Close Drop Down - Arrow Up, Arrow Down, Ecs, Enter
 
 4.5 API
 ### Properties
@@ -200,8 +198,10 @@ Adding a combo-box:
    |  `width `          | defines combo width                            | string                      |
    |  `heigth`          | defines combo height                           | string                      |
    |  `dropDownHeight ` | defines drop down height                       | string                      |
-   |  `listItemHeight ` | defines drop down item height                  | string                      |
+   |  `dropDownWidth ` | defines drop down width                       | string                      |
+   |  `dropDownItemHeight ` | defines drop down item height                  | string                      |
    |  `placeholder `    | defines the "empty value" text                 | string                      |
+   |  `collapsed`       | gets drop down state                           | boolean                      |
 
 ### Methods
 
@@ -209,27 +209,24 @@ Adding a combo-box:
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | `open` | -- | -- | -- |
-   | `close` | -- | -- | -- |
-   | `toggle` | -- | -- | -- |
-   | `isOpen` | -- | -- | -- |
-   | `clear` | -- | -- | -- |
-   | `selectedItems` | -- | -- | -- |
-   | `selectItems` | -- | -- | -- |
-   | `deselectItems` | -- | -- | -- |
-   | `selectAll` | -- | -- | -- |
-   | `deselectAll` | -- | -- | -- |
+   | `open` | Opens drop down | -- | -- |
+   | `close` | Closes drop down | -- | -- |
+   | `toggle` | Toggles drop down | -- | -- |
+   | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
+   | `selectItems` | Select defined items  | |`Array<any>`, clearCurrentSelection: `boolean` |
+   | `deselectItems` | Deselect defined items | -- | `Array<any>` |
+   | `selectAllItems` | Select all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` selects **all** values|
+   | `deselectAllItems` | Deselect all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` deselects **all** values |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| `inputValueChange` | -- | -- | { oldValue: `any`, newValue: `any` }|
-| `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>` }|
-| `filterDone` | -- | -- | {  }|
-| `open` | -- | -- | {  }|
-| `close` | -- | -- | {  }|
-| `blur` | -- | -- | {  }|
-| `focus` | -- | -- | {  }|
+| `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event }|
+| `searchInput` | -- | -- | { oldValue: `any`, newValue: `any`, event: Event }|
+| `dropDownOpening` | -- | -- | { event: Event }|
+| `dropDownOpened` | -- | -- | { event: Event }|
+| `dropDownClosing` | -- | -- | { event: Event }|
+| `dropDownClosed` | -- | -- | { event: Event }|
 
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
