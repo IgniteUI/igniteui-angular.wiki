@@ -22,6 +22,7 @@
 | 0.5     | Stamen Stoychev  | May 18, 2018   | GroupBy pipe spec                         |
 | 0.6     | Deyan Kamburov   | May 29, 2018   | GroupBy toggle groups button              |
 | 0.7     | Martin Pavlov    | May 31, 2018   | Adding visual designs                     |
+| 0.8     | Stamen Stoychev  | June 11, 2018  | Final updates                             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -130,21 +131,13 @@ export interface ISortingExpression {
 }
 ```
 
-The input property `groupingExpressions` gets the current state and may be set to apply а new one. Similarly, users may call the `groupBy` method which accepts two sets of parameters with two distinct results:
+The input property `groupingExpressions` gets the current state and may be set to apply а new one. Similarly, users may call the `groupBy` method which accepts one or more expressions to add to the list:
 
 ```typescript
-grid.groupBy(fieldName, sortingDirection, ignoreCase);
+grid.groupBy(expression: ISortingExpression | Array<ISortingExpression>);
 ```
 
-That modifies an existing or adds a new grouping expression to the end of the list. Or:
-
-```typescript
-grid.groupBy(groupingExpressions);
-```
-
-Which replaces the current grouping expressions with the ones passed.
-
-***Note:*** This method can also be used to reset grouping by passing an empty array for its parameter. 
+Grouping can be cleared for all or a single column with the `clearGrouping` method.
 
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
@@ -154,28 +147,41 @@ Group by works in conjunction with sorting. Grouping expressions are essentially
 
 - When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. If the sort order is set to None then grouping is removed.
 
-Grouping is achieved through a pipe that is **always** called after the sorting one. It has the following input structure:
+Grouping is achieved through two pipes that are **always** called after the sorting one. They have the following input structure:
 
 ```typescript
-export class IgxGridGroupingPipe implements PipeTransform {
+export class IgxGridPreGroupingPipe implements PipeTransform {
     public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
                      expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
                      id: string, pipeTrigger: number): any[] {
     }
 }
+
+export class IgxGridPostGroupingPipe implements PipeTransform {
+    public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
+                     expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
+                     id: string, pipeTrigger: number): any[] {
 ```
 
-It requires both the list of expressions for grouping and the list of expansion states for groups as its output does not contain data records that are hidden because of their group being collapsed. The expand state has the following structure:
+The first executes the actual grouping routine that creates the group records and their hierarchy. The internal implementation for it is done through the `SortingStrategy` used and may be overridden by users. After the paging pipe pages the data, the second is responsible for flattening the data records and group records into a single collection that can be consumed by the grid template.
+
+This structure of the grid data pipes allows for paging to work on data records level without compromising the integrity of the produced grouping result.
+
+The expand state has the following structure:
 
 ```typescript
 export interface IGroupByExpandState {
+    expanded: boolean;
+    hierarchy: Array<IGroupByKey>;
+}
+
+export interface IGroupByKey {
     fieldName: string;
     value: any;
-    expanded: boolean;
 }
 ```
 
-The first two properties work as a composite identifier for the group row.
+It consists of a state and an identifier. The identifier is the list of groups in the grouping hierarchy that uniquely identifies it.
 
 The expressions and expansion collections, the default expansion and the sorting strategy form the `IGroupingState` interface:
 
@@ -188,7 +194,7 @@ export interface IGroupingState {
 }
 ```
 
-Grouping itself is implemented as part of the sorting strategy further enforcing their connection. Users that implement custom sorting strategies can easily modify their groupby to work in tandem.
+As already mentioned the main grouping implementation is part of the sorting strategy further enforcing their connection. Users that implement custom sorting strategies can easily modify their groupby to work in tandem.
 
 ```typescript
 export interface ISortingStrategy {
@@ -199,24 +205,28 @@ export interface ISortingStrategy {
 }
 ```
 
-The output of the grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templated through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
+The output of the final grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templated through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
 
 ```typescript
+export class GroupedRecords extends Array<any> {}
+
 export interface IGroupByRecord {
     expression: ISortingExpression;
     level: number;
-    records: any[];
+    records: GroupedRecords;
     value: any;
-}
+ }
 ```
 
-Default or initial expand or collapse state of the groups is defined by the `groupByDefaultExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
+Default or initial expand or collapse state of the groups is defined by the `groupsExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
 
-Each row current expand/collapse state is kept in `groupingExpansionState` option. 
+Each row current expand/collapse state is kept in `groupingExpansionState` option.
+
+Grouping persists through all grid operations and is reapplied through pipe triggers. The expansion states persist in the same way. Clearing expansions states is done automatically when ungrouping a field, for each grouping level under it in the grouping hierarchy or when changing the grouping order, for each level under the highest in the hierarchy that had its position changed.
 
 When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
-What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupByDefaultExpanded`.
-When clicking the button the groups are going to be collapse or expand depending on the current `groupByDefaultExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
+What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupsExpanded`.
+When clicking the button the groups are going to be collapse or expand depending on the current `groupsExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
 
 
 3.3. Globalization/Localization
@@ -231,13 +241,15 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 
 Keyboard controls include the following:
 
-- For pins in the toolbar
-   - `SPACE` toggles the sorting direction
-   - `DELETE` ungroups the column
-   - `=>` moves the column right in the grouping sequence if possible, does nothing otherwise
-   - `<=` moves the column left in the grouping sequence if possible, does nothing otherwise
-- For group rows
-   - `SPACE` toggles the expansion state of the group 
+- For group rows (focus should be on the row or the expand/collapse cell)
+   - <kbd>SPACE</kbd> - toggles the group
+
+- For group `igxChip` components in the group by area (focus should be on the chip)
+   - <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - moves the focused chip left, changing the grouping order, if possible
+   - <kbd>SHIFT</kbd> + <kbd>RIGHT</kbd> - moves the focused chip right, changing the grouping order, if possible
+   - <kbd>SPACE</kbd> - changes the sorting direction
+   - <kbd>DELETE</kbd> - ungroups the field
+   - The seperate elements of the chip are also focusable and can be interacted with using the <kbd>ENTER</kbd> key.
 
 3.6. API
 
@@ -248,9 +260,8 @@ Keyboard controls include the following:
    | Name         | Description                                  | Type          | Default value   | Valid values    |
    |--------------|----------------------------------------------|---------------| ----------------|-----------------|
    | groupingExpressions    | A list of expressions to group by | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
-   | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ { fieldName: "Name", value: "Angela Seamons", expanded: true }]` |
-   | groupByDefaultExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
-   | ~~groupByIndentation~~ | ~~Pixel width spacing for each grouping level~~ | ~~`number`~~ | ~~30~~ | |
+   | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of the column name and the group value | `Array<IGroupByExpandState>` | `null` | `[ [{ fieldName: "Name", value: "Angela Seamons" }], expanded: true }]` |
+   | groupsExpanded | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
 
 2. `IgxGridColumnComponent`
 
@@ -268,10 +279,11 @@ Keyboard controls include the following:
 
 | Name            | Description                                                                         | Return type      | Parameters                    |
 |-----------------|-------------------------------------------------------------------------------------|------------------|-------------------------------|
-| groupBy         | Adds a single field for grouping or replaces the grouping expressions with new ones | `void`           | field: `string`, direction: `SortingDirection` (`Asc`), ignoreCase: `boolean` (true) <br><hr> expressions: `Array<ISortingExpression>` |
+| groupBy         | Adds|modifies a single or multiple fields for grouping                              | `void`           | expr: `ISortingExpression | Array<ISortingExpression>` |
 | isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`        | group: `IGroupByRecord`       |
+| clearGrouping   | Removes grouping for a single or all field                                          | `void`           | name?: `string`               |
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
-| getGroup        | Gets a group record by its composite key                                            | `IGroupByRecord` | field: `string`, value: `any` |
+| *getGroup*      | *Gets a group record by its composite key*                                          | `IGroupByRecord` | field: `string`, value: `any` |
 
 ### Events
 
@@ -288,6 +300,7 @@ Keyboard controls include the following:
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes |
 |-------------|------------------|
+| The predefined `igxGrid` styles allow for up to 10 (ten) levels of grouping | |
 
 
 ## <a name='testing'>6. Test Scenarios</a>
