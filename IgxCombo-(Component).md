@@ -222,7 +222,7 @@ Adding a combo-box:
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event }|
-| `searchInput` | -- | -- | { oldValue: `any`, newValue: `any`, event: Event }|
+| `onSearchInput` | -- | -- | searchValue : `string`|
 | `dropDownOpening` | -- | -- | { event: Event }|
 | `dropDownOpened` | -- | -- | { event: Event }|
 | `dropDownClosing` | -- | -- | { event: Event }|
