@@ -202,6 +202,7 @@ Adding a combo-box:
    |  `dropDownItemHeight ` | defines drop down item height                  | string                      |
    |  `placeholder `    | defines the "empty value" text                 | string                      |
    |  `collapsed`       | gets drop down state                           | boolean                      |
+|  `disabled`          | defines whether the control is active or not                            | boolean|
 
 ### Methods
 
