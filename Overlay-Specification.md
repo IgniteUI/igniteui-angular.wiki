@@ -18,6 +18,7 @@
 | 0.3     | Milko Venkov       | May 22, 2018 | Update API                                |
 | 0.4     | Milko Venkov       | May 23, 2018 | Update References and API                 |
 | 0.5     | Ivaylo Ganchev     | May 29, 2018 | Add Strategy Based Test Scenarios         |
+| 0.6     | Milko Venkov       | Jun 12, 2018 | Update API                                |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -58,41 +59,45 @@ Developers are able to show a Component or ElementRef at desired position.
 3.3. API
 ### Properties
 
- `OverlayService`
+ `IgxOverlayService`
 
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |isModal             | Determines if the overlay should be in modal mode   | boolean                             |
    |transparancy        | Determines how transparent should be the overlay    | number                              |
 
- `PositioningStrategy`
+ `IPositionStrategy`
 
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
-   |relativePosition    | Absolute position where the component will be shown | RelativePosition                    |
-   |horizontalAlignment | Determines the horizontal alignment of the component| HorizontalAlignment                 |
-   |verticalAlignment   | Determines the vertical alignment of the component  | VerticalAlignment                   |
-
- `RelativePosition`
-
-   | Name               | Description                                         | Type                                |
-   |--------------------|-----------------------------------------------------|-------------------------------------|
-   |left                | Absolute distance in px from to the left            | number                              |
-   |top                 | Absolute distance in px from to the top             | number                              |
+   |positionSettings    | Settings to apply to this position strategy         | PositionSettings                    |
 
 ### Methods
 
-`Overlay Service`
+`IgxOverlayService`
 
-   | Name            | Description                | Parameters |
-   |-----------------|----------------------------|------------|
-   |showComponent    | Creates an instance of the provided component, attaches it to ApplicationRef, and shows it as a child element of OverlayElement                   |component, positioningStrategy?|
-   |hideComponent    | Remove the provided component, deattaches it from ApplicationRef, and destroys its Html elements                                                   |component, positioningStrategy?|
+   | Name            | Description                                                                     | Parameters |
+   |-----------------|---------------------------------------------------------------------------------|------------|
+   |show             | Attaches provided component's native element to the overlay wrapper             |component, id, positioningStrategy?, scrollStrategy?|
+   |hide             | Remove the provided native element of for the component with provided id        |id          |
+   |hideAll          | Remove the all native elements and hides the overlay                            |-           |
 
+ `IPositionStrategy`
+
+   | Name            | Description                                                                     | Parameters |
+   |-----------------|---------------------------------------------------------------------------------|------------|
+   |position         | Positions provided element                                                      |element     |
+
+ `IScrollStrategy`
+
+   | Name            | Description                                                                     | Parameters |
+   |-----------------|---------------------------------------------------------------------------------|------------|
+   |attach           | Attaches the strategy                                                           |-           |
+   |detach           | Detaches the strategy                                                           |-           |
 
 ### Events
 
-`Overlay Service`
+`IgxOverlayService`
 
    | Name        | Description                        | Cancelable | Parameters |
    |-------------|------------------------------------|------------|------------|
