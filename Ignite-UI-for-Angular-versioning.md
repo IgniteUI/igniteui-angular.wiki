@@ -29,3 +29,9 @@ Feature updates would then be versioned like this:
 What happens when Angular 6 is released? Then versioning of the first update of Ignite UI for Angular that is compatible with Angular 6 becomes `6.0.0`. 
 
 Starting with `5.2.x` we would introduce branch per Ignite UI for Angular major version, which means `5.2.x`, `5.3.x`, `6.0.x`, etc.
+
+# Maintenance and Support
+
+Ignite UI for Angular repo is structures in such a way that development is performed in the latest dev branch (master) and maintenance applies to the latest stable version. What this means is that if the current official release version is `6.0.0`, then maintenance is applied to the `6.0.x` branch, while new feature development is applied in master, which will eventually branch off to become `6.1.x`. The only exception would be if there's a critical issue in a branch out of maintenance, which has been resolved in a currently maintained branch. In this case, if there's significant usage of the version out of maintenance, the issue would be resolved there as well, and released with a patch version.
+
+Support is applicable to two versions back - latest stable, and the previous major version. If the current LTS is `6.0.0`, then support is also applicable to `5.3.x`. 
