@@ -111,15 +111,17 @@ The filter is applied instantly. The entire filter can be reset or the dropdown 
   - date column;
 * Two conditions can be applied to two columns at once
 * Clicking And or Or button shows second select and input for adding second condition
-* Adding two conditions to a single column through API correctly updates the filter dialog
-* Clearing filter through API clears UI too
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
 * Clicking Reset button clears all conditions for column
-* After edit/remove first or second condition the grid is updated
 * Unselecting And/Or:
   - hides second condition UI
   - removes the second filter expression
   - preserve the values in the second condition UI
+
+### Manual
+* Adding two conditions to a single column through API correctly updates the filter dialog
+* Clearing filter through API clears UI too
+* After edit/remove first or second condition the grid is updated
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
