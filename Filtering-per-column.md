@@ -121,7 +121,6 @@ The filter is applied instantly. The entire filter can be reset or the dropdown 
 ### Manual
 * Adding two conditions to a single column through API correctly updates the filter dialog
 * Clearing filter through API clears UI too
-* After edit/remove first or second condition the grid is updated
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
