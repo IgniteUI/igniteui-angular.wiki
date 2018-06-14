@@ -178,10 +178,6 @@ Test with several different fixed window sizes.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
 
-3) **Fixed**
-* When scrolling, the component stays static and only the background scrolls.
-* Component persist open state ( expanded DropDown remains expanded ).
-
 **4) Absolute**
 * Scrolls everything.
 * Components persist open state.
