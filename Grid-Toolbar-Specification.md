@@ -48,7 +48,7 @@ As an end user, I want to:
 <igxGrid
   [showToolbar]="true"
   [columnHiding]="true"
-  columnHidingText="Hidden"
+  hiddenColumnsText="Hidden"
   columnHidingTitle="Column Hiding"
 >
 </igxGrid>
