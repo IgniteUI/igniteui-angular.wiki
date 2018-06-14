@@ -19,6 +19,7 @@
 | 0.4     | Milko Venkov       | May 23, 2018 | Update References and API                 |
 | 0.5     | Ivaylo Ganchev     | May 29, 2018 | Add Strategy Based Test Scenarios         |
 | 0.6     | Milko Venkov       | Jun 12, 2018 | Update API                                |
+| 0.7     | Milko Venkov       | Jun 14, 2018 | Update scroll strategies                  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -166,11 +167,13 @@ Test with several different fixed window sizes.
 
 **II. Scroll Strategy**
 1) **NoOperation**
-* The component do not scroll with the window. The event is canceled. No scrolling happens.
+* Does nothing. 
 
+2) **Block**
+* The component do not scroll with the window. The event is canceled. No scrolling happens.
 * The component shown in igx-overlay do not change its state. For example, an expanded DropDown stays expanded during a scrolling attempt.  
 
-2) **closingScrollStrategy /closeOnScroll** (Uses a tolerance and closes an expanded component upon scrolling if the tolerance is exceeded.(example: DropDown or Dialog component collapse/closes after scrolling 10px for example.)
+3) **Close** (Uses a tolerance and closes an expanded component upon scrolling if the tolerance is exceeded.(example: DropDown or Dialog component collapse/closes after scrolling 10px for example.)
 * Till tolerance scrolling happens.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
@@ -180,7 +183,6 @@ Test with several different fixed window sizes.
 * Component persist open state ( expanded DropDown remains expanded ).
 
 **4) Absolute**
-
 * Scrolls everything.
 * Components persist open state.
  
