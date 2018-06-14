@@ -64,7 +64,6 @@ Developers are able to show a Component or ElementRef at desired position.
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |isModal             | Determines if the overlay should be in modal mode   | boolean                             |
-   |transparancy        | Determines how transparent should be the overlay    | number                              |
 
  `IPositionStrategy`
 
