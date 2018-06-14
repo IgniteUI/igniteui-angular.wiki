@@ -16,7 +16,6 @@
 * [Excel Exporter Service](/IgniteUI/igniteui-angular/wiki/IgxExcelExporterService-Specification)
 * [Multi-column headers](/IgniteUI/igniteui-angular/wiki/Grid-multi-column-headers)
 * [CSV Exporter Service](https://github.com/IgniteUI/igniteui-angular/wiki/CSV-Exporter-Service-Specification)
-* [Multi Column Headers](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-column-headers-(Grid-feature))
 * [Summaries](https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification)
 * [Column Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning)
 * [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
