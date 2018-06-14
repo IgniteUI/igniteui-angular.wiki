@@ -197,13 +197,14 @@ Adding a combo-box:
    |  `groupKey`        | combo item group                               | string                      |
    |  `width `          | defines combo width                            | string                      |
    |  `heigth`          | defines combo height                           | string                      |
-   |  `dropDownHeight ` | defines drop down height                       | string                      |
-   |  `dropDownWidth ` | defines drop down width                       | string                      |
-   |  `dropDownItemHeight ` | defines drop down item height                  | string                      |
+   |  `dropDownHeight ` | defines drop down height                       | number                      |
+   |  `dropDownWidth ` | defines drop down width                       | number                      |
+   |  `dropDownItemHeight ` | defines drop down item height*                  | number                      |
    |  `placeholder `    | defines the "empty value" text                 | string                      |
+   |  `searchPlaceholder`    | defines the placeholder text for the drop down search input  | string                      |
    |  `collapsed`       | gets drop down state                           | boolean                      |
    |  `disabled`          | defines whether the control is active or not                            | boolean|
-
+* *Note:* the combo items inside of the combo drop down have a minimum height of `2 rem`
 ### Methods
 
 1. `IgxComboComponent`
@@ -240,6 +241,12 @@ The igxCombo component has role="listbox" and options inside select have role="o
 
 Following the Material Design Guidelines the following setting were omitted, to allow easy configuration of the feature:
 
+  - Drop down items inside of the combo have a minimum height of `2 rem`
+
+Due to limitations imposed by different browsers, be aware of the following:
+
+  - In Firefox and IE, the combo input displays a cursor even though input is disabled
+  - Hitting the *Backspace* key while on a disabled input in IE functions as the browser's *Back* navigation button
 ###TBD
 
 ## <a name='references'>7. References</a>
