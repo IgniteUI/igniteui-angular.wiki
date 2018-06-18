@@ -91,6 +91,7 @@ As an end user, I want to:
 | :--- | :--- | :--- | :--- |
 | `showAllColumns` | void | N/A | Shows all columns in the grid. |
 | `hideAllColumns` | void | N/A | Hides all columns in the grid. |
+| `toggleDropDown` | void | N/A | Show/Hides the dropdown that contains the built-in Column Hiding UI. |
 
 
 ### **IgxGridComponent** methods:
