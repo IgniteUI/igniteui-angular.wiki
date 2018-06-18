@@ -65,7 +65,7 @@ As an end user, I want to:
 | `disableShowAll` | boolean | Returns whether the Show All button will be disabled. |
 | `showAllText` | string | The text to be displayed inside the Show All button. |
 | `hideAllText` | string | The text to be displayed inside the Hide All button. |
-| `dropDown` | IgxDropDown | Reference to built-in dropDown (can use events through it). |
+| `dropDown` | IgxDropDownComponent | Reference to the dropDown that is used for showing/closing the built-in Column Hiding UI (The dropDown exposes events like onOpening, onOpened, OnClosing, OnClosed, which can be used for column hiding related logic). |
 
 ### **IgxGridComponent** properties:
 | Name | Type | Description |
