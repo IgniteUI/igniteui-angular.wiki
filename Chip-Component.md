@@ -162,9 +162,9 @@ Keyboard controls when the remove button is focused:
 
 #### Properties
 
-|Name|Description|Return type|Parameters|
-|----|-----------|-----------|----------|
-| selected | Gets/Sets the chip as selected/deselected when this method is called | `boolean` | - |
+|Name|Description| Type |Default value|
+|----|-----------|------|-------------|
+| selected | Gets/Sets the chip as selected/deselected when this method is called | `boolean` | false |
 
 #### Outputs
 
