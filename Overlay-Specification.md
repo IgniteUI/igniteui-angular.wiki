@@ -20,6 +20,7 @@
 | 0.5     | Ivaylo Ganchev     | May 29, 2018 | Add Strategy Based Test Scenarios         |
 | 0.6     | Milko Venkov       | Jun 12, 2018 | Update API                                |
 | 0.7     | Milko Venkov       | Jun 14, 2018 | Update scroll strategies                  |
+| 0.8     | Milko Venkov       | Jun 19, 2018 | Update API and test scenarios             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -60,17 +61,32 @@ Developers are able to show a Component or ElementRef at desired position.
 3.3. API
 ### Properties
 
- `IgxOverlayService`
-
-   | Name               | Description                                         | Type                                |
-   |--------------------|-----------------------------------------------------|-------------------------------------|
-   |isModal             | Determines if the overlay should be in modal mode   | boolean                             |
-
  `IPositionStrategy`
 
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |positionSettings    | Settings to apply to this position strategy         | PositionSettings                    |
+
+ `OverlaySettings`
+
+   | Name               | Description                                         | Type                                |
+   |--------------------|-----------------------------------------------------|-------------------------------------|
+   |positionStrategy    | Position strategy to use with this settings         | IPositionStrategy                   |
+   |scrollStrategy      | Scroll strategy to use with this settings           | IScrollStrategy                     |
+   |modal               | Set if the overlay should be in modal mode          | boolean                             |
+   |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
+
+ `PositionSettings`
+
+   | Name               | Description                                         | Type                                |
+   |--------------------|-----------------------------------------------------|-------------------------------------|
+   |target              | Attaching target for the component to show          | Point | HTMLElement                 |
+   |horizontalDirection | Direction in which the component should show        | HorizontalAlignment                 |
+   |verticalDirection   | Direction in which the component should show        | VerticalAlignment                   |
+   |horizontalStartPoint| Target's starting point                             | HorizontalAlignment                 |
+   |verticalStartPoint  | Target's starting point                             | VerticalAlignment                   |
+   |openAnimation       | Animation applied while overlay opens               | AnimationMetadata | AnimationMetadata[]|
+   |closeAnimation      | Animation applied while overlay closes              | AnimationMetadata | AnimationMetadata[]|
 
 ### Methods
 
@@ -78,9 +94,10 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |show             | Attaches provided component's native element to the overlay wrapper             |component, id, positioningStrategy?, scrollStrategy?|
+   |show             | Shows the provided component on the overlay                                     |component, id?, overlaySettings?|
    |hide             | Remove the provided native element of for the component with provided id        |id          |
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
+   |reposition       | Repositions the native element of the component with provided id                |id          |
 
  `IPositionStrategy`
 
@@ -92,8 +109,15 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
+   |initialize       | Initialize the strategy. Should be called once                                  |document, overlayService, id|
    |attach           | Attaches the strategy                                                           |-           |
    |detach           | Detaches the strategy                                                           |-           |
+
+ `static methods`
+
+   | Name                        | Description                                                         | Parameters |
+   |-----------------------------|---------------------------------------------------------------------|------------|
+   |getPointFromPositionsSettings| Calculates the point from which the overlay should start showing    |settings    |
 
 ### Events
 
@@ -101,9 +125,10 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name        | Description                        | Cancelable | Parameters |
    |-------------|------------------------------------|------------|------------|
-   |onClick      | Emitted on mouse click             | false      |            |
-   |onScroll     | Emitted on mouse scroll            | false      |            |
-   |onKeyPress   | Emitted on key press               | false      |            |
+   |onOpening    | Emitted on before overlay shows    | false      |            |
+   |onOpened     | Emitted after overlay shows        | false      |            |
+   |onClosing    | Emitted before overlay hides       | false      |            |
+   |onClosed     | Emitted after  overlay hides       | false      |            |
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 Up to now there are no known limitations.
@@ -114,56 +139,54 @@ Test with several different fixed window sizes.
 
 **I. Positioning Strategy**
 
-1) **Center** (show components in the window center).
+1) **GlobalPositioningStrategy** (show components, by default, in the window center).
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.
 
 * igx-overlay covers the whole window 100% width and height.
 
-* The shown component is inside the igx-overlay as a last child.
+* The shown component is inside the contend div, which is inside wrapper div as a last child.
 
-* The shown component is in the center of igx-overlay (visible window).
+* The shown component, by default, is in the center of igx-overlay (visible window).
 
 * When adding more than one component to show in igx-overlay:
-    * When adding a new instance of a component with the same options, it is rendered exactly on top of the previous one.
+    - When adding a new instance of a component with the same options, it is rendered exactly on top of the previous one.
+    - When adding a component near the visible window borders (left, right, up, down), it should be rendered, by default, in the center of igx-overlay (visible window) and no scrollbars should appear.
 
-* When adding a component near the visible window borders (left, right, up, down), it should be rendered in the center of igx-overlay (visible window) and no scrollbars should appear.
-
-* If the shown component is bigger than the visible window, than it should be centered and the corresponding scrollbars should appear.
+* If the shown component is bigger than the visible window, by default it should be centered and the corresponding scrollbars should appear.
 
 
-2) **ConnectedPositioningStrategy** (show components based on a specified position base point, horizontal and vertical alignment)
+2) **ConnectedPositioningStrategy** (show components based on a specified target (point or Html element), horizontal and vertical alignment, and horizontal and vertical starting diraction)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is inside the igx-overlay as a last child.
-* the shown component is positioned according to the options passed (base point / Left, Center, Right / Top, Middle, Bottom).
-* If using a ConnectedPositioningStrategy without passing options, the omitted default to (Window center point, Center, Middle).
+* The shown component is child element of the contend div, which is inside wrapper div.
+* the shown component is positioned according to the options passed (target / alignment / starting position / animations).
+* If using a ConnectedPositioningStrategy without passing options, the omitted default to (Window top left corner shown in bottom right direction).
 * When adding more than one component to show in igx-overlay:
-    * When adding a new instance of component with the same options, it is rendered exactly on top of the previous one.
-* When adding a new component it should be rendered where expected based on the options.
-* When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
-    * for Scroll Strategy None: it should be partially hidden and no scrolling possible.
-    * for Scroll Strategy closingScrollStrategy: it should be partially hidden and no scrolling possible. The component changes state to closed when reaching the threshold (example: expanded DropDown collapses).
-    * for Scroll Strategy Fixed: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded).
-    * for Scroll Strategy Absolute: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
+    - When adding a new instance of component with the same options, it is rendered exactly on top of the previous one.
+    - When adding a new component it should be rendered where expected based on the options.
+    - When adding a component near the visible window borders (left, right, up, down) it should be partially hidden and depending on the scroll strategy used:
+    * for NoOpScrollStrategy: scrolling should not be affected in any way.
+    * for CloseScrollStrategy: on a scroll the component should hide.
+    * for BlockScrollStrategy: it should be partially hidden. When scrolling, the component stays static. Component state remains the same (example: expanded DropDown remains expanded). Page behind scrolls.
+    * for AbsoluteScrollStrategy: it should be partially hidden but can scroll it into view. Component persist state. (example: expanded DropDown remains expanded).
 
 
-3) **AutoPosition** (fit the shown component into the visible window.)
+3) **AutoPositionStrategy** (fit the shown component into the visible window.)
 
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is inside the igx-overlay as a last child.
+* The shown component is inside  contend div, which is inside wrapper div.
 
 * igx-overlay displays each shown component based on the options specified if the component fits into the visible window.
 * The component repositioned and rendered correctly in the window even when the rendering options passed should result in otherwise a partially hidden component. No scrollbars should appear.
 * igx-overlay margins should be rendered correctly
 * igx-overlay displays each shown component in the browser’s visible window and tries to fit it in case of AutoPosition.
-    * When adding more than one component to show in igx-overlay:
-        * When the options used fit the component in the window - adding a new instance of the component with the same options will render it on top of the previous one. 
-
-        * When the options used will not fit the component in the window and AutoPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when AutoPosition is used to fit the component) 
+* When adding more than one component to show in igx-overlay:
+    - When the options used fit the component in the window - adding a new instance of the component with the same options will render it on top of the previous one.
+    - When the options used will not fit the component in the window and AutoPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when AutoPosition is used to fit the component) 
 * When adding a component like Menu that has a sub-menu near the visible window, upon opening the submenu, no scrollbar will appear but the submenus are rearranged in order to fit in the visible window. 
-    * If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
+* If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
 
 **II. Scroll Strategy**
 1) **NoOperation**
@@ -184,12 +207,10 @@ Test with several different fixed window sizes.
  
 **III. Interaction**
 1) **Modal**
-* When igx-overlay is set as modal, the igx-overlay applies a greyed our mask layer and interaction is allowed only for the shown component (dialog window only).  This includes mouse and keyboard interactions (Tab allows changing focus only through the component shown inside igx-overlay and it’s children. Esc key closes the dialog and Enter selects. PageUp/PageDown/Home/End keys do nothing. -->  behavior [example](https://www.w3.org/TR/2017/NOTE-wai-aria-practices-1.1-20171214/examples/dialog-modal/dialog.html).
-    * When reaching the last focusable element start from the first one again (looping).
-    * Clicking outside the component does not change its state (Dialog).
-
-* When igx-overlay is set as not a modal, the igx-overlay do not apply a greyed our mask layer and interactions via mouse and keyboard for the window are allowed. Tab allows changing focus to other components/elements on the window which are not shown via the igx-overlay (For example, set focus on existing links).
-    * clicking outside the component it collapses/closes (DropDown, DatePicker, NavBar etc.)
+* When igx-overlay is set as modal, the igx-overlay applies a greyed out mask layer and interaction is allowed only for the shown component (dialog window only). This includes mouse and keyboard interactions (Tab allows changing focus only through the component shown inside igx-overlay and it’s children. Esc key closes the dialog. PageUp/PageDown/Home/End keys do nothing. -->  behavior [example](https://www.w3.org/TR/2017/NOTE-wai-aria-practices-1.1-20171214/examples/dialog-modal/dialog.html).
+* When reaching the last focusable element start from the first one again (looping).
+* When igx-overlay is set as not a modal, the igx-overlay do not apply a greyed out mask layer and interactions via mouse and keyboard for the window are allowed. Tab allows changing focus to other components/elements on the window which are not shown via the igx-overlay (For example, set focus on existing links).
+* Clicking outside the component may or may not close the overlay depending on closeOnOutSide click settings.
 
 **IV. Keyboard interaction:**
 1) Escape - closes (DropDown, DIalog, etc.).
