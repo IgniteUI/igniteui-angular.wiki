@@ -67,11 +67,13 @@ Developers are able to show a Component or ElementRef at desired position.
 ### Properties
 
  `IPositionStrategy`
+
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |positionSettings    | Settings to apply to this position strategy         | PositionSettings                    |
 
  `OverlaySettings`
+
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |positionStrategy    | Position strategy to use with this settings         | IPositionStrategy                   |
@@ -80,6 +82,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
 
  `PositionSettings`
+
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |target              | Attaching target for the component to show          | Point | HTMLElement                 |
@@ -93,6 +96,7 @@ Developers are able to show a Component or ElementRef at desired position.
 ### Methods
 
 `IgxOverlayService`
+
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
    |show             | Shows the provided component on the overlay                                     |component, id?, overlaySettings?|
@@ -101,11 +105,13 @@ Developers are able to show a Component or ElementRef at desired position.
    |reposition       | Repositions the native element of the component with provided id                |id          |
 
  `IPositionStrategy`
+
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
    |position         | Positions provided element                                                      |element     |
 
  `IScrollStrategy`
+
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
    |initialize       | Initialize the strategy. Should be called once                                  |document, overlayService, id|
@@ -113,6 +119,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |detach           | Detaches the strategy                                                           |-           |
 
  `static methods`
+
    | Name                        | Description                                                         | Parameters |
    |-----------------------------|---------------------------------------------------------------------|------------|
    |getPointFromPositionsSettings| Calculates the point from which the overlay should start showing    |settings    |
@@ -120,6 +127,7 @@ Developers are able to show a Component or ElementRef at desired position.
 ### Events
 
 `IgxOverlayService`
+
    | Name        | Description                        | Cancelable | Parameters |
    |-------------|------------------------------------|------------|------------|
    |onOpening    | Emitted on before overlay shows    | false      |            |
