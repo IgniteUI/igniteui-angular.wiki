@@ -134,8 +134,18 @@ When clicking on the button the `igxChip` provides an event that the user can us
 
 #### Keyboard Navigation
 
-Users can move through the chips using the arrow keys and select/deselect them with the space. Chips also gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip.
+Chips gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip. They can be focused also using the `Tab` key. Users can move through the chips using the arrow keys and select/deselect them with the space. Chips can be reordered using keyboard navigation. 
 
+Keyboard controls when the chip is focused:
+- <kbd>LEFT</kbd> - Focuses the previous chip
+- <kbd>RIGHT</kbd> - Focuses the next chip
+- <kbd>SPACE</kbd> - Toggles chip selection if it is selectable
+- <kbd>DELETE</kbd> - Fires the `onRemove` output so the chip deletion can be handled.
+- <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - Moves the focused chip one position to the left
+- <kbd>SHIFT</kbd> + <kbd>RIGHT</kbd> - Moves the focused chip one position to the right
+
+Keyboard controls when the remove button is focused:
+- <kbd>SPACE</kbd> or <kbd>ENTER</kbd> - Fires the `onRemove` output so the chip deletion can be handled.
 
 ### <a name='api'>3.3. API</a>
 
@@ -146,26 +156,25 @@ Users can move through the chips using the arrow keys and select/deselect them w
 | Name | Description | Type | Default value |
 |------|-------------|------|---------------|
 | id | ID by which each chip is distinguished | any | undefined |
-| removable | Defines if the chip should render remove button and throw remove events | boolean | false |
-| selectable | Defines if the chip can be selected on click or throught navigation | boolean | false |
-| selected | Sets/Gets selected state of the chip if selectable | boolean | false |
+| removable | Defines if the chip should render remove button and throw remove events | `boolean` | false |
+| selectable | Defines if the chip can be selected on click or throught navigation | `boolean` | false |
+| draggable| Defines if the chip can be dragged in order to change it's position | `boolean` | false |
 
-#### Methods
+#### Properties
 
 |Name|Description|Return type|Parameters|
 |----|-----------|-----------|----------|
-| select() | Marks the chip as selected when this method is called | boolean | - |
-| deselect() | Marks the chip as selected when this method is called | boolean | - |
+| selected | Gets/Sets the chip as selected/deselected when this method is called | `boolean` | - |
 
 #### Outputs
 
 | Name | Description | Cancelable | Parameters |
 |------|-------------|------------|------------|
-| onClick | Event fired when the user has clicked without moving the chip | false | owner |
-| onMoveStart | Event fired when the user starts moving the chip by dragging | false | owner |
-| onMoveEnd | Event fired when the user stops moving the chip and the chip has returned to it's initial position | false | owner |
-| onRemove | Event fired after the chip is specified that can be removed and the remove buttin is clicked | false | owner |
-| onSelect | Event fired after the chip has been selected | false | owner |
+| onClick | Event fired when the user has clicked without moving the chip | false | owner: `IgxChipComponent` |
+| onMoveStart | Event fired when the user starts moving the chip by dragging | false | owner: `IgxChipComponent` |
+| onMoveEnd | Event fired when the user stops moving the chip and the chip has returned to it's initial position | false | owner: `IgxChipComponent` |
+| onRemove | Event fired after the chip is specified that can be removed and the remove buttin is clicked | false | owner: `IgxChipComponent` |
+| onSelection | Event fired after the chip has been selected/deselected | true | owner: `IgxChipComponent`, nextStatus: `boolean`, cancel: `boolean` |
 
 ### IgxChipsAreaComponent
 
@@ -184,8 +193,8 @@ Users can move through the chips using the arrow keys and select/deselect them w
 #### Outputs
 | Name | Description | Cancelable | Parameters |
 |------|-------------|------------|------------|
-| onOrderChange | Event thrown when a chip has been moved and the order of the chips should change. Provides array of chip components that has the new order | true | chipsArray, isValid |
-| onSelectionChange | Event fired when the user has selected new chip/chips. Provided array of selected chip components | false | chipsArray |
+| onReorder| Event thrown when a chip has been moved and the order of the chips should change. Provides array of chip components that has the new order | true | chipsArray: `IgxChipComponent[]` |
+| onSelection| Event fired when the user has selected new chip/chips. Provided array of selected chip components | false | chipsArray: `IgxChipComponent[]` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
