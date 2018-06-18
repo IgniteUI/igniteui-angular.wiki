@@ -72,6 +72,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |--------------------|-----------------------------------------------------|-------------------------------------|
    |positionSettings    | Settings to apply to this position strategy         | PositionSettings                    |
 
+
  `OverlaySettings`
 
    | Name               | Description                                         | Type                                |
@@ -80,6 +81,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |scrollStrategy      | Scroll strategy to use with this settings           | IScrollStrategy                     |
    |modal               | Set if the overlay should be in modal mode          | boolean                             |
    |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
+
 
  `PositionSettings`
 
@@ -104,11 +106,13 @@ Developers are able to show a Component or ElementRef at desired position.
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
    |reposition       | Repositions the native element of the component with provided id                |id          |
 
+
  `IPositionStrategy`
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
    |position         | Positions provided element                                                      |element     |
+
 
  `IScrollStrategy`
 
@@ -118,6 +122,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |attach           | Attaches the strategy                                                           |-           |
    |detach           | Detaches the strategy                                                           |-           |
 
+
  `static methods`
 
    | Name                        | Description                                                         | Parameters |
@@ -125,6 +130,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |getPointFromPositionsSettings| Calculates the point from which the overlay should start showing    |settings    |
 
 ### Events
+
 
 `IgxOverlayService`
 
