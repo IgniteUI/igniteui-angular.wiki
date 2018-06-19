@@ -30,7 +30,7 @@ The IgxColumnHiding component can be defined on our page separately (rather than
 
 ### Declare ColumnHidingUI on your page
 ```html
-<igx-column-hiding [columns]="grid.columns" [togglable]="false"></igx-column-hiding>
+<igx-column-hiding [columns]="grid.columns"></igx-column-hiding>
 ```
 
 # <a name='user-stories'>2. User Stories</a>
@@ -60,12 +60,10 @@ As an end user, I want to:
 | `title` | string | The title to be displayed. |
 | `filterColumnsPrompt` | string | The prompt to be displayed in the filter input. |
 | `filterCriteria` | string | The value to filter the columns list by. |
-| `togglable` | boolean | Whether the Column Hiding UI should be displayed in a Toggle. (defaults to true) |
 | `disableHideAll` | boolean | 	Returns whether the Hide All button will be disabled. |
 | `disableShowAll` | boolean | Returns whether the Show All button will be disabled. |
 | `showAllText` | string | The text to be displayed inside the Show All button. |
 | `hideAllText` | string | The text to be displayed inside the Hide All button. |
-| `dropDown` | IgxDropDownComponent | Reference to the dropDown that is used for showing/closing the built-in Column Hiding UI (The dropDown exposes events like onOpening, onOpened, OnClosing, OnClosed, which can be used for column hiding related logic). |
 
 ### **IgxGridComponent** properties:
 | Name | Type | Description |
@@ -91,7 +89,6 @@ As an end user, I want to:
 | :--- | :--- | :--- | :--- |
 | `showAllColumns` | void | N/A | Shows all columns in the grid. |
 | `hideAllColumns` | void | N/A | Hides all columns in the grid. |
-| `toggleDropDown` | void | N/A | Show/Hides the dropdown that contains the built-in Column Hiding UI. |
 
 
 ### **IgxGridComponent** methods:
