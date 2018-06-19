@@ -65,7 +65,7 @@ End user:
 ### Dragging a header changes the look of the group by bar
 ![01-grouping_draggingacolumn](https://user-images.githubusercontent.com/13866657/40421473-bdec3566-5e94-11e8-80c5-47e272078964.png)
 
-### By default, all groups are minimized
+### When all groups are minimized
 ![02-grouping_allgroupsminimized](https://user-images.githubusercontent.com/13866657/40421475-be293542-5e94-11e8-8e12-b882f4b47bb2.png)
 
 ### When the groups are expanded. 
