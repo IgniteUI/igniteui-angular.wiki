@@ -46,12 +46,23 @@ The feature includes the following :
 
 Developer:
 
- - Story 1:
-
+ - Should be able to configure the columns that can be grouped and their sort direction
+ - Should be able to initially group columns
+ - Should be able to group or ungroup columns at run-time
+ - Should be able to configure the group rows initial expand/collapse state
+ - Should be able to expand/collapse group rows at run-time
 
 End user:
 
- - Story 1:
+ - Should be able to group columns in order to see similar data
+ - Should be able to ungroup columns 
+ - Should be able to collapse grouped data that I'm not interested in
+ - Should be able to expand grouped data that I'm interested in
+ - Should be able to see summary information of the grouped data
+ - Should be able to sort the grouped data
+ - Should be able to navigate through the data using Paging functionality
+ - Should be able to modify the grouped data
+ - Should be able to re-order the grouped columns
 
 ### Acceptance criteria 
 
