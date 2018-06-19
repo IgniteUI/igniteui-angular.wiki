@@ -64,6 +64,7 @@ As an end user, I want to:
 | `disableShowAll` | boolean | Returns whether the Show All button will be disabled. |
 | `showAllText` | string | The text to be displayed inside the Show All button. |
 | `hideAllText` | string | The text to be displayed inside the Hide All button. |
+| `columnsAreaMaxHeight` | string | The maximum height of the area of the Column Hiding UI that contains the columns. |
 
 ### **IgxGridComponent** properties:
 | Name | Type | Description |
