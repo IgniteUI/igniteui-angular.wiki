@@ -356,7 +356,7 @@ Keyboard controls include the following:
     * Group row expansion state is persisted when moving between different virtualization frames.
     * Group rows remain static when scrolling horizontally so that their content is always visible.
 * Filtering
-    * Filtering filters by the data records and renders their related groups.
+    * Filtering filters by the data records and renders their related groups. Group expand state is kept intact i.e. if a group row is collapsed and there are data rows that match the filter the group row will still be collapsed after the filtering.
 * Selection
     * Group rows cannot be selected, only focused, when clicked or navigated into.
     * Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
