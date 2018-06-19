@@ -72,6 +72,6 @@
 
 **[Column Moving Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)**
 
-**[Group By Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By)**
+**[Group By Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)**
 
 **[Chip Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Chip-Component)**
