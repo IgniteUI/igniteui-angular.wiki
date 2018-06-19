@@ -151,6 +151,13 @@ To clear grouping from a particular column by its field name:
 grid.clearGrouping(fieldName);
 ```
 
+Group rows can be toggled all at once recursively via the grid's `toggleAllGroupRows` API method.
+
+
+```typescript
+grid.toggleAllGroupRows();
+```
+
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
 - The grouping expression collection contains all grouping expression in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The sorting expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
@@ -337,6 +344,7 @@ Keyboard controls include the following:
 * GroupBy allows reordering chips and reflect their state to the groups state accordingly
 * GroupBy should allow changing the grouping direction of the groups from the chips
 * GroupBy should render disabled non-interactable chip for column that does not allow grouping.
+* Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API
 
 #### Integration
 
