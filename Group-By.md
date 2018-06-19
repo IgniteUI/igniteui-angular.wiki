@@ -379,7 +379,12 @@ Keyboard controls include the following:
     * Adding new records via the API should include them in the correct group.
     * Updating records via the API should move them to the correct group.
 
+### Manual
 
+#### Basic
+* Test with `displayDensity`: `compact`, `cosy`, `comfortable`.
+* Test grouping of columns using touch gestures (column can be dragged and dropped in the grouping area using touch).
+* Test expand/collapse of group rows using touch.
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
+> **Specify all referenced external sources.**
