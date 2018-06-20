@@ -292,6 +292,8 @@ Keyboard controls include the following:
    | groupingExpressions    | A list of expressions to group by            | `Array<ISortingExpression>` | `null` | `[{ fieldName: "Name", dir: SortingDirection.Asc, ignoreCase: true }]` |
    | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of list of the column names and value uniquely identifying a group row | `Array<IGroupByExpandState>` | `null` | `[ [{ fieldName: "Name", value: "Angela Seamons" }], expanded: true }]` |
    | groupsExpanded         | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
+   | groupsRowList         | A list of visible group rows | `QueryList<IgxGridGroupByRowComponent>` | `[]` |  |
+
 
 2. `IgxGridColumnComponent`
 
