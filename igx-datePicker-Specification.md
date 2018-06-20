@@ -36,3 +36,8 @@
 |:---|:---|:---|:---|
 |0.1|St.Dimitrov|23.06.2017|initial draft|
 ||St.Bozalieva|23.06.2017||
+
+## <a id="#overview">1. Overview</a>
+|GitHub|Milestone|Issue#|Name
+|:---|:---|:---|:---|
+|igniteui-angular||#390|DatePicker - new component - research|
