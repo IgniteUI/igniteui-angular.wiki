@@ -72,7 +72,7 @@ The date picker widgets supports the following use scenarios:
 
 ### <a id='as-an-end-user'>As an end user</a>
 - Story 1:  I want to be able to visually identify what day it is today – day of the week, date of the month 
-### As a developer
+### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a calendar in my application. 
 - **Story 2**: I want to be able to visually differentiate the current day today. 
 - **Story 3**: I want to be able to visually differentiate business and weekend days. 
