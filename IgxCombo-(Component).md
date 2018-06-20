@@ -85,13 +85,15 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * onOpened/onClosed event is fired after the dropdown list has been opened/closed
 * Pressing Home key scrolls up to the first item of the dropdown list
 * Pressing End key scrolls down to the last item of the dropdown list
+* Vertical scrollbar is visible only when the items does not fit inside the dropdown container
 * Dropdown list appearance can be customized by applying templates
 * When grouping is enabled, the dropdown displays correctly all group headers and their sub items
 * When no results are filtered for a group, the group header should not be visible
-* Add button is visible when typing in the search input. 
+* Add button is visible when typing in the search input.
 * Combo list gets filtered on every stroke while typing in the textbox
 * Clearing the filter textbox restores the initial combo dropdown list 
 * Typing a value that matches an already selected item should remove the add item button
+* When no results are filtered, the 'SelectAll' checkbox should not be visible 
 * Escape key should clear the search input text and close the dropdown list
 * onSearchInput event is triggered on every user modification of the input value
 * All selected items are appended to the input textbox separated by comma in the order they have been selected
@@ -105,20 +107,11 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected or deselected
 * Selected items and their checkboxes are highlighted in the dropdown list
-* Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
-* Combo can be bound to an array of primitive data
-* Combo can be bound to an array of objects
-* Combo can be bound to a remote service
-* Combo can be rendered when no data is provided
-* The data can be changed at run-time
-* Combo applies all appropriate classes on initialization
-* "igx-combo__item--selected" class will be applied to all selected items
-* "igx-combo__item--focused" class will be applied to the focused item
-* "igx-drop-down__header" class will be applied to all group headers when items are filtered
-* Vertical scrollbar is visible only when the items does not fit inside the dropdown container
-* The SPACE key is not allowed inside the filtering box
-* When no results are filtered, the 'Select All' checkbox should not be visible
-* After adding a custom value, the 'Select All' checkbox should appear checked
+* Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its second parameter
+* Combo can be bound to an array of primitive data, array of objects or remote service
+* In case combo's data source has not been bound to any data, an empty template is rendered.
+* The component's data source can be changed at run-time
+* Combo applies all appropriate classes on initialization, on item focusing, selection and filtering.
 
 ### Manual
 * Browser loads the combo dropdown list with a big number of items in a timely manner
