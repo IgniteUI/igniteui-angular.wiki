@@ -45,23 +45,18 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * show context menu at desired position above all other page elements
 * show tool tip at desired position above all other page elements
 * show dialog at desired position above all other page elements
-* be notified, when mouse scroll happens
-* be notified, when specific key was pressed
+* handle mouse scroll depending on the scroll strategy used
 * force an element to show at specific positions (Top, Bottom, Center and so on)
 * force an element to show at specific position related to an anchor element (Top, Bottom, Left, Right and so on)
 * force the overlay to be or not in modal state
-* set some background color to the overlay
 
 ## <a name='functionality'>3. Functionality</a>
 
-
 3.1. End User Experience
-
 
 3.2. Developer Experience
 
 Developers are able to show a Component or ElementRef at desired position.
-
 
 3.3. API
 ### Properties
@@ -206,7 +201,7 @@ Test with several different fixed window sizes.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
 
-**4) Absolute**
+4) **Absolute**
 * Scrolls everything.
 * Components persist open state.
  
