@@ -162,6 +162,12 @@ To clear grouping from a particular column by its field name:
 grid.clearGrouping(fieldName);
 ```
 
+To expand or collapse specific group, `groupsRecords` option can come in handy with a combination of `toggleGroup` API method.
+
+```typescript
+grid.toggleGroup(grid.groupsRecords[0]);
+```
+
 Group rows can be toggled all at once recursively via the grid's `toggleAllGroupRows` API method.
 
 
@@ -245,7 +251,9 @@ export interface IGroupByRecord {
     level: number;
     records: GroupedRecords;
     value: any;
- }
+    groups?: IGroupByRecord[];
+    groupParent: IGroupByRecord;
+}
 ```
 
 Default or initial expand or collapse state of the groups is defined by the `groupsExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
@@ -293,6 +301,7 @@ Keyboard controls include the following:
    | groupingExpansionState | A list of expansions states based on a composite grouping key consisting of list of the column names and value uniquely identifying a group row | `Array<IGroupByExpandState>` | `null` | `[ [{ fieldName: "Name", value: "Angela Seamons" }], expanded: true }]` |
    | groupsExpanded         | Controls whether created groups are rendered expanded or not | `boolean` | `true` | `true`, `false` |
    | groupsRowList         | A list of visible group rows | `QueryList<IgxGridGroupByRowComponent>` | `[]` |  |
+   | groupsRecords         | All groups in hierarchy reflecting the current groups state. | `IGroupByRecord[]` | `[]` |  |
 
 
 2. `IgxGridColumnComponent`
