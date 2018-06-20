@@ -89,8 +89,12 @@ All user stories must be satisfied.
 - Date input or selection 
 - Calendar 
     - Year/Month/Day navigation 
- - Today’s Date Highlight
- - leading/trailing month days (configurable) 
- - First day of the week configuration support 
+    - Today’s Date Highlight
+    - leading/trailing month days (configurable) 
+    - First day of the week configuration support 
+- Custom date display format 
+    -
+-
+-
 -
 -
