@@ -63,3 +63,5 @@ The date picker widgets supports the following use scenarios:
 - Date display format is customizable 
 - Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
 - Input Field integration 
+- Allow Hide/Show input label.
+- Allow customization of input label.
