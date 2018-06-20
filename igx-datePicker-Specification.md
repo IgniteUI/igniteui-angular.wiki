@@ -138,4 +138,5 @@ All user stories must be satisfied.
 - Keyboard navigation 
 - WAI-ARIA compliance 
 
-## <a id='developer-experience'>3.1 Developer Experience</a>
+### <a id='developer-experience'>3.1 Developer Experience</a>
+### <a id='end-user-experience'>3.2 End user Experience</a>
