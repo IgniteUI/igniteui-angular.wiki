@@ -93,8 +93,10 @@ All user stories must be satisfied.
     - leading/trailing month days (configurable) 
     - First day of the week configuration support 
 - Custom date display format 
-    -
--
--
--
--
+    - List of date pattern is used: 
+    - **y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
+    - **yy**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
+    - **yyyy**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
+    - **my**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
+    - **mm**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
+    - **mmm**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
