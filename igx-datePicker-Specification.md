@@ -88,7 +88,7 @@ All user stories must be satisfied.
 ## <a id='functionality'>Functionality</a>
 - Date input or selection 
 - Calendar 
- - Year/Month/Day navigation 
+    - Year/Month/Day navigation 
  - Today’s Date Highlight
  - leading/trailing month days (configurable) 
  - First day of the week configuration support 
