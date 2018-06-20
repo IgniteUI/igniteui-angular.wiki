@@ -115,6 +115,7 @@ All user stories must be satisfied.
 |Oct |October |
 |Nov |November |
 |Dec |December |
+    
     - **mmmm**: month field as long month name Sample display value: **August** for 2017-08-21 
     - **d**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
     - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
