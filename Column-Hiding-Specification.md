@@ -71,16 +71,19 @@ As an end user, I want to:
 | :--- | :--- | :--- |
 | `columnHiding` | boolean | Whether the built-in column hiding UI for the grid is enabled. |
 | `columnHidingTitle` | string | The title to be displayed of the built-in column hiding UI. |
-| `columnHidingUI` | IgxColumnHidingComponent | Reference to the built-in column hiding UI component. |
 | `hiddenColumnsCount` | number | The number of hidden columns. |
 | `hiddenColumnsText` | string | The text to be displayed inside the toggle button for the built-in column hiding UI. |
-
-
 
 ### **IgxColumnComponent** properties:
 | Name | Type | Description |
 | :--- | :--- | :--- |
 | `disableHiding` | boolean | Determines whether the column cannot be hidden through the column hiding UI. |
+
+### **IgxGridToolbarComponent** properties:
+| Name | Type | Description |
+| :--- | :--- | :--- |
+| `columnHidingUI` | IgxColumnHidingComponent | Reference to the built-in column hiding UI component. |
+| `columnHidingDropdown` | IgxDropDownComponent | Reference to the dropdown, that contains the built-in column hiding UI component. |
 
 
 ## Methods
@@ -92,7 +95,7 @@ As an end user, I want to:
 | `hideAllColumns` | void | N/A | Hides all columns in the grid. |
 
 
-### **IgxGridComponent** methods:
+### **IgxGridToolbarComponent** methods:
 | Name | Type | Parameters |Description |
 | :--- | :--- | :--- | :--- |
 | `toggleColumnHidingUI` | void | N/A | Shows/Hides the built-in column hiding UI. |
