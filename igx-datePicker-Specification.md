@@ -3,6 +3,6 @@
 ### Contents
 
 1. [Overview](#overview)
-    [Objectives]
+    [Objectives](#objectives)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
