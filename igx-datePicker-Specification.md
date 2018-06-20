@@ -35,4 +35,4 @@
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
 |0.1|St.Dimitrov|23.06.2017|initial draft|
-|:---|St.Bozalieva|23.06.2017|:---|
+||St.Bozalieva|23.06.2017||
