@@ -66,7 +66,7 @@ As an end user, I want to:
 
 #### Overview 
 
-The `IgxChipComponent` is the main class for a chip element and the `IgxChipsAreaComponent` is the main class for the chip area that handles more complex management of multiple chips like moving, selection, multiple selection and keyboard navigation.
+The `IgxChipComponent` is the main class for a chip element and the `IgxChipsAreaComponent` is the main class for the chip area that handles more complex management of multiple chips like moving, selection and keyboard navigation.
 
 The `IgxChipComponent` requires an `id` to be defined so that the different chips can be easily distinguished by the user when for example chips should change their position, are being removed or selected. This is because the chip elements and chip area actually do not modify the DOM structure. This is left to the user to do it how he fits best for his application by using the provided inputs, events and methods.
 
@@ -84,7 +84,9 @@ Example of using `igxChip` with `igxChipArea`:
 
 The `IgxChipComponent`'s main structure consists of `label`, `remove button`, `prefix`, `suffix`, `prefix connector` and `suffix connector`. All of those elements are templatable except the the remove button.
 
-The `prefix, label` and `suffix` are elements inside the actual chip area where they can be templated in any way the user would desire. Each has function defined by its name. The prefix is area in front of the label, the label is area between the prefix and suffix and the suffix is at the back after the label. The way they can be specified is by respectively using the `IgxPrefix, IgxLabel` and `IxgSuffix` directives.
+The content of the chip is taken by the content defined inside the chip template except elements that define the `prefix`, `suffix` or `connector` of the chip. The user can define any type of content they need.
+
+The `prefix` and `suffix` are also elements inside the actual chip area where they can be templated in any way the user would desire. Each has function defined by its name. The prefix is area in front of the chip content and the suffix is at the back after the content. The way they can be specified is by respectively using the `IgxPrefix` and `IxgSuffix` directives.
 
 Example of using and icon for prefix, text for label and custom icon button for suffix:
 ```html
@@ -111,9 +113,9 @@ Example of using connector:
 
 #### Removing
 
-The `remove button` is part of the chip area as well, but it is not templatable but can be customized. It can be enabled through an option of the `igxChip` itself called `removable`. When enabled the remove button will be position between the `label` and the `suffix` areas.
+The `remove button` is part of the chip area. It can be enabled through an option of the `igxChip` itself called `removable`. When enabled the remove button will be position between the `label` and the `suffix` areas.
 
-When clicking on the button the `igxChip` provides an event that the user can use to use to know when the chip should be removed. The chip itself is not removed from the DOM by default when clicking on the button unless the user removes it.
+When clicking on the button the `igxChip` provides an event that the user can use to use to know when the chip should be removed. The chip itself is not removed from the DOM by default when clicking on the button unless the user removes it. Also pressing the `Delete` button when the chip is focused also fires the `onRemove` event.
 
 #### Moving/Dragging
 
@@ -121,7 +123,7 @@ When clicking on the button the `igxChip` provides an event that the user can us
 
 #### Selection
 
- Selection is disabled by default, but can be enabled with an option called `selectable`. The selecting is done by clicking on the chip itself without performing moving/dragging. An event is fired when the selection state of the `igxChip` changes.
+ Selection is disabled by default, but can be enabled with an option called `selectable`. The selecting is done by focusing the chip either by clicking of using the `Tab` button and the pressing `Space`. An event is fired when the selection state of the `igxChip` changes. If a chip is already selected it can be deselected by pressing the `Space` button again while the chip is focused.
 
 #### Keyboard Navigation
 
