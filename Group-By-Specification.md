@@ -307,13 +307,17 @@ Keyboard controls include the following:
 
 ### Methods
 
+1. `IgxGridColumnComponent`
+
 | Name            | Description                                                                         | Return type      | Parameters                    |
 |-----------------|-------------------------------------------------------------------------------------|------------------|-------------------------------|
 | groupBy         | Adds|modifies a single or multiple fields for grouping                              | `void`           | expr: `ISortingExpression | Array<ISortingExpression>` |
 | isExpandedGroup | Returns if a group is expanded or not                                               | `boolean`        | group: `IGroupByRecord`       |
 | clearGrouping   | Removes grouping for a single or all field                                          | `void`           | name?: `string`               |
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
-| *getGroup*      | *Gets a group record by its composite key*                                          | `IGroupByRecord` | field: `string`, value: `any` |
+| getGroup      | Gets a group record by its composite key                                          | `IGroupByRecord` | field: `string`, value: `any` |
+| toggleAllGroupRows      | Toggles the expansion state of a all groups recursively                 | `void` | `void` |
+
 
 ### Events
 
@@ -331,6 +335,7 @@ Keyboard controls include the following:
 | Assumptions | Limitation Notes |
 |-------------|------------------|
 | The predefined `igxGrid` styles allow for up to 10 (ten) levels of grouping | |
+| Horizontal touch scrolling works only on data rows, because the group rows are fixed in the view area | |
 
 
 ## <a name='testing'>6. Test Scenarios</a>
