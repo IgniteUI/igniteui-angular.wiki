@@ -19,6 +19,7 @@
 | 0.3     | Nikolay Alipiev  | May 11, 2018   | Features and API                          |
 | 0.4     | Nikolay Alipiev  | May 11, 2018   | Features and API after first review       |
 | 0.5     | Nikolay Alipiev  | June 6, 2018   | Features and API Update                   |
+| 0.6     | Nikolay Alipiev  | June 20, 2018  | Features and API Update                   |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -187,48 +188,49 @@ Adding a combo-box:
 
 1. `IgxComboComponent`
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   |  `data`         | combo data source                                 | any                         |
-   |  `value`        | combo value                                       | string                      |
-   |  `allowCustomValues`        | enable/disables combo custom value     | boolean                     |
-   |  `valueKey`    | combo value data source property                  | string                      |
-   |  `displayKey`    | combo text data source property                  | string                      |
-   |  `groupKey`        | combo item group                               | string                      |
-   |  `width `          | defines combo width                            | string                      |
-   |  `heigth`          | defines combo height                           | string                      |
-   |  `dropDownHeight ` | defines drop down height                       | number                      |
-   |  `dropDownWidth ` | defines drop down width                       | number                      |
-   |  `dropDownItemHeight ` | defines drop down item height*                  | number                      |
-   |  `placeholder `    | defines the "empty value" text                 | string                      |
-   |  `searchPlaceholder`    | defines the placeholder text for the drop down search input  | string                      |
-   |  `collapsed`       | gets drop down state                           | boolean                      |
-   |  `disabled`          | defines whether the control is active or not                            | boolean|
+| Name                     | Description                                       | Type                        |
+|--------------------------|---------------------------------------------------|-----------------------------|
+|  `data`                  | combo data source                                 | any                         |
+|  `value`                 | combo value                                       | string                      |
+|  `allowCustomValue`      | enable/disables combo custom value                | boolean                     |
+|  `valueKey`              | combo value data source property                  | string                      |
+|  `displayKey`            | combo dispaly data source property                | string                      |
+|  `groupKey`              | combo item group                                  | string                      |
+|  `width `                | defines combo width                               | string                      |
+|  `heigth`                | defines combo height                              | string                      |
+|  `itemsMaxHeight `       | defines drop down height                          | string                      |
+|  `itemsMaxWidth `        | defines drop down width                           | string                      |
+|  `itemHeight `           | defines drop down item height                     | string                      |
+|  `placeholder `          | defines the "empty value" text                    | string                      |
+|  `searchPlaceholder `    | defines the placeholder text for search input     | string                      |
+|  `collapsed`             | gets drop down state                              | boolean                     |
+|  `disabled`              | defines whether the control is active or not      | boolean                     |
+|  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
+
 * *Note:* the combo items inside of the combo drop down have a minimum height of `2 rem`
 ### Methods
 
-1. `IgxComboComponent`
-
-   | Name     | Description                | Return type                                       | Parameters           |
-   |----------|----------------------------|---------------------------------------------------|----------------------|
-   | `open` | Opens drop down | -- | -- |
-   | `close` | Closes drop down | -- | -- |
-   | `toggle` | Toggles drop down | -- | -- |
-   | `selectedItems` | Get current selection state | `Array<any>`- array with selected items' ID (itemData) | -- |
-   | `selectItems` | Select defined items  | |`Array<any>`, clearCurrentSelection: `boolean` |
-   | `deselectItems` | Deselect defined items | -- | `Array<any>` |
-   | `selectAllItems` | Select all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` selects **all** values|
-   | `deselectAllItems` | Deselect all (filtered) items | -- | `ignoreFilter?: boolean` - if `true` deselects **all** values |
+| Name             | Description                 | Return type          | Parameters                  |
+|----------------- |-----------------------------|----------------------|-----------------------------|
+| `open`           | Opens drop down             | `void`               | `None`                      |
+| `close`          | Closes drop down            | `void`               | `None`                      |
+| `toggle`         | Toggles drop down           | `void`               | `None`                      |
+| `selectedItems`  | Get current selection state | `Array<any>`         | `None`                      |
+| `selectItems`    | Select defined items        | `void`               | items: `Array<any>`, clearCurrentSelection: `boolean` |
+| `deselectItems`  | Deselect defined items      | `void`               | items: `Array<any>`         |
+| `selectAllItems` | Select all (filtered) items | `void`               | ignoreFilter?: `boolean` - if `true` selects **all** values |
+| `deselectAllItems` | Deselect (filtered) all items | `void`           | ignoreFilter?: `boolean` - if `true` deselects **all** values |
 
 ### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| `onSelectionChange` | -- | -- | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event }|
-| `onSearchInput` | -- | -- | searchValue : `string`|
-| `dropDownOpening` | -- | -- | { event: Event }|
-| `dropDownOpened` | -- | -- | { event: Event }|
-| `dropDownClosing` | -- | -- | { event: Event }|
-| `dropDownClosed` | -- | -- | { event: Event }|
+| Name                | Description                                                             | Cancelable   | Parameters                              |
+|------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
+| `onSelectionChange` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event } |
+| `onSearchInput`     | Emitted when an the search input's input event is triggered             | false        | { searchValue: `string` }               |
+| `onAddition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>` }|
+| `dropDownOpening`   | Emitted before the dropdown is opened                                   | false        | { event: Event }                        |
+| `dropDownOpened`    | Emitted after the dropdown is opened                                    | false        | { event: Event }                        |
+| `dropDownClosing`   | Emitted before the dropdown is closed                                   | false        | { event: Event }                        |
+| `dropDownClosed`    | Emitted after the dropdown is closed                                    | false        | { event: Event }                        |
 
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
