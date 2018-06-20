@@ -121,14 +121,14 @@ All user stories must be satisfied.
    - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
    - **ddd**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
 
-|Short weekday name |Full weekday name|
-|:---|:---|
-|Mon |Monday |
-|Tue |Tuesday |
-|Wed |Wednesday |
-|Thu |Thursday |
-|Fri |Friday |
-|Sat |Saturday |
-|Sun |Sunday |
+    - |Short weekday name |Full weekday name|
+      |:---|:---|
+      |Mon |Monday |
+      |Tue |Tuesday |
+      |Wed |Wednesday |
+      |Thu |Thursday |
+      |Fri |Friday |
+      |Sat |Saturday |
+      |Sun |Sunday |
 
     -  **dddd**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
