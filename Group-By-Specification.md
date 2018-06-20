@@ -404,6 +404,19 @@ Keyboard controls include the following:
 * Test with `displayDensity`: `compact`, `cosy`, `comfortable`.
 * Test grouping of columns using touch gestures (column can be dragged and dropped in the grouping area using touch).
 * Test expand/collapse of group rows using touch.
+* Test initially grouped columns correctly displayed inside the group area
+* Test changing sorting direction of the grouped columns using the group area on desktop and touch.
+* Test changing grouping order by dragging chips around inside the group area on desktop and touch.
+* Test group chips spanning on a new row when there are too many chips to fit in the group area on desktop and touch.
+* Test grouping by dragging a column when chips are spanned on multiple rows on desktop and touch.
+* Test changing grouping order by dragging chips around inside the group area when chips are spanned on multiple rows on desktop and touch.
+* Test keyboard navigation inside the group area.
+
+#### Integration
+
+* Column Moving
+    * Test drag and drop a column inside the group area that is not groupable should not group that column.
+    * Test drag and drop a chip from the group area over a column header should not display Column Moving drop icon and should not move columns.
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources.**
