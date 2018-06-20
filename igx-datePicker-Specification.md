@@ -42,5 +42,6 @@
 |:---|:---|:---|:---|
 |igniteui-angular||#390|DatePicker - new component - research|
 
-<a id='objectives'>Objectives</a>
-Provide an Angular native JS blocks date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
+##<a id='objectives'>Objectives</a>
+Provide an Angular native date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
+
