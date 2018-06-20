@@ -65,3 +65,5 @@ The date picker widgets supports the following use scenarios:
 - Input Field integration 
 - Allow Hide/Show input label.
 - Allow customization of input label.
+
+### As an end user
