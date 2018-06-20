@@ -48,18 +48,18 @@ Provide an Angular native date picker widget that extends the igx-calendar and l
 ## <а id='user-scenarios'>2. User Scenarios</a>
 The date picker widgets supports the following use scenarios: 
 
-- **Highlight todays’ date 
-- **Allow fast navigating to the date today 
-- **Indicate selected date and have it displayed(in text/input) 
-- **Allow expand/collapse of the datepicker calendar upon events (e.g., date pick) 
-- **Allow date setting programmatically 
-- **Allow only single date selection 
-- **Multiple months displayed 
-- **Vertical display 
-- **Calendar could displays leading and trailing days from the previous and the following month
-- **Calendar supports first day of the week customization (e.g. Sunday or Monday) 
-- **Calendar shows in header the selected day (only for single selection)  
-- **Calendar allows navigation to other months/years  
-- **Date display format is customizable 
-- **Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
-- **Input Field integration 
+- Highlight todays’ date 
+- Allow fast navigating to the date today 
+- Indicate selected date and have it displayed(in text/input) 
+- Allow expand/collapse of the datepicker calendar upon events (e.g., date pick) 
+- Allow date setting programmatically 
+- Allow only single date selection 
+- Multiple months displayed 
+- Vertical display 
+- Calendar could displays leading and trailing days from the previous and the following month
+- Calendar supports first day of the week customization (e.g. Sunday or Monday) 
+- Calendar shows in header the selected day (only for single selection)  
+- Calendar allows navigation to other months/years  
+- Date display format is customizable 
+- Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
+- Input Field integration 
