@@ -67,3 +67,14 @@ The date picker widgets supports the following use scenarios:
 - Allow customization of input label.
 
 ### As an end user
+- Story 1:  I want to be able to visually identify what day it is today – day of the week, date of the month 
+### As a developer
+- Story 1: I want to be able to implement a calendar in my application. 
+- Story 2: I want to be able to visually differentiate the current day today. 
+- Story 3: I want to be able to visually differentiate business and weekend days. 
+- Story 4: I want the user to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
+- Story 5: I want to implement a shortcut for the current day. 
+- Story 6: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates. 
+- Story 7: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
+- Story 8: I want the user to be able to customize the starting/first day of the week and the date format based on their local. 
+
