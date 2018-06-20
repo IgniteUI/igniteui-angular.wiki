@@ -45,7 +45,7 @@
 ## <a id='objectives'>Objectives</a>
 Provide an Angular native date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
 
-## <а id='user-scenarios'>2. User Scenarios</a>
+## <a id='user-scenarios'>2. User Scenarios</a>
 The date picker widgets supports the following use scenarios: 
 
 - Highlight todays’ date 
