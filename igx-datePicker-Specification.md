@@ -9,6 +9,10 @@
 
 2. [User Scenarios](#user-scenarios)
 
+    [As an end user](#as-an-end-user)
+    
+    [As a developer](#as-a-developer)
+
     [Acceptance criteria](#acceptance-criteria)
 
 3. [Functionality](#functionality)
@@ -66,7 +70,7 @@ The date picker widgets supports the following use scenarios:
 - Allow Hide/Show input label.
 - Allow customization of input label.
 
-### As an end user
+### <a id='as-an-end-user'>As an end user</a>
 - Story 1:  I want to be able to visually identify what day it is today – day of the week, date of the month 
 ### As a developer
 - **Story 1**: I want to be able to implement a calendar in my application. 
