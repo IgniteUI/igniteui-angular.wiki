@@ -20,6 +20,7 @@
 | 0.4     | Nikolay Alipiev  | May 11, 2018   | Features and API after first review       |
 | 0.5     | Nikolay Alipiev  | June 6, 2018   | Features and API Update                   |
 | 0.6     | Nikolay Alipiev  | June 20, 2018  | Features and API Update                   |
+| 0.7     | Plamena Miteva   | June 20, 2018  | Test Scenarios Update                     |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -69,70 +70,54 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 ## <a name='test-scenarios'>3. Test Scenarios</a>
 
 ### Automation
+* Combo's input text box is read-only and user is not able to type in
 * Dropdown menu popup gets displayed when 
     - dropdown button is pressed
-    - The combo itself is pressed
-    - Down Arrow key is pressed
+    - down arrow key is pressed
+    - down arrow + ALT keys are pressed
 * When opened the dropdown popup can be closed by 
     - pressing the dropdown button
-    - The textbox is pressed
-    - when focus is in the search input - Up Arrow key
-    - pressing ESC or Enter key
+    - pressing up arrow key
+    - pressing up arrow + ALT keys
 * The dropdown can be closed without selecting anything
-* onDropdownOpened is fired on opening the dropdown list
-* onDropdownClosed is fired on closing the dropdown list
+* Search input is focused when dropdown is opened
+* onOpening/onClosing event is fired on opening/closing the dropdown list
+* onOpened/onClosed event is fired after the dropdown list has been opened/closed
 * Pressing Home key scrolls up to the first item of the dropdown list
 * Pressing End key scrolls down to the last item of the dropdown list
+* Dropdown list appearance can be customized by applying templates
+* When grouping is enabled, the dropdown displays correctly all group headers and their sub items
+* When no results are filtered for a group, the group header should not be visible
+* Add button is visible when typing in the search input. 
 * Combo list gets filtered on every stroke while typing in the textbox
 * Clearing the filter textbox restores the initial combo dropdown list 
-* onFilterChange event is triggered on every user modification of the input value
-* Dropdown list appearance can be customized by applying igComboBoxTemplate
-* Combo's input text box is read-only and user is not able to type in
-* Combo displays a default value or throws an exception when the required property is set to true and input value is not provided (?)
-* When grouping is enabled, the dropdown displays correctly all groups and their items
-* When suggestions are enabled whenever the user modifies the input value, the combo automatically completes the user input with the first text match
-* When suggestions are enabled and the first text match does not begin with the current user input, the combo does not display any suggestions
-* When custom values are enabled, combo shows a 'Press enter to add' info icon on typing in the text input (?)
-* When custom values are enabled, pressing Enter key preserves the new item in the dropdown list (?)
-* Pressing clear button while typing dismisses the input text
-* Typing custom value that matches an item from the list selects it (will we allow duplicates?) 
-* In case the typed custom value matches an already selected item, the component will remove the corresponding tag(?)
-* All selected items are appended to the input textbox separated by comma
-* Deselected item is removed from the textbox
+* Typing a value that matches an already selected item should remove the add item button
+* Escape key should clear the search input text and close the dropdown list
+* onSearchInput event is triggered on every user modification of the input value
+* All selected items are appended to the input textbox separated by comma in the order they have been selected
+* Deselected item is removed from the input textbox without changing the order of the rest of the appended items
 * A dropdown list item can be selected by    
-    - navigating with the up and down keys and pressing Enter key 
+    - navigating with the up and down keys and pressing space key 
     - checking its check box
-* User can deselect an item by      
-    - navigating with the up and down keys and pressing Space key 
-    - unchecking the item's check box
+* User can deselect an item by unchecking the item's check box
 * The SelectAll option selects/deselects all dropdown list items when checked/unchecked
-* When items are grouped user is able to select only list items, not the group headdings
+* When items are grouped user is able to select only list items, not the group headers
 * When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected or deselected
 * Selected items and their checkboxes are highlighted in the dropdown list
-* Clear button should empty the input
+* Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
 * Combo can be bound to an array of primitive data
 * Combo can be bound to an array of objects
 * Combo can be bound to a remote service
-* Combo can be bound to an asynchronous pipe
-* Combo can be bound to a streaming of data
 * Combo can be rendered when no data is provided
-* The data can be changed at runtime
+* The data can be changed at run-time
 * Combo applies all appropriate classes on initialization
 * "igx-combo__item--selected" class will be applied to all selected items
-* "igx-combo__item--disabled" class will be applied to all disabled items 
 * "igx-combo__item--focused" class will be applied to the focused item
-* "igx-combo__item--hovered" class will be applied to hovered item(?)
-* "igx-combo__group-header" class will be applied to all group headings when items are filtered
-* Vertical scrollbar is not visible when the items fit inside the dropdown
-* Vertical scrollbar is visible when the items does not fit inside the dropdown 
-* Items are added to the textbox in the order they are selected
-* Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its’ second parameter
-* The dropdown can be closed without selecting anything
-* Escape key should clear the textbox input and close the dropdown list
+* "igx-drop-down__header" class will be applied to all group headers when items are filtered
+* Vertical scrollbar is visible only when the items does not fit inside the dropdown container
 * The SPACE key is not allowed inside the filtering box
 * When no results are filtered, the 'Select All' checkbox should not be visible
-* When no results are filtered for a group, the group header should not be visible
 * After adding a custom value, the 'Select All' checkbox should appear checked
 
 ### Manual
