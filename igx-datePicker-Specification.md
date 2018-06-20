@@ -1,6 +1,7 @@
 # ￼igx-datePicker Specification
 
 ### Contents
+[Revision History](#revision-history)
 
 1. [Overview](#overview)
 
@@ -30,3 +31,8 @@
 
 6. [References](#references)
     
+## <a name='#revision-history'>Revision History</a>
+|Version|User|Date|Notes
+|:---|:---|:---|:---|
+|0.1|St.Dimitrov|23.06.2017|initial draft|
+|:---|St.Bozalieva|23.06.2017|:---|
