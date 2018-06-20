@@ -75,10 +75,10 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
     - dropdown button is pressed
     - down arrow key is pressed
     - down arrow + ALT keys are pressed
-* When opened the dropdown popup can be closed by 
-    - pressing the dropdown button
-    - pressing up arrow key
-    - pressing up arrow + ALT keys
+* When opened the dropdown popup can be closed by pressing
+    - the dropdown button
+    - up arrow key
+    - up arrow + ALT keys
 * The dropdown can be closed without selecting anything
 * Search input is focused when dropdown is opened
 * onOpening/onClosing event is fired on opening/closing the dropdown list
