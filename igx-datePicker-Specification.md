@@ -132,3 +132,10 @@ All user stories must be satisfied.
       |Sun |Sunday |
 
      -  **dddd**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
+
+-  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
+- Material design 
+- Keyboard navigation 
+- WAI-ARIA compliance 
+
+## <a id='developer-experience'>3.1 Developer Experience</a>
