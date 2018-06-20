@@ -84,3 +84,13 @@ The date picker widgets supports the following use scenarios:
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
+
+## <a id='functionality'>Functionality</a>
+- Date input or selection 
+- Calendar 
+ - Year/Month/Day navigation 
+ - Today’s Date Highlight
+ - leading/trailing month days (configurable) 
+ - First day of the week configuration support 
+-
+-
