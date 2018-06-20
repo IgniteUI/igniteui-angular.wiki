@@ -100,3 +100,34 @@ All user stories must be satisfied.
     - **my**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
     - **mm**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
     - **mmm**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
+
+|Short month name|Full month name|
+|:---|:---|
+|Jan|January|
+|Feb |February |
+|Mar |March |
+|Apr |April |
+|May |May |
+|Jun |June |
+|Jul |July |
+|Aug |August |
+|Sept |September |
+|Oct |October |
+|Nov |November |
+|Dec |December |
+    - **mmmm**: month field as long month name Sample display value: **August** for 2017-08-21 
+    - **d**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
+    - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
+    - **ddd**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
+
+|Short weekday name |Full weekday name|
+|:---|:---|
+|Mon |Monday |
+|Tue |Tuesday |
+|Wed |Wednesday |
+|Thu |Thursday |
+|Fri |Friday |
+|Sat |Saturday |
+|Sun |Sunday |
+
+    -  **dddd**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
