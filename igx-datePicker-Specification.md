@@ -20,5 +20,5 @@
     
     [3.4. API](#api)
     
-       [Options](#options-api)
+      [Options](#options-api)
     
