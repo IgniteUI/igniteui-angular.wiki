@@ -82,3 +82,5 @@ The date picker widgets supports the following use scenarios:
 - **Story 7**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
 - **Story 8**: I want the user to be able to customize the starting/first day of the week and the date format based on their local. 
 
+### <a id='acceptance-criteria'>Acceptance criteria</a>
+All user stories must be satisfied.
