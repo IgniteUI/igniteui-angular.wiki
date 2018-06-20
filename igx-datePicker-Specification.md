@@ -116,10 +116,10 @@ All user stories must be satisfied.
 |Nov |November |
 |Dec |December |
     
-    - **mmmm**: month field as long month name Sample display value: **August** for 2017-08-21 
-    - **d**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
-    - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
-    - **ddd**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
+   - **mmmm**: month field as long month name Sample display value: **August** for 2017-08-21 
+   - **d**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
+   - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
+   - **ddd**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
 
 |Short weekday name |Full weekday name|
 |:---|:---|
