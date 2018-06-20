@@ -36,7 +36,7 @@ As a developer, I want to:
 
 As an end user, I want to:
 
- - Story 1: Have a visual area (chip area) containing different easily distinquished elements (chips) that contain some sort of information.
+ - Story 1: Have a visual area (chip area) containing different easily distinguished elements (chips) that contain some sort of information.
  - Story 2: Be able to easily move around chips around on desktop by dragging using mouse.
  - Story 3: The chips to be touch friendly and be able to easily move them using touch interactions.
  - Story 4: Have a clear indication when a chip can be removed and how that can be done.
@@ -66,7 +66,7 @@ As an end user, I want to:
 
 #### Overview 
 
-The `IgxChipComponent` is the main class for a chip elemenent and the `IgxChipsAreaComponent` is the main class for the chip area that handles more complex management of multiple chips like moving, selection, multiple selection and keyboard navigation.
+The `IgxChipComponent` is the main class for a chip element and the `IgxChipsAreaComponent` is the main class for the chip area that handles more complex management of multiple chips like moving, selection, multiple selection and keyboard navigation.
 
 The `IgxChipComponent` requires an `id` to be defined so that the different chips can be easily distinguished by the user when for example chips should change their position, are being removed or selected. This is because the chip elements and chip area actually do not modify the DOM structure. This is left to the user to do it how he fits best for his application by using the provided inputs, events and methods.
 
@@ -84,7 +84,7 @@ Example of using `igxChip` with `igxChipArea`:
 
 The `IgxChipComponent`'s main structure consists of `label`, `remove button`, `prefix`, `suffix`, `prefix connector` and `suffix connector`. All of those elements are templatable except the the remove button.
 
-The `prefix, label` and `suffix` are elements inside the actual chip area where they can be templated in any way the user would desire. Each has function defined by its name. The prefix is area infront of the label, the label is area between the prefix and suffix and the suffix is at the back after the label. The way they can be specified is by respectively using the `IgxPrefix, IgxLabel` and `IxgSuffix` directives.
+The `prefix, label` and `suffix` are elements inside the actual chip area where they can be templated in any way the user would desire. Each has function defined by its name. The prefix is area in front of the label, the label is area between the prefix and suffix and the suffix is at the back after the label. The way they can be specified is by respectively using the `IgxPrefix, IgxLabel` and `IxgSuffix` directives.
 
 Example of using and icon for prefix, text for label and custom icon button for suffix:
 ```html
@@ -97,23 +97,14 @@ Example of using and icon for prefix, text for label and custom icon button for 
 </igx-chip>
 ```
 
-The `prefix/suffix connectors` of the `igxChip` are fully templatable and are poistioned outside the chip area. Their purpose is to provite a way to link two chips next to each other with an icon/text or anything the user woud like to use. The first chip does not have prefix connector applied and the last chip does not have suffix connector applied. They hide while dragging chips around and show again when interactions with the chips have finished. The prefix connector is defined by using the `IgxPrefixConnector` directive. The suffix connector is defined by using the `IgxSuffixConnector` directive.
+The `connectors` of the `igxChip` are fully templatable and are positioned after each the chip area. Their purpose is to provide a way to link two chips next to each other with an icon/text or anything the user would like to use. The last chip does not have connector applied. They hide while dragging chips around and show again when interactions with the chips have finished. The  connector is defined by using the `IgxConnector` directive.
 
-Example of using prefix connector:
-
-```html
-<igx-chip *ngFor="let chip of chipList" [id]="chip.id">
-    <span igxPrefixConnector> > </span>
-    <label igxLabel>{{chip.text}}</label>
-</igx-chip>
-```
-
-Example of using suffix connector:
+Example of using connector:
 
 ```html
 <igx-chip *ngFor="let chip of chipList" [id]="chip.id">
     <label igxLabel>{{chip.text}}</label>
-    <span igxSuffixConnector> -> </span>
+    <span igxConnector> -> </span>
 </igx-chip>
 ```
 
@@ -122,7 +113,7 @@ Example of using suffix connector:
 
 The `remove button` is part of the chip area as well, but it is not templatable but can be customized. It can be enabled through an option of the `igxChip` itself called `removable`. When enabled the remove button will be position between the `label` and the `suffix` areas.
 
-When clicking on the button the `igxChip` provides an event that the user can use to use to know when the chip should be removed. The chip itself is not removed from the DOM by default when clickin on the button unless the user removes it.
+When clicking on the button the `igxChip` provides an event that the user can use to use to know when the chip should be removed. The chip itself is not removed from the DOM by default when clicking on the button unless the user removes it.
 
 #### Moving/Dragging
 
@@ -130,7 +121,7 @@ When clicking on the button the `igxChip` provides an event that the user can us
 
 #### Selection
 
- Selection is disabled by default, but can be enabled with an option called `selectable`. The selecting is done by clicking on the chip itself whitout performing moving/dragging. An event is fired when the selection state of the `igxChip` changes.
+ Selection is disabled by default, but can be enabled with an option called `selectable`. The selecting is done by clicking on the chip itself without performing moving/dragging. An event is fired when the selection state of the `igxChip` changes.
 
 #### Keyboard Navigation
 
@@ -157,7 +148,7 @@ Keyboard controls when the remove button is focused:
 |------|-------------|------|---------------|
 | id | ID by which each chip is distinguished | any | undefined |
 | removable | Defines if the chip should render remove button and throw remove events | `boolean` | false |
-| selectable | Defines if the chip can be selected on click or throught navigation | `boolean` | false |
+| selectable | Defines if the chip can be selected on click or through navigation | `boolean` | false |
 | draggable| Defines if the chip can be dragged in order to change it's position | `boolean` | false |
 
 #### Properties
