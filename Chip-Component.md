@@ -244,4 +244,4 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 ### Touch
 * Test if chips can be dragged and dropped.
 * Test if chips can be deleted with `remove button`.
-* Test if chips can be selected by tapping on the chip.
+* Test if chips can be selected.
