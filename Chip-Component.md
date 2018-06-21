@@ -11,6 +11,7 @@
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
+7. [Test strategy](#test-strategy)
 
 
 ### Objectives
@@ -201,3 +202,46 @@ https://material-components.github.io/material-components-web-catalog/#/componen
 https://material.io/design/components/chips.html#input-chips
 https://docs.flutter.io/flutter/material/Chip-class.html
 
+## <a name='test-strategy'>7. Test strategy</a>
+
+### Selection
+* Test if a chip can be selected if it is focused and you press space/enter when `selectable` input is set to false.
+* Test if multiple chips can be selected.
+* Test whether chip selected state is persisted after selected chip is moved (either with drag and drop or with keyboard navigation)
+* Test if chip can be selected via setting `selected` property to true.
+* Test if selection related events are fired correctly: `onClick`, `onSelection` (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
+
+### Removing
+* Test if `remove button` is rendered in the chip when `removable` input is set to true.
+* Test if `remove button` is rendered in the chip when `removable` input is set to false or not set at all.
+* Test deleting a chip with <kbd>DELETE</kbd> key when `removable` input is set to false.
+* Test if `onRemove` event is fired correctly – when deleting using <kbd>DELETE</kbd> key, when deleting using Enter or <kbd>SPACE</kbd> key press when `remove icon` is focused
+
+### Moving/Dragging
+* Test if a chip can be dragged and dropped when `draggable` input is set to false or not set at all.
+* Test if a chip can be dragged and dropped when `draggable` input is set to true.
+* Test if all suffix connectors are not visible while dragging.
+* Test if all suffix connectors become visible after dragging and  dropping a chip.
+* Test if `onReorder` event is fired correctly (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
+
+### Templating
+* Test if chip `label` is correctly set.
+* Test if chip `prefix` is correctly set.
+* Test if chip `suffix` is correctly set.
+* Test `suffix connector` is correctly set.
+
+### Keyboard navigation
+* Test whether pressing TAB once focuses first the chip and pressing it twice focuses the delete button.
+* Keyboard controls when the **chip is focused**:
+    * Test pressing Left, Right arrows focuses previous/next chip.
+    * Test pressing space toggles chip selection (if selectable).
+    * Test pressing delete.
+    * Test pressing Shift + Left/Shift + Right moves focused chip to the left/right. Ensure that the focus is still on the initially focused chip not on the chip on its previous position.
+* Keyboard controls when the **remove button is focused**
+    * Test pressing SPACE deletes the chip.
+    * Test pressing ENTER deletes the chip.
+
+### Touch
+* Test if chips can be dragged and dropped.
+* Test if chips can be deleted with `remove button`.
+* Test if chips can be selected by tapping on the chip.
