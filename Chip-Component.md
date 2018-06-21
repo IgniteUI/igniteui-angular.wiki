@@ -204,6 +204,11 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 
 ## <a name='test-strategy'>7. Test strategy</a>
 
+### Data Binding
+* Test adding chips by adding data items
+* Test removing chips by removing data items
+* Test chip updates if data item is updated
+
 ### Selection
 * Test if a chip can be selected if it is focused and you press space/enter when `selectable` input is set to false.
 * Test if multiple chips can be selected.
@@ -212,8 +217,9 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Test if selection related events are fired correctly: `onClick`, `onSelection` (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
 
 ### Removing
-* Test if `remove button` is rendered in the chip when `removable` input is set to true.
-* Test if `remove button` is rendered in the chip when `removable` input is set to false or not set at all.
+* Test "remove button" is rendered in the chip when `removable` input is set to true.
+* Test removing a chip works when click on the "remove button".
+* Test `remove button` is not rendered in the chip when `removable` input is set to false or not set at all.
 * Test deleting a chip with <kbd>DELETE</kbd> key when `removable` input is set to false.
 * Test if `onRemove` event is fired correctly – when deleting using <kbd>DELETE</kbd> key, when deleting using Enter or <kbd>SPACE</kbd> key press when `remove icon` is focused
 
@@ -222,6 +228,7 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Test if a chip can be dragged and dropped when `draggable` input is set to true.
 * Test if all suffix connectors are not visible while dragging.
 * Test if all suffix connectors become visible after dragging and  dropping a chip.
+* Test the last (most right) chip does not have a suffix connector.
 * Test if `onReorder` event is fired correctly (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
 
 ### Templating
