@@ -177,12 +177,6 @@ Keyboard controls when the remove button is focused:
 | width | Width of the chips area | number | undefined |
 | height | Height of the chips area | number | undefined |
 
-#### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
-
 #### Outputs
 | Name | Description | Cancelable | Parameters |
 |------|-------------|------------|------------|
