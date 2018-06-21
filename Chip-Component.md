@@ -82,7 +82,7 @@ Example of using `igxChip` with `igxChipArea`:
 
 #### Templating
 
-The `IgxChipComponent`'s main structure consists of `label`, `remove button`, `prefix`, `suffix`, `prefix connector` and `suffix connector`. All of those elements are templatable except the the remove button.
+The `IgxChipComponent`'s main structure consists of chip content, `remove button`, `prefix`, `suffix` and `connector`. All of those elements are templatable except the the remove button.
 
 The content of the chip is taken by the content defined inside the chip template except elements that define the `prefix`, `suffix` or `connector` of the chip. The user can define any type of content they need.
 
@@ -188,6 +188,8 @@ Keyboard controls when the remove button is focused:
 |------|-------------|------------|------------|
 | onReorder| Event thrown when a chip has been moved and the order of the chips should change. Provides array of chip components that has the new order | true | chipsArray: `IgxChipComponent[]` |
 | onSelection| Event fired when the user has selected new chip/chips. Provided array of selected chip components | false | chipsArray: `IgxChipComponent[]` |
+| onMoveStart | Event fired when interactions that results in chips being moved is about to start | - |
+| onMoveEnd | Event fired when interactions that results in chips being moved ends | - |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
