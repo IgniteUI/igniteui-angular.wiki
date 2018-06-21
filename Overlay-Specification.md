@@ -87,8 +87,8 @@ Developers are able to show a Component or ElementRef at desired position.
    |verticalDirection   | Direction in which the component should show        | VerticalAlignment                   |
    |horizontalStartPoint| Target's starting point                             | HorizontalAlignment                 |
    |verticalStartPoint  | Target's starting point                             | VerticalAlignment                   |
-   |openAnimation       | Animation applied while overlay opens               | AnimationMetadata | AnimationMetadata[]|
-   |closeAnimation      | Animation applied while overlay closes              | AnimationMetadata | AnimationMetadata[]|
+   |openAnimation       | Animation applied while overlay opens               | AnimationReferenceMetadata          |
+   |closeAnimation      | Animation applied while overlay closes              | AnimationReferenceMetadata          |
 
 ### Methods
 
