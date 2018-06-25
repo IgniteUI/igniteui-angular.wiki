@@ -121,15 +121,23 @@ When clicking on the button the `igxChip` provides an event that the user can us
 
 #### Moving/Dragging
 
+Dragging is disabled by default. It can be enabled by the `draggable` property.
 
+Dragging can begin after clicking/touching and holding on the chip. Then the user need to move more than `5px` in any direction in order for the dragging to start. If the mouse is released before moving `5px` the chip detects it as a click.
+
+When dragging begins the chip follows the pointer where of the user until it has been released. When released somewhere outside the area of another chip, the dragged chip returns to its starting position with animation. When the dragged chip enters the area of another chip the `onReorder` event is fired for the user to handle changing the order of the chip. It provides the new order of the chips that would be expected to be. The chips can be reordered live by reordering the template inside the chip area they are defined. If the order is handled by the user and the dragged chip is released it goes to the new position with animation. Otherwise returns to its starting position.
+
+When a chip is selected and is being dragged it should retain its selection status.
 
 #### Selection
 
- Selection is disabled by default, but can be enabled with an option called `selectable`. The selecting is done by focusing the chip either by clicking of using the `Tab` button and the pressing `Space`. An event is fired when the selection state of the `igxChip` changes. If a chip is already selected it can be deselected by pressing the `Space` button again while the chip is focused.
+Selection is disabled by default, but can be enabled with an option called `selectable`.
+
+The selecting is done by clicking on the chip itself or by focusing the chip either by using the `Tab` button and then pressing `Space`. An event is fired when the selection state of the `igxChip` changes. If a chip is already selected it can be deselected by pressing the `Space` button again while the chip is focused.
 
 #### Keyboard Navigation
 
-Chips gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip. They can be focused also using the `Tab` key. Users can move through the chips using the arrow keys and select/deselect them with the space. Chips can be reordered using keyboard navigation. 
+Chips gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip. If selection is enabled when clicking on chip it will also select it. They can be focused also using the `Tab` key. Users can move through the chips using the arrow keys and select/deselect them with the space. Chips can be reordered using keyboard navigation. 
 
 Keyboard controls when the chip is focused:
 - <kbd>LEFT</kbd> - Focuses the previous chip
