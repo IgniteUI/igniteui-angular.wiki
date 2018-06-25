@@ -633,8 +633,9 @@ Define new defaults for grid width/height:
      - 15 columns in a 1600px wide viewport, with two of the columns set at 500px width, should be displayed with a horizontal scrollbar and each column will be 136px wide, except for the two that are 500px wide - this will also be virtualized.
 
 #### height 
- - 100% - if parent container = 0 then use the height of the viewport/window. 
+ - 100% - if parent is a top-level container and it's height = 0 then use the height of the viewport/window. 
  - if rowHeight * rowCount <  height then set height = null.
  - null - the grid should grow vertically according to it's content, making all the content visible and not displaying a scrollbar in its container.
+ - cannot determine - if parent is not a top level contain and it's height = 0, then height needs to be explicitly set to `null` to allow the grid to grow, or to a fixed size.
 
 
