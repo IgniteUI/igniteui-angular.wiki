@@ -33,12 +33,14 @@ Column moving provides means for reordering columns interactively via a standard
 
 * As an end user, I want a visual clue when a column can be dropped to its new location.
 
+* As an end user, I want to be able to move columns interactively on a touch device.
+
 
 ## <a name='functionality'>2. Functionality</a>
 
 ### 2.1. End User Experience 
 
-End users should be able to move/reorder columns according to their needs. Moving a column is performed via dragging the header cell. Only deferred column moving is supported, there is no immediate preview of the potential column position while dragging it to the new location. A copy of the header appears under the mouse as soon as the end user starts dragging the header. A drop indicator appears between two columns to notify the end user that the column can be dropped and therefore moved to that new location.
+End users should be able to move/reorder columns according to their needs. Moving a column is performed via dragging the header cell. Only deferred column moving is supported, there is no immediate preview of the potential column position while dragging it to the new location. A copy of the header appears under the mouse as soon as the end user starts dragging the header. A drop indicator appears between two columns to notify the end user that the column can be dropped and therefore moved to that new location. The dragged header copy (ghost image) contains additional indication of what action can be performed - reordering, pinning, scrolling, block.
 
 Canceling the drag operation is performed by either hitting the ESCAPE key, or dropping the header on a non-interactive area, i.e. outside the grid header area. 
 
@@ -47,6 +49,12 @@ End users should be able to move a column to a location that is outside the view
 **Multi-column headers** - only columns from the same level can be reordered.
 
 **Pinned columns** – pinned as well as unpinned columns can be reordered among themselves. Dragging an unpinned column and dropping it inside the pinned area will make that column pinned and vice versa, dragging a pinned column and dropping it outside the pinned area will make that column unpinned. If pinning a column causes the pinned area to exceed its maximum allowed width (80% of the total grid width), a visual clue notifies the end user that the operation is forbidden and pinning is not possible.
+
+**Hidden columns** – hidden columns can be moved only programmatically. Hidden columns preserve their place when reordering the visible columns.
+
+**Cell selection** - cell selection is preserved when reordering columns.
+
+**Cell editing** - edit mode should be exited when column moving starts, the value being entered is ignored.
 
 
 
