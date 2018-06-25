@@ -32,16 +32,6 @@ Column moving provides means for reordering columns interactively via a standard
 * As an end user, I want a visual clue that a column is being dragged in order to be moved to a new location.
 
 * As an end user, I want a visual clue when a column can be dropped to its new location.
-As an user I want to have a visual indication when :
-- I click and drag a column header, so that I would know that I can drag it to the left/right. (Moving icon, an elevation)
-- I move the column, so that I would know where it can be positioned. 
-- I drag the column header to the left/right border of the grid view (or to the extend of the scroll), so that I would know that the grid pre-scrolls at the same time.
-- I drag the column header over a pinable area, so that I would know that the column will be moved and pinned.
-- I want the mouse 
-
-As an user I want to see the mouse pointer to be next to the icon and the title of the column, so that I can see them all at the same time. 
-As an user I want to be able to drag the column header to the left or right within the grid view, not just the header area, so that I could see the title of the headers.
-
 
 
 ## <a name='functionality'>2. Functionality</a>
