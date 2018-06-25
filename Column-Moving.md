@@ -105,22 +105,26 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 
 ### Basic Feature Scenarios
 * Columns can be reordered programmatically. All column collections (pinnedColumn, unpinnedColumn, columnList) are reset 
-  accordingly. Column index property - clarify?
+  accordingly.
 * Only movable columns' headers are draggable. All other headers are valid drop targets. All other parts of the grid are 
   not valid drop targets (including row selector header: it's neither draggable nor a valid drop target).
 * Drop indicators (between headers) are shown/hidden correctly on drag enter and drag leave.
-* Columns are reordered correctly after dragging/dropping the header on the desired position that is a valid drop target. 
-  All columns collections (pinnedColumn, unpinnedColumn, columnList) are reset accordingly. Column index property?
+* Columns are reordered correctly after dragging/dropping the header on the desired position, that is a valid drop target. 
+  All columns collections (pinnedColumn, unpinnedColumn, columnList) are reset accordingly.
 * Column moving operation is canceled if dropping a header on a non-interactive area, that is not a valid drop target.
 * Hitting ESCAPE while dragging cancels the operation, columns are not reordered.
 * Actions that can be performed on a header cell are not broken after dragging/dropping a header: sorting, filtering, 
- resizing actions are still possible after moving a column. 
+ resizing actions are still possible after moving a column. Horizontal and vertical scrolling, if present, are not 
+ broken.
 * Header templates - drop indicators show/hide correctly if headers use custom templates; header actions (sorting. 
   filtering. resizing, etc.) are not broken after drag/drop.
+* Filtering dialog is closed, if opened, when column moving starts.
 * Drag/drop column outside the view port via holding the dragged header over the right or left edge of the grid:
   - holding the dragged header over the right/left edge of the grid - automatic scroll is performed, column can be dropped 
   among the new columns that were previously out view; automatic scrolling stops once the dragged header goes away from 
   the right/left edge of the grid;
+  - pinned columns: automatic scroll to the left is performed when holding the dragged header in front of the pinned 
+  columns area;
   - virtualization behaves correctly after dropping the header: column widths are preserved; thumb position and size are
   recalculated appropriately; data, header and footer cells do not get misaligned; horizontal scrolling, keyboard 
   navigation are not broken;
@@ -132,7 +136,7 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 * **Column moving and selection** - rows/cells selection is preserved after reordering columns; selection works after 
   reordering columns;
 * **Column moving and paging** - column moving affects all pages; reorder columns on different pages; paging + selection + 
-  column moving (**bug** when selecting a cell from the column that is being moved);
+  column moving;
 * **Column moving and sorting** - sorting is preserved after reordering columns; sorting works after reordering columns;
 * **Column moving and filtering** - filtering is preserved after reordering columns; filtering works after reordering 
   columns;
@@ -140,26 +144,27 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
   Enabling/disabling summaries works after reordering columns;
 * **Column moving and resizing** - column widths are preserved after reordering columns. Columns can be resized after 
   reordering which does not break the overall state of the grid (virtualization, cells alignment, etc.).
-* **Column moving and editing** - clarify what should happen if dragging a column and a cell belonging to it is being 
-  edited; editing works after reordering columns;
+* **Column moving and editing** - if the column to be moved contains a cell, that is currently being edited, then edit 
+  mode is exited and the value being entered is dismissed; editing works after reordering columns;
 * **Column moving and pinning:**
   - pinned columns can be reordered among themselves;
   - unpinned columns can be reordered among themselves;
   - unpinned column is pinned if dragging/dropping it inside pinned columns area;
   - pinned column is unpinned if dragging/dropping it inside unpinned columns area;
-  - pinning via drag/drop is forbidden if pinned area will exceed the max allowed width;
+  - pinning via drag/drop is forbidden if pinned area will exceed the max allowed width (hidden columns widths are 
+  included);
   - pinning both, programatically and interactively via drag/drop, work fine together;
 * **Column moving and multi column headers** - reordering only columns on the same level.
-* **Column moving and column hiding** -  hiding/showing columns in run-time. Column moving when having initially hidden 
-  columns.
-* **Column moving and group-by** - to be clarified upon feature completion.
+* **Column moving and column hiding** - hidden columns preserve their places when reordering column.
+* **Column moving and group-by** - column moving is still possible after grouping a column. group-by + column moving + 
+  selection;
 * **Column moving and CRUD operations** - CRUD operations are performed correctly after reordering columns.
 * **Column moving and setting gird widths** - reorder columns and verify correct state when:
   - column widths are not defined;
   - having mixed column widths - only some column widths are specified;
   - grid width is not specified;
-* **Column moving and auto generated columns** - check the ability to make columns movable when they are not defined in the 
-  markup.
+
+
 
 
 
