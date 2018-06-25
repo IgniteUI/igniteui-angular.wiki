@@ -219,6 +219,7 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Test chip updates if data item is updated
 
 ### Selection
+* Test if a chip can be selected by clicking on a chip.
 * Test if a chip can be selected if it is focused and you press space/enter when `selectable` input is set to false.
 * Test if multiple chips can be selected.
 * Test whether chip selected state is persisted after selected chip is moved (either with drag and drop or with keyboard navigation)
