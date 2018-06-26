@@ -132,7 +132,7 @@ H of an item = 32px
    | Name            | Description                                       | Type                        |
    |-----------------|---------------------------------------------------|-----------------------------|
    | isSelected      | Gets if the item is the currently selected one in the dropdown | boolean        |
-   | isDisabled      | Sets/gets if the given item is disabled           | boolean                     |
+   | disabled        | Sets/gets if the given item is disabled           | boolean                     |
    | isFocused       | Sets/gets if the given item is focused            | boolean                     |
    | isHeader        | Sets/gets if the given item is header             | boolean                     |
    | index           | Gets item index                                   | number                      |
