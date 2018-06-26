@@ -23,6 +23,7 @@
 | 0.6     | Deyan Kamburov   | May 29, 2018   | GroupBy toggle groups button              |
 | 0.7     | Martin Pavlov    | May 31, 2018   | Adding visual designs                     |
 | 0.8     | Stamen Stoychev  | June 11, 2018  | Final updates                             |
+| 1.0     | Stamen Stoychev  | June 22, 2018  | Pipe and implementation amendments        |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -124,7 +125,7 @@ Columns that are not set as `groupable` may still have grouping applied through 
 
 Both the current grouping applied and the groups expansion states are controllable through the grid's API.
 
-There is a group area rendered, when any of the columns is `groupable` or there are defined `groupingExpressions`. Also it can be rendered run-time, if the developer pushes a grouping expression.
+There is a group area rendered, when any of the columns is `groupable` or there are `groupingExpressions` defined. It can also be rendered run-time, if the developer pushes a grouping expression.
 
 The grouping expressions collection is of type `Array<ISortingExpressions>` (as grouping is the same as sorting on data level).
 
@@ -162,7 +163,13 @@ To clear grouping from a particular column by its field name:
 grid.clearGrouping(fieldName);
 ```
 
-To expand or collapse specific group, `groupsRecords` option can come in handy with a combination of `toggleGroup` API method.
+`groupsRecords` is a property that users may get a complete collection of groups created for the current data view from. It has the following signature:
+
+```typescript
+public groupsRecords: IGroupByRecord[]
+```
+
+Using the `IGroupRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggle it through the API.
 
 ```typescript
 grid.toggleGroup(grid.groupsRecords[0]);
@@ -189,7 +196,7 @@ Grouping is achieved through two pipes that are **always** called after the sort
 export class IgxGridPreGroupingPipe implements PipeTransform {
     public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
                      expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
-                     id: string, pipeTrigger: number): any[] {
+                     id: string, pipeTrigger: number): IGroupByResult {
     }
 }
 
@@ -236,10 +243,21 @@ As already mentioned the main grouping implementation is part of the sorting str
 export interface ISortingStrategy {
     sort: (data: any[], expressions: ISortingExpression[]) => any[];
     groupBy: (data: any[], expressions: ISortingExpression[],
-              expansion: IGroupByExpandState[], defaultExpanded: boolean) => any[];
+              expansion: IGroupByExpandState[], defaultExpanded: boolean) => IGroupByResult;
     compareValues: (a: any, b: any) => number;
 }
 ```
+
+***Note:*** As shown, the `groupBy` method should produce an `IGroupByResult` with the following signature:
+
+```typescript
+export interface IGroupByResult {
+    data: any[];
+    metadata: IGroupByRecord[];
+}
+```
+
+Where `data` is the same collection passed to the pipe and `metadata` holds each record's immediate `IGroupByRecord` for the same index.
 
 The output of the final grouping pipe is an array that contains both data records to be templated through the `IgxGridRowComponent` and grouping records that are templated through the `IgxGridGroupByRowComponent`. The group record is an interface that has the following structure:
 
@@ -409,7 +427,7 @@ Keyboard controls include the following:
 * Pinning
     * Pinning/Unpinning a column does not break group rows layout.
 * Updating
-    * After updating a cell via the UI record should remain in the same group until user re-applies grouping/sorting logic. After that it should be relocated in the correct group.
+    * After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
     * Deleting via the API all items from  a group should remove the group row as well.
     * Adding new records via the API should include them in the correct group.
     * Updating records via the API should move them to the correct group.
