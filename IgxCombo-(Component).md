@@ -168,6 +168,7 @@ Adding a combo-box:
 
 | Name                     | Description                                       | Type                        |
 |--------------------------|---------------------------------------------------|-----------------------------|
+|  `id`                    | combo id                                          | string                      |
 |  `data`                  | combo data source                                 | any                         |
 |  `value`                 | combo value                                       | string                      |
 |  `allowCustomValue`      | enable/disables combo custom value                | boolean                     |
@@ -186,6 +187,7 @@ Adding a combo-box:
 |  `collapsed`             | gets drop down state                              | boolean                     |
 |  `disabled`              | defines whether the control is active or not      | boolean                     |
 |  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
+|  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
 
 * *Note:* the combo items inside of the combo drop down have a minimum height of `2 rem`
 ### Methods
