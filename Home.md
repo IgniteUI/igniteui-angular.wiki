@@ -21,7 +21,7 @@
 * [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
 * [Row Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-(Grid-feature))
 * [Grid Search](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)
-* [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By)
+* [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)
 * [Column Moving](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)
 ***
 
