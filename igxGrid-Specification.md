@@ -288,11 +288,17 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 Keyboard navigation: 
 
- - **Arrow Keys** to navigate over the cells  
+ - **Arrow Key Up** to navigate one cell up (no wrapping)
 
- - **Page Up** scroll to top
+ - **Arrow Key Down** to navigate one cell down (no wrapping)
 
- - **Page Down** scroll to bottom
+ - **Arrow Key Left** to navigate one cell left (no wrapping between lines)
+
+ - **Arrow Key Right** to navigate one cell right (no wrapping between lines)
+
+ - **Page Up** scroll one page (view port) up
+
+ - **Page Down** scroll one page (view port) down
 
  - **Tab** move the selection to next cell or next row if the last cell is reached
 
