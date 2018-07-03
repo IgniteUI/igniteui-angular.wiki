@@ -12,6 +12,7 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
 7. [Test strategy](#test-strategy)
+8. [Test scenarios](#test-scenario)
 
 
 ### Objectives
@@ -262,3 +263,16 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Test if chips can be dragged and dropped.
 * Test if chips can be deleted with `remove button`.
 * Test if chips can be selected.
+
+## <a name='test-scenario'>8. Test Scenarios</a>
+### Integration scenaries
+* Drag and drop
+    * If chip is available for dragging when draggable option is set to true
+    * If chip is unavailable for dragging when draggable option is set to false
+    * When chip is dragged and dropped it's initial position stays the same
+    * If reorder works with drag and drop
+* Visualisation
+    * If prefix is be set correctly
+    * If label is be set correctly
+    * If suffix is be set correctly
+    * If suffix connector is be set correctly
