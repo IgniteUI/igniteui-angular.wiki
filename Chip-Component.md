@@ -276,3 +276,24 @@ https://docs.flutter.io/flutter/material/Chip-class.html
     * If label is be set correctly
     * If suffix is be set correctly
     * If suffix connector is be set correctly
+    * If chip style changes if compact density is added
+    * If chip style changes if cosy density is added
+* Select
+    * If chip is selectable/unselectable when selectable option is set to true/false
+    * If when chip is focused and spacebar is pressed chip changes selection state
+    * If more than one chip can be selected
+* Navigation
+    * If it can be navigated with arrows through chips
+    * If shift + arrow reorders chips
+* Data binding
+    * If when new row is added to data it is added to grid
+    * If when row is deleted from data it is removed from grid
+* Deleting
+    * If chip can be deleted with delete button when chip is focused
+    * If chip can be deleted when focus is on chip's delete button and
+      enter/spacebar/delete is pressed
+    * If chip can be deleted by clicking on chip's delete button
+### Manual scenarios
+* Basic
+    * If when tab is pressed focus is on first chip and when pressed again
+      focus goes on it's delete button
