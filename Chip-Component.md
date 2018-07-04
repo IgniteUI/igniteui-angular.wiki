@@ -267,18 +267,21 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 ## <a name='test-scenario'>8. Test Scenarios</a>
 ### Automation
 * Basic
-    * All chip items are visible when added to the chip.
+    * All chip directives are visible when added to the chip.
     * Chip connectors are with one less than the chips count and are set in the correct places.
     * Prefix is rendered before content.
     * Adding density changes the style.
     * Changing the data runtime is applied and rendered correctly in virtual grid.
-    * Keyboard navigation via arrow keys allows navigating horizontally through chips
+    * Keyboard navigation via arrow keys allows navigating horizontally through chips.
+    * If chip color can be changed.
+    * Making chip removable adds remove button to the chip.
 ### Integration scenaries
 * Drag and drop
     * If chip is available for dragging when draggable option is set to true.
     * If chip is unavailable for dragging when draggable option is set to false.
     * When chip is dragged and dropped it's initial position stays the same.
     * When chip is dragged and drop to another another chip's place reordering is working as expected.
+    * When chip is dragged connectors aren't displayed.
 * Visualisation
     * If prefix is be set correctly.
     * If label is be set correctly.
@@ -290,6 +293,10 @@ https://docs.flutter.io/flutter/material/Chip-class.html
     * If chip is selectable/unselectable when selectable option is set to true/false.
     * If when chip is focused and spacebar is pressed chip changes selection state.
     * More than one chip can be selected.
+* Data binding
+    * When new chip is added in chipList it is visualized.
+    * When chip is removed from chipList it is not visualized.
+    * When chip's data is changed in chipList it is visualized.
 * Navigation
     * If it can be navigated with arrows through chips.
     * If shift + arrow reorders chips when reordering is implemented.
@@ -302,3 +309,9 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Basic
     * If when tab is pressed focus is on first chip and when pressed again
       focus goes on it's delete button.
+    * Navigation with arrows works.
+    * Styles apply when density is changed.
+* Drag and drop
+    * If chip can be dragged anywhere on the browser document and be visible.
+    * When pressed and hold on delete button and then start moving a draggable chip it is dragged and not deleted.
+    
