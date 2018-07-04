@@ -452,8 +452,8 @@ Keyboard navigation:
 
 #### Methods
 
-|Name|Description|
-|--|--|--|
+|Name| Description|
+|--|--|
 | focused | Get/set row focus |
 | columns | Get all visible grid columns |
 | grid | Get Grid reference|
