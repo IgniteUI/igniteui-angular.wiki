@@ -20,6 +20,7 @@
 | 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios             |
 | 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                          |
 | 0.6     | Milko Venkov       | May 15, 2018   | Updating the API                          |
+| 0.7     | Milko Venkov       | July 5, 2018   | Updating specification                    |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -60,7 +61,6 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * open the dropdown within the viewport.
 * set the width of the dropdown.
 * set the height, and if it is exceeded a vertical scroll should appear.
-* have vertical scroll if the dropwdown reaches a viewport edge.
 * be able to select from different animations or disable all animation for the dropdown opening/closing, so that the interaction is meaningful.
 * default opening positions (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
 * be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
@@ -117,14 +117,14 @@ H of an item = 32px
 
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
-   | selectedItem    | Sets/Gets the selected item                       | number                              |
+   | selectedItem    | Gets the selected item                            | IgxDropDownItemComponent            |
    | items           | Gets all non-header items                         | IgxDropDownItemComponent[]          |
    | headers         | Gets all header items                             | IgxDropDownItemComponent[]          |
    | allowItemsFocus | Allows items to take focus                        | boolean                             |   
    | width           | Sets/gets the tab width of the control            | string                              |
    | height          | Sets/gets the tab height of the control           | string                              |
    | id              | Sets/gets the dropdown's id                       | string                              |
-   | element         | Get dropdown html element                         | ElementRef                          |
+   | element         | Get dropdown html element                         | HtmlElement                         |
    | collapsed       | Gets if the dropdown is collapsed                 | bool                                |
 
    `IgxDropDownItemComponent`
@@ -143,11 +143,11 @@ H of an item = 32px
 
 `IgxDropDownComponent`
 
-   | Name            | Description                | Parameters |
-   |-----------------|----------------------------|------------|
-   | toggle          | Toggles the dropdown       | none       |
-   | open            | Opens the dropdown         | none       |
-   | close           | Closes the dropdown        | none       |
+   | Name            | Description                | Parameters              |
+   |-----------------|----------------------------|-------------------------|
+   | toggle          | Toggles the dropdown       | overlaySettings?        |
+   | open            | Opens the dropdown         | overlaySettings?        |
+   | close           | Closes the dropdown        | none                    |
    | setSelectedItem | Select an item by index    | new selected item index |
  
 ### Events
@@ -178,7 +178,7 @@ The following components gets the corresponding aria attributes
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
 * Dropdown will not handle page up and page down key actions.
-* Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle.
+* Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle, or by providing `OverlaySettings` with `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
 
 # <a name='tests'>6. Test Scenarios
@@ -193,10 +193,10 @@ The following components gets the corresponding aria attributes
 * The dropdown should persist selection through scrolling
 * The Escape key should close the dropdown and should not change the selection
 * The dropdown should not change selection when setting it to non-existing item
-* Home key should focus the first enabled item
-* End key should focus the last enabled item
+* Home key should focus the first enabled and non-header item
+* End key should focus the last enabled and non-header item
 * Key navigation through disabled items should skip the disabled items
-* Width and height can be changed at rutime
+* Width and height can be changed at run-time
 * Disabled items cannot be focused 
 * Disabled items cannot be selected
 * Items do not loose focus when a disabled item is clicked
