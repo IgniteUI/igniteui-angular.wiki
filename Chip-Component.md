@@ -275,7 +275,7 @@ https://docs.flutter.io/flutter/material/Chip-class.html
     * Keyboard navigation via arrow keys allows navigating horizontally through chips.
     * If chip color can be changed.
     * Making chip removable adds remove button to the chip.
-### Integration scenaries
+#### Integration scenaries
 * Drag and drop
     * If chip is available for dragging when draggable option is set to true.
     * If chip is unavailable for dragging when draggable option is set to false.
@@ -305,7 +305,7 @@ https://docs.flutter.io/flutter/material/Chip-class.html
     * If chip can be deleted when focus is on chip's delete button and
       enter/spacebar/delete is pressed.
     * If chip can be deleted by clicking on chip's delete button.
-### Manual scenarios
+#### Manual scenarios
 * Basic
     * If when tab is pressed focus is on first chip and when pressed again
       focus goes on it's delete button.
