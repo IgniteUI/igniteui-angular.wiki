@@ -267,51 +267,49 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 ## <a name='test-scenario'>8. Test Scenarios</a>
 ### Automation
 #### Basic
+* Basic
     * All chip directives are visible when added to the chip.
     * Chip connectors are with one less than the chips count and are set in the correct places.
     * Prefix is rendered before content.
     * Adding density changes the style.
-    * Changing the data runtime is applied and rendered correctly in virtual grid.
+    * Changing the data runtime is applied and rendered correctly.
     * Keyboard navigation via arrow keys allows navigating horizontally through chips.
     * If chip color can be changed.
     * Making chip removable adds remove button to the chip.
-#### Integration scenaries
+#### Integration scenarios
 * Drag and drop
-    * If chip is available for dragging when draggable option is set to true.
-    * If chip is unavailable for dragging when draggable option is set to false.
-    * When chip is dragged and dropped it's initial position stays the same.
-    * When chip is dragged and drop to another another chip's place reordering is working as expected.
+    * If chip is available for dragging when `draggable` option is set to `true`.
+    * If chip is unavailable for dragging when `draggable` option is set to `false`.
+    * When chip is dragged and dropped outside of the chip area it's initial position stays the same.
+    * When chip is dragged and dropped to another chip's place reordering is working as expected.
     * When chip is dragged connectors aren't displayed.
-* Visualisation
-    * If prefix is be set correctly.
-    * If label is be set correctly.
-    * If suffix is be set correctly.
-    * If suffix connector is be set correctly.
+* Visualization
+    * If prefix is set correctly.
+    * If label is set correctly.
+    * If suffix is set correctly.
+    * If suffix connector is set correctly.
     * If chip style changes if compact density is added.
     * If chip style changes if cosy density is added.
 * Select
-    * If chip is selectable/unselectable when selectable option is set to true/false.
-    * If when chip is focused and spacebar is pressed chip changes selection state.
+    * If chip is selectable/unselectable when `selectable` option is set to `true`/`false`.
+    * If chip is focused and space bar is pressed chip changes selection state.
     * More than one chip can be selected.
 * Data binding
-    * When new chip is added in chipList it is visualized.
-    * When chip is removed from chipList it is not visualized.
-    * When chip's data is changed in chipList it is visualized.
+    * When new chip is added in chipList it is visualized in UI.
+    * When chip is removed from chipList it is not visualized in UI.
+    * When chip's data is changed in chipList it is visualized in UI.
 * Navigation
-    * If it can be navigated with arrows through chips.
+    * It can be navigated with arrows through chips.
     * If shift + arrow reorders chips when reordering is implemented.
 * Deleting
     * If chip can be deleted with delete button when chip is focused.
     * If chip can be deleted when focus is on chip's delete button and
-      enter/spacebar/delete is pressed.
+      enter/space bar/delete is pressed.
     * If chip can be deleted by clicking on chip's delete button.
-#### Manual scenarios
+### Manual scenarios
 * Basic
-    * If when tab is pressed focus is on first chip and when pressed again
+    * When tab is pressed focus is on first chip and when pressed again
       focus goes on it's delete button.
-    * Navigation with arrows works.
-    * Styles apply when density is changed.
+    * Styles are applied when density is changed.
 * Drag and drop
-    * If chip can be dragged anywhere on the browser document and be visible.
-    * When pressed and hold on delete button and then start moving a draggable chip it is dragged and not deleted.
-    
+    * If chip can be dragged anywhere on the browser document and be visible.  
