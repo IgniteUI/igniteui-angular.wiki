@@ -22,13 +22,13 @@
 | 0.6     | Milko Venkov       | Jun 12, 2018 | Update API                                |
 | 0.7     | Milko Venkov       | Jun 14, 2018 | Update scroll strategies                  |
 | 0.8     | Milko Venkov       | Jun 19, 2018 | Update API and test scenarios             |
-
+| 0.9     | Milko Venkov       | Jul 05, 2018 | Update the specification                  |
 
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
 
-The `igx-overlay` should be able to display and position provided html element above all other elements.
+The `igx-overlay` should be able to display and position provided Component/ElementRef above all other elements.
 
 The `igx-overlay` should be able to handle specific mouse and keyboard interactions.
 
@@ -96,7 +96,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |show             | Shows the provided component on the overlay                                     |component, id?, overlaySettings?|
+   |show             | Shows the provided component on the overlay                                     |component, overlaySettings?|
    |hide             | Remove the provided native element of for the component with provided id        |id          |
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
    |reposition       | Repositions the native element of the component with provided id                |id          |
@@ -106,7 +106,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |position         | Positions provided element                                                      |element     |
+   |position         | Positions provided element                                                      |element, size?, document?, initialCall?     |
 
 
  `IScrollStrategy`
@@ -157,9 +157,9 @@ Test with several different fixed window sizes.
 * When adding more than one component to show in igx-overlay:
     - When adding a new instance of a component with the same options, it is rendered exactly on top of the previous one.
     - When adding a component near the visible window borders (left, right, up, down), it should be rendered, by default, in the center of igx-overlay (visible window) and no scrollbars should appear.
-* If the shown component is bigger than the visible window, by default it should be centered and the corresponding scrollbars should appear.
+* If the shown component is bigger than the visible window, by default it should be centered and no scrollbars should appear.
 
-2) **ConnectedPositioningStrategy** (show components based on a specified target (point or Html element), horizontal and vertical alignment, and horizontal and vertical starting diraction)
+2) **ConnectedPositioningStrategy** (show components based on a specified target (point or Html element), horizontal and vertical alignment, and horizontal and vertical starting directions)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
 * The shown component is child element of the contend div, which is inside wrapper div.
@@ -196,7 +196,7 @@ Test with several different fixed window sizes.
 * The component do not scroll with the window. The event is canceled. No scrolling happens.
 * The component shown in igx-overlay do not change its state. For example, an expanded DropDown stays expanded during a scrolling attempt.  
 
-3) **Close** (Uses a tolerance and closes an expanded component upon scrolling if the tolerance is exceeded.(example: DropDown or Dialog component collapse/closes after scrolling 10px for example.)
+3) **Close** (Uses a tolerance and closes an expanded component upon scrolling if the tolerance is exceeded.(example: DropDown or Dialog component collapses/closes after scrolling 10px.)
 * Till tolerance scrolling happens.
 * The component shown in igx-overlay do not change its state until it exceeds the scrolling tolerance set. 
 * The component shown in igx-overlay changes its state when it exceeds the scrolling tolerance set (an expanded DropDown, Menu, DatePicker, etc. collapses).
@@ -217,18 +217,15 @@ Test with several different fixed window sizes.
 
 **IV. Keyboard interaction:**
 
-1) Escape - closes (DropDown, DIalog, etc.).
+1) Escape - closes overlay if it is in modal mode and does nothing when in no modal mode (DropDown, DIalog, etc.).
 
 **V. General:**
 
 **1) Css:**
 * All appropriate css classes should be applied on igx-overlay initialization. (“class overlay”, incl. position, width, height, etc.)
 * All css properties set should be actually applied.
-* Css leaking: From igx-overlay to the inner components (greyed out modal).
-* Css leaking: From shown components to igx-overlay.
 
 ### Manual
-
 
 ## <a name='references'>6. References</a>
 Angular Material CDK - overlay and portal categories
