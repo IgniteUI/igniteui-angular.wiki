@@ -266,7 +266,7 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 
 ## <a name='test-scenario'>8. Test Scenarios</a>
 ### Automation
-* Basic
+#### Basic
     * All chip directives are visible when added to the chip.
     * Chip connectors are with one less than the chips count and are set in the correct places.
     * Prefix is rendered before content.
