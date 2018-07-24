@@ -21,6 +21,7 @@
 | 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                          |
 | 0.6     | Milko Venkov       | May 15, 2018   | Updating the API                          |
 | 0.7     | Milko Venkov       | July 5, 2018   | Updating specification                    |
+| 0.8     | Milko Venkov       | July 24, 2018  | Add isSelected setter to igxDropDownItem  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -88,7 +89,7 @@ Developers can also subscribe to an event emitted before the item selection is c
 
 3.3. Keyboard Navigation
 
-The default way to select an item from the dropdown is by mouse click. However, selection is also possible using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
+The default way to select an item from the dropdown is by mouse click. To enable keyboard navigation IgxDropDownItemNavigationDirective should be added. If keyboard navigation is enabled, selection is also possible using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
 
 Pressing the Esc key is closing the dropdown and is not changing the selection.
 
@@ -129,15 +130,17 @@ H of an item = 32px
 
    `IgxDropDownItemComponent`
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   | isSelected      | Gets if the item is the currently selected one in the dropdown | boolean        |
-   | disabled        | Sets/gets if the given item is disabled           | boolean                     |
-   | isFocused       | Sets/gets if the given item is focused            | boolean                     |
-   | isHeader        | Sets/gets if the given item is header             | boolean                     |
-   | index           | Gets item index                                   | number                      |
-   | elementHeight   | Gets item element height                          | number                      |
-   | element         | Get item html element                             | ElementRef                  |
+   | Name            | Description                                                         | Type           |
+   |-----------------|---------------------------------------------------------------------|----------------|
+   | isSelected      | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
+   | disabled        | Sets/gets if the given item is disabled                             | boolean        |
+   | isFocused       | Sets/gets if the given item is focused                              | boolean        |
+   | isHeader        | Sets/gets if the given item is header                               | boolean        |
+   | index           | Gets item index                                                     | number         |
+   | elementHeight   | Gets item element height                                            | number         |
+   | element         | Get item html element                                               | ElementRef     |
+
+   **Note**: igx-dropdown-item API `isSelected` setter will not trigger the `onSelection` event
 
 ### Methods
 
