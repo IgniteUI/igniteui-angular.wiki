@@ -302,7 +302,7 @@ Keyboard navigation:
 
  - **Tab** move the selection to next cell or next row if the last cell is reached
 
- - **Shift + tab** move the selection to previous cell or previous row if the last cell is reached
+ - **Shift + tab** move the selection to previous cell or previous row if the first cell is reached
 
  - **Ctrl + left arrow key** move the selection to last row cell
 
