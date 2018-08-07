@@ -35,9 +35,13 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 ## User Stories
 
 ### Developer Stories
-> Story 1: As a citizen developer, I want to
-> Story 1: As a citizen developer, I want to
-> Story 1: As a citizen developer, I want to
+> Story 1: As a citizen developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
+> Story 2: As a citizen developer, I want to implement multiple date selection capability.
+> Story 3: As a citizen developer, I want to implement a range date selection capability.
+> Story 4: As a citizen developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
+> Story 5: As a citizen developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
+> Story 6: As a citizen developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled.
+> Story 7: As a citizen developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year and day with the keyboard
 
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
