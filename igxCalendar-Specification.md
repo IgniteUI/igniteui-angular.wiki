@@ -35,6 +35,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 ## User Stories
 
 ### Developer Stories
+> Story 1: As a citizen developer, I want to
+> Story 1: As a citizen developer, I want to
+> Story 1: As a citizen developer, I want to
 
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
@@ -68,7 +71,6 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 > Story 8: As an end user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
 
-#### As a developer, I want to
 
 ### Integration scenarios
 
