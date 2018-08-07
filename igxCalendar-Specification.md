@@ -5,7 +5,7 @@
 - [User Stories](#user-stories)
     - [Developer](#developer)
 - [API](#api)
-- [ARIA Support](#aria-support)
+    - [Keyboard navigation](#keyboard-navigation)
 - [Test Scenarios](#test-scenarios)
     - [Automation](#automation)
     - [Manual](#manual)
@@ -50,7 +50,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 > Story 5: As a citizen developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
 
 
-> Story 6: As a citizen developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled.
+> Story 6: As a citizen developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
 
 
 > Story 7: As a citizen developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year and day with the keyboard
@@ -134,12 +134,49 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | day | object | The day date component (if applicable) formatted to the supplied locale. |
 | weekday | object | The weekday date component (if applicable) formatted to the supplied locale. |
 
-## ARIA support
+### Keyboard navigation
+When the igxCalendar component is focused:
+ - PageUp will move to the previous month.
+ - PageDown will move to the next month.
+ - Shift + PageUp will move to the previous year.
+ - Shift + PageDown will move to the next year.
+ - Home will focus the first day of the current month that is in view.
+ - End will focus the last day of the current month that is in view.
 
-## Scenarios not covered
+
+When a day inside the current month is focused:
+ - Arrow keys will navigate through the days.
+ - Enter will select the currently focused day. 
+
 
 ## Test Scenarios
 
 ### Automation
-
-### Manual
+1. Verify a proper calendar model:
+- 2017 June with first day set to Sunday
+- 2017 June with first day set to Sunday and extra week
+- 2017 June with first day set to Friday
+- Leap year tests
+2. Verify correct using of utility functions - leap year, monthRange, calendar timedelta, year timedelta, quarter timedelta, month timedelta, week timedelta, day timedelta, day timedelta, hour timedelta, minute timedelta, seconds timedelta;
+3. Verify proper rendering of the calendar:
+- Initialize a calendar component
+- Initialize a calendar component with `id` property
+- Properly set @Input properties and setters, formatOptions and formatViews
+- Properly render calendar DOM structure, year view, month view
+4. Verify Calendar selection 
+- Single with event
+- Outside of current month - 1, -2 etc
+- Single through API
+- Multiple with event
+- Multiple through API
+- Range with event
+- Range through API
+5. Verify Keyboard navigation interactions
+- PageUp/PageDown
+- Home/End/Enter
+- Using of Arrow keys
+6. Should persist the focus when select date in the (next/prev) month.
+7. Disabled dates
+ - Verify dates are disabled for each `DateRangeType` - Before, After, Between, Specfic, Weekdays, Weekends.
+ - Verify date is disabled when `Between` DateRangeType is used with the same date items. Example [new Date(2018, 3, 1), new Date(2018, 3, 1)]
+ - Verify date range is disabled when `Between` DateRangeType is used with dates in switched order. Example [new Date(2018, 3, 1), new Date(2018, 2, 20)]
