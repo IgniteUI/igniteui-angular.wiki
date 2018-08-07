@@ -75,3 +75,5 @@
 **[Group By Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)**
 
 **[Chip Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Chip-Component)**
+
+**[Calendar Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxCalendar-Specification)**
