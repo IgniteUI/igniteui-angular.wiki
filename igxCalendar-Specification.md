@@ -80,6 +80,36 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 ## API
 
+### Inputs
+
+| Name | Type | Description |
+|:---|:--|:--|
+| weekStart | Number or WEEKDAYS | Sets which day the week will start. |
+| locale | string | Sets the locale used for formatting and displaying the dates in the calendar. For more information check out this page for valid formats |
+| selection | string | Sets the type of selection in the calendar. Valid values are single (default), multi and range |
+| viewDate | Date | Sets the year/month that will be presented in the default view when the calendar renders. By default it is the current year/month. |
+| value | Date or Date[] | Gets/Sets the current value of the calendar widget. Both multi-selection and range selection return an array of selected dates. |
+| formatOptions | Object | The format options passed along with the locale property used for formatting the dates. Defaults are { day: 'numeric', month: 'short', weekday: 'short', year: 'numeric' }. |
+| formatViews | Object | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. Defaults are { day: false, month: true, year: false }. Does not affect rendering in the header. |
+| vertical | boolean | Controls the layout of the calendar component. When vertical is set to true the calendar header will be rendered to the side of the calendar body. |
+
+### Outputs
+| Name | Return Type | Description |
+|:---|:--|:--|
+| onSelection| Date or Date[] | Fired when selection is made in the calendar. The event contains the selected value(s) based on the type of selection the component is set to |
+
+### Methods
+| Name | Arguments | Return Type | Description |
+|:---|:--|:--|:--|
+| selectDate| date: Date or Date[] | void | Change the calendar selection. Calling this method will emit the onSelection event. |
+
+### Template Context
+| Name | Type | Description |
+|:---|:--|:--|
+| date | Date | The date object in the context of the template. |
+|  |  |  |
+|  |  |  |
+
 ## ARIA support
 
 ## Scenarios not covered
