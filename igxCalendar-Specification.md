@@ -16,6 +16,7 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       |              | Initial implementation of test scenarios  |
+| 0.2       | Zdravko Kolev       | 08/07/2018   | Adding disabled dates test scenarios      |
 
 ## Overview
 
