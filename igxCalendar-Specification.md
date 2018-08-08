@@ -180,4 +180,12 @@ When a day inside the current month is focused:
 7. Disabled dates
  - Verify dates are disabled for each `DateRangeType` - Before, After, Between, Specfic, Weekdays, Weekends.
  - Verify date is disabled when `Between` DateRangeType is used with the same date items. Example [new Date(2018, 3, 1), new Date(2018, 3, 1)]
- - Verify date range is disabled when `Between` DateRangeType is used with dates in switched order. Example [new Date(2018, 3, 1), new Date(2018, 2, 20)]
+ - Verify date range is disabled when `Between` DateRangeType is used with dates in switched order. Example [new Date(2018, 3, 1), new Date(2018, 2, 20)];
+ - Verify overlapping ranges; Should be merged.
+ - Verify disabling recurring patterns, e.g. each 1 day of month;
+ - Verify edge scenarios:
+   - `Between` with [new Date] and [new Date]
+   - Disable whole year, month and week
+   - Disabling persion across two years.
+ - Verify difference between `special` day style and regular non-working days.
+ - Verify style and behavior on disabling selected date. (same for `today`).
