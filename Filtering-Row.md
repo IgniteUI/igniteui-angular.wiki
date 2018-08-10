@@ -39,6 +39,7 @@ As an end user I want to choose the filtering condition :
  * Is not null
 
 ### Bolean/ Object
+ * **All (default)**
  * Is true
  * Is false
  * Is empty
