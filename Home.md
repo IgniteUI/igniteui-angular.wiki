@@ -25,6 +25,9 @@
 * [Column Moving](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)
 ***
 
+#### igxTreeGrid
+* [Tree Grid](/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
+***
 
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
