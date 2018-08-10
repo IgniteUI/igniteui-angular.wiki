@@ -40,8 +40,8 @@ As an end user I want to choose the filtering condition :
 
 ### Bolean/ Object
  * **All (default)**
- * Is true
- * Is false
+ * True
+ * False
  * Is empty
  * Is not empty
  * Is null
@@ -67,9 +67,9 @@ As an end user I want to choose the filtering condition :
 
 As an end user I want to type in the term to the filtering operation in an input.
 
-As an end user I want to apply my filter immediately, or on leave cell.
+As an end user I want to apply my filter immediately.
 
-As an end user I want to be able to quickly clear my filter (via the dropdown or via a clear button in the input field)
+As an end user I want to be able to quickly clear my filter (via a clear button in the input field ???via the dropdown???)
 
 As an end user I want to be able to input only allowed characters for the filter term that apply to the data container (input is masked according to the data container)
 
@@ -94,9 +94,9 @@ As a developer I want to be able to programmatically set filtering conditions th
 
 As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean)
 
-As I developer I want to disable certain types of filters or make them inactive.
+As a developer I want to disable certain types of filters or make them inactive.
 
-As a developer I want to be able to define the visual treatment of the filtered records i.e. either highlight the filtered set, or **not show the filtered out records (default)**
+**Cross filtering behavior**: as a developer I want to be able to define the visual treatment of the filtered records i.e. either highlight the filtered set, or **not show the filtered out records (default)**
 
 ------------------------------------------------
 
