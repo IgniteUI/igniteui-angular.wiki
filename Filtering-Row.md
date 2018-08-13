@@ -31,8 +31,6 @@ As an end user I want to choose the filtering condition :
  * LessThanOrEqualTo
  * Between	
  * Does not equals to
- * Contains
- * Does Not Contain
  * Is empty
  * Is not empty
  * Is null
