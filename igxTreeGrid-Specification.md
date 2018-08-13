@@ -30,8 +30,6 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 
  - Row and Cell Selection (select all included)
 
- - Collapsible column groups
-
  - Column hiding
 
  - Column pinning
