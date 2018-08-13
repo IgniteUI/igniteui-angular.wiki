@@ -84,17 +84,13 @@ https://indigodesigned.com/share/run/qyx5xvdejr26#f=screen1
 
 ### Dev Stories
 
-As a developer I want to constrain the user to filter only one or enable them to filter multiple data containers.
+As a developer I want to constrain the user to filter only certain columns.
 
 As a developer I want to have a default filtering condition set by corresponding types e.g. the first condition for number = Equals / string = Contains etc.
 
 As a developer I want to be able to programmatically set filtering conditions that override the default ones.
 
 As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean)
-
-As a developer I want to disable certain types of filters or make them inactive.
-
-**Cross filtering behavior**: as a developer I want to be able to define the visual treatment of the filtered records i.e. either highlight the filtered set, or **not show the filtered out records (default)**
 
 ------------------------------------------------
 
