@@ -184,8 +184,8 @@ When a day inside the current month is focused:
  - Verify overlapping ranges; Overlapping ranges should be merged.
  - Verify disabling recurring patterns, e.g. each 1 day of month;
  - Verify edge scenarios:
-   - `Between` with [new Date] and [new Date]
-   - Disable whole year, month and week
-   - Disabling persion across two years.
+   - `Between` with [new Date()] and [new Date()]
+   - Disable/enabe whole year, month and week
+   - Disabling/enabling ranges across two years.
  - Verify difference between `special` day style and regular non-working days.
  - Verify style and behavior on disabling selected date. (same for `today`).
