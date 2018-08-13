@@ -83,14 +83,14 @@ Additionally the hierarchical nature of the data affords modifications to the fo
 
 > Story 10: As an end user, I expect that tree grids with a lot of records are split into pages with a certain number of items per page and indentation is properly carried over from the current page to the next one.
 
-> Story 11: As an end user, I expect that records can be moved in the hierarchy, which would affect the internal structure of the data shown in the tree grid.
+_> ??? Story 11: As an end user, I expect that records can be moved in the hierarchy, which would affect the internal structure of the data shown in the tree grid._
 
 > Story 12: As an end user, I want to navigate the hierarchy with the keyboard using:
 * Up Arrow – go the row above
 * Down Arrow – go the row below
 * Right Arrow – expand the node if it has children
 * Left Arrow – collapse the node
-* and more...
+* and more... TODO
 
 > Story 13: As an end user, I want to have a visualization of the hierarchical belonging of my currently selected item in a toolbar and be able to easily perceive how it is related to the root level of the hierarchy (e.g. an indication similar to the path to a file on the file system).
 
