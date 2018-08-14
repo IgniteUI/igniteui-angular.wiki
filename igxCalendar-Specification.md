@@ -189,3 +189,4 @@ When a day inside the current month is focused:
    - Disabling/enabling ranges across two years.
  - Verify difference between `special` day style and regular non-working days.
  - Verify style and behavior on disabling selected date. (same for `today`).
+ - Verify disabled dates are not selected on Range Date selection.
