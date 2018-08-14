@@ -19,6 +19,7 @@ Add an API that would easily let the developer implement search functionality wi
 * be able to scroll to the first occurrence of a given string.
 * be able to find the next/previous occurrence of the same string, keeping an "active" highlight on the current one.
 * be able to specify if the string should be case sensitive or not.
+* be able to specify if the string should be an exact match to the cell's value or not.
 * be able to configure how the highlight looks like.
 * be able to persist the highlight through grid filtering, paging and sorting.
 
@@ -28,8 +29,8 @@ Add an API that would easily let the developer implement search functionality wi
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| findNext | Finds the next occurrence of a given string in the grid and scrolls to the cell if it isn't visible. Returns how many times the grid contains the string | number | The string to search and, optionally, if the search should be case sensitive (defaults to false) |
-| findPrev | Finds the previous occurrence of a given string in the grid and scrolls to the cell if it isn't visible. Returns how many times the grid contains the string | number | The string to search and, optionally, if the search should be case sensitive (defaults to false) |
+| findNext | Finds the next occurrence of a given string in the grid and scrolls to the cell if it isn't visible. Returns how many times the grid contains the string | number | The string to search and, optionally, if the search should be case sensitive and/or an exact match (both default to false) |
+| findPrev | Finds the previous occurrence of a given string in the grid and scrolls to the cell if it isn't visible. Returns how many times the grid contains the string | number | The string to search and, optionally, if the search should be case sensitive and/or an exact match (both default to false) |
 | clearSearch | Removes all the highlights in the grid | void | N/A |
 | refreshSearch | Reapplies the existing search. Returns how many times the grid contains the last search | number | N/A |
 
@@ -49,7 +50,7 @@ Add an API that would easily let the developer implement search functionality wi
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| highlightText | Highlights all occurrences of a string in a given cell. Return how many times the searched string is contained in the cell | number | The string to search and, optionally, if the search should be case sensitive (defaults to false) |
+| highlightText | Highlights all occurrences of a string in a given cell. Return how many times the searched string is contained in the cell | number | The string to search and, optionally, if the search should be case sensitive and/or an exact match (both default to false) |
 | clearHighlight | Removes all the highlights in the cell | void | N/A |
 
 ## <a name='test'>4. Test Scenarios</a>
@@ -57,6 +58,7 @@ Add an API that would easily let the developer implement search functionality wi
 ### Automation
 * The findNext/findPrev method highlight all the occurrences of the searched string in the grid
 * The findNext/findPrev method highlight all the occurrences of the searched string in the grid - for case sensitive searches
+* The findNext/findPrev method highlight all the occurrences of the searched string in the grid - for exact match searches
 * The clearSearch method removes all highlights from the grid
 * The findNext/findPrev method move the active highlight correctly
 * The findNext/findPrev methods scroll the grid when the active highlight cell is not in view
