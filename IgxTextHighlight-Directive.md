@@ -44,7 +44,7 @@ The highlight directive will be used to highlight searched strings in the IgxGri
 ### Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-| highlight | number | The text that should be highlighted and, optionally, if the search should be case sensitive or not (it defaults to false if it isn't specified). | Clears the existing highlight and highlight the searched text. Returns how many times the element contains the searched text. |
+| highlight | number | The text that should be highlighted and, optionally, if the search should be case sensitive and/or an exact match (both default to false if they aren't specified). | Clears the existing highlight and highlight the searched text. Returns how many times the element contains the searched text. |
 | clearHighlight | void | N/A | Clears any existing highlight |
 | activateIfNecessary | void | N/A | Activates the highlight if it is on the currently active row, column and page |
 | setActiveHighlight (static)| void| The highlight group, the column, row and page of the directive and the index of the highlight | Activates the highlight at a given index (if such highlight exists) |
@@ -55,9 +55,11 @@ The highlight directive will be used to highlight searched strings in the IgxGri
 * Highlight inputs are properly initialized
 * The highlight method properly highlights all instances of the searched string
 * The highlight method properly highlights all instances of the searched string - case sensitive
+* The highlight method properly highlights all instances of the searched string - exact match
 * The clearHighlight method clears all existing highlights
 * The highlight and clearHighlight methods do not affect the underlying do structure and text content
 * The setActiveHighlight method properly activates the highlight at a given index
 * The highlight method gracefully handles erroneous searches (the searched text is null, undefined, etc.)
 * The highlights are properly updated when the underlying value has changed
 * The highlights are properly updated when the underlying value has changed - case sensitive
+* The highlights are properly updated when the underlying value has changed - exact match
