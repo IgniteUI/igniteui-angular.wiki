@@ -103,3 +103,7 @@ I want to apply filtering in an OperationUI toggle container.
 
 
 As a developer I want to create custom filtering.
+
+
+### UX Solution 
+https://ibb.co/cwkmHe 
