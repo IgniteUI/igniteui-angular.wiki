@@ -106,4 +106,7 @@ As a developer I want to create custom filtering.
 
 
 ### UX Solution 
-https://ibb.co/fPvYVz
+https://ibb.co/kFre3K
+
+Alternative solution:
+https://ibb.co/j2NYxe
