@@ -1,6 +1,6 @@
 # Filtering Row
-
-## Filters data based on a specific criteria.
+## Overview
+The filtering row is UI that exposes an input and default filtering condition, for each column it has been enabled on, to the end user. The filtering row reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter in the filtering row reacts when filtering condition/s has been set externally for its corresponding column. The filtering row enables exposes to the end user a subset of filtering operations that can be applied to the whole grid. The filtering row should replace the current column filter, but should not limit or reduce its functionality, and should enable us to take back the space taken by the filtering icon in each column header for other usage - e.g. Operations UI. The filtering row is not exclusive to a future full grid query UI (advanced filtering UI) and also such other UI should not be exclusive to the filtering row. 
 
 ### User Stories
 
@@ -8,22 +8,26 @@ As an end user I want to filter the data (simple filter - contains).
 
 As an end user I want to filter data on one or more data containers. 
 
-As an end user I want to choose the filtering condition :
+As an end user I want to choose the filtering condition.
 
+As an end user I want to put multiple filtering conditions in a single column.
 
-###  String
+## Conditions
+### Any
+ * Is empty
+ * Is not empty
+ * Is null
+ * Is not null
+
+### String
  * **Contains (default)**
  * Starts With
  * Ends With
  * Does Not Contain
  * Equals to
  * Does Not Equal to
- * Is empty
- * Is not empty
- * Is null
- * Is not null
 
-###  Number
+### Number
  * **Equals to (default)**
  * GreaterThan
  * LessThan
@@ -31,19 +35,11 @@ As an end user I want to choose the filtering condition :
  * LessThanOrEqualTo
  * Between	
  * Does not equals to
- * Is empty
- * Is not empty
- * Is null
- * Is not null
 
 ### Bolean/ Object
  * **All (default)**
  * True
  * False
- * Is empty
- * Is not empty
- * Is null
- * Is not null
 
 ### Date
 
@@ -60,8 +56,6 @@ As an end user I want to choose the filtering condition :
  * This year
  * Last year
  * Next year
-
-
 
 As an end user I want to type in the term to the filtering operation in an input.
 
@@ -99,10 +93,7 @@ I want to apply filtering as a filtering row.
 
 I want to apply filtering on the entire grid.
 
-I want to apply filtering in an OperationUI toggle container.
-
-
-As a developer I want to create custom filtering.
+As a developer I want to create custom filtering conditions.
 
 
 ### UX Solution 
