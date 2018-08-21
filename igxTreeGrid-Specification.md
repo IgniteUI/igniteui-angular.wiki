@@ -102,6 +102,14 @@ The grid has the following achieved objectives:
 
 ## <a name='functionality'>3. Functionality</a>
 
+### Keyboard navigation
+Aside from the key combinations "inherited" from the igx-Grid, the Tree Grid should also support the following keyboard interactions, accountable for the expansion and collapsing of parent records:
+--|--
+Expand record (leftmost cell) |	Alt+↓ or Enter
+Collapse record (leftmost cell) | ← or Alt+↑ or Enter
+Move right from leftmost cell | → or Tab
+
+
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
