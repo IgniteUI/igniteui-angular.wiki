@@ -106,4 +106,4 @@ As a developer I want to create custom filtering.
 
 
 ### UX Solution 
-![image](https://ibb.co/mXsPTK)
+![](https://ibb.co/mXsPTK)
