@@ -132,4 +132,4 @@ The filter is applied instantly. The entire filter can be reset or the dropdown 
 |  |  |
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
+> [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
