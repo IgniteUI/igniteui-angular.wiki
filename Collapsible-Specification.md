@@ -1,5 +1,7 @@
 ## Overview
-
+The `IgxCollapsibleComponent` provides a way to display information in a toggleable way - 
+ - compact *summary* view containing title and description and
+ - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ## Objectives
 
