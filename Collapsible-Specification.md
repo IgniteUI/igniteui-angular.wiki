@@ -8,10 +8,25 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
 
 ## User Stories 
 ### Developer
-As a developer I want:
+
+> Story 1: As a developer, I want to be able to template the expanded and collapsed content areas.
+
+> Story 2: As a developer, I want to be able to show, hide the expand/collapse icon.
+
+> Story 3: As a developer, I want to be able to determine the position of the expand/collapse icon.
+
+> Story 4: As a developer, I want to be able to select an icon glyph for the expand/collapse icon.
 
 ### End user
-As an end user I want:
+
+> Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
+
+> Story 2: As an end user, I want to be able to collapse an area with detailed content to reduce the amount of scrolling I need to perform in order to reach further content.
+
+> Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with a nice animation).
+
+> Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space or enter.
+
 
 ## Acceptance criteria 
 N/A
