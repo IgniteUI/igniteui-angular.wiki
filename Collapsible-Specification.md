@@ -27,6 +27,7 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
 
 > Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space or enter.
 
+> Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
 ## Acceptance criteria 
 N/A
