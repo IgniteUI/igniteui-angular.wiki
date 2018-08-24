@@ -77,3 +77,5 @@
 **[Chip Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Chip-Component)**
 
 **[Calendar Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxCalendar-Specification)**
+
+**[Tooltip Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Tooltip-Specification)**
