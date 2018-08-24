@@ -17,6 +17,8 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
 
 > Story 4: As a developer, I want to be able to select an icon glyph for the expand/collapse icon.
 
+> Story 5: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of collapsibles is easily doable.
+
 ### End user
 
 > Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
