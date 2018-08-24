@@ -67,3 +67,4 @@
 * [IgxTextSelection Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxTextSelectionDirective-Specification)
 * [igxFocus Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxFocusDirective-Specification)
 * [igxTextHighlight Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive)
+* [igxTooltipDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Tooltip-Specification)
