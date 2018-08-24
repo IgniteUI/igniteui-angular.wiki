@@ -23,6 +23,7 @@
 | 0.7     | Milko Venkov       | Jun 14, 2018 | Update scroll strategies                  |
 | 0.8     | Milko Venkov       | Jun 19, 2018 | Update API and test scenarios             |
 | 0.9     | Milko Venkov       | Jul 05, 2018 | Update the specification                  |
+| 0.10    | Milko Venkov       | Aug 24, 2018 | Update the limitations                    |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -76,6 +77,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |scrollStrategy      | Scroll strategy to use with this settings           | IScrollStrategy                     |
    |modal               | Set if the overlay should be in modal mode          | boolean                             |
    |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
+   | outlet             | IgxOverlayOutletDirective or ElementRef             | Set the outlet container to attach the overlay to|
 
 
  `PositionSettings`
@@ -138,8 +140,8 @@ Developers are able to show a Component or ElementRef at desired position.
 
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
-Up to now there are no known limitations.
 
+If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will be not able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block.
 
 ## <a name='tests'>5. Test Scenarios
 
