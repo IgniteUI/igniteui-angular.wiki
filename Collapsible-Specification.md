@@ -9,15 +9,17 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
 ## User Stories 
 ### Developer
 
-> Story 1: As a developer, I want to be able to template the expanded and collapsed content areas.
+> Story 1: As a developer, I want a component that is able to expand its content upon user interaction or collapse it if already expanded to return to the default state i.e. **collapsed**. I expect that I am able to change this default state to expanded if I need to.
 
-> Story 2: As a developer, I want to be able to show, hide the expand/collapse icon.
+> Story 2: As a developer, I want to be able to template the expanded and collapsed content areas.
 
-> Story 3: As a developer, I want to be able to determine the position of the expand/collapse icon.
+> Story 3: As a developer, I want to be able to show, hide the expand/collapse icon.
 
-> Story 4: As a developer, I want to be able to select an icon glyph for the expand/collapse icon.
+> Story 4: As a developer, I want to be able to determine the position of the expand/collapse icon.
 
-> Story 5: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of collapsibles is easily doable.
+> Story 5: As a developer, I want to be able to select an icon glyph for the expand/collapse icon.
+
+> Story 6: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
 
 ### End user
 
