@@ -4,7 +4,13 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
  - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ## Objectives
+Provide Ignite UI for Angular igx-collapsible component that supports the following features:
 
+ - Collapsible body
+ - Header Icon Templates 
+ - Disable user interaction
+ - Animations configuration
+ 
 
 ## User Stories 
 ### Developer
@@ -34,7 +40,11 @@ The `IgxCollapsibleComponent` provides a way to display information in a togglea
 > Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
 ## Acceptance criteria 
-N/A
+- Expanding
+- Collapsing
+- Template Header expand/collapse image
+- Animations configuration
+
 
 ## Functionality
 The `IgxCollapsibleComponent` allows full configuration of the content shown in the control.
@@ -99,6 +109,9 @@ The `IgxCollapsibleComponent` allows full configuration of the content shown in 
 
 ### End User Experience 
 
+- The `igx-collapsible` provides a short title and description in the header when in collapsed state.
+- When expanded, the `igx-collapsible` body provides more details to the user.
+- The `igx-collapsible` is responsive.
 
 ### Developer Experience
 
@@ -107,4 +120,8 @@ The `IgxCollapsibleComponent` allows full configuration of the content shown in 
 
 
 ## ARIA support
+
+- `aria-expanded` attributes indicates whether the collapsable content below is in the expanded or in the collapsed state.
+- `aria-labelledby` attribute contains the element IDs of labels. The attribute establishes relationships between objects and their labels.
+- `aria-disabled` attribute indicates that the collapsible-header is perceivable but disabled, so it is not collapsible.
 ## Known Issues and Limitations
