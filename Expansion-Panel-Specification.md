@@ -1,16 +1,17 @@
 ## Overview
-The `IgxCollapsibleComponent` provides a way to display information in a toggleable way - 
+The `IgxExpansionPanelComponent` provides a way to display information in a toggleable way - 
  - compact *summary* view containing title and description and
  - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ## Objectives
-Provide Ignite UI for Angular igx-collapsible component that supports the following features:
+Provide Ignite UI for Angular igx-expansion-panel component that supports the following features:
 
  - Collapsible body
  - Header Icon Templates 
  - Disable user interaction
  - Animations configuration
  
+Provide a base component that can later be used for implementation of igx-accordion
 
 ## User Stories 
 ### Developer
@@ -47,14 +48,14 @@ Provide Ignite UI for Angular igx-collapsible component that supports the follow
 
 
 ## Functionality
-The `IgxCollapsibleComponent` allows full configuration of the content shown in the control.
+The `IgxExpansionPanelComponent` allows full configuration of the content shown in the control.
 ### API
-#### IgxCollapsible
+#### IgxExpansionPanel
 ##### Properties 
 | Name | Type | Description | Default |
 |:-- |:-- |:-- |:-- |
-| `id` | `string` | The unique id of the control | `igx-collapsible-0` |
-| `cssClass` | `string` | If the controll applies a css class. Set to \`\` to omit | `igx-collapsible` |
+| `id` | `string` | The unique id of the control | `igx-expansion-panel-0` |
+| `cssClass` | `string` | If the control applies a css class. Set to \`\` to omit | `igx-expansion-panel` |
 
 ##### Input
 |Name |Type | Description | Default |
@@ -81,20 +82,20 @@ The `IgxCollapsibleComponent` allows full configuration of the content shown in 
 #### Directives
 | Name | Selector | Description |
 |:-- |:-- |:-- |
-| `IgxCollapsibleBody`* | `igx-collapsible-body` | Marks the content of the component |
-| `IgxCollapsibleHeader`* | `igx-collapsible-header` | Marks the header of the component | 
+| `IgxExpansionPanelBody`* | `igx-expansion-panel-body` | Marks the content of the component |
+| `IgxExpansionPanelHeader`* | `igx-expansion-panel-header` | Marks the header of the component | 
 
-#### IgxCollapsibleHeader
+#### IgxExpansionPanelHeader
 ##### Properties
 | Name | Type | Description | Default |
 |:-- |:-- |:-- |:-- |
-| `id` | `string` | The unique id of the control | `igx-collapsible-0` |
-| `collapsbile` | `IgxCollapsibleComponent` | The control the header belongs to | N/A |
+| `id` | `string` | The unique id of the control | `igx-expansion-panel-0` |
+| `panel` | `IgxCollapsibleComponent` | The control the header belongs to | N/A |
 
 ##### Inputs
 |Name |Type | Description | Default |
 |:---|:--|:--|:--|
-| `ariaLabelledBy`| `string` | Aria Support. Id of control that labels component | `collapsible.id` |
+| `ariaLabelledBy`| `string` | Aria Support. Id of control that labels component | `panel.id` |
 
 ##### Outputs
 |Name |Emits | Description |
@@ -104,14 +105,14 @@ The `IgxCollapsibleComponent` allows full configuration of the content shown in 
 #### Directives
 | Name | Selector | Description |
 |:-- |:-- |:-- |
-| `IgxCollapsibleTitle`* | `igx-collapsible-title` | Marks the title of the component header |
-| `IgxCollapsibleDescription`* | `igx-collapsible-description` | Marks the description of the component header |
+| `IgxExpansionPanelTitle` | `igx-expansion-panel-title` | Marks the title of the component header |
+| `IgxExpansionPanelDescription` | `igx-expansion-panel-description` | Marks the description of the component header |
 
 ### End User Experience 
 
-- The `igx-collapsible` provides a short title and description in the header when in collapsed state.
-- When expanded, the `igx-collapsible` body provides more details to the user.
-- The `igx-collapsible` is responsive.
+- The `igx-expansion-panel` provides a short title and description in the header when in collapsed state.
+- When expanded, the `igx-expansion-panel` body provides more details to the user.
+- The `igx-expansion-panel` is responsive.
 
 ### Developer Experience
 
@@ -121,7 +122,15 @@ The `IgxCollapsibleComponent` allows full configuration of the content shown in 
 
 ## ARIA support
 
-- `aria-expanded` attributes indicates whether the collapsable content below is in the expanded or in the collapsed state.
-- `aria-labelledby` attribute contains the element IDs of labels. The attribute establishes relationships between objects and their labels.
+IgxExpansionPanel:
+- `role` defaults to region
+- `aria-labelledby` attribute contains the element IDs of labels. The attribute establishes relationships between objects and their labels. Defaults to the expansion panel's header id
+
+
+IgxExpansionPanelHeader:
+- `role` defaults to button
+- `aria-expanded` attributes indicates whether the collapsible content below is in the expanded or in the collapsed state.
 - `aria-disabled` attribute indicates that the collapsible-header is perceivable but disabled, so it is not collapsible.
+- `aria-controls` attribute indicates what element's functionality is governed by this element. Defaults to expansion panel's id.
+
 ## Known Issues and Limitations
