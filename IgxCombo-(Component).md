@@ -158,8 +158,8 @@ Adding a combo-box:
 
 4.4. Keyboard Interaction
 * Navigate through open drop down items - Arrow Up, Arrow Down, Home, End
-* Select an item - Space ()
-* Open/Close Drop Down - Arrow Up, Arrow Down, Ecs, Enter
+* Select an item - Space 
+* Open/Close Drop Down - Arrow Up, Arrow Down, Esc, Enter
 
 4.5 API
 ### Properties
