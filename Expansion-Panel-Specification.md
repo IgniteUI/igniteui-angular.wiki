@@ -40,7 +40,8 @@ Provide a base component that can later be used for implementation of igx-accord
 
 > Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
-## Automation
+## Test Scenarios
+### Automation
 * The component gets expanded/collapsed on 
     - header clicking
     - expand/collapse icon clicking
