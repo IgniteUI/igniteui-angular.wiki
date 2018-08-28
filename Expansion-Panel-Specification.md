@@ -40,6 +40,23 @@ Provide a base component that can later be used for implementation of igx-accord
 
 > Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
+## Automation
+* The component gets expanded/collapsed on 
+    - header clicking
+    - expand/collapse icon clicking
+    - using the keyboard (enter/space key pressing)
+    - using the API toggle() method
+    - using the API expand()/collapse() methods
+    - setting component's collapsed property
+* onCollapsed and onExpanded events are fired on collapsing/expanding the panel 
+* onInteraction event gets fired on user interaction with the panel header
+* The component is not interactable when disabled 
+* User can choose if the expand/collapse icon will be displayed
+* User can choose the position of the expand/collapse icon (left/right)
+* Expansion panel applies all appropriate classes on initialization, on panel expanding and collapsing.
+* User can choose the animations that will be played when expand/collapse is triggered
+* The expandable area displays properly all of the input elements (E.g. text, images, another components)
+
 ## Acceptance criteria 
 - Expanding
 - Collapsing
@@ -76,7 +93,7 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 |Name |Signature | Description |
 |:---|:--|:--|
 | `collapse` | `() => void` | Collapses the control |
-| `expand` | `() => void` | Exands the control |
+| `expand` | `() => void` | Expands the control |
 | `toggle` | `() => void` | Toggles the control |
 
 #### Directives
