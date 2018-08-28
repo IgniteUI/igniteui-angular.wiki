@@ -51,7 +51,7 @@ Provide a base component that can later be used for implementation of igx-accord
     - setting component's collapsed property
 * onCollapsed and onExpanded events are fired on collapsing/expanding the panel 
 * onInteraction event gets fired on user interaction with the panel header
-* The component is not interactable when disabled 
+* The component is not collapsible when disabled 
 * User can choose if the expand/collapse icon will be displayed
 * User can choose the position of the expand/collapse icon (left/right)
 * Expansion panel applies all appropriate classes on initialization, on panel expanding and collapsing.
