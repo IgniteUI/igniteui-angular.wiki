@@ -146,7 +146,7 @@ IgxExpansionPanel:
 - `aria-label` attribute to be used by readers if title text(respectively `aria-labelledby`) are not present.  
 
 IgxExpansionPanelHeader @Host:
-- `role` defaults to heading.
+- `role` defaults to `heading`.
 - `aria-level` attribute defaults to `level 3`.
 
 IgxExpansionPanelHeader @Content:
