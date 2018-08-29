@@ -13,6 +13,8 @@ Provide Ignite UI for Angular igx-expansion-panel component that supports the fo
  
 Provide a base component that can later be used for implementation of igx-accordion
 
+<img src="https://image.ibb.co/g1Rvk9/Expansion_Panel.png" alt="Expansion_Panel" border="0">
+
 ## User Stories 
 ### Developer
 
