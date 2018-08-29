@@ -81,16 +81,14 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 |Name |Type | Description | Default |
 |:---|:--|:--|:--|
 | `collapsed` | `boolean` | Should the contents of the control be hidden | `true` |
-| `disabled` | `boolean` | Should the control respond to user interraction | `false` |
-| `headerButtons`* | `boolean` | Should the expand/collapse icon be displayed  | `true` |
 | `animationSettings` | `{ openAnimation: AnimationMetadata, closeAnimation: AnimationMetadata }` | What animations should be played when expand/collapse is triggered | `{ openAnimation: slideIn, closeAnimation: slideOut }` | 
 | `ariaLabelledBy`| `string` | Aria Support. Id of control that labels component | `""` |
 
 ##### Outputs
 |Name |Emits | Description |
 |:--|:--|:--|
-| `onCollapsed` | `{}` | Emitted when `collapse()` finishes |
-| `onExpanded` | `{}` | Emitted when `expanded()` finishes |
+| `onCollapsed` | `{event?: Event}` | Emitted when `collapse()` finishes |
+| `onExpanded` | `{event?: Event}` | Emitted when `expanded()` finishes |
 
 ##### Methods
 |Name |Signature | Description |
@@ -102,20 +100,23 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 #### Directives
 | Name | Selector | Description |
 |:-- |:-- |:-- |
-| `IgxExpansionPanelBody`* | `igx-expansion-panel-body` | Marks the content of the component |
-| `IgxExpansionPanelHeader`* | `igx-expansion-panel-header` | Marks the header of the component | 
+| `IgxExpansionPanelBody` | `igx-expansion-panel-body` | Marks the content of the component |
+| `IgxExpansionPanelHeader` | `igx-expansion-panel-header` | Marks the header of the component | 
 
 #### IgxExpansionPanelHeader
 ##### Properties
 | Name | Type | Description | Default |
 |:-- |:-- |:-- |:-- |
 | `id` | `string` | The unique id of the control | `igx-expansion-panel-0` |
-| `panel` | `IgxCollapsibleComponent` | The control the header belongs to | N/A |
+| `panel` | `IgxExpansionPanelComponent` | The control the header belongs to | `null` |
+| `title` | `IgxExpansionPanelTitleDirective` | The title element of the header | `null` |
 
 ##### Inputs
 |Name |Type | Description | Default |
 |:---|:--|:--|:--|
 | `ariaLabelledBy`| `string` | Aria Support. Id of control that labels component | `panel.id` |
+| `disabled` | `boolean` | Should the control respond to user interraction | `false` |
+| `iconPosition` | `enum ICON_POSITION` | Where should the icon be displayed ('left', 'right' or 'none') | `left` |
 
 ##### Outputs
 |Name |Emits | Description |
@@ -127,6 +128,7 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 |:-- |:-- |:-- |
 | `IgxExpansionPanelTitle` | `igx-expansion-panel-title` | Marks the title of the component header |
 | `IgxExpansionPanelDescription` | `igx-expansion-panel-description` | Marks the description of the component header |
+| `IgxExpansionPanelIcon` | `igx-expansion-panel-icon` | Marks the template that should be used as the icon in the collapsible header |
 
 ### End User Experience 
 
