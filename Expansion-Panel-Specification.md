@@ -141,14 +141,19 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 ## ARIA support
 
 IgxExpansionPanel:
-- `role` defaults to region
-- `aria-labelledby` attribute contains the element IDs of labels. The attribute establishes relationships between objects and their labels. Defaults to the expansion panel's header id
+- `role` defaults to `region`.
+- `aria-labelledby` attribute contains the element IDs of labels. If the title text is visible on screen, defaults to the expansion panel's title id. If title is not specified, `aria-label` takes precedence for readers.
+- `aria-label` attribute to be used by readers if title text(respectively `aria-labelledby`) are not present.  
 
+IgxExpansionPanelHeader @Host:
+- `role` defaults to heading.
+- `aria-level` attribute defaults to `level 3`.
 
-IgxExpansionPanelHeader:
-- `role` defaults to button
+IgxExpansionPanelHeader @Content:
+- `role` defaults to `button`.
 - `aria-expanded` attributes indicates whether the collapsible content below is in the expanded or in the collapsed state.
 - `aria-disabled` attribute indicates that the collapsible-header is perceivable but disabled, so it is not collapsible.
 - `aria-controls` attribute indicates what element's functionality is governed by this element. Defaults to expansion panel's id.
+
 
 ## Known Issues and Limitations
