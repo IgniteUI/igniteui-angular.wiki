@@ -152,6 +152,7 @@ IgxExpansionPanel:
 IgxExpansionPanelHeader @Host:
 - `role` defaults to `heading`.
 - `aria-level` attribute defaults to `level 3`.
+- `aria-labelledby` attribute is set if the title text is visible on screen, defaults to the expansion panel's title id.
 
 IgxExpansionPanelHeader @Content:
 - `role` defaults to `button`.
