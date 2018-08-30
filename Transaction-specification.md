@@ -55,10 +55,11 @@ Developers are able to inject the `igx-transaction` service. Then developers sho
    |add              | Adds a change to the transaction's transaction log                              |change      |
    |get              | Gets the respective change according to provided id                             |id          |
    |getAll           | Gets all the changes from the transaction log                                   |-           |
-   |update           | Commits all the changes to the data source                                      |-           |
-   |reset            | Clears all the changes from the transaction log                                 |-           |
    |undo             | Remove the last change from the transaction log                                 |-           |
    |redo             | Adds the last undone change to the transaction log                              |-           |
+   |currentState     | Gets the current state of the changed data                                      |data        |
+   |update           | Commits all the changes to the data source                                      |data        |
+   |reset            | Clears all the changes from the transaction log                                 |-           |
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
