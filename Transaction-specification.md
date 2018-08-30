@@ -58,7 +58,7 @@ Developers are able to inject the `igx-transaction` service. Then developers sho
    |update           | Commits all the changes to the data source                                      |-           |
    |reset            | Clears all the changes from the transaction log                                 |-           |
    |undo             | Remove the last change from the transaction log                                 |-           |
-   |undo             | Adds the last undone change to the transaction log                              |-           |
+   |redo             | Adds the last undone change to the transaction log                              |-           |
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
