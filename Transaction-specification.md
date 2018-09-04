@@ -15,6 +15,8 @@
 | Version | User               | Date         | Notes                                     |
 |--------:|--------------------|--------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | Aug 30, 2018 | Initial Draft                             |
+| 0.2     | Milko Venkov       | Sep 04, 2018 | Transaction state                         |
+
 
 ## <a name='overview'>1. Overview</a>
 
@@ -44,6 +46,12 @@
 3.2. Developer Experience
 
 Developers are able to inject the `igx-transaction` service. Then developers should be able to add changes to the transaction's transaction log. After some changes are added developers should be able to retrieve updated data source state, including all changes in the transaction log; update the data source when needed; reset all the changes in the transaction log; perform undo and redo actions.
+
+Here is what will happen with transaction state when new change is added:
+* Add change type - when adding such a change one should not provide Initial Value. After successfully adding of such change it will be reflected in aggregated state like Added type. If such a change is then added with Deleted change type it will be removed from aggregated state. Adding of Add change type with id which already exists in aggregated state will throw an exception;
+* Update change type - when adding such a change one should provide Initial Value. After successfully adding of such change it will be reflected in aggregated state like Updated type. One can also update Added type, this will be reflected in aggregated state like Added type, and Updated type, this will remain like Updated type in aggregated state. If one tries to update Deleted type an exception will be thrown.
+* Delete change type - when adding such a change one should provide Initial Value. After successfully adding of such change it will be reflected in aggregated state like Deleted type. One can also delete Added type, this will remove the record from the aggregated state, and Updated type, this will change the aggregated type to Deleted. If one tries to delete Deleted type an exception will be thrown.
+[Here ](https://teams.microsoft.com/_#/pdf/viewer/teams/https%3A~2F~2Finfragisticsinc297.sharepoint.com~2Fsites~2FPwnJS~2FShared%20Documents~2FTransaction~2FTransactions%20paths.pdf?threadId=19%3A0ae2a108063444d6a72e561dc179973e%40thread.skype&baseUrl=https%3A~2F~2Finfragisticsinc297.sharepoint.com~2Fsites~2FPwnJS&fileId=AC33EF47-C19D-497B-B7DD-FAEA45DB1959&ctx=files&viewerAction=view)is visual representation of all possible add change paths.
 
 3.3. API
 ### Methods
