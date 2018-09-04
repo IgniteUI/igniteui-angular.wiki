@@ -66,7 +66,7 @@ Here is what will happen with transaction state when new change is added:
    |getAll           | Gets all the changes from the transaction log                                   |-           |
    |undo             | Remove the last change from the transaction log                                 |-           |
    |redo             | Adds the last undone change to the transaction log                              |-           |
-   |currentState     | Gets the current state of the changed data                                      |data        |
+   |currentState     | Gets the current state of the changed data                                      |-           |
    |update           | Commits all the changes to the data source                                      |data        |
    |reset            | Clears all the changes from the transaction log                                 |-           |
 
