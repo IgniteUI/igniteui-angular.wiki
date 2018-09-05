@@ -58,7 +58,7 @@ As an end user, I want to:
 | openTooltip | void | N/A | Opens the tooltip after the specified amount of ms by the `showDelay` property. |
 | closeTooltip | void | N/A | Closes the tooltip after the specified amount of ms by the `hideDelay` property. |
 
-### Events
+### IgxTooltipActionDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
 | onOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | False | ITooltipEventArgs |
