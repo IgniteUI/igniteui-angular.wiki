@@ -63,7 +63,7 @@ As an end user, I want to:
 |--|--|--|--|
 | onOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | False | ITooltipEventArgs |
 | onOpened | Emitted when the tooltip is opened. | False | ITooltipEventArgs |
-| onOpening | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | False | ITooltipEventArgs |
+| onClosing | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | False | ITooltipEventArgs |
 | onClosed | Emitted when the tooltip is closed. | False | ITooltipEventArgs |
 
 
