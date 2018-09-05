@@ -9,26 +9,13 @@
 5. [Limitations](#limit)
 
 ## <a name='overview'>1. Overview</a>
-The IgxTooltipDirective provides a way to display a tooltip for a specific element.
+The igxTooltipAction and the igxTooltip directives provide us with a way to display a tooltip for a specific element.
 
 ### Tooltip with a simple text
 ```html
-<div igxTooltip="A worldwide leader in providing solutions to accelerate design, development, and collaboration.">
-    Infragistics
-</div>
-```
+<button [igxTooltipAction]="tooltipRef">Hover me</button>
 
-### Tooltip with a template
-```html
-<div igxTooltip>
-    Infragistics
-    <ng-template igxTooltipTemplate>
-        <img src="logo.png" />
-        <span>
-            Infragistics is a worldwide leader in providing solutions to accelerate design, development, and collaboration.
-        </span>
-    </ng-template>
-</div>
+<span #tooltipRef="tooltip" igxTooltip>Hello there, I am a tooltip!</span>
 ```
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -55,36 +42,49 @@ As an end user, I want to:
 
 ## <a name='api'>3. API</a>
 
-### Properties
+### IgxTooltipActionDirective Properties
 | Name | Type | Description |
 | :--- |:--- | :--- |
-| text | string | The text that is displayed inside the default template of the tooltip. |
-| textCssClass | string | Determines the CSS class of the text that is displayed inside the default template of the tooltip. This allows the developer to provide custom CSS to customize the default tooltip.
-| tooltipTemplate | IgxTooltipTemplateDirective | Used to define a custom template for the tooltip. (If both `text` and `tooltipTemplate` are set, the `text` will be ignored and the `tooltipTemplate` will be used.)  |
 | showDelay | number | Specifies the amount of milliseconds that should pass before showing the tooltip. |
 | hideDelay | number | Specifies the amount of milliseconds that should pass before hiding the tooltip. |
-| position | TooltipPosition | Specifies the position of the tooltip in relation to the element it is used for. |
-| enabled | boolean | Specifies if the tooltip should show/hide based on user interaction - mouse hover/leave. (defaults to true) |
-| shown | boolean | Indicates if the tooltip is currently shown. |
+| tooltipDisabled | boolean | Specifies if the tooltip should not show when hovering its target with the mouse. (defaults to false) |
+| tooltipHidden | boolean | Indicates if the tooltip is currently hidden. |
+| target | any | Reference to the IgxTooltip. |
+| nativeElement | any | Reference to the native element of the directive. |
 
-### Methods
+### IgxTooltipActionDirective Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-| show | void | N/A | Shows the tooltip after the specified amount of ms by the `showDelay` property. |
-| hide | void | N/A | Hides the tooltip after the specified amount of ms by the `hideDelay` property. |
-| toggle | void | N/A | Shows/Hides the tooltip after the specified amount of ms by the `hideDelay` property. |
+| openTooltip | void | N/A | Opens the tooltip after the specified amount of ms by the `showDelay` property. |
+| closeTooltip | void | N/A | Closes the tooltip after the specified amount of ms by the `hideDelay` property. |
 
 ### Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
-| onShown | Emitted when the tooltip is shown. | False | TooltipEventArgs |
-| onHidden | Emitted when the tooltip is hidden. | False | TooltipEventArgs |
+| onOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | False | ITooltipEventArgs |
+| onOpened | Emitted when the tooltip is opened. | False | ITooltipEventArgs |
+| onOpening | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | False | ITooltipEventArgs |
+| onClosed | Emitted when the tooltip is closed. | False | ITooltipEventArgs |
 
 
 ## <a name='test'>4. Test Scenarios</a>
 
 ### Automation
+- The values of the IgxTooltipActionDirective inputs can be changed.
+- The tooltip is initially hidden.
+- The tooltip is opened when hovering its target and is hidden when unhovering its target.
+- The default position of the tooltip is bottom-center in relation to its target.
+- The tooltip is not opened when it is disabled and hovering its target.
+- The mouseenter and mouseleave interactions respect the showDelay and the hideDelay values.
+- The tooltip is opened when opening it through the API and is hidden when closing it through the API.
+- The opening and closing methods from the API respect the showDelay and the hideDelay values.
+- The tooltip closes and reopens if it was opened through API and then its target is hovered.
+- The tooltip closes and reopens if opening it through API multiple times.
+- The tooltip respects the passed overlay settings
+- The tooltip emits onOpening, onOpened, onClosing, onClosed events accordingly.
+- The tooltip emits onOpening, onOpened, onClosing, onClosed events with the correct event arguments.
+
 
 ### Manual
-
+- Test the behavior of the tooltip with various overlaySettings.
 ## <a name='limit'>5. Limitations</a>
