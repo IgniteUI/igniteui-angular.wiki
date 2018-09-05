@@ -45,7 +45,7 @@
 
 3.2. Developer Experience
 
-Developers are able to inject the `igx-transaction` service. Then developers should be able to add transaction to the transaction's transaction log. After some transactions are added developers should be able to retrieve updated data source state, including all transactions in the transaction log; update the data source when needed; reset all the transactions in the transaction log; perform undo and redo actions.
+Developers are able to inject the `igx-transaction` service. Then developers should be able to add transaction to the transaction log. After some transactions are added developers should be able to retrieve updated data source state, including all transactions in the transaction log; update the data source when needed; reset all the transactions in the transaction log; perform undo and redo actions.
 
 Here is what will happen with transaction state when new transactions is added:
 * `Add` transactions type - when adding such a transactions one should not provide `initialValue`. After successfully adding of such transactions it will be reflected in aggregated state like `Add` transactions type. If such a transactions is then added with `Delete` transactions type it will be removed from aggregated state. Adding of `Add` transaction type with id which already exists in aggregated state will throw an exception;
