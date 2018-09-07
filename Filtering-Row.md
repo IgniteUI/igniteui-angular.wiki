@@ -97,7 +97,8 @@ As a developer I want to create custom filtering conditions.
 
 
 ### UX Solution 
-<a href="https://ibb.co/mXsPTK"><img src="https://image.ibb.co/hYfYNe/Screen_Shot_2018_08_21_at_11_32_10_AM.png" alt="Screen_Shot_2018_08_21_at_11_32_10_AM" border="0"></a>
+**Idle state**
+![Idle state](https://ibb.co/inLCLK)
 
 ### References
 
