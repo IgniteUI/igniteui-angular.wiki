@@ -98,16 +98,23 @@ As a developer I want to create custom filtering conditions.
 
 ### UX Solution 
 **User journey**
-<a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
 The user journey starts from Idle state where no filter are applied on the filter row.
 
 **Step 1**
 <a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
 As an end user, before applying any filters on idle state, I can see on which columns filters can be applied. The columns on which filters can be applied include transparent chip labeled "No filters applied". The chip set can be cropped if the column width is too small. 
 
+
 **Step 2**
-<a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
-As an end user, I want to apply filter on Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. 
+(<a href="https://ibb.co/isYGxz"><img src="https://preview.ibb.co/dbCn4e/Focus_on_input.png" alt="Focus_on_input" border="0"></a>)
+As an end user, I want to apply filter on Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of the grid (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
+After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. The input brings also selector for the condition AND/OR which initially is set to INACTIVE mode. Before applying any changes, the RESET button at the right end of the filter row is set to DISABLED. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user.
+
+
+**Step 3**
+<a href="https://ibb.co/m5PgEe"><img src="https://preview.ibb.co/jYo8ue/Edit_prefix_condition.png" alt="Edit_prefix_condition" border="0"></a>
+The prefix condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. 
+
 
 
 
