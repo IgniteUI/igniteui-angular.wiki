@@ -100,26 +100,47 @@ As a developer I want to create custom filtering conditions.
 **User journey**
 The user journey starts from Idle state where no filter are applied on the filter row.
 
-**Step 1**
+1. **Idle state (no filters applied)**
 <a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
 As an end user, before applying any filters on idle state, I can see on which columns filters can be applied. The columns on which filters can be applied include transparent chip labeled "No filters applied". The chip set can be cropped if the column width is too small. 
 
 
-**Step 2**
+2. **Input value edit**
 (<a href="https://ibb.co/isYGxz"><img src="https://preview.ibb.co/dbCn4e/Focus_on_input.png" alt="Focus_on_input" border="0"></a>)
 As an end user, I want to apply filter on Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of the grid (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
-After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. The input brings also selector for the condition AND/OR which initially is set to INACTIVE mode. Before applying any changes, the RESET button at the right end of the filter row is set to DISABLED. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user.
+After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. The input brings also selector for the condition AND/OR which initially is set to INACTIVE mode. Before applying any changes, the RESET button at the right end of the filter row is set to DISABLED. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user. If as an end user, I click somewhere out of the filter row or move the focus on a cell out of the filter row by the keyboard arrows, the changes made so far on the filter row are being applied. The same applies also if I click on CLOSE button.
 
 
-**Step 3**
+3. **Edit of the input prefix condition**
 <a href="https://ibb.co/m5PgEe"><img src="https://preview.ibb.co/jYo8ue/Edit_prefix_condition.png" alt="Edit_prefix_condition" border="0"></a>
-The prefix condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. 
+The prefix condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. After change of the prefix condition, the previous typed input value DOES NOT change.
+
+4. **Condition selector edit**
+<a href="https://ibb.co/feCwfK"><img src="https://preview.ibb.co/gKVSnz/OR_selector.png" alt="OR_selector" border="0"></a>
+After editing the input value, if as an end user, I press TAB, the focus is moved to the first option AND of the condition selector AND/OR. Choice between AND/OR is confirmed by pressing ENTER. If as an end user, I press tab (after finishing editing of the input value) three times instead of confirming my choice between AND or OR condition, the focus is moved to RESET button. That is performed if I, as an end user, DO NOT want to add more filters.
+
+5. **Adding more filters**
+<a href="https://ibb.co/fiPOue"><img src="https://preview.ibb.co/e5pZ0K/Adding_more_filters.png" alt="Adding_more_filters" border="0"></a>
+If I want to add more filters, as an end user I have to select between AND and OR condition and to confirm my selection by pressing ENTER. After confirmation, the AND/OR selector goes to selected state indicating my selection and another input and AND/OR selector appear. The focus is on the input value. The user story from now on is the same like in step 2. **Input value edit**
 
 
+6. **Finish adding filters**
+<a href="https://ibb.co/bUToSz"><img src="https://preview.ibb.co/jL8Yue/Finished_editing_filter_row.png" alt="Finished_editing_filter_row" border="0"></a>
+If I, as an end user, DO NOT want to add more filters and want to close filter row EDIT mode, I have to press CLOSE or navigate to that button by using keyboard and pressing ENTER. Then the filter row goes to FILLED state, the input turns to chip that indicates:
+- the prefix condition (Contains, Ends with etc.)
+- the input value (e.g. M)
+- the chip includes also EDIT action icon
 
 
-Immediately after activating the filter row, it is placed an input on focus state (focus on input value). The initial prefix icon is set on STARTS WITH as a most preferred by the user option which can be edited by clicking on the prefix icon. The filter row cell that is on focus extends and overlaps  the other cells on the filter row till reaching the both ends of the grid (that reflects even if horizontal scrolling is performed). Meaningful animation with base point starts from the filter row cell on focus. The  input brings also selector for the condition which initially is set to INACTIVE mode.
-If the user clicks somewhere on the grid out of the filter row on focus, the filter row goes to FILLED mode and the changes made by the user so far are being applied. The same happens if the user clicks on CLOSE button in the right corner.
+7. **Reset filter row**
+<a href="https://ibb.co/eNJDSz"><img src="https://preview.ibb.co/cRZnnz/Reset_filter.png" alt="Reset_filter" border="0"></a>
+If I, as an end user, want to reset all changes made so far on the filter row, I have to navigate to RESET button using the keyboard or mouse. Then, the filter row removes all changes made so far and goes back to its initial state. 
+
+
+8. **Applying filters on another column**
+<a href="https://ibb.co/f9X7nz"><img src="https://preview.ibb.co/cLnwfK/Applying_filters_on_another_column.png" alt="Applying_filters_on_another_column" border="0"></a>
+If I, as an end user, want to apply filter(s) to another column, first I have to CLOSE the edit mode of the filter row for the current column. Then,  I have to select or navigate using keyboard to the chip for the column that I want to edit. The user journey from now on is the same like from step 2. **Input value edit**
+
 
 
 ### References
