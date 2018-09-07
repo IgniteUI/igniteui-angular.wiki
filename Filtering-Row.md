@@ -99,6 +99,7 @@ As a developer I want to create custom filtering conditions.
 ### UX Solution 
 **Idle state**
 <a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
+As an end user, before applying any filters on idle state, I can see on which columns filters can be applied. The columns on which filters can be applied include transparent chip labeled "No filters applied". The chip set can be cropped if the column width is too small. 
 
 ### References
 
