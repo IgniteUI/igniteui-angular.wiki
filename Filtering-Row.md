@@ -138,9 +138,18 @@ If I, as an end user, want to reset all changes made so far on the filter row, I
 
 
 8. **Applying filters on another column**
-<a href="https://ibb.co/f9X7nz"><img src="https://preview.ibb.co/cLnwfK/Applying_filters_on_another_column.png" alt="Applying_filters_on_another_column" border="0"></a>
-If I, as an end user, want to apply filter(s) to another column, first I have to CLOSE the edit mode of the filter row for the current column. Then,  I have to select or navigate using keyboard to the chip for the column that I want to edit. The user journey from now on is the same like from step 2. **Input value edit**
 
+<a href="https://ibb.co/f9X7nz"><img src="https://preview.ibb.co/cLnwfK/Applying_filters_on_another_column.png" alt="Applying_filters_on_another_column" border="0"></a>
+If I, as an end user, want to apply filter(s) to another column, first I have to CLOSE the edit mode of the filter row for the current column. Then,  I have to select or navigate using keyboard to the chip for the column that I want to edit. The user journey from now on is the same like from step 2. **Input value edit** As an end user, I can close the EDIT mode of the filter row also by clicking somewhere on the grid out of the filter row.
+
+
+9. **Filter row on FILLED mode**
+
+<a href="https://ibb.co/gx0oAK"><img src="https://preview.ibb.co/ePPFqK/Filter_row_in_filled_mode.png" alt="Filter_row_in_filled_mode" border="0"></a>
+After applying filters on different columns, we have two possible scenarios shown on the columns named Subject and Assign to. On the first scenario, we can see multiple filters and AND/OR conditions applied. Then, only the selected condition (AND or OR) is displayed. An action icon VIEW MORE indicates if there are more filters that have to be visualized but there is not enough space. Clicking on the VIEW MORE icon turns the cell into filter row in EDIT MODE. The VIEW MORE icon indicates that there more filters applied but they are not visible because of the lack of space. Clicking on the EDIT icon also triggers EDIT MODE for the filter row with focus on the input value of that filter. Clicking somewhere else (not on the filter chips or VIEW MORE icon) inside the filter row cell, DOES NOT trigger the EDIT MODE for the filter row. Chips in FILLED MODE and inputs in EDIT MODE are always left aligned.
+If there is applied filter in very narrow column, it is displayed like this:
+
+<a href="https://ibb.co/kk8pje"><img src="https://image.ibb.co/hREUje/Screen_Shot_2018_09_07_at_6_41_04_PM.png" alt="Screen_Shot_2018_09_07_at_6_41_04_PM" border="0"></a>
 
 
 ### References
