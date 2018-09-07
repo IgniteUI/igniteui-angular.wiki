@@ -97,9 +97,23 @@ As a developer I want to create custom filtering conditions.
 
 
 ### UX Solution 
-**Idle state**
+**User journey**
+<a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
+The user journey starts from Idle state where no filter are applied on the filter row.
+
+**Step 1**
 <a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
 As an end user, before applying any filters on idle state, I can see on which columns filters can be applied. The columns on which filters can be applied include transparent chip labeled "No filters applied". The chip set can be cropped if the column width is too small. 
+
+**Step 2**
+<a href="https://ibb.co/inLCLK"><img src="https://preview.ibb.co/dmQe0K/idle.png" alt="idle" border="0"></a>
+As an end user, I want to apply filter on Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. 
+
+
+
+Immediately after activating the filter row, it is placed an input on focus state (focus on input value). The initial prefix icon is set on STARTS WITH as a most preferred by the user option which can be edited by clicking on the prefix icon. The filter row cell that is on focus extends and overlaps  the other cells on the filter row till reaching the both ends of the grid (that reflects even if horizontal scrolling is performed). Meaningful animation with base point starts from the filter row cell on focus. The  input brings also selector for the condition which initially is set to INACTIVE mode.
+If the user clicks somewhere on the grid out of the filter row on focus, the filter row goes to FILLED mode and the changes made by the user so far are being applied. The same happens if the user clicks on CLOSE button in the right corner.
+
 
 ### References
 
