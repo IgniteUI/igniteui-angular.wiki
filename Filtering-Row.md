@@ -127,7 +127,8 @@ The prefix condition (Contains, Starts with etc.) is predefined with value CONTA
 4. **Condition selector edit**
 
 <a href="https://ibb.co/feCwfK"><img src="https://preview.ibb.co/gKVSnz/OR_selector.png" alt="OR_selector" border="0"></a>
-After editing the input value, if as an end user, I press TAB, the focus is moved to the first option AND of the condition selector AND/OR. Choice between AND/OR is confirmed by pressing ENTER. If as an end user, I press tab (after finishing editing of the input value) three times instead of confirming my choice between AND or OR condition, the focus is moved to RESET button. That is performed if I, as an end user, DO NOT want to add more filters.
+After editing the input value, if as an end user, I press TAB, the focus is moved to the first option AND of the condition selector AND/OR. Choice between AND/OR is confirmed by pressing ENTER. If as an end user, I confirm my choice with ENTER, another input component + AND/OR selector appears (Check 5. **Adding more filters**). This is because if I select AND or OR it means that I have intention to add more filters. Otherwise, I have to close the EDIT mode of the filter row which would state that I want to apply only one filter.
+If as an end user, I press tab (after finishing editing of the input value) three times instead of confirming my choice between AND or OR condition, the focus is moved to RESET button. That is performed if I, as an end user, DO NOT want to add more filters.
 
 
 
