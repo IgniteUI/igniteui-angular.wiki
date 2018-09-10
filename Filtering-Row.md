@@ -61,20 +61,13 @@ As an end user I want to type in the term to the filtering operation in an input
 
 As an end user I want to apply my filter immediately.
 
-As an end user I want to be able to quickly clear my filter (via a clear button in the input field ???via the dropdown???)
+As an end user I want to be able to quickly clear my filter (via a clear button in the input field)
 
 As an end user I want to be able to input only allowed characters for the filter term that apply to the data container (input is masked according to the data container)
 
 As an end user I want the filter to persist after any other operations - paging, grouping, sorting etc.
 
 As an end user I want to be notified if the filter has no results.
-
-
-
-https://indigodesigned.com/share/run/qyx5xvdejr26#f=screen1
-
-
-
 
 ### Dev Stories
 
