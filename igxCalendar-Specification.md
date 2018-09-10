@@ -17,6 +17,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       |              | Initial implementation of test scenarios  |
 | 0.2       | Zdravko Kolev       | 08/07/2018   | Adding disabled dates test scenarios      |
+| 0.3       | Zdravko Kolev       | 10/09/2018   | Update test scenarios for the new `deselectDate` method      |
 
 ## Overview
 
@@ -164,14 +165,41 @@ When a day inside the current month is focused:
 - Initialize a calendar component with `id` property
 - Properly set @Input properties and setters, formatOptions and formatViews
 - Properly render calendar DOM structure, year view, month view
-4. Verify Calendar selection 
-- Single with event
-- Outside of current month - 1, -2 etc
-- Single through API
-- Multiple with event
-- Multiple through API
-- Range with event
-- Range through API
+4. Verify Calendar select and deselect interactions
+- Single selection
+  - With event
+  - Outside of current month - 1, -2 etc
+  - Through API
+- Multiple selection
+  - With event
+  - Multiple through API
+- Range selection
+  - With event
+  - Through API
+- Deselect scenarios
+  - Single selection
+    - Deselect with invalid date, should not be doing anything
+    - Deselect with array of one date (or two dates) should throws an error
+    - Select datetime.now and deselect datetime.now
+    - Select datetime.now and deselect another date
+  - Range selection/deselection
+    - select 5 days and deselect only fraction of dates (3 days in the array) - 
+this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-22'), new Date('2018-09-10')]);
+this.calendar1.deselectDate([new Date('2018-09-26'), new Date('2018-09-28')]);
+
+     - select 5 days and deselect only fraction of dates (one date part of the array, two dates that are not part of the array)
+     - when range type is used, if only one date is passed, there is an error
+     - deselect range with invalid date. Error should be thrown
+  - Multi selection/deselection
+     - Select array of 5 days and deselect all 5 days
+     - Select array of 5 days and deselect array of one days
+     - select array of 5 days and deselect array of 3 dates
+     - Select array of 5 days and deselect array of one days that is not part of the array
+     - select array of 5 days and deselect array of 3 dates that are not part of the array
+     - select array of 5 days and deselect one day (not array) Error? Should there be error
+     - select array of 5 days and deselect one day (array) working without errors
+     - select array of 1 day and deselect one day (not array)
+
 5. Verify Keyboard navigation interactions
 - PageUp/PageDown
 - Home/End/Enter
