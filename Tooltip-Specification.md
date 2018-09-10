@@ -21,7 +21,7 @@ The igxTooltipAction and the igxTooltip directives provide us with a way to disp
 ## <a name='user-stories'>2. User Stories</a>
 
 As a developer, I want to:
-* be able to display a tooltip for a specific element when hovering it with the mouse.
+* be able to display a tooltip for a specific element when hovered with the mouse or focused with the Tab key.
 * be able to hide the tooltip of a specific element when no longer hovering it with the mouse.
 * be able to manually show the a tooltip for a specific element without interacting with the mouse (for example hovering the element).
 * be able to manually hide the tooltip of a specific element without interacting with the mouse.
@@ -35,7 +35,7 @@ As a developer, I want to:
 * be able to enable/disable the tooltip from showing.
 
 As an end user, I want to:
-* be able to display a tooltip for an element when hovering it with the mouse.
+* be able to display a tooltip for an element when hovering with the mouse or focusing with the Tab key.
 * be able to hide the tooltip of an element when no longer hovering it with the mouse.
 * be able to interact with the content of the tooltip.
 
@@ -88,3 +88,6 @@ As an end user, I want to:
 ### Manual
 - Test the behavior of the tooltip with various overlaySettings.
 ## <a name='limit'>5. Limitations</a>
+
+### Design
+<img src="https://image.ibb.co/dwPK79/Artboard.png" alt="Artboard" border="0">
