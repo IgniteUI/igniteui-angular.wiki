@@ -49,7 +49,6 @@ As an end user, I want to:
 | hideDelay | number | Specifies the amount of milliseconds that should pass before hiding the tooltip. |
 | tooltipDisabled | boolean | Specifies if the tooltip should not show when hovering its target with the mouse. (defaults to false) |
 | tooltipHidden | boolean | Indicates if the tooltip is currently hidden. |
-| target | any | Reference to the IgxTooltip. |
 | nativeElement | any | Reference to the native element of the directive. |
 
 ### IgxTooltipActionDirective Methods
@@ -61,11 +60,10 @@ As an end user, I want to:
 ### IgxTooltipActionDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
-| onOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | False | ITooltipEventArgs |
-| onOpened | Emitted when the tooltip is opened. | False | ITooltipEventArgs |
-| onClosing | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | False | ITooltipEventArgs |
-| onClosed | Emitted when the tooltip is closed. | False | ITooltipEventArgs |
-
+| onTooltipOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipOpeningEventArgs |
+| onTooltipOpened | Emitted when the tooltip is opened. | False | ITooltipOpenedEventArgs |
+| onTooltipClosing | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | True | ITooltipClosingEventArgs |
+| onTooltipClosed | Emitted when the tooltip is closed. | False | ITooltipClosedEventArgs |
 
 ## <a name='test'>4. Test Scenarios</a>
 
