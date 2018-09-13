@@ -24,6 +24,7 @@
 | 0.8     | Milko Venkov       | Jun 19, 2018 | Update API and test scenarios             |
 | 0.9     | Milko Venkov       | Jul 05, 2018 | Update the specification                  |
 | 0.10    | Milko Venkov       | Aug 24, 2018 | Update the limitations                    |
+| 0.11    | Milko Venkov       | Sep 13, 2018 | onAnimation event added                   |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -131,13 +132,13 @@ Developers are able to show a Component or ElementRef at desired position.
 
 `IgxOverlayService`
 
-   | Name        | Description                        | Cancelable | Parameters |
-   |-------------|------------------------------------|------------|------------|
-   |onOpening    | Emitted on before overlay shows    | false      |            |
-   |onOpened     | Emitted after overlay shows        | false      |            |
-   |onClosing    | Emitted before overlay hides       | false      |            |
-   |onClosed     | Emitted after  overlay hides       | false      |            |
-
+   | Name        | Description                         | Cancelable | Parameters |
+   |-------------|-------------------------------------|------------|------------|
+   |onOpening    | Emitted before overlay shows        | false      |            |
+   |onOpened     | Emitted after overlay shows         | false      |            |
+   |onClosing    | Emitted before overlay hides        | false      |            |
+   |onClosed     | Emitted after overlay hides         | false      |            |
+   |onAnimation  | Emitted before animation is started | false      |            |
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
