@@ -9,11 +9,11 @@
 5. [Limitations](#limit)
 
 ## <a name='overview'>1. Overview</a>
-The igxTooltipAction and the igxTooltip directives provide us with a way to display a tooltip for a specific element.
+The igxTooltipTarget and the igxTooltip directives provide us with a way to display a tooltip for a specific element.
 
 ### Tooltip with a simple text
 ```html
-<button [igxTooltipAction]="tooltipRef">Hover me</button>
+<button [igxTooltipTarget]="tooltipRef">Hover me</button>
 
 <span #tooltipRef="tooltip" igxTooltip>Hello there, I am a tooltip!</span>
 ```
@@ -42,7 +42,7 @@ As an end user, I want to:
 
 ## <a name='api'>3. API</a>
 
-### IgxTooltipActionDirective Properties
+### igxTooltipTargetDirective Properties
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | showDelay | number | Specifies the amount of milliseconds that should pass before showing the tooltip. |
@@ -51,13 +51,13 @@ As an end user, I want to:
 | tooltipHidden | boolean | Indicates if the tooltip is currently hidden. |
 | nativeElement | any | Reference to the native element of the directive. |
 
-### IgxTooltipActionDirective Methods
+### igxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
 | openTooltip | void | N/A | Opens the tooltip after the specified amount of ms by the `showDelay` property. |
 | closeTooltip | void | N/A | Closes the tooltip after the specified amount of ms by the `hideDelay` property. |
 
-### IgxTooltipActionDirective Events
+### igxTooltipTargetDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
 | onTooltipOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipOpeningEventArgs |
@@ -68,7 +68,7 @@ As an end user, I want to:
 ## <a name='test'>4. Test Scenarios</a>
 
 ### Automation
-- The values of the IgxTooltipActionDirective inputs can be changed.
+- The values of the igxTooltipTargetDirective inputs can be changed.
 - The tooltip is initially hidden.
 - The tooltip is opened when hovering its target and is hidden when unhovering its target.
 - The default position of the tooltip is bottom-center in relation to its target.
