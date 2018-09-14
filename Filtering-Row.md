@@ -89,7 +89,7 @@ I want to apply filtering on the entire grid.
 As a developer I want to create custom filtering conditions.
 
 
-### UX Solution 
+### UX Solution - **PENDING, NEED FNAL REVIEW!**
 **User journey**
 The user journey starts from Idle state where no filter are applied on the filter row.
 
@@ -127,7 +127,7 @@ If as an end user, I press tab (after finishing editing of the input value) thre
 
 5. **Adding more filters**
 
-<a href="https://ibb.co/jF3xjp"><img src="https://preview.ibb.co/cnW6c9/Adding_more_filters.png" alt="Adding_more_filters" border="0"></a>
+<a href="https://ibb.co/hvcGep"><img src="https://preview.ibb.co/fztpzp/Adding_more_filters.png" alt="Adding_more_filters" border="0"></a><br /><a target='_blank' href='https://deleteacc.com/hulu'>delete hulu account</a><br />
 If I want to add more filters, as an end user I have to select between AND and OR condition and to confirm my selection by pressing ENTER. After confirmation, the AND/OR selector goes to selected state indicating my selection and another input and AND/OR selector appear. The focus is on the input value. The user story from now on is the same like in step 2. **Input value edit** If I, as an end user, want to remove one from several filters, I can just remove the input value typed. Then after removing the focus from that input, it disappears as well as the AND/OR condition placed after it. 
 
 
