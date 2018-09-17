@@ -79,6 +79,8 @@ As a developer I want to be able to programmatically set filtering conditions th
 
 As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean)
 
+As a developer I expect that if I specify a complex filtering expression through the API or the end-user creates one through advanced filtering mechanisms e.g. (A and B) or (C and D) the filter row is hidden as it can neither define nor visualize such complex filtering expressions. 
+
 ------------------------------------------------
 
 _In terms of the grid:_
