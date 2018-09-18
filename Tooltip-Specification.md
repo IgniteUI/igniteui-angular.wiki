@@ -43,7 +43,10 @@ As an end user, I want to:
 
 ## <a name='api'>3. API</a>
 
-### igxTooltipTargetDirective Properties
+### IgxTooltipDirective
+Since the **IgxTooltip** directive extends the **IgxToggle** directive and there is no specific functionality it adds apart from some styling classes and attributes, you can refer to the [IgxToggle README](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/directives/toggle/README.md) for additional details.
+
+### IgxTooltipTargetDirective Properties
 | Name | Type | Description |
 | :--- |:--- | :--- |
 | showDelay | number | Specifies the amount of milliseconds that should pass before showing the tooltip. |
@@ -52,13 +55,13 @@ As an end user, I want to:
 | tooltipHidden | boolean | Indicates if the tooltip is currently hidden. |
 | nativeElement | any | Reference to the native element of the directive. |
 
-### igxTooltipTargetDirective Methods
+### IgxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
 | openTooltip | void | N/A | Opens the tooltip after the specified amount of ms by the `showDelay` property. |
 | closeTooltip | void | N/A | Closes the tooltip after the specified amount of ms by the `hideDelay` property. |
 
-### igxTooltipTargetDirective Events
+### IgxTooltipTargetDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
 | onTooltipOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipOpeningEventArgs |
@@ -69,7 +72,7 @@ As an end user, I want to:
 ## <a name='test'>4. Test Scenarios</a>
 
 ### Automation
-- The values of the igxTooltipTargetDirective inputs can be changed.
+- The values of the IgxTooltipTargetDirective inputs can be changed.
 - The tooltip is initially hidden.
 - The tooltip is opened when hovering its target and is hidden when unhovering its target.
 - The default position of the tooltip is bottom-center in relation to its target.
