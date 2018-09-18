@@ -7,6 +7,7 @@
 3. [API](#api)
 4. [Test Scenarios](#test)
 5. [Limitations](#limit)
+6. [Design](#design)
 
 ## <a name='overview'>1. Overview</a>
 The igxTooltipTarget and the igxTooltip directives provide us with a way to display a tooltip for a specific element.
@@ -87,7 +88,9 @@ As an end user, I want to:
 
 ### Manual
 - Test the behavior of the tooltip with various overlaySettings.
-## <a name='limit'>5. Limitations</a>
 
-### Design
+## <a name='limit'>5. Limitations</a>
+Currently in order to set a simple text tooltip to an element, rather than setting a single input property for example, the developer has to create an additional DOM element that contains the tooltip text and mark the DOM element as an IgxTooltip.
+
+## <a name='design'>6. Design</a>
 <img src="https://image.ibb.co/dwPK79/Artboard.png" alt="Artboard" border="0">
