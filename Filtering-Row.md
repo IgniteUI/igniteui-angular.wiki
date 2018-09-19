@@ -131,11 +131,13 @@ After activating the filter row edit mode, it is being placed an input on focus 
 **<a href="https://ibb.co/bXCm9z"><img src="https://thumb.ibb.co/bXCm9z/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>**
 
 
-8. **Add third filter - input value** 
+8. **Add third filter - input value**
+
 **<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
 
 
 8. **Add third filter - input value** 
+
 **<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
 
 
