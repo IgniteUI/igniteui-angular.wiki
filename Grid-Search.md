@@ -76,6 +76,6 @@ Add an API that would easily let the developer implement search functionality wi
 * Test the performance of the findNext/findPrev methods when the grid has a lot of data
 
 ## <a name='limit'>5. Limitations</a>
-* The search functionality will not work properly when using custom cell templates
+* The search functionality will replace any cell template with a div element and spans which highlight the searched text in the cell value. This means that it can lead to unexpected behavior when you have more complicated templates, containing several elements or events hooked into the template. If you have a column with such template, you should either use alternative approaches, such as a column formatter, or to set the `searchable` property on the column to false.
 * The search will not work properly when using remote virtualization
 * When the text in the cell is too large to fit and the text we are looking for is cut off by the ellipsis, we will still scroll to the cell and include it in the match count, but nothing will be highlighted
