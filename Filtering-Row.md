@@ -116,9 +116,11 @@ After activating the filter row edit mode, it is being placed an input on focus 
 **<a href="https://ibb.co/kotwbe"><img src="https://thumb.ibb.co/kotwbe/Add_input_value.png" alt="Add_input_value" border="0"></a>**
 
 
+
 4. **Add second filter - condition** 
  
 **<a href="https://ibb.co/ktuKwe"><img src="https://thumb.ibb.co/ktuKwe/Add_second_filter_condition_selection.png" alt="Add_second_filter_condition_selection" border="0"></a>**
+
 
 
 5. **Add second filter - input value** 
@@ -126,9 +128,11 @@ After activating the filter row edit mode, it is being placed an input on focus 
 **<a href="https://ibb.co/juKcGe"><img src="https://thumb.ibb.co/juKcGe/6_Add_second_filter_input_value.png" alt="6_Add_second_filter_input_value" border="0"></a>**
 
 
+
 6. **One filter only added** 
 
 **<a href="https://ibb.co/bMs6be"><img src="https://thumb.ibb.co/bMs6be/One_filter_only_added.png" alt="One_filter_only_added" border="0"></a>**
+
 
 
 7. **Add third filter - condition** 
@@ -136,9 +140,11 @@ After activating the filter row edit mode, it is being placed an input on focus 
 **<a href="https://ibb.co/bXCm9z"><img src="https://thumb.ibb.co/bXCm9z/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>**
 
 
+
 8. **Add third filter - input value**
 
 **<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
+
 
 
 8. **Focus on condition selector** 
