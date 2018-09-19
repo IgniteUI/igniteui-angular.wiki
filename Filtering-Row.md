@@ -153,6 +153,46 @@ After activating the filter row edit mode, it is being placed an input on focus 
 
 
 
+10. **Add 3rd filter - define condition**
+
+<a href="https://ibb.co/eizV2K"><img src="https://thumb.ibb.co/eizV2K/10_Add_3rd_filter_define_condition.png" alt="10_Add_3rd_filter_define_condition" border="0"></a>
+
+
+
+11. **Add filter to another column**
+
+<a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
+
+
+
+12. **Mutliple filters added**
+
+<a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
+
+
+
+13. **Edit condition**
+
+<a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
+
+
+
+14. **Filter on focus**
+
+<a href="https://ibb.co/h7cgbe"><img src="https://thumb.ibb.co/h7cgbe/14_Filter_on_focus.png" alt="14_Filter_on_focus" border="0"></a>
+
+
+
+15. **Filter on focus in edit mode**
+
+<a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
+
+
+
+
+
+
+
 
 ### References
 
