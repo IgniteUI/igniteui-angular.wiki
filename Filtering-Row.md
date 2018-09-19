@@ -99,7 +99,7 @@ The user journey starts from Idle state where no filter are applied on the filte
 
 1. **Idle state (no filters applied)**
 
-<a href="https://ibb.co/hHdwc9"><img src="https://preview.ibb.co/bEzf4p/Idle.png" alt="Idle" border="0"></a>
+https://ibb.co/jX6eUz alt="Idle" border="0"></a>
 As an end user, before applying any filters on idle state, I can see on which columns filters can be applied. The columns on which filters can be applied include transparent chip labeled "No filters applied". The chip set can be cropped if the column width is too small. 
 
 
