@@ -147,7 +147,7 @@ After activating the filter row edit mode, it is being placed an input on focus 
 
 
 
-8. **Focus on condition selector** 
+9. **Focus on condition selector** 
 
 **<a href="https://ibb.co/bsReUz"><img src="https://thumb.ibb.co/bsReUz/9_Focus_on_condition_selector.png" alt="9_Focus_on_condition_selector" border="0"></a>**
 
