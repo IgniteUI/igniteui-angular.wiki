@@ -110,11 +110,35 @@ As an end user, before applying any filters on idle state, I can see on which co
 As an end user, I want to apply filter on Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of the grid (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
 After activating the filter row edit mode, it is being placed an input on focus on the input value. The condition (Contains, Starts with etc.) is predefined with value CONTAINS, but if, as an end user, I want to change it, I can go back using mouse or SHIFT+TAB. The input brings also selector for the condition AND/OR which initially is set to INACTIVE mode. Before applying any changes, the RESET button at the right end of the filter row is set to DISABLED. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user. If as an end user, I click somewhere out of the filter row or move the focus on a cell out of the filter row by the keyboard arrows, the changes made so far on the filter row are being applied. The same applies also if I click on CLOSE button.
 
-3. **<a href="https://ibb.co/kotwbe"><img src="https://thumb.ibb.co/kotwbe/Add_input_value.png" alt="Add_input_value" border="0"></a>**
 
-4. **<a href="https://ibb.co/ktuKwe"><img src="https://thumb.ibb.co/ktuKwe/Add_second_filter_condition_selection.png" alt="Add_second_filter_condition_selection" border="0"></a>**
+3. **Add input value** 
+**<a href="https://ibb.co/kotwbe"><img src="https://thumb.ibb.co/kotwbe/Add_input_value.png" alt="Add_input_value" border="0"></a>**
 
-5. **<a href="https://ibb.co/bMs6be"><img src="https://thumb.ibb.co/bMs6be/One_filter_only_added.png" alt="One_filter_only_added" border="0"></a>**
+
+4. **Add second filter - condition**  
+**<a href="https://ibb.co/ktuKwe"><img src="https://thumb.ibb.co/ktuKwe/Add_second_filter_condition_selection.png" alt="Add_second_filter_condition_selection" border="0"></a>**
+
+
+5. **Add second filter - input value** 
+**<a href="https://ibb.co/juKcGe"><img src="https://thumb.ibb.co/juKcGe/6_Add_second_filter_input_value.png" alt="6_Add_second_filter_input_value" border="0"></a>**
+
+
+6. **One filter only added** 
+**<a href="https://ibb.co/bMs6be"><img src="https://thumb.ibb.co/bMs6be/One_filter_only_added.png" alt="One_filter_only_added" border="0"></a>**
+
+
+7. **Add third filter - condition** 
+**<a href="https://ibb.co/bXCm9z"><img src="https://thumb.ibb.co/bXCm9z/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>**
+
+
+8. **Add third filter - input value** 
+**<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
+
+
+8. **Add third filter - input value** 
+**<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
+
+
 
 
 ### References
