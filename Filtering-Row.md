@@ -142,13 +142,15 @@ If as a user, I want to have only one filter, I can close the EDIT mode of the f
 7. **Define condition between 2 chips** 
 
 **<a href="https://ibb.co/bXCm9z"><img src="https://thumb.ibb.co/bXCm9z/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>**
-After the second filter confirmation, the AND/OR condition appears between the two filter-chips. The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list. By default, the dropdown is closed with AND condition selected, so if I, as a user, want to change it to OR, I can edit it.
+After the second filter confirmation, the AND/OR condition appears between the two filter-chips. The focus moves again to the condition selector at the input prefix.
 
 
 
 8. **Add third filter - input value**
 
 **<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
+
+After confirming selection of the condition, the focus moves to the input value.
 
 
 
@@ -157,17 +159,14 @@ After the second filter confirmation, the AND/OR condition appears between the t
 
 **<a href="https://ibb.co/bsReUz"><img src="https://thumb.ibb.co/bsReUz/9_Focus_on_condition_selector.png" alt="9_Focus_on_condition_selector" border="0"></a>**
 
-
-
-10. **Add 3rd filter - define condition**
-
-<a href="https://ibb.co/eizV2K"><img src="https://thumb.ibb.co/eizV2K/10_Add_3rd_filter_define_condition.png" alt="10_Add_3rd_filter_define_condition" border="0"></a>
+The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list. By default, the dropdown is closed with AND condition selected, so if I, as a user, want to change it to OR, I have to select it and edit it.
 
 
 
 11. **Add filter to another column**
 
 <a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
+If I, as an end user, want to add filter to another column, I have first to CLOSE the edit mode of the current edited row and then start adding filters for another column.
 
 
 
