@@ -23,6 +23,7 @@
 * [Grid Search](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)
 * [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)
 * [Column Moving](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)
+* [Advanced Filter Dialog](https://github.com/IgniteUI/igniteui-angular/wiki/Advanced-Filter-Dialog)
 ***
 
 #### igxTreeGrid
