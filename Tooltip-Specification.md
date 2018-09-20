@@ -58,16 +58,14 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 ### IgxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-| openTooltip | void | N/A | Opens the tooltip after the specified amount of ms by the `showDelay` property. |
-| closeTooltip | void | N/A | Closes the tooltip after the specified amount of ms by the `hideDelay` property. |
+| showTooltip | void | N/A | Shows the tooltip after the amount of ms specified by the `showDelay` property. |
+| hideTooltip | void | N/A | Hides the tooltip after the amount of ms specified by the `hideDelay` property. |
 
 ### IgxTooltipTargetDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
-| onTooltipOpening | Emitted when the tooltip starts opening. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipOpeningEventArgs |
-| onTooltipOpened | Emitted when the tooltip is opened. | False | ITooltipOpenedEventArgs |
-| onTooltipClosing | Emitted when the tooltip starts closing. (This event is fired before the start of the countdown to hiding the tooltip.) | True | ITooltipClosingEventArgs |
-| onTooltipClosed | Emitted when the tooltip is closed. | False | ITooltipClosedEventArgs |
+| onTooltipShow | Emitted when the tooltip starts showing. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipShowEventArgs |
+| onTooltipHide | Emitted when the tooltip starts hiding. (This event is fired before the start of the countdown to hiding the tooltip.) | True | ITooltipHideEventArgs |
 
 ## <a name='test'>4. Test Scenarios</a>
 
