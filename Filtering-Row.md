@@ -173,30 +173,31 @@ If I, as an end user, want to add filter to another column, I have first to CLOS
 12. **Mutliple filters added**
 
 <a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
-After closing the EDIT mode of the filter row, it visually changes to VIEW mode. There are no visual changes of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If 
+After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
+- in the first case at least we can place one filter fully, then VIEW MORE icon indicates that there is hidden filters and/or conditions
+- in the second case, the grid column is so narrow, that it does not let even one filter chip to be fully placed; in that case the chip is cropped without VIEW MORE icon; AND/OR condition cannot be placed cropped; if the user enters EDIT mode of selected column by clicking on the filter chip, all filters are being revealed, despite in VIEW mode some are totally hidden.
+If I, as an end user, want to edit some of the chips that has been added, I can select it either navigating with TAB, then ENTER or selecting it directly with the mouse. Then the filter row goes to EDIT MODE and the selected chip goes to FOCUSED AND SELECTED STATE. If I navigate with TAB, then select VIEW MORE icon with ENTER or use the mouse to select VIEW MORE icon, it transforms the filter row from VIEW to EDIT MODE with focus on the first chip. 
 
 
 
-13. **Edit condition**
+12. **Reset filters**
 
 <a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
+RESET option turns all changes back to idle state.
 
 
 
 14. **Filter on focus**
 
-<a href="https://ibb.co/h7cgbe"><img src="https://thumb.ibb.co/h7cgbe/14_Filter_on_focus.png" alt="14_Filter_on_focus" border="0"></a>
+<a href="https://ibb.co/hTOKWe"><img src="https://thumb.ibb.co/hTOKWe/14_Filter_on_focus.png" alt="14_Filter_on_focus" border="0"></a>
+When moving through the filter row, the added filter chips may take idle (e.g. chips 1 and 3) or focus state (example chip 2). 
 
 
 
 15. **Filter on focus in edit mode**
 
 <a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
-
-
-
-
-
+If I, as an end user, want to re-edit chip that has already been added (go to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input. When, I finish editing filter chip and confirm it with ENTER, the focus stays on that chip, but the chip is already in FOCUSED STATE.
 
 
 
