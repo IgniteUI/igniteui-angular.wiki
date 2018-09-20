@@ -2,7 +2,7 @@
 
 Angular CLI provides a way to hook into the `ng update` process for the package by exposing a collection of migration schematics.
 
-Besides the schematics setup, the repo migration has a base `UpdateChanges` class implementation that word with simple JSON config files and offers built-in functionality for:
+Besides the schematics setup, the repo migration has a base `UpdateChanges` class implementation that works with simple JSON config files and offers built-in functionality for:
 - Typescript
   - Rename a Class
 - HTML Templates (all can be either renamed or removed)
