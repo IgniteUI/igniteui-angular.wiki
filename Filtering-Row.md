@@ -166,13 +166,14 @@ The AND/OR selector is represented by flat button with chevron icon because it o
 11. **Add filter to another column**
 
 <a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
-If I, as an end user, want to add filter to another column, I have first to CLOSE the edit mode of the current edited row and then start adding filters for another column.
+If I, as an end user, want to add filter to another column, I have first to CLOSE the edit mode of the current edited row and then start adding filters for another column. After closing it, all applied so far changes stay active.
 
 
 
 12. **Mutliple filters added**
 
 <a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
+After closing the EDIT mode of the filter row, it visually changes to VIEW mode. There are no visual changes of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If 
 
 
 
