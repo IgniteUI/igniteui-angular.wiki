@@ -94,4 +94,7 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 Currently in order to set a simple text tooltip to an element, rather than setting a single input property for example, the developer has to create an additional DOM element that contains the tooltip text and mark the DOM element as an IgxTooltip.
 
 ## <a name='design'>6. Design</a>
+defaults:
+<img src="https://image.ibb.co/nxeSCU/default_tooltip.png" alt="Artboard" border="0">
+custom:
 <img src="https://image.ibb.co/dwPK79/Artboard.png" alt="Artboard" border="0">
