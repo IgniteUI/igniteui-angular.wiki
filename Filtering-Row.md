@@ -104,30 +104,31 @@ As an end user, before applying any filters, on idle state I can see on which co
 
 
 
-2. **Input value edit**
+2. **Edit condition**
 
 <a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
 As an end user, I want to apply filter on e.g. Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of viewport of the grid  (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
-After activating the filter row edit mode, an input value is placed. Initially the dropdown representing the condition (on the prefix of the input) is showing the possible conditions that can be applied for that type of data. The selection is on the first option of the list which is reflected also on the prefix icon of the input. The RESET button is disabled. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user.
+After activating the filter row edit mode, an placeholder input value is placed. Initially the dropdown representing the condition (on the prefix of the input) is showing the possible conditions that can be applied for that type of data. The selection is on the first option of the list which is reflected also on the prefix icon of the input. The RESET button is disabled. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user.
 
 
 3. **Add input value** 
 
-**<a href="https://ibb.co/kotwbe"><img src="https://thumb.ibb.co/kotwbe/Add_input_value.png" alt="Add_input_value" border="0"></a>**
-After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
+**<a href="https://ibb.co/jqwZu9"><img src="https://thumb.ibb.co/jqwZu9/3_Add_input_value.png" alt="3_Add_input_value" border="0"></a>  <a href="https://ibb.co/nhDB7U"><img src="https://thumb.ibb.co/nhDB7U/3_1_Add_input_value.png" alt="3_1_Add_input_value" border="0"></a>**
+After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. Then, on the filter row is visualized empty chip in EDIT mode with the condition that has selected in the previous step. When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
+
+
 
 4. **Add second filter - condition** 
  
 **<a href="https://ibb.co/ktuKwe"><img src="https://thumb.ibb.co/ktuKwe/Add_second_filter_condition_selection.png" alt="Add_second_filter_condition_selection" border="0"></a>**
-After confirmation, the focus is moved again to the condition selection at the prefix of the input. 
-
+After confirmation, the focus is moved again to the condition selection at the prefix of the input. The previously edited chip goes from EDIT mode to IDLE state.
 
 
 
 5. **Add second filter - input value** 
 
-**<a href="https://ibb.co/juKcGe"><img src="https://thumb.ibb.co/juKcGe/6_Add_second_filter_input_value.png" alt="6_Add_second_filter_input_value" border="0"></a>**
-After confirming by pressing ENTER, the focus moves to the input value of the input. 
+**<a href="https://ibb.co/ffF8nU"><img src="https://thumb.ibb.co/ffF8nU/6_Add_second_filter_input_value.png" alt="6_Add_second_filter_input_value" border="0"></a>**
+After confirming by pressing ENTER, the focus moves to the input value of the input. In addition, second chip in EDIT mode and AND selector before it appear.
 
 
 
@@ -141,63 +142,55 @@ If as a user, I want to have only one filter, I can close the EDIT mode of the f
 
 7. **Define condition between 2 chips** 
 
-**<a href="https://ibb.co/bXCm9z"><img src="https://thumb.ibb.co/bXCm9z/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>**
-After the second filter confirmation, the AND/OR condition appears between the two filter-chips. The focus moves again to the condition selector at the input prefix.
+**<a href="https://ibb.co/dqrdMp"><img src="https://thumb.ibb.co/dqrdMp/9_Focus_on_condition_selector.png" alt="9_Focus_on_condition_selector" border="0"></a>**
+If I, as an end user, want to edit the AND/OR selector, I can navigate there by the keyboard or mouse and edit it. By default, the AND/OR selector is set to AND value. Edit of AND/OR selector can be done always when the filter row is in EDIT mode. The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list.
 
 
 
 8. **Add third filter - input value**
 
-**<a href="https://ibb.co/mnb7Ge"><img src="https://thumb.ibb.co/mnb7Ge/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
+**<a href="https://ibb.co/fN94u9"><img src="https://thumb.ibb.co/fN94u9/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>  <a href="https://ibb.co/fnG0Z9"><img src="https://thumb.ibb.co/fnG0Z9/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
 
-After confirming selection of the condition, the focus moves to the input value.
-
-
-
-
-9. **Focus on condition selector** 
-
-**<a href="https://ibb.co/bsReUz"><img src="https://thumb.ibb.co/bsReUz/9_Focus_on_condition_selector.png" alt="9_Focus_on_condition_selector" border="0"></a>**
-
-The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list. By default, the dropdown is closed with AND condition selected, so if I, as a user, want to change it to OR, I have to select it and edit it.
+After confirming selection of the condition, again the focus moves first to the condition, then - to the input value.
 
 
 
-11. **Add filter to another column**
+
+9. **Add filter to another column**
 
 <a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
 If I, as an end user, want to add filter to another column, I have first to CLOSE the edit mode of the current edited row and then start adding filters for another column. After closing it, all applied so far changes stay active.
 
 
 
-12. **Mutliple filters added**
+10. **Mutliple filters added**
 
 <a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
 After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
-- in the first case at least we can place one filter fully, then VIEW MORE icon indicates that there is hidden filters and/or conditions
-- in the second case, the grid column is so narrow, that it does not let even one filter chip to be fully placed; in that case the chip is cropped without VIEW MORE icon; AND/OR condition cannot be placed cropped; if the user enters EDIT mode of selected column by clicking on the filter chip, all filters are being revealed, despite in VIEW mode some are totally hidden.
+- in the first case we can place at least one filter fully, then VIEW MORE icon indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon put focus on the first filter chip. But if there are more than one visible chips in VIEW MODE and, for example, the user selects the second chip, then going in EDIT mode will put focus on the second chip.
+- in the second case, the grid column is so narrow, that it does not let even one filter chip to be fully placed - in that case the chip is cropped without VIEW MORE icon; AND/OR condition cannot be placed cropped; if the user enters EDIT mode of selected column by clicking on the filter chip, all filters are being revealed, despite in VIEW mode some are totally hidden. After going to EDIT mode, the focus is on the first chip (which is also the only visible in VIEW mode chip).
 If I, as an end user, want to edit some of the chips that has been added, I can select it either navigating with TAB, then ENTER or selecting it directly with the mouse. Then the filter row goes to EDIT MODE and the selected chip goes to FOCUSED AND SELECTED STATE. If I navigate with TAB, then select VIEW MORE icon with ENTER or use the mouse to select VIEW MORE icon, it transforms the filter row from VIEW to EDIT MODE with focus on the first chip. 
 
 
 
-12. **Reset filters**
+11. **Reset filters**
 
 <a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
 RESET option turns all changes back to idle state.
 
 
 
-14. **Filter on focus**
+12. **Filter on focus**
 
 <a href="https://ibb.co/hTOKWe"><img src="https://thumb.ibb.co/hTOKWe/14_Filter_on_focus.png" alt="14_Filter_on_focus" border="0"></a>
 When moving through the filter row, the added filter chips may take idle (e.g. chips 1 and 3) or focus state (example chip 2). 
 
 
 
-15. **Filter on focus in edit mode**
+13. **Filter on focus in edit mode**
 
 <a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
-If I, as an end user, want to re-edit chip that has already been added (go to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input. When, I finish editing filter chip and confirm it with ENTER, the focus stays on that chip, but the chip is already in FOCUSED STATE.
+If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input. When, I finish editing the filter chip and confirm it with ENTER, the focus stays on that chip and the chip is already in FOCUSED STATE.
 
 
 
