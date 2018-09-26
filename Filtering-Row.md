@@ -106,7 +106,15 @@ As an end user, before applying any filters, on idle state I can see on which co
 
 2. **Edit condition**
 
-<a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
+<a href="https://ibb.co/f05pwp"><img src="https://preview.ibb.co/eaCDNU/2_1_Edit_condition_1st_time_selection_preselected_value.png" alt="2 1 Edit condition 1st time selection preselected value" border="0" /></a>
+When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value.
+
+<a href="https://ibb.co/iCDbbp"><img src="https://preview.ibb.co/meptNU/2_2_Edit_condition_selected_and_focus_states.png" alt="2 2 Edit condition selected and focus states" border="0" /></a>
+Here are shown both selected and focus state, e.g. when the user has selected a condition and then navigates through the dropdown with the keyboard arrows. 
+
+<a href="https://ibb.co/gZDyp9"><img src="https://preview.ibb.co/kAGwbp/2_3_Edit_condition_only_selected_state_reopening_the_dropdown.png" alt="2 3 Edit condition only selected state reopening the dropdown" border="0" /></a>
+Here is shown the case when the user has selected a condition, closes the dropdown, then opens it again for re-edit and the dropdown displays initially user's previous selection.
+
 As an end user, I want to apply filter on e.g. Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of viewport of the grid  (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
 After activating the filter row edit mode, an placeholder input value is placed. Initially the dropdown representing the condition (on the prefix of the input) is showing the possible conditions that can be applied for that type of data. The selection is on the first option of the list which is reflected also on the prefix icon of the input. The RESET button is disabled. CLOSE button in the right end of the filter row closes the EDIT mode of the filter row and DO NOT reset the filter row or remove the changes applied so far by the user.
 
@@ -116,6 +124,9 @@ After activating the filter row edit mode, an placeholder input value is placed.
 **<a href="https://ibb.co/jqwZu9"><img src="https://thumb.ibb.co/jqwZu9/3_Add_input_value.png" alt="3_Add_input_value" border="0"></a>  <a href="https://ibb.co/nhDB7U"><img src="https://thumb.ibb.co/nhDB7U/3_1_Add_input_value.png" alt="3_1_Add_input_value" border="0"></a>**
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. Then, on the filter row is visualized empty chip in EDIT mode with the condition that has selected in the previous step. When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
 
+
+**<a href="https://ibb.co/b57r99"><img src="https://thumb.ibb.co/b57r99/3_2_Null_condition.png" alt="3_2_Null_condition" border="0"></a>**
+If the condition is Null which does not let the user type input value, the input value displays as a placeholder only text "Null" and that text cannot be edited by the user. The filter chip also displays both the Null icon and text "Null".
 
 
 4. **Add second filter - condition** 
