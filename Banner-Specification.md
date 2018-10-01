@@ -4,8 +4,8 @@
 
 ## Objectives
 Provide means for developers to implement a mechanism that is less transient than a Snackbar and less obtrusive than a Dialog to display context-specific information with minimal efforts.   
-![](https://image.ibb.co/iAYizK/Simple.png) 
-![](https://image.ibb.co/iQCMmz/Complex.png)
+![Simpler Layout](https://image.ibb.co/iAYizK/Simple.png) 
+![More Complex Layout](https://image.ibb.co/iQCMmz/Complex.png)
 
 ## User Stories 
 
