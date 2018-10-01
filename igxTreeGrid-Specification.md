@@ -11,6 +11,7 @@
     
 ## <a name='overview'>1. Overview</a>
 The igxTreeGrid control is intended to visualize hierarchical data with consistent data schema in the tabular fashion of the igxGrid. Tree Grid's default styling follows Google's material design guidelines and is consistent with the igxGrid.
+![](https://image.ibb.co/dekcte/TreeGrid.png)
 
 ### Objectives
 Provide Ignite UI for Angular igx-treegrid component that supports the existing igx-gird features:
@@ -69,7 +70,7 @@ Additionally the hierarchical nature of the data affords modifications to the fo
 
 > Story 2: As an end user, I expect that non-leaf and leaf level nodes are indented in a way that indicates how they relate to their parent.
 
-> Story 3: As an end user, I want to be able to filter the entries for a certain column so that only records matching the criterion that I have set are displayed. Filtering is applied to all hierarchy levels meaning that all nodes matching the criterion are shown and additionally their location in the hierarchy is reflected.
+> Story 3: As an end user, I want to be able to filter the entries for a certain column so that only records matching the criterion that I have set are displayed and their parents in a grayed out fashion to provide additional context. Filtering is applied to all hierarchy levels meaning that all nodes matching the criterion are shown by expanding their parents when needed.
 
 > Story 4: As an end user, I want to be given the option to sort the records in the tree grid in ascending/descending order by any column, representing property of the entry.  Sorting would work between siblings in the data hierarchy and will affect all levels and records recursively.
 
