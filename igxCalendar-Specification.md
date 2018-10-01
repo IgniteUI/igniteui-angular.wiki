@@ -18,6 +18,7 @@
 | 0.1       | Zdravko Kolev       |              | Initial implementation of test scenarios  |
 | 0.2       | Zdravko Kolev       | 08/07/2018   | Adding disabled dates test scenarios      |
 | 0.3       | Zdravko Kolev       | 10/09/2018   | Update test scenarios for the new `deselectDate` method      |
+| 0.4       | Nadia Robakova      | 01/10/2018   | Update test scenarios for the new `deselectDate` method for range selection     |
 
 ## Overview
 
@@ -183,13 +184,16 @@ When a day inside the current month is focused:
     - Select datetime.now and deselect datetime.now
     - Select datetime.now and deselect another date
   - Range selection/deselection
-    - select 5 days and deselect only fraction of dates (3 days in the array) - 
-this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-22'), new Date('2018-09-10')]);
-this.calendar1.deselectDate([new Date('2018-09-26'), new Date('2018-09-28')]);
-
-     - select 5 days and deselect only fraction of dates (one date part of the array, two dates that are not part of the array)
-     - when range type is used, if only one date is passed, there is an error
-     - deselect range with invalid date. Error should be thrown
+	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect with bigger range that includes it (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-30')]);). Selection should be cleared
+	- Select a range and deselect with a range which is not in the selection. Selection should not be cleared.
+	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect a range which includes beginning or end of the selection (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-27')]);). Only a part of detes shoul be delected.
+	- Select a range (this.calendar1.selectDate([new Date('2018-09-20'), new Date('2018-09-28')]) and deselect a range in the middle of the selection (this.calendar1.deselectDate([new Date('2018-09-22'), new Date('2018-09-24')]);). An error should be returned
+	- When range type is used, if only one date is passed, there is an error
+	- Select/deselect a range with array of only one date  (this.calendar1.selectDate([new Date('2018-09-20')]). This date should be selected.
+	- Select 5 days this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-22'), new Date('2018-09-10')]);. A range between the lowest and the bigger dates should be selected.
+	- Deselect with array with dates this.calendar1.deselectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-21'),]);. A range between the bigger and the lower dates should be deselected.
+    - Deselect/Select range with invalid date. Error should be thrown
+	- Select/deselect a range with invalid date and valid dates. A range with the valid dates should be selected/deselected.
   - Multi selection/deselection
      - Select array of 5 days and deselect all 5 days
      - Select array of 5 days and deselect array of one days
