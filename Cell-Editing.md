@@ -4,6 +4,8 @@
 - [User Stories](#user-stories)
         - [Developer](#developer)
         - [End user](#end-user)
+- [Row editing](#row-editing)
+
 # Revision history
 
 | Version   | User                | Date         | Notes         |
@@ -56,7 +58,16 @@ with the default editing templates provided by the grid and/or the ones supplied
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
 
 # Row Editing
+
 ![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
 ![Transactions](https://user-images.githubusercontent.com/1702064/45551616-2ea3d100-b837-11e8-954c-6c843a767ae1.png)
 
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
+
+## Additional Keyboard Navigation Scenarios
+1. As an end user, I want to commit the changes to the whole row when I:
+    - Press the `Enter` key
+    - Press the `F2` key
+2. As an end user, I want to move the focus from one editable cell in the row to the next, and from the right-most editable cell to the CANCEL and DONE buttons, and from the DONE button to the left-most editable cell within the currently edited row.
+    - Press the `Tab` key
+    - Press the `Shift + Tab` key for the opposite direction
