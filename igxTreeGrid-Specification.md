@@ -17,6 +17,9 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 - Sorting
 
  - Filtering
+![](https://ibb.co/gMyxte) 
+![](https://ibb.co/kMw6mz) 
+![](https://ibb.co/gzNe6z)
 
  - Editing
 
