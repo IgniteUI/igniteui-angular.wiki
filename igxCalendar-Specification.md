@@ -186,7 +186,7 @@ When a day inside the current month is focused:
   - Range selection/deselection
 	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect with bigger range that includes it (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-30')]);). Selection should be cleared
 	- Select a range and deselect with a range which is not in the selection. Selection should not be cleared.
-	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect a range which includes beginning or end of the selection (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-27')]);). Only a part of detes shoul be delected.
+	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect a range which includes beginning or end of the selection (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-27')]);). Only a part of detes shoul be deselected.
 	- Select a range (this.calendar1.selectDate([new Date('2018-09-20'), new Date('2018-09-28')]) and deselect a range in the middle of the selection (this.calendar1.deselectDate([new Date('2018-09-22'), new Date('2018-09-24')]);). An error should be returned
 	- When range type is used, if only one date is passed, there is an error
 	- Select/deselect a range with array of only one date  (this.calendar1.selectDate([new Date('2018-09-20')]). This date should be selected.
