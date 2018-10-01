@@ -1,6 +1,6 @@
 ## Overview
 
-**igx-banner** supports banner component that is shown at the full width of the screen above or below the app content.
+**igx-banner** supports banner component that is shown at the full width of the screen above the app content but below navigation bars if available.
 
 ## Objectives
 Provide means for developers to implement a mechanism that is less transient than a Snackbar and less obtrusive than a Dialog to display context-specific information with minimal efforts.   
