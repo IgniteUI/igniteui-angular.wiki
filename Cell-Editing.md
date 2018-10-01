@@ -11,6 +11,7 @@
 | 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft |
 | 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update|
 | 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs|
+| 0.4 | Stefan Ivanov | Oct 1, 2018 | Adding row edit scenarios |
 
 # Overview
 
@@ -53,3 +54,9 @@ with the default editing templates provided by the grid and/or the ones supplied
 4. As an end user, I want to discard the changes to the cell value when I:
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
+
+# Row Editing
+![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
+![Transactions](https://user-images.githubusercontent.com/1702064/45551616-2ea3d100-b837-11e8-954c-6c843a767ae1.png)
+
+[Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
