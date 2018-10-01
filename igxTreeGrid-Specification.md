@@ -17,9 +17,7 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 - Sorting
 
  - Filtering
-![](https://ibb.co/gMyxte) 
-![](https://ibb.co/kMw6mz) 
-![](https://ibb.co/gzNe6z)
+![](https://image.ibb.co/mzkcte/Filtered_Tree_Grid.png)
 
  - Editing
 
@@ -46,6 +44,7 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 Additionally the hierarchical nature of the data affords modifications to the following Grid features:
 
  - Column Summaries - for the Tree Grid summaries are also defined for the current context / level
+![](https://image.ibb.co/gE1Hte/Tree_Grid_with_Summaries.png) 
 
 ## <a name='user-stories'>2. User Stories</a>
 
