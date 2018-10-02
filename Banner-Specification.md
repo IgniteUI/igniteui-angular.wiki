@@ -39,6 +39,26 @@ More Complex Layout
 * The end user could interact with the Banner through the actions triggered by the provided action buttons.
 * The citizen developer has all ARIA tags that apply.
 
+## Test Scenarios
+
+### Automation
+* Banner can contain an informative text message and optionally supplement it using a supporting illustration (icon or image).
+* Banner contains at least one and up to two text buttons with the dismissive action placed on the left and the confirming action on the right.
+* Buttons are placed under the banner message or on the same line if there is enough room to fit both.
+* Banner template can be customized using ng-content
+* Banner spans the entire width of the screen.
+* When there is a top app bar the banner appears at the top of the screen below it and remains on screen while content scrolls.
+* Banner remains at the top of the screen even when bottom navigation is present.
+* When a banner appears with a persistent search bar, it is placed below the search bar.
+* Banner remains on screen when scrolling pannable content, such as a map.
+* When there is a navigation drawer banner appears slightly above just the content (on the y-axis), at the same elevation as that content rather than across the full width of the screen.
+* In cases when a banner appears after a screen loads it animates from the top of a layout pushing the content downwards.
+* Banners persist until the user acts on them or dismisses them. Any other user interaction with the app content (button clicking, key navigation, scrolling, form submission, etc.) should not dismiss the banner.
+* Proper events are fired on banner dismissal and confirmation
+
+### Questions
+* Will we allow stacking multiple banners or the new banner will automatically dismiss the older one?
+
 ## Functionality
 
 ### End User Experience 
