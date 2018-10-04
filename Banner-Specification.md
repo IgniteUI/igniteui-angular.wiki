@@ -27,7 +27,7 @@ More Complex Layout
 3. As an end user, I want to get an Icon that help me understand better the message shown.
 4. As an end user, I want to be able to take actions that are relevant to the information that is displayed.
 
-##Acceptance criteria 
+### Acceptance criteria 
 * As a developer I can add a Banner to the application.
 * As a developer I can add a message to the Banner.
 * As a developer I can add an optional Avatar with icon to the Banner.
