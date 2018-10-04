@@ -69,20 +69,20 @@ The end user interface consists of:
 2. Actions - Banners present a focused and limited set of actions, which are generally affirmative or dismissive, but may also be specific to the content message
 
 ### API
-You should be able to configure `igx-banner` by using next properties:
-`message` - Sets the message to show in the banner
-`confirmButtonText` - Sets the description of confirming button
-`dismissButtonText` - Set the description of the dismissive button
-`collapsed` - Gets whether `igx-banner` is collapsed
-`icon` - Set name of the icon from material design icons
+You should be able to configure`igx-banner` by using next properties:
+- `message` - Sets the message to show in the banner
+- `confirmButtonText` - Sets the description of confirming button
+- `dismissButtonText` - Set the description of the dismissive button
+- `collapsed` - Gets whether `igx-banner` is collapsed
+- `icon` - Set name of the icon from material design icons
 
 You can also use next methods to interact with the `igx-banner`:
-`open` - Opens the `igx-banner`
-`close` - Closes the `igx-banner`
+- `open` - Opens the `igx-banner`
+- `close` - Closes the `igx-banner`
 
 While using `igx-banner` you can listen to next events:
-`onOpen` - Fires after the `igx-banner` shows up
-`onClose` - Fires after the `igx-banner` hides
-`onButtonClick` - Fires when one click either confirming or dismissive button
+- `onOpen` - Fires after the `igx-banner` shows up
+- `onClose` - Fires after the `igx-banner` hides
+- `onButtonClick` - Fires when one click either confirming or dismissive button
 
 ### ARIA support
