@@ -68,9 +68,6 @@ The end user interface consists of:
 1. Content - the Banner content is typically a text paragraph and optionally an icon avatar may precede it. However, the content presents a template where custom layouts can be accomplished too.
 2. Actions - Banners present a focused and limited set of actions, which are generally affirmative or dismissive, but may also be specific to the content message
 
-### Navigation
-The modal control can be dismissed by swiping the component it is attached to in the direction of the Banner e.g. when a Banner appears above a List component and pushes it down, when the list is scrolled downwards, the Banner will disappear and the list will snap to take the space that has been freed up.
-
 ### API
 You should be able to configure `igx-banner` by using next properties:
 `message` - Sets the message to show in the banner
