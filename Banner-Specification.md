@@ -72,6 +72,20 @@ The end user interface consists of:
 The modal control can be dismissed by swiping the component it is attached to in the direction of the Banner e.g. when a Banner appears above a List component and pushes it down, when the list is scrolled downwards, the Banner will disappear and the list will snap to take the space that has been freed up.
 
 ### API
+You should be able to configure `igx-banner` by using next properties:
+`message` - Sets the message to show in the banner
+`confirmButtonText` - Sets the description of confirming button
+`dismissButtonText` - Set the description of the dismissive button
+`collapsed` - Gets whether `igx-banner` is collapsed
+`icon` - Set name of the icon from material design icons
 
+You can also use next methods to interact with the `igx-banner`:
+`open` - Opens the `igx-banner`
+`close` - Closes the `igx-banner`
+
+While using `igx-banner` you can listen to next events:
+`onOpen` - Fires after the `igx-banner` shows up
+`onClose` - Fires after the `igx-banner` hides
+`onButtonClick` - Fires when one click either confirming or dismissive button
 
 ### ARIA support
