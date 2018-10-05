@@ -1,35 +1,42 @@
 # igxGrid Specification
 
 ### Contents
+1. [Revision history](#revision-history)
+2. [Overview](#overview)
+3. [User Stories](#user-stories)
+4. [Functionality](#functionality)
 
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
+    [4.1. End User Experience](#end-user-experience)
 
-    [3.1. End User Experience](#end-user-experience)
+    [4.2. Globalization/Localization](#globalization-localization)
 
-    [3.2. Globalization/Localization](#globalization-localization)
+    [4.3. User Interface](#user-interface)
 
-    [3.3. User Interface](#user-interface)
+    [4.4. Navigation](#navigation)
 
-    [3.4. Navigation](#navigation)
+    [4.5. API](#api)
 
-    [3.5. API](#api)
+5. [ARIA support](#aria-support)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [Test Scenarios](#test-scenarios)
 
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test Scenarios](#test-scenarios)
-
-    6.1 [Virtualization](#virtualization)
+    7.1 [Virtualization](#virtualization)
 
     * [Automation](#virt-test-automation)
 
     * [Manual](#virt-test-manual)
 
-    6.2 [Auto-Sizing](#auto-sizing)
+    7.2 [Auto-Sizing](#auto-sizing)
     
 
-## <a name='overview'>1. Overview</a>
+## <a name='revision-history'>1. Revision history</a>
+
+| Version   | User                | Date         | Notes         |
+| --------: | ------------------- | ------------ | ------------- |
+| 0.1       | Zdravko Kolev       |              | Add Revision History section  |
+
+
+## <a name='overview'>2. Overview</a>
 Grid's default styling follows Google's material design guidelines. Current grid version does not have hierarchical and tree grid features.
 
 ### Objectives
@@ -68,7 +75,7 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 
  - Export to excel
 
-## <a name='user-stories'>2. User Stories</a>
+## <a name='user-stories'>3. User Stories</a>
 
 ### Developer
 > Story 1: As a citizen developer, I want to implement a sortable grid control in my application, so that I give users the option to sort the column values alphabetically and in ascending/descending order. The scope of the sorting should be a single column since due to the fewer columns at hand there is no immediate need for multi-column sorting. 
@@ -204,7 +211,7 @@ The grid has the following achieved objectives:
 
  - Data-binding
 
-## <a name='functionality'>3. Functionality</a>
+## <a name='functionality'>4. Functionality</a>
 
 Description for all functionalities.
 
@@ -242,7 +249,7 @@ Description for all functionalities.
 
  - **Export to excel** - grid should provide the ability data to be exported into a Microsoft Excel document.
  
- ## <a name='end-user-experience'>3.1 End User Experience</a>  
+ ## <a name='end-user-experience'>4.1 End User Experience</a>  
 
 The grid component must be responsive and have two display modes � list-like and grid-like layout. 
 
@@ -271,17 +278,17 @@ The header row (if header exists) becomes the left most column with repeating va
  - If the combined cell content length exceeds the screen width, text is wrapped automatically. 
 
 
-## <a name='globalization-localization'>3.2. Globalization/Localization</a> 
+## <a name='globalization-localization'>4.2. Globalization/Localization</a> 
 
 The grid must support localization for different cultures/languages, though additional languages on top of English are out of scope.
 
-## <a name='user-interface'>3.3. User Interface</a>
+## <a name='user-interface'>4.3. User Interface</a>
 
 Sample grid layout
 
 ![grid-layout-image](https://github.com/zdrawku/igniteui-angular/blob/md-images/demos/images/grid/grid-layout.PNG)
 
-## <a name='navigation'>3.4. Navigation</a>
+## <a name='navigation'>4.4. Navigation</a>
 
 The grid is scrollable on both axes using the igx-scroll functionalities. It supports keyboard, mouse and touch navigation. 
 
@@ -312,7 +319,7 @@ Keyboard navigation:
 
  - **Esc** to exit edit mode
 
-## <a name='api'>3.5. API</a>
+## <a name='api'>4.5. API</a>
 
 ### IgxGridCellComponent
 
@@ -494,7 +501,7 @@ Keyboard navigation:
 | clearFiltering | Clears value filter and filtering condition |
 
 
-## <a name='aria-support'>4. ARIA Support</a>
+## <a name='aria-support'>5. ARIA Support</a>
 
 WAI-ARIA Support
 In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The Grid has been designed so that it follows these guidelines.
