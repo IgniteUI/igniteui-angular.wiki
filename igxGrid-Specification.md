@@ -33,7 +33,8 @@
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Zdravko Kolev       |              | Add Revision History section  |
+| 0.1       | Zdravko Kolev       | 29.09.18     | Add Revision History section    |
+| 0.2       | Zdravko Kolev       | 05.10.18     | Update Keyboard Navigation spec |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -309,13 +310,22 @@ Keyboard navigation:
 
  - **Tab** move the selection to next cell or next row if the last cell is reached
 
- - **Shift + tab** move the selection to previous cell or previous row if the first cell is reached
+ - **Shift + tab** move the selection to previous cell or previous row (last row cell) if the first cell is reached
 
- - **Ctrl + left arrow key** move the selection to last row cell
+ - **Ctrl + Arrow Key Up** move to top cell in column
 
- - **Ctrl + Right arrow key** move the selection to first row cell
+ - **Ctrl + Arrow Key Down** move to bottom cell in column
+
+ - **Ctrl + Left Arrow Key** or **Ctrl + Home Key** move to leftmost cell in row
+
+ - **Ctrl + Right Arrow Key** or *Ctrl + End Key* move to rightmost cell in row
+
+ - **Ctrl + Home** move to top left cell in the grid
+
+ - **Ctrl + End** move to top right cell in the grid
 
  - **Enter** and **F2** to enter edit mode
+
 
  - **Esc** to exit edit mode
 
