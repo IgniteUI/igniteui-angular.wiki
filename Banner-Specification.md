@@ -50,7 +50,7 @@ More Complex Layout
 * In case a banner appears after a screen loads it animates from the top of the parent element layout pushing the content downwards.
 * Banner persists until the user acts on it or dismisses it. Any other user interaction with the app content (button clicking, key navigation, scrolling, form submission, etc.) should not dismiss the banner.
 * Proper events are triggered on banner dismissal and confirmation
-* onOpening and onClosing events are fired on banner opening/closing.
+* onOpen and onClose events are fired on banner opening/closing.
 
 ### Questions
 * Will we allow stacking multiple banners or the new banner will automatically dismiss the older one?
