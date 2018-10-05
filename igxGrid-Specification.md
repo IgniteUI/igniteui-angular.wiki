@@ -27,7 +27,8 @@
     * [Manual](#virt-test-manual)
 
     7.2 [Auto-Sizing](#auto-sizing)
-    
+
+    7.3 [Keyboard Navigation](#kb-navigation)
 
 ## <a name='revision-history'>1. Revision history</a>
 
@@ -35,6 +36,8 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       | 29.09.18     | Add Revision History section    |
 | 0.2       | Zdravko Kolev       | 05.10.18     | Update Keyboard Navigation spec |
+| 0.3       | Zdravko Kolev       | 05.10.18     | Add keyboard navigation test scenarios |
+
 
 
 ## <a name='overview'>2. Overview</a>
@@ -629,7 +632,7 @@ This feature is enabled by default, meaning that the grid will always virtualize
 * There are no misalignments between header/content/footer cells when scrolling horizontally/vertically.
 * Last row/column can be scrolled into view with different height/width (%, px, none set) and rowHeight/columnWidth settings.
 
-### <a name='auto-sizing'>Auto-Sizing</a>
+### <a name='auto-sizing'>7.2. Auto-Sizing</a>
  1. Default rendering of data with 5 columns and 5 rows.
  2. Default rendering of data with 10 columns and 30 rows.
  3. Default rendering of data with 30 columns and 1000 rows.
@@ -660,5 +663,10 @@ Define new defaults for grid width/height:
  - if rowHeight * rowCount <  height then set height = null.
  - null - the grid should grow vertically according to it's content, making all the content visible and not displaying a scrollbar in its container.
  - cannot determine - if parent is not a top level contain and it's height = 0, then height needs to be explicitly set to `null` to allow the grid to grow, or to a fixed size.
+
+### <a name='kb-navigation'>Keyboard navigation scenarios</a>
+ - 
+
+
 
 
