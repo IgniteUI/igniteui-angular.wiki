@@ -85,9 +85,9 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 - The tooltip closes and reopens if it was opened through API and then its target is hovered.
 - The tooltip closes and reopens if opening it through API multiple times.
 - The tooltip respects the passed overlay settings
-- The tooltip emits onOpening, onOpened, onClosing, onClosed events accordingly.
-- The tooltip emits onOpening, onOpened, onClosing, onClosed events with the correct event arguments.
-- The onOpening and the onClosing events can be successfully cancelled.
+- The tooltip emits onTooltipShow and onTooltipHide events accordingly.
+- The tooltip emits onTooltipShow and onTooltipHide events with the correct event arguments.
+- The onTooltipShow and onTooltipHide events can be successfully cancelled.
 - The tooltip closes when pressing the 'Escape' key.
 
 
