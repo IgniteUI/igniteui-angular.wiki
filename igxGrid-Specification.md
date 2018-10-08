@@ -667,33 +667,32 @@ Define new defaults for grid width/height:
 ### <a name='kb-navigation'>Keyboard navigation scenarios</a>
 
 Cover the following keyboard interactions:
- - Arrow Key Up to navigate one cell up (no wrapping)
- - Arrow Key Down to navigate one cell down (no wrapping)
- - Arrow Key Left to navigate one cell left (no wrapping between lines)
- - Arrow Key Right to navigate one cell right (no wrapping between lines)
- - Page Up scroll one page (view port) up
- - Page Down scroll one page (view port) down
- - Tab move the selection to next cell or next row if the last cell is reached
- - Shift + tab move the selection to previous cell or previous row (last row cell) if the first cell is reached
- - Ctrl + Arrow Key Up move to top cell in column 
- - Ctrl + Arrow Key Down move to bottom cell in column
- - Ctrl + Left Arrow Key or Ctrl + Home Key move to leftmost cell in row
- - Ctrl + Right Arrow Key or Ctrl + End Key move to rightmost cell in row
- - Ctrl + Home move to top left cell in the grid
- - Ctrl + End move to top right cell in the grid
+ - Arrow Key Up to navigate one cell up (no wrapping). If above the row we have Grouping Row, the focus will be moved there (press space to expand/collapse) and currently selected cell will remain selected.
+ - Arrow Key Down to navigate one cell down (no wrapping). If below we have Grouping Row, the focus will be moved there (press space to expand/collapse) and currently selected cell will remain selected.
+ - Arrow Key Left to navigate one cell left (no wrapping between lines) on the current row only.
+ - Arrow Key Right to navigate one cell right (no wrapping between lines) on the current row only.
+ - Page Up scroll one page (view port) up.
+ - Page Down scroll one page (view port) down.
+ - Tab move the selection to next cell or next row if the last cell is reached (without row selection). If we have grouped row the whole row will be focused; If we have row selectors, the checkbox will be focused; Use space key to expand/collapse or select/deselect row.
+ - Shift + tab move the selection to previous cell or previous row (last row cell) if the first cell is reached. If we have grouped row the whole row will be focused; If we have row selectors, the checkbox will be focused; Use space key to expand/collapse or select/deselect row.
+ - Ctrl + Arrow Key Up move to top cell in column. 
+ - Ctrl + Arrow Key Down move to bottom cell in column.
+ - Ctrl + Left Arrow Key move to leftmost cell in row.
+ - Ctrl + Right Arrow Key move to rightmost cell in row.
+ - Ctrl + Home move to top left cell in the grid.
+ - Ctrl + End move to bottom right cell in the grid.
+ - On mouse scroll, focus will be blured.
 
 
-TBD Integration Scenarios
+Integration Scenarios
 
  - Grouping 
-      - TDB Tab/Shift+tab
-      - TDB When grouped row is selected, on `space` key press, the grouped row should be expanded, collapsed
-      - TDB Cover Grouping with Checkboxes 
+      - Tab/Shift + tab. If the last row cell is selected and `tab key` is pressed, the grouped row should be focused. Press `space key` to exapnd/collapse it. (Special class will be applied to the grouped row).
+      - When grouped row is selected, on `space` key press, the grouped row should be expanded, collapsed
+      - Grouping with Row Selection (Checkboxes). If the last row cell is selected and `tab key` is pressed, the focus should be moved in the Checkbox at the beginning of the row.
  - Pinning
       - Tab/Arrow keys should navigate correctly when we have 2 pinned columns, should include the pinned area as well, when selection a cell.
- - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios)
- - Conditional Cell Styling
-      - Cell should be selected (with styles applied) if it has already some style from the Conditional Cell Styling feature
+ - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios).
 
 
 
