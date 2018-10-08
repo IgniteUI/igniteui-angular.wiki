@@ -693,6 +693,8 @@ Integration Scenarios
  - Pinning
       - Tab/Arrow keys should navigate correctly when we have 2 pinned columns, should include the pinned area as well, when selection a cell.
  - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios).
+ - Scrolling 
+       - On navigation with the left arrow key press the scroll should move with the cell selection, till the end of the grid. (same as right key press)
 
 
 
