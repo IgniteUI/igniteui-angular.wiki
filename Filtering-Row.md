@@ -209,8 +209,8 @@ If I, as an end user, want to re-edit chip that has already been added (the chip
 <a href="https://ibb.co/eFjvp9"><img src="https://preview.ibb.co/dqrKGp/style_guides.png" alt="style_guides" border="0"></a>
 
 
-###**Test Scenarios**
-## Automation
+###Test Scenarios
+**Automation**
 * One or more conditions can be applied to a single column:
   - number column; 
   - string column;
@@ -224,7 +224,7 @@ If I, as an end user, want to re-edit chip that has already been added (the chip
   - removes the second filter expression
   - preserve the values in the second condition UI
 
-## Manual
+**Manual**
 * Adding two conditions to a single column through API correctly updates the filter dialog
 * Clearing filter through API clears UI too
 
