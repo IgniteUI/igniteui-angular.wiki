@@ -109,6 +109,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 ## Navigation
 1. While in row edit mode, loosing focus and moving to a cell in another row, then all the cell changes in the previous row are applied.
+2. While in row edit mode, click on a non-editable cell in either the same or another row, all the cell changes in the previously edited row are applied.
 
 ## Additional Keyboard Navigation Scenarios
 1. As an end user, I want to commit the changes to the whole row when I:
