@@ -14,11 +14,16 @@
 | 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update|
 | 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs|
 | 0.4 | Stefan Ivanov | Oct 1, 2018 | Adding row edit scenarios |
+| 0.5 | Nikolay Alipiev | Oct 9, 2018 | Adding row edit info|
 
 # Overview
 
 The grid provides default cell templates for editable columns which are
 based on the data type of the column.
+
+It also provides `rowEditable` property, which allows editing several cells from a row, using a editing dialog, and submitting the changes to the data source at once.
+
+The grid can use `Transaction` provider, which accumulates pending changes, that are not directly applied to the data source, and later to submit them at once.
 
 ## Objectives
 This specification defines the default and expected behaviors when a cell is in edit mode
@@ -29,10 +34,10 @@ with the default editing templates provided by the grid and/or the ones supplied
 ### Developer
 1. As a developer, I want to be able to provide my own custom template for editing.
     - This feature is already supported. *Note*:
-2. As a developer, I want to be able to override the default behavior for commiting/discarding changes:
+2. As a developer, I want to be able to override the default behavior for committing/discarding changes:
     - The current version won't provide the ability to set different keys for entering/exiting edit mode.
 3. As a developer, I want to be able to override the behavior of keyboard navigation/interaction with the cell editing:
-    - The current version won't provide the ability to overide the behavior of keyboard navigation/interaction with the cell editing.
+    - The current version won't provide the ability to override the behavior of keyboard navigation/interaction with the cell editing.
 
 ### End user
 1. As an end user, I want to be able to enter in edit mode when an editable cell is focused. 
@@ -44,7 +49,7 @@ with the default editing templates provided by the grid and/or the ones supplied
     - *Number data type*: Already supported.
     - *Date data type*: Currently the `igx-datepicker's` input cannot be focused and does not react on keyboard interactions.
     - Add ability to open the datepicker dialog with the `Space` key.
-    - *Boolean data type*: The `igx-checkbox` supports focus but does not expose an API to trigger it programmatically.
+    - *Boolean data type*: The `igx-checkbox` supports focus but does not expose an API to trigger it programatically.
 3. As an end user, I want to commit the changes to the cell value when I:
     - Press the `Enter` key - Already supported.
     - Press the `F2` key - Already supported, enter/exit edit mode, depending on the cell state.
@@ -58,16 +63,59 @@ with the default editing templates provided by the grid and/or the ones supplied
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
 
 # Row Editing
-
 ![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
+
+### Inputs:
+`rowEditable` - enables/disables row editing overlay
+
+`rowEditMessage` - information related to the currently editing row
+
+`rowEditButtonCommit` - customizable title of the `Commit` button
+
+`rowEditButtonDiscard` - customizable title of the `Discard` button
+
+
+### Outputs:
+`onRowEditDone`
+
+`onRowEditCancel`
+
+
+# Transactions
 ![Transactions](https://user-images.githubusercontent.com/1702064/45551616-2ea3d100-b837-11e8-954c-6c843a767ae1.png)
 
+`Transaction` is a provider that accumulates the applied changes as a transaction log and in the same time holds a state for each modified row and its last state.
+
+## IgxGridComponent
+`transactions` - returns the `Transaction` object that contains all transactions and the states of the modified rows.
+
+## Transaction
+
+`aggregatedState()` - get all changed modified rows.
+
+`getAggregatedValue(id)` - get the state for a specific row.
+
+`hasState` - specifies if there are modified rows.
+
+`add` - add transaction
+
+`getTransactionLog` - returns all transactions
+
+`hasTransactions` - specifies if there are transactions.
+
+`commit(data)` - commits the the row state to the specified data.
+
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
+
+## Navigation
+1. While in row edit mode, loosing focus and moving to a cell in another row, then all the cell changes in the previous row are applied.
 
 ## Additional Keyboard Navigation Scenarios
 1. As an end user, I want to commit the changes to the whole row when I:
     - Press the `Enter` key
     - Press the `F2` key
-2. As an end user, I want to move the focus from one editable cell in the row to the next, and from the right-most editable cell to the CANCEL and DONE buttons, and from the DONE button to the left-most editable cell within the currently edited row.
+2. As an end user, I want to cancel the changes to the whole row when I:
+    - Press the `Esc` key
+3. As an end user, I want to move the focus from one editable cell in the row to the next, and from the right-most editable cell to the CANCEL and DONE buttons, and from the DONE button to the left-most editable cell within the currently edited row.
     - Press the `Tab` key
     - Press the `Shift + Tab` key for the opposite direction
