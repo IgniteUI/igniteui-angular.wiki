@@ -203,8 +203,27 @@ When moving through the filter row, the added filter chips may take idle (e.g. c
 <a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
 If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input. When, I finish editing the filter chip and confirm it with ENTER, the focus stays on that chip and the chip is already in FOCUSED STATE.
 
+14. **Test Scenarios**
+### Automation
+* One or more conditions can be applied to a single column:
+  - number column; 
+  - string column;
+  - date column;
+* Two conditions can be applied to two columns at once
+* Clicking And or Or button shows second select and input for adding second condition
+* After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
+* Clicking Reset button clears all conditions for column
+* Unselecting And/Or:
+  - hides second condition UI
+  - removes the second filter expression
+  - preserve the values in the second condition UI
 
-14. **Properties**
+### Manual
+* Adding two conditions to a single column through API correctly updates the filter dialog
+* Clearing filter through API clears UI too
+
+
+15. **Properties**
 
 <a href="https://ibb.co/eFjvp9"><img src="https://preview.ibb.co/dqrKGp/style_guides.png" alt="style_guides" border="0"></a>
 
