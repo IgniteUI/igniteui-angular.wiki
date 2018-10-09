@@ -16,6 +16,7 @@
 |--------:|--------------------|--------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | Aug 30, 2018 | Initial Draft                             |
 | 0.2     | Milko Venkov       | Sep 04, 2018 | Transaction state                         |
+| 0.3     | Milko Venkov       | Sep 04, 2018 | Update API and functionality              |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -38,6 +39,8 @@
 * be able to undo the last change
 * be able to redo the change that was undone
 * be able to reset all the transactions in the transaction log
+* be able to start adding of pending transactions
+* be able to finish adding of pending transactions and commit or discard all pending transactions
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -45,7 +48,7 @@
 
 3.2. Developer Experience
 
-Developers are able to inject the `igx-transaction` service. Then developers should be able to add transaction to the transaction log. After some transactions are added developers should be able to retrieve updated data source state, including all transactions in the transaction log; update the data source when needed; reset all the transactions in the transaction log; perform undo and redo actions.
+Developers are able to inject the `igx-transaction` service. Then developers should be able to add transaction to the transaction log. After some transactions are added developers should be able to retrieve updated data source state, including all transactions in the transaction log; update the data source when needed; reset all the transactions in the transaction log; perform undo and redo actions. Developers should be able to add pending transactions. This will allow adding of some transactions without include them in transaction log and in aggregated state. At some point developer should be able to commit aggregated state of all pending transaction as a single transaction or dismiss all pending transactions.
 
 Here is what will happen with transaction state when new transactions is added:
 * `Add` transaction type - when adding such a transaction one should not provide `initialValue`. After successfully adding of such transaction it will be reflected in aggregated state like `Add` transaction type. If such a transaction is then added with `Delete` transaction type it will be removed from aggregated state. Adding of `Add` transaction type with id which already exists in aggregated state will throw an exception;
@@ -57,18 +60,22 @@ Here is what will happen with transaction state when new transactions is added:
 3.3. API
 ### Methods
 
-`ITransaction` 
+`TransactionService` 
 
    | Name                  | Description                                                   | Parameters                |
    |-----------------------|---------------------------------------------------------------|---------------------------|
-   |add                    | Adds provided  transaction with originalValue if any          |transaction, originalValue |
-   |getLastTransactionById | Returns last transaction related to the passed id             |id                         |
-   |getTransactionLog      | Returns an array of all transactions                          |-                          |
-   |undo                   | Remove the last transaction if any                            |-                          |
-   |redo                   | Applies the last undone transaction if any                    |-                          |
-   |currentState           | Returns a map of actual state for each changed item           |-                          |
-   |update                 | Applies all changes for all changed items in the provided data|data                       |
-   |reset                  | Clears all transactions                                       |-                          |
+   |add                    | Adds provided  transaction with recordRef if any              | transaction, recordRef?   |
+   |getTransactionLog      | Returns an array of all transactions. If id is provided returns last transaction for provided id                                                                                         | id?                       |
+   |undo                   | Remove the last transaction if any                            | -                         |
+   |redo                   | Applies the last undone transaction if any                    | -                         |
+   |aggregatedState        | Returns aggregated state of all transactions                  | -                         |
+   |getState               | Returns the state of the record with provided id              | id                        |
+   |hasTransactions        | Returns whether transaction is enabled for this service       | -                         |
+   |getAggregatedValue     | Returns value of the required id including all uncommitted changes| id                    |
+   |commit                 | Applies all transactions over the provided data               | data                      |
+   |clear                  | Clears all transactions                                       | -                         |
+   |startPending           | Starts pending transactions. All transactions passed after call to startPending will not be added to transaction log and will not be reflected in aggregated state                     | -                         |
+   |endPending             | Clears all pending transactions and aggregated pending state. If commit is set to true commits pending states as single transaction                                               | -                         |
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
