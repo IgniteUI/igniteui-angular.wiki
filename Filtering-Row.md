@@ -215,17 +215,16 @@ If I, as an end user, want to re-edit chip that has already been added (the chip
   - number column; 
   - string column;
   - date column;
-* Two conditions can be applied to two columns at once
-* Clicking And or Or button shows second select and input for adding second condition
+* Two or more conditions can be applied to two columns at once
+* Changing logic operator, changes results
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
 * Clicking Reset button clears all conditions for column
-* Unselecting And/Or:
-  - hides second condition UI
-  - removes the second filter expression
-  - preserve the values in the second condition UI
+* Clicking chip's close button removes the chip and updates the filter tree
+* Removing chip while not in edit mode, updates the filter tree
+* Selecting a chip, shows the edit row and the clicked chip is selected.
 
 **Manual**
-* Adding two conditions to a single column through API correctly updates the filter dialog
+* Adding two conditions to a single column through API correctly updates the filter cell
 * Clearing filter through API clears UI too
 
 
