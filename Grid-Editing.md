@@ -70,9 +70,9 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 `rowEditMessage` - information related to the currently editing row
 
-`rowEditButtonCommit` - customizable title of the `Commit` button
+`rowEditButtonDone` - customizable title of the `Commit` button
 
-`rowEditButtonDiscard` - customizable title of the `Discard` button
+`rowEditButtonCancel` - customizable title of the `Discard` button
 
 
 ### Outputs:
