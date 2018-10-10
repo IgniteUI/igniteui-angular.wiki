@@ -5,17 +5,23 @@
         - [Developer](#developer)
         - [End user](#end-user)
 - [Row editing](#row-editing)
+    - [Transactions](#transactions)
+    - [Navigation](#navigation)
+    - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
+    - [Test Scenarios](#test-scenarios)
+
 
 # Revision history
 
-| Version   | User                | Date         | Notes                               |
-| --------: | ------------------- | ------------ | ----------------------------------- |
-| 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft                       |
-| 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update                      |
-| 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs  |
-| 0.4       | Stefan Ivanov       | Oct 1, 2018  | Adding row edit scenarios           |
-| 0.5       | Nikolay Alipiev     | Oct 9, 2018  | Adding row edit info                |
-| 0.6       | Milko Venkov        | Oct 10, 2018 | Update Transaction's API            |
+| Version   | User                | Date         | Notes                                     |
+| --------: | ------------------- | ------------ | ----------------------------------------- |
+| 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft                             |
+| 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update                            |
+| 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs        |
+| 0.4       | Stefan Ivanov       | Oct 1, 2018  | Adding row edit scenarios                 |
+| 0.5       | Nikolay Alipiev     | Oct 9, 2018  | Adding row edit info                      |
+| 0.6       | Milko Venkov        | Oct 10, 2018 | Update Transaction's API                  |
+| 0.7       | Milko Venkov        | Oct 10, 2018 | Add row edit related testing scenarios    |
 
 # Overview
 
@@ -85,15 +91,15 @@ with the default editing templates provided by the grid and/or the ones supplied
 `IgxRowEditTemplateDirective` - selector `[igxRowEdit]` - set on an `ng-template`, marks it to be used as a custom row-edit overlay that will be shown on the row currently in edit mode.
 `IgxRowEditTabStopDirective` - selector `[igxRowEditTabStop]` - set on any elements inside of a custom row-edit overlay that should be accessibly via `Tab` navigation. Any elements with the directive still **must have a tab index set**. 
 
-# Transactions
+## Transactions
 ![Transactions](https://user-images.githubusercontent.com/1702064/45551616-2ea3d100-b837-11e8-954c-6c843a767ae1.png)
 
 `Transaction` is a provider that accumulates the applied changes as a transaction log and in the same time holds a state for each modified row and its last state.
 
-## IgxGridComponent
+### IgxGridComponent
 `transactions` - returns the `Transaction` object that contains all transactions and the states of the modified rows.
 
-## Transaction
+### Transaction
 
 `add(transaction, recordRef?)` - adds transaction.
 
@@ -129,3 +135,27 @@ with the default editing templates provided by the grid and/or the ones supplied
 3. As an end user, I want to move the focus from one editable cell in the row to the next, and from the right-most editable cell to the CANCEL and DONE buttons, and from the DONE button to the left-most editable cell within the currently edited row.
     - Press the `Tab` key
     - Press the `Shift + Tab` key for the opposite direction
+
+## Test Scenarios
+    - Should be able to enter edit mode on double click on editable cell;
+    - Should be able to enter edit mode after press `Enter` on editable cell;
+    - Should be able to enter edit mode after press `F2` on editable cell;
+    - Should display row edit dialog bellow edited row, while editing not last row;
+    - Should display row edit dialog above edited row, while editing last row;
+    - Should add correct class to the edited row;
+    - Navigation test // TODO - describe all navigation tests;
+    - Events test // TODO - describe all event related tests;
+    - Should scroll row edit dialog with the edited row;
+    - Should hide row edit dialog while scrolling and edited row becomes not visible;
+    - Should commit edited values after pressing `Done` button;
+    - Should commit edited values after pressing `Enter` key;
+    - Should commit edited values after after clicking on cell on other row;
+    - Should commit edited values after pressing `F2` key;
+    - Should commit edited values before showing grid's filter dialog;
+    - Should commit edited values before sorting grid's column on header click;
+    - Should commit edited values before navigating to a new grid's page;
+    - Should commit edited values before execute find in the grid;
+    - Should commit edited values before adding a new row;
+    - Should commit edited values before deleting a row;
+    - Should not commit edited values after pressing `Cancel` button;
+    - Should not commit edited values after pressing `ESC` key;
