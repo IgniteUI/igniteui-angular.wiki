@@ -688,15 +688,13 @@ Define new defaults for grid width/height:
 
  - Grouping
       - **[TO DO]** Select the last cell in the last grid row of grouped area. Press `Tab key`, the grouped row should be focused (when we are at the last row cell). 
-      - **[TO DO]** Press `Tab key`. If the focus is in the grouped row, tab should move to the first row cell (of the first row in the grouped area rows)
-      - **[TO DO]** Press `Shift + Tab key`, when the focus is in the grouped row, pressing `Shift + Tab key` will move the selection and focus in the last cell row (to the last row cell in the grouped area rows).
-      - **[TO DO]** Press `Shift + Tab key`, when the focus is in the first cell row (of the first row in the second grouped area rows) `Shift + tab`should focus the second group row in the grid.
-      - **[TO DO]** Press `Right arrow key` to exapnd it or `Left arrow key` to collapse it. (Special class will be applied to the grouped row to indicate `focus`).
-      - **[TO DO]** When grouped row is selected with mouse click, `Right arrow key` to exapnd it or `Left arrow key` to collapse it.
-      - **[TO DO]** Grouping with Row Selection (Checkboxes). If the last row cell is selected and `tab key` is pressed, the focus should be moved in the Checkbox at the beginning of the row.
-      - **[TO DO]** When press `Arrow Key Up` to navigate one cell up If above the row we have Grouping Row, the focus will be moved there and currently selected cell will remain selected.
-      - **[TO DO]** When press `Arrow Key Down` If below we have Grouping Row, the focus should be moved there and the current selected cell should remain selected.
-      - **[TO DO]** Our focus is in the last cell of the row (we have grouped row below), when press `Tab key` then the whole group row should be focused. Press Left/right arrow keys to expand/collapse grouped row.
+      - **[TO DO]** Select the **first grouped row** and press `Tab key`. Cell election should move to the first row cell (of the first row in the grouped area rows). Row selection should be disabled.
+      - **[TO DO]** Select the **second grouped row** and press `Shift + Tab key`. Cell selection should move in the last cell row (of the last row cell in the grouped area rows).
+      - **[TO DO]** Select the first row cell (of the first row in the second grouped area rows) `Shift + tab` should select the second group row in the grid. Row selection should be disabled.
+      - **[TO DO]** When grouped row is selected **with tab navigation** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the grouped row should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
+      - **[TO DO]** When grouped row is selected **with mouse click** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the grouped row should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
+      - **[TO DO]** Select first cell of the **first row** in a grouped area. Press `Arrow Key Up` and the focus whould be moved to the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. Press Left/right arrow keys to expand/collapse grouped row.
+      - **[TO DO]** Select first cell of the **last row** in a grouped area. Press `Arrow Key Down` and the focus should be moved tp the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. Press Left/right arrow keys to expand/collapse grouped row.
  - Row selectors
       - **[TO DO]** Focus last cell of the first row and press `Tab key`. Focus should move to the checkbox selector of the second grid row. Press space to toggle selection.
       - **[TO DO]** Focus first cell row, when press `Shift + tab`, the checkbox should be focused. Press space to toggle selection. (first row cell should remain selected)
