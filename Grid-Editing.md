@@ -8,13 +8,14 @@
 
 # Revision history
 
-| Version   | User                | Date         | Notes         |
-| --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft |
-| 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update|
-| 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs|
-| 0.4 | Stefan Ivanov | Oct 1, 2018 | Adding row edit scenarios |
-| 0.5 | Nikolay Alipiev | Oct 9, 2018 | Adding row edit info|
+| Version   | User                | Date         | Notes                               |
+| --------: | ------------------- | ------------ | ----------------------------------- |
+| 0.1       | Radoslav Karaivanov | May 15, 2018 | Initial Draft                       |
+| 0.2       | Zdravko Kolev       | May 25, 2018 | **TBD** Update                      |
+| 0.3       | Zdravko Kolev       | May 30, 2018 | Finishing up the initial spec reqs  |
+| 0.4       | Stefan Ivanov       | Oct 1, 2018  | Adding row edit scenarios           |
+| 0.5       | Nikolay Alipiev     | Oct 9, 2018  | Adding row edit info                |
+| 0.6       | Milko Venkov        | Oct 10, 2018 | Update Transaction's API            |
 
 # Overview
 
@@ -94,23 +95,23 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 ## Transaction
 
-`aggregatedState()` - get all changed modified rows.
+`add(transaction, recordRef?)` - adds transaction.
 
-`getAggregatedValue(id)` - get the state for a specific row.
+`getTransactionLog(id?)` - returns all transactions. If id is provided returns last transaction for provided id.
 
-`hasState` - specifies if there are modified rows.
+`undo()` - removes the last transaction if any.
 
-`add` - add transaction
+`redo()` - applies the last undone transaction if any.
 
-`getTransactionLog` - returns all transactions
+`aggregatedState()` - returns changed state for all changed rows.
 
-`hasTransactions` - specifies if there are transactions.
+`getState(id)` - returns the state for the row with provided id.
 
-`commit(data)` - commits the the row state to the specified data.
+`transactionsEnabled()` - returns whether transaction is enabled for this service.
 
-`undo()` - undo last transaction
+`getAggregatedValue(id, mergeChanges?)' - returns changed field for the row with provided id. If `mergeChanges` is set to true returns entire data row with all the fields.
 
-`redo()` - redo last transaction
+`commit(data)` - commits all the changes into the specified data.
 
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
 
