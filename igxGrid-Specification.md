@@ -699,7 +699,7 @@ Define new defaults for grid width/height:
       - **[TO DO]** Focus last cell of the first row and press `Tab key`. Focus should move to the checkbox selector of the second grid row. Press space to toggle selection.
       - **[TO DO]** Focus first cell row, when press `Shift + tab`, the checkbox should be focused. Press space to toggle selection. (first row cell should remain selected)
       - **[TO DO]** Row selection with Grouping. Focus the first Grouped row and press `Tab key`, the checkbox of the first row cell should be focused. Press space to toggle row selection.
-      - **[TO DO]** Row selection with Grouping. Focus the first grid row cell and press `Shift + tab` twice. Focus should be moved to the first grouped row. Use `Right arrow key` to exapnd it or `Left arrow key` to collapse it.
+      - **[TO DO]** Row selection with Grouping. Focus the first grid row cell and press `Shift + tab` twice. Focus should be moved to the first grouped row. _Press Left/right arrow keys to expand/collapse grouped row._
 
  - Pinning
       - `Tab/Arrow keys` should navigate correctly when we have 2 pinned columns, should include the pinned area as well, when selection a cell.
