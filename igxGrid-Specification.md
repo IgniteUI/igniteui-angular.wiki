@@ -688,9 +688,9 @@ Define new defaults for grid width/height:
 
  - Grouping
       - **[TO DO]** Select the **last cell** in the **last grid row** of grouped area. Press `Tab key`, the **grouped row** should be focused. _Press Left/right arrow keys to expand/collapse grouped row._
-      - **[TO DO]** Select the **first grouped row** with the mouse and press `Tab key`. Cell selection should move to the **first row cell** (of the first row in the grouped area rows). Row selection feature should be disabled for this test.
+      - **[TO DO]** Select the **first grouped row** with the mouse and press `Tab key`. Cell selection should move to the **first row cell** (of the first row in the grouped area rows).
       - **[TO DO]** Select the **second grouped row** with the mouse and press `Shift + Tab key`. Cell selection should move in the **last cell row** (of the last row cell in the grouped area rows).
-      - **[TO DO]** Select the **first row cell** (of the first row in the second grouped area rows) `Shift + tab` should select the second group row in the grid. Row selection should be disabled.
+      - **[TO DO]** Select the **first row cell** (of the **first row** in the **second grouped area rows**) `Shift + tab` should select the second group row in the grid. _Press Left/right arrow keys to expand/collapse grouped row._
       - **[TO DO]** When grouped row is selected **with tab navigation** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the **grouped row** should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
       - **[TO DO]** When grouped row is selected **with mouse click** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the grouped row should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
       - **[TO DO]** Select first cell of the **first row** in a grouped area. Press `Arrow Key Up` and the focus whould be moved to the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. Press Left/right arrow keys to expand/collapse grouped row.
