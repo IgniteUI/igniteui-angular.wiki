@@ -137,25 +137,25 @@ with the default editing templates provided by the grid and/or the ones supplied
     - Press the `Shift + Tab` key for the opposite direction
 
 ## Test Scenarios
-    - Should be able to enter edit mode on double click on editable cell;
-    - Should be able to enter edit mode after press `Enter` on editable cell;
-    - Should be able to enter edit mode after press `F2` on editable cell;
-    - Should display row edit dialog bellow edited row, while editing not last row;
-    - Should display row edit dialog above edited row, while editing last row;
-    - Should add correct class to the edited row;
-    - Navigation test // TODO - describe all navigation tests;
-    - Events test // TODO - describe all event related tests;
-    - Should scroll row edit dialog with the edited row;
-    - Should hide row edit dialog while scrolling and edited row becomes not visible;
-    - Should commit edited values after pressing `Done` button;
-    - Should commit edited values after pressing `Enter` key;
-    - Should commit edited values after after clicking on cell on other row;
-    - Should commit edited values after pressing `F2` key;
-    - Should commit edited values before showing grid's filter dialog;
-    - Should commit edited values before sorting grid's column on header click;
-    - Should commit edited values before navigating to a new grid's page;
-    - Should commit edited values before execute find in the grid;
-    - Should commit edited values before adding a new row;
-    - Should commit edited values before deleting a row;
-    - Should not commit edited values after pressing `Cancel` button;
-    - Should not commit edited values after pressing `ESC` key;
+  * Should be able to enter edit mode on double click on editable cell;
+  * Should be able to enter edit mode after press `Enter` on editable cell;
+  * Should be able to enter edit mode after press `F2` on editable cell;
+  * Should display row edit dialog bellow edited row, while editing not last row;
+  * Should display row edit dialog above edited row, while editing last row;
+  * Should add correct class to the edited row;
+  * Navigation test // TODO - describe all navigation tests;
+  * Events test // TODO - describe all event related tests;
+  * Should scroll row edit dialog with the edited row;
+  * Should hide row edit dialog while scrolling and edited row becomes not visible;
+  * Should commit edited values after pressing `Done` button;
+  * Should commit edited values after pressing `Enter` key;
+  * Should commit edited values after after clicking on cell on other row;
+  * Should commit edited values after pressing `F2` key;
+  * Should commit edited values before showing grid's filter dialog;
+  * Should commit edited values before sorting grid's column on header click;
+  * Should commit edited values before navigating to a new grid's page;
+  * Should commit edited values before execute find in the grid;
+  * Should commit edited values before adding a new row;
+  * Should commit edited values before deleting a row;
+  * Should not commit edited values after pressing `Cancel` button;
+  * Should not commit edited values after pressing `ESC` key;
