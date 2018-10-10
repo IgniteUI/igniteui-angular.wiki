@@ -37,7 +37,7 @@
 | 0.1       | Zdravko Kolev       | 29.09.18     | Add Revision History section    |
 | 0.2       | Zdravko Kolev       | 05.10.18     | Update Keyboard Navigation spec |
 | 0.3       | Zdravko Kolev       | 05.10.18     | Add keyboard navigation test scenarios |
-
+| 0.4       | Zdravko Kolev       | 10.10.18     | Add more kb navigation scenarios|
 
 
 ## <a name='overview'>2. Overview</a>
