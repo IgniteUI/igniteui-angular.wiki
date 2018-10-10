@@ -143,7 +143,15 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should display row edit dialog bellow edited row, while editing not last row;
   * Should display row edit dialog above edited row, while editing last row;
   * Should add correct class to the edited row;
-  * Navigation test // TODO - describe all navigation tests;
+  * Should navigate between **all** cells with `Arrow Keys` and `Tab` when row editing overlay **IS NOT** opened;
+  * Should navigate between **all editable** cells with `Tab` when row editing overlay **IS** opened
+  * Should navigate to the **first** button in the row editing overlay when pressing `Tab` in the **last** editable cell of the row;
+  * Should navigate to the **first** button in the row editing overlay when pressing `Shift + Tab` in the **first** editable cell of the row;
+  * Should navigate to the **first** editable cell in the edited row when pressing `Tab` while on the **last** button in the editing overlay;
+  * Should navigate to the **last** editable cell in the edited row when pressing `Shift + Tab` while on the **first** button in the editing overlay;
+  * Should navigate properly between **all editable** cells when columns are **pinned**;
+  * Should navigate properly between **all editable** cells when columns are **hidden**;
+  * Should navigate properly between **all editable** cells when columns are **grouped**;
   * Events test // TODO - describe all event related tests;
   * Should scroll row edit dialog with the edited row;
   * Should hide row edit dialog while scrolling and edited row becomes not visible;
@@ -151,7 +159,7 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should commit edited values after pressing `Enter` key;
   * Should commit edited values after after clicking on cell on other row;
   * Should commit edited values after pressing `F2` key;
-  * Should commit edited values before showing grid's filter dialog;
+  * Should commit edited values before grid filtering;
   * Should commit edited values before sorting grid's column on header click;
   * Should commit edited values before navigating to a new grid's page;
   * Should commit edited values before execute find in the grid;
