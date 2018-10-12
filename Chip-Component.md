@@ -19,7 +19,7 @@
 > Provide compact elements that represent an input, attribute, or action. 
 
 ## <a name='user-stories'>2. User Stories</a>
-> **Elaborate more on the multi-facetted use cases**
+> **Elaborate more on the multi-faceted use cases**
 
 As a developer, I want to:
 - have a single chip component that can be easily templated(1)
@@ -27,14 +27,13 @@ As a developer, I want to:
 - have a templatable prefix(2) that can contain avatar/logo/icon or anything similar, so that I can give further visual clues about the chip.
 - have a templatable label(3) in the chip, so that the chip can exit as a separate entity.
 - have a templatable suffix that can contain avatar/logo/icon or anything similar
-- be able to add a “Remove” icon, so that the user will be able to remove the chip.
+- be able to customize a `Select icon` so that the user will easily determine when chip is selected.
+- be able to customize a `Remove icon`, so that the user will be able to remove the chip.
 - to be able to change background of the chip, so that it would be consistent with the rest of the application.
 - be able to move chips around using drag & drop without too much custom implementation
-- have the chip component throw events when being removed, moved or dragged.
+- have the chip component throw events when being selected, removed, moved or dragged.
 - have the chip area throw events when chips have been reordered.
 - set min and max size of the chip W/H?
-- choose how the chips should be rendered inside the chip area - horizontally or vertically? Maybe using different types of chip areas?
-
 
 As an end user, I want to:
 
@@ -44,15 +43,7 @@ As an end user, I want to:
  - Story 4: Have a clear indication when a chip can be removed and how that can be done.
  - Story 5: Be able to select one or multiple chips.
  - Story 6: Be able to select a chip and using keyboard navigation to navigate towards next or previous chips.
- - Story 7: Be able to select a chip and using certain key combinations move it left/right.
-
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
-
-1.
-2.
-3.
-...
+ - Story 7: Be able to select a chip and using certain key combinations move it left/right or remove it.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -70,55 +61,43 @@ As an end user, I want to:
 
 The `IgxChipComponent` is the main class for a chip element and the `IgxChipsAreaComponent` is the main class for the chip area that handles more complex management of multiple chips like moving, selection and keyboard navigation.
 
-The `IgxChipComponent` requires an `id` to be defined so that the different chips can be easily distinguished by the user when for example chips should change their position, are being removed or selected. This is because the chip elements and chip area actually do not modify the DOM structure. This is left to the user to do it how he fits best for his application by using the provided inputs, events and methods.
+The `IgxChipComponent` accepts an `id` or if not defined it will be automatically generated. The id helps so that the different chips can be easily distinguished by the user when for example chips should change their position, are being removed or selected. This is because the chip elements and chip area actually do not modify the DOM structure. This is left for the user to handle it how he fits best for his application by using the provided inputs, events and methods.
 
 Example of using `igxChip` with `igxChipArea`:
 
 ```html
 <igx-chips-area>
     <igx-chip *ngFor="let chip of chipList" [id]="chip.id">
-        <label igxLabel>{{chip.text}}</label>
+        {{chip.text}}
     </igx-chip>
 </igx-chips-area>
 ```
-The chip has a maximum width of 170px and minimum width of 96px. If the chip content exceeds the maximum width, it's overflown content will be hidden and ellipsis will be displayed.
+The chip content has a maximum width of 170px . If the chip content exceeds the maximum width, it's overflown content will be hidden and ellipsis will be displayed.
 
 #### Templating
 
-The `IgxChipComponent`'s main structure consists of chip content, `remove button`, `prefix`, `suffix` and `connector`. All of those elements are templatable except the the remove button.
+The `IgxChipComponent`'s main structure consists of `select icon`, `prefix`, `chip content`, `suffix` and `remove button`. All of those elements are templatable either through applying directive to the template(`prefix` and `suffix`) or by passing template reference (`select icon` and `remove icon`).
 
-The content of the chip is taken by the content defined inside the chip template except elements that define the `prefix`, `suffix` or `connector` of the chip. The user can define any type of content they need.
+The content of the chip is taken by the content defined inside the chip template except elements that define the `prefix` and `suffix` of the chip. The user can define any type of content they need.
 
 The `prefix` and `suffix` are also elements inside the actual chip area where they can be templated in any way the user would desire. Each has function defined by its name. The prefix is area in front of the chip content and the suffix is at the back after the content. The way they can be specified is by respectively using the `IgxPrefix` and `IxgSuffix` directives.
 
-Example of using and icon for prefix, text for label and custom icon button for suffix:
+Example of using and icon for prefix, text for content and custom icon for suffix:
 ```html
 <igx-chip *ngFor="let chip of chipList" [id]="chip.id">
-    <igx-icon igxPrefix fontSet="material" [name]="'drag_indicator'"></igx-icon>
-    <label igxLabel>{{chip.text}}</label>
-    <span igxSuffix *ngIf="removable" igxButton="icon" (click)="onClick()">
-        <igx-icon fontSet="material" [name]="'close'"></igx-icon>
-    </span>
+    <igx-icon igxPrefix fontSet="material">drag_indicator</igx-icon>
+    {{chip.text}}
+    <igx-icon igxSuffix fontSet="material">close</igx-icon>
 </igx-chip>
 ```
-
-The `connectors` of the `igxChip` are fully templatable and are positioned after each the chip area. Their purpose is to provide a way to link two chips next to each other with an icon/text or anything the user would like to use. The last chip does not have connector applied. They hide while dragging chips around and show again when interactions with the chips have finished. The  connector is defined by using the `IgxConnector` directive.
-
-Example of using connector:
-
-```html
-<igx-chip *ngFor="let chip of chipList" [id]="chip.id">
-    <label igxLabel>{{chip.text}}</label>
-    <span igxConnector> -> </span>
-</igx-chip>
-```
-
 
 #### Removing
 
-The `remove button` is part of the chip area. It can be enabled through an option of the `igxChip` itself called `removable`. When enabled the remove button will be position between the `label` and the `suffix` areas.
+Removing can be enabled by setting the `removable` input to `true`. When enabled a remove button is rendered at the end of the chip after the suffix. When the end-users performs any interaction like clicking on the remove button or pressing the `Delete` key while the chip is focused the `onRemove` event is emitted.
 
-When clicking on the button the `igxChip` provides an event that the user can use to use to know when the chip should be removed. The chip itself is not removed from the DOM by default when clicking on the button unless the user removes it. Also pressing the `Delete` button when the chip is focused also fires the `onRemove` event.
+By default the chip does not remove itself from the template when the user want to delete a chip. This needs to be handled manually using the `onRemove` event.
+
+If you need to customize the remove icon it can be done through the `removeIcon` input. It takes a value of type `TemplateRef` and renders it instead of the default remove icon. This means that you can customize the remove button in any way while all the handling of it is still handled by the chip itself.
 
 #### Moving/Dragging
 
@@ -132,9 +111,11 @@ When a chip is selected and is being dragged it should retain its selection stat
 
 #### Selection
 
-Selection is disabled by default, but can be enabled with an option called `selectable`.
+Selection can be enabled by setting an input called `selectable`. The selecting is done either by clicking on the chip itself or by using the `Tab` key to focus the chip and then pressing the `Space` key. If a chip is already selected it can be deselected by pressing the `Space` key again while the chip is focused or by clicking on it.
 
-The selecting is done by clicking on the chip itself or by focusing the chip either by using the `Tab` button and then pressing `Space`. An event is fired when the selection state of the `igxChip` changes. If a chip is already selected it can be deselected by pressing the `Space` button again while the chip is focused.
+An event `onSelection` is fired when the selection state of the `igxChip` changes. It provides the new `selected` value so you can get the new state and the original event in `originalEvent` that triggered this selection change. If this is not done through user interaction but instead is done by setting the `selected` property programmatically the `originalEvent` argument has value `null`.
+
+Also by default an icon is shown indicating that the chip is being selected. It is fully customizable and that can be done through the `selectIcon` input. It accepts values of type `TemplateRef` and overrides the default icon while retaining the same functionality.
 
 #### Keyboard Navigation
 
@@ -144,9 +125,9 @@ Keyboard controls when the chip is focused:
 - <kbd>LEFT</kbd> - Focuses the previous chip
 - <kbd>RIGHT</kbd> - Focuses the next chip
 - <kbd>SPACE</kbd> - Toggles chip selection if it is selectable
-- <kbd>DELETE</kbd> - Fires the `onRemove` output so the chip deletion can be handled.
-- <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - Moves the focused chip one position to the left
-- <kbd>SHIFT</kbd> + <kbd>RIGHT</kbd> - Moves the focused chip one position to the right
+- <kbd>DELETE</kbd> - Triggers the `onRemove` event for the `igxChip` so the chip deletion can be handled manually
+- <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - Triggers `onReorder` event for the `igxChipArea` when the currently focused chip should move position to the left.
+- <kbd>SHIFT</kbd> + <kbd>RIGHT</kbd> - Triggers `onReorder` event for the `igxChipArea` when the currently focused chip should move one position to the right
 
 Keyboard controls when the remove button is focused:
 - <kbd>SPACE</kbd> or <kbd>ENTER</kbd> - Fires the `onRemove` output so the chip deletion can be handled.
@@ -159,10 +140,16 @@ Keyboard controls when the remove button is focused:
 
 | Name | Description | Type | Default value |
 |------|-------------|------|---------------|
-| id | ID by which each chip is distinguished | any | undefined |
-| removable | Defines if the chip should render remove button and throw remove events | `boolean` | false |
-| selectable | Defines if the chip can be selected on click or through navigation | `boolean` | false |
+| `id` | ID by which each chip is distinguished | any | `automatically generated` |
+| `data` | `any` | Stores data related to the chip. | undefined |
 | draggable| Defines if the chip can be dragged in order to change it's position | `boolean` | false |
+| removable | Defines if the chip should render remove button and throw remove events | `boolean` | false |
+| `removeIcon ` | `TemplateRef` | Overrides the default remove icon when `removable` is set to `true`. | undefined |
+| selectable | Defines if the chip can be selected on click or through navigation | `boolean` | false |
+| `selectIcon ` | `TemplateRef` | Overrides the default select icon when `selectable` is set to `true`. | undefined |
+| `disabled` | `boolean` | Sets if the chip is disabled. |
+| `displayDensity`| `DisplayDensity | string` | Sets the chip theme. Available options are `compact`, `cosy`, `comfortable`. | undefined |
+| `color` | `string` | Sets the chip background color. | undefined |
 
 #### Properties
 
@@ -177,8 +164,8 @@ Keyboard controls when the remove button is focused:
 | onClick | Event fired when the user has clicked without moving the chip | false | owner: `IgxChipComponent` |
 | onMoveStart | Event fired when the user starts moving the chip by dragging | false | owner: `IgxChipComponent` |
 | onMoveEnd | Event fired when the user stops moving the chip and the chip has returned to it's initial position | false | owner: `IgxChipComponent` |
-| onRemove | Event fired after the chip is specified that can be removed and the remove buttin is clicked | false | owner: `IgxChipComponent` |
-| onSelection | Event fired after the chip has been selected/deselected | true | owner: `IgxChipComponent`, nextStatus: `boolean`, cancel: `boolean` |
+| onRemove | Event fired after the chip is specified that can be removed and the remove button is clicked | false | owner: `IgxChipComponent` |
+| onSelection | Event fired after the chip has been selected/deselected | true | owner: `IgxChipComponent`, selected: `boolean`, cancel: `boolean` |
 
 ### IgxChipsAreaComponent
 
@@ -226,27 +213,27 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 * Test whether chip selected state is persisted after selected chip is moved (either with drag and drop or with keyboard navigation)
 * Test if chip can be selected via setting `selected` property to true.
 * Test if selection related events are fired correctly: `onClick`, `onSelection` (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
+* Test if `onSelection` is triggered correctly when there are initially selected chips.
 
 ### Removing
-* Test "remove button" is rendered in the chip when `removable` input is set to true.
-* Test removing a chip works when click on the "remove button".
+* Test `remove button` is rendered in the chip when `removable` input is set to true.
+* Test removing a chip works when click on the `remove button`.
+* Test `remove icon` can is templatable and works the same way as non templated icon.
 * Test `remove button` is not rendered in the chip when `removable` input is set to false or not set at all.
 * Test deleting a chip with <kbd>DELETE</kbd> key when `removable` input is set to false.
-* Test if `onRemove` event is fired correctly – when deleting using <kbd>DELETE</kbd> key, when deleting using Enter or <kbd>SPACE</kbd> key press when `remove icon` is focused
+* Test if `onRemove` event is fired correctly – when deleting using <kbd>DELETE</kbd> key, when deleting using Enter or <kbd>SPACE</kbd> key press when `remove icon` is focused.
 
 ### Moving/Dragging
 * Test if a chip can be dragged and dropped when `draggable` input is set to false or not set at all.
 * Test if a chip can be dragged and dropped when `draggable` input is set to true.
-* Test if all suffix connectors are not visible while dragging.
-* Test if all suffix connectors become visible after dragging and  dropping a chip.
-* Test the last (most right) chip does not have a suffix connector.
 * Test if `onReorder` event is fired correctly (this event is available for both `IgxChipComponent` and `IgxChipsAreaComponent`)
 
 ### Templating
-* Test if chip `label` is correctly set.
-* Test if chip `prefix` is correctly set.
-* Test if chip `suffix` is correctly set.
-* Test `suffix connector` is correctly set.
+* Test if chip content is correctly set and style across chip is preserved.
+* Test if chip `prefix` is correctly set and style across chip is preserved.
+* Test if chip `suffix` is correctly set and style across chip is preserved.
+* Test if custom `select icon` is correctly set and style across chip is preserved.
+* Test if custom `remove icon` is correctly set and style across chip is preserved.
 
 ### Keyboard navigation
 * Test whether pressing TAB once focuses first the chip and pressing it twice focuses the delete button.
@@ -269,7 +256,6 @@ https://docs.flutter.io/flutter/material/Chip-class.html
 #### Basic
 * Basic
     * All chip directives are visible when added to the chip.
-    * Chip connectors are with one less than the chips count and are set in the correct places.
     * Prefix is rendered before content.
     * Adding density changes the style.
     * Changing the data runtime is applied and rendered correctly.
@@ -281,13 +267,11 @@ https://docs.flutter.io/flutter/material/Chip-class.html
     * If chip is available for dragging when `draggable` option is set to `true`.
     * If chip is unavailable for dragging when `draggable` option is set to `false`.
     * When chip is dragged and dropped outside of the chip area it's initial position stays the same.
-    * When chip is dragged and dropped to another chip's place reordering is working as expected.
-    * When chip is dragged connectors aren't displayed.
+    * When chip is dragged and dropped to another chip's place reordering is working as expected with handler for switching chips.
 * Visualization
     * If prefix is set correctly.
-    * If label is set correctly.
+    * If chip content is set correctly.
     * If suffix is set correctly.
-    * If suffix connector is set correctly.
     * If chip style changes if compact density is added.
     * If chip style changes if cosy density is added.
 * Select
@@ -312,4 +296,6 @@ https://docs.flutter.io/flutter/material/Chip-class.html
       focus goes on it's delete button.
     * Styles are applied when density is changed.
 * Drag and drop
-    * If chip can be dragged anywhere on the browser document and be visible.  
+    * If chip can be dragged anywhere on the browser document and be visible.
+    * When chip is dragged the styles and selection are preserved while dragging.
+
