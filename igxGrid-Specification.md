@@ -38,6 +38,7 @@
 | 0.2       | Zdravko Kolev       | 05.10.18     | Update Keyboard Navigation spec |
 | 0.3       | Zdravko Kolev       | 05.10.18     | Add keyboard navigation test scenarios |
 | 0.4       | Zdravko Kolev       | 10.10.18     | Add more kb navigation scenarios|
+| 0.5       | Zdravko Kolev       | 15.10.18     | Add end user story for blur on wheel scroll |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -193,6 +194,7 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 
 > Story 27: As an end user I expect, that hiding a column will hide its total summaries as well. 
 
+> Story 28: As an end user I expect to blur the active element on scroll wheel.
 
 ### Acceptance criteria
 The grid has the following achieved objectives:
