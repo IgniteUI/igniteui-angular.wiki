@@ -194,7 +194,7 @@ Provide Ignite UI for Angular igx-grid component that supports the following fea
 
 > Story 27: As an end user I expect, that hiding a column will hide its total summaries as well. 
 
-> Story 28: As an end user I expect to blur the active element on scroll wheel.
+> Story 28: As an end user I expect to blur the active cell element on scroll wheel, this applies only for selected cell element, if the focus in on a column header or summary, `blur` wont be performed
 
 ### Acceptance criteria
 The grid has the following achieved objectives:
