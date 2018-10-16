@@ -22,6 +22,7 @@
 | 0.5       | Nikolay Alipiev     | Oct 9, 2018  | Adding row edit info                      |
 | 0.6       | Milko Venkov        | Oct 10, 2018 | Update Transaction's API                  |
 | 0.7       | Milko Venkov        | Oct 10, 2018 | Add row edit related testing scenarios    |
+| 0.8       | Nikolay Alipiev     | Oct 16, 2018 | Interaction with other features           |
 
 # Overview
 
@@ -121,10 +122,11 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
 
-## Navigation
+## Navigation and interaction with other features
 1. While in row edit mode, loosing focus and moving to a cell in another row, then all the cell changes in the previous row are applied.
 2. While in row edit mode, click on a non-editable cell in either the same or another row, all the cell changes in the previously edited row are applied, row exits edit mode and overlay is closed.
 3. While in row edit mode, the `TAB` (and `Shift + Tab`) key moves the user only between editable cells, skipping hidden ones, until the last (first) cell is reached. Pressing `TAB` on the last editable cell (`Shift + Tab` on the first) will transition the focus to the first (last) focusable element (marked with the `igxRowEditTabStop` directive) in the row edit overlay.
+4. While row is in edit mode, and data operation is executed, then the row exits edit mode and current changes are applied, either directly to the data source, or to a transaction provider, if available. This is valid for cases like, changing page or page size, sorting, filtering etc.
 
 ## Additional Keyboard Navigation Scenarios
 1. As an end user, I want to commit the changes to the whole row when I:
