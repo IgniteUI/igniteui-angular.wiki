@@ -147,7 +147,7 @@ Keyboard controls when the remove button is focused:
 | `removeIcon ` | `TemplateRef` | Overrides the default remove icon when `removable` is set to `true`. | undefined |
 | selectable | Defines if the chip can be selected on click or through navigation | `boolean` | false |
 | `selectIcon ` | `TemplateRef` | Overrides the default select icon when `selectable` is set to `true`. | undefined |
-| `disabled` | `boolean` | Sets if the chip is disabled. |
+| `disabled` | `boolean` | Sets if the chip is disabled. When disabled a chip cannot be focused, selected or dragged by user interactions. |
 | `displayDensity`| `DisplayDensity | string` | Sets the chip theme. Available options are `compact`, `cosy`, `comfortable`. | undefined |
 | `color` | `string` | Sets the chip background color. | undefined |
 
