@@ -43,6 +43,22 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 ### 2.1. End User Experience 
 
+The user journey starts from Idle state where no filter are applied on the Advanced filter dialog. Note that below is presented only the dialog window.
+
+**1. Idle state**
+<a href="https://ibb.co/myRQff"><img src="https://thumb.ibb.co/myRQff/Step-1.png" alt="Step-1" border="0"></a>
+When entering the advanced filter dialogue (AFD) by default:
+- the selected filter type is Single filter; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse
+- the dropdown for Column selection is focused and first Column is selected; the type of values that belong to the selected column define the condition types in the next input; at least one column have to be selected; 
+
+The selected column(s) name(s) have to appear in the placeholder after selection.
+
+**2. Select condition**
+After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
+
+**3. Type input value**
+After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a selected chip appears below in the chip area. This selected chip indicates Condition type, the typed value so far and the column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
+In addition, the input goes to focus state. After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
 
 
 ### 2.2. Developer Experience 
