@@ -119,7 +119,9 @@ Also by default an icon is shown indicating that the chip is being selected. It 
 
 #### Keyboard Navigation
 
-Chips gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip. If selection is enabled when clicking on chip it will also select it. They can be focused also using the `Tab` key. Users can move through the chips using the arrow keys and select/deselect them with the space. Chips can be reordered using keyboard navigation. 
+Chips gain focus when clicked, ensuring keyboard navigation starts at the appropriate chip. If selection is enabled when clicking on chip it will also select it. They can be focused also using the `Tab` key. Users can move through the chips using the arrow keys and select/deselect them with the space. Chips can be reordered using keyboard navigation.
+
+**Note:** If the `onReorder` event is handled to reorder elements but `draggable` is set to `false`, reordering of chips will be possible using keyboard only.
 
 Keyboard controls when the chip is focused:
 - <kbd>LEFT</kbd> - Focuses the previous chip
