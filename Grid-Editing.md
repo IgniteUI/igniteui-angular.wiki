@@ -74,7 +74,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 ![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
 
 ### Inputs:
-`rowEditable` - enables/disables row editing overlay
+`rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
 
 `rowEditMessage` - information related to the currently editing row
 
@@ -122,11 +122,13 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
 
-## Navigation and interaction with other features
-1. While in row edit mode, loosing focus and moving to a cell in another row, then all the cell changes in the previous row are applied.
-2. While in row edit mode, click on a non-editable cell in either the same or another row, all the cell changes in the previously edited row are applied, row exits edit mode and overlay is closed.
-3. While in row edit mode, the `TAB` (and `Shift + Tab`) key moves the user only between editable cells, skipping hidden ones, until the last (first) cell is reached. Pressing `TAB` on the last editable cell (`Shift + Tab` on the first) will transition the focus to the first (last) focusable element (marked with the `igxRowEditTabStop` directive) in the row edit overlay.
-4. While row is in edit mode, and data operation is executed, then the row exits edit mode and current changes are applied, either directly to the data source, or to a transaction provider, if available. This is valid for cases like, changing page or page size, sorting, filtering etc.
+## Behavior, Navigation and interaction with other features
+1. Default position of the overlay will be below the row that is in edit mode, unless there is no space - in that case it will appear above the row. Once shown top/bottom this position is maintained during scrolling, until the overlay is closed.
+2. While in row edit mode, loosing focus and moving to a cell in another row, then all the cell changes in the previous row are applied.
+3. While in row edit mode, click on a non-editable cell in either the same or another row, all the cell changes in the previously edited row are applied, row exits edit mode and overlay is closed.
+4. While in row edit mode, the `TAB` (and `Shift + Tab`) key moves the user only between editable cells, skipping hidden ones, until the last (first) cell is reached. Pressing `TAB` on the last editable cell (`Shift + Tab` on the first) will transition the focus to the first (last) focusable element (marked with the `igxRowEditTabStop` directive) in the row edit overlay.
+5. While row is in edit mode, and data operation is executed, then the row exits edit mode and current changes are applied, either directly to the data source, or to a transaction provider, if available. This is valid for cases like, changing page or page size, sorting, filtering etc.
+6. While row is in edit mode, grid is scrolled and row goes outside the visible area, and then the grid is scrolled so that the row is visible again, the row should be still in edit mode.
 
 ## Additional Keyboard Navigation Scenarios
 1. As an end user, I want to commit the changes to the whole row when I:
