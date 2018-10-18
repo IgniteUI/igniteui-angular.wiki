@@ -206,9 +206,6 @@ If I, as an end user, want to re-edit chip that has already been added (the chip
 - AND/OR selector, if the edited chip was not the last one;
 - dropdown for selecting condition of a new chip filter, if the edited chip was the last one;
 
-14. **Properties**
-
-<a href="https://ibb.co/eFjvp9"><img src="https://preview.ibb.co/dqrKGp/style_guides.png" alt="style_guides" border="0"></a>
 
 
 ### Test Scenarios
