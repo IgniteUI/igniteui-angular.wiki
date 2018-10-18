@@ -54,12 +54,20 @@ When entering the advanced filter dialogue (AFD) by default:
 The selected column(s) name(s) have to appear in the placeholder after selection.
 
 **2. Select condition**
+<a href="https://ibb.co/hHzHvf"><img src="https://thumb.ibb.co/hHzHvf/2-Condition-selector.png" alt="2-Condition-selector" border="0"></a>
 After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
 
 **3. Type input value**
+<a href="https://ibb.co/dnE6o0"><img src="https://thumb.ibb.co/dnE6o0/3-Input-value.png" alt="3-Input-value" border="0"></a>
 After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a selected chip appears below in the chip area. This selected chip indicates Condition type, the typed value so far and the column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
 In addition, the input goes to focus state. After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
 
+**4. Add second single filter**
+<a href="https://ibb.co/e7xUaf"><img src="https://thumb.ibb.co/e7xUaf/4-Add-second-filter.png" alt="4-Add-second-filter" border="0"></a>
+<a href="https://ibb.co/m1YwML"><img src="https://thumb.ibb.co/m1YwML/5-Condition-selector.png" alt="5-Condition-selector" border="0"></a> <a href="https://ibb.co/iZ6i1L"><img src="https://thumb.ibb.co/iZ6i1L/6-Input-value.png" alt="6-Input-value" border="0"></a>
+After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially 
+
+**5. 
 
 ### 2.2. Developer Experience 
 
