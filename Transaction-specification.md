@@ -17,7 +17,7 @@
 | 0.1     | Milko Venkov       | Aug 30, 2018 | Initial Draft                             |
 | 0.2     | Milko Venkov       | Sep 04, 2018 | Transaction state                         |
 | 0.3     | Milko Venkov       | Sep 04, 2018 | Update API and functionality              |
-| 0.4     | Milko Venkov       | Oct 18, 2018 | Update API                                |
+| 0.4     | Milko Venkov       | Oct 18, 2018 | Test scenarios and API update             |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -90,5 +90,20 @@ Here is what will happen with transaction state when new transactions is added:
 There are no any assumptions or limitations.
 
 ## <a name='tests'>5. Test Scenarios
+
+* Should initialize transactions log properly.
+* Should add transactions to the transactions log.
+* Should throw an error when trying to add duplicate transaction.
+* Should throw an error when trying to update transaction with no recordRef.
+* Should throw an error when trying to delete an already deleted item.
+* Should throw an error when trying to update an already deleted item.
+* Should get a transaction by transaction id.
+* Should add ADD type transaction - all feasible paths
+* Should add DELETE type transaction - all feasible paths.
+* Should add UPDATE type transaction - all feasible paths.
+* Should update data when data is list of objects.
+* Should update data when data is list of primitives.
+* Should add pending transaction and push it to transaction log.
+* Should not add pending transaction and push it to transaction log.
 
 ## <a name='references'>6. References
