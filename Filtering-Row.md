@@ -170,7 +170,7 @@ After confirming selection of the condition, again the focus moves first to the 
 9. **Add filter to another column**
 
 <a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
-If I, as an end user, want to add filter to another column, I have first to CLOSE the edit mode of the current edited row and then start adding filters for another column. After closing it, all applied so far changes stay active.
+If I, as an end user, want to add filter to another column, I can just select another column (even while being in EDIT mode for another column). When going into EDIT mode for another column, the changes made so far for the previous column, apply live and stay saved. After closing EDIT mode, all applied so far changes stay saved and active.
 
 
 
@@ -178,8 +178,9 @@ If I, as an end user, want to add filter to another column, I have first to CLOS
 
 <a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
 After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
-- in the first case we can place at least one filter fully, then VIEW MORE icon indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon put focus on the first filter chip. But if there are more than one visible chips in VIEW MODE and, for example, the user selects the second chip, then going in EDIT mode will put focus on the second chip.
-- in the second case, the grid column is so narrow, that it does not let even one filter chip to be fully placed - in that case the chip is cropped without VIEW MORE icon; AND/OR condition cannot be placed cropped; if the user enters EDIT mode of selected column by clicking on the filter chip, all filters are being revealed, despite in VIEW mode some are totally hidden. After going to EDIT mode, the focus is on the first chip (which is also the only visible in VIEW mode chip).
+- in the first case we can place at least one filter fully, after that is placed VIEW MORE icon which indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon enters EDIT mode for that column and puts focus on the first filter chip. Clicking on the visible full filter chip also enters EDIT mode for that column.
+- in case that there are more than one visible chips in VIEW MODE and, for example, the user selects the second chip, then he enters EDIT mode with focus on the second (the selected) chip.
+- in case, the grid column is so narrow, that it does not let even one filter chip to be fully placed - in that case the chip is cropped even without VIEW MORE icon; AND/OR condition cannot be placed cropped; if the user enters EDIT mode of selected column by clicking on the filter chip, all filters are being revealed, despite in VIEW mode some are totally hidden. After going to EDIT mode, the focus is on the first chip (which is also the only visible in VIEW mode chip).
 If I, as an end user, want to edit some of the chips that has been added, I can select it either navigating with TAB, then ENTER or selecting it directly with the mouse. Then the filter row goes to EDIT MODE and the selected chip goes to FOCUSED AND SELECTED STATE. If I navigate with TAB, then select VIEW MORE icon with ENTER or use the mouse to select VIEW MORE icon, it transforms the filter row from VIEW to EDIT MODE with focus on the first chip. 
 
 
@@ -201,8 +202,9 @@ When moving through the filter row, the added filter chips may take idle (e.g. c
 13. **Filter on focus in edit mode**
 
 <a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
-If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input. When, I finish editing the filter chip and confirm it with ENTER, the focus stays on that chip and the chip is already in FOCUSED STATE.
-
+If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input in the left side of the filter row. When, I finish editing the filter chip and confirm it with ENTER the focus is moved on the next element, which can be:
+- AND/OR selector, if the edited chip was not the last one;
+- dropdown for selecting condition of a new chip filter, if the edited chip was the last one;
 
 14. **Properties**
 
