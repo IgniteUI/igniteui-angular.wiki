@@ -18,6 +18,7 @@
 | 0.2     | Milko Venkov       | Sep 04, 2018 | Transaction state                         |
 | 0.3     | Milko Venkov       | Sep 04, 2018 | Update API and functionality              |
 | 0.4     | Milko Venkov       | Oct 18, 2018 | Test scenarios and API update             |
+| 0.5     | Viktor Slavov       | Oct 18, 2018 | Update `getAggregatedState` description             |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -77,7 +78,7 @@ Here is what will happen with transaction state when new transactions is added:
    |getTransactionLog      | Returns an array of all transactions. If id is provided returns last transaction for provided id                                                                                         | id?                       |
    |undo                   | Remove the last transaction if any                            | -                         |
    |redo                   | Applies the last undone transaction if any                    | -                         |
-   |aggregatedState        | Returns aggregated state of all transactions including pending ones| mergeChanges         |
+   |aggregatedState        | Returns aggregated state of all transactions, excluding pending ones| mergeChanges         |
    |getState               | Returns the state of the record with provided id              | id                        |
    |getAggregatedValue     | Returns value of the required id including all uncommitted changes| id, mergeChanges      |
    |commit                 | Applies all transactions over the provided data               | data                      |
