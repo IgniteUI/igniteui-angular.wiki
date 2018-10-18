@@ -71,8 +71,8 @@ By default, AND is the selected condition type, but if the user wants to change,
 **7. Actions within AFD**
 We can see several new actions within AFD compared to Filtering row. 
 - when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels. 
-- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up.
-- if the user selects more than one single filters on one and the same level, then a snackbar appears asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips.
+- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then an icon View more appears. It just indicates that there are filters that are not displayed and it is not action icon.
+- if the user selects more than one single filters on one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears  asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips.
 
 ### 2.2. Developer Experience 
 
