@@ -46,7 +46,6 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 The user journey starts from Idle state where no filter are applied on the Advanced filter dialog. Note that below is presented only the dialog window.
 
 **1. Idle state**
-<a href="https://ibb.co/myRQff"><img src="https://thumb.ibb.co/myRQff/Step-1.png" alt="Step-1" border="0"></a>
 When entering the advanced filter dialogue (AFD) by default:
 - the selected filter type is Single filter; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse
 - the dropdown for Column selection is focused and first Column is selected; the type of values that belong to the selected column define the condition types in the next input; at least one column have to be selected; 
@@ -54,20 +53,26 @@ When entering the advanced filter dialogue (AFD) by default:
 The selected column(s) name(s) have to appear in the placeholder after selection.
 
 **2. Select condition**
-<a href="https://ibb.co/hHzHvf"><img src="https://thumb.ibb.co/hHzHvf/2-Condition-selector.png" alt="2-Condition-selector" border="0"></a>
 After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
 
 **3. Type input value**
-<a href="https://ibb.co/dnE6o0"><img src="https://thumb.ibb.co/dnE6o0/3-Input-value.png" alt="3-Input-value" border="0"></a>
 After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a selected chip appears below in the chip area. This selected chip indicates Condition type, the typed value so far and the column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
 In addition, the input goes to focus state. After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
 
 **4. Add second single filter**
-<a href="https://ibb.co/e7xUaf"><img src="https://thumb.ibb.co/e7xUaf/4-Add-second-filter.png" alt="4-Add-second-filter" border="0"></a>
-<a href="https://ibb.co/m1YwML"><img src="https://thumb.ibb.co/m1YwML/5-Condition-selector.png" alt="5-Condition-selector" border="0"></a> <a href="https://ibb.co/iZ6i1L"><img src="https://thumb.ibb.co/iZ6i1L/6-Input-value.png" alt="6-Input-value" border="0"></a>
-After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially 
+After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially the selector is set on AND, but if the user wants to change it, he can go manually or by SHIFT+TAB and change it from AND to OR.
 
-**5. 
+**5. Selection of Filter type (Single filter or filter expression)**
+By default, single filter is being selected for filter type, but if the user wants to change it, he can navigate using with the keyboard or mouse and change it. There are two filter types - single filter and expression. In the dropdown menu are presented three options - create NEW SINGLE FILTER, START EXPRESSION and END EXPRESSION. If I, as an end user, select to add new expression filter, then I have to select START NEW EXPRESSION which will move one level deeper in the "tree view". There I, as an end user, can add more filter expressions (which would basically create multi-level filter expression) and/or add single filters. 
+
+**6. Selection of AND/OR condition type**
+By default, AND is the selected condition type, but if the user wants to change, he can use the keyboard or mouse to navigate and change it.
+
+**7. Actions within AFD**
+We can see several new actions within AFD compared to Filtering row. 
+- when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels. 
+- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up.
+- if the user selects more than one single filters on one and the same level, then a snackbar appears asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips.
 
 ### 2.2. Developer Experience 
 
