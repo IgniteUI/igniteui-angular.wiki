@@ -63,7 +63,9 @@ Here is what will happen with transaction state when new transactions is added:
 
 `TransactionService` 
 
-   |enabled                | Returns whether transaction is enabled for this service       | -                         |
+   | Name                  | Description                                                   |
+   |-----------------------|---------------------------------------------------------------|
+   |enabled                | Returns whether transaction is enabled for this service       |
 
 ### Methods
 
