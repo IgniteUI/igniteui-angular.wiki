@@ -56,8 +56,8 @@ The selected column(s) name(s) have to appear in the placeholder after selection
 After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
 
 **3. Type input value**
-After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a selected chip appears below in the chip area. This selected chip indicates Condition type, the typed value so far and the column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
-In addition, the input goes to focus state. After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
+After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a chip in Selected state appears below in the chip area. This selected chip indicates Condition type, the typed value so far and the column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
+After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
 
 **4. Add second single filter**
 After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially the selector is set on AND, but if the user wants to change it, he can go manually or by SHIFT+TAB and change it from AND to OR.
@@ -66,13 +66,13 @@ After finishing and confirmation of the input value, the focus moves again on th
 By default, single filter is being selected for filter type, but if the user wants to change it, he can navigate using with the keyboard or mouse and change it. There are two filter types - single filter and expression. In the dropdown menu are presented three options - create NEW SINGLE FILTER, START EXPRESSION and END EXPRESSION. If I, as an end user, select to add new expression filter, then I have to select START NEW EXPRESSION which will move one level deeper in the "tree view". There I, as an end user, can add more filter expressions (which would basically create multi-level filter expression) and/or add single filters. 
 
 **6. Selection of AND/OR condition type**
-By default, AND is the selected condition type, but if the user wants to change, he can use the keyboard or mouse to navigate and change it.
+By default, AND is the selected condition type, but if the user wants to change it, he can use the keyboard or mouse to navigate and change it.
 
 **7. Actions within AFD**
-We can see several new actions within AFD compared to Filtering row. 
-- when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels. 
-- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then an icon View more appears. It just indicates that there are filters that are not displayed and it is not action icon.
-- if the user selects more than one single filters on one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears  asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips.
+We can see several new actions within AFD compared to Filtering row: 
+- when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels;
+- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then an ... (indicating view more) appears. It just indicates that there are filters that are not displayed and it is not action icon;
+- if the user selects more than one single filters in one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips;
 
 ### 2.2. Developer Experience 
 
