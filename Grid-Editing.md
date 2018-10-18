@@ -140,34 +140,70 @@ with the default editing templates provided by the grid and/or the ones supplied
     - Press the `Tab` key
     - Press the `Shift + Tab` key for the opposite direction
 
-## Test Scenarios
-  * Should be able to enter edit mode on double click on editable cell;
-  * Should be able to enter edit mode after press `Enter` on editable cell;
-  * Should be able to enter edit mode after press `F2` on editable cell;
-  * Should display row edit dialog bellow edited row, while editing not last row;
-  * Should display row edit dialog above edited row, while editing last row;
-  * Should add correct class to the edited row;
-  * Should navigate between **all** cells with `Arrow Keys` and `Tab` when row editing overlay **IS NOT** opened;
-  * Should navigate between **all editable** cells with `Tab` when row editing overlay **IS** opened
-  * Should navigate to the **first** button in the row editing overlay when pressing `Tab` in the **last** editable cell of the row;
-  * Should navigate to the **first** button in the row editing overlay when pressing `Shift + Tab` in the **first** editable cell of the row;
-  * Should navigate to the **first** editable cell in the edited row when pressing `Tab` while on the **last** button in the editing overlay;
-  * Should navigate to the **last** editable cell in the edited row when pressing `Shift + Tab` while on the **first** button in the editing overlay;
-  * Should navigate properly between **all editable** cells when columns are **pinned**;
-  * Should navigate properly between **all editable** cells when columns are **hidden**;
-  * Should navigate properly between **all editable** cells when columns are **grouped**;
-  * Events test // TODO - describe all event related tests;
-  * Should scroll row edit dialog with the edited row;
-  * Should hide row edit dialog while scrolling and edited row becomes not visible;
-  * Should commit edited values after pressing `Done` button;
-  * Should commit edited values after pressing `Enter` key;
-  * Should commit edited values after after clicking on cell on other row;
-  * Should commit edited values after pressing `F2` key;
-  * Should commit edited values before grid filtering;
-  * Should commit edited values before sorting grid's column on header click;
-  * Should commit edited values before navigating to a new grid's page;
-  * Should commit edited values before execute find in the grid;
-  * Should commit edited values before adding a new row;
-  * Should commit edited values before deleting a row;
-  * Should not commit edited values after pressing `Cancel` button;
-  * Should not commit edited values after pressing `ESC` key;
+## Test Scenarios:
+* General tests:
+  * Should be able to enter edit mode on dblclick, enter and f2.
+  * Should display the banner below the edited row if it is not the last one.
+  * Should display the banner after the edited row if it is the last one, but has room underneath it.
+  * Should display the banner above the edited row if it is the last one.
+  * Should add correct class to the edited row.
+  * Should preserve updated value inside the cell when it enters edit mode again.
+* Navigation - Keyboard:
+  * Should jump from first editable columns to overlay buttons.
+  * Should jump from last editable columns to overlay buttons.
+  * Should scroll editable column into view whe navigating from buttons.
+  * Should skip non-editable columns.
+  * Should skip non-editable columns when column pinning is enabled.
+  * Should skip non-editable columns when column hiding is enabled.
+  * Should skip non-editable columns when column pinning & hiding is enabled.
+  * Should skip non-editable columns when column grouping is enabled.
+  * Should skip non-editable columns when column when all column features are enabled.
+* Exit row editing:
+  * Should call correct methods on clicking DONE and CANCEL buttons in row edit overlay.
+  * Should exit row editing AND COMMIT on clicking the DONE button in row edit overlay.
+  * Should exit row editing AND COMMIT on add row.
+  * Should exit row editing AND COMMIT on delete row.
+  * Should exit row editing AND COMMIT on filter. 
+  * Should exit row editing AND COMMIT on sort.
+  * Should exit row editing AND COMMIT on click on non-editable cell in same row.
+  * Should exit row editing AND COMMIT on click on non-editable cell in other row.
+  * Should exit row editing AND COMMIT on click on editable cell in other row.
+  * Should exit row editing AND COMMIT on ENTER KEYDOWN.
+  * Should exit row editing AND DISCARD on clicking the CANCEL button in row edit overlay.
+  * Should exit row editing AND DISCARD on ESC KEYDOWN.
+* Paging:
+  * Should not apply edited classes to the same row on a different page.
+  * Should preserve the changes after page navigation. 
+  * Should save changes when changing page while editing.
+  * Should exit edit mode when changing the page size while editing.
+  * Should exit edit mode when changing the page size resulting in the edited cell going to the next page.
+* Filtering:
+  * Should exit edit mode when filtering.
+  * Should include the new value in the results when filtering.
+  * Should preserve the cell's data if it has been modified while being filtered out.
+* Row Editing - GroupBy:
+  * Should exit edit mode when Grouping.
+* Sorting:
+  * Should exit edit mode when Sorting.
+  * Should include the new value in the results when sorting.
+  * Editing a sorted row.
+* Summaries:
+  * Should update summaries after row editing completes.
+* Column manipulations:
+  * Should exit edit mode when moving a column.
+  * Should exit edit mode when pinning/unpinning a column.
+  * Should exit edit mode when resizing a column.
+  * Should exit edit mode when hiding a column.
+  * Should close the row editing overlay on column hiding.
+  * Should show the updated value when showing the column again.
+  * Should be possible to update a cell that is hidden programmatically.
+* Events:
+  * Should properly emit 'onRowEditDone' event - Button Click.
+  * Should properly emit 'onRowEditCancel' event - Button Click.
+  * Should properly emit 'onRowEditDone' event - Filtering.
+  * Should properly emit 'onRowEditDone' event - Sorting.
+* Column editable property:
+ * Default column editable value is true, when row editing is enabled.
+* Row Editing Overlay position:
+ * Open overlay for top row.
+* Row Editing - Manipulate data via API
