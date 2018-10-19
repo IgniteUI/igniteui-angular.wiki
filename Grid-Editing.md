@@ -208,6 +208,10 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Custom overlay.
 * Row Editing - Transaction:
   * Transaction Update, Delete, Add, Undo, Redo, Commit check transaction and grid state.
+  * Should allow change value of cell with initial value of 0.
+  * Should allow change value of cell with initial value of false.
+  * Should allow change value of cell with initial value of empty string.
+  * Should allow to change of a cell in added row in grid with transactions.
 * API methods:
   * Should not commit added row to grid's data in grid with transactions.
   * Should not delete deleted row from grid's data in grid with transactions.
