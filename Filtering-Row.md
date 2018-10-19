@@ -202,9 +202,7 @@ When moving through the filter row, the added filter chips may take idle (e.g. c
 13. **Filter on focus in edit mode**
 
 <a href="https://ibb.co/kDjG9z"><img src="https://thumb.ibb.co/kDjG9z/15_Filter_on_focus_and_edit_mode.png" alt="15_Filter_on_focus_and_edit_mode" border="0"></a>
-If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input in the left side of the filter row. When, I finish editing the filter chip and confirm it with ENTER the focus is moved on the next element, which can be:
-- AND/OR selector, if the edited chip was not the last one;
-- dropdown for selecting condition of a new chip filter, if the edited chip was the last one;
+If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input in the left side of the filter row. When I finish editing the filter chip and confirm it with ENTER, the focus is moved on the dropdown for selecting condition for a new chip filter.
 
 
 
