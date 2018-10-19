@@ -204,6 +204,7 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should properly emit 'onRowEditDone' event - Sorting.
 * Column editable property:
   * Default column editable value is true, when row editing is enabled.
-* Row Editing Overlay position:
+* Row Editing Overlay:
   * Open overlay for top row.
+  * Custom overlay - check context (count and endRowEdit)
 * Row Editing - Manipulate data via API
