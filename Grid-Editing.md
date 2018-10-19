@@ -151,7 +151,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 * Navigation - Keyboard:
   * Should jump from first editable columns to overlay buttons.
   * Should jump from last editable columns to overlay buttons.
-  * Should scroll editable column into view whe navigating from buttons.
+  * Should scroll editable column into view when navigating from buttons.
   * Should skip non-editable columns.
   * Should skip non-editable columns when column pinning is enabled.
   * Should skip non-editable columns when column hiding is enabled.
@@ -172,13 +172,12 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should exit row editing AND DISCARD on clicking the CANCEL button in row edit overlay.
   * Should exit row editing AND DISCARD on ESC KEYDOWN.
 * Paging:
-  * Should not apply edited classes to the same row on a different page.
   * Should preserve the changes after page navigation. 
   * Should save changes when changing page while editing.
   * Should exit edit mode when changing the page size while editing.
   * Should exit edit mode when changing the page size resulting in the edited cell going to the next page.
 * Filtering:
-  * Should exit edit mode when filtering.
+  * Should exit edit mode on filter applied.
   * Should include the new value in the results when filtering.
   * Should preserve the cell's data if it has been modified while being filtered out.
 * Row Editing - GroupBy:
@@ -196,7 +195,6 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should exit edit mode when hiding a column.
   * Should close the row editing overlay on column hiding.
   * Should show the updated value when showing the column again.
-  * Should be possible to update a cell that is hidden programmatically.
 * Events:
   * Should properly emit 'onRowEditDone' event - Button Click.
   * Should properly emit 'onRowEditCancel' event - Button Click.
@@ -206,5 +204,11 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Default column editable value is true, when row editing is enabled.
 * Row Editing Overlay:
   * Open overlay for top row.
-  * Custom overlay - check context (count and endRowEdit)
-* Row Editing - Manipulate data via API
+* Row Editing - Custom overlay:
+  * Custom overlay.
+* Row Editing - Transaction:
+  * Transaction Update, Delete, Add, Undo, Redo, Commit check transaction and grid state.
+* API methods:
+  * Should not commit added row to grid's data in grid with transactions.
+  * Should not delete deleted row from grid's data in grid with transactions.
+  * Should not update updated cell in grid's data in grid with transactions.
