@@ -128,3 +128,42 @@ The list below provides details about what changes have been made to the TreeGri
 
 ## <a name='test-scenarios'>6. Test Scenarios</a>
 
+### Automation
+
+#### Basic
+
+* Should have the tree-cell as a first cell on every row
+* Should have correct indentation for every record of each level
+* Should expand/collapse rows through the UI by adding/removing their respective children in the grid's view underneath
+* Should expand/collapse rows through the API by adding/removing their respective children in the grid's view underneath
+* When expand/collapsing rows through the UI the expand/collapse indicators should change
+* When expand/collapsing rows through the API the expand/collapse indicators should change
+
+#### Data Transformation
+
+* *Should transfrom input data into the desired hierarchical structure given primaryKey and foreignKey are specified*
+* *Should transform input data into the desired hierarchical structure given childDataKey is specified*
+* *Should sort data in the desired hierarchical structure so that sorting is applied for each seperate level of hierarchy*
+* *Should correctly flatten the desired hierarchical structure with children being listed under respective parents in the correct order*
+* *Should page the flattened data based on paging parameters*
+
+#### Integration
+
+* Should persist the indentation after sorting
+* Should persist the indentation after filtering
+* Should persist the indentation on all pages when using paging
+* Should persist the indentation after resizing the tree-column
+* *Should correctly render a template set through a template outlet for a column that is assigned to be the expand one*
+* Should transform a non-tree column into a tree column when pinning it
+* Should transform a non-tree column into a tree column when hiding the original tree-column
+* Should transform the first visible column into tree column when pin and hide another column before that
+* Should transform a non-tree column into a tree column when moving the original tree-column through API
+* Should transform a non-tree column into a tree column when moving the original tree-column through UI
+* Should correctly filter a string column using the `contains` filtering conditions
+* Should correctly filter a string column using the `endswith` filtering conditions
+* Should correctly filter a number column using the `greaterThan` filtering conditions
+* Should correctly filter a number column using the `lessThan` filtering conditions
+* Should correctly filter a date column using the `before` filtering conditions
+* Should correctly filter a date column using the `after` filtering conditions
+* *Should be able to search for a word in the tree column*
+* *Should be able to search for a word in an ordinary column*
