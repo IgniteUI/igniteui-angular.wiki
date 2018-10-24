@@ -136,7 +136,6 @@ If the condition is Null which does not let the user type input value, the input
 
 4. **Add second filter - condition** 
  
-**<a href="https://ibb.co/ktuKwe"><img src="https://thumb.ibb.co/ktuKwe/Add_second_filter_condition_selection.png" alt="Add_second_filter_condition_selection" border="0"></a>**
 <a href="https://ibb.co/juY8Fq"><img src="https://thumb.ibb.co/juY8Fq/Add-second-filter-condition-selection.png" alt="Add-second-filter-condition-selection" border="0"></a>
 After confirmation, the focus is moved again to the condition selection at the prefix of the input. The previously edited chip goes from EDIT mode to IDLE state.
 
@@ -144,7 +143,6 @@ After confirmation, the focus is moved again to the condition selection at the p
 
 5. **Add second filter - input value** 
 
-**<a href="https://ibb.co/ffF8nU"><img src="https://thumb.ibb.co/ffF8nU/6_Add_second_filter_input_value.png" alt="6_Add_second_filter_input_value" border="0"></a>**
 <a href="https://ibb.co/h5J3gV"><img src="https://thumb.ibb.co/h5J3gV/Add-second-filter-input-value.png" alt="Add-second-filter-input-value" border="0"></a>
 After confirming by pressing ENTER, the focus moves to the input value of the input. In addition, second chip in EDIT mode and AND selector before it appear.
 
@@ -153,7 +151,6 @@ After confirming by pressing ENTER, the focus moves to the input value of the in
 
 6. **One filter only added** 
 
-**<a href="https://ibb.co/bMs6be"><img src="https://thumb.ibb.co/bMs6be/One_filter_only_added.png" alt="One_filter_only_added" border="0"></a>**
 <a href="https://ibb.co/gzUyFq"><img src="https://thumb.ibb.co/gzUyFq/One-filter-only-added.png" alt="One-filter-only-added" border="0"></a>
 If as a user, I want to have only one filter, I can close the EDIT mode of the filter.
 
@@ -161,7 +158,6 @@ If as a user, I want to have only one filter, I can close the EDIT mode of the f
 
 7. **Define condition between 2 chips** 
 
-**<a href="https://ibb.co/dqrdMp"><img src="https://thumb.ibb.co/dqrdMp/9_Focus_on_condition_selector.png" alt="9_Focus_on_condition_selector" border="0"></a>**
 <a href="https://ibb.co/k6xw1V"><img src="https://thumb.ibb.co/k6xw1V/Focus-on-condition-selector.png" alt="Focus-on-condition-selector" border="0"></a>
 
 If I, as an end user, want to edit the AND/OR selector, I can navigate there by the keyboard or mouse and edit it. By default, the AND/OR selector is set to AND value. Edit of AND/OR selector can be done always when the filter row is in EDIT mode. The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list.
@@ -170,7 +166,6 @@ If I, as an end user, want to edit the AND/OR selector, I can navigate there by 
 
 8. **Add third filter - input value**
 
-**<a href="https://ibb.co/fN94u9"><img src="https://thumb.ibb.co/fN94u9/7_Add_3rd_filter_define_condition.png" alt="7_Add_3rd_filter_define_condition" border="0"></a>  <a href="https://ibb.co/fnG0Z9"><img src="https://thumb.ibb.co/fnG0Z9/8_Add_3rd_filter_input_value.png" alt="8_Add_3rd_filter_input_value" border="0"></a>**
 <a href="https://ibb.co/bxQNaq"><img src="https://thumb.ibb.co/bxQNaq/Add-3rd-filter.png" alt="Add-3rd-filter" border="0"></a> 
 <a href="https://ibb.co/ftXUMV"><img src="https://thumb.ibb.co/ftXUMV/Add-3rd-filter-input-value.png" alt="Add-3rd-filter-input-value" border="0"></a>
 
@@ -181,7 +176,6 @@ After confirming selection of the condition, again the focus moves first to the 
 
 9. **Add filter to another column**
 
-<a href="https://ibb.co/n5PPUz"><img src="https://thumb.ibb.co/n5PPUz/11_Add_filter_to_another_column.png" alt="11_Add_filter_to_another_column" border="0"></a>
 <a href="https://ibb.co/eoLS8A"><img src="https://thumb.ibb.co/eoLS8A/9-Add-filter-to-another-column.png" alt="9-Add-filter-to-another-column" border="0"></a>
 If I, as an end user, want to add filter to another column, I can just select another column (even while being in EDIT mode for another column). When going into EDIT mode for another column, the changes made so far for the previous column, apply live and stay saved. After closing EDIT mode, all applied so far changes stay saved and active.
 
@@ -189,7 +183,6 @@ If I, as an end user, want to add filter to another column, I can just select an
 
 10. **Mutliple filters added**
 
-<a href="https://ibb.co/hzQjwe"><img src="https://thumb.ibb.co/hzQjwe/12_Mutliple_filters_added.png" alt="12_Mutliple_filters_added" border="0"></a>
 <a href="https://ibb.co/mQfYgV"><img src="https://thumb.ibb.co/mQfYgV/10-Mutliple-filters-added.png" alt="10-Mutliple-filters-added" border="0"></a>
 After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
 - in the first case we can place at least one filter fully, after that is placed VIEW MORE icon which indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon enters EDIT mode for that column and puts focus on the first filter chip. Clicking on the visible full filter chip also enters EDIT mode for that column.
@@ -201,7 +194,6 @@ If I, as an end user, want to edit some of the chips that has been added, I can 
 
 11. **Reset filters**
 
-<a href="https://ibb.co/evrzwe"><img src="https://thumb.ibb.co/evrzwe/Edit_condition.png" alt="Edit_condition" border="0"></a>
 <a href="https://ibb.co/ndwLvq"><img src="https://thumb.ibb.co/ndwLvq/Edit-condition-1st-time-selection-preselected-value.png" alt="Edit-condition-1st-time-selection-preselected-value" border="0"></a>
 RESET option turns all changes back to idle state.
 
