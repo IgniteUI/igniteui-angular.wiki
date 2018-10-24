@@ -208,7 +208,12 @@ If I, as an end user, want to re-edit chip that has already been added (the chip
 14. **Row selection**
 
 Here are shown the cases when having grid row selection (e.g. GroupBy case) both in View and Edit mode.
-<a href="https://ibb.co/cWMDWV"><img src="https://thumb.ibb.co/cWMDWV/Checkboxes-Edit-mode.png" alt="Checkboxes-Edit-mode" border="0"></a> <a href="https://ibb.co/ipLwkq"><img src="https://thumb.ibb.co/ipLwkq/Checkboxes-View-mode.png" alt="Checkboxes-View-mode" border="0"></a>
+
+When editing filtering row:
+<a href="https://ibb.co/cWMDWV"><img src="https://thumb.ibb.co/cWMDWV/Checkboxes-Edit-mode.png" alt="Checkboxes-Edit-mode" border="0"></a> 
+
+View mode:
+<a href="https://ibb.co/ipLwkq"><img src="https://thumb.ibb.co/ipLwkq/Checkboxes-View-mode.png" alt="Checkboxes-View-mode" border="0"></a>
 
 
 
