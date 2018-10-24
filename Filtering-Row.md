@@ -108,16 +108,14 @@ As an end user, before applying any filters, on idle state I can see on which co
 
 2. **Edit condition**
 
-<a href="https://ibb.co/f05pwp"><img src="https://preview.ibb.co/eaCDNU/2_1_Edit_condition_1st_time_selection_preselected_value.png" alt="2 1 Edit condition 1st time selection preselected value" border="0" /></a>
 <a href="https://ibb.co/ndwLvq"><img src="https://thumb.ibb.co/ndwLvq/Edit-condition-1st-time-selection-preselected-value.png" alt="Edit-condition-1st-time-selection-preselected-value" border="0"></a> 
 
 When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value. If the user closes the dropdown using ESC, he can open it again (if the focus is on the condition icon) using SPACE or ENTER.
 
-<a href="https://ibb.co/iCDbbp"><img src="https://preview.ibb.co/meptNU/2_2_Edit_condition_selected_and_focus_states.png" alt="2 2 Edit condition selected and focus states" border="0" /></a>
 <a href="https://ibb.co/hjxSaq"><img src="https://thumb.ibb.co/hjxSaq/Edit-condition-only-selected-state-reopening-the-dropdown.png" alt="Edit-condition-only-selected-state-reopening-the-dropdown" border="0"></a> 
 Here are shown both selected and focus state, e.g. when the user has selected a condition and then navigates through the dropdown with the keyboard arrows. 
 
-<a href="https://ibb.co/gZDyp9"><img src="https://preview.ibb.co/kAGwbp/2_3_Edit_condition_only_selected_state_reopening_the_dropdown.png" alt="2 3 Edit condition only selected state reopening the dropdown" border="0" /></a>
+
 <a href="https://ibb.co/nnCtFq"><img src="https://thumb.ibb.co/nnCtFq/Edit-condition-selected-and-focus-states.png" alt="Edit-condition-selected-and-focus-states" border="0"></a>
 Here is shown the case when the user has selected a condition, closes the dropdown, then opens it again for re-edit and the dropdown displays initially user's previous selection.
 
