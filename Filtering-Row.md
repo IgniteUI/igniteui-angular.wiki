@@ -100,7 +100,6 @@ The user journey starts from Idle state where no filter are applied on the filte
 1. **Idle state (no filters applied)**
 
 <a href="https://ibb.co/jX6eUz"><img src="https://thumb.ibb.co/jX6eUz/Idle.png" alt="Idle" border="0"></a>
-<a href="https://ibb.co/haM9oA"><img src="https://thumb.ibb.co/haM9oA/1-Idle.png" alt="1-Idle" border="0"></a>
 
 As an end user, before applying any filters, on idle state I can see on which columns filters can be applied. The columns on which filters can be applied include transparent (ghost) chip labeled "+Add filters". The chip set can be cropped if the column width is too small. The ghost chips are left aligned keeping the same padding as the column labels. 
 
@@ -125,8 +124,8 @@ After activating the filter row edit mode, an placeholder input value is placed.
 
 3. **Add input value** 
 
-<a href="https://ibb.co/fDneMV"><img src="https://thumb.ibb.co/fDneMV/Add-input-value.png" alt="Add-input-value" border="0"></a> <a href="https://ibb.co/b55YgV"><img src="https://thumb.ibb.co/b55YgV/Start-adding-input-value-0-symbols.png" alt="Start-adding-input-value-0-symbols" border="0"></a>
-<a href="https://ibb.co/jqwZu9"><img src="https://thumb.ibb.co/jqwZu9/3_Add_input_value.png" alt="3_Add_input_value" border="0"></a>  <a href="https://ibb.co/nhDB7U"><img src="https://thumb.ibb.co/nhDB7U/3_1_Add_input_value.png" alt="3_1_Add_input_value" border="0"></a>
+<a href="https://ibb.co/b55YgV"><img src="https://thumb.ibb.co/b55YgV/Start-adding-input-value-0-symbols.png" alt="Start-adding-input-value-0-symbols" border="0"></a>
+<a href="https://ibb.co/fDneMV"><img src="https://thumb.ibb.co/fDneMV/Add-input-value.png" alt="Add-input-value" border="0"></a>
 
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. It is being visualized chip only after typing at least one character (or in other words - chip with only selected condition without input value is not being visualized). When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
 
