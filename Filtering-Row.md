@@ -130,7 +130,6 @@ After activating the filter row edit mode, an placeholder input value is placed.
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. It is being visualized chip only after typing at least one character (or in other words - chip with only selected condition without input value is not being visualized). When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
 
 
-**<a href="https://ibb.co/b57r99"><img src="https://thumb.ibb.co/b57r99/3_2_Null_condition.png" alt="3_2_Null_condition" border="0"></a>**
 <a href="https://ibb.co/mfU9MV"><img src="https://thumb.ibb.co/mfU9MV/Null-condition.png" alt="Null-condition" border="0"></a>
 If the condition is Null which does not let the user type input value, the input value displays as a placeholder only text "Null" and that text cannot be edited by the user. The filter chip also displays both the Null icon and text "Null".
 
