@@ -112,11 +112,15 @@ As an end user, before applying any filters, on idle state I can see on which co
 When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value. If the user closes the dropdown using ESC, he can open it again (if the focus is on the condition icon) using SPACE or ENTER.
 
 
+
 <a href="https://ibb.co/nnCtFq"><img src="https://thumb.ibb.co/nnCtFq/Edit-condition-selected-and-focus-states.png" alt="Edit-condition-selected-and-focus-states" border="0"></a>
+
 Here are shown both selected and focus state, e.g. when the user has selected a condition and then navigates through the dropdown with the keyboard arrows. 
 
 
+
 <a href="https://ibb.co/hjxSaq"><img src="https://thumb.ibb.co/hjxSaq/Edit-condition-only-selected-state-reopening-the-dropdown.png" alt="Edit-condition-only-selected-state-reopening-the-dropdown" border="0"></a>
+
 Here is shown the case when the user has selected a condition, closes the dropdown, then opens it again for re-edit and the dropdown displays initially user's previous selection.
 
 As an end user, I want to apply filter on e.g. Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of viewport of the grid  (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
