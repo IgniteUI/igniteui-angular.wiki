@@ -110,8 +110,8 @@ Aside from the key combinations "inherited" from the igx-Grid, the Tree Grid sho
 
 Feature | Key combination
 --|--
-Expand record (leftmost cell) |	Alt+↓ or Enter
-Collapse record (leftmost cell) | ← or Alt+↑ or Enter
+Expand record (cell) |	Alt + → 
+Collapse record (cell) |  Alt + ← 
 Move right from leftmost cell | → or Tab
 
 
@@ -207,30 +207,25 @@ The list below provides details about what changes have been made to the TreeGri
 
 #### Keyboard navigation
 
-* `Arrow Key Up` to navigate one cell up. Test in a child and parent rows.
-* `Arrow Key Down` to navigate one cell down Test in a child and parent rows.
-* `Arrow Key Left` to navigate one cell left (no wrapping between lines) on the current row only. 
-* `Arrow Key Right` to navigate one cell right on the current row only.
+* `Up Arrow Key` to navigate one cell up. Test in a child and parent rows.
+* `Down Arrow Key` to navigate one cell down Test in a child and parent rows.
+* `Left Arrow Key` to navigate one cell left (no wrapping between lines) on the current row only. 
+* `Right Arrow Key` to navigate one cell right on the current row only.
 * `Page Up` scroll one page (view port) up.
 * `Page Down` scroll one page (view port) down.
 * `Tab` move the selection to next cell or next row if the last cell is reached. 
-* `Tab` when last cell is reached and the next row first cell has expand indicator, the focus should be moved to the expand indicator and the cell should stay selected. Use Arrow Key Left/ Arrow Key Right/ Enter to expand/collapse the row.
-* `Tab` when the expand indicator is focused, the next cell should be selected. 
-* `Shift + tab` move the selection to previous cell or previous row (last row cell) if the first cell is reached.
-* `Shift + tab` when first row cell is selected and has expand indicator, the focus should be moved to the expand indicator and the cell should stay selected. Use Arrow Key Left/ Arrow Key Right/Enter to expand/collapse the row.
-* `Shift + tab` when expand indicator is focused the previous row (last row cell) should be selected and focused.
+* `Shift + Tab` move the selection to previous cell or previous row (last row cell) if the first cell is reached.
 * `Tab` if a cell is opened in edit mode next cell or next row first cell (if the last cell is reached) should be opened in edit mode. If the next cell is not editable, it have to be selected. 
-* `Tab` if a cell is opened in edit mode and the last cell is reached and the next row first cell has expand indicator, it should be focused and cell should stay on edit mode. Use Arrow Key Left/ Arrow Key Right/Enter to expand/collapse the row.
-* `Shift + tab` If a cell is opened in edit mode the previous cell or previous row (last row cell) if the first cell is reached should be opened in edit mode. If the cell is not editable, it have to be selected.
-* `Shift + tab` If a cell is opened in edit mode and it is last row cell and next row cell has expand indicator, the expand indicator should be focused; the cell edit mode should not be closed. Use Arrow Key Left/ Arrow Key Right/Enter to expand/collapse the row.
-* `Ctrl + Arrow Key Up` move to top cell in column.
-* `Ctrl + Arrow Key Down` move to bottom cell in column.
+* `Shift + Tab` If a cell is opened in edit mode the previous cell or previous row (last row cell) if the first cell is reached should be opened in edit mode. If the cell is not editable, it have to be selected.
+* `Alt + Left Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be collapsed. 
+* `Alt + Right Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be expanded. 
+* `Ctrl + Up Arrow Key` move to top cell in column.
+* `Ctrl + Down Arrow Key` move to bottom cell in column.
 * `Ctrl + Left Arrow Key` move to leftmost cell in row.
 * `Ctrl + Right Arrow Key` move to rightmost cell in row.
 * `Ctrl + Home` move to top left cell in the grid.
 * `Ctrl + End` move to bottom right cell in the grid.
 * `Tab/Arrow keys` should navigate correctly when we have pinned columns
-* `Ctrl + Arrow Key Up` move to top cell in column.
-* `Space Key` if Row selectors are enabled pressing space on a selected cell should select the row
+* `Space` if Row selectors are enabled pressing space on a selected cell should select its row
 * `Esc` if a cell is opened in edit mode the cell edit mode should be closed and the cell should stay selected.
 * `Enter/F2` if a cell is editable it should toggle cell edit mode.
