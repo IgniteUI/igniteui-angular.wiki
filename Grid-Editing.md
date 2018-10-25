@@ -181,7 +181,7 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should include the new value in the results when filtering.
   * Should preserve the cell's data if it has been modified while being filtered out.
 * Row Editing - GroupBy:
-  * Should exit edit mode when Grouping.
+  * Should exit edit mode when Grouping/UnGrouping.
 * Sorting:
   * Should exit edit mode when Sorting.
   * Should include the new value in the results when sorting.
