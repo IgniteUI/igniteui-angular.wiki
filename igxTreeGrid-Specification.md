@@ -138,6 +138,10 @@ The list below provides details about what changes have been made to the TreeGri
 * Should expand/collapse rows through the API by adding/removing their respective children in the grid's view underneath
 * When expand/collapsing rows through the UI the expand/collapse indicators should change
 * When expand/collapsing rows through the API the expand/collapse indicators should change
+* Should be able to have a tree-column with a `number` dataType
+* Should be able to have a tree-column with a `string` dataType
+* Should be able to have a tree-column with a `date` dataType
+* Should be able to have a tree-column with a `boolean` dataType
 
 #### Data Transformation
 
@@ -159,6 +163,9 @@ The list below provides details about what changes have been made to the TreeGri
 * Should transform the first visible column into tree column when pin and hide another column before that
 * Should transform a non-tree column into a tree column when moving the original tree-column through API
 * Should transform a non-tree column into a tree column when moving the original tree-column through UI
+* Should be able to autosize the tree-column through API
+* Should be able to autosize the tree-column through UI
+* Should change cell content alignment of tree-column with number dataType when it is no longer tree-column
 * Should correctly filter a string column using the `contains` filtering conditions
 * Should correctly filter a string column using the `endswith` filtering conditions
 * Should correctly filter a number column using the `greaterThan` filtering conditions
@@ -167,6 +174,36 @@ The list below provides details about what changes have been made to the TreeGri
 * Should correctly filter a date column using the `after` filtering conditions
 * *Should be able to search for a word in the tree column*
 * *Should be able to search for a word in an ordinary column*
+
+#### Selection
+* Should be able to have checkbox on each row
+* Should be able to select/deselect all rows (including the rows from all child levels)
+* Should be able to select row of any level
+* Should be able to deselect row of any level
+* Should persist the selection after expand/collapse
+* Should update header checkbox when reselecting all filtered-in rows
+* Should return the correct type of cell when clicking on a cell
+* Should return the correct type of cell when clicking on a child cell
+
+#### CRUD
+* Should support adding root row through treeGrid API
+* Should support adding child rows through treeGrid API
+* Should support adding child row to `null` collection through treeGrid API
+* Should support adding child row to `undefined` collection through treeGrid API
+* Should support adding child row to `non-existing` collection through treeGrid API
+* Should support updating a root row through the treeGrid API
+* Should support updating a child row through the treeGrid API
+* Should support updating a child row through the rowObject API
+* Should support updating a child tree-cell through the treeGrid API
+* Should support updating a child tree-cell through the cellObject API
+* Should be able to enter edit mode of a tree-grid column on dblclick, enter and F2
+* Should be able to enter edit mode of a non-tree-grid column on dblclick, enter and F2
+* Should be able to edit a tree-grid cell through UI
+* Should be able to edit a non-tree-grid cell through UI
+* Should be able to delete a row by ID
+* Should be able to delete a row through the row object
+* Should emit an event when deleting row by ID
+* Should emit an event when deleting row through the row object
 
 #### Keyboard navigation
 
