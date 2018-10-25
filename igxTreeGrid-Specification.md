@@ -200,8 +200,10 @@ The list below provides details about what changes have been made to the TreeGri
 * Should be able to enter edit mode of a non-tree-grid column on dblclick, enter and F2
 * Should be able to edit a tree-grid cell through UI
 * Should be able to edit a non-tree-grid cell through UI
-* Should be able to delete a row by ID
-* Should be able to delete a row through the row object
+* Should be able to delete a root level row by ID
+* Should be able to delete a child level row by ID
+* Should be able to delete a root level row through the row object
+* Should be able to delete a child level row through the row object
 * Should emit an event when deleting row by ID
 * Should emit an event when deleting row through the row object
 
