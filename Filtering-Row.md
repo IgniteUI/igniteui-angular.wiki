@@ -228,16 +228,33 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
   - string column;
   - date column;
 * Two or more conditions can be applied to two columns at once
-* Changing logic operator, changes results
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
 * Clicking Reset button clears all conditions for column
 * Clicking chip's close button removes the chip and updates the filter tree
 * Removing chip while not in edit mode, updates the filter tree
 * Selecting a chip, shows the edit row and the clicked chip is selected.
-
-**Manual**
+* Should render initial "+Filter" chip for each filterable column and render empty cell for a column when `filterable` is set to `false`
+* When scrolling horizontally it should update cells correctly so that under the `filterable` false column would be always empty cell.
+* Clicking on the "+Filter" chip should show filter row on top of the filtering header cells for the correct column type.
+* Opening the filter row and changing the current column by just clicking on another header without closing the filtering row should update the  input and drop-down for filter expressions
+* When applying a single filtering condition the grid should immediately apply filter while the filtering row is still opened.
+* When applying multiple filtering condition filters the grid should immediately apply filters while the filtering row is sill opened.
+* Filter conditions drop-down items should be correct for each column type.
+* When Read-Only condition (like Empty, Null etc.) is selected the related input should be read-only, chip should be created and condition should be applied.
+* When condition that requires input is selected, focus should move to the input and after typing a value the filter should be applied and a chip should be created.
+* When filter chip is removed from header the related filter should also be removed from the grid.
+* When filter chip is removed from inside filter row the related filter should also be removed from the grid.
+* When AND/OR operator is changed the filter result should reflect the change.
+* Reset button should be enabled when there are applied conditions for the current column and disabled when there are none.
+* Should allow setting initial filtering conditions via the filteringExpressionsTree option.
+* Filtering via the API should update the UI.
+* When multiple conditions are applied but column width is too small to display all chips 'View More' icon should be displayed with the number of chips that don't fit in the header.
 * Adding two conditions to a single column through API correctly updates the filter cell
 * Clearing filter through API clears UI too
+
+**Manual**
+* Should allow filtering on touch only environment.
+* Should allow editing/adding/removing filters via keyboard navigation.
 
 
 ### References
