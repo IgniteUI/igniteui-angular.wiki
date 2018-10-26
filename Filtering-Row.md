@@ -231,8 +231,6 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * Two or more conditions can be applied to two columns at once
 * After filling the first condition the grid is filtered, then after adding the second condition the grid is updated
 * Clicking Reset button clears all conditions for column
-* Clicking chip's close button removes the chip and updates the filter tree
-* Removing chip while not in edit mode, updates the filter tree
 * Selecting a chip, shows the edit row and the clicked chip is selected.
 * Should render initial "+Filter" chip for each filterable column and render empty cell for a column when `filterable` is set to `false`
 * When scrolling horizontally it should update cells correctly so that under the `filterable` false column would be always empty cell.
