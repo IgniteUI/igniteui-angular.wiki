@@ -191,6 +191,7 @@ The list below provides details about what changes have been made to the TreeGri
 * Should support adding child row to `null` collection through treeGrid API
 * Should support adding child row to `undefined` collection through treeGrid API
 * Should support adding child row to `non-existing` collection through treeGrid API
+* Should do nothing when adding child row to a non-existing parent row (invalid parentID).
 * Should support updating a root row through the treeGrid API
 * Should support updating a child row through the treeGrid API
 * Should support updating a child row through the rowObject API
