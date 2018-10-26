@@ -244,6 +244,7 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * When condition that requires input is selected, focus should move to the input and after typing a value the filter should be applied and a chip should be created.
 * When filter chip is removed from header the related filter should also be removed from the grid.
 * When filter chip is removed from inside filter row the related filter should also be removed from the grid.
+* When typing a value in the input and then removing it the chip should stay and clicking on the "Close" button should remove it and render "+Filter".
 * When AND/OR operator is changed the filter result should reflect the change.
 * Reset button should be enabled when there are applied conditions for the current column and disabled when there are none.
 * Should allow setting initial filtering conditions via the filteringExpressionsTree option.
@@ -258,7 +259,8 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * When there are grouped columns the header expand/collapse icon should not be hidden behind the filter row.
 * When grid has multi-column headers the chips and the filter row should be correctly positioned.
 * When grid has multi-column headers and a multi-column header is hidden/shown  the chips and the filter row should be correctly positioned.
-* When column is resized so that some of its chips are no longer visible a 'view more' icon should be displayed with the number of chips that don't fit in the header.
+* When a column is resized so that some of its chips are no longer visible a 'view more' icon should be displayed with the number of chips that don't fit in the header.
+* When a column is resized while filtering row is rendered for the same column should resize correctly and not throw errors.
 * When column with filtering conditions is resized so that more chips can be displayed in the header, the related chips should be rendered in the header instead of the 'view more' icon.
 * When column is moved its related chips should also be moved with the column and when adding new filters the filter row data should be for the correct column.
 * When there are pinned columns the filter row should be displayed correctly over the pinned area.
