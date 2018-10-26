@@ -223,6 +223,7 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 
 ### Test Scenarios
 **Automation**
+#### Basic
 * One or more conditions can be applied to a single column:
   - number column; 
   - string column;
@@ -251,6 +252,16 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * When multiple conditions are applied but column width is too small to display all chips 'View More' icon should be displayed with the number of chips that don't fit in the header.
 * Adding two conditions to a single column through API correctly updates the filter cell
 * Clearing filter through API clears UI too
+
+#### Feature Integration
+* When row selectors are enabled the header checkbox should not be hidden behind the filter row.
+* When there are grouped columns the header expand/collapse icon should not be hidden behind the filter row.
+* When grid has multi-column headers the chips and the filter row should be correctly positioned.
+* When column is resized so that some of its chips are no longer visible a 'view more' icon should be displayed with the number of chips that don't fit in the header.
+* When column with filtering conditions is resized so that more chips can be displayed in the header, the related chips should be rendered in the header instead of the 'view more' icon.
+* When column is moved its related chips should also be moved with the column and when adding new filters the filter row data should be for the correct column.
+* When there are pinned columns the filter row should be displayed correctly over the pinned area.
+* When a column is hidden no filter cell should be displayed for it in the header and in the row filter UI.
 
 **Manual**
 * Should allow filtering on touch only environment.
