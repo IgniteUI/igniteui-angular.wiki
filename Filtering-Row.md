@@ -250,7 +250,8 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * Filtering via the API should update the UI.
 * When multiple conditions are applied but column width is too small to display all chips 'View More' icon should be displayed with the number of chips that don't fit in the header.
 * Adding two conditions to a single column through API correctly updates the filter cell
-* Clearing filter through API clears UI too
+* Clearing filter through API clears UI too.
+* Should allow setting a custom filter via the column `filters` input.
 
 #### Feature Integration
 * When row selectors are enabled the header checkbox should not be hidden behind the filter row.
