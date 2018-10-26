@@ -240,6 +240,7 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * Opening the filter row and changing the current column by just clicking on another header without closing the filtering row should update the  input and drop-down for filter expressions
 * When applying a single filtering condition the grid should immediately apply filter while the filtering row is still opened.
 * When applying multiple filtering condition filters the grid should immediately apply filters while the filtering row is sill opened.
+* Should render navigation arrows in the filtering row when there are too many conditions (chips) to fit inside it and they should be focusable. 
 * Filter conditions drop-down items should be correct for each column type.
 * When Read-Only condition (like Empty, Null etc.) is selected the related input should be read-only, chip should be created and condition should be applied.
 * When condition that requires input is selected, focus should move to the input and after typing a value the filter should be applied and a chip should be created.
@@ -257,6 +258,7 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * When row selectors are enabled the header checkbox should not be hidden behind the filter row.
 * When there are grouped columns the header expand/collapse icon should not be hidden behind the filter row.
 * When grid has multi-column headers the chips and the filter row should be correctly positioned.
+* When grid has multi-column headers and a multi-column header is hidden/shown  the chips and the filter row should be correctly positioned.
 * When column is resized so that some of its chips are no longer visible a 'view more' icon should be displayed with the number of chips that don't fit in the header.
 * When column with filtering conditions is resized so that more chips can be displayed in the header, the related chips should be rendered in the header instead of the 'view more' icon.
 * When column is moved its related chips should also be moved with the column and when adding new filters the filter row data should be for the correct column.
@@ -266,6 +268,7 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 **Manual**
 * Should allow filtering on touch only environment.
 * Should allow editing/adding/removing filters via keyboard navigation.
+* Should scroll horizontally the chips in the filtering row when they are too many to fit using the arrows.
 
 
 ### References
