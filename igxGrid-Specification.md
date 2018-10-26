@@ -328,7 +328,7 @@ Keyboard navigation:
 
  - **Ctrl + Home** move to top left cell in the grid
 
- - **Ctrl + End** move to top right cell in the grid
+ - **Ctrl + End** move to bottom right cell in the grid
 
  - **Enter** and **F2** to enter edit mode
 
