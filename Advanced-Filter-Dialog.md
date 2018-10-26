@@ -47,47 +47,94 @@ The user journey starts from Idle state where no filter are applied on the Advan
 
 **1. Idle state**
 When entering the advanced filter dialogue (AFD) by default:
-- the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse
+- the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse; obviously, if the user has not started expression, the option for closing expression would not be available.
+
 <a href="https://ibb.co/eEtfiA"><img src="https://thumb.ibb.co/eEtfiA/4.jpg" alt="4" border="0"></a>
 
 - the dropdown for Column selection is focused and first Column is selected; the type of value that belongs to the selected column define the condition types in the next input (e.g. boolean, number etc); at least one column have to be selected; 
 
 The selected column(s) name(s) have to appear in the placeholder after selection.
+
 <a href="https://ibb.co/j3DhVq"><img src="https://thumb.ibb.co/j3DhVq/1.jpg" alt="1" border="0"></a>
 
 
 **2. Select condition**
 After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
+
 <a href="https://ibb.co/mBio3A"><img src="https://thumb.ibb.co/mBio3A/2.jpg" alt="2" border="0"></a>
 
 
 **3. Type input value**
 After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a chip in Selected state appears below in the chip area. This selected chip indicates Condition type, the Typed Value so far and the selected Column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. 
 After the first character typed, X icon appears in the right end of the input which is used to remove the typed value.
+
 <a href="https://ibb.co/bHRY3A"><img src="https://thumb.ibb.co/bHRY3A/3.jpg" alt="3" border="0"></a>
 
 
 **4. Add second single filter**
 After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially, the selector is set on AND, but if the user wants to change it, he can go manually or by SHIFT+TAB and change it from AND to OR.
+
 <a href="https://ibb.co/cp2vGV"><img src="https://thumb.ibb.co/cp2vGV/5.jpg" alt="5" border="0"></a> - adding second chip
+
+<a href="https://ibb.co/i6gY3A"><img src="https://thumb.ibb.co/i6gY3A/7.jpg" alt="7" border="0"></a> - the second chip appears only after selection of Column(s), Condition and typing at least one symbol.
 
 
 
 **5. Selection of Filter type (Single filter or filter expression)**
-By default, single filter is being selected for filter type, but if the user wants to change it, he can navigate using with the keyboard or mouse and change it. There are two filter types - single filter and expression. In the dropdown menu are presented three options - create NEW SINGLE FILTER, START EXPRESSION and END EXPRESSION. If I, as an end user, select to add new expression filter, then I have to select START NEW EXPRESSION which will move one level deeper in the "tree view". There I, as an end user, can add more filter expressions (which would basically create multi-level filter expression) and/or add single filters. 
+By default, single filter is being selected for filter type, but if the user wants to change it, he can navigate using with the keyboard or mouse and change it. There are two filter types - single filter and expression. In the dropdown menu are presented three options - create NEW SINGLE FILTER, START EXPRESSION and END EXPRESSION. If I, as an end user, select to add new expression filter, then I have to select START NEW EXPRESSION which will move one level deeper in the "tree view". There I, as an end user, can add more filter expressions (which would basically create multi-level filter expression) and/or add single filters;
+
 <a href="https://ibb.co/eEtfiA"><img src="https://thumb.ibb.co/eEtfiA/4.jpg" alt="4" border="0"></a>
 
 
 **6. Selection of AND/OR condition type**
-By default, AND is the selected condition type, but if the user wants to change it, he can use the keyboard or mouse to navigate and change it.
-<a href="https://ibb.co/cp2vGV"><img src="https://thumb.ibb.co/cp2vGV/5.jpg" alt="5" border="0"></a>
-
+By default, AND is the selected condition type, but if the user wants to change it, he can use the keyboard or mouse to navigate and change it;
+<a href="https://ibb.co/gnaCVq"><img src="https://thumb.ibb.co/gnaCVq/9.jpg" alt="9" border="0"></a>
 
 **7. Actions within AFD**
 We can see several new actions within AFD compared to Filtering row: 
 - when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels;
-- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then an ... (indicating view more) appears. It just indicates that there are filters that are not displayed and it is not action icon;
-- if the user selects more than one single filters in one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears asking the user whether he wants to group the selected filters. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips;
+- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up and the child elements (filters) go level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then horizontal scroll appears;
+On the image below is shown also Focused chip.
+
+<a href="https://ibb.co/j9Fwqq"><img src="https://thumb.ibb.co/j9Fwqq/10.jpg" alt="10" border="0"></a>
+
+
+**8.Grouping filters**
+If the user selects more than one single filters in one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears asking the user whether he wants to group the selected filters. If the user groups filters, they form an expression where all filters are on one and the same level. Inside that expression, more filters can be grouped into expressions. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips or a single chip and expression;
+
+<a href="https://ibb.co/fkMi3A"><img src="https://thumb.ibb.co/fkMi3A/11.jpg" alt="11" border="0"></a>
+
+**9.Editing a chip**
+If the user decides to edit a chip that has already been added, he has to select it by the mouse or navigate using keyboard and confirm his selection clicking ENTER. Then, the current selection of columns, condition and value of the chip are being displayed in the inputs. The input for columns selection is focused;
+<a href="https://ibb.co/jTVeAq"><img src="https://thumb.ibb.co/jTVeAq/12.jpg" alt="12" border="0"></a>
+
+
+**10.Collapsed view of multi-level expressions**
+Here are shown the collapsed state for one and two-level expressions, as well as the cases when horizontal scroll appears.
+- one level collapsed
+<a href="https://ibb.co/mMfCVq"><img src="https://thumb.ibb.co/mMfCVq/13.jpg" alt="13" border="0"></a>
+
+- two level collapsed
+<a href="https://ibb.co/mNWKAq"><img src="https://thumb.ibb.co/mNWKAq/14.jpg" alt="14" border="0"></a>
+
+- two level collapsed and horizontal scroll appears
+<a href="https://ibb.co/hfjjbV"><img src="https://thumb.ibb.co/hfjjbV/15.jpg" alt="15" border="0"></a>
+
+
+
+**11.Selection of Expand/Collapse icon**
+Here is shown when Expand/Collapse action is selected. Expand/Collapse action can be triggered by clicking manually (using the mouse) or, after putting focus on using keyboard and clicking ENTER. When Expand/Collapse action is focused and selected, the whole vertical line of that expression, become focused and selected.
+
+<a href="https://ibb.co/dO5hwV"><img src="https://thumb.ibb.co/dO5hwV/16.jpg" alt="16" border="0"></a>
+
+
+
+**12.Focus on ungroup action**
+Here is shown when the Ungroup action is focused and selected. It can be triggered by clicking manually (using the mouse) or, after putting focus on (using the keyboard) and clicking ENTER. When Ungroup action is focused and selected, the whole vertical line of that expression, become focused and selected.
+
+<a href="https://ibb.co/b6NO3A"><img src="https://thumb.ibb.co/b6NO3A/17.jpg" alt="17" border="0"></a>
+
+
 
 ### 2.2. Developer Experience 
 
