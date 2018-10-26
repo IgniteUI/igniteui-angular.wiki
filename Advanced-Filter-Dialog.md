@@ -93,14 +93,14 @@ By default, AND is the selected condition type, but if the user wants to change 
 **7. Actions within AFD**
 We can see several new actions within AFD compared to Filtering row: 
 - when I, as an end user, have built a multi-level "tree" filter, I have the option to collapse/expand different levels;
-- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements of the ungrouped expression moves one level up and the child elements (filters) go level up. Ungrouping items can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then horizontal scroll appears;
-On the image below is shown also Focused chip.
+- I, as an end user, have the option to ungroup expression filter that contains other single filters and/or expression filters. If the user selects to ungroup an expression, then the child elements (filters) of the ungrouped expression go level up. Ungrouping and removing filters can be performed only in expanded view of an expression filter. If there are too many filters and/or filter expressions hidden in collapsed view which cannot be displayed horizontally within the viewport of the AFD, then horizontal scroll appears.
+On the image below is shown also Focused chip:
 
 <a href="https://ibb.co/j9Fwqq"><img src="https://thumb.ibb.co/j9Fwqq/10.jpg" alt="10" border="0"></a>
 
 
 **8.Grouping filters**
-If the user selects more than one single filters in one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears asking the user whether he wants to group the selected filters. If the user groups filters, they form an expression where all filters are on one and the same level. Inside that expression, more filters can be grouped into expressions. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips or a single chip and expression;
+If the user selects more than one single filters in one and the same level, then a Snackbar (https://material.io/design/components/snackbars.html) appears asking the user whether he wants to group the selected filters. If the user groups filters, they form an expression where all filters are on one and the same level. Inside that expression, more filters can be grouped into expressions. A single filter can be moved within or taken out of a group manually with drag & drop. Expression filter have to contain at least two single filters chips or a single chip and expression.
 
 <a href="https://ibb.co/fkMi3A"><img src="https://thumb.ibb.co/fkMi3A/11.jpg" alt="11" border="0"></a>
 
