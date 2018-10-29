@@ -76,21 +76,15 @@ with the default editing templates provided by the grid and/or the ones supplied
 ### Inputs:
 `rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
 
-`rowEditMessage` - information related to the currently editing row
-
-`rowEditButtonDone` - customizable title of the `Commit` button
-
-`rowEditButtonCancel` - customizable title of the `Discard` button
-
-
 ### Outputs:
 `onRowEditDone` - emitted when row edit is exited and the changes **are** committed.
 
 `onRowEditCancel` - emitted when row edit is exited and the changes **are not** committed.
 
 ### Directives:
-`IgxRowEditTemplateDirective` - selector `[igxRowEdit]` - set on an `ng-template`, marks it to be used as a custom row-edit overlay that will be shown on the row currently in edit mode.
-`IgxRowEditTabStopDirective` - selector `[igxRowEditTabStop]` - set on any elements inside of a custom row-edit overlay that should be accessibly via `Tab` navigation. Any elements with the directive still **must have a tab index set**. 
+* [igxRowEditText] - reference template for row editing ovelray text
+* [igxRowEditActions] - reference template that holds buttons 
+* [IgxRowEditTabStopDirective] - selector `[igxRowEditTabStop]` - set on any elements inside of a custom row-edit overlay that should be accessibly via `Tab` navigation. Any elements with the directive still **must have a tab index set**. 
 
 ## Transactions
 ![Transactions](https://user-images.githubusercontent.com/1702064/45551616-2ea3d100-b837-11e8-954c-6c843a767ae1.png)
@@ -106,19 +100,26 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 `getTransactionLog(id?)` - returns all transactions. If id is provided returns last transaction for provided id.
 
-`undo()` - removes the last transaction if any.
-
-`redo()` - applies the last undone transaction if any.
-
 `aggregatedState()` - returns changed state for all changed rows.
 
 `getState(id)` - returns the state for the row with provided id.
 
-`transactionsEnabled()` - returns whether transaction is enabled for this service.
+`enabled()` - returns whether transaction is enabled for this service.
 
 `getAggregatedValue(id, mergeChanges?)' - returns changed field for the row with provided id. If `mergeChanges` is set to true returns entire data row with all the fields.
 
+`startPending()` - start pending transaction that accumulates changes and is not added to the transaction log.
+
+`endPending()` - add pending transactions to the transaction log.
+
 `commit(data)` - commits all the changes into the specified data.
+
+`clear` - clear all pending transactions and state
+
+`undo()` - removes the last transaction if any.
+
+`redo()` - applies the last undone transaction if any.
+
 
 [Interactive Prototype Showing the Flow of Actions](https://cloud.indigo.design/share/djbxcnq7dc49)
 
