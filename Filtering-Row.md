@@ -128,20 +128,20 @@ After activating the filter row edit mode, an placeholder input value is placed.
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. It is being visualized chip only after typing at least one character (or in other words - chip with only selected condition without input value is not being visualized). When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
 
 
-<a href="https://ibb.co/mfU9MV"><img src="https://thumb.ibb.co/mfU9MV/Null-condition.png" alt="Null-condition" border="0"></a>
+<a href="https://ibb.co/dLnXOL"><img src="https://thumb.ibb.co/dLnXOL/6-Null-condition.png" alt="6-Null-condition" border="0"></a>
 If the condition is Null which does not let the user type input value, the input value displays as a placeholder only text "Null" and that text cannot be edited by the user. The filter chip also displays both the Null icon and text "Null".
 
 
 4. **Add second filter - condition** 
  
-<a href="https://ibb.co/juY8Fq"><img src="https://thumb.ibb.co/juY8Fq/Add-second-filter-condition-selection.png" alt="Add-second-filter-condition-selection" border="0"></a>
+<a href="https://ibb.co/fCPbHf"><img src="https://thumb.ibb.co/fCPbHf/9-Add-second-filter-condition-selection.jpg" alt="9-Add-second-filter-condition-selection" border="0"></a>
 After confirmation, the focus is moved again to the condition selection at the prefix of the input. The previously edited chip goes from EDIT mode to IDLE state.
 
 
 
 5. **Add second filter - input value** 
 
-<a href="https://ibb.co/h5J3gV"><img src="https://thumb.ibb.co/h5J3gV/Add-second-filter-input-value.png" alt="Add-second-filter-input-value" border="0"></a>
+<a href="https://ibb.co/fdKAcf"><img src="https://thumb.ibb.co/fdKAcf/10-Add-second-filter-input-value.png" alt="10-Add-second-filter-input-value" border="0"></a>
 After confirming by pressing ENTER, the focus moves to the input value of the input. In addition, second chip in EDIT mode and AND selector before it appear.
 
 
@@ -149,14 +149,14 @@ After confirming by pressing ENTER, the focus moves to the input value of the in
 
 6. **One filter only added** 
 
-<a href="https://ibb.co/gzUyFq"><img src="https://thumb.ibb.co/gzUyFq/One-filter-only-added.png" alt="One-filter-only-added" border="0"></a>
+<a href="https://ibb.co/nFRyxf"><img src="https://thumb.ibb.co/nFRyxf/8-One-filter-only-added.jpg" alt="8-One-filter-only-added" border="0"></a>
 If as a user, I want to have only one filter, I can close the EDIT mode of the filter.
 
 
 
 7. **Define condition between 2 chips** 
 
-<a href="https://ibb.co/k6xw1V"><img src="https://thumb.ibb.co/k6xw1V/Focus-on-condition-selector.png" alt="Focus-on-condition-selector" border="0"></a>
+<a href="https://ibb.co/ji5GHf"><img src="https://thumb.ibb.co/ji5GHf/12-Focus-on-condition-selector.png" alt="12-Focus-on-condition-selector" border="0"></a>
 
 If I, as an end user, want to edit the AND/OR selector, I can navigate there by the keyboard or mouse and edit it. By default, the AND/OR selector is set to AND value. Edit of AND/OR selector can be done always when the filter row is in EDIT mode. The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list.
 
@@ -164,8 +164,7 @@ If I, as an end user, want to edit the AND/OR selector, I can navigate there by 
 
 8. **Add third filter - input value**
 
-<a href="https://ibb.co/bxQNaq"><img src="https://thumb.ibb.co/bxQNaq/Add-3rd-filter.png" alt="Add-3rd-filter" border="0"></a> 
-<a href="https://ibb.co/ftXUMV"><img src="https://thumb.ibb.co/ftXUMV/Add-3rd-filter-input-value.png" alt="Add-3rd-filter-input-value" border="0"></a>
+<a href="https://ibb.co/ntSVcf"><img src="https://thumb.ibb.co/ntSVcf/11-Add-3rd-filter.png" alt="11-Add-3rd-filter" border="0"></a> <a href="https://ibb.co/dORdV0"><img src="https://thumb.ibb.co/dORdV0/13-Add-3rd-filter-input-value.png" alt="13-Add-3rd-filter-input-value" border="0"></a>
 
 After confirming selection of the condition, again the focus moves first to the condition, then - to the input value.
 
