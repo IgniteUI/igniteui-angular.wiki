@@ -690,14 +690,14 @@ Define new defaults for grid width/height:
 **Integration Scenarios**
 
  - Grouping
-      - Select the **last cell** in the **last grid row** of grouped area. Press `Tab key`, the **grouped row** should be focused. _Press Left/right arrow keys to expand/collapse grouped row._
+      - Select the **last cell** in the **last grid row** of grouped area. Press `Tab key`, the **grouped row** should be focused. _Press Alt + Left/right arrow keys to expand/collapse grouped row._
       - Select the **first grouped row** with the mouse and press `Tab key`. Cell selection should move to the **first row cell** (of the first row in the grouped area rows).
       - Select the **second grouped row** with the mouse and press `Shift + Tab key`. Cell selection should move in the **last cell row** (of the last row cell in the grouped area rows).
-      - Select the **first row cell** (of the **first row** in the **second grouped area rows**) `Shift + tab` should select the second group row in the grid. _Press Left/right arrow keys to expand/collapse grouped row._
+      - Select the **first row cell** (of the **first row** in the **second grouped area rows**) `Shift + tab` should select the second group row in the grid. _Press Alt + Left/right arrow keys to expand/collapse grouped row._
       - When grouped row is selected **with tab navigation** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the **grouped row** should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
       - When grouped row is selected **with mouse click** and `Right arrow key` is pressed, the grouped row should be expanded. On `Left arrow key` the grouped row should be collapsed. (Special class will be applied to the grouped row to indicate `focus`).
-      - Select first cell of the **first row** in a grouped area. Press `Arrow Key Up` and the focus should be moved to the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. _Press Left/right arrow keys to expand/collapse grouped row_.
-      - Select first cell of the **last row** in a grouped area. Press `Arrow Key Down` and the focus should be moved tp the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. _Press Left/right arrow keys to expand/collapse grouped row_.
+      - Select first cell of the **first row** in a grouped area. Press `Arrow Key Up` and the focus should be moved to the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. _Press Alt + Left/right arrow keys to expand/collapse grouped row_.
+      - Select first cell of the **last row** in a grouped area. Press `Arrow Key Down` and the focus should be moved tp the first group row (Special class will be applied to the grouped row to indicate `focus`). Currently selected cell should remain selected. _Press Alt + Left/right arrow keys to expand/collapse grouped row_.
 
  - Pinning
       - `Tab/Arrow keys` should navigate correctly when we have 2 pinned columns, should include the pinned area as well, when selection a cell.
