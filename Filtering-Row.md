@@ -156,7 +156,7 @@ If as a user, I want to have only one filter, I can close the EDIT mode of the f
 
 7. **Define condition between 2 chips** 
 
-<a href="https://ibb.co/ji5GHf"><img src="https://thumb.ibb.co/ji5GHf/12-Focus-on-condition-selector.png" alt="12-Focus-on-condition-selector" border="0"></a>
+<a href="https://ibb.co/mxJ6iL"><img src="https://thumb.ibb.co/mxJ6iL/12-Focus-on-condition-selector.jpg" alt="12-Focus-on-condition-selector" border="0"></a>
 
 If I, as an end user, want to edit the AND/OR selector, I can navigate there by the keyboard or mouse and edit it. By default, the AND/OR selector is set to AND value. Edit of AND/OR selector can be done always when the filter row is in EDIT mode. The AND/OR selector is represented by flat button with chevron icon because it opens a dropdown list.
 
@@ -164,7 +164,7 @@ If I, as an end user, want to edit the AND/OR selector, I can navigate there by 
 
 8. **Add third filter - input value**
 
-<a href="https://ibb.co/ntSVcf"><img src="https://thumb.ibb.co/ntSVcf/11-Add-3rd-filter.png" alt="11-Add-3rd-filter" border="0"></a> <a href="https://ibb.co/dORdV0"><img src="https://thumb.ibb.co/dORdV0/13-Add-3rd-filter-input-value.png" alt="13-Add-3rd-filter-input-value" border="0"></a>
+<a href="https://ibb.co/cXW3V0"><img src="https://thumb.ibb.co/cXW3V0/11-Add-3rd-filter.jpg" alt="11-Add-3rd-filter" border="0"></a> <a href="https://ibb.co/iBAVA0"><img src="https://thumb.ibb.co/iBAVA0/13-Add-3rd-filter-input-value.jpg" alt="13-Add-3rd-filter-input-value" border="0"></a>
 
 After confirming selection of the condition, again the focus moves first to the condition, then - to the input value.
 
@@ -173,14 +173,14 @@ After confirming selection of the condition, again the focus moves first to the 
 
 9. **Add filter to another column**
 
-<a href="https://ibb.co/eoLS8A"><img src="https://thumb.ibb.co/eoLS8A/9-Add-filter-to-another-column.png" alt="9-Add-filter-to-another-column" border="0"></a>
+<a href="https://ibb.co/jbWsOL"><img src="https://thumb.ibb.co/jbWsOL/Add-filter-to-another-column.jpg" alt="Add-filter-to-another-column" border="0"></a>
 If I, as an end user, want to add filter to another column, I can just select another column (even while being in EDIT mode for another column). When going into EDIT mode for another column, the changes made so far for the previous column, apply live and stay saved. After closing EDIT mode, all applied so far changes stay saved and active.
 
 
 
 10. **Mutliple filters added**
 
-<a href="https://ibb.co/mQfYgV"><img src="https://thumb.ibb.co/mQfYgV/10-Mutliple-filters-added.png" alt="10-Mutliple-filters-added" border="0"></a>
+ <a href="https://ibb.co/nakK3L"><img src="https://thumb.ibb.co/nakK3L/Mutliple-filters-added.jpg" alt="Mutliple-filters-added" border="0"></a> 
 After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
 - in the first case we can place at least one filter fully, after that is placed VIEW MORE icon which indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon enters EDIT mode for that column and puts focus on the first filter chip. Clicking on the visible full filter chip also enters EDIT mode for that column.
 - in case that there are more than one visible chips in VIEW MODE and, for example, the user selects the second chip, then he enters EDIT mode with focus on the second (the selected) chip.
@@ -193,28 +193,28 @@ If I, as an end user, want to edit some of the chips that has been added, I can 
 
 11. **Reset filters**
 
-<a href="https://ibb.co/ndwLvq"><img src="https://thumb.ibb.co/ndwLvq/Edit-condition-1st-time-selection-preselected-value.png" alt="Edit-condition-1st-time-selection-preselected-value" border="0"></a>
+<a href="https://ibb.co/hi5K3L"><img src="https://thumb.ibb.co/hi5K3L/Reset-all-filters.jpg" alt="Reset-all-filters" border="0"></a>
 RESET option turns all changes back to idle state.
 
 
 
 12. **Focused filter**
 
-<a href="https://ibb.co/hqUC8A"><img src="https://thumb.ibb.co/hqUC8A/Focused-filter.png" alt="Focused-filter" border="0"></a>
+<a href="https://ibb.co/g5OHq0"><img src="https://thumb.ibb.co/g5OHq0/Focused-filter.jpg" alt="Focused-filter" border="0"></a>
 When moving through the filter row, the added filter chips may take idle (e.g. chips 1 and 3) or focus state (example chip 2). 
 
 
 
 13. **Focused and selected filter**
 
-<a href="https://ibb.co/cNLKoA"><img src="https://thumb.ibb.co/cNLKoA/Focused-and-selected-filter.png" alt="Focused-and-selected-filter" border="0"></a>
+<a href="https://ibb.co/mjwFcf"><img src="https://thumb.ibb.co/mjwFcf/Focused-and-selected-filter.jpg" alt="Focused-and-selected-filter" border="0"></a>
 If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input in the left side of the filter row. When I finish editing the filter chip and confirm it with ENTER, the focus is moved on the dropdown for selecting condition for a new chip filter.
 
 
 14. **Row selection**
 
 Here are shown the cases when having grid row selection (e.g. GroupBy case) both in View and Edit mode.
-<a href="https://ibb.co/dG5K6V"><img src="https://thumb.ibb.co/dG5K6V/Checkboxes-Edit-mode.png" alt="Checkboxes-Edit-mode" border="0"></a> <a href="https://ibb.co/cy9OYA"><img src="https://thumb.ibb.co/cy9OYA/Checkboxes-View-mode.png" alt="Checkboxes-View-mode" border="0"></a>
+<a href="https://ibb.co/hJwZ3L"><img src="https://thumb.ibb.co/hJwZ3L/Checkboxes-Edit-mode.jpg" alt="Checkboxes-Edit-mode" border="0"></a> <a href="https://ibb.co/cy9OYA"><img src="https://thumb.ibb.co/cy9OYA/Checkboxes-View-mode.png" alt="Checkboxes-View-mode" border="0"></a>
 
 
 
