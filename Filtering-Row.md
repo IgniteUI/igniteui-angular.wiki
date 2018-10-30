@@ -99,7 +99,7 @@ The user journey starts from Idle state where no filter are applied on the filte
 
 1. **Idle state (no filters applied)**
 
-https://imgur.com/Uv1SNMS
+<a href="https://ibb.co/mFqek0"><img src="https://thumb.ibb.co/mFqek0/1-Idle.png" alt="1-Idle" border="0"></a>
 
 As an end user, before applying any filters, on idle state I can see on which columns filters can be applied. The columns on which filters can be applied include transparent (ghost) chip labeled "+Add filters". The chip set can be cropped if the column width is too small. The ghost chips are left aligned keeping the same padding as the column labels. 
 
@@ -107,7 +107,7 @@ As an end user, before applying any filters, on idle state I can see on which co
 
 2. **Edit condition**
 
-https://imgur.com/ZAoJsIW
+<a href="https://ibb.co/nsm3V0"><img src="https://thumb.ibb.co/nsm3V0/2-Edit-condition-1st-time-selection-preselected-value.jpg" alt="2-Edit-condition-1st-time-selection-preselected-value" border="0"></a>
 When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value. If the user closes the dropdown using ESC, he can open it again (if the focus is on the condition icon) using SPACE or ENTER.
 
 <a href="https://ibb.co/kzQDCf"><img src="https://thumb.ibb.co/kzQDCf/3.jpg" alt="3" border="0"></a>
