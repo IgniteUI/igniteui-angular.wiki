@@ -107,7 +107,7 @@ As an end user, before applying any filters, on idle state I can see on which co
 
 2. **Edit condition**
 
-<a href="https://ibb.co/ndwLvq"><img src="https://thumb.ibb.co/ndwLvq/Edit-condition-1st-time-selection-preselected-value.png" alt="Edit-condition-1st-time-selection-preselected-value" border="0"></a> 
+<a href="https://ibb.co/eJP6Xf"><img src="https://thumb.ibb.co/eJP6Xf/2-Edit-condition-1st-time-selection-preselected-value.png" alt="2-Edit-condition-1st-time-selection-preselected-value" border="0"></a>
 
 When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value. If the user closes the dropdown using ESC, he can open it again (if the focus is on the condition icon) using SPACE or ENTER.
 
