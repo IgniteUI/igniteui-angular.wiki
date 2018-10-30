@@ -123,7 +123,7 @@ After activating the filter row edit mode, an placeholder input value is placed.
 
 3. **Add input value** 
 
-<a href="https://ibb.co/jDczk0"><img src="https://thumb.ibb.co/jDczk0/5.jpg" alt="5" border="0"></a> <a href="https://ibb.co/e2eZJL"><img src="https://thumb.ibb.co/e2eZJL/7.jpg" alt="7" border="0"></a>
+<a href="https://ibb.co/j8BmXf"><img src="https://thumb.ibb.co/j8BmXf/5-Start-adding-input-value-0-symbols.jpg" alt="5-Start-adding-input-value-0-symbols" border="0"></a>
 
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. It is being visualized chip only after typing at least one character (or in other words - chip with only selected condition without input value is not being visualized). When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then it is being removed because chip without input value cannot be displayed. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
 
