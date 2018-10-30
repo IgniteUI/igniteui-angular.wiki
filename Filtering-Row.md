@@ -261,14 +261,14 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 * When a column is resized while filtering row is rendered for the same column should resize correctly and not throw errors.
 * When column with filtering conditions is resized so that more chips can be displayed in the header, the related chips should be rendered in the header instead of the 'view more' icon.
 * When column is moved its related chips should also be moved with the column and when adding new filters the filter row data should be for the correct column.
-* When there are pinned columns the filter row should be displayed correctly over the pinned area.
+* After pinning a column filter chips should remain under their correct columns.
 * When a column is hidden no filter cell should be displayed for it in the header and in the row filter UI.
 
 **Manual**
 * Should allow filtering on touch only environment.
 * Should allow editing/adding/removing filters via keyboard navigation.
 * Should scroll horizontally the chips in the filtering row when they are too many to fit using the arrows.
-
+* When there are pinned columns the filter row should be displayed correctly over the pinned area.
 
 ### References
 
