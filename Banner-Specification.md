@@ -51,9 +51,7 @@ More Complex Layout
 * Banner persists until the user acts on it or dismisses it. Any other user interaction with the app content (button clicking, key navigation, scrolling, form submission, etc.) should not dismiss the banner.
 * Proper events are triggered on banner dismissal and confirmation
 * onOpen and onClose events are fired on banner opening/closing.
-
-### Questions
-* Will we allow stacking multiple banners or the new banner will automatically dismiss the older one?
+* Open multiple banners and each banner pops up not affecting other banners.
 
 ## Functionality
 
@@ -73,16 +71,17 @@ You should be able to configure`igx-banner` by using next properties:
 - `message` - Sets the message to show in the banner
 - `confirmButtonText` - Sets the description of confirming button
 - `dismissButtonText` - Set the description of the dismissive button
-- `collapsed` - Gets whether `igx-banner` is collapsed
 - `icon` - Set name of the icon from material design icons
+- `collapsed` - Gets whether `igx-banner` is collapsed
 
 You can also use next methods to interact with the `igx-banner`:
 - `open` - Opens the `igx-banner`
 - `close` - Closes the `igx-banner`
+- `toggle` - Toggles the `igx-banner`
 
 While using `igx-banner` you can listen to next events:
 - `onOpen` - Fires after the `igx-banner` shows up
 - `onClose` - Fires after the `igx-banner` hides
-- `onButtonClick` - Fires when one click either confirming or dismissive button
+- `onButtonClick` - Fires when one clicks either confirming or dismissive button
 
 ### ARIA support
