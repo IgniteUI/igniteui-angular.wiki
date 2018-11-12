@@ -68,10 +68,6 @@ The end user interface consists of:
 
 ### API
 You should be able to configure`igx-banner` by using next properties:
-- `message` - Sets the message to show in the banner
-- `confirmButtonText` - Sets the description of confirming button
-- `dismissButtonText` - Set the description of the dismissive button
-- `icon` - Set name of the icon from material design icons
 - `collapsed` - Gets whether `igx-banner` is collapsed
 
 You can also use next methods to interact with the `igx-banner`:
@@ -80,8 +76,9 @@ You can also use next methods to interact with the `igx-banner`:
 - `toggle` - Toggles the `igx-banner`
 
 While using `igx-banner` you can listen to next events:
-- `onOpen` - Fires after the `igx-banner` shows up
-- `onClose` - Fires after the `igx-banner` hides
-- `onButtonClick` - Fires when one clicks either confirming or dismissive button
+- `onOpening` - Fires before the `igx-banner` shows up
+- `onOpened` - Fires after the `igx-banner` shows up
+- `onClosing` - Fires before the `igx-banner` hides
+- `onClosed` - Fires after the `igx-banner` hides
 
 ### ARIA support
