@@ -31,6 +31,10 @@
 * [Tree Grid](/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
 ***
 
+#### igxHierarchicalGrid
+* [Hierarchical Grid](/IgniteUI/igniteui-angular/wiki/Hierarchical-Grid-Specification)
+***
+
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
 * [Label](/IgniteUI/igniteui-angular/wiki/Label-Specification)
 * [Input Group](/IgniteUI/igniteui-angular/wiki/Input-Group-Specification)
