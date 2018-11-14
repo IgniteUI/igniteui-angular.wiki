@@ -136,11 +136,13 @@ Each layout participates in the same navigation sequence in the order displayed 
 #### Outputs
 
 - IgxHierarchicalGrid
+
     |Name|Description|Cancelable|Parameters|
     |--|--|--|--|
     |  |  |  |  |
 
 - IgxChildLayout
+
     |Name|Description|Cancelable|Parameters|
     |--|--|--|--|
     |  |  |  |  |
