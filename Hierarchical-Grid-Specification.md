@@ -66,6 +66,8 @@ End user:
 
 `IgxHierarchicalGrid` follows the design guildelines of `IgxGrid` and has similar API and UI.
 
+#### Initialization
+
 Initializing an IgxHierarchicalGrid is done through a tag of its own.
 
 ```html
@@ -73,23 +75,31 @@ Initializing an IgxHierarchicalGrid is done through a tag of its own.
 </igx-hierarchical-grid>
 ```
 
-Layouts are initialized through a component without a template, so that Angular's rendering pipe does not try to create child grids before they are expanded.
+Hierarchical row islands are initialized through a component without a template, so that Angular's rendering pipe does not try to create child grids before they are expanded.
 
 ```html
-<igx-layout [key]="'childData'" [autoGenerate]="true" [rowSelectable]='true'>
-</igx-layout>
+<igx-row-island [key]="'childData'" [autoGenerate]="true" [rowSelectable]='true'>
+</igx-row-island>
 ```
 
-Where the IgxLayout component extends the `IgxGridComponent` so that it exposes all its inputs and outputs. The property of the parent record that holds the array the layout binds to is required and passed through the `key` input.
+Where the `IgxRowIsland` component extends the `IgxGridBaseComponent` so that it exposes all its inputs and outputs. The property of the parent record that holds the array the layout binds to is required and passed through the `key` input.
 
-***Note:*** ideally if we expose the `data` input we will want that the child layout is bound to that even if it doesn't make much hierarchical sense (or we should figure out a different way)
+***Note:*** ideally the component `IgxRowIsland` extends from does not contain a `data` input so that it doesn't have to hide it. The input `data` may come as an interface implemented by `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid` seperately but while the `IgxRowIsland` extends `IgxGridBaseComponent`. Further modifications may be needed for `IgxGroupBy` to be inherited properly.
 
-***TODO:*** Each layout must have an unique identifier which is created 
+Multiple islands per row are supported and are displayed in the order they are specified. Each island should have an unique `key`. The last island from those using duplicate keys is initialized while the rest are ignored.
 
-Multiple layouts per row are supported and are displayed in the order they are specified in the order specified. Each layout should have an unique key. The last layout with the same key is initialized when duplicates are found.
+A simplified diagram of the classes used to create a hierarchical grid follows:
+
+![Hierarchical Grid Diagram](https://github.com/IgniteUI/igniteui-angular/wiki/blob/master/images/hierarchical-grid-diagram.png)
 
 
-auto-generate
+#### Row Islands Auto Generation
+
+TODO
+
+#### Using IgxRowIsland and IgxHierarchicalGrid Instances
+
+TODO
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
 
@@ -101,7 +111,14 @@ auto-generate
 
 ### <a name='navigation'>4.5. Navigation</a>
 
-Each layout participates in the same navigation sequence in the order displayed so that pressing TAB
+Each layout participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
+
+Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid` also supports the following keyboard interactions for expanding and collapsing records.
+
+| Feature                | Key combination                   |
+| ---------------------- | --------------------------------- |
+| Expand record (cell)   | <kbd>ALT</kbd> + <kbd>RIGHT</kbd> |
+| Collapse record (cell) | <kbd>ALT</kbd> + <kbd>LEFT</kbd>  |
 
 ### <a name='api'>4.6. API</a>
 
@@ -111,13 +128,14 @@ Each layout participates in the same navigation sequence in the order displayed 
 
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
-    |  |  |  |  |  |
+    | autoGenerateIslands | Row islands are created for each property of `Array` type. Auto-generated islands are created with the most basic configuration. |  boolean | false | true, false |
+    | expansionDepth | Islands with levels lesser than or equal to this number will be expanded (settable) | number | 0 | 0, 1, 2, ..., Infinity |
 
-- IgxChildLayout
+- IgxRowIsland
 
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
-    |  |  |  |  |  |
+    | key | The property to read for this island's data | string | null | n/a |
 
 #### Methods
 
@@ -125,9 +143,12 @@ Each layout participates in the same navigation sequence in the order displayed 
 
     |Name|Description|Return type|Parameters|
     |--|--|--|--|
-    |  |  |  |  |
+    | getChild |  |  |  |
+    | getChildren |  |  |  |
+    | getLayout |  |  |  |
+    | getLayouts |  |  |  |
 
-- IgxChildLayout
+- IgxRowIsland
 
     |Name|Description|Return type|Parameters|
     |--|--|--|--|
@@ -141,7 +162,7 @@ Each layout participates in the same navigation sequence in the order displayed 
     |--|--|--|--|
     |  |  |  |  |
 
-- IgxChildLayout
+- IgxRowIsland
 
     |Name|Description|Cancelable|Parameters|
     |--|--|--|--|
