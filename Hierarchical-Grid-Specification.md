@@ -90,7 +90,7 @@ Multiple islands per row are supported and are displayed in the order they are s
 
 A simplified diagram of the classes used to create a hierarchical grid follows:
 
-![Hierarchical Grid Diagram](https://github.com/IgniteUI/igniteui-angular/wiki/blob/master/images/hierarchical-grid-diagram.png)
+![Hierarchical Grid Diagram](https://github.com/IgniteUI/igniteui-angular/wiki/images/hierarchical-grid-diagram.png)
 
 
 #### Row Islands Auto Generation
