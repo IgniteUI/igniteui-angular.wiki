@@ -95,11 +95,16 @@ A simplified diagram of the classes used to create a hierarchical grid follows:
 
 #### Row Islands Auto Generation
 
-TODO
+Row islands may be auto generated. This is controlled through the `autoGenerateIslands` hierarchical grid input. When it is enabled, the grid will pre-process the data searching for properties with values of type `Array` and create `IgxRowIsland`-s with the most basic options - `key`, `autoGenerate` = `true`, `width` = 100% and no `height` (so that the default no-height process is invoked). If layouts are also defined, auto generated ones should not duplicate. Auto generation works in depth.
 
 #### Using IgxRowIsland and IgxHierarchicalGrid Instances
 
-TODO
+The top-most instance is of type `IgxHierarchicalGrid`. It spawns a number of instances of type `IgxRowIsland` equal to those defined or found through auto-generation. Each `IgxRowIsland` instance has an unique identifier that is the path of keys required to reach it. `IgxRowIsland` extends `IgxHierarchicalGrid` with an additional property key which is its unique identifier within the context of that hierarchical grid.
+
+`IgxHierarchicalGrid` exposes two methods for obtaining child islands
+
+#### Hierarchical Grid Pipes
+
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
 
@@ -124,14 +129,21 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Inputs
 
-- IgxHierarchicalGrid
+- `IgxHierarchicalGridBase`
 
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
     | autoGenerateIslands | Row islands are created for each property of `Array` type. Auto-generated islands are created with the most basic configuration. |  boolean | false | true, false |
-    | expansionDepth | Islands with levels lesser than or equal to this number will be expanded (settable) | number | 0 | 0, 1, 2, ..., Infinity |
+    | expandChildren | If the  | boolean | false | true|false |
 
-- IgxRowIsland
+- `IgxHierarchicalGrid` extends `IgxHierarchicalGridBase`
+
+    |Name|Description|Type|Default value|Valid values|
+    |--|--|--|--|--|
+    | autoGenerateIslands | Row islands are created for each property of `Array` type. Auto-generated islands are created with the most basic configuration. |  boolean | false | true, false |
+    | expandChildren | If the  | boolean | false | true|false |
+
+- IgxRowIsland extends `
 
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
