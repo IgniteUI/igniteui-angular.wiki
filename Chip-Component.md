@@ -72,7 +72,7 @@ Example of using `igxChip` with `igxChipArea`:
     </igx-chip>
 </igx-chips-area>
 ```
-The chip content has a maximum width of 170px . If the chip content exceeds the maximum width, it's overflown content will be hidden and ellipsis will be displayed.
+The chip content has a maximum width of 24ch . If the chip content exceeds the maximum width, it's overflown content will be hidden and ellipsis will be displayed.
 
 #### Templating
 
