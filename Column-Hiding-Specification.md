@@ -47,7 +47,7 @@ As an end user, I want to:
 - show and hide grid columns via UI;
 - be able to search through the list of columns;
 - know how many columns are hidden at any given moment.
-- easily toggle the visibility of all columns.
+- easily toggle the visibility of all columns (row selection checkboxes are hidden when all the columns are hidden)
 
 # <a name='api'>3. API</a>
 ## Properties
