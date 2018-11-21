@@ -35,12 +35,12 @@
 * provide UI to enable the user to see the summaries per column per type of summary. The UI is visible only if summaries are switched on.
 * provide UI to enable the user to **switch on and off summaries** per column per summary function.
 * have global grid summaries UI **positioned** bottom fixed above the pager and above the horizontal scroll.
-![](https://ibb.co/jU8OEq)
+![](https://image.ibb.co/gXfELV/Grid-with-Summaries.png)
 * have per-data-island summaries positioned within the **tree grid** / **grouped flat grid** body at the end of the data island.
 **tree grid**
-![](https://stefan-ivanov.imgbb.com/)
+![](https://image.ibb.co/kkMbZq/Tree-Grid-with-Summaries.png)
 **grouped flat grid**
-![](https://stefan-ivanov.imgbb.com/)
+![](https://image.ibb.co/j8JOEq/Grid-with-Group-By-and-Summaries.png)
 
 ...
 
@@ -56,9 +56,9 @@ As an user, I want to:
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
 * that sorting will not to change the summaries values.
 * that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
-![](https://stefan-ivanov.imgbb.com/)
+![](https://image.ibb.co/kkMbZq/Tree-Grid-with-Summaries.png)
 * that a summary row is distinguishable from the following group by row
-![](https://stefan-ivanov.imgbb.com/)
+![](https://image.ibb.co/j8JOEq/Grid-with-Group-By-and-Summaries.png)
 
 ...
 
@@ -75,7 +75,7 @@ As an user, I want to:
 * support null/empty occurrence, or vice-versa, unique values, % empty, % filled, % unique  
 * support inGroups summaries
 * implement filtered summaries
-	* For example, summarising can be handled server side code or client side code 
+	* For example, summarizing can be handled server side code or client side code 
 	* Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
 * set the position of the summary row for the data-island-related summaries to **bottom** (default) and top
 * implement custom functions.
@@ -91,7 +91,12 @@ As an user, I want to:
 * all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on type of the data in the corresponding column.
 * when filtering is applied, the summaries are recalculated and show a function of the filtered data only.
 
-![](https://image.ibb.co/dn8yv7/Screen_Shot_2018_03_02_at_17_29_12.png)
+**flat grid**
+![](https://image.ibb.co/gXfELV/Grid-with-Summaries.png)
+**grouped flat grid**
+![](https://image.ibb.co/j8JOEq/Grid-with-Group-By-and-Summaries.png)
+**tree grid**
+![](https://image.ibb.co/kkMbZq/Tree-Grid-with-Summaries.png)
 
 
 3.1. End User Experience 
