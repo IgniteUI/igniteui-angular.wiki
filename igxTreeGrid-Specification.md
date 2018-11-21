@@ -143,6 +143,14 @@ The list below provides details about what changes have been made to the TreeGri
 * Should be able to have a tree-column with a `date` dataType
 * Should be able to have a tree-column with a `boolean` dataType
 
+#### Expand/Collapse 
+
+* Should update the current page when collapseAll is invoked
+* *Should update the current page when expandAll is invoked*
+* *Should update the paginator when a row of any level is expanded*
+* *Should update the paginator when a row of any level is collapsed*
+* *Should update the paginator when navigating through pages*
+
 #### Data Transformation
 
 * *Should transfrom input data into the desired hierarchical structure given primaryKey and foreignKey are specified*
