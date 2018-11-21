@@ -87,6 +87,8 @@ Cancel disables back button, acts like a Back Button
 
 ![Search photos image](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/8.png)
 
+#### Custom Action Nav icon
+As a citizen developer I want to be able to define a custom action nav icon instead of using the default one.
 
 ### Nice-to-have developer stories 
 #### Gestures 
