@@ -161,7 +161,7 @@ The list below provides details about what changes have been made to the TreeGri
 * Should transform a non-tree column into a tree column when pinning it
 * Should transform a non-tree column into a tree column when hiding the original tree-column
 * Should transform the first visible column into tree column when pin and hide another column before that
-* *Should transform a hidden column to a tree column when it becomes visible and it is the first column*
+* Should transform a hidden column to a tree column when it becomes visible and it is the first column
 * Should transform a non-tree column into a tree column when moving the original tree-column through API
 * Should transform a non-tree column into a tree column when moving the original tree-column through UI
 * Should be able to autosize the tree-column through API
