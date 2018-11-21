@@ -2,13 +2,18 @@
 
 ### Contents
 
-1. [Overview](#overview)
+1. [Revision history](#revision-history)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
 
+## <a name='revision-history'>1. Revision history</a>
+
+| Version   | User                | Date         | Notes         |
+| --------: | ------------------- | ------------ | ------------- |
+| 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries    |
 
 ### Objectives
 > Summaries allow you to display types of summaries within a data container.
