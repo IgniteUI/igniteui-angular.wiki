@@ -13,7 +13,8 @@
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries    |
+| 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries |
+| 0.2       | Stefan Ivanov       | 21.11.18     | Grid summaries, Tree-grid summaries, Hierarchical summaries |
 
 ### Objectives
 > Summaries allow you to display types of summaries within a data container.
@@ -21,7 +22,7 @@
 ## <a name='user-stories'>2. User Stories</a>
 
 
- As a citizen developer, I want to:
+ As a developer, I want to:
 * **implement summaries** per column, so that I can give the user quick access to data summaries.  
 * have already set **defaults summaries**, depending on the type of data in the column, so that I can save time:
 
@@ -33,21 +34,32 @@
 * be able to modify/edit/delete the "default summaries", so that they fit my specific needs.
 * provide UI to enable the user to see the summaries per column per type of summary. The UI is visible only if summaries are switched on.
 * provide UI to enable the user to **switch on and off summaries** per column per summary function.
-* have the summaries UI **positioned** bottom fixed above the pager and above the horizontal scroll.
-...
+* have global grid summaries UI **positioned** bottom fixed above the pager and above the horizontal scroll.
+![](https://ibb.co/jU8OEq)
+* have per-data-island summaries positioned within the **tree grid** / **grouped flat grid** body at the end of the data island.
+**tree grid**
+![](https://stefan-ivanov.imgbb.com/)
+**grouped flat grid**
+![](https://stefan-ivanov.imgbb.com/)
 
+...
 
 As an user, I want to:
 
 * to toggle on and off specific summaries of single column, or the entire grid.
 * summaries to be relevant to the type of data per column (numeric, string, data).
-* the summary of the column on to be a function of all column values, even if paging is applied.
-* a summary result of a column shows a label and a value. And is positioned right below the corresponding column in a summary UI.
-* summaries to be in displayed in a table layout.
+* the summary of the column to be a function of all column values, even if paging is applied.
+* a summary result of a column shows a label and a value. And is positioned at the appropriate location below corresponding column data in a summary UI.
+* summaries to be displayed in a table layout.
 * that if a column is moving the summaries move accordingly.
 * that editing a cell will automatically update the total summaries.
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
-* that sorting will not to change my summaries values.
+* that sorting will not to change the summaries values.
+* that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
+![](https://stefan-ivanov.imgbb.com/)
+* that a summary row is distinguishable from the following group by row
+![](https://stefan-ivanov.imgbb.com/)
+
 ...
 
 ### Acceptance criteria 
@@ -65,19 +77,19 @@ As an user, I want to:
 * implement filtered summaries
 	* For example, summarising can be handled server side code or client side code 
 	* Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
-* change the position of the summary results (top, topfixed, bottom)
+* set the position of the summary row for the data-island-related summaries to **bottom** (default) and top
 * implement custom functions.
 * support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on.
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behaviour, design, look and feel of the implemented feature. Always include visual mock-up**
+> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
-* summaries are switch on per column
-* each summary type has a label(min/max etc)
+* summaries are switched on per column
+* each summary type has a label (min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
-* all summary labels are aligned at the start. Summaries results are aligned depending on type of the data in the corresponding column.
-* when filtering is applied, the sumamries are recalculated and show a function of the filtered data only.
+* all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on type of the data in the corresponding column.
+* when filtering is applied, the summaries are recalculated and show a function of the filtered data only.
 
 ![](https://image.ibb.co/dn8yv7/Screen_Shot_2018_03_02_at_17_29_12.png)
 
