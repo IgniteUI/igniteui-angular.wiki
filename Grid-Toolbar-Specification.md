@@ -119,8 +119,8 @@ The end user interface of the toolbar contain UI controls used to configure the 
 * Clicking on the Excel export button emits an event
   - If this event is not canceled an export operation with default parameters is initiated
   - If this event is canceled the export operation is not initiated
-
-
+* The custom content container should not be present if there is not content specified
+* The custom content container should be present when custom content is specified and should contains the content in question.
 
 ## References
 > https://material.io/guidelines/components/data-tables.html#data-tables-specs
