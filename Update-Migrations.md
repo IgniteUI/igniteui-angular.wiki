@@ -110,6 +110,7 @@ To create configurations:
     | selectors.json | ../../common/schema/selector.schema.json | Component/Directive selectors |
     | outputs.json   | ../../common/schema/binding.schema.json  | Event Emitters  |
     | inputs.json    | ../../common/schema/binding.schema.json  | Property bindings |
+    | theme-props.json | ../../common/schema/theme-props.schema.json | Sass theme function parameters |
 
     Open and empty object in the file and assign it's `$schema` to the respective value from above. This will enable auto-completion (<kbd>ctrl/cmd</kbd> + <kbd>space</kbd>) and validation for the file.
 
