@@ -21,7 +21,7 @@
     
     [3.2. End User Experience](#end-user-experience)
     
-    [3.3. Navigation](#navigation)
+    [3.3. Keyboard Navigation](#keyboard-navigation)
     
     [3.4. API](#api)
     
@@ -39,7 +39,9 @@
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
 |0.1|St.Dimitrov|23.06.2017|initial draft|
-||St.Bozalieva|23.06.2017||
+|0.1|St.Bozalieva|23.06.2017||
+|0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
+|0.2|Stefan Ivanov|23.11.2018||
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -48,6 +50,8 @@
 
 ## <a id='objectives'>Objectives</a>
 Provide an Angular native date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
+
+If the input field is editable, the user can type date or select one from the calendar that appears in a dropdown below the input field.
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
 The date picker widgets supports the following use scenarios: 
@@ -71,16 +75,20 @@ The date picker widgets supports the following use scenarios:
 - Allow customization of input label.
 
 ### <a id='as-an-end-user'>As an end user</a>
-- Story 1:  I want to be able to visually identify what day it is today – day of the week, date of the month 
+- **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
+- **Story 2**: I want to be able to visually differentiate the current day.
+- **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
+- **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
+- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates.
+- **Story 6**: I want to edit date in a text input when the date picker is editable.
+- **Story 7**: I want to clear the entered value in the input using clear button when the date picker is editable. 
+
 ### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: I want to be able to implement a calendar in my application. 
-- **Story 2**: I want to be able to visually differentiate the current day today. 
-- **Story 3**: I want to be able to visually differentiate business and weekend days. 
-- **Story 4**: I want the user to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to implement a shortcut for the current day. 
-- **Story 6**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates. 
-- **Story 7**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
-- **Story 8**: I want the user to be able to customize the starting/first day of the week and the date format based on their local. 
+- **Story 1**: I want to be able to implement a date picker in my application. 
+- **Story 2**: I want to specify whether the date picker is editable and shows a dropdown or read-only that prompts a modal dialog.
+- **Story 3**: I want to implement a shortcut for the current day.  
+- **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
+- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale. 
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
@@ -134,10 +142,27 @@ All user stories must be satisfied.
      -  **dddd**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
 
 -  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
-- Material design 
-- Keyboard navigation 
-- WAI-ARIA compliance 
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
-### <a id='end-user-experience'>3.2 End user Experience</a>
+The develop will be able to specify if the date picker is editable or readonly.
 
+### <a id='end-user-experience'>3.2 End user Experience</a>
+If the date picker is editable, when the user clicks on the input - he will be able to type date. He can select a date from calendar if he clicks on the calendar icon on the right. He can also delete the text input value using clear button.
+
+### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
+
+* `Alt + Down Arrow` - Open the drop-down calendar and focus the calendar
+* `Alt + Up Arrow` - Close the drop-down and focus the input field
+* `Esc` - Close the drop-down and focus the input field
+
+## <a name='aria-support'>4. ARIA Support</a>
+
+> **Specify only if applicable**
+
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>6. References</a>
+ - [Angular Material Datepicker](https://material.angular.io/components/datepicker/overview)
