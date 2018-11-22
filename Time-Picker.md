@@ -1,3 +1,9 @@
+## Revision History
+|Version|User|Date|Notes
+|:---|:---|:---|:---|
+|0.1|Stefan Ivanov|2018|initial draft|
+|0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
+
 The `Time Picker` is the editor for selecting the time portion of a date. 
 
 ## Overview
