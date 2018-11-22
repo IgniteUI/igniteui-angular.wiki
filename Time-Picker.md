@@ -11,15 +11,19 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 * select the time from the (default)dialog or dropdown with scrollable time portions
 * be able to increment each portion of the time separately i.e. Hours and Minutes
+
 ![](https://image.ibb.co/iLKnsA/Time.png)
 ![](https://image.ibb.co/dTsU5V/Time-Scroll.png)
+
 * be able to increment the time portion where the caret currently is ( focusing the input will cause the dropdown to close if open)
 * be able to type in the time input a new value
 * be able to increment in the dialog/dropdown when scrolling the mouse wheel down and decrement in the dialog/dropdown when scrolling the mouse wheel **up**
 * be able to increment in the input when scrolling the mouse wheel up and decrement in the input when scrolling the mouse wheel **down**
 * be able to increment in the dialog/dropdown with the keyboard arrow down key and decrement in the dialog/dropdown with the arrow up key
 * be able to increment in the input with the keyboard arrow **up** and decrement in the input with the keyboard arrow **down**
+
 ![](https://image.ibb.co/mTpnsA/Iterating-Time.png)
+
 * have my mouse wheel interactions to affect the time portion that is currently below the cursor in the dropdown/dialog and the time portion position where the caret is inside the input
 * be able to use the keyboard navigation available in other inputs and pickers
 * clear the time I have entered all at once (the clear icon is not shown for empty value)
@@ -29,6 +33,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 
 ### User Interface
+
 **input showing a dialog**
 ![](http://image.ibb.co/id9RTH/Time_Picker.png)
 
