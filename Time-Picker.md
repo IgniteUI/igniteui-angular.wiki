@@ -9,21 +9,31 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 #### As an end user, I want to
 
-* select the time from the default dialog with scrollable time portions or from a dropdown list with preset times
+* select the time from the (default)dialog or dropdown with scrollable time portions
 * be able to increment each portion of the time separately i.e. Hours and Minutes
-* be able to increment the time portion where the caret currently is
-* be able to increment when scrolling the mouse wheel down and decrement when scrolling the mouse wheel up
-* be able to increment with the keyboard arrow down key and decrement with the arrow up key
-* have my mouse wheel interactions to affect the time portion that is currently below the cursor
+![](https://image.ibb.co/iLKnsA/Time.png)
+![](https://image.ibb.co/dTsU5V/Time-Scroll.png)
+* be able to increment the time portion where the caret currently is ( focusing the input will cause the dropdown to close if open)
+* be able to type in the time input a new value
+* be able to increment in the dialog/dropdown when scrolling the mouse wheel down and decrement in the dialog/dropdown when scrolling the mouse wheel **up**
+* be able to increment in the input when scrolling the mouse wheel up and decrement in the input when scrolling the mouse wheel **down**
+* be able to increment in the dialog/dropdown with the keyboard arrow down key and decrement in the dialog/dropdown with the arrow up key
+* be able to increment in the input with the keyboard arrow **up** and decrement in the input with the keyboard arrow **down**
+![](https://image.ibb.co/mTpnsA/Iterating-Time.png)
+* have my mouse wheel interactions to affect the time portion that is currently below the cursor in the dropdown/dialog and the time portion position where the caret is inside the input
 * be able to use the keyboard navigation available in other inputs and pickers
-* clear the time I have entered all at once
+* clear the time I have entered all at once (the clear icon is not shown for empty value)
 * have a clear visual indication when the `Time Picker` is allowing/disallowing user interaction
 * be able to type in values for time portions with the keyboard
 * have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 
 ### User Interface
+**input showing a dialog**
 ![](http://image.ibb.co/id9RTH/Time_Picker.png)
+
+**input with dropdown**
+![](https://image.ibb.co/iLKnsA/Time.png)
 
 ### Developer Stories
 
@@ -34,8 +44,9 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to set the default time which is rendered as a hint
 * use the time format according to the user locale
 * have support for 12H/24H with AM/PM accordingly
+* AM/PM(default) is always set even if time value is empty
 * be able to override the user locale with a custom format
-* be able to enable/disable(default) the spining when incrementing/decrementing a time portion through a boolean option e.g. limitSpin
+* be able to enable/disable(default) the spinning when incrementing/decrementing a time portion through a boolean option e.g. limitSpin
 * be able to enable/disable the single digit hours to be prefixed with a 0 e.g. 9:03 or 09:03
 * be able to set a custom step for incrementing each portion of the time, different than the default 1 for Hours and 1 for Minutes
 * set whether increments continue from 59 to 00 for minutes and from 23 to 0 / 12 to 1 && AM to PM (default) for hours or just "stay there as if they have reached a maximum allowable value"
@@ -44,7 +55,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * set a time range, which would limit the user selection of the time portions so that they fit in just that range
 * have my own custom handling if time outside this range is selected through events that are raised accordingly
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
-* be able to set the number of items in the dropdown of the picker for the `dropdown input` mode only
+* have the dropdown with a min width that does not allow the time picker to be squeezed too much and be distorted
 
 ### API
 
