@@ -41,7 +41,7 @@
 |0.1|St.Dimitrov|23.06.2017|initial draft|
 |0.1|St.Bozalieva|23.06.2017||
 |0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
-|0.2|Stefan Ivanov|23.11.2018||
+|0.2|Stefan Ivanov|22.11.2018||
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -59,7 +59,7 @@ The date picker widgets supports the following use scenarios:
 - Highlight todays’ date 
 - Allow fast navigating to the date today 
 - Indicate selected date and have it displayed(in text/input) 
-- Allow expand/collapse of the datepicker calendar upon events (e.g., date pick) 
+- Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
 - Allow date setting programmatically 
 - Allow only single date selection 
 - Multiple months displayed 
@@ -74,21 +74,33 @@ The date picker widgets supports the following use scenarios:
 - Allow Hide/Show input label.
 - Allow customization of input label.
 
+![](https://image.ibb.co/fxbYXA/Date.png)
+
 ### <a id='as-an-end-user'>As an end user</a>
 - **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
 - **Story 2**: I want to be able to visually differentiate the current day.
 - **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
 - **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates.
+- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates. Editable date picker allows only for a single date selection and if the use case requires range selection, two editable date pickers should be used.
 - **Story 6**: I want to edit date in a text input when the date picker is editable.
 - **Story 7**: I want to clear the entered value in the input using clear button when the date picker is editable. 
+- **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
+- **Story 9**: I want to be able to navigate the calendar with the keyboard
+
+![](https://image.ibb.co/dsbYXA/Date-Keyboard.png)
+
+- **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
+
+![](https://image.ibb.co/hTrdzq/Iterating-Date.png)
+
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date picker in my application. 
 - **Story 2**: I want to specify whether the date picker is editable and shows a dropdown or read-only that prompts a modal dialog.
 - **Story 3**: I want to implement a shortcut for the current day.  
 - **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
-- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale. 
+- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
+- **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
