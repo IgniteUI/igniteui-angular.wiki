@@ -35,7 +35,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 ### User Interface
 
 **input showing a dialog**
-![](http://image.ibb.co/id9RTH/Time_Picker.png)
+![](https://image.ibb.co/cCQJXA/Time-Picker.jpg)
 
 **input with dropdown**
 ![](https://image.ibb.co/iLKnsA/Time.png)
