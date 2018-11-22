@@ -75,6 +75,8 @@ The date picker widgets supports the following use scenarios:
 - Allow customization of input label.
 
 ![](https://image.ibb.co/fxbYXA/Date.png)
+![](https://image.ibb.co/geC2aV/Horizontal.png)
+![](https://image.ibb.co/dpfYhA/Vertical.png)
 
 ### <a id='as-an-end-user'>As an end user</a>
 - **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
