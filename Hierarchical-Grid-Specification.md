@@ -44,7 +44,11 @@ End user:
  - Story 2: As an end user, I want…, so that I can…
  - Story 3: As an end user, I want…, so that I can…
 
-<a href="https://ibb.co/hr3aFV"><img src="https://thumb.ibb.co/hr3aFV/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/coccvV"><img src="https://thumb.ibb.co/coccvV/1.png" alt="1" border="0"></a>
+<a href="https://ibb.co/c4HcvV"><img src="https://thumb.ibb.co/c4HcvV/2.png" alt="2" border="0"></a>
+<a href="https://ibb.co/hPUbNA"><img src="https://thumb.ibb.co/hPUbNA/3.png" alt="3" border="0"></a>
+<a href="https://ibb.co/dJxwNA"><img src="https://thumb.ibb.co/dJxwNA/4.png" alt="4" border="0"></a>
+
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
