@@ -61,7 +61,8 @@ If, I as an end user, select a cell from one of nested grids, then:
 
 - a blue line on the left side of the row from the top parent grid appears to indicate which row nests the grid containing the focused cell
 
-<a href="https://ibb.co/chOsCA"><img src="https://thumb.ibb.co/chOsCA/3.png" alt="3" border="0"></a> <a href="https://ibb.co/j98QXA"><img src="https://thumb.ibb.co/j98QXA/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/chOsCA"><img src="https://thumb.ibb.co/chOsCA/3.png" alt="3" border="0"></a> 
+<a href="https://ibb.co/gHLdkV"><img src="https://thumb.ibb.co/gHLdkV/4.png" alt="4" border="0"></a>
 
 - if the focused cell belongs to a grid nested on second level or deeper, then all parent grids plus the row from top parent grid, get blue line on left; in that way the user can track all parent levels of the selected cell
 
