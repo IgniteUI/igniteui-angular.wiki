@@ -45,18 +45,26 @@ End user:
  - Story 3: As an end user, I want…, so that I can…
 
 **1. All grids are collapsed and/or focus is on a cell from the top level grid**
+
 <a href="https://ibb.co/ntWO2A"><img src="https://thumb.ibb.co/ntWO2A/1.png" alt="1" border="0"></a> 
 
 As an end user, I want to have option to expand/collapse every row that have nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all). If a row does not include an up/down arrow in the first its left cell, then it does not include any nested child grids. 
 
+
 **2. Focus on a cell from a second level grid**
+
+If, I, as an end user, expand at least one row that has nested other grid(s) within, then the "Expand all" icon which was at the idle state, switches to "Collapse all", because already we have one expanded row. Then, if I select "Collapse all" action, all rows from that grid get collapsed. 
+If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row. 
+If, I as an end user, select a cell from one of nested grids, then:
+
 <a href="https://ibb.co/inOsvV"><img src="https://thumb.ibb.co/inOsvV/2.png" alt="2" border="0"></a>
 
-If, I, as an end user, expand a row that has nested other grid(s) inside 
-
+- a blue line on the left side of the row from the top parent grid appears to indicate which row nests the grid containing the focused cell
 
 <a href="https://ibb.co/mXv5FV"><img src="https://thumb.ibb.co/mXv5FV/3.png" alt="3" border="0"></a> 
 <a href="https://ibb.co/cRTE9q"><img src="https://thumb.ibb.co/cRTE9q/4.png" alt="4" border="0"></a>
+
+- if the focused cell belongs to a grid nested on second level or deeper, then all parent grids plus the row from top parent grid, get blue line on left; in that way the user can track all parent levels of the selected cell
 
 
 ### Acceptance criteria 
