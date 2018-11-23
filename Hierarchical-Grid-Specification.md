@@ -44,10 +44,19 @@ End user:
  - Story 2: As an end user, I want…, so that I can…
  - Story 3: As an end user, I want…, so that I can…
 
-<a href="https://ibb.co/coccvV"><img src="https://thumb.ibb.co/coccvV/1.png" alt="1" border="0"></a>
-<a href="https://ibb.co/c4HcvV"><img src="https://thumb.ibb.co/c4HcvV/2.png" alt="2" border="0"></a>
-<a href="https://ibb.co/hPUbNA"><img src="https://thumb.ibb.co/hPUbNA/3.png" alt="3" border="0"></a>
-<a href="https://ibb.co/dJxwNA"><img src="https://thumb.ibb.co/dJxwNA/4.png" alt="4" border="0"></a>
+**1. All grids are collapsed and/or focus is on a cell from the top level grid**
+<a href="https://ibb.co/ntWO2A"><img src="https://thumb.ibb.co/ntWO2A/1.png" alt="1" border="0"></a> 
+
+As an end user, I want to have option to expand/collapse every row that have nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all). If a row does not include an up/down arrow in the first its left cell, then it does not include any nested child grids. 
+
+**2. Focus on a cell from a second level grid**
+<a href="https://ibb.co/inOsvV"><img src="https://thumb.ibb.co/inOsvV/2.png" alt="2" border="0"></a>
+
+If, I, as an end user, expand a row that has nested other grid(s) inside 
+
+
+<a href="https://ibb.co/mXv5FV"><img src="https://thumb.ibb.co/mXv5FV/3.png" alt="3" border="0"></a> 
+<a href="https://ibb.co/cRTE9q"><img src="https://thumb.ibb.co/cRTE9q/4.png" alt="4" border="0"></a>
 
 
 ### Acceptance criteria 
