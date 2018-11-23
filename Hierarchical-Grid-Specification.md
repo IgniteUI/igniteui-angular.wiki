@@ -32,17 +32,13 @@
 
 > **Elaborate more on the multi-facetted use cases**
 
-Developer:
+**Developer:**
 
- - Story 1: As a citizen developer, I want…, so that I can…  
- - Story 2: As a citizen developer, I want…, so that I can…  
- - Story 3: As a citizen developer, I want…, so that I can…
+Should be able to apply all grid options such as filtering, group by, column pinning etc. on every grid o every level.
+Should be able to configure grids initial expand/collapse state.
 
-End user:
 
- - Story 1: As an end user, I want…, so that I can…
- - Story 2: As an end user, I want…, so that I can…
- - Story 3: As an end user, I want…, so that I can…
+**End user:**
 
 **1. All grids are collapsed and/or focus is on a cell from the top level grid**
 
@@ -51,7 +47,8 @@ End user:
 As an end user, I want to have option to expand/collapse every row that have nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all). If a row does not include an up/down arrow in the first its left cell, then it does not include any nested child grids. 
 
 
-**2. Focus on a cell from a second level grid**
+
+**2. Focus on a cell from a second or other level grid**
 
 If, I, as an end user, expand at least one row that has nested other grid(s) within, then the "Expand all" icon which was at the idle state, switches to "Collapse all", because already we have one expanded row. Then, if I select "Collapse all" action, all rows from that grid get collapsed. 
 If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row. 
