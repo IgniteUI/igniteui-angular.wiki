@@ -44,6 +44,8 @@ End user:
  - Story 2: As an end user, I want…, so that I can…
  - Story 3: As an end user, I want…, so that I can…
 
+<a href="https://ibb.co/hr3aFV"><img src="https://thumb.ibb.co/hr3aFV/4.png" alt="4" border="0"></a>
+
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
