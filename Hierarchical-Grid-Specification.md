@@ -40,11 +40,12 @@ Should be able to configure grids initial expand/collapse state.
 
 **End user:**
 
-**1. All grids are collapsed and/or focus is on a cell from the top level grid**
+**1. All grids are collapsed initially, even if there is selected cell from the top level grid**
 
 <a href="https://ibb.co/ntWO2A"><img src="https://thumb.ibb.co/ntWO2A/1.png" alt="1" border="0"></a>
 
 As an end user, I want to have option to expand/collapse every row that have nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all). If a row does not include an up/down arrow in the first its left cell, then it does not include any nested child grids. 
+Cell selection does not trigger expand/collapse for that row. 
 
 
 
