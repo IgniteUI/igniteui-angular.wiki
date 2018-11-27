@@ -18,9 +18,10 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User            | Date              | Notes         |
-| --------: | --------------- | ----------------- | ------------- |
-| 0.1       | Stamen Stoychev | November 11, 2018 | Initial draft |
+| Version   | User            | Date              | Notes                   |
+| --------: | --------------- | ----------------- | ----------------------- |
+| 0.1       | Stamen Stoychev | November 11, 2018 | Initial draft           |
+| 0.2       | Stamen Stoychev | November 27, 2018 | API and LoD information |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -108,9 +109,7 @@ Hierarchical row islands are initialized through a component without a template,
 </igx-row-island>
 ```
 
-Where the `IgxRowIsland` component extends the `IgxGridBaseComponent` so that it exposes all its inputs and outputs. The property of the parent record that holds the array the layout binds to is required and passed through the `key` input.
-
-***Note:*** ideally the component `IgxRowIsland` extends from does not contain a `data` input so that it doesn't have to hide it. The input `data` may come as an interface implemented by `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid` seperately but while the `IgxRowIsland` extends `IgxGridBaseComponent`. Further modifications may be needed for `IgxGroupBy` to be inherited properly.
+Both `IgxHierarchicalGridComponent` and `IgxRowIslandComponent` expand from a single abstract class `IgxHierarchicalGridBaseComponent` that exposes the common API. The difference between the tow is that while the `IgxHierarchicalGrid` is bindable and therefore has a `data` property, `IgxRowIsland` does not. Instead it has a `key` property determining the parent property holding the data.
 
 Multiple islands per row are supported and are displayed in the order they are specified. Each island should have an unique `key`. The last island from those using duplicate keys is initialized while the rest are ignored.
 
@@ -121,15 +120,69 @@ A simplified diagram of the classes used to create a hierarchical grid follows:
 
 #### Row Islands Auto Generation
 
-Row islands may be auto generated. This is controlled through the `autoGenerateIslands` hierarchical grid input. When it is enabled, the grid will pre-process the data searching for properties with values of type `Array` and create `IgxRowIsland`-s with the most basic options - `key`, `autoGenerate` = `true`, `width` = 100% and no `height` (so that the default no-height process is invoked). If layouts are also defined, auto generated ones should not duplicate. Auto generation works in depth.
+Row islands may not be auto-generated. Each layout should be described in the hierarchical grid template.
 
 #### Using IgxRowIsland and IgxHierarchicalGrid Instances
 
-The top-most instance is of type `IgxHierarchicalGrid`. It spawns a number of instances of type `IgxRowIsland` equal to those defined or found through auto-generation. Each `IgxRowIsland` instance has an unique identifier that is the path of keys required to reach it. `IgxRowIsland` extends `IgxHierarchicalGrid` with an additional property key which is its unique identifier within the context of that hierarchical grid.
+The top-most instance is of type `IgxHierarchicalGridComponent`. It spawns a number of instances of type `IgxRowIslandComponent` equal to those defined. To access a specific row island users should reference their instance inside the template.
 
-`IgxHierarchicalGrid` exposes two methods for obtaining child islands
+```html
+    <igx-hierarchical-grid [data]="localData" [autoGenerate]="true">
+        <igx-row-island [key]="'childData1'" [autoGenerate]="true" #child1>
+        </igx-row-island>
+        <igx-row-island [key]="'childData2'" [autoGenerate]="true" #child2>
+        </igx-row-island>
+    </igx-hierarchical-grid>
+```
+
+`IgxRowIslandComponent` initializes `IgxHierarchicalGridComponent` instances upon row expansion. Option changes on a row island propagate down to its child hierarchical grid instances.
+
+The hierarchical grid instances are uniquely identified by a complex key that is the chain of layout keys and row identifiers that are its parents. The structure is represented by the following.
+
+```typescript
+    export interface IPathSegment {
+        layoutKey: string,
+        id: any
+    }
+
+    export class IgxHierarchicalGridComponent extends IgxHierarchicalGridBaseComponent {
+        public id: Array<IPathSegment>;
+    }
+```
+
+The hierarchical grid exposes methods that allow to obtain children through such path ids. Partial paths are accepted when the methods are called for child instances and work relatively to the position in the  hierarchy the method is called for.
 
 #### Hierarchical Grid Pipes
+
+There is one specific pipe for hierarchical grids that is responsible for adding elements to initialize layouts in when the row is expanded. The expansion state is read from and applied from the following property of each hierarchical grid.
+
+```typescript
+    @Input()
+    public hierarchicalState = Array<any>;
+```
+
+States are stored per row identifier and represent a state the is opposite to the default one determined by the `childrenExpanded` input.
+
+#### Load on Demand
+
+Loading on demand is done on application level when the key for a layout does not represent a property in the parent data source (data is only available for each island when requested). Users can subscribe to the `onGridCreated` output to bind newly created grids for certain island based on client-server communication implenentation of their own.
+
+```typescript
+    export interface IGridCreatedEventArgs {
+        parentId: any;
+        owner: IgxRowIslandComponent;
+        grid: IgxHierarchicalGridComponent;
+    }
+    
+    @Output()
+    public onGridCreated = new EventEmitter<IGridCreatedEventArgs>();
+```
+
+Using the information from the parent record identifier (PK or object reference) and the layout instance users are able to obtain the context of the created grid.
+
+#### Feature Integration
+
+- Updating
 
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
@@ -155,42 +208,45 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Inputs
 
-- `IgxHierarchicalGridBase`
+- `IgxHierarchicalGridBaseComponent`
 
-    |Name|Description|Type|Default value|Valid values|
-    |--|--|--|--|--|
-    | autoGenerateIslands | Row islands are created for each property of `Array` type. Auto-generated islands are created with the most basic configuration. |  boolean | false | true, false |
-    | expandChildren | If the  | boolean | false | true|false |
+    | Name | Description | Type | Default value | Valid values |
+    | ---- | ----------- | ---- | ------------- | ------------ |
+    | expandChildren    | Should child islands be expanded. Setting it during runtime will expand or collapse all records | `boolean`    | `false` | `true`|`false` |
+    | hierarchicalState | An array of record identifiers with expand state that differs from the default.                 | `Array<any>` | `[]` | |
 
-- `IgxHierarchicalGrid` extends `IgxHierarchicalGridBase`
+- `IgxHierarchicalGrid` extends `IgxHierarchicalGridBaseComponent`
 
-    |Name|Description|Type|Default value|Valid values|
-    |--|--|--|--|--|
-    | autoGenerateIslands | Row islands are created for each property of `Array` type. Auto-generated islands are created with the most basic configuration. |  boolean | false | true, false |
-    | expandChildren | If the  | boolean | false | true|false |
+    | Name | Description | Type | Default value | Valid values |
+    | ---- | ----------- | ---- | ------------- | ------------ |
+    | data | The hierarchical grid data source | `Array<any>` | null |  |
 
-- IgxRowIsland extends `
+- `IgxRowIslandComponent` extends `IgxHierarchicalGridBaseComponent`
 
-    |Name|Description|Type|Default value|Valid values|
-    |--|--|--|--|--|
-    | key | The property to read for this island's data | string | null | n/a |
+    | Name | Description | Type | Default value | Valid values |
+    | ---- | ----------- | ---- | ------------- | ------------ |
+    | key  | Unique identifier for the layout and the property to read for the array to bind to from a parent record | string | null |  |
 
 #### Methods
 
-- IgxHierarchicalGrid
+- `IgxHierarchicalGridBaseComponent`
+    | Name | Description | Return type | Parameters |
+    | ---- | ----------- | ----------- | ---------- |
 
-    |Name|Description|Return type|Parameters|
-    |--|--|--|--|
-    | getChild |  |  |  |
-    | getChildren |  |  |  |
-    | getLayout |  |  |  |
-    | getLayouts |  |  |  |
+- `IgxHierarchicalGrid`
+
+    | Name | Description | Return type | Parameters |
+    | ---- | ----------- | ----------- | ---------- |
+    | isExpanded | | | | |
+    | getChildGrid |  |  |  |
+    | getChildrenGrids |  |  |  |
 
 - IgxRowIsland
 
     |Name|Description|Return type|Parameters|
     |--|--|--|--|
-    |  |  |  |  |
+    | getGrid |  |  |  |
+    | getGrids |  |  |  |
 
 #### Outputs
 
@@ -204,7 +260,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     |Name|Description|Cancelable|Parameters|
     |--|--|--|--|
-    |  |  |  |  |
+    | onGridCreated |  |  |  |
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
