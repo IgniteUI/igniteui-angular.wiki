@@ -46,12 +46,15 @@
 
 **As an end user...**
 
-**1. All grids are collapsed initially, even if there is active cell from the top level grid**
+1. I want to have option to expand/collapse every row that nests another grid. 
+2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid). 
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
-As an end user, I want to have option to expand/collapse every row that nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid). Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids. 
-Cell selection/focusing a cell does not trigger expand/collapse for that row. 
+**Details**
+_All grids are collapsed initially, even if there is active cell from the top level grid._
+_Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids. _
+_Cell selection/focusing a cell does not trigger expand/collapse for that row. _
 
 
 
