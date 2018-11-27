@@ -33,13 +33,18 @@
 
 > **Elaborate more on the multi-facetted use cases**
 
-**Developer:**
+**As a developer...**
 
-Should be able to apply all grid options such as filtering, group by, column pinning etc. on every grid of every level. 
-Should be able to configure grids initial expand/collapse state.
+1. I should be able to apply all grid options on every grid of every level:
+* filtering
+* group by
+* column pinning 
+* etc.
+
+2. I should be able to configure grids initial expand/collapse state.
 
 
-**End user:**
+**As an end user...**
 
 **1. All grids are collapsed initially, even if there is active cell from the top level grid**
 
