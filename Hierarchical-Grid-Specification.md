@@ -35,7 +35,7 @@
 
 **Developer:**
 
-Should be able to apply all grid options such as filtering, group by, column pinning etc. on every grid o every level.
+Should be able to apply all grid options such as filtering, group by, column pinning etc. on every grid of every level. 
 Should be able to configure grids initial expand/collapse state.
 
 
@@ -45,7 +45,7 @@ Should be able to configure grids initial expand/collapse state.
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
-As an end user, I want to have option to expand/collapse every row that nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid). If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids. 
+As an end user, I want to have option to expand/collapse every row that nests another grid. In addition, as an end user I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid). Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids. 
 Cell selection/focusing a cell does not trigger expand/collapse for that row. 
 
 
