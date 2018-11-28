@@ -245,6 +245,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 #### Methods
 
 - `IgxHierarchicalGridBaseComponent`
+
     | Name | Description | Return type | Parameters |
     | ---- | ----------- | ----------- | ---------- |
     |      |             |             |            |
