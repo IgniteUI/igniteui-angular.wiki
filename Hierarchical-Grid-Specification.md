@@ -35,49 +35,49 @@
 
 ## **As a developer...**
 
-### 1. I should be able to apply all grid options on every grid of every level:
+1. I should be able to apply all grid options on every grid of every level:
 * filtering
 * group by
 * column pinning 
 * etc.
 
-### 2. I should be able to configure grids initial expand/collapse state.
+2. I should be able to configure grids initial expand/collapse state.
 
 
 ## **As an end user**
 
-### **1. I want to have option to expand/collapse every row that nests another grid.**
+**1. I want to have option to expand/collapse every row that nests another grid.**
 
 
 
-### **2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
+**2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
-_**Details**_
+_Details_
 _All grids are collapsed initially, even if there is active cell from the top level grid._
 _Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids._
 _Cell selection/focusing a cell does not trigger expand/collapse for that row._
 
 
 
-### **3. I want to be able to select and focus on a cell from a second or other level grid**
+**3. I want to be able to select and focus on a cell from a second or other level grid**
 
 <a href="https://ibb.co/S7gGkPj"><img src="https://i.ibb.co/S7gGkPj/2.png" alt="2" border="0"></a>
 
-_**Details**_
+_Details_
 _If, I, as an end user, expand at least one row that nests other grid(s) within, then the "Expand all" icon which was at the idle state, switches to "Collapse all", because we already have one expanded row at least. Then, if I select "Collapse all" action, all rows from that grid get collapsed._
 _If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row._
 _If, I as an end user, put focus on a cell from the top parent grid, then a 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the active cell._
 
 
 
-### **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
+**4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
 <a href="https://ibb.co/ZLG3qpq"><img src="https://i.ibb.co/ZLG3qpq/3.png" alt="3" border="0"></a>
 <a href="https://ibb.co/PD4GJj2"><img src="https://i.ibb.co/PD4GJj2/4.png" alt="4" border="0"></a>
 
-_**Details**_
+_Details_
 _A 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the grid containing the active cell._
 _A 4px wide secondary color line on the left side of the whole grid that nests the active cell appears._
 _Focusing on a cell (active cell) is what triggers the 4px wide secondary color line, not a single selection of a cell._
