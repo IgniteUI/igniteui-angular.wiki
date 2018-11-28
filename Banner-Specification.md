@@ -43,15 +43,16 @@ More Complex Layout
 
 ### Automation
 * Banner can contain an informative text message and optionally supplement it using a supporting illustration (icon or image).
-* Banner contains at least one and up to two text buttons with the dismissive action placed on the left and the confirming action on the right.
+* Banner contains at least one button with the dismissive action.
 * Buttons are placed under the banner message or on the same line if there is enough room to fit both.
-* Banner template can be customized using ng-content
 * Banner spans the entire width of the parent element.
 * In case a banner appears after a screen loads it animates from the top of the parent element layout pushing the content downwards.
 * Banner persists until the user acts on it or dismisses it. Any other user interaction with the app content (button clicking, key navigation, scrolling, form submission, etc.) should not dismiss the banner.
-* Proper events are triggered on banner dismissal and confirmation
-* onOpen and onClose events are fired on banner opening/closing.
-* Open multiple banners and each banner pops up not affecting other banners.
+* Banner dismissal/confirmation calls open()/close() method, triggers proper events and hides the banner
+* onOpening and onClosing events are fired on banner opening/closing.
+* onOpened and onClosed events are fired when banner has been opened/closed.
+* onOpening and onClosing events are cancelable, which prevents banner from opening/closing .
+* When multiple banners are opened each banner pops up not affecting the others.
 
 ## Functionality
 
