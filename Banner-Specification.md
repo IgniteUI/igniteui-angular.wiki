@@ -33,9 +33,9 @@ More Complex Layout
 * As a developer I can add an optional Avatar with icon to the Banner.
 * As a developer I can add one button to the Banner.
 * As a developer I can add a second button to the Banner.
-* As a developer I can customize the Banner content as I see fit.
+* As a developer I can customize the Banner content with a proper message.
 * As a developer I can assign events to actions occurring on the Banner.
-* The end user sees the Banner inline with other app content and may ignore it or dismiss it.
+* The end user sees the Banner inline with other app content and may ignore or dismiss it.
 * The end user could interact with the Banner through the actions triggered by the provided action buttons.
 * The citizen developer has all ARIA tags that apply.
 
