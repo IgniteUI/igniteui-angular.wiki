@@ -252,30 +252,30 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Return type | Parameters |
     | ---- | ----------- | ----------- | ---------- |
-    | isExpanded | | | | |
-    | getChildGrid |  |  |  |
-    | getChildrenGrids |  |  |  |
+    | isExpanded       | Returns if the specified record is expanded | `boolean`                             | record: `any`               |
+    | getChildGrid     | Gets a child grid by relative path          | `IgxHierarchicalGridComponent`        | path: `Array<IPathSegment>` |
+    | getChildrenGrids | Gets all initialized child grids            | `Array<IgxHierarchicalGridComponent>` | none                        |
 
-- IgxRowIsland
+- `IgxRowIsland`
 
-    |Name|Description|Return type|Parameters|
-    |--|--|--|--|
-    | getGrid |  |  |  |
-    | getGrids |  |  |  |
+    | Name | Description | Return type | Parameters |
+    | ---- | ----------- | ----------- | ---------- |
+    | getGrid  | Get a grid initialized for this island     | `IgxHierarchicalGridComponent`        | record: `any` |
+    | getGrids | Gets all grids initialized for this island | `Array<IgxHierarchicalGridComponent>` | none          |
 
 #### Outputs
 
-- IgxHierarchicalGrid
+- `IgxHierarchicalGrid`
 
-    |Name|Description|Cancelable|Parameters|
-    |--|--|--|--|
-    |  |  |  |  |
+    | Name | Description | Cancelable | Parameters |
+    | ---- | ----------- | ---------- | ---------- |
+    | onRowExpanded |  |  |  |
 
-- IgxRowIsland
+- `IgxRowIsland`
 
-    |Name|Description|Cancelable|Parameters|
-    |--|--|--|--|
-    | onGridCreated |  |  |  |
+    | Name | Description | Cancelable | Parameters |
+    | ---- | ----------- | ---------- | ---------- |
+    | onGridCreated | Emitted when a grid is being created for this row island | false | parentId: `any`, owner: `IgxRowIslandComponent`, grid: `IgxHierarchicalGridComponent` |
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
