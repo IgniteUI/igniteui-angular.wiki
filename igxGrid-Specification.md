@@ -222,7 +222,7 @@ The grid has the following achieved objectives:
 
 Description for all functionalities.
 
- - **Sorting** � the grid sorting must be configurable per column, alphabetically and in ascending/descending order. Clicking on the header of a sorted column, reverses the sorting order. 
+ - **Sorting** � the grid sorting must be configurable per column, alphabetically and in ascending/descending order. Clicking on the header of a sorted column, reverses the sorting order. [Sorting Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Sorting-Specification)
 
  - **Filtering** - filter on column level based on repeating cell values must be supported by the grid. For the initial version of the component, when the end-user clicks on the filter icon in the column header, he/she will see a container with dropdown and input element, and to be able to select [filtering condition](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) from the dropdown. The input element will be used to contain the filtering condition value. Action buttons will be provided - `Reset` and `Filter`. [Operations UI Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Operations-UI).
 
