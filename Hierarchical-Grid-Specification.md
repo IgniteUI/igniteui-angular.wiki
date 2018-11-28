@@ -35,18 +35,18 @@
 
 ## **As a developer...**
 
-1. I should be able to apply all grid options on every grid of every level:
+### 1. I should be able to apply all grid options on every grid of every level:
 * filtering
 * group by
 * column pinning 
 * etc.
 
-2. I should be able to configure grids initial expand/collapse state.
+### 2. I should be able to configure grids initial expand/collapse state.
 
 
 ## **As an end user**
 
-**1. I want to have option to expand/collapse every row that nests another grid.**
+### **1. I want to have option to expand/collapse every row that nests another grid.**
 
 
 
