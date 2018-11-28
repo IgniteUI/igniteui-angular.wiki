@@ -50,7 +50,7 @@
 
 
 
-**2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
+### **2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
@@ -61,7 +61,7 @@ _Cell selection/focusing a cell does not trigger expand/collapse for that row._
 
 
 
-**3. I want to be able to select and focus on a cell from a second or other level grid**
+### **3. I want to be able to select and focus on a cell from a second or other level grid**
 
 <a href="https://ibb.co/S7gGkPj"><img src="https://i.ibb.co/S7gGkPj/2.png" alt="2" border="0"></a>
 
@@ -72,7 +72,7 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 
 
-**4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
+### **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
 <a href="https://ibb.co/ZLG3qpq"><img src="https://i.ibb.co/ZLG3qpq/3.png" alt="3" border="0"></a>
 <a href="https://ibb.co/PD4GJj2"><img src="https://i.ibb.co/PD4GJj2/4.png" alt="4" border="0"></a>
