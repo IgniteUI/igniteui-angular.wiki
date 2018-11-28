@@ -52,7 +52,7 @@ More Complex Layout
 * onOpening and onClosing events are fired on banner opening/closing.
 * onOpened and onClosed events are fired when banner has been opened/closed.
 * onOpening and onClosing events are cancelable, which prevents banner from opening/closing .
-* When multiple banners are opened each banner pops up not affecting the others.
+* In case multiple banners are opened each banner pops up not affecting the others.
 
 ## Functionality
 
