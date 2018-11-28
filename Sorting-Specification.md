@@ -32,13 +32,13 @@
 
 ## <a name='functionality'>4. Functionality</a>
 
-    ## <a name='end-user-experience'>4.1. End User Experience</a>
+    <a name='end-user-experience'>## 4.1. End User Experience</a>
 
-    ## <a name='user-interface'>4.2. User Interface</a>
+    <a name='user-interface'>## 4.2. User Interface</a>
 
-    ## <a name='navigation'>4.3. Navigation</a>
+    <a name='navigation'>## 4.3. Navigation</a>
  
-    ## <a name='api'>4.4. API</a>
+    <a name='api'>## 4.4. API</a>
 
 ## <a name='aria-support'>5. ARIA support</a>
 
