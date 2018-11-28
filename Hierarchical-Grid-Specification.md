@@ -48,6 +48,8 @@
 
 **1. I want to have option to expand/collapse every row that nests another grid.**
 
+
+
 **2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
@@ -68,6 +70,8 @@ _If, I, as an end user, expand at least one row that nests other grid(s) within,
 _If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row._
 _If, I as an end user, put focus on a cell from the top parent grid, then a 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the active cell._
 
+
+
 **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
 <a href="https://ibb.co/ZLG3qpq"><img src="https://i.ibb.co/ZLG3qpq/3.png" alt="3" border="0"></a>
@@ -78,6 +82,7 @@ _A 4px wide secondary color line on the left side of the row of the top parent g
 _A 4px wide secondary color line on the left side of the whole grid that nests the active cell appears._
 _Focusing on a cell (active cell) is what triggers the 4px wide secondary color line, not a single selection of a cell._
 _If I, as an end user, have no cell focused, then 4px wide secondary color line does not appear on the left. Focusing on a cell is a separate interaction and is independent from expand/collapse interaction and does not trigger expand/collapse._
+
 <a href="https://ibb.co/xgsmx4f"><img src="https://i.ibb.co/xgsmx4f/4-1.png" alt="4-1" border="0"></a>
 
 
