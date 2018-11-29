@@ -15,6 +15,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries |
 | 0.2       | Stefan Ivanov       | 21.11.18     | Grid summaries, Tree-grid summaries, Hierarchical summaries |
+| 0.3       | Nadia Robakova     | 29.11.18     | Grid summaries add automation test plan |
 
 ### Objectives
 > Summaries allow you to display types of summaries within a data container.
@@ -143,3 +144,99 @@ As an user, I want to:
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
+
+## <a name='references'>7. Test Scenarios</a>
+
+### Automation
+
+#### Basic
+
+* Summaries can be set for a column
+* Enable/disable runtime summaries 
+* Change summary operand at runtime
+* Test summaries for different types: through grid API
+	- Number – Min, Max, Count, Sum, Avg
+	- Date – Count, Earliest, Latest
+	- Boolean – Count
+	- String – Count
+* Adding of custom Summary
+* Summaries when there are empty values in the cells
+* Disable/Enable summary for only one column which has(Summary row should be hidden/shown)
+* Should be able to change 'hasSummary' property runtime and to recalculate grid sizes correctly
+* Verify summaries are correct when scroll vertical and horizontal
+
+#### Integration Scenarios
+
+* Sorting: will not change the summaries
+* Filtering
+	* When filter data the summaries will be updated corresponding to the filtered data
+	* When filter with no items found the Summaries should be correct
+* Column Moving: When move a column the summaries should be moved with the column
+* Column Resizing: When resize a column its summary should be resized, too
+* Pinning 
+	* When pin/unpin a column is summary should be moved, too
+	* Summaries in the pinned column should stay when scroll horizontal
+* Paging: The summaries for all the data should be previewed in each page
+* MCH: Summaries should be enabled only for column, not for the column group columns
+* Crud without transactions
+	* Cell Editing: When update a cell summary should be updated
+	* Row Editing: Update a row  and Click Done – Summary should be updated
+	* Row Editing: Update a row  and Click Cancel – Summary should not be updated
+	* Update a cell from API. Summaries should be updated
+	* Update a row with API. Summaries should be updated
+	* Row Adding: When add a row all t6he summaries should be updated
+	* Row Adding: Add a row in an empty grid. Summaries should be correct
+	* Row Deleting: When delete a row the summaries should be updated
+	* Row Deleting: Delete all the rows in the grid. Summaries should be correct
+* Crud with transactions
+	* Update a cell: Update a cell Summaries should be updated. Commith the transaction summaries should be correct
+	* Update a cell: Undo transactions after a cell is updated the summaries should be refreshed. Redo transaction. Summaries should be updated
+	* Update a row: Update a row and commit the transaction, Summaries should be updated
+	* Update a row and Undo Transaction. Summaires should be updated. Redo transaction. Summaries should be updated
+	* Add Row: Summaries should be updated. Undo/Redo summaries should be updated
+	* Delete Row: Summaries should be updated. Commit the transaction. Summaries should be updated
+	* Delete Row: Delete all rows and commit the transaction. The summaries should stay.
+* Hiding
+	* Hide a column which has summary: Its summary should be hidden also
+	* Show column which has summary: it summary should be shown
+	* Hide/show the only one column which has summary: Summary row should be hide/show
+	* Recalculate summary row after hide/show column
+
+#### Summaries with grouping
+
+* Summary for all the groups should be previewed
+* Summary calculation mode: Parent Only/ Child Only/ both
+* Enable/disable runtime summaries 
+* Test position of the summary row bottom and top
+* Test alignment for summary row on each group
+* When collapse a group its summary should hide
+* When expand a group the summary should be shown
+* Enable/disable runtime summaries: Should be hidden/shown for all the group rows
+* Test with 2 or 3 grouped columns
+* Remove group column only the default summary should be previewed
+* KB navigation: Arroe Up/Down/ Tab/Shif+Tab/Ctr+End/Cntr+Home
+* Hiding: Hide/Show grouped column: summary should be hidden/shown
+* Paging: Summaries should be correct on paging
+* Filtering: only filtered rows should have summary
+* Collapse all: Summaries for grouped rows should be hidden
+* Crud operation
+
+#### Summaries in treeGrid
+
+* Summary calculation mode: Parent Only/ Child Only/ both
+* Tree grid flat data+ summaries
+* Enable/disable runtime summary for a column
+* Test position of the summary row bottom and top
+* Vertical and horizontal scrolling
+* KB navigation: Arroe Up/Down/ Tab/Shif+Tab/Ctr+End
+* Test summaries for different types: through grid API
+	* Number – Min, Max, Count, Sum, Avg
+	* Date – Count, Earliest, Latest
+	* Boolean – Count
+	* String – Count
+* Verify summaries for the root
+* Verify summaries for children
+* Paging: should show correct summaries 
+* Crud operations
+* Filtering should have summaries for filtered data only
+* Hiding: Hide column with summary (test when hide the only one column with summary) 
