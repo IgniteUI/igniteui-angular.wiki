@@ -48,9 +48,9 @@ If the width of the column is not enough to display the full column label and th
 * on hover state is displayed the column label partially plus a sorting arrow
 
 **Styling:**
-Sorting arrow appears on hover on applicable header cells at gray.600
-Change font color of a header cell on hover to gray.900
-Sorting arrow and column label color on active state are gray.900
+*Sorting arrow appears on hover on applicable header cells at gray.600
+*Change font color of a header cell on hover to gray.900
+*Sorting arrow and column label color on active state are gray.900
 
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
