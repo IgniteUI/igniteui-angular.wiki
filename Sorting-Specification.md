@@ -52,10 +52,6 @@ If the width of the column is not enough to display the full column label and th
 
 - when sorting is being applied - **on active state** the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900; **on hover** is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
 
-**Styling:**
-*Sorting arrow appears on hover on applicable header cells (but still not sorted) at gray.600
-*Sorting arrow and column label color on active state (sorting is being applied) at gray.900
-
 <a href="https://ibb.co/GTzjLm3"><img src="https://i.ibb.co/bJcnZtR/Screen-Shot-2018-11-29-at-11-46-51-AM.png" alt="Screen-Shot-2018-11-29-at-11-46-51-AM" border="0"></a>
 
 ## <a name='navigation'>4.3. Navigation</a>
