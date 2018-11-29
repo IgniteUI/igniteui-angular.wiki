@@ -30,11 +30,11 @@
 
 ## <a name='user-stories'>3. User Stories</a>
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
-As a developer, I want to:
+**As a developer, I want to:**
 * be able to display a clear sorting indication (down arrow on hover over the column name label) for columns on which sorting can be applied
 * be able to apply changes on the column name label style when the column is being sorted 
 
-As an end user, I want to:
+**As an end user, I want to:**
 * know on which columns I can apply sorting 
 * know which columns are currently sorted/unsorted
 
@@ -42,6 +42,14 @@ As an end user, I want to:
 
 ## <a name='end-user-experience'>4.1. End User Experience</a>
 ## <a name='user-interface'>4.2. User Interface</a>
+If the width of the column is not enough to display the full column label and the sorting arrow, then:
+![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
+* on idle state is displayed only the column label fully or partially (depending on the column width), without a sorting arrow
+* on hover state is displayed the column label partially plus a sorting arrow
+Sorting arrow appears on hover on applicable header cells at gray.600
+Change font color of a header cell on hover to gray.900
+Sorting arrow and column label color on active state are gray.900
+
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
 
