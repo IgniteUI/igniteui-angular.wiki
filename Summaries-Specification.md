@@ -70,14 +70,8 @@ As an user, I want to:
 2.
 3.
 
-### Additional Features Needed
+### Additional Features Added
 
-* support min occurrence/max occurrence for string
-* support null/empty occurrence, or vice-versa, unique values, % empty, % filled, % unique  
-* support inGroups summaries
-* implement filtered summaries
-	* For example, summarizing can be handled server side code or client side code 
-	* Additionally, the end-user should be able to add a custom summary like ""((ColA+ColB)/2)"" and apply it to the specific column summary.
 * set the position of the summary row for the data-island-related summaries to **bottom** (default) and top
 * implement custom functions.
 * support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on.
