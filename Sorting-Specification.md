@@ -30,8 +30,8 @@
 
 ## <a name='user-stories'>3. User Stories</a>
 **As a developer, I want to:**
-* be able to display a clear sorting indication (down arrow on hover over the column name label) for columns on which sorting can be applied
-* be able to apply changes on the column name label style when the column is being sorted 
+* have a clear sorting indication displayed out of the box for columns on which sorting can be applied (down arrow on hover over the column name label)
+* have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted 
 
 **As an end user, I want to:**
 * know on which columns I can apply sorting 
