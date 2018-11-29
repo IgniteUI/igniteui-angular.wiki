@@ -29,7 +29,6 @@
 ## <a name='overview'>2. Overview</a>
 
 ## <a name='user-stories'>3. User Stories</a>
-![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
 **As a developer, I want to:**
 * be able to display a clear sorting indication (down arrow on hover over the column name label) for columns on which sorting can be applied
 * be able to apply changes on the column name label style when the column is being sorted 
@@ -42,15 +41,23 @@
 
 ## <a name='end-user-experience'>4.1. End User Experience</a>
 ## <a name='user-interface'>4.2. User Interface</a>
+If the column width is enough to display both full label and sorting arrow on hover/active, then:
+![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
+- on hover is displayed a down arrow (indicating that sorting can be performed) at gray.600 and the column label changes to gray.900
+- on active both up/down arrow and label are displayed at gray.900
+
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
-* on idle state is displayed only the column label fully or partially (depending on the column and label width), without a sorting arrow
-* on hover state is displayed the column label partially plus a sorting arrow
+* when sorting can be performed but is not applied:
+- on hover state is displayed the column label partially plus a sorting down arrow (indicating that sorting can be applied); column label is at gray.900, down arrow is at gray.600
+
+* when sorting is being applied:
+- on active state the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900
+- on hover is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
 
 **Styling:**
-*Sorting arrow appears on hover on applicable header cells at gray.600
-*Change font color of a header cell on hover to gray.900
-*Sorting arrow and column label color on active state are gray.900
+*Sorting arrow appears on hover on applicable header cells (but still not sorted) at gray.600
+*Sorting arrow and column label color on active state (sorting is being applied) at gray.900
 
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
