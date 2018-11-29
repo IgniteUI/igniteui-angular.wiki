@@ -93,7 +93,7 @@ The date picker widgets supports the following use scenarios:
 
 - **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
 
-![](https://image.ibb.co/hTrdzq/Iterating-Date.png)
+![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
 
 
 ### <a id='as-a-developer'>As a developer</a>
