@@ -16,6 +16,7 @@
 | 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries |
 | 0.2       | Stefan Ivanov       | 21.11.18     | Grid summaries, Tree-grid summaries, Hierarchical summaries |
 | 0.3       | Nadia Robakova     | 29.11.18     | Grid summaries add automation test plan |
+| 0.4       | Zdravko Kolev     | 29.11.18     | Updating functionality and additional features sections |
 
 ### Objectives
 > Summaries allow you to display types of summaries within a data container.
@@ -85,6 +86,14 @@ As an user, I want to:
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
 * all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on type of the data in the corresponding column.
 * when filtering is applied, the summaries are recalculated and show a function of the filtered data only.
+* Summary row indentation based on Summary level – Possible improvements? Stefan to provide possible solutions
+* Summaries with paging, open summary on next page – Follow GroupBy example, summaries should be rendered only in the next page.
+* Change summary operands runtime – `For example`: I want to change min and max with sum. We should support this. Summary Operand could be passed to a column. Grid to recalculate with reflow().
+* Grid with Transaction – On Row updating, Deleting or Adding – Summaries should be updated, before commit (Slav – if performance is affected, we will change that)
+* Row Editing – While editing, summaries are not updated; Summaries should be updated on Done button click. 
+* One event before ‘operate’ and one after ‘operate’.
+
+
 
 **flat grid**
 ![](https://image.ibb.co/gXfELV/Grid-with-Summaries.png)
@@ -106,7 +115,11 @@ As an user, I want to:
 
 > **Include a diagram linking the elements with the visual representation of the feature**
 
-3.5. Navigation
+3.5. Keyboard Navigation
+- Summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
+- From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
+- [TBD] From `summary` cell – `Ctrl + end`, `Ctrl + home`
+
 
 3.6. API
 
