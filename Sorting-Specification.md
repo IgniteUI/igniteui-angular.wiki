@@ -48,16 +48,19 @@ If the column width is enough to display both full label and sorting arrow on ho
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
-* when sorting can be performed but is not applied:
-- on hover state is displayed the column label partially plus a sorting down arrow (indicating that sorting can be applied); column label is at gray.900, down arrow is at gray.600
+- when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting down arrow (indicating that sorting can be applied); column label is at gray.900, down arrow is at gray.600
 
-* when sorting is being applied:
-- on active state the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900
-- on hover is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
+- when sorting is being applied - **on active state** the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900; **on hover** is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
 
 **Styling:**
 *Sorting arrow appears on hover on applicable header cells (but still not sorted) at gray.600
 *Sorting arrow and column label color on active state (sorting is being applied) at gray.900
+
+_Hover_
+<a href="https://ibb.co/f8dZptG"><img src="https://i.ibb.co/f8dZptG/Screen-Shot-2018-11-29-at-11-43-31-AM.png" alt="Screen-Shot-2018-11-29-at-11-43-31-AM" border="0"></a>
+
+_Active_
+<a href="https://ibb.co/QMfMpMD"><img src="https://i.ibb.co/QMfMpMD/Screen-Shot-2018-11-29-at-11-42-56-AM.png" alt="Screen-Shot-2018-11-29-at-11-42-56-AM" border="0"></a>
 
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
