@@ -44,8 +44,10 @@
 ## <a name='user-interface'>4.2. User Interface</a>
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
-* on idle state is displayed only the column label fully or partially (depending on the column width), without a sorting arrow
+* on idle state is displayed only the column label fully or partially (depending on the column and label width), without a sorting arrow
 * on hover state is displayed the column label partially plus a sorting arrow
+
+**Styling:**
 Sorting arrow appears on hover on applicable header cells at gray.600
 Change font color of a header cell on hover to gray.900
 Sorting arrow and column label color on active state are gray.900
