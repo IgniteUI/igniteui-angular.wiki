@@ -4,17 +4,6 @@
 1. [Revision history](#revision-history)
 2. [Overview](#overview)
 3. [User Stories](#user-stories)
-https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif
-
-As a developer, I want to:
-* be able to display a clear sorting indication (down arrow on hover over the column name label) for columns on which sorting can be applied
-* be able to apply changes on the column name label style when the column is being sorted 
-
-As an end user, I want to:
-* know on which columns I can apply sorting 
-* know which columns are currently sorted/unsorted
-
-
 4. [Functionality](#functionality)
 
     [4.1. End User Experience](#end-user-experience)
@@ -40,6 +29,14 @@ As an end user, I want to:
 ## <a name='overview'>2. Overview</a>
 
 ## <a name='user-stories'>3. User Stories</a>
+![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
+As a developer, I want to:
+* be able to display a clear sorting indication (down arrow on hover over the column name label) for columns on which sorting can be applied
+* be able to apply changes on the column name label style when the column is being sorted 
+
+As an end user, I want to:
+* know on which columns I can apply sorting 
+* know which columns are currently sorted/unsorted
 
 ## <a name='functionality'>4. Functionality</a>
 
