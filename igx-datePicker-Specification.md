@@ -74,7 +74,7 @@ The date picker widgets supports the following use scenarios:
 - Allow Hide/Show input label.
 - Allow customization of input label.
 
-![](https://image.ibb.co/fxbYXA/Date.png)
+![](https://i.ibb.co/9pC1nyN/Date-1.png)
 ![](https://image.ibb.co/geC2aV/Horizontal.png)
 ![](https://image.ibb.co/dpfYhA/Vertical.png)
 
@@ -89,7 +89,7 @@ The date picker widgets supports the following use scenarios:
 - **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
 - **Story 9**: I want to be able to navigate the calendar with the keyboard
 
-![](https://image.ibb.co/dsbYXA/Date-Keyboard.png)
+![](https://i.ibb.co/q1mLD7g/Date-3.png)
 
 - **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
 
