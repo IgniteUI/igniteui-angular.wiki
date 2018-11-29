@@ -56,7 +56,7 @@ If the width of the column is not enough to display the full column label and th
 *Sorting arrow appears on hover on applicable header cells (but still not sorted) at gray.600
 *Sorting arrow and column label color on active state (sorting is being applied) at gray.900
 
-<a href="https://ibb.co/GTzjLm3"><img src="https://i.ibb.co/GTzjLm3/Screen-Shot-2018-11-29-at-11-46-51-AM.png" alt="Screen-Shot-2018-11-29-at-11-46-51-AM" border="0"></a>
+<a href="https://ibb.co/GTzjLm3"><img src="https://i.ibb.co/bJcnZtR/Screen-Shot-2018-11-29-at-11-46-51-AM.png" alt="Screen-Shot-2018-11-29-at-11-46-51-AM" border="0"></a>
 
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
