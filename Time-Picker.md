@@ -101,11 +101,13 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
     Note: The values in the input should change accordingly.
 * While dropdown is open click on input to check if dropdown closes.
+* Horizontal state should be available for DropDown mode.
 
 ##### API
 * Set a specific time using Date object.
 * Apply different valid formats: 
-     - (HH:MM)
+     - HH:mm should set a 24h format - AMPM column should not be visible
+     - H:m 24h format without "0" in 0-9 hours/minutes.
 * Changing the time after midnight should not change the date.
 
 **Manual**
