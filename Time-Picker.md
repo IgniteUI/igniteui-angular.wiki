@@ -87,8 +87,10 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Increment and decrease hours/minutes/AMPM, where the caret is present, using:
     - arrows
     - mouse wheel
+Note: The input values should change accordingly.
 * Test click on the clock icon to open the dropdown.
 * Clear button should reset the value.
+* When losing focus the input's placeholder should change to the format (e.g."hh:mm:tt")
 
 
 
