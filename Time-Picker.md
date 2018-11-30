@@ -91,7 +91,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Clear button should reset the value.
 * When losing focus the input's placeholder should change to the format (e.g."hh:mm:tt")
 * Space Bar or Alt + arrow down should open the dropdown.
-
+* Disabled state should change css and not allow any interaction.
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
@@ -101,7 +101,14 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
     Note: The values in the input should change accordingly.
 * While dropdown is open click on input to check if dropdown closes.
-#### Manual
+
+##### API
+* Set a specific time using Date object.
+* Apply different valid formats: 
+     - (HH:MM)
+* Changing the time after midnight should not change the date.
+
+**Manual**
 ##### Input
 ##### DropDown
 ## Sample Scenarios
