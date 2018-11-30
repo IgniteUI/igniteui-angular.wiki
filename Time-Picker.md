@@ -99,7 +99,7 @@ Test
 * Change the focus column with hover. Increment and decrease hours/minutes/AMPM, using:
     - arrows
     - mouse wheel
-Note: the values in the input should change accordingly.
+Note: The values in the input should change accordingly.
 * While dropdown is open click on input to check if dropdown closes.
 #### Manual
 ##### Input
