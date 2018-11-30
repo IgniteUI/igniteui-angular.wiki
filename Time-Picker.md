@@ -100,6 +100,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
     - mouse wheel
 
     Note: The values in the input should change accordingly.
+* Selecting time from the dropdown and clicking outside of the time picker should close the drop down and accept the selected time.
 * While dropdown is open click on input to check if dropdown closes.
 * Horizontal state should be available for DropDown mode.
 
@@ -111,6 +112,9 @@ The `Time Picker` is the editor for selecting the time portion of a date.
      - "hh:mm tt" should set a AM/PM format - AMPM column should be visible
      - "h:m tt" format without "0" in 0-9 hours/minutes.
 * Changing the time after midnight should not change the date.
+* Should be able to change modes: dialog picker and dropdown input.
+* Setting invalid time should trigger a validation event.
+* Should set a default time.
 
 **Manual**
 ##### Input
