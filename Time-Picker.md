@@ -96,9 +96,10 @@ Note: The input values should change accordingly.
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
-* Increment and decrease hours/minutes/AMPM, where currently the focus is, using:
+* Change the focus column with hover. Increment and decrease hours/minutes/AMPM, using:
     - arrows
     - mouse wheel
+Note: the values in the input should change accordingly.
 * While dropdown is open click on input to check if dropdown closes.
 #### Manual
 ##### Input
