@@ -84,7 +84,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 #### Basic
 ##### Input
 * Type specific time in the input.
-* Increment and decrease hours using:
+* Increment and decrease hours/minutes/AMPM, where the caret is present, using:
     - arrows
     - mouse wheel
 * Test click on the clock icon to open the dropdown.
@@ -93,6 +93,11 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 
 ##### DropDown
+* Select Hour, Minutes, AMPM using mouse click.
+* Increment and decrease hours/minutes/AMPM, where currently the focus is, using:
+    - arrows
+    - mouse wheel
+* While dropdown is open click on input to check if dropdown closes.
 #### Manual
 ##### Input
 ##### DropDown
