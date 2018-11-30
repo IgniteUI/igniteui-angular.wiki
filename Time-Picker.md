@@ -79,6 +79,14 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Support for dates
 * Support for Meridian labels (GMT, EET etc.) based on locale via a separate control
 
+### Test Scenarios - DropDown Mode
+**Automation**
+#### Basic
+##### Input
+##### DropDown
+#### Manual
+##### Input
+##### DropDown
 ## Sample Scenarios
 
 Google calendar web and mobile apps
