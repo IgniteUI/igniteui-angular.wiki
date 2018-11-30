@@ -83,6 +83,15 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 **Automation**
 #### Basic
 ##### Input
+* Type specific time in the input.
+* Increment and decrease hours using:
+    - arrows
+    - mouse wheel
+* Test click on the clock icon to open the dropdown.
+* Clear button should reset the value.
+
+
+
 ##### DropDown
 #### Manual
 ##### Input
