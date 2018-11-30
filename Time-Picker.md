@@ -92,7 +92,7 @@ Note: The input values should change accordingly.
 * Clear button should reset the value.
 * When losing focus the input's placeholder should change to the format (e.g."hh:mm:tt")
 
-
+Test
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
