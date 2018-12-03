@@ -116,6 +116,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
      - "H:m" 24h format without "0" in 0-9 hours/minutes.
      - "hh:mm tt" should set a AM/PM format - AMPM column should be visible
      - "h:m tt" format without "0" in 0-9 hours/minutes.
+* Should be able to set for itemsDelta any number between 1 - 24 for the hours and any number between 1 - 60 for the minutes.
 * Changing the time after midnight should not change the date.
 * Setting invalid time should trigger a onValidationFailed event.
 
