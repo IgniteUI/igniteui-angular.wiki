@@ -74,8 +74,8 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
-<a href="https://ibb.co/wrvJJ4L"><img src="https://i.ibb.co/k6d33Xy/3.png" alt="3" border="0"></a>
-<a href="https://ibb.co/R77j98s"><img src="https://i.ibb.co/nRRPbpY/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/CtggZwY"><img src="https://i.ibb.co/GJyyLd8/3.png" alt="3" border="0"></a>
+<a href="https://ibb.co/xX5h4HN"><img src="https://i.ibb.co/yds03Sr/4.png" alt="4" border="0"></a>
 
 _Details:_
 _A 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the grid containing the active cell._
@@ -83,7 +83,7 @@ _A 4px wide secondary color line on the left side of the whole grid that nests t
 _Focusing on a cell (active cell) is what triggers the 4px wide secondary color line, not a single selection of a cell._
 _If I, as an end user, have no cell focused, then 4px wide secondary color line does not appear on the left. Focusing on a cell is a separate interaction and is independent from expand/collapse interaction and does not trigger expand/collapse._
 
-<a href="https://ibb.co/xgsmx4f"><img src="https://i.ibb.co/xgsmx4f/4-1.png" alt="4-1" border="0"></a>
+<a href="https://ibb.co/QPgjvh0"><img src="https://i.ibb.co/qNSFYh6/4-1.png" alt="4-1" border="0"></a>
 
 
 ### Acceptance criteria 
