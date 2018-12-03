@@ -86,6 +86,21 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 <a href="https://ibb.co/QPgjvh0"><img src="https://i.ibb.co/qNSFYh6/4-1.png" alt="4-1" border="0"></a>
 
 
+**5. Display density**
+Display density overview for compact, cozy and comfort:
+<a href="https://ibb.co/jzHfykF"><img src="https://i.ibb.co/3vkdpmH/comnparison.png" alt="comnparison" border="0"></a>
+
+**Compact:**
+<a href="https://ibb.co/QcQvXYc"><img src="https://i.ibb.co/PYjGt1Y/4-explanation-comfort.png" alt="4-explanation-comfort" border="0"></a>
+
+**Cozy:**
+<a href="https://ibb.co/pLL4th7"><img src="https://i.ibb.co/YLLfz0C/4-explanation-cozy.png" alt="4-explanation-cozy" border="0"></a>
+
+**Compact:**
+<a href="https://ibb.co/j4DVrF7"><img src="https://i.ibb.co/9YWwrjR/4-explanation-compact.png" alt="4-explanation-compact" border="0"></a>
+
+
+
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
