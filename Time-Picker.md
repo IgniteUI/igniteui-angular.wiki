@@ -102,8 +102,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
     Note: The values in the input should change accordingly.
 * Selecting time from the dropdown and clicking outside of the time picker should close the drop down and accept the selected time.
-* Setting isSpinLoop to false should stop looping over "00:00" for the hours and "00" - "60" for the minutes.
-* Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set they are set. 
+* Setting isSpinLoop to false should stop looping the drop down over "00:00" for the hours and "00" - "60" for the minutes.
+* Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set. 
 * While dropdown is open click on input to check if dropdown closes.
 * Horizontal state should be available for DropDown mode.
 
