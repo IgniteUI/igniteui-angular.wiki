@@ -116,12 +116,12 @@ All user stories must be satisfied.
     - First day of the week configuration support 
 - Custom date display format 
     - List of date pattern is used: 
-    - **y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
-    - **yy**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
-    - **yyyy**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
-    - **my**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
-    - **mm**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
-    - **mmm**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
+    - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
+    - **YY**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
+    - **YYYY**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
+    - **M**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
+    - **MM**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
+    - **MMM**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
 
     - |Short month name|Full month name|
       |:---|:---|
@@ -138,10 +138,10 @@ All user stories must be satisfied.
       |Nov |November |
       |Dec |December |
     
-    - **mmmm**: month field as long month name Sample display value: **August** for 2017-08-21 
-    - **d**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
-    - **dd**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
-    - **ddd**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
+    - **MMMM**: month field as long month name Sample display value: **August** for 2017-08-21 
+    - **D**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
+    - **DD**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
+    - **DDD**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
 
     - |Short weekday name |Full weekday name|
       |:---|:---|
@@ -153,7 +153,7 @@ All user stories must be satisfied.
       |Sat |Saturday |
       |Sun |Sunday |
 
-     -  **dddd**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
+     -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
 
 -  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
 
