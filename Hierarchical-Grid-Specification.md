@@ -74,9 +74,8 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
-<a href="https://ibb.co/DD3Jhv8"><img src="https://i.ibb.co/qMbSKcW/3.png" alt="3" border="0"></a>
-
-<a href="https://ibb.co/PD4GJj2"><img src="https://i.ibb.co/PD4GJj2/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/wrvJJ4L"><img src="https://i.ibb.co/k6d33Xy/3.png" alt="3" border="0"></a>
+<a href="https://ibb.co/R77j98s"><img src="https://i.ibb.co/nRRPbpY/4.png" alt="4" border="0"></a>
 
 _Details:_
 _A 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the grid containing the active cell._
