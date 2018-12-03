@@ -88,16 +88,17 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 
 **5. Display density**
 Display density overview for compact, cozy and comfort:
-<a href="https://ibb.co/jzHfykF"><img src="https://i.ibb.co/3vkdpmH/comnparison.png" alt="comnparison" border="0"></a>
 
-**Compact:**
-<a href="https://ibb.co/QcQvXYc"><img src="https://i.ibb.co/PYjGt1Y/4-explanation-comfort.png" alt="4-explanation-comfort" border="0"></a>
+**Comfort:**
+<a href="https://ibb.co/Mht1RnK"><img src="https://i.ibb.co/GJ8MV7G/4-explanation-comfort.png" alt="4-explanation-comfort" border="0"></a>
+
 
 **Cozy:**
-<a href="https://ibb.co/pLL4th7"><img src="https://i.ibb.co/YLLfz0C/4-explanation-cozy.png" alt="4-explanation-cozy" border="0"></a>
+<a href="https://ibb.co/CnSZJhC"><img src="https://i.ibb.co/BgYx4qW/4-explanation-cozy.png" alt="4-explanation-cozy" border="0"></a>
+
 
 **Compact:**
-<a href="https://ibb.co/j4DVrF7"><img src="https://i.ibb.co/9YWwrjR/4-explanation-compact.png" alt="4-explanation-compact" border="0"></a>
+<a href="https://ibb.co/gD2HL8f"><img src="https://i.ibb.co/sFfkd4N/4-explanation-compact.png" alt="4-explanation-compact" border="0"></a>
 
 
 
