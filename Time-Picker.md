@@ -93,6 +93,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * When losing focus the input's placeholder should change to the format "hh:mm tt".
 * Space Bar or Alt + arrow down should open the dropdown.
 * Disabled state should change css and not allow any interaction.
+* Setting invalid time should trigger a onValidationFailed event.
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
@@ -106,6 +107,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * While dropdown is open click on input to check if dropdown closes.
 * Should be able to change the dropdown mode at runtime.
 * Horizontal state should be available for DropDown mode.
+* Selecting invalid time and clicking outside of the dropdown should trigger a onValidationFailed event.
 
 ##### API
 * Set a specific time using Date object.
@@ -115,7 +117,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
      - "hh:mm tt" should set a AM/PM format - AMPM column should be visible
      - "h:m tt" format without "0" in 0-9 hours/minutes.
 * Changing the time after midnight should not change the date.
-* Setting invalid time should trigger a validation event.
+* Setting invalid time should trigger a onValidationFailed event.
 
 **Manual**
 * Should allow using TimePicker on touch only environment.
