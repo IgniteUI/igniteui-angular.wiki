@@ -84,10 +84,11 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 #### Basic
 ##### Input
 * Type specific time in the input.
-* Increment and decrease hours/minutes/AMPM, where the caret is present, using:
+* Increase and decrease hours/minutes/AMPM, where the caret is present, using:
     - arrows
     - mouse wheel
 * Test click on the clock icon to open the dropdown.
+* Setting isSpinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set or break at "00:00" if they are not set.
 * Clear button should reset the value.
 * When losing focus the input's placeholder should change to the format (e.g."hh:mm:tt")
 * Space Bar or Alt + arrow down should open the dropdown.
@@ -95,7 +96,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
-* Change the focus column with hover. Increment and decrease hours/minutes/AMPM, using:
+* Change the focus column with hover. Increase and decrease hours/minutes/AMPM, using:
     - arrows
     - mouse wheel
 
@@ -117,8 +118,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Should set a default time.
 
 **Manual**
-##### Input
-##### DropDown
+* Should allow using TimePicker on touch only environment.
+* Should allow opening, closing, editing via keyboard navigation.
 ## Sample Scenarios
 
 Google calendar web and mobile apps
