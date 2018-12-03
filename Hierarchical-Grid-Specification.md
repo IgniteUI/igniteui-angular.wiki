@@ -46,7 +46,7 @@
 
 ## **As an end user**
 
-**1. I want to have option to expand/collapse every row that nests another grid.**
+### **1. I want to have option to expand/collapse every row that nests another grid.**
 
 
 
