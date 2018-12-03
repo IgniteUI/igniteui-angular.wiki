@@ -90,7 +90,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Click on the clock icon should open the dropdown.
 * Setting isSpinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
 * Clear button should reset the value.
-* When losing focus the input's placeholder should change to the format (e.g."hh:mm tt")
+* When losing focus the input's placeholder should change to the format "hh:mm tt".
 * Space Bar or Alt + arrow down should open the dropdown.
 * Disabled state should change css and not allow any interaction.
 
