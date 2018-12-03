@@ -35,13 +35,13 @@
 
 ## **As a developer...**
 
-1. I should be able to apply all grid options on every grid of every level:
+### 1. I should be able to apply all grid options on every grid of every level:
 * filtering
 * group by
 * column pinning 
 * etc.
 
-2. I should be able to configure grids initial expand/collapse state.
+### 2. I should be able to configure grids initial expand/collapse state.
 
 
 ## **As an end user**
@@ -50,7 +50,7 @@
 
 
 
-**2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
+### **2. I want to be able to expand/collapse all rows that belongs to a grid with one interaction (collapse all/expand all action icon in the top left corner of a grid).** 
 
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
@@ -61,7 +61,7 @@ _Cell selection/focusing a cell does not trigger expand/collapse for that row._
 
 
 
-**3. I want to be able to select and focus on a cell from a second or other level grid**
+### **3. I want to be able to select and focus on a cell from a second or other level grid**
 
 <a href="https://ibb.co/S7gGkPj"><img src="https://i.ibb.co/S7gGkPj/2.png" alt="2" border="0"></a>
 
@@ -72,7 +72,7 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 
 
-**4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
+### **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
 <a href="https://ibb.co/CtggZwY"><img src="https://i.ibb.co/GJyyLd8/3.png" alt="3" border="0"></a>
 <a href="https://ibb.co/tqxpHsF"><img src="https://i.ibb.co/pfRj1z5/4.png" alt="4" border="0"></a>
@@ -86,18 +86,13 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 <a href="https://ibb.co/QPgjvh0"><img src="https://i.ibb.co/qNSFYh6/4-1.png" alt="4-1" border="0"></a>
 
 
-**5. Display density**
+### **5. Display density**
 Display density overview for compact, cozy and comfort:
 
-**Comfort:**
 <a href="https://ibb.co/Mht1RnK"><img src="https://i.ibb.co/GJ8MV7G/4-explanation-comfort.png" alt="4-explanation-comfort" border="0"></a>
 
-
-**Cozy:**
 <a href="https://ibb.co/CnSZJhC"><img src="https://i.ibb.co/BgYx4qW/4-explanation-cozy.png" alt="4-explanation-cozy" border="0"></a>
 
-
-**Compact:**
 <a href="https://ibb.co/gD2HL8f"><img src="https://i.ibb.co/sFfkd4N/4-explanation-compact.png" alt="4-explanation-compact" border="0"></a>
 
 
