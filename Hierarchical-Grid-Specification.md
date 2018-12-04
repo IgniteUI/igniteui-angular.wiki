@@ -55,7 +55,12 @@
 <a href="https://ibb.co/m0ssgwb"><img src="https://i.ibb.co/m0ssgwb/1.png" alt="1" border="0"></a>
 
 _Details:_
-_All grids are collapsed initially, even if there is active cell from the top level grid._
+_If a grid initially has at least one row expanded, then the grid has action icon Collapse all_
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/hV5fB6R/Screen-Shot-2018-12-04-at-12-27-45-PM.png" alt="Screen-Shot-2018-12-04-at-12-27-45-PM" border="0"></a>
+
+_If a grid initially has no expanded rows, then the grid has action icon Expand all._
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/w4G3LY1/Screen-Shot-2018-12-04-at-12-26-59-PM.png" alt="Screen-Shot-2018-12-04-at-12-26-59-PM" border="0"></a>
+
 _Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids._
 _Cell selection/focusing a cell does not trigger expand/collapse for that row._
 
