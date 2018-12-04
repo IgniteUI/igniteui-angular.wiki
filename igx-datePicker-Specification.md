@@ -168,6 +168,8 @@ If the date picker is editable, when the user clicks on the input - he will be a
 * `Alt + Down Arrow` - Open the drop-down calendar and focus the calendar
 * `Alt + Up Arrow` - Close the drop-down and focus the input field
 * `Esc` - Close the drop-down and focus the input field
+* `Down Arrow` - In edit mode pressing down arrow should decrement the current part of the edited date but only if that part is numeric
+* `Up Arrow` - In edit mode pressing up arrow should increment the current part of the edited date but only if that part is numeric
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
