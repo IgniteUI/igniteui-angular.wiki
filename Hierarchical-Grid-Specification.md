@@ -54,9 +54,11 @@
 
 _Details:_
 _If a grid initially has at least one row expanded, then the grid has action icon Collapse all_
+
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7G4rS1Z/Screen-Shot-2018-12-04-at-12-29-53-PM.png" alt="Screen-Shot-2018-12-04-at-12-29-53-PM" border="0"></a>
 
 _If a grid initially has no expanded rows, then the grid has action icon Expand all._
+
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/jfjvcsL/Screen-Shot-2018-12-04-at-12-29-45-PM.png" alt="Screen-Shot-2018-12-04-at-12-29-45-PM" border="0"></a>
 
 _Expand/collapse all affects only the rows belonging to the grid for which that action has been performed and does not perform expand/collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it does not include any nested child grids._
