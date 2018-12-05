@@ -1,3 +1,8 @@
+| Version   | User                | Date         | Notes         |
+| --------: | ------------------- | ------------ | ------------- |
+| 0.1       | S. Bozalieva        | 2018         | Initial draft |
+| 0.2       | Stefan Ivanov       | 5.12.18      | Adding stories for indeterminate state |
+
 The Linear Progress Bar provides the ability to display a single-line bar with its state changes. The value property determines the load state. The size of the filed-in part is calculated as percentage based on the current value vs the max value. The default max value is 100. The progress bar does not interact with the end-user and is read-only, i.e. the user could not change its state. 
 
 ## Objectives
@@ -8,13 +13,13 @@ The progress bar aims at expanding the Ignite UI JS Blocks control set. It is pr
 
 ### Developer
 
-**NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines **indeterminate state** and the value it accepts is static and is used to calculate the progress size in percentage from the total progress width.
+* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines **indeterminate state** and the value it accepts is static and is used to calculate the progress size in percentage from the total progress width.
 
-As a developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
+* As a developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
 
-As a developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application.
+* As a developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application.
 
-As a developer I would like to hide, show, change the position and override the text which linear progress bar shows.
+* As a developer I would like to hide, show, change the position and override the text which linear progress bar shows.
 
 ```html
 <igx-linear-bar [striped]="false" [value]="currentValue" [max]="200">
@@ -29,11 +34,11 @@ As a developer I would like to hide, show, change the position and override the 
 
 ### End user
 
-**NEW** As an end user, I want to be given an indication for any process that is taking place behind the scenes and prevents me from making further actions until complete e.g. a remote data that is being loaded to populate the UI.
+* **NEW** As an end user, I want to be given an indication for any process that is taking place behind the scenes and prevents me from making further actions until complete e.g. a remote data that is being loaded to populate the UI.
 
-As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage or any other indication, so that I can know how much of the task/action was done. 
+* As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage or any other indication, so that I can know how much of the task/action was done. 
 
-As an end user, I want to have linear progress bars with different styles, so that it matches the overall look and feel of the application 
+* As an end user, I want to have linear progress bars with different styles, so that it matches the overall look and feel of the application 
 
 ## Acceptance criteria 
 
