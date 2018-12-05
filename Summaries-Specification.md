@@ -93,16 +93,6 @@ As an user, I want to:
 * Row Editing – While editing, summaries are not updated; Summaries should be updated on Done button click. 
 * One event before ‘operate’ and one after ‘operate’.
 
-**flat grid**
-![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
-**grouped flat grid**
-![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
-
-
-**tree grid**
-![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
-
-
 3.1. End User Experience 
 
 3.2. Developer Experience 
@@ -113,7 +103,18 @@ As an user, I want to:
 
 3.4. User Interface
 
-> **Include a diagram linking the elements with the visual representation of the feature**
+The background colors for per-level summary and global/root summary are different in order to allow the user distinguish between the two, moreover the former scrolls along with the grid cells, while the later is fixed at the bottom of the grid.
+* per-level summary background color grays 100
+* global/root summary background color grays 300
+
+**flat grid**
+![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
+**grouped flat grid**
+![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
+
+
+**tree grid**
+![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 
 3.5. Keyboard Navigation
 - Summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
