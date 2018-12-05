@@ -42,7 +42,7 @@
 **tree grid**
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 **grouped flat grid**
-![](https://i.ibb.co/0hfJWRC/Grid-with-Group-By-and-Summaries.png)
+![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 
 ...
 
@@ -60,7 +60,7 @@ As an user, I want to:
 * that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 * that a summary row is distinguishable from the following group by row
-![](https://i.ibb.co/0hfJWRC/Grid-with-Group-By-and-Summaries.png)
+![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 
 ...
 
@@ -96,7 +96,7 @@ As an user, I want to:
 **flat grid**
 ![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
 **grouped flat grid**
-![](https://i.ibb.co/0hfJWRC/Grid-with-Group-By-and-Summaries.png)
+![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 
 
 **tree grid**
