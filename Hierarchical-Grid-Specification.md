@@ -94,13 +94,13 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 ### **5. Display density**
 Display density overview for compact, cozy and comfort:
 
-<a href="https://ibb.co/Mht1RnK"><img src="https://i.ibb.co/GJ8MV7G/4-explanation-comfort.png" alt="4-explanation-comfort" border="0"></a>
+<a href="https://ibb.co/vzr7fJN"><img src="https://i.ibb.co/vzr7fJN/explanation-cozy.png" alt="explanation-cozy" border="0"></a> 
 
-<a href="https://ibb.co/CnSZJhC"><img src="https://i.ibb.co/BgYx4qW/4-explanation-cozy.png" alt="4-explanation-cozy" border="0"></a>
+<a href="https://ibb.co/ZxcJtN9"><img src="https://i.ibb.co/ZxcJtN9/explanation-compact.png" alt="explanation-compact" border="0"></a> 
 
-<a href="https://ibb.co/gD2HL8f"><img src="https://i.ibb.co/sFfkd4N/4-explanation-compact.png" alt="4-explanation-compact" border="0"></a>
+<a href="https://ibb.co/QdS6vSq"><img src="https://i.ibb.co/QdS6vSq/explanation-comfort.png" alt="explanation-comfort" border="0"></a>
 
-
+The width of the first left column for the parent and children grids where is placed the Collapse/Expand icon depends on the width of the header cell (where is the Expand/Collapse All icon). Preferably, its width is minimum regarding display density.  
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
