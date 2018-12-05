@@ -100,7 +100,7 @@ Display density overview for compact, cozy and comfort:
 
 <a href="https://ibb.co/QdS6vSq"><img src="https://i.ibb.co/QdS6vSq/explanation-comfort.png" alt="explanation-comfort" border="0"></a>
 
-The width of the first left column for the parent and children grids where is placed the Collapse/Expand icon depends on the width of the header cell (where is the Expand/Collapse All icon). Preferably, its width is minimum regarding display density.  
+The width of the first left column for the parent and children grids where is placed the Collapse/Expand icon depends on the width of the header cell (where is the Expand/Collapse All icon). Preferably, its width is minimum regarding display density. What is important is to be kept aligning the right end of that column with the left indent for each nested grid.
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
