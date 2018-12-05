@@ -68,7 +68,8 @@ _Cell selection/focusing a cell does not trigger expand/collapse for that row._
 
 ### **3. I want to be able to select and focus on a cell from a second or other level grid**
 
-<a href="https://ibb.co/S7gGkPj"><img src="https://i.ibb.co/S7gGkPj/2.png" alt="2" border="0"></a>
+<a href="https://ibb.co/2WHV838"><img src="https://i.ibb.co/yd7vhFh/2.png" alt="2" border="0"></a>
+
 
 _Details:_
 _If, I, as an end user, expand at least one row that nests other grid(s) within, then the "Expand all" icon which was at the idle state, switches to "Collapse all", because we already have one expanded row at least. Then, if I select "Collapse all" action, all rows from that grid get collapsed._
@@ -88,7 +89,7 @@ _A 4px wide secondary color line on the left side of the whole grid that nests t
 _Focusing on a cell (active cell) is what triggers the 4px wide secondary color line, not a single selection of a cell._
 _If I, as an end user, have no cell focused, then 4px wide secondary color line does not appear on the left. Focusing on a cell is a separate interaction and is independent from expand/collapse interaction and does not trigger expand/collapse._
 
-<a href="https://ibb.co/QPgjvh0"><img src="https://i.ibb.co/qNSFYh6/4-1.png" alt="4-1" border="0"></a>
+<a href="https://ibb.co/12PSB1v"><img src="https://i.ibb.co/6sTdGzn/4-1.png" alt="4-1" border="0"></a>
 
 
 ### **5. Display density**
