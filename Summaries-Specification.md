@@ -104,8 +104,8 @@ As an user, I want to:
 3.4. User Interface
 
 The background colors for per-level summary and global/root summary are different in order to allow the user distinguish between the two, moreover the former scrolls along with the grid cells, while the later is fixed at the bottom of the grid.
-* per-level summary background color grays 100
-* global/root summary background color grays 300
+* per-level summary background color **grays 100**
+* global/root summary background color **grays 300**
 
 **flat grid**
 ![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
