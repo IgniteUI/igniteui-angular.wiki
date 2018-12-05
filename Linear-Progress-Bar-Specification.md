@@ -8,9 +8,11 @@ The progress bar aims at expanding the Ignite UI JS Blocks control set. It is pr
 
 ### Developer
 
-As a citizen developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
+**NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines **indeterminate state** and the value it accepts is static and is used to calculate the progress size in percentage from the total progress width.
 
-As a citizen developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application.
+As a developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
+
+As a developer I want to be able to implement different linear progress bar visual styles so that I can integrate it better with the overall look and feel of the application.
 
 As a developer I would like to hide, show, change the position and override the text which linear progress bar shows.
 
@@ -27,7 +29,10 @@ As a developer I would like to hide, show, change the position and override the 
 
 ### End user
 
+**NEW** As an end user, I want to be given an indication for any process that is taking place behind the scenes and prevents me from making further actions until complete e.g. a remote data that is being loaded to populate the UI.
+
 As an end user, I want to be given a visual representation of how much a task or an action has been completed as percentage or any other indication, so that I can know how much of the task/action was done. 
+
 As an end user, I want to have linear progress bars with different styles, so that it matches the overall look and feel of the application 
 
 ## Acceptance criteria 
@@ -41,10 +46,11 @@ As an end user, I want to have linear progress bars with different styles, so th
 7. The default text value should be modifiable.
 8. The text of the progress bar should be able to be hidden.
 9. The text of the linear bar must have the ability to change its alignment(start, center, end) and position(top, bottom).
+10. **NEW** The progress bar should provide an indeterminate mode to indicate an operation that is not clear how long will be needed until completion.
 
 ## Functionality
 ### End User Experience 
-The linear progress indicator should always fill from 0% to 100% and never decrease in value.
+The linear progress indicator should fill from 0% to 100% and never decrease in value or loop for an unknown period of time to show an ongoing operation that is unclear how long will take.
 ### Developer Experience
 1. max: Maximum value that can be passed. 
 2. value: Precise value between 0 and Max (maximum value that can be passed to progress bar.) 
