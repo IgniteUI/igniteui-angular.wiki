@@ -1,15 +1,25 @@
-The Circular Progress Bar component provides the ability to display a determinate progress bar and its state changes. The value property determines the load state. The size of the filed-in part is calculated as percentage based on the current value vs the max value property. The default max value is 100. The circular progress bar shows percentage value, does not interact with the end-user and is read-only, i.e. the user could not change its state or value. 
+| Version   | User                | Date         | Notes         |
+| --------: | ------------------- | ------------ | ------------- |
+| 0.1       | S. Bozalieva        | 2018         | Initial draft |
+| 0.2       | Stefan Ivanov       | 5.12.18      | Adding stories for indeterminate state |
+
+The Circular Progress Bar component provides the ability to display a round progress bar and its state changes. The value property determines the load state. The size of the filled-in part is calculated as percentage based on the current value vs the max value property. The default max value is 100. The circular progress bar shows percentage value, does not interact with the end-user and is read-only, i.e. the user could not change its state or value. 
 
 
 ## Objectives
-The circular progress bar component is a new Ignite UI JS Blocks component. It is providing minimal API for the most common use cases, leaving maximum flexibility in developer hands. It follows the mobile-first approach and should be suitable for hybrid applications. 
+The circular progress bar component is a new Ignite UI for Angular component. It is providing minimal API for the most common use cases, leaving maximum flexibility in developer hands. It follows the mobile-first approach and should be suitable for hybrid applications. 
 
 ## User Stories 
 
 ### Developer
-As a citizen developer I want to be able to display certain progress for a concrete action so that the end-users know how much of a task has been completed. 
-As a citizen developer I want to be able to implement determinate circular progress bar visual styles so that I can integrate it better with the overall look and feel of the application. 
-As a citizen developer I want to be able to implement a circular progress bar with starting position at 12 o’clock that increases in clockwise direction.
+
+* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines indeterminate state and the value it accepts is static and is used to calculate the progress size in percentage from the max value provided.
+
+* As a developer I want to be able to display certain progress for a concrete action so that the end-users know how much of a task has been completed. 
+
+* As a developer I want to be able to implement determinate circular progress bar visual styles so that I can integrate it better with the overall look and feel of the application. 
+
+* As a developer I want to be able to implement a circular progress bar with starting position at 12 o’clock that increases in clockwise direction.
 
 ```html
 <igx-circular-bar (onProgressChanged)="f($event)" [value]="currentValue">
@@ -17,8 +27,12 @@ As a citizen developer I want to be able to implement a circular progress bar wi
 ```
 
 ### End user
-As an end user, I want to be given a visual representation of how much a task or an action has been completed, so that I can be better informed about its state. 
-As an end user, I want to have circular progress bars, so that it matches the overall look and feel of the application. 
+
+* **NEW** As an end user, I want to be given an indication for any process that is taking place behind the scenes and prevents me from making further actions until complete e.g. a remote data that is being loaded to populate the UI.
+
+* As an end user, I want to be given a visual representation of how much a task or an action has been completed, so that I can be better informed about its state. 
+
+* As an end user, I want to have circular progress bars, so that it matches the overall look and feel of the application. 
 
 ## Acceptance criteria 
 1. Have determinate circular progress bar that shows only increasing action.
@@ -26,6 +40,7 @@ As an end user, I want to have circular progress bars, so that it matches the ov
 3. The progress should support transition animation and must dynamically display the progress percentage. 
 4. Value and Max must be configurable through the API.
 5. Text which shows the progress of the bar should be able to change its state to hidden.
+6. **NEW** The circular progress bar should provide an indeterminate mode to indicate an operation that is not clear how long will be needed until completion.
 
 ## Functionality
 ### End User Experience 
