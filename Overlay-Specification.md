@@ -93,6 +93,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |verticalStartPoint  | Target's starting point                             | VerticalAlignment                   |
    |openAnimation       | Animation applied while overlay opens               | AnimationReferenceMetadata          |
    |closeAnimation      | Animation applied while overlay closes              | AnimationReferenceMetadata          |
+   |minSize             | The size up to which element could be reduced       | Size                                |
 
 ### Methods
 
@@ -144,6 +145,8 @@ Developers are able to show a Component or ElementRef at desired position.
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
 If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will be not able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block, as described [here](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed).
+
+If you need to set scroll position of shown component you can achieve this in onOpening event. However, if you use ElasticPositionStrategy shown component could be resized and as a result scroll position will be incorrect.
 
 ## <a name='tests'>5. Test Scenarios
 
