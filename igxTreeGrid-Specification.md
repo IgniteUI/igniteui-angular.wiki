@@ -175,11 +175,11 @@ The list below provides details about what changes have been made to the TreeGri
 * Should be able to autosize the tree-column through API
 * Should be able to autosize the tree-column through UI
 * Should change cell content alignment of tree-column with number dataType when it is no longer tree-column
-* *Should transform a non-tree column into a tree column when hiding the original tree-column when it is part of a group*
-* *Should transform a hidden column to a tree column when it becomes visible and it is the first column and both the original and new tree column are part of the same group*
-* *Should transform a hidden column to a tree column when it becomes visible and it is the first column and both the original and new tree column are **not** part of the same group*
-* *Should transform a non-tree column into a tree column when moving it first and both are part of the same group*
-* *Should transform a non-tree column of a column group to a tree column when its group is moved first*
+* Should transform a non-tree column into a tree column when hiding the original tree-column when it is part of a group
+* Should transform a hidden column to a tree column when it becomes visible and it is the first column and both the original and new tree column are part of the same group
+* Should transform a hidden column to a tree column when it becomes visible and it is the first column and both the original and new tree column are **not** part of the same group
+* Should transform a non-tree column into a tree column when moving it first and both are part of the same group
+* Should transform a non-tree column of a column group to a tree column when its group is moved first
 * Should correctly filter a string column using the `contains` filtering conditions
 * Should correctly filter a string column using the `endswith` filtering conditions
 * Should correctly filter a number column using the `greaterThan` filtering conditions
