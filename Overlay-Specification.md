@@ -25,6 +25,7 @@
 | 0.9     | Milko Venkov       | Jul 05, 2018 | Update the specification                  |
 | 0.10    | Milko Venkov       | Aug 24, 2018 | Update the limitations                    |
 | 0.11    | Milko Venkov       | Sep 13, 2018 | onAnimation event added                   |
+| 0.12    | Milko Venkov       | Dec 06, 2018 | Elastic positioning startegy              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -109,7 +110,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |position         | Positions provided element                                                      |element, size?, document?, initialCall?     |
+   |position         | Positions provided element                                                      |element, size?, document?, initialCall?, minSize?     |
 
 
  `IScrollStrategy`
@@ -188,6 +189,20 @@ Test with several different fixed window sizes.
 * When adding more than one component to show in igx-overlay:
     - When the options used fit the component in the window - adding a new instance of the component with the same options will render it on top of the previous one.
     - When the options used will not fit the component in the window and AutoPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when AutoPosition is used to fit the component) 
+* When adding a component like Menu that has a sub-menu near the visible window, upon opening the submenu, no scrollbar will appear but the submenus are rearranged in order to fit in the visible window. 
+* If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
+
+4) **ElasticPositionStrategy** (resize the shown component to fit into the visible window.)
+* igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
+* igx-overlay covers the whole window 100% width and height.
+* The shown component is inside  contend div, which is inside wrapper div.
+* igx-overlay displays each shown component based on the options specified if the component fits into the visible window.
+* The component repositioned and rendered correctly in the window even when the rendering options passed should result in otherwise a partially hidden component.
+* igx-overlay margins should be rendered correctly
+* igx-overlay displays each shown component in the browser’s visible window and tries to fit it in case of ElasticPosition.
+* When adding more than one component to show in igx-overlay:
+    - When the options used fit the component in the window - adding a new instance of the component with the same options will render it on top of the previous one.
+    - When the options used will not fit the component in the window and ElasticPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when ElasticPosition is used to fit the component) 
 * When adding a component like Menu that has a sub-menu near the visible window, upon opening the submenu, no scrollbar will appear but the submenus are rearranged in order to fit in the visible window. 
 * If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
 
