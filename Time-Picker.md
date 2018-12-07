@@ -106,7 +106,6 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set. 
 * While dropdown is open click on input to check if dropdown closes.
 * Should be able to change the dropdown mode at runtime.
-* Horizontal state should be available for DropDown mode.
 * Selecting invalid time and clicking outside of the dropdown should trigger a onValidationFailed event.
 
 ##### API
