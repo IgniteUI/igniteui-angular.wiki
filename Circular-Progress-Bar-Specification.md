@@ -13,7 +13,7 @@ The circular progress bar component is a new Ignite UI for Angular component. It
 
 ### Developer
 
-* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines indeterminate state and the value it accepts is static and is used to calculate the progress size in percentage from the max value provided.
+* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Circular Progress Bar and visually matches the Material Guidelines **indeterminate state**.
 
 * As a developer I want to be able to display certain progress for a concrete action so that the end-users know how much of a task has been completed. 
 
