@@ -13,7 +13,7 @@ The progress bar aims at expanding the Ignite UI for Angular control set. It is 
 
 ### Developer
 
-* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This state matches the Material Guidelines **indeterminate state** and the value it accepts is static and is used to calculate the progress size in percentage from the total progress width.
+* **NEW** As a developer I want to be able to display an infinitely looping loading progress for an action whose completion is unknown. This mode is achievable by a property on the Linear Progress Bar and visually matches the Material Guidelines **indeterminate state**.
 
 * As a developer I want to be able to display linearly certain progress for a concrete action so that the end-users know how much a task has been completed. 
 
