@@ -14,7 +14,8 @@
     6. [API](#api)
 5. [ARIA support](#aria-support)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+7. [Test Scenarios](#test-scenarios)
+8. [References](#references)
 
 ## <a name='revision-history'>1. Revision History</a>
 
@@ -300,5 +301,23 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 |--|--|
 |  |  |
 
-## <a name='references'>7. References</a>
+## <a name='test-scenarios'>7. Test scenarios</a>
+### Basic:
+* 	Should render expansion indicator as the first element of each exandable row
+* 	Should allow expand/collapse rows through the UI
+* 	Should change expand/collapse indicators when state of the row changes
+* 	Should expand/collapse all rows that belongs to a grid with one interaction
+* 	Should allow applying initial expansions state for certain rows through hierarchicalState option
+### Scrolling:
+* 	Should retain expansion state when scrolling
+* 	Should retain child scroll position when expanding and collapsing through rows
+### Row Island:
+* 	Should allow initializing multiple child grids
+### Keyboard navigation:
+* 	Should expand/collapse records using keyboard using key combination alt + right and alt + left
+* 	Should move the focus inside its first child when pressing TAB while the focus is on the last cell of an expanded row
+### MCH:
+*       Should allow initializing hierarchical grid with multi - column headers
+
+## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
