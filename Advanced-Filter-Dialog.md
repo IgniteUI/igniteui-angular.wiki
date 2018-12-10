@@ -71,26 +71,26 @@ The Advanced filtering dialogue opens above the grid and adds an overlay of gray
 When entering the advanced filter dialogue (AFD) by default:
 - the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse; obviously, if the user has not started expression, the option for closing expression would not be available.
 
-<a href="https://ibb.co/eEtfiA"><img src="https://thumb.ibb.co/eEtfiA/4.jpg" alt="4" border="0"></a>
+<a href="https://ibb.co/0cTFMd9"><img src="https://i.ibb.co/nb9nc51/4.png" alt="4" border="0"></a>
 
 - the dropdown for Column selection is focused and first Column is selected; the type of value that belongs to the selected column define the condition types in the next input (e.g. boolean, number etc); at least one column have to be selected; 
 
 The selected column(s) name(s) have to appear in the placeholder after selection.
 
-<a href="https://ibb.co/j3DhVq"><img src="https://thumb.ibb.co/j3DhVq/1.jpg" alt="1" border="0"></a>
+<a href="https://ibb.co/1RMQJFk"><img src="https://i.ibb.co/GC9p3zq/1.png" alt="1" border="0"></a>
 
 
 **2. Select condition**
 After confirming column(s) selection, the user moves by clicking TAB to the next input where first he has to select condition type from the dropdown menu. 
 
-<a href="https://ibb.co/mBio3A"><img src="https://thumb.ibb.co/mBio3A/2.jpg" alt="2" border="0"></a>
+<a href="https://ibb.co/6s4JbJn"><img src="https://i.ibb.co/zfSHbHn/2.png" alt="2" border="0"></a>
 
 
 **3. Type input value**
 After confirming condition selection, the focus moves on the input value. When the user starts typing, after the first character typed, a chip in Selected state appears below in the chip area. This selected chip indicates Condition type, the Typed Value so far and the selected Column(s), on which this condition will apply. When typing, the chip extends/shrinks because of adding/erasing characters. While editing, the filter chip is in Focused and Selected state.
 After the first character typed, X icon appears in the right end of the input which is used to remove the typed value. 
 
-<a href="https://ibb.co/nhd9GV"><img src="https://thumb.ibb.co/nhd9GV/3.jpg" alt="3" border="0"></a>
+<a href="https://ibb.co/qYbk2dz"><img src="https://i.ibb.co/XxmSGb9/3.png" alt="3" border="0"></a>
 
 
 **4. Add second single filter**
