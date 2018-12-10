@@ -71,8 +71,7 @@ The Advanced filtering dialogue opens above the grid and adds an overlay of gray
 When entering the advanced filter dialogue (AFD) by default:
 - the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse; obviously, if the user has not started expression, the option for closing expression would not be available.
 
-<a href="https://ibb.co/n7RqOA"><img src="https://thumb.ibb.co/n7RqOA/4.jpg" alt="4" border="0"></a>
-
+<a href="https://ibb.co/0cTFMd9"><img src="https://i.ibb.co/nb9nc51/4.png" alt="4" border="0"></a>
 
 - the dropdown for Column selection is focused and first Column is selected; the type of value that belongs to the selected column define the condition types in the next input (e.g. boolean, number etc); at least one column have to be selected; 
 
@@ -106,7 +105,7 @@ After finishing and confirmation of the input value, the focus moves again on th
 **5. Selection of Filter type (Single filter or filter expression)**
 By default, single filter is being selected for filter type, but if the user wants to change it, he can navigate using with the keyboard or mouse and change it. There are two filter types - single filter and expression. In the dropdown menu are presented three options - create NEW SINGLE FILTER, START EXPRESSION and END EXPRESSION. If I, as an end user, select to add new expression filter, then I have to select START NEW EXPRESSION which will move one level deeper in the "tree view". There I, as an end user, can add more filter expressions (which would basically create multi-level filter expression) and/or add single filters;
 
-<a href="https://ibb.co/n7RqOA"><img src="https://thumb.ibb.co/n7RqOA/4.jpg" alt="4" border="0"></a>
+<a href="https://ibb.co/0cTFMd9"><img src="https://i.ibb.co/nb9nc51/4.png" alt="4" border="0"></a>
 
 
 **6. Selection of AND/OR condition type**
