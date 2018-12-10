@@ -47,12 +47,12 @@ The user journey starts from Idle state where no filter are applied on the Advan
 
 
 **Before applying advanced filtering**
-<a href="https://ibb.co/TcP5TPZ"><img src="https://i.ibb.co/rk5Jt5g/No-filtering-applied.png" alt="No-filtering-applied" border="0"></a>
+<a href="https://ibb.co/SfFtrJR"><img src="https://i.ibb.co/g4kSV6z/No-filtering-applied.png" alt="No-filtering-applied" border="0"></a><br /><a target='_blank' href='https://movieplotholes.com/prince-of-persia-the-sands-of-time'>summary of prince of persia</a><br />
 The button triggering the advanced is placed in the Toolbar and if there are no filters applied, then button background color is Gray.200.
 
 
 **After applying advanced filtering**
-<a href="https://ibb.co/JQWt2wy"><img src="https://i.ibb.co/BNH3j5r/Filtering-applied.png" alt="Filtering-applied" border="0"></a>
+<a href="https://ibb.co/80Zpnrj"><img src="https://i.ibb.co/qdQfLNR/Filtering-applied.png" alt="Filtering-applied" border="0"></a>
 After applying advanced filtering and then closing the filtering dialogue, the toolbar button background changes to Secondary.500. In that way it would get users' attention indicating that changes had been performed.
 
 
