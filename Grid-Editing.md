@@ -238,13 +238,13 @@ Enabled if the column is set to be `editable`.
 
   * Without commiting the changes
     * On key press `Enter`
-	* When you perform paging, sorting, filtering, searching and hiding operations;
+	* When you perform sorting, filtering, searching and hiding operations;
   * With changes commit
     * On key press `Enter`
     * On key press `F2`
     * On key press `Tab`
     * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
-    * Operations like, resize, pin, move, sort column or change page, will exit edit mode and changes will be submitted.
+    * Operations like paging, resize, pin, move, sort column or change page, will exit edit mode and changes will be submitted.
 	
 ### Scrolling
 The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
