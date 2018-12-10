@@ -45,6 +45,22 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 The user journey starts from Idle state where no filter are applied on the Advanced filter dialog. Note that below is presented only the dialog window.
 
+
+**Before applying advanced filtering**
+<a href="https://ibb.co/TcP5TPZ"><img src="https://i.ibb.co/rk5Jt5g/No-filtering-applied.png" alt="No-filtering-applied" border="0"></a>
+The button triggering the advanced is placed in the Toolbar and if there are no filters applied, then button background color is Gray.200.
+
+
+**After applying advanced filtering**
+<a href="https://ibb.co/JQWt2wy"><img src="https://i.ibb.co/BNH3j5r/Filtering-applied.png" alt="Filtering-applied" border="0"></a>
+After applying advanced filtering and then closing the filtering dialogue, the toolbar button background changes to Secondary.500. In that way it would get users' attention indicating that changes had been performed.
+
+
+**Advanced filtering dialogue**
+<a href="https://ibb.co/1QMmprf"><img src="https://i.ibb.co/9ghrfb9/dialogue.png" alt="dialogue" border="0"></a>
+The Advanced filtering dialogue opens above the grid and adds an overlay of grays.700 above the grid. 
+
+
 **1. Idle state**
 When entering the advanced filter dialogue (AFD) by default:
 - the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse; obviously, if the user has not started expression, the option for closing expression would not be available.
