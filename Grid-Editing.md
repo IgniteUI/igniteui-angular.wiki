@@ -9,6 +9,10 @@
     - [Navigation](#navigation)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
+- [Cell editing](#cell-editing)
+    - [Enter edit mode](#enter-edit-mode)
+    - [Exit edit mode](#exit-edit-mode)
+    - [Scrolling](#scrolling)
 
 
 # Revision history
@@ -23,6 +27,7 @@
 | 0.6       | Milko Venkov        | Oct 10, 2018 | Update Transaction's API                  |
 | 0.7       | Milko Venkov        | Oct 10, 2018 | Add row edit related testing scenarios    |
 | 0.8       | Nikolay Alipiev     | Oct 16, 2018 | Interaction with other features           |
+| 1.0       | Zdravko Kolev       | Dec 10, 2018 | Updating the cell editing section         |
 
 # Overview
 
@@ -217,3 +222,30 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should not commit added row to grid's data in grid with transactions.
   * Should not delete deleted row from grid's data in grid with transactions.
   * Should not update updated cell in grid's data in grid with transactions.
+
+# Cell Editing
+
+Enabled if the column is set to be `editable`.
+ 
+### Enter edit mode
+
+  * On double click
+  * On single click - Single click will enter edit mode only if the previously selected cell was in edit mode and currently selected cell is editable. If the previously selected cell was not in edit mode, single click will select the cell without entering edit mode;
+  * On key press `Enter`
+  * On key press `F2`
+  
+### Exit edit mode
+
+  * Without commiting the changes
+    * On key press `Enter`
+	* When you perform paging, sorting, filtering, searching and hiding operations;
+  * With changes commit
+    * On key press `Enter`
+    * On key press `F2`
+    * On key press `Tab`
+    * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
+    * Operations like, resize, pin, move, sort column or change page, will exit edit mode and changes will be submitted.
+	
+### Scrolling
+The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
+
