@@ -71,7 +71,7 @@ The Advanced filtering dialogue opens above the grid and adds an overlay of gray
 When entering the advanced filter dialogue (AFD) by default:
 - the selected filter type is SINGLE FILTER; if the user wants to change this, he has to edit the Filter type selector by Shift+tab or navigates using mouse; obviously, if the user has not started expression, the option for closing expression would not be available.
 
-<a href="https://ibb.co/0cTFMd9"><img src="https://i.ibb.co/nb9nc51/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/n7RqOA"><img src="https://thumb.ibb.co/n7RqOA/4.jpg" alt="4" border="0"></a>
 
 - the dropdown for Column selection is focused and first Column is selected; the type of value that belongs to the selected column define the condition types in the next input (e.g. boolean, number etc); at least one column have to be selected; 
 
