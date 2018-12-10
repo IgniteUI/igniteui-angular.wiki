@@ -96,9 +96,9 @@ After the first character typed, X icon appears in the right end of the input wh
 **4. Add second single filter**
 After finishing and confirmation of the input value, the focus moves again on the columns selector dropdown. The scenario from now on is the same. The only difference is that the second filter-chip appears together with AND/OR selector which connects both chips. Initially, the selector is set on AND, but if the user wants to change it, he can go manually or by SHIFT+TAB and change it from AND to OR.
 
-<a href="https://ibb.co/ieWJAq"><img src="https://thumb.ibb.co/ieWJAq/5.jpg" alt="5" border="0"></a> - adding second chip
+<a href="https://ibb.co/1JBdBzN"><img src="https://i.ibb.co/k6z9zmT/5.png" alt="5" border="0"></a> - adding second chip
 
-<a href="https://ibb.co/eS5TAq"><img src="https://thumb.ibb.co/eS5TAq/7.jpg" alt="7" border="0"></a> - the second chip appears only after selection of Column(s), Condition and typing at least one symbol.
+<a href="https://ibb.co/6DjDGDc"><img src="https://i.ibb.co/7rsrBrx/7.png" alt="7" border="0"></a> - the second chip appears only after selection of Column(s), Condition and typing at least one symbol.
 
 
 
