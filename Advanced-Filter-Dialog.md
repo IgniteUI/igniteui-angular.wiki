@@ -73,6 +73,7 @@ When entering the advanced filter dialogue (AFD) by default:
 
 <a href="https://ibb.co/n7RqOA"><img src="https://thumb.ibb.co/n7RqOA/4.jpg" alt="4" border="0"></a>
 
+
 - the dropdown for Column selection is focused and first Column is selected; the type of value that belongs to the selected column define the condition types in the next input (e.g. boolean, number etc); at least one column have to be selected; 
 
 The selected column(s) name(s) have to appear in the placeholder after selection.
