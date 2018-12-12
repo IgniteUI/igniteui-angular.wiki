@@ -13,7 +13,7 @@
 
 | Version | User               | Date           | Notes                                     |
 |--------:|--------------------|----------------|-------------------------------------------|
-| 0.1     | Milko Venkov       | Dec 20, 2018   | Initial Draft                             |
+| 0.1     | Milko Venkov       | Dec 12, 2018   | Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
