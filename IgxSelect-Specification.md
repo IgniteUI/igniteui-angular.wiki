@@ -23,11 +23,12 @@ The `igxSelect` provides an input with drop down allowing selection of a single 
 ## <a name='user-stories'>2. User Stories</a>
 
 #### As an end user, I want to:
-* have an input that allows me to select a single item from a dropdown menu
+* have an input that allows me to select a single item from a dropdown list
 * be able to easily and quickly navigate through the list of items
-* be able to select and confirm one option from the dropdown by using my keyboard
-* be able to close the dropdown without selecting anything
-* be able to close the dropdown without selecting anything by using my keyboard
+* be able to select and confirm one option from the dropdown list by using my keyboard
+* be able to close the dropdown list without selecting anything
+* be able to close the dropdown list without selecting anything by using my keyboard
+* see the currently selected item when opening the dropdown list
 
 ### Developer Stories
 
