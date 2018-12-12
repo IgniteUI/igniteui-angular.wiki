@@ -52,6 +52,8 @@ The `igxSelect` provides an input with drop down allowing selection of a single 
     * down arrow + ALT keys are pressed
 	* enter key is pressed when select is active
 	* space key is pressed when select is active
+* When open if there is selected item the text of the selected item should be place exactly above the text of the input
+* When open if there is selected item but there is no enough screen space to place selected item over the input's text dropdown list should be shown above the input
 * When opened the dropdown popup can be closed by pressing
 	* the dropdown button
 	* up arrow + ALT keys
