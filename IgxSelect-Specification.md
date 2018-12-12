@@ -91,4 +91,5 @@ The `igxSelect` provides an input with drop down allowing selection of a single 
 
 ## <a name='references'>7. References</a>
 [IgxSelect Issue](https://github.com/IgniteUI/igniteui-angular/issues/3374)
+
 https://material.angular.io/components/select/overview
