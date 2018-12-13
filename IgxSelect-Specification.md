@@ -100,4 +100,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 ## <a name='references'>7. References</a>
 [IgxSelect Issue](https://github.com/IgniteUI/igniteui-angular/issues/3374)
 
-https://material.angular.io/components/select/overview
+[Angular Material Select Form Control](https://material.angular.io/components/select/overview)
+
+[ARIA 1.1 Combobox with Listbox Popup Examples](https://www.w3.org/TR/wai-aria-practices/examples/combobox/aria1.1pattern/listbox-combo.html)
