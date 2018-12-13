@@ -102,4 +102,4 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 [Angular Material Select Form Control](https://material.angular.io/components/select/overview)
 
-[ARIA 1.1 Combobox with Listbox Popup Examples](https://www.w3.org/TR/wai-aria-practices/examples/combobox/aria1.1pattern/listbox-combo.html)
+[ARIA 1.1 Combobox role](https://www.w3.org/TR/wai-aria/#combobox) and [ARIA 1.1 Combobox with Listbox Popup Examples](https://www.w3.org/TR/wai-aria-practices/examples/combobox/aria1.1pattern/listbox-combo.html)
