@@ -97,13 +97,19 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 ### **5. Display density**
 Display density overview for compact, cozy and comfort:
 
-<a href="https://ibb.co/vzr7fJN"><img src="https://i.ibb.co/vzr7fJN/explanation-cozy.png" alt="explanation-cozy" border="0"></a> 
+<a href="https://ibb.co/JQkZvTJ"><img src="https://i.ibb.co/HdgZty8/explanation-cozy.png" alt="explanation-cozy" border="0"></a>
 
-<a href="https://ibb.co/ZxcJtN9"><img src="https://i.ibb.co/ZxcJtN9/explanation-compact.png" alt="explanation-compact" border="0"></a> 
+<a href="https://ibb.co/BCwm6PD"><img src="https://i.ibb.co/0GQk9XN/explanation-compact.png" alt="explanation-compact" border="0"></a>
 
-<a href="https://ibb.co/QdS6vSq"><img src="https://i.ibb.co/QdS6vSq/explanation-comfort.png" alt="explanation-comfort" border="0"></a>
+<a href="https://ibb.co/S0jJ7rz"><img src="https://i.ibb.co/RPF74yq/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a>
 
-The width of the first left column for the parent and children grids where is placed the Collapse/Expand icon depends on the width of the header cell (where is the Expand/Collapse All icon). Preferably, its width is minimum regarding display density. What is important is to be kept aligning the right end of that column with the left indent for each nested grid.
+
+
+### **6. Loader**
+Loading indicator (progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. In other words - grid(s) start loading only if needed, so after expanding the row that nests these grid(s).
+
+
+
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
