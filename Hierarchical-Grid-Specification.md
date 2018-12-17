@@ -108,7 +108,11 @@ Display density overview for compact, cozy and comfort:
 ### **6. Loader**
 Loading indicator (progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. In other words - grid(s) start loading only if needed, so after expanding the row that nests these grid(s).
 
+### **7. Nothing to display**
 
+<a href="https://ibb.co/7C8YR5j"><img src="https://i.ibb.co/h9h7ZjL/Nothing-to-display.png" alt="Nothing-to-display" border="0"></a>
+
+<a href="https://ibb.co/TvVVvC4"><img src="https://i.ibb.co/h7PP7qB/Nothing-to-display-explanations.png" alt="Nothing-to-display-explanations" border="0"></a>
 
 
 ### Acceptance criteria 
