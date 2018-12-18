@@ -97,11 +97,15 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 ### **5. Display density**
 Display density overview for compact, cozy and comfort:
 
+
 <a href="https://ibb.co/4FPkJx9"><img src="https://i.ibb.co/2FgJ5Bm/explanation-cozy.png" alt="explanation-cozy" border="0"></a>
+
 
 <a href="https://ibb.co/vQwBszw"><img src="https://i.ibb.co/2sn68Kn/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a>
 
+
 <a href="https://ibb.co/x8ZqN41"><img src="https://i.ibb.co/yB2Fr36/explanation-compact.png" alt="explanation-compact" border="0"></a>
+
 
 
 ### **6. Loader**
