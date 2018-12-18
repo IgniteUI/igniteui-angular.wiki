@@ -115,6 +115,7 @@ Loading indicator (progress bar) appears when a child grid(s) requires to displa
 
 <a href="https://ibb.co/7C8YR5j"><img src="https://i.ibb.co/h9h7ZjL/Nothing-to-display.png" alt="Nothing-to-display" border="0"></a>
 
+**Styling:**
 <a href="https://ibb.co/TvVVvC4"><img src="https://i.ibb.co/h7PP7qB/Nothing-to-display-explanations.png" alt="Nothing-to-display-explanations" border="0"></a>
 
 
