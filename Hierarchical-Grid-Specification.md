@@ -104,7 +104,7 @@ Display density overview for compact, cozy and comfort:
 <a href="https://ibb.co/vQwBszw"><img src="https://i.ibb.co/2sn68Kn/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a>
 
 
-<a href="https://ibb.co/2n78yq4"><img src="https://i.ibb.co/ZL6HVdD/explanation-compact.png" alt="explanation-compact" border="0"></a>
+<a href="https://ibb.co/KNRtxXQ"><img src="https://i.ibb.co/n3ZXMbV/explanation-compact.png" alt="explanation-compact" border="0"></a>
 
 
 
