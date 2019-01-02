@@ -236,7 +236,28 @@ Using the information from the parent record identifier (PK or object reference)
 
 #### Feature Integration
 
+The following grid features work on a per grid level, which means that each grid instance manages these features independantly from the rest of the grids.
+
+- Group By
+- Sorting
+- Filtering
+- Paging
+- Grouping
+- Multi-column headers
+- Hiding
+- Pinning
+- Moving
+- Summaries
+
+The following features work on the whole hierarchical grid as follows:
 - Updating
+- Selection 
+
+    Only one cell can be selected for the whole hierarchical grid instance.
+
+- Navigation
+
+    When navigating up/down if next/prev element is child grid navigation will continue in the related child grid, marking the related cell as selected and focused. In case child cell is outside the current visible view port it should be scrolled into view so that selected cell is always visible.
 
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
@@ -249,7 +270,9 @@ Using the information from the parent record identifier (PK or object reference)
 
 ### <a name='navigation'>4.5. Navigation</a>
 
-Each layout participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
+Each layout participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
+
+The same applies to navigating up/down via the arrow keys. Navigation continues inside the deeper levels in the hierarchy.
 
 Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid` also supports the following keyboard interactions for expanding and collapsing records.
 
@@ -335,9 +358,19 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should allow initializing multiple child grids
 ### Keyboard navigation:
 * 	Should expand/collapse records using keyboard using key combination alt + right and alt + left
-* 	Should move the focus inside its first child when pressing TAB while the focus is on the last cell of an expanded row
+* 	Should move the focus inside its first child grid when pressing TAB while the focus is on the last cell of an expanded row.
+* 	Should move the focus inside its first child grid when pressing Arrow Down while the focus is on the parent cell of an expanded row.
+*   Should move the focus inside its last child grid when pressing SHIFT +TAB while the focus is on a cell from the next parent row.
+*   Should move the focus inside its last child grid when pressing Arrow Up while the focus is on a cell from the next parent row.
+* When navigating inside child grid should keep the focused/selected cell in view.
+* Should allow navigation between sibling child grids (when having multiple sibling row islands).
+* Should scroll child grid to top/bottom when navigating down/up from a parent row so that navigation starts from the first/last cell.
+* Should scroll to first/last data row when using CTRL + HOME/ CTRL + END and CTRL + Arrow Down/ CTRL + Arrow Up.
 ### MCH:
-*       Should allow initializing hierarchical grid with multi - column headers
+*  Should allow initializing hierarchical grid with multi - column headers
+
+### Selection:
+* Should allow only one cell to be selected in the whole hierarchical grid.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
