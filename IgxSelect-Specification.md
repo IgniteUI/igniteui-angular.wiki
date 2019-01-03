@@ -64,9 +64,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When dropdown list is closed and input is active
     * pressing up/down arrow keys should select previous/next selectable item
     * pressing home/end keys should select first/last selectable item
-    * typing in the input should select first item matching the typed input
-* While opening the dropdown list, if there is selected item, the text of the selected item should be place exactly above the text of the input
-* While opening the dropdown list, if there is selected item and there is no enough screen space to place selected item over the input's text, dropdown list should be shown above or bellow the input
+* The input text box is populated with the selected item value 
+* While opening the dropdown list, if there is selected item, the text of the selected item should be placed exactly above  the input
+* While opening the dropdown list, if there is selected item and there is not enough screen space to place selected item over the input's text, dropdown list should be displayed above or bellow the input
 * The dropdown list can be closed without selecting anything
 * onOpening/onClosing event is fired on opening/closing the dropdown list
 * onOpened/onClosed event is fired after the dropdown list has been opened/closed
