@@ -64,6 +64,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When dropdown list is closed and input is active
     * pressing up/down arrow keys selects previous/next selectable item
     * pressing home/end keys selects first/last selectable item
+    * typing in the input should select first item matching the typed input
 * An item from the dropdown list can be selected by
     * mouse click
     * ENTER key when item is focused
