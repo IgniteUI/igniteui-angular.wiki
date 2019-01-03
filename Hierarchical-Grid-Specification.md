@@ -357,6 +357,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 ### Row Island:
 * 	Should allow initializing multiple child grids
 ### Keyboard navigation:
+
+#### Automation:
 * 	Should expand/collapse records using keyboard using key combination alt + right and alt + left
 * 	Should move the focus inside its first child grid when pressing TAB while the focus is on the last cell of an expanded row.
 * 	Should move the focus inside its first child grid when pressing Arrow Down while the focus is on the parent cell of an expanded row.
@@ -366,6 +368,10 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should allow navigation between sibling child grids (when having multiple sibling row islands).
 * Should scroll child grid to top/bottom when navigating down/up from a parent row so that navigation starts from the first/last cell.
 * Should scroll to first/last data row when using CTRL + HOME/ CTRL + END and CTRL + Arrow Down/ CTRL + Arrow Up.
+#### Manual:
+* Test if you can navigate using Up/Down arrow keys without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
+* Test if you can navigate using Tab/Shift+Tab without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
+
 ### MCH:
 *  Should allow initializing hierarchical grid with multi - column headers
 
