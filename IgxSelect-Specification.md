@@ -49,22 +49,28 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 ## Automation
 * Input text box is read-only
 * Dropdown list gets displayed when
-    * input is pressed
+    * input filed is pressed
     * dropdown button is pressed
     * down arrow + ALT keys are pressed
-    * enter key is pressed when select is active
-    * space key is pressed when select is active
+    * ENTER key is pressed when select is active
+    * SPACE key is pressed when select is active
 * When opened the dropdown list can be closed by
     * click on an item of the dropdown list
     * pressing up arrow + ALT keys
-    * pressing enter key is pressed
-    * pressing space key is pressed
-    * pressing escape key is pressed
-    * click outside the dropdown list
+    * pressing ENTER key 
+    * pressing SPACE key 
+    * pressing ESC key 
+    * clicking outside the dropdown list
 * When dropdown list is closed and input is active
-    * pressing up/down arrow keys should select previous/next selectable item
-    * pressing home/end keys should select first/last selectable item
-* The input text box is populated with the selected item value 
+    * pressing up/down arrow keys selects previous/next selectable item
+    * pressing home/end keys selects first/last selectable item
+* An item from the dropdown list can be selected by
+    * mouse click
+    * ENTER key when item is focused
+    * setting the selectedItem property in code
+* igSelect allows single-selection only, there is always one or no dropdown item selected.
+* The input text box is populated with the selected item value and empty when none of the items is selected.
+* When an item from the dropdown list is focused but not selected, its value is not appended to the input field.
 * While opening the dropdown list, if there is selected item, the text of the selected item should be placed exactly above  the input
 * While opening the dropdown list, if there is selected item and there is not enough screen space to place selected item over the input's text, dropdown list should be displayed above or bellow the input
 * The dropdown list can be closed without selecting anything
