@@ -354,9 +354,10 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should have appropriate indentation the expanded row islands
 * 	Should change all elements related to hierarchical grid(expansion indicators, expand all/collapse all button, "no data to display" text, etc.) when changing display density
 * 	Should be able to define more than one nested row island
-### Scrolling:
-* 	Should retain expansion state when scrolling
-* 	Should retain child scroll position when expanding and collapsing through rows
+### Virtualization:
+* 	Should retain expansion state when scrolling.
+* 	Should retain child scroll position when expanding and collapsing through rows.
+* 	Should retain child grid states (scroll position, selection, filtering, paging etc.) when scrolling.
 ### Row Island:
 *  	Should allow initializing multiple child grids.
 * 	Should apply the set options on the row island to all of its related child grids.
