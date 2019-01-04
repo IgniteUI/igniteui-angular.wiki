@@ -362,6 +362,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 *  	Should allow initializing multiple child grids.
 * 	Should apply the set options on the row island to all of its related child grids.
 * 	Should apply runtime option changes to all related child grids (both existing and not yet initialized).
+* 	Should apply column settings applied to the row island to all related child grids.
 ### Keyboard navigation:
 
 #### Automation:
