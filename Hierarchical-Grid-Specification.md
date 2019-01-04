@@ -390,5 +390,11 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should show "Nothing to display" when there is no data for the expanded row island
 * Should emit the onGridCreated event with the correct event args when a row is expanded and a new child grid is created.
 
+### Pinning:
+* Pinning area separator shouldn't overlap row islands when rows are expanded
+
+### Grouping:
+* Should not be possible to drag a column to the group area of another grid
+
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
