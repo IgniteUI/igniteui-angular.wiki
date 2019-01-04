@@ -351,6 +351,9 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should change expand/collapse indicators when state of the row changes
 * 	Should expand/collapse all rows that belongs to a grid with one interaction
 * 	Should allow applying initial expansions state for certain rows through hierarchicalState option
+* 	Should have appropriate indentation the expanded row islands
+* 	Should change all elements related to hierarchical grid(expansion indicators, expand all/collapse all button, "no data to display" text, etc.) when changing display density
+* 	Should be able to define more than one nested row island
 ### Scrolling:
 * 	Should retain expansion state when scrolling
 * 	Should retain child scroll position when expanding and collapsing through rows
@@ -377,6 +380,11 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 ### Selection:
 * Should allow only one cell to be selected in the whole hierarchical grid.
+* Should apply indication to the row island when a cell from a grid in it is selected
+
+### Load On Demand:
+* Should appear loading indicator while fetching data for expanded row islands
+* Should show "Nothing to display" when there is no data for the expanded row island
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
