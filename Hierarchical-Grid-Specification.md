@@ -289,7 +289,6 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
-    | expandChildren    | Should child islands be expanded. Setting it during runtime will expand or collapse all records | `boolean`    | `false` | `true`|`false` |
     | hierarchicalState | An array of record identifiers with expand state that differs from the default.                 | `Array<any>` | `[]` | |
 
 - `IgxHierarchicalGrid` extends `IgxHierarchicalGridBaseComponent`
@@ -303,6 +302,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
     | key  | Unique identifier for the layout and the property to read for the array to bind to from a parent record | string | null |  |
+    | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all records | `boolean`    | `false` | `true`|`false` |
 
 #### Methods
 
@@ -346,7 +346,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 ## <a name='test-scenarios'>7. Test scenarios</a>
 ### Basic:
-* 	Should render expansion indicator as the first element of each exandable row
+* 	Should render expansion indicator as the first element of each expandable row
 * 	Should allow expand/collapse rows through the UI
 * 	Should change expand/collapse indicators when state of the row changes
 * 	Should expand/collapse all rows that belongs to a grid with one interaction
@@ -358,7 +358,9 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should retain expansion state when scrolling
 * 	Should retain child scroll position when expanding and collapsing through rows
 ### Row Island:
-* 	Should allow initializing multiple child grids
+*  	Should allow initializing multiple child grids.
+* 	Should apply the set options on the row island to all of its related child grids.
+* 	Should apply runtime option changes to all related child grids (both existing and not yet initialized).
 ### Keyboard navigation:
 
 #### Automation:
@@ -383,8 +385,9 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should apply indication to the row island when a cell from a grid in it is selected
 
 ### Load On Demand:
-* Should appear loading indicator while fetching data for expanded row islands
+* Should show loading indicator while fetching data for expanded row islands
 * Should show "Nothing to display" when there is no data for the expanded row island
+* Should emit the onGridCreated event with the correct event args when a row is expanded and a new child grid is created.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
