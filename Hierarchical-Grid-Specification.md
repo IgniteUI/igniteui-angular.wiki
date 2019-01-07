@@ -364,6 +364,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 *	Should not lose scroll position after expanding/collapsing all rows.
 *	Should update scroll height after expanding/collapsing rows.
 *	Should be able to scroll last row in view after all rows get expanded.
+*	Should render correct data for child grids when all rows get expanded.
 ### Row Island:
 *  	Should allow initializing multiple child grids.
 * 	Should apply the set options on the row island to all of its related child grids.
