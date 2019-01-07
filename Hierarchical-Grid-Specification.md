@@ -379,23 +379,23 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 #### Manual:
 * Test if you can navigate using Up/Down arrow keys without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
 * Test if you can navigate using Tab/Shift+Tab without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
-
-### MCH:
+### Feature Integration
+#### MCH:
 *  Should allow initializing hierarchical grid with multi - column headers
 
-### Selection:
+#### Selection:
 * Should allow only one cell to be selected in the whole hierarchical grid.
 * Should apply indication to the row island when a cell from a grid in it is selected
 
-### Load On Demand:
+#### Load On Demand:
 * Should show loading indicator while fetching data for expanded row islands
 * Should show "Nothing to display" when there is no data for the expanded row island
 * Should emit the onGridCreated event with the correct event args when a row is expanded and a new child grid is created.
 
-### Pinning:
+#### Pinning:
 * Pinning area separator shouldn't overlap row islands when rows are expanded
 
-### Grouping:
+#### Grouping:
 * Should not be possible to drag a column to the group area of another grid
 
 ## <a name='references'>8. References</a>
