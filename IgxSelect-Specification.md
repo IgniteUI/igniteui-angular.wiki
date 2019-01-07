@@ -14,6 +14,7 @@
 | Version | User               | Date           | Notes                                     |
 |--------:|--------------------|----------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | Dec 12, 2018   | Initial Draft                             |
+| 0.2     | Milko Venkov       | Jan 07, 2019   | Placeholder and form scenarios added      |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -35,6 +36,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 #### As a developer, I want to:
 * get/set the value that is selected
+* clear the selected value
+* set place holder to show in the input when there is no selected value
 * bind the control to an array of primitive values (string, number, etc.)
 * bind the control to an array of objects and:
     * be able to specify which property should be used for the text shown in list items
@@ -44,6 +47,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be notified, when the value of the input has changed
 * be notified, when the dropdown list of the input is shown
 * be notified, when the dropdown list of the input is hidden
+* put igxSelect on a form and validate the input
 
 # <a name='tests'>3. Test Scenarios
 ## Automation
@@ -70,7 +74,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * ENTER key when item is focused
     * setting the selectedItem property in code
 * igSelect allows single-selection only, there is always one or no dropdown item selected.
-* The input text box is populated with the selected item value and empty when none of the items is selected.
+* The input text box is populated with the selected item value.
+* The input text box is empty when none of the items is selected and placeholder is not set.
+* The input text box is populated with placeholder value when none of the items is selected and placeholder is set.
 * When an item from the dropdown list is focused but not selected, its value is not appended to the input field.
 * While opening the dropdown list, if there is selected item, the text of the selected item should be placed exactly above  the input
 * While opening the dropdown list, if there is selected item and there is not enough screen space to place selected item over the input's text, dropdown list should be displayed above or bellow the input
@@ -91,6 +97,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The dropdown list should persist selection through scrolling
 * Disabled items cannot be focused 
 * Disabled items cannot be selected
+* Add igxSelect on a form and validate its input
 
 ## Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
