@@ -68,6 +68,19 @@ You can hide the Snackbar by using `snackbar.hide()` method.
 
 The Snackbar will be automaticaly hiden after 4000 milliseconds, this can be controller by the displayTime attribute, the automatic hiding can be also controller by using the displayTime attribute.
 
+#### Snackbar with custom content
+```html
+<button (click)="snackbar.show()">Show snackbar</button>
+
+<igx-snackbar #snackbar
+             actionName="Dismiss"
+             (onAction)="snackbar.hide()">
+    <span>Custom content</span>
+</igx-snackbar>
+```
+
+You can display custom content in the snackbar when there is no message. If a message is set, the custom content will not be displayed.
+
 ### User Interface 
 #### Placement
 Snackbars appear above most elements on screen, and they are equal in elevation to the floating action button. However, they are lower in elevation than dialogs, bottom sheets, and navigation drawers.
