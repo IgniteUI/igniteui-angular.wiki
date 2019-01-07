@@ -361,7 +361,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should retain child grid states (scroll position, selection, filtering, paging etc.) when scrolling.
 *	Should render correct data for child grid after scrolling and start index changes.
 *	Should not lose scroll position after expanding/collapsing a row.
-*	Should not lose scroll position after expanding/collapsing all rows.
+*	Should reset scroll position after expanding/collapsing all rows.
 *	Should update scroll height after expanding/collapsing rows.
 *	Should be able to scroll last row in view after all rows get expanded.
 *	Should render correct data for child grids when all rows get expanded.
