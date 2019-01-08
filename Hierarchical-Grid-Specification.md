@@ -422,5 +422,9 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Paging should work on data records only. Should not be affected by child grid rows.
 * Expansion states should not be lost after changing pages.
 
+#### Filtering
+* Should allow filtering in hierarchical grid.
+* Should not lose expansion states after filtering in parent grid.
+
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
