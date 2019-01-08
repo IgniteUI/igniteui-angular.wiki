@@ -370,6 +370,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should apply the set options on the row island to all of its related child grids.
 * 	Should apply runtime option changes to all related child grids (both existing and not yet initialized).
 * 	Should apply column settings applied to the row island to all related child grids.
+* 	Should allow setting different height/width in px/percent for child grids and grids should be rendered correctly.
 ### Keyboard navigation:
 
 #### Automation:
@@ -404,6 +405,22 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Grouping:
 * Should not be possible to drag a column to the group area of another grid
+* Child grids data should be correct after grouping in parent grid.
+* Data should be displayed correctly when children are expanded.
+* Virtualization should work as expected when scrolling in grid with expanded children and grouped columns.
+
+#### Sorting
+* Child grids data should be correct after sorting parent grid.
+
+#### Moving
+* Should not be possible to drag move a column from another grid.
+
+#### Summaries
+* Should allow defining summaries for child grid and child grid should be sized correctly.
+
+#### Paging
+* Paging should work on data records only. Should not be affected by child grid rows.
+* Expansion states should not be lost after changing pages.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
