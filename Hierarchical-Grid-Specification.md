@@ -426,5 +426,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should allow filtering in hierarchical grid.
 * Should not lose expansion states after filtering in parent grid.
 
+#### Toolbar
+* Should display and apply changed for columns for current grid.
+
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
