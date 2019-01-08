@@ -385,13 +385,14 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 #### Manual:
 * Test if you can navigate using Up/Down arrow keys without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
 * Test if you can navigate using Tab/Shift+Tab without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
+* Test if navigation up/down works as expected when children have large summary rows.
 ### Feature Integration
 #### MCH:
 *  Should allow initializing hierarchical grid with multi - column headers
 
 #### Selection:
 * Should allow only one cell to be selected in the whole hierarchical grid.
-* Should apply indication to the row island when a cell from a grid in it is selected
+* Should apply indication to the current and parent grids when a cell from a grid in it is selected
 
 #### Load On Demand:
 * Should show loading indicator while fetching data for expanded row islands
