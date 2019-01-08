@@ -404,10 +404,12 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Pinning area separator shouldn't overlap row islands when rows are expanded
 
 #### Grouping:
-* Should not be possible to drag a column to the group area of another grid
+##### Automation:
 * Child grids data should be correct after grouping in parent grid.
 * Data should be displayed correctly when children are expanded.
 * Virtualization should work as expected when scrolling in grid with expanded children and grouped columns.
+##### Manual:
+* Should not be possible to drag a column to the group area of another grid
 
 #### Sorting
 * Child grids data should be correct after sorting parent grid.
