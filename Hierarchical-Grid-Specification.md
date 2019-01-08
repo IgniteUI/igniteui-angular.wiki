@@ -355,6 +355,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should change all elements related to hierarchical grid(expansion indicators, expand all/collapse all button, "no data to display" text, etc.) when changing display density
 * 	Should be able to define more than one nested row island
 * 	Should not show header expand/collapse button if grid has no expandable rows.
+*	Should render last cell of rows fully visible when columns do not have width specified and without scrollbar.
 ### Virtualization:
 * 	Should retain expansion state when scrolling.
 * 	Should retain child scroll position when expanding and collapsing through rows.
@@ -418,6 +419,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should not be possible to drag move a column from another grid.
 
 #### Summaries
+* Should render expansion cell so they don't appear misaligned.
 * Should allow defining summaries for child grid and child grid should be sized correctly.
 
 #### Paging
