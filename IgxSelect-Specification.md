@@ -108,7 +108,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
 
 
-# <a name='tests'>3. Test Scenarios
+# <a name='tests'>4. Test Scenarios
 ## Automation
 * Input text box is read-only
 * Dropdown list gets displayed when
@@ -164,7 +164,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The user may have more than one IgxSelect controls on the same page.
 * The IgxSelect's list content should not "flicker" when opening
 
-## <a name='aria-support'>4. ARIA Support</a>
+## <a name='aria-support'>5. ARIA Support</a>
 
 In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The IgxSelect has been designed so that it follows these guidelines.
 
@@ -187,7 +187,7 @@ Each item in the dropdown list of IgxSelect is decorated with:
 * `aria-selected` attribute showing if the item is selected
 * `aria-disabled` attribute showing if the item is disabled
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
 * the only mode of selection will be single
 
