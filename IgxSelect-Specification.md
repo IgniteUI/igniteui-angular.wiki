@@ -4,10 +4,11 @@
 
 1. [Overview](#overview)
 2. [User and Developer Stories](#user-developer-stories)
-3. [Test scenarios](#tests)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+3. [API](#API)
+4. [Test scenarios](#tests)
+5. [ARIA support](#aria-support)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 ## Revision History
 
@@ -49,7 +50,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be notified, when the dropdown list of the input is hidden
 * put igxSelect on a form and validate the input
 
-# API
+# <a name='API'>3. API</a> 
+## API
 ### Properties
 
  `IgxDropDownComponent`
