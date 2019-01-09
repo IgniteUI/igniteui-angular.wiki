@@ -49,6 +49,63 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be notified, when the dropdown list of the input is hidden
 * put igxSelect on a form and validate the input
 
+# API
+### Properties
+
+ `IgxDropDownComponent`
+
+   | Name            | Description                                       | Type                                |
+   |-----------------|---------------------------------------------------|-------------------------------------|
+   | selectedItem    | Gets the selected item                            | IgxDropDownItemComponent            |
+   | items           | Gets all non-header items                         | IgxDropDownItemComponent[]          |
+   | headers         | Gets all header items                             | IgxDropDownItemComponent[]          |
+   | allowItemsFocus | Allows items to take focus                        | boolean                             |   
+   | width           | Sets/gets the tab width of the control            | string                              |
+   | height          | Sets/gets the tab height of the control           | string                              |
+   | id              | Sets/gets the dropdown's id                       | string                              |
+   | element         | Get dropdown html element                         | HtmlElement                         |
+   | collapsed       | Gets if the dropdown is collapsed                 | bool                                |
+
+   `IgxDropDownItemComponent`
+
+   | Name            | Description                                                         | Type           |
+   |-----------------|---------------------------------------------------------------------|----------------|
+   | isSelected      | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
+   | disabled        | Sets/gets if the given item is disabled                             | boolean        |
+   | isFocused       | Sets/gets if the given item is focused                              | boolean        |
+   | isHeader        | Sets/gets if the given item is header                               | boolean        |
+   | index           | Gets item index                                                     | number         |
+   | elementHeight   | Gets item element height                                            | number         |
+   | element         | Get item html element                                               | ElementRef     |
+
+   **Note**: igx-dropdown-item API `isSelected` setter will not trigger the `onSelection` event
+
+### Methods
+
+`IgxDropDownComponent`
+
+   | Name            | Description                | Parameters              |
+   |-----------------|----------------------------|-------------------------|
+   | toggle          | Toggles the dropdown       | overlaySettings?        |
+   | open            | Opens the dropdown         | overlaySettings?        |
+   | close           | Closes the dropdown        | none                    |
+   | setSelectedItem | Select an item by index    | new selected item index |
+ 
+### Events
+
+`IgxDropDownComponent`
+
+   | Name        | Description                                                             | Cancelable | Parameters |
+   |-------------|-------------------------------------------------------------------------|------------|------------|
+   | onSelection |Emitted when item selection is changing, before the selection completes  | false      | {ISelectionEventArgs} |
+   | onOpening   | Emitted before the dropdown is opened                                   | false      |            |
+   | onOpened    | Emitted after the dropdown is opened                                    | false      |            |
+   | onClosing   | Emitted before the dropdown is closed                                   | false      |            |
+   | onClosed    | Emitted after the dropdown is closed                                    | false      |            |
+
+   **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
+
+
 # <a name='tests'>3. Test Scenarios
 ## Automation
 * Input text box is read-only
