@@ -16,7 +16,7 @@
 |--------:|--------------------|----------------|-------------------------------------------|
 | 0.1     | Milko Venkov       | Dec 12, 2018   | Initial Draft                             |
 | 0.2     | Milko Venkov       | Jan 07, 2019   | Placeholder and form scenarios added      |
-
+| 0.3     | Ivaylo Gancvhev    | Jan 09, 2019   | Adding initial API                        |
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
