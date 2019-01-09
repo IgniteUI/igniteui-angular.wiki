@@ -72,7 +72,7 @@ _Cell selection/focusing a cell does not trigger collapse all for that row._
 
 
 _Details:_
-_If, I, as an end user, expand at least one row that nests other grid(s) within, then the "Expand all" icon which was at the idle state, switches to "Collapse all", because we already have one expanded row at least. Then, if I select "Collapse all" action, all rows from that grid get collapsed._
+_If, I, as an end user, expand at least one row that nests other grid(s) within, then "Collapse all" action icon appears. Then, if I select "Collapse all" action, all rows from that grid get collapsed._
 _If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row._
 _If, I as an end user, put focus on a cell from the top parent grid, then a 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the active cell._
 
