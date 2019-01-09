@@ -131,14 +131,15 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * An item from the dropdown list can be selected by
     * mouse click
     * ENTER key when item is focused
-    * setting the selectedItem property in code
+    * setting the value property in code
 * igSelect allows single-selection only, there is always one or no dropdown item selected.
 * The input text box is populated with the selected item value.
 * The input text box is empty when none of the items is selected and placeholder is not set.
 * The input text box is populated with placeholder value when none of the items is selected and placeholder is set.
-* When an item from the dropdown list is focused but not selected, its value is not appended to the input field.
-* While opening the dropdown list, if there is selected item, the text of the selected item should be placed exactly above  the input
-* While opening the dropdown list, if there is selected item and there is not enough screen space to place selected item over the input's text, dropdown list should be displayed above or bellow the input
+* When there is a selected item the dropdown list is focused but not selected, its value is not appended to the input field.
+* When there is a selected item and the dropdown is opened the dropdown container overlays the input element so that the selected item is positioned exactly over the input element if there is enough space
+* When there is a selected item and the dropdown is opened the dropdown container is positioned above or bellow the input element if there is not enough space
+* When a prefix is applied to the input the text of the dropdown items aligns to the input text
 * The dropdown list can be closed without selecting anything
 * onOpening/onClosing event is fired on opening/closing the dropdown list
 * onOpened/onClosed event is fired after the dropdown list has been opened/closed
@@ -150,12 +151,10 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected
 * Selected item is highlighted in the dropdown list
-* IgxSelect can be bound to an array of primitive data, array of objects or remote service
 * IgxSelect applies all appropriate classes on initialization
-* The items can be disabled/enabled at runtime
+* The entire component itself or the dropdown items can be disabled/enabled at runtime
 * The dropdown list should persist selection through scrolling
-* Disabled items cannot be focused 
-* Disabled items cannot be selected
+* Disabled items cannot be focused and/or selected
 * Add igxSelect on a form and validate its input
 
 ## Manual
