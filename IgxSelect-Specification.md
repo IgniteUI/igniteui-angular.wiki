@@ -54,59 +54,50 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 ## API
 ### Properties
 
- `IgxDropDownComponent`
+ `IgxSelectComponent`
 
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
-   | selectedItem    | Gets the selected item                            | IgxDropDownItemComponent            |
-   | items           | Gets all non-header items                         | IgxDropDownItemComponent[]          |
-   | headers         | Gets all header items                             | IgxDropDownItemComponent[]          |
-   | allowItemsFocus | Allows items to take focus                        | boolean                             |   
-   | width           | Sets/gets the tab width of the control            | string                              |
-   | height          | Sets/gets the tab height of the control           | string                              |
-   | id              | Sets/gets the dropdown's id                       | string                              |
-   | element         | Get dropdown html element                         | HtmlElement                         |
-   | collapsed       | Gets if the dropdown is collapsed                 | bool                                |
+   | width           | Sets/gets the tab width of the control.           | string                              |
+   | height          | Sets/gets the tab height of the control.          | string                              |
+   | value           | Sets/gets the IgxSelect value.                    | string                              |
+   | collapsed       | Gets if the IgxSelect is collapsed.               | boolean                             | 
+   | hint            | @Input. Sets the input group hint .               | string                              |
 
-   `IgxDropDownItemComponent`
+
+   `IgxSelectItemComponent`
 
    | Name            | Description                                                         | Type           |
    |-----------------|---------------------------------------------------------------------|----------------|
    | isSelected      | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
    | disabled        | Sets/gets if the given item is disabled                             | boolean        |
    | isFocused       | Sets/gets if the given item is focused                              | boolean        |
-   | isHeader        | Sets/gets if the given item is header                               | boolean        |
    | index           | Gets item index                                                     | number         |
    | elementHeight   | Gets item element height                                            | number         |
    | element         | Get item html element                                               | ElementRef     |
 
-   **Note**: igx-dropdown-item API `isSelected` setter will not trigger the `onSelection` event
-
 ### Methods
 
-`IgxDropDownComponent`
+`IgxSelectComponent`
 
    | Name            | Description                | Parameters              |
    |-----------------|----------------------------|-------------------------|
-   | toggle          | Toggles the dropdown       | overlaySettings?        |
-   | open            | Opens the dropdown         | overlaySettings?        |
-   | close           | Closes the dropdown        | none                    |
-   | setSelectedItem | Select an item by index    | new selected item index |
+   | toggle          | Toggles the IgxSelect.     | overlaySettings?        |
+   | open            | Opens the IgxSelect.       | overlaySettings?        |
+   | close           | Closes the IgxSelect.      | none                    |
+   | setValue        | Set new IgxSelect.         | string,                 |
  
 ### Events
 
-`IgxDropDownComponent`
+`IgxSelectComponent`
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection |Emitted when item selection is changing, before the selection completes  | false      | {ISelectionEventArgs} |
-   | onOpening   | Emitted before the dropdown is opened                                   | false      |            |
-   | onOpened    | Emitted after the dropdown is opened                                    | false      |            |
-   | onClosing   | Emitted before the dropdown is closed                                   | false      |            |
-   | onClosed    | Emitted after the dropdown is closed                                    | false      |            |
-
-   **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
-
+   | valueChanged| Emitted when value has changed. Emits the new value.                    | false      | value      |
+   | onOpening   | Emitted before the IgxSelect is opened.                                 | false      |            |
+   | onOpened    | Emitted after the IgxSelect is opened.                                  | false      |            |
+   | onClosing   | Emitted before the IgxSelect is closed.                                 | false      |            |
+   | onClosed    | Emitted after the IgxSelect is closed.                                  | false      |            |
 
 # <a name='tests'>4. Test Scenarios
 ## Automation
@@ -169,13 +160,13 @@ In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/w
 
 The IgxSelect is decorated with
 * `combobox` role
-* `aria-haspopup="listbox"` attribute to indicate that IgxSelect can popup a listbox to suggest values
-* `aria-owns` attribute referring the element holding listbox items
-* `aria-expanded` attribute showing if listbox is visible 
+* `aria-haspopup="listbox"` attribute to indicate that IgxSelect can popup a listbox to suggest values.
+* `aria-owns` attribute referring the element holding listbox items.
+* `aria-expanded` attribute showing if listbox is visible.
 
 The dropdown button of IgxSelect is decorated with:
-* `button` role
-* `aria-label` attribute
+* `button` role.
+* `aria-label` attribute.
 
 The items list container of IgxSelect is decorated with:
 * `listbox` role
