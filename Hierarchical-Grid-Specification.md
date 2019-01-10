@@ -83,29 +83,29 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 ### **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
-<a href="https://ibb.co/CtggZwY"><img src="https://i.ibb.co/GJyyLd8/3.png" alt="3" border="0"></a>
-<a href="https://ibb.co/tqxpHsF"><img src="https://i.ibb.co/pfRj1z5/4.png" alt="4" border="0"></a>
+<a href="https://ibb.co/NVyPJPP"><img src="https://i.ibb.co/NVyPJPP/3.png" alt="3" border="0"></a>
+<a href="https://ibb.co/kKzpSbW"><img src="https://i.ibb.co/kKzpSbW/4.png" alt="4" border="0"></a>
 
 _Details:_
 _A 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the grid containing the active cell._
 _A 4px wide secondary color line on the left side of the whole grid that nests the active cell appears._
-_Focusing on a cell (active cell) is what triggers the 4px wide secondary color line, not a single selection of a cell._
+_Focusing on a cell (active cell) is what triggers the 4px wide secondary color line(s), not expanding a row within some of the grids._
 _If I, as an end user, have no cell focused, then 4px wide secondary color line does not appear on the left. Focusing on a cell is a separate interaction and is independent from expand/collapse interaction and does not trigger expand/collapse._
 
-<a href="https://ibb.co/12PSB1v"><img src="https://i.ibb.co/6sTdGzn/4-1.png" alt="4-1" border="0"></a>
+<a href="https://ibb.co/qW8bnbw"><img src="https://i.ibb.co/qW8bnbw/4-1.png" alt="4-1" border="0"></a>
 
 
 ### **5. Display density**
-Display density overview for compact, cozy and comfort:
+Display density overview for compact, cozy and comfortable:
 
+**Comfortable**
+<a href="https://ibb.co/xfzjXCs"><img src="https://i.ibb.co/xfzjXCs/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a> 
 
-<a href="https://ibb.co/4FPkJx9"><img src="https://i.ibb.co/2FgJ5Bm/explanation-cozy.png" alt="explanation-cozy" border="0"></a>
+**Cozy**
+<a href="https://ibb.co/MPWTrsF"><img src="https://i.ibb.co/MPWTrsF/explanation-cozy.png" alt="explanation-cozy" border="0"></a>
 
-
-<a href="https://ibb.co/vQwBszw"><img src="https://i.ibb.co/2sn68Kn/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a>
-
-
-<a href="https://ibb.co/KNRtxXQ"><img src="https://i.ibb.co/n3ZXMbV/explanation-compact.png" alt="explanation-compact" border="0"></a>
+**Compact**
+<a href="https://ibb.co/b6DDmBf"><img src="https://i.ibb.co/b6DDmBf/explanation-compact.png" alt="explanation-compact" border="0"></a>
 
 
 
