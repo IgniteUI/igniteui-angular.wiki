@@ -169,7 +169,7 @@ The dropdown button of IgxSelect is decorated with:
 * `aria-label` attribute.
 
 The items list container of IgxSelect is decorated with:
-* `listbox` rule
+* `listbox` role
 
 Each item in the dropdown list of IgxSelect is decorated with:
 * `option` role
