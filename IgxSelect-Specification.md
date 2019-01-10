@@ -39,11 +39,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * get/set the value that is selected
 * clear the selected value
 * set place holder to show in the input when there is no selected value
-* bind the control to an array of primitive values (string, number, etc.)
-* bind the control to an array of objects and:
-    * be able to specify which property should be used for the text shown in list items
-    * be able to specify which property should be used for the value of the list items
-* bind the control to a remote set of data
 * specify a template for the way data should be visualized inside the dropdown list
 * be notified, when the value of the input has changed
 * be notified, when the dropdown list of the input is shown
@@ -66,24 +61,26 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    |-----------------|---------------------------------------------------|-------------------------------------|
    | width           | Sets/gets the tab width of the control.           | string                              |
    | height          | Sets/gets the tab height of the control.          | string                              |
-   | value           | Sets/gets the IgxSelect value.                    | string                              |
+   | value           | Sets/gets the IgxSelect value.                    | any                                 |
    | collapsed       | Gets if the IgxSelect is collapsed.               | boolean                             | 
-   | hint            | @Input. Sets the input group hint .               | string                              |
-
+   | overlaySettings | Sets optional overlay settings.                   | overlaySettings                     | 
 
    `IgxSelectItemComponent`
 
    | Name            | Description                                                         | Type           |
    |-----------------|---------------------------------------------------------------------|----------------|
-   | isSelected      | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
-   | disabled        | Sets/gets if the given item is disabled                             | boolean        |
    | isFocused       | Sets/gets if the given item is focused                              | boolean        |
    | index           | Gets item index                                                     | number         |
-   | elementHeight   | Gets item element height                                            | number         |
-   | element         | Get item html element                                               | ElementRef     |
+
+#### Input
+
+   | Name            | Description                                                         | Type           |
+   |-----------------|---------------------------------------------------------------------|----------------|
+   | value           | The item value.                                                     | any            |
+   | selected        | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
+   | disabled        | Sets/Gets if the given item is disabled                             | boolean        |
 
 ### Methods
-
 `IgxSelectComponent`
 
    | Name            | Description                | Parameters              |
@@ -91,18 +88,17 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | toggle          | Toggles the IgxSelect.     | overlaySettings?        |
    | open            | Opens the IgxSelect.       | overlaySettings?        |
    | close           | Closes the IgxSelect.      | none                    |
-   | setValue        | Set new IgxSelect.         | string,                 |
  
-### Events
+### Events/Outputs
 
 `IgxSelectComponent`
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | valueChanged| Emitted when value has changed. Emits the new value.                    | false      | value      |
-   | onOpening   | Emitted before the IgxSelect is opened.                                 | false      |            |
+   | onSelection | Emitted when item selection is changing, before the selection completes | false      |{ISelectionEventArgs}|
+   | onOpening   | Emitted before the IgxSelect is opened.                                 | true       |            |
    | onOpened    | Emitted after the IgxSelect is opened.                                  | false      |            |
-   | onClosing   | Emitted before the IgxSelect is closed.                                 | false      |            |
+   | onClosing   | Emitted before the IgxSelect is closed.                                 | true       |            |
    | onClosed    | Emitted after the IgxSelect is closed.                                  | false      |            |
 
 # <a name='tests'>4. Test Scenarios
@@ -173,9 +169,6 @@ The IgxSelect is decorated with
 The dropdown button of IgxSelect is decorated with:
 * `button` role.
 * `aria-label` attribute.
-
-The items list container of IgxSelect is decorated with:
-* `aria-labeledby` attribute to provide a label for the items container of the IgxSelect
 
 Each item in the dropdown list of IgxSelect is decorated with:
 * `option` role
