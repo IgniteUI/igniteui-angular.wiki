@@ -51,6 +51,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * put igxSelect on a form and validate the input
 
 ### End User Experience
+* left - closed state
+* center - default html select positioning of overlay
+* right - positioning the overlay below (like the combo)
 ![](https://i.ibb.co/gSQxc3W/Select.png)
 
 # <a name='API'>3. API</a> 
