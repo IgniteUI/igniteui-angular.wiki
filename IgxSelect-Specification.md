@@ -50,6 +50,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be notified, when the dropdown list of the input is hidden
 * put igxSelect on a form and validate the input
 
+### End User Experience
+![](https://i.ibb.co/gSQxc3W/Select.png)
+
 # <a name='API'>3. API</a> 
 ## API
 ### Properties
