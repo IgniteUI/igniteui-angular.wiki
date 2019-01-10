@@ -23,6 +23,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stamen Stoychev | November 11, 2018 | Initial draft           |
 | 0.2       | Stamen Stoychev | November 27, 2018 | API and LoD information |
+| 0.3       | Danail Marinov  | January 10 , 2018 | End-user documentation  |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -59,7 +60,9 @@ _If a grid initially has at least one row expanded, then the grid has action ico
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7G4rS1Z/Screen-Shot-2018-12-04-at-12-29-53-PM.png" alt="Screen-Shot-2018-12-04-at-12-29-53-PM" border="0"></a>
 
-_If a grid initially has no expanded rows, then there is no action icon. Note: there is no Expand all action icon._
+_If a grid initially has no expanded rows, then the Collapse all action icon is disabled. Note: there is no Expand all action icon._
+
+<a href="https://ibb.co/59J0JF2"><img src="https://i.ibb.co/59J0JF2/collapse-all.png" alt="collapse-all" border="0"></a>
 
 _Collapse all action affects only the rows belonging to the grid for which that action has been performed and does not perform collapse all for the nested grids. If a row does not include an up/down arrow in its first left cell, then it means that it does not include any nested grids._
 _Cell selection/focusing a cell does not trigger collapse all for that row._
@@ -68,11 +71,11 @@ _Cell selection/focusing a cell does not trigger collapse all for that row._
 
 ### **3. I want to be able to select and focus on a cell from a second or other level grid**
 
-<a href="https://ibb.co/2WHV838"><img src="https://i.ibb.co/yd7vhFh/2.png" alt="2" border="0"></a>
+<a href="https://ibb.co/jJPT5qW"><img src="https://i.ibb.co/jJPT5qW/2.png" alt="2" border="0"></a>
 
 
 _Details:_
-_If, I, as an end user, expand at least one row that nests other grid(s) within, then "Collapse all" action icon appears. Then, if I select "Collapse all" action, all rows from that grid get collapsed._
+_If, I, as an end user, expand at least one row that nests other grid(s) within, then "Collapse all" action icon is enabled. Then, if I select "Collapse all" action, all rows from that grid get collapsed and "Collapse all" action icon goes disabled._
 _If, I as an end user, expand or collapse one row, it would reflect the action icon (up/down arrow) in the first left cell of the row._
 _If, I as an end user, put focus on a cell from the top parent grid, then a 4px wide secondary color line on the left side of the row of the top parent grid appears to indicate which row nests the active cell._
 
