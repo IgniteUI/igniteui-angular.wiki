@@ -26,13 +26,20 @@
 
 
 ## <a name='overview'>2. Overview</a>
+The Excel Style Filtering allow users to execute filtering based on the experience of the Excel style filtering plus some general improvements. The Excel style filtering reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter reacts when filtering condition/s has been set externally for its corresponding column. The Excel style filtering exposes to the end user a subset of filtering operations that can be applied to the whole grid following the experience that Excel user got used to. The greatest advantage of ESF is that it its UX and UI elements are familiar to all active Excel users.
 
-> **Define the high-level goals**
 
 ## <a name='user-stories'>3. User Stories</a>
+> As an end user I want to filter the data (simple filter - contains).
+> As an end user I want to filter data on one or more data containers.
+> As an end user I want to choose the filtering condition.
+> As an end user I want to put multiple filtering conditions in a single column.
+> As an end user I want to have overall experience very similar to Excel filtering.
+> As an end user I want to be able to perform filtering by using one of the unique values in the column (similar to ESF).
+> As an end user I want to be able to drag the modal window containing the ESF UI components.
+> As an end user I want to be able to search in all unique values within a column.
+> As an end user I want to be able to perform ascending and descending sorting on column for filtered and unfiltered values.
 
-
-> **Elaborate more on the multi-facetted use cases**
 
 ## **As a developer...**
 
@@ -41,7 +48,7 @@
 
 ## **As an end user**
 
-### 1. I want to 
+### 1. I want to be able to 
 
 
 ### Acceptance criteria 
