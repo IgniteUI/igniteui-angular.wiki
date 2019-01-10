@@ -118,7 +118,11 @@ Loading indicator (indeterminate circular progress bar) appears when a child gri
 <a href="https://ibb.co/mtSqm3G"><img src="https://i.ibb.co/mtSqm3G/Loaders.png" alt="Loaders" border="0"></a>
 
 
-### **7. Nothing to display**
+### **7. Scroll behavior**
+The scroll behavior concerns the cases when the user has two or more nested grids. Then, each of the grids has its own scroll if needed depending on its height, number of rows, which of the rows are expanded etc. Naturally, the position of the mouse pointer defines which grid is being scrolled. It the user scrolls down/up to the end/beginning of a grid, then its parent grid starts scrolling down/up.
+
+
+### **8. Nothing to display**
 
 <a href="https://ibb.co/7C8YR5j"><img src="https://i.ibb.co/h9h7ZjL/Nothing-to-display.png" alt="Nothing-to-display" border="0"></a>
 
