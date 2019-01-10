@@ -159,14 +159,17 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The IgxSelect has been designed so that it follows these guidelines.
 
 The IgxSelect is decorated with
-* `listbox` role
+* `combobox` role
 * `aria-haspopup="listbox"` attribute to indicate that IgxSelect can popup a container to suggest values.
-* `aria-owns` attribute referring the element holding the items.
+* `aria-owns` attribute referring the element holding the listbox items.
 * `aria-expanded` attribute showing if items container is visible.
 
 The dropdown button of IgxSelect is decorated with:
 * `button` role.
 * `aria-label` attribute.
+
+The items list container of IgxSelect is decorated with:
+* `listbox` rule
 
 Each item in the dropdown list of IgxSelect is decorated with:
 * `option` role
