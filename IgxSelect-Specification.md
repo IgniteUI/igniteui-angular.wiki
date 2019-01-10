@@ -59,8 +59,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
-   | width           | Sets/gets the tab width of the control.           | string                              |
-   | height          | Sets/gets the tab height of the control.          | string                              |
    | value           | Sets/gets the IgxSelect value.                    | any                                 |
    | collapsed       | Gets if the IgxSelect is collapsed.               | boolean                             | 
    | overlaySettings | Sets optional overlay settings.                   | overlaySettings                     | 
@@ -69,7 +67,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
    | Name            | Description                                                         | Type           |
    |-----------------|---------------------------------------------------------------------|----------------|
-   | isFocused       | Sets/gets if the given item is focused                              | boolean        |
+   | focused       | Sets/gets if the given item is focused                                | boolean        |
    | index           | Gets item index                                                     | number         |
 
 #### Inputs
@@ -95,7 +93,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection | Emitted when item selection is changing, before the selection completes | false      |{ISelectionEventArgs}|
+   | onSelection | Emitted when item selection is changing, before the selection completes | true       |{ISelectionEventArgs}|
    | onOpening   | Emitted before the IgxSelect is opened.                                 | true       |            |
    | onOpened    | Emitted after the IgxSelect is opened.                                  | false      |            |
    | onClosing   | Emitted before the IgxSelect is closed.                                 | true       |            |
