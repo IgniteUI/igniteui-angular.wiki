@@ -30,18 +30,19 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 
 
 ## <a name='user-stories'>3. User Stories</a>
-> As an end user I want to filter the data (simple filter - contains).
-> As an end user I want to filter data on one or more data containers.
-> As an end user I want to choose the filtering condition.
-> As an end user I want to put multiple filtering conditions in a single column.
-> As an end user I want to have overall experience very similar to Excel filtering.
-> As an end user I want to be able to perform filtering by using one of the unique values in the column (similar to ESF).
-> As an end user I want to be able to drag the modal window containing the ESF UI components.
-> As an end user I want to be able to search in all unique values within a column.
-> As an end user I want to be able to perform ascending and descending sorting on column for filtered and unfiltered values.
+* As an end user I want to filter the data (simple filter - contains).
+* As an end user I want to filter data on one or more data containers.
+* As an end user I want to choose the filtering condition.
+* As an end user I want to put multiple filtering conditions in a single column.
+* As an end user I want to have overall experience very similar to Excel filtering.
+* As an end user I want to be able to perform filtering by using one of the unique values in the column (similar to ESF).
+* As an end user I want to be able to drag the modal window containing the ESF UI components.
+* As an end user I want to be able to search in all unique values within a column.
+* As an end user I want to be able to perform ascending and descending sorting on column for filtered and unfiltered values.
 
 ## <a name='Functionality'>4. Functionality</a>
-###4.1 End user experience###
+
+4.1 End user experience
 
 
 
