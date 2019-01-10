@@ -99,12 +99,15 @@ _If I, as an end user, have no cell focused, then 4px wide secondary color line 
 Display density overview for compact, cozy and comfortable:
 
 **Comfortable**
+
 <a href="https://ibb.co/xfzjXCs"><img src="https://i.ibb.co/xfzjXCs/explanation-comfortable.png" alt="explanation-comfortable" border="0"></a> 
 
 **Cozy**
+
 <a href="https://ibb.co/MPWTrsF"><img src="https://i.ibb.co/MPWTrsF/explanation-cozy.png" alt="explanation-cozy" border="0"></a>
 
 **Compact**
+
 <a href="https://ibb.co/b6DDmBf"><img src="https://i.ibb.co/b6DDmBf/explanation-compact.png" alt="explanation-compact" border="0"></a>
 
 
