@@ -79,7 +79,7 @@ The Snackbar will be automaticaly hiden after 4000 milliseconds, this can be con
 </igx-snackbar>
 ```
 
-You can display custom content in the snackbar when there is no message. If a message is set, the custom content will not be displayed.
+You can add custom content by adding child elements to the snackbar.
 
 ### User Interface 
 #### Placement
