@@ -40,15 +40,9 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 > As an end user I want to be able to search in all unique values within a column.
 > As an end user I want to be able to perform ascending and descending sorting on column for filtered and unfiltered values.
 
+## <a name='Functionality'>4. Functionality</a>
+###4.1 End user experience###
 
-## **As a developer...**
-
-### 1. I should be able to apply ...
-
-
-## **As an end user**
-
-### 1. I want to be able to 
 
 
 ### Acceptance criteria 
