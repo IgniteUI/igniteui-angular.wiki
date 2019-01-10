@@ -110,10 +110,9 @@ Display density overview for compact, cozy and comfortable:
 
 
 ### **6. Loader**
-Loading indicator (progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. The loading process is represented by indeterminate progress bar and label. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. Grid(s) start loading only if needed, after expanding the row that nests these grid(s) or when a user reach them after scrolling down.
+Loading indicator (indeterminate circular progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. Grid(s) start loading only if needed, after expanding the row that nests these grid(s) or when a user reach them after scrolling down. A grid that needs to load before displaying records, has a fixed height equal to a grid containing header and 3 rows (the exact height in px depends on the display density which defines the row height).
 
-<a href="https://ibb.co/SsdxZ2v"><img src="https://i.ibb.co/3rMsPwh/Loaders.png" alt="Loaders" border="0"></a>
-
+<a href="https://ibb.co/mtSqm3G"><img src="https://i.ibb.co/mtSqm3G/Loaders.png" alt="Loaders" border="0"></a>
 
 
 ### **7. Nothing to display**
