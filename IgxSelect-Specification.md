@@ -49,7 +49,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * left - closed state
 * center - default html select positioning of overlay
 * right - positioning the overlay below (like the combo)
-![](https://i.ibb.co/gSQxc3W/Select.png)
+![](https://i.ibb.co/XXY7GFJ/Select.png)
 
 # <a name='API'>3. API</a> 
 ## API
