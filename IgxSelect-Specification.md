@@ -132,7 +132,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When there is a selected item and the dropdown list is focused but not selected, its value is not appended to the input field.
 * When there is a selected item and the dropdown is opened the dropdown container overlays the input element so that the selected item is positioned exactly over the input element if there is enough space
 * When there is a selected item and the dropdown is opened the dropdown container is positioned above or bellow the input element if there is not enough space
-* When a prefix is applied to the input the text of the dropdown items aligns to the input text
+* When a prefix/es is/are applied to the input the text of the dropdown items aligns to the input text
 * The dropdown list can be closed without selecting anything
 * onOpening/onClosing event is fired on opening/closing the dropdown list and are cancelable
 * onOpened/onClosed event is fired after the dropdown list has been opened/closed
