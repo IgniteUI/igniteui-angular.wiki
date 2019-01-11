@@ -51,7 +51,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area and moving can be done by having on-click with the mouse on the whole header of the modal window. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be done by having mouse on-click everywhere on the modal header.
 Sorting action in the header is also accessible despite that modal box is opened. If the grid values are being filtered, then sorting is performed on the filtered data. 
 
-<a href="https://ibb.co/n3ZBg2h"><img src="https://i.ibb.co/n3ZBg2h/2.png" alt="2" border="1" style="color:gray;"></a>
+<a href="https://ibb.co/n3ZBg2h"><img src="https://i.ibb.co/n3ZBg2h/2.png" alt="2" border="1" color="gray"></a>
 
 
 If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
