@@ -126,28 +126,29 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * setting the value property in code
 * igSelect allows single-selection only, there is always one or no dropdown item selected.
 * The input text box is populated with the selected item value.
-* The input text box is empty when none of the items is selected and placeholder is not set.
-* The input text box is populated with placeholder value when none of the items is selected and placeholder is set.
-* When there is a selected item the dropdown list is focused but not selected, its value is not appended to the input field.
+* The input text box is empty when none of the items is selected and the value property is not set or any item matches it.
+* In case there are several matching items with the same value the first one gets selected.
+* When an item is focused but not selected its value is not appended to the input.
+* When there is a selected item and the dropdown list is focused but not selected, its value is not appended to the input field.
 * When there is a selected item and the dropdown is opened the dropdown container overlays the input element so that the selected item is positioned exactly over the input element if there is enough space
 * When there is a selected item and the dropdown is opened the dropdown container is positioned above or bellow the input element if there is not enough space
 * When a prefix is applied to the input the text of the dropdown items aligns to the input text
 * The dropdown list can be closed without selecting anything
-* onOpening/onClosing event is fired on opening/closing the dropdown list
+* onOpening/onClosing event is fired on opening/closing the dropdown list and are cancelable
 * onOpened/onClosed event is fired after the dropdown list has been opened/closed
 * Pressing Home key scrolls up to the first non-disabled item of the dropdown list
 * Pressing End key scrolls down to the last non-disabled item of the dropdown list
-* Key navigation through disabled items should skip the disabled items
+* Key navigation through disabled items should skip them 
 * Vertical scrollbar is visible only when the items does not fit inside the dropdown list container
 * Dropdown list appearance can be customized by applying templates
 * When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
 * onSelectionChange event is triggered when an item is being selected
-* Selected item is highlighted in the dropdown list
+* Selected item is highlighted in the dropdown list and all appropriate classes are applied
 * IgxSelect applies all appropriate classes on initialization
 * The entire component itself or the dropdown items can be disabled/enabled at runtime
-* The dropdown list should persist selection through scrolling
-* Disabled items cannot be focused and/or selected
-* Add igxSelect on a form and validate its input
+* The dropdown list persists selection through scrolling
+* Disabled items cannot be focused and/or selected. In case the value property matches a disabled item the match is disregarded and the input is empty.
+* The component can be used on a form and its input can be validated.
 
 ## Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
