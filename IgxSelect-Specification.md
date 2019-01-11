@@ -59,9 +59,10 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
    | Name            | Description                                       | Type                                |
    |-----------------|---------------------------------------------------|-------------------------------------|
-   | value           | Sets/gets the IgxSelect value.                    | any                                 |
+   | value           | Sets/Gets the IgxSelect value.                    | any                                 |
    | collapsed       | Gets if the IgxSelect is collapsed.               | boolean                             | 
    | overlaySettings | Sets optional overlay settings.                   | overlaySettings                     | 
+   | disabled        | Sets/Gets if the IgxSelect is disabled.           | boolean                             |
 
    `IgxSelectItemComponent`
 
