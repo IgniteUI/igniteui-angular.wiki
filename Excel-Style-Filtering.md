@@ -45,44 +45,44 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 ### 4.1 End user experience
 4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. 
 
-<a href="https://ibb.co/QjqXrjv"><img src="https://i.ibb.co/QjqXrjv/1.png" alt="1" border="1"></a>
+<a href="https://ibb.co/9gKMgLj"><img src="https://i.ibb.co/9gKMgLj/1.jpg" alt="1" border="0"></a>
 
 
 4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area and moving can be done by having on-click with the mouse on the whole header of the modal window. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be done by having mouse on-click everywhere on the modal header.
 Sorting action in the header is also accessible despite that modal box is opened. If the grid values are being filtered, then sorting is performed on the filtered data. 
 
-<a href="https://ibb.co/n3ZBg2h"><img src="https://i.ibb.co/n3ZBg2h/2.png" alt="2" border="1" color="gray"></a>
+<a href="https://ibb.co/BjGY6BH"><img src="https://i.ibb.co/BjGY6BH/2.jpg" alt="2" border="0"></a>
 
 
 If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
 
-<a href="https://ibb.co/n1tMDk3"><img src="https://i.ibb.co/n1tMDk3/2-1.png" alt="2-1" border="1"></a>
+<a href="https://ibb.co/RHhXT6T"><img src="https://i.ibb.co/RHhXT6T/2-1.jpg" alt="2-1" border="0"></a>
 
 
 4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
 As an end user, instead of typing value, I can also select from the column unique values or choose "Select all".
 
-<a href="https://ibb.co/1GJCmLv"><img src="https://i.ibb.co/1GJCmLv/3.png" alt="3" border="1"></a>
+<a href="https://ibb.co/FDfJPw8"><img src="https://i.ibb.co/FDfJPw8/3.jpg" alt="3" border="0"></a>
 
 
 4.1.4 I, as an end user, can move to And/Or selector, after I complete my input value in the first input. 
 
-<a href="https://ibb.co/2MdBnQL"><img src="https://i.ibb.co/2MdBnQL/4.png" alt="4" border="1"></a>
+<a href="https://ibb.co/z4yP2H6"><img src="https://i.ibb.co/z4yP2H6/4.jpg" alt="4" border="0"></a>
 
 
 4.1.5 I, as an end user, can fill in the second input as well as to define its condition.
 
-<a href="https://ibb.co/gt7HFqp"><img src="https://i.ibb.co/gt7HFqp/5.png" alt="5" border="1"></a>
+<a href="https://ibb.co/zFWvvqF"><img src="https://i.ibb.co/zFWvvqF/5.jpg" alt="5" border="0"></a>
 
 
 4.1.6 When the modal is being closed, a notification appears indicating that there are filters applied and their number. The grid data stays filtered.
 
-<a href="https://ibb.co/x73pyyf"><img src="https://i.ibb.co/x73pyyf/6.png" alt="6" border="1"></a>
+<a href="https://ibb.co/LxjJMdw"><img src="https://i.ibb.co/LxjJMdw/6.jpg" alt="6" border="0"></a>
 
 
 4.1.7 The list of unique values may include also "Blank cells"
 
-<a href="https://ibb.co/QM18dJM"><img src="https://i.ibb.co/QM18dJM/2-2.png" alt="2-2" border="0"></a>
+<a href="https://ibb.co/jGnQdkN"><img src="https://i.ibb.co/jGnQdkN/2-2.jpg" alt="2-2" border="0"></a>
 
 ### Acceptance criteria 
 
