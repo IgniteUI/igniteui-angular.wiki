@@ -115,9 +115,9 @@ Display density overview for compact, cozy and comfortable:
 ### **6. Loader**
 Loading indicator (indeterminate circular or linear progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. Grid(s) start loading only if needed, after expanding the row that nests these grid(s) or when a user reach them after scrolling down. A grid that needs to load before displaying records, has a fixed height of 100px (based on the height of two rows on comfortable display density).
 
-<a href="https://ibb.co/SX11Ynz"><img src="https://i.ibb.co/SX11Ynz/Linear-progress.png" alt="Linear-progress" border="0"></a>
+<a href="https://ibb.co/JBr0yKJ"><img src="https://i.ibb.co/JBr0yKJ/Circular-progress.png" alt="Circular-progress" border="0"></a>
 
-<a href="https://ibb.co/CJdrvcC"><img src="https://i.ibb.co/CJdrvcC/Circular-progress.png" alt="Circular-progress" border="0"></a>
+<a href="https://ibb.co/MRs1xyX"><img src="https://i.ibb.co/MRs1xyX/Linear-progress.png" alt="Linear-progress" border="0"></a>
 
 
 ### **7. Scroll behavior**
