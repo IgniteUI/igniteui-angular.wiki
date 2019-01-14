@@ -250,6 +250,7 @@ The list below provides details about what changes have been made to the TreeGri
 #### Search
 * Search highlights should work for tree cells
 * Search highlights should work for root and child rows
+* Search highlights should work for both flat and hierarchical data
 * Should navigate search highlights with collapsed rows
 * Should navigate search highlights with paging
 * Should navigate search highlights with paging and collapsed rows
