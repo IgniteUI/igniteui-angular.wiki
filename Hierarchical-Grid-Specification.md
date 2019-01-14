@@ -406,7 +406,10 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Test if navigation up/down works as expected when children have large summary rows.
 ### Feature Integration
 #### MCH:
-*  Should allow initializing hierarchical grid with multi - column headers
+* Should allow initializing hierarchical grid with multi - column headers
+
+#### Updating:
+* Should have separate instances of updating service for parent and children and the same for children of the same island
 
 #### Selection:
 * Should allow only one cell to be selected in the whole hierarchical grid.
