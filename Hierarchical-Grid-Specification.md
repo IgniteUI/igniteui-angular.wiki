@@ -6,8 +6,8 @@
 2. [Overview](#overview)
 3. [User Stories](#user-stories)
 4. [Functionality](#functionality)
-    1. [End User Exprience](#end-user-experience)
-    2. [Developer Exprience](#developer-experience)
+    1. [End User Experience](#end-user-experience)
+    2. [Developer Experience](#developer-experience)
     3. [Globalization/Localization](#globalization)
     4. [User Interface](#user-interface)
     5. [Navigation](#navigation)
@@ -135,10 +135,10 @@ If a row does not consist any records, then empty grid template is being display
 
 1. `IgxHierarchicalGrid` should be able to bind to and display hierarchical data in a "grid of grids"-style view
 2. Each layout should expose the same configuration options as a stand-alone `IgxGrid`
-3. Multiple layouts per parent can be defined for seperate child properties for that record
+3. Multiple layouts per parent can be defined for separate child properties for that record
 4. Layouts are displayed after their parent row is "expanded"
 5. Layout states are preserved during scrolling
-6. Users may enable features for each layout seperately and all features for igxGrid are available for child layouts
+6. Users may enable features for each layout separately and all features for igxGrid are available for child layouts
 ...
 
 ## <a name='functionality'>4. Functionality</a>
@@ -150,7 +150,7 @@ If a row does not consist any records, then empty grid template is being display
 
 ### <a name='developer-experience'>4.2. Developer Experience</a>
 
-`IgxHierarchicalGrid` follows the design guildelines of `IgxGrid` and has similar API and UI.
+`IgxHierarchicalGrid` follows the design guidelines of `IgxGrid` and has similar API and UI.
 
 #### Initialization
 
@@ -168,7 +168,7 @@ Hierarchical row islands are initialized through a component without a template,
 </igx-row-island>
 ```
 
-Both `IgxHierarchicalGridComponent` and `IgxRowIslandComponent` expand from a single abstract class `IgxHierarchicalGridBaseComponent` that exposes the common API. The difference between the tow is that while the `IgxHierarchicalGrid` is bindable and therefore has a `data` property, `IgxRowIsland` does not. Instead it has a `key` property determining the parent property holding the data.
+Both `IgxHierarchicalGridComponent` and `IgxRowIslandComponent` expand from a single abstract class `IgxHierarchicalGridBaseComponent` that exposes the common API. The difference between the two is that while the `IgxHierarchicalGrid` is bindable and therefore has a `data` property, `IgxRowIsland` does not. Instead it has a `key` property determining the parent property holding the data.
 
 Multiple islands per row are supported and are displayed in the order they are specified. Each island should have an unique `key`. The last island from those using duplicate keys is initialized while the rest are ignored.
 
@@ -224,7 +224,7 @@ States are stored per row identifier and represent a state the is opposite to th
 
 #### Load on Demand
 
-Loading on demand is done on application level when the key for a layout does not represent a property in the parent data source (data is only available for each island when requested). Users can subscribe to the `onGridCreated` output to bind newly created grids for certain island based on client-server communication implenentation of their own.
+Loading on demand is done on application level when the key for a layout does not represent a property in the parent data source (data is only available for each island when requested). Users can subscribe to the `onGridCreated` output to bind newly created grids for certain island based on client-server communication implementation of their own.
 
 ```typescript
     export interface IGridCreatedEventArgs {
@@ -241,7 +241,7 @@ Using the information from the parent record identifier (PK or object reference)
 
 #### Feature Integration
 
-The following grid features work on a per grid level, which means that each grid instance manages these features independantly from the rest of the grids.
+The following grid features work on a per grid level, which means that each grid instance manages these features independently from the rest of the grids.
 
 - Group By
 - Sorting
@@ -255,13 +255,24 @@ The following grid features work on a per grid level, which means that each grid
 - Summaries
 
 The following features work on the whole hierarchical grid as follows:
-- Updating
-- Selection 
 
+- Updating
+   Updating requires a special service to function correctly with `IgxHierarchicalGrid` as each grid inside is a separate component and comes with a separate transaction log. In order to achieve that a service factory should be provided that creates new service instances for each component. A provider that can be imported in user applications is exposed as:
+
+    ```typescript
+        export const IgxHierarchicalTransactionServiceFactory = {
+        provide: IgxGridTransaction,
+        useFactory: () => {
+               return () => new IgxHierarchicalTransactionService()
+            }
+        }
+    ```
+    As the grid components of a single row island all show entities of the same type and are likely bound to the same remote end-point, child `IgxHierarchicalGridComponent`-s use the same service instance defined for their parent `IgxRowIslandComponent`. This means that users can obtain and operate with the transactions for every child grid of a given row island with the ```transactions``` property of the row island itself. Adding and deleting rows should still be done through the API of the separate `IgxHierarchicalGridComponents`.
+
+- Selection 
     Only one cell can be selected for the whole hierarchical grid instance.
 
 - Navigation
-
     When navigating up/down if next/prev element is child grid navigation will continue in the related child grid, marking the related cell as selected and focused. In case child cell is outside the current visible view port it should be scrolled into view so that selected cell is always visible.
 
 
