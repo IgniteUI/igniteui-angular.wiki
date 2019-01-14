@@ -49,11 +49,11 @@
 
 ## **As an end user**
 
-**1. I want to have option to perform **Collapse all** action on every row that nests another grid.
+**1. I want to have option to perform **Collapse all** action on every row that nests another grid.**
 
 
 
-**2. I want to be able to collapse all rows that belongs to a grid with one interaction (collapse all action icon in the top left corner of the header of a grid). 
+**2. I want to be able to collapse all rows that belongs to a grid with one interaction (collapse all action icon in the top left corner of the header of a grid).**
 
 _Details:_
 _If a grid initially has at least one row expanded, then the grid has action icon Collapse all._
