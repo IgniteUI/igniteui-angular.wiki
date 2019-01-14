@@ -1,4 +1,4 @@
-# igxGrid Multi-cell Selection Specification
+# [In Progress] igxGrid Multi-cell Selection Specification
 
 ### Contents
 
