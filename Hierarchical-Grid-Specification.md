@@ -49,11 +49,11 @@
 
 ## **As an end user**
 
-### 1. I want to have option to perform **Collapse all** action on every row that nests another grid.
+**1. I want to have option to perform **Collapse all** action on every row that nests another grid.
 
 
 
-### 2. I want to be able to collapse all rows that belongs to a grid with one interaction (collapse all action icon in the top left corner of the header of a grid). 
+**2. I want to be able to collapse all rows that belongs to a grid with one interaction (collapse all action icon in the top left corner of the header of a grid). 
 
 _Details:_
 _If a grid initially has at least one row expanded, then the grid has action icon Collapse all._
@@ -69,7 +69,7 @@ _Cell selection/focusing a cell does not trigger collapse all for that row._
 
 
 
-### **3. I want to be able to select and focus on a cell from a second or other level grid**
+**3. I want to be able to select and focus on a cell from a second or other level grid**
 
 <a href="https://ibb.co/jJPT5qW"><img src="https://i.ibb.co/jJPT5qW/2.png" alt="2" border="0"></a>
 
@@ -81,7 +81,7 @@ _If, I as an end user, put focus on a cell from the top parent grid, then a 4px 
 
 
 
-### **4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
+**4. When I select and focus a cell from a second or other level grid, I want to have visual indication which row nests the grid containing the active cell.**
 
 <a href="https://ibb.co/NVyPJPP"><img src="https://i.ibb.co/NVyPJPP/3.png" alt="3" border="0"></a>
 <a href="https://ibb.co/kKzpSbW"><img src="https://i.ibb.co/kKzpSbW/4.png" alt="4" border="0"></a>
