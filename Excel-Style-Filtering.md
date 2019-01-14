@@ -48,7 +48,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 <a href="https://ibb.co/9gKMgLj"><img src="https://i.ibb.co/9gKMgLj/1.jpg" alt="1" border="0"></a>
 
 
-4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area and moving can be done by having on-click with the mouse on the whole header of the modal window. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be done by having mouse on-click everywhere on the modal header.
+4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header.
 Sorting action in the header is also accessible despite that modal box is opened. If the grid values are being filtered, then sorting is performed on the filtered data. 
 
 <a href="https://ibb.co/BjGY6BH"><img src="https://i.ibb.co/BjGY6BH/2.jpg" alt="2" border="0"></a>
@@ -60,7 +60,7 @@ If, I as an end user, want to change the predefined condition, I can do it by ma
 
 
 4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
-As an end user, instead of typing value, I can also select from the column unique values or choose "Select all".
+As an end user, instead of typing value, I can also select from list with the column unique values or choose "Select all".
 
 <a href="https://ibb.co/FDfJPw8"><img src="https://i.ibb.co/FDfJPw8/3.jpg" alt="3" border="0"></a>
 
@@ -75,7 +75,7 @@ As an end user, instead of typing value, I can also select from the column uniqu
 <a href="https://ibb.co/zFWvvqF"><img src="https://i.ibb.co/zFWvvqF/5.jpg" alt="5" border="0"></a>
 
 
-4.1.6 When the modal is being closed, a notification appears indicating that there are filters applied and their number. The grid data stays filtered.
+4.1.6 When the modal is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
 
 <a href="https://ibb.co/LxjJMdw"><img src="https://i.ibb.co/LxjJMdw/6.jpg" alt="6" border="0"></a>
 
