@@ -113,18 +113,20 @@ Display density overview for compact, cozy and comfortable:
 
 
 ### **6. Loader**
-Loading indicator (indeterminate circular progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. Grid(s) start loading only if needed, after expanding the row that nests these grid(s) or when a user reach them after scrolling down. A grid that needs to load before displaying records, has a fixed height equal to a grid containing header and 3 rows (the exact height in px depends on the display density which defines the row height).
+Loading indicator (indeterminate circular or linear progress bar) appears when a child grid(s) requires to display ongoing process of initial loading. The loader appears within the child grid/grids that is loading, e.g. if in the visible area a user can see 3 grids that require loading, then each of them will display progress indicator. If a row nests a grid/grids which require loading, then the loading progress will be triggered by expanding the row. Grid(s) start loading only if needed, after expanding the row that nests these grid(s) or when a user reach them after scrolling down. A grid that needs to load before displaying records, has a fixed height of 100px (based on the height of two rows on comfortable display density).
 
-<a href="https://ibb.co/mtSqm3G"><img src="https://i.ibb.co/mtSqm3G/Loaders.png" alt="Loaders" border="0"></a>
+<a href="https://ibb.co/SX11Ynz"><img src="https://i.ibb.co/SX11Ynz/Linear-progress.png" alt="Linear-progress" border="0"></a>
+
+<a href="https://ibb.co/CJdrvcC"><img src="https://i.ibb.co/CJdrvcC/Circular-progress.png" alt="Circular-progress" border="0"></a>
 
 
 ### **7. Scroll behavior**
-The scroll behavior concerns the cases when the user has two or more nested grids. Then, each of the grids has its own scroll if needed depending on its height, number of rows, which of the rows are expanded etc. Naturally, the position of the mouse pointer defines which grid is being scrolled. It the user scrolls down/up to the end/beginning of a grid, then its parent grid starts scrolling down/up.
+The scroll behavior concerns the cases when the user has two or more nested grids. Then, each of the grids has its own scroll if needed depending on its height, number of rows, which of the rows are expanded etc. Naturally, the position of the mouse pointer defines which grid is being scrolled - for example if the mouse pointer is above the second level grid from 4 grids totally, the second level grid would be scrolled. It the user scrolls down/up to the end/beginning of a grid, then its first parent grid starts scrolling down/up.
 
 
 ### **8. Nothing to display**
 
-<a href="https://ibb.co/7C8YR5j"><img src="https://i.ibb.co/h9h7ZjL/Nothing-to-display.png" alt="Nothing-to-display" border="0"></a>
+If a row does not consist any records, then empty grid template is being displayed.
 
 
 **Styling details:**
