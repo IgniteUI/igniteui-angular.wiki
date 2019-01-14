@@ -44,7 +44,9 @@ The feature includes the following:
 Developer:
 
 - Should be able to set single or multiple cell selection type.
-- Should be able to add/get/clear range selection with the API.
+- Should be able to `add` range/single selection with the API.
+- Should be able to `get` range/single selection with the API.
+- Should be able to `clear` range/single selection with the API.
 - Should be able to handle multi-selection change event.
 
 End user:
