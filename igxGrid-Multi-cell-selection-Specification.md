@@ -57,7 +57,7 @@ End user:
 - Should be able to **deselect** multiple cells with mouse dragging.
 - Should be able to see status of the selected cells like min, max, sum, count etc. in the summaries area.
 - Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow keys. The selection should be `rectangular`.
-- Should be able to select/deselect **single** cell by long-pressing `Ctrl key` and clicking with the left mouse key on the cells. _Note:_ Selection of **multiple cell ranges** is not possible while holding `Ctrl key`. Only single cells could be selected with `Ctrl key`.
+- Should be able to select/deselect **single** cell by long-pressing `Ctrl key` and clicking with the left mouse key on the cells. _Note:_ Selection of **multiple cell ranges** is not possible while holding `Ctrl key`. Only single cell could be selected with `Ctrl key`.
 
 ### Acceptance criteria 
 
