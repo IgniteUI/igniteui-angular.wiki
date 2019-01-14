@@ -129,10 +129,6 @@ The scroll behavior concerns the cases when the user has two or more nested grid
 If a row does not consist any records, then empty grid template is being displayed.
 
 
-**Styling details:**
-
-<a href="https://ibb.co/TvVVvC4"><img src="https://i.ibb.co/h7PP7qB/Nothing-to-display-explanations.png" alt="Nothing-to-display-explanations" border="0"></a>
-
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
