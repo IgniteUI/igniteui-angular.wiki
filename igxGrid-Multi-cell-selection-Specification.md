@@ -15,6 +15,7 @@
 | Version | User             | Date             | Notes                                     |
 |--------:|------------------|------------------|-------------------------------------------|
 | 0.1     | Zdravko Kolev    | January 11, 2019 | Initial draft                             |
+| 0.2     | Zdravko Kolev    | January 14, 2019 | Adding all remaining sections of the spec |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -37,6 +38,7 @@ The feature includes the following:
 **Copy From/To Microsoft Excel**
 
 1. Select multi-cell range from the `igxGrid` and press `Ctrl + C`. Open `Excel file` and press `Ctrl + V` to paste the selected cells.
+
 2. Select multi-cell range from the `Excel file` and press `Ctrl + C`, select `igxGrid` cell and press `Ctrl + V`. **Note:** If multiple cells are selected, different than the copied cells range, the Paste procedure will be successful as well.
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -44,59 +46,79 @@ The feature includes the following:
 Developer:
 
 - Should be able to set single or multiple cell selection type.
-- Should be able to `add` range/single selection with the API.
-- Should be able to `get` range/single selection with the API.
-- Should be able to `clear` range/single selection with the API.
-- Should be able to handle multi-selection change event.
+- Should be able to `add` multi/single selection with the API.
+- Should be able to `get` multi/single selection with the API.
+- Should be able to `clear` multi/single selection with the API.
+- Should be able to handle multi-selection `change` event.
 
 End user:
 
-- Should be able to select multipe cells with mouse, by dragging and by using keyboard.
-- Should be able to deselect multiple cells with mouse, by dragging and by using keyboard.
+- Should be able to **select** multipe cells with mouse dragging.
+- Should be able to **deselect** multiple cells with mouse dragging.
 - Should be able to see status of the selected cells like min, max, sum, count etc. in the summaries area.
-
+- Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow keys. The selection should be `rectangular`.
+- Should be able to select/deselect **single** cell by long-pressing `Ctrl key` and clicking with the left mouse key on the cells. _Note:_ Selection of **multiple cell ranges** is not possible while holding `Ctrl key`. Only single cell could be selected with `Ctrl key`.
 
 ### Acceptance criteria 
 
 ## <a name='functionality'>3. Functionality</a>
 
-### 3.1. End User Experience
+### [TODO] 3.1. End User Experience
 
-**To be updated with action images after the design meeting**
+[To be updated with action images after the design meeting]
 
 ### 3.2. Developer experience 
 
-The ability to enable multi-cell selection from the UI is by enabling multiCellSelection property.
+The ability to enable multi-cell selection from the UI is by enabling `multiCellSelection` property.
 
-<igx-grid #grid1 [data]="data" multiCellSelection="true">
+```typescript
+<igx-grid #grid1 [data]="data" [multiCellSelection]="true">
     <igx-column *ngFor="let c of columns" [field]="c.field" [groupable]="true">
     </igx-column>
 </igx-grid>
+```
 
-This peroperty will enable the multi-selection to all columns/rows of the grid.
+This peroperty will `enable` the multi-selection to all columns/rows of the grid.
 
 Both `select` and `deselect` capabilities are controllable through the grid's API.
 
-Add multi-cell selection(single and multi):
+**Get selected cells:**
 
 ```typescript
-this.grid.addSelection({
-      rowStart: 4,
-      rowEnd: 8,
-      columnStart: "FirstName",
-      columnEnd: "Age"
+this.grid.selectedCells();
+```
+
+Returns array of the selected IgxGridCellComponent objects.
+
+**Set multi-cell selection(single and multi):**
+
+```typescript
+this.grid.setCellSelection({
+      rowStart: 4, // `number|IgxGridRowComponent` start row index
+      rowEnd: 8, // `number|IgxGridRowComponent` end row index
+      columnStart: "FirstName", // `string|IgxColumnComponent` Column of the starting column
+      columnEnd: "Age" // `string|IgxColumnComponent` Column of the ending column
    });
 ```
 
-Clear multi-cell selection:
+**Clear multi-cell selection:**
 
 ```typescript
-this.grid.clearSelection();
+this.grid.clearCellSelection();
 ```
 
-### 3.3. Globalization/Localization
+### 3.3. Other igxGrid features integration
 
-> Describe any special localization requirements such as the number of localizable strings, regional formats
+* Sorting- When sorting is performed selection **should be cleared**.
+* Paging - On paging selected cells **should remain selected**.
+* Virtualization - Selected cells **should remain selected**.
+* Filtering - When filtering is performed selection **should be cleared**.
+* Row Selection - When `rowSelectable` property is set to `true`, cell selection is `disabled`.
+* Resizing - Selected cells **should remain selected**.
+* Summaries - Should calculate different functions of the selected range.
+* Hiding - **Should deselect the cell** which is part of the hidden column.
+* Pinning - Selected cell **should remain selected**.
+* Updating - Selected cell **should remain selected**.
 
 ### 3.4. User Interface
 
@@ -120,11 +142,22 @@ this.grid.clearSelection();
 
 **Outputs**
 
+| Name                 | Description                 |
+| -------------------- | --------------------------- |
+| _Event emitters _    | Notify for a change         |
+| onSelectionChange   | Used when cell selection has changed, emits when the cell selection has been changed. | 
+
 **Methods**
+
+| Name                 | Description                 |
+| -------------------- | --------------------------- |
+| getCellSelection     | Get the selected cell/cells, returns a list of selected objects |
+| clearCellSelection   | Clears the cell selection   |
+| setCellSelection     | Sets new cell selection     |
 
 ## 4. ARIA Support
 
-## <a name='testing'>5. Test Scenarios</a>
+## <a name='testing'>5. [TODO] Test Scenarios</a>
 
 ### Automation
 

@@ -246,3 +246,16 @@ The list below provides details about what changes have been made to the TreeGri
 * `Space` if Row selectors are enabled pressing space on a selected cell should select its row
 * `Esc` if a cell is opened in edit mode the cell edit mode should be closed and the cell should stay selected.
 * `Enter/F2` if a cell is editable it should toggle cell edit mode.
+
+#### Search
+* Search highlights should work for tree cells
+* Search highlights should work for root and child rows
+* Search highlights should work for both flat and hierarchical data
+* Should navigate search highlights with collapsed rows
+* Should navigate search highlights with paging
+* Should navigate search highlights with paging and collapsed rows
+* Search highlights should work for case sensitive and exact match searches
+* Should update search highlights when filtering
+* Should update search highlights when clearing filter
+* Should update search highlights when sorting
+
