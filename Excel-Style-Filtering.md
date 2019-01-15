@@ -60,11 +60,11 @@ If, I as an end user, want to change the predefined condition, I can do it by ma
 
 As an end user, instead of typing value, I can also select from list with the column unique values or choose "Select all".
 
-<a href="https://ibb.co/Gc1DPhF"><img src="https://i.ibb.co/Gc1DPhF/3-2.png" alt="3-2" border="0"></a>
+<a href="https://ibb.co/W2X9GM7"><img src="https://i.ibb.co/W2X9GM7/3-1.png" alt="3-1" border="0"></a>
 
 If I, as an end user, select more than two values from the list, the second input and the And/Or selector go to disabled, because in ESF more than two filter conditions cannot be displayed, but still the filters are applied on the grid data. 
 
-<a href="https://ibb.co/Yb9gHkr"><img src="https://i.ibb.co/Yb9gHkr/3-1.png" alt="3-1" border="0"></a>
+<a href="https://ibb.co/LrLPVfx"><img src="https://i.ibb.co/LrLPVfx/3-2.png" alt="3-2" border="0"></a>
 
 4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
 
