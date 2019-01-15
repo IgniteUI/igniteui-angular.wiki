@@ -259,3 +259,6 @@ The list below provides details about what changes have been made to the TreeGri
 * Should update search highlights when clearing filter
 * Should update search highlights when sorting
 
+### Manual Testing
+* igxTreeGrid is rendered correctly when initialized in igxTabs
+* igxTreeGrid is rendered correctly when initialized in igxDialog
