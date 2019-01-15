@@ -62,9 +62,7 @@ As an end user, instead of typing value, I can also select from list with the co
 
 <a href="https://ibb.co/W2X9GM7"><img src="https://i.ibb.co/W2X9GM7/3-1.png" alt="3-1" border="0"></a>
 
-If I, as an end user, select more than two values from the list, the second input and the And/Or selector go to disabled, because in ESF more than two filter conditions cannot be displayed, but still the filters are applied on the grid data. 
 
-<a href="https://ibb.co/LrLPVfx"><img src="https://i.ibb.co/LrLPVfx/3-2.png" alt="3-2" border="0"></a>
 
 4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
 
@@ -80,6 +78,10 @@ If I, as an end user, select more than two values from the list, the second inpu
 4.1.5 I, as an end user, can fill in the second input as well as to define its condition.
 
 <a href="https://ibb.co/zFWvvqF"><img src="https://i.ibb.co/zFWvvqF/5.jpg" alt="5" border="0"></a>
+
+If I, as an end user, select more than two values from the list, the second input and the And/Or selector go to disabled, because in ESF more than two filter conditions cannot be displayed, but still the filters are applied on the grid data. 
+
+<a href="https://ibb.co/LrLPVfx"><img src="https://i.ibb.co/LrLPVfx/3-2.png" alt="3-2" border="0"></a>
 
 
 4.1.6 When the modal is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
