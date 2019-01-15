@@ -452,5 +452,13 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 #### Toolbar
 * Should display and apply changed for columns for current grid.
 
+#### igxTabs
+* Should render correctly when initialized in non active tab
+* Should render correctly when initialized in active tab
+
+#### igxDialog
+* Should render correctly when initialized in non visible dialog
+* Should render correctly when initialized in visible dialog
+
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
