@@ -27,7 +27,7 @@ The feature includes the following:
 
 **Variety of multi-cell selection capabilities:**
 
-1. `By mouse drag` - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** Any other existing cell selection will be cleared.
+1. `By mouse drag` - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** Any other existing cell selection will be cleared. The selection should be `rectangular`.
 
 2. `By Ctrl key press and Mouse drag` - Performing mouse drag action while `Ctrl key` is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted.
 
