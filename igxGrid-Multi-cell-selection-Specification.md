@@ -148,8 +148,9 @@ Clears all selected cells.
 
 | Name                 | Description                 |
 | -------------------- | --------------------------- |
-| _Event emitters _    | Notify for a change         |
-| onSelectionChange   | Used when cell selection has changed, emits when the cell selection has been changed. | 
+| Event emitters       | Notify for a change         |
+| onRowSelectionChange    | Used when cell selection has changed, emits when the cell selection has been changed. | 
+| onCellSelectionChange ||
 
 **Methods**
 
