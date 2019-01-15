@@ -4,7 +4,11 @@
 
 1. [Overview](#overview)
 2. [User and Developer Stories](#user-developer-stories)
-3. [API](#API)
+3. [Functionality](#functionality)
+
+    [3.1. Keyboard Navigation](#navigation)
+
+    [3.2. API](#API)
 4. [Test scenarios](#tests)
 5. [ARIA support](#aria-support)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
@@ -51,8 +55,34 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * right - positioning the overlay below (like the combo)
 ![](https://i.ibb.co/XXY7GFJ/Select.png)
 
-# <a name='API'>3. API</a> 
-## API
+# <a name='functionality'>3. Functionality</a>
+
+## <a name='navigation'>3.1. Keyboard Navigation</a> 
+
+* Dropdown list gets displayed when:
+    * input field is clicked
+    * dropdown button is clicked
+    * down arrow + ALT keys are pressed
+    * ENTER key is pressed when select is active
+    * SPACE key is pressed when select is active
+
+* When opened the dropdown list can be closed by:
+    * click on an item of the dropdown list
+    * pressing up arrow + ALT keys
+    * pressing ENTER key 
+    * pressing SPACE key 
+    * pressing ESC key 
+    * clicking outside the dropdown list
+
+* When Dropdown list is opened, navigate through the items with Up/Down arrow keys. 
+
+* An item from the dropdown list can be selected by:
+    * mouse click
+    * ENTER key when item is focused
+    * setting the value property in code
+
+## <a name='API'>3.2. API</a> 
+
 ### Properties
 
  `IgxSelectComponent`
