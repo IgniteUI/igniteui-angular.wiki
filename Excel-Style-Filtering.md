@@ -51,18 +51,25 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header.
 Sorting action in the header is also accessible despite that modal box is opened. If the grid values are being filtered, then sorting is performed on the filtered data. 
 
-<a href="https://ibb.co/BjGY6BH"><img src="https://i.ibb.co/BjGY6BH/2.jpg" alt="2" border="0"></a>
+<a href="https://ibb.co/yB2qGBc"><img src="https://i.ibb.co/yB2qGBc/2-1.png" alt="2-1" border="0"></a>
 
 
 If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
 
-<a href="https://ibb.co/RHhXT6T"><img src="https://i.ibb.co/RHhXT6T/2-1.jpg" alt="2-1" border="0"></a>
+<a href="https://ibb.co/cwMKnZQ"><img src="https://i.ibb.co/cwMKnZQ/2-2.png" alt="2-2" border="0"></a>
 
 
 4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
-As an end user, instead of typing value, I can also select from list with the column unique values or choose "Select all".
 
 <a href="https://ibb.co/FDfJPw8"><img src="https://i.ibb.co/FDfJPw8/3.jpg" alt="3" border="0"></a>
+
+As an end user, instead of typing value, I can also select from list with the column unique values or choose "Select all".
+
+<a href="https://ibb.co/Gc1DPhF"><img src="https://i.ibb.co/Gc1DPhF/3-2.png" alt="3-2" border="0"></a>
+
+If I, as an end user, select more than two values from the list, the second input and the And/Or selector go to disabled, because in ESF more than two filter conditions cannot be displayed, but still the filters are applied on the grid data. 
+
+<a href="https://ibb.co/Yb9gHkr"><img src="https://i.ibb.co/Yb9gHkr/3-1.png" alt="3-1" border="0"></a>
 
 
 4.1.4 I, as an end user, can move to And/Or selector, after I complete my input value in the first input. 
