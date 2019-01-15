@@ -31,7 +31,7 @@ The feature includes the following:
 
 2. `By Ctrl key press and Mouse drag` - Performing mouse drag action while `Ctrl key` is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted.
 
-3. `Instand multi-cell selection` by using `Shift key`. Select single cell and select another single cell by holding the `Shift key`. Cell range between the two cells will be selected. **Note:** If another `second` cell is selected while holding `Shift key` the cell selection range will be updated based on the `first` selected cell position.
+3. `Instand multi-cell selection` by using `Shift key`. Select single cell and select another single cell by holding the `Shift key`. Cell range between the two cells will be selected. **Note:** If another `second` cell is selected while holding `Shift key` the cell selection range will be updated based on the `first` selected cell position (starting point).
 
 4. `Keyboard multi-cell selection` by using the `Arrow keys` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
@@ -55,7 +55,7 @@ End user:
 
 - Should be able to **select** multipe cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
-- Should be able to see status of the selected cells like min, max, sum, count etc. in the summaries area.
+- [To Be Discussed] Should be able to see status of the selected cells like min, max, sum, count etc. in the summaries area.
 - Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow keys. The selection should be `rectangular`.
 - Should be able to select/deselect **single** cell by long-pressing `Ctrl key` and clicking with the left mouse key on the cells. _Note:_ Selection of **multiple cell ranges** is not possible while holding `Ctrl key`. Only single cell could be selected with `Ctrl key`.
 
@@ -63,20 +63,22 @@ End user:
 
 ## <a name='functionality'>3. Functionality</a>
 
-### [TODO] 3.1. End User Experience
+### [TODO - Design team] 3.1. End User Experience
 
 [To be updated with action images after the design meeting]
 
 ### 3.2. Developer experience 
 
-The ability to enable multi-cell selection from the UI is by enabling `multiCellSelection` property.
+The ability to enable multi-cell selection from the UI is by enabling `multiCellSelectable` property.
 
 ```typescript
-<igx-grid #grid1 [data]="data" [multiCellSelection]="true">
+<igx-grid #grid1 [data]="data" [multiCellSelectable]="true">
     <igx-column *ngFor="let c of columns" [field]="c.field" [groupable]="true">
     </igx-column>
 </igx-grid>
 ```
+
+`multiCellSelectable` for consistency with `rowSelectable`
 
 This peroperty will `enable` the multi-selection to all columns/rows of the grid.
 
@@ -88,12 +90,12 @@ Both `select` and `deselect` capabilities are controllable through the grid's AP
 this.grid.selectedCells();
 ```
 
-Returns array of the selected IgxGridCellComponent objects.
+Returns array of the selected IgxGridCellComponent (IgxGridCellComponent {gridAPI: IgxGridAPIService, selection: IgxSelectionAPIService, cdr: ViewRef_, element: ElementRef..)
 
 **Set multi-cell selection(single and multi):**
 
 ```typescript
-this.grid.setCellSelection({
+this.grid.setSelectedCells({
       rowStart: 4, // `number|IgxGridRowComponent` start row index
       rowEnd: 8, // `number|IgxGridRowComponent` end row index
       columnStart: "FirstName", // `string|IgxColumnComponent` Column of the starting column
@@ -104,23 +106,25 @@ this.grid.setCellSelection({
 **Clear multi-cell selection:**
 
 ```typescript
-this.grid.clearCellSelection();
+this.grid.clearSelectedCells();
 ```
+
+Clears all selected cells.
 
 ### 3.3. Other igxGrid features integration
 
 * Sorting- When sorting is performed selection **should be cleared**.
 * Paging - On paging selected cells **should remain selected**.
-* Virtualization - Selected cells **should remain selected**.
+* Virtualization - Selected cells **should remain selected** on scrolling. On continuos dragging of selected cells, the grid should scroll on multi-cell selection.
 * Filtering - When filtering is performed selection **should be cleared**.
-* Row Selection - When `rowSelectable` property is set to `true`, cell selection is `disabled`.
+* Row Selection - When `rowSelectable` property is set to `true`, cell selection should work appropriately.
 * Resizing - Selected cells **should remain selected**.
-* Summaries - Should calculate different functions of the selected range.
+* Summaries - Should calculate different functions of the selected range. When GroupBy is enabled, cell selection should ignore SummaryCells and not select them.
 * Hiding - **Should deselect the cell** which is part of the hidden column.
 * Pinning - Selected cell **should remain selected**.
 * Updating - Selected cell **should remain selected**.
 
-### 3.4. User Interface
+### 3.4. [TODO - Design team] User Interface
 
 ### 3.5. Keyboard Navigation
 
@@ -138,7 +142,7 @@ this.grid.clearCellSelection();
 
 | Name               | Type | Description                 |
 | ------------------ | ---- | --------------------------- |
-| multiCellSelection | bool | Enable multi-cell selection | 
+| multiCellSelectable | bool | Enable multi-cell selection | 
 
 **Outputs**
 
@@ -151,13 +155,13 @@ this.grid.clearCellSelection();
 
 | Name                 | Description                 |
 | -------------------- | --------------------------- |
-| getCellSelection     | Get the selected cell/cells, returns a list of selected objects |
-| clearCellSelection   | Clears the cell selection   |
-| setCellSelection     | Sets new cell selection     |
+| selectedCells        | Get the selected cell/cells, returns a list of selected objects |
+| clearSelectedCells   | Clears the cell selection   |
+| setSelectedCells     | Sets new cell selection     |
 
 ## 4. ARIA Support
 
-## <a name='testing'>5. [TODO] Test Scenarios</a>
+## <a name='testing'>5. [TODO - Phoenix team] Test Scenarios</a>
 
 ### Automation
 
