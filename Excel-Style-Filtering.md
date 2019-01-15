@@ -105,6 +105,21 @@ If I, as an end user, select more than two values from the list, the second inpu
 |  |  |
 
 ## <a name='test-scenarios'>7. Test Scenarios</a>
+### Automation
+* After Entering value in first input, the grid should be filtered, And operator should be selected and if the value is in the list below, it should be selected.
+* If two values with And operator are entered, there shouldn’t be a selection in the list.
+* If two values with Or operator are entered and one of them has operator different from ‘equals’, there shouldn’t be a selection in the list.
+* Changing And/Or operator should reflect in the selection of the list.
+* After selecting a third value in the list, the inputs should be cleared.
+* If three or more values are selected and we enter a new one in the input, the selection should be cleared and the grid should be filtered.
+* Deselecting all values and then selecting two should populate the inputs.
+* Selecting ‘all filters’ item should clear the filter.
+
+### Manual
+Applying filter through API should correctly update filter dialog.
+Clearing filter through API clears UI too.
+
+
 
 ## <a name='references'>8. References</a>
 > [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
