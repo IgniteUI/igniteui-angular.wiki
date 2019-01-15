@@ -621,6 +621,10 @@ This feature is enabled by default, meaning that the grid will always virtualize
     * After dynamically resizing columns horizontal virtualization works as expected.
     * After resizing column, scrolling that column out of view and then returning to it, its new width is persisted.
 
+* igxTabs
+    * igxGrid is rendered correctly when initialized in non active tab
+    * igxGrid is rendered correctly when initialized in non active tab with different dimensions and features enabled
+
 ##### API and Events
 
 * Events
@@ -705,6 +709,5 @@ Define new defaults for grid width/height:
  - Scrolling
        - On navigation with the left arrow key press the scroll should move with the cell selection, till the end of the grid. (same as right key press)
 
-
-
-
+- igxDialog
+  - igxGrid is rendered correctly when initialized in non visible igxDialog (with different dimensions and features enabled)
