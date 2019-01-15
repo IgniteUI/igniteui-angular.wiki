@@ -116,8 +116,8 @@ If I, as an end user, select more than two values from the list, the second inpu
 * Selecting ‘all filters’ item should clear the filter.
 
 ### Manual
-Applying filter through API should correctly update filter dialog.
-Clearing filter through API clears UI too.
+* Applying filter through API should correctly update filter dialog.
+* Clearing filter through API clears UI too.
 
 
 
