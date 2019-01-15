@@ -86,5 +86,14 @@ As an end user, instead of typing value, I can also select from list with the co
 
 ### Acceptance criteria 
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+## <a name='aria-support'>5. ARIA Support</a>
+
+> **Specify only if applicable**
+
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='test-scenarios'>7. Test Scenarios</a>
 
