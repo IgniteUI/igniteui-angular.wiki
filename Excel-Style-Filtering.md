@@ -97,3 +97,6 @@ As an end user, instead of typing value, I can also select from list with the co
 
 ## <a name='test-scenarios'>7. Test Scenarios</a>
 
+## <a name='references'>8. References</a>
+> [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
+> [Per-column Filtering](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-per-column)
