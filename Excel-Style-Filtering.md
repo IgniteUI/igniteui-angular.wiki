@@ -116,6 +116,7 @@ If I, as an end user, select more than two values from the list, the second inpu
 * If three or more values are selected and we enter a new one in the input, the selection should be cleared and the grid should be filtered.
 * Deselecting all values and then selecting two should populate the inputs.
 * Selecting ‘all filters’ item should clear the filter.
+* When dialog is closed and the filter has been changed the filter icon should be updated.
 
 ### Manual
 * Applying filter through API should correctly update filter dialog.
