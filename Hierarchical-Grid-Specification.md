@@ -122,6 +122,7 @@ Loading indicator (indeterminate circular or linear progress bar) appears when a
 
 ### **7. Scroll behavior**
 The scroll behavior concerns the cases when the user has two or more nested grids. Then, each of the grids has its own scroll if needed depending on its height, number of rows, which of the rows are expanded etc. Naturally, the position of the mouse pointer defines which grid is being scrolled - for example if the mouse pointer is above the second level grid from 4 grids totally, the second level grid would be scrolled. It the user scrolls down/up to the end/beginning of a grid, then its first parent grid starts scrolling down/up.
+The default preloader is indeterminate circular loader.
 
 
 ### **8. Nothing to display**
