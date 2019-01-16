@@ -35,12 +35,6 @@ The feature includes the following:
 
 4. `Keyboard multi-cell selection` by using the `Arrow keys` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
-**Copy From/To Microsoft Excel**
-
-1. Select multi-cell range from the `igxGrid` and press `Ctrl + C`. Open `Excel file` and press `Ctrl + V` to paste the selected cells.
-
-2. Select multi-cell range from the `Excel file` and press `Ctrl + C`, select `igxGrid` cell and press `Ctrl + V`. **Note:** If multiple cells are selected, different than the copied cells range, the Paste procedure will be successful as well.
-
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
@@ -55,9 +49,8 @@ End user:
 
 - Should be able to **select** multipe cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
-- [To Be Discussed] Should be able to see status of the selected cells like min, max, sum, count etc. in the summaries area.
 - Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow keys. The selection should be `rectangular`.
-- Should be able to select/deselect **single** cell by long-pressing `Ctrl key` and clicking with the left mouse key on the cells. _Note:_ Selection of **multiple cell ranges** is not possible while holding `Ctrl key`. Only single cell could be selected with `Ctrl key`.
+- Should be able to select single cell and range of cells by long-pressing `Ctrl key` and clicking with the left mouse key on the cells.
 
 ### Acceptance criteria 
 
@@ -119,10 +112,10 @@ Clears all selected cells.
 * Filtering - When filtering is performed selection **should be cleared**.
 * Row Selection - When `rowSelectable` property is set to `true`, cell selection should work appropriately.
 * Resizing - Selected cells **should remain selected**.
-* Summaries - Should calculate different functions of the selected range. When GroupBy is enabled, cell selection should ignore SummaryCells and not select them.
 * Hiding - **Should deselect the cell** which is part of the hidden column.
 * Pinning - Selected cell **should remain selected**.
 * Updating - Selected cell **should remain selected**.
+* Copy from/to excel 
 
 ### 3.4. [TODO - Design team] User Interface
 
@@ -133,6 +126,8 @@ Clears all selected cells.
 - <kbd>Shift</kbd> + <kbd>Arrow Down</kbd> to select the cell below the focused cell.
 - <kbd>Shift</kbd> + <kbd>Arrow Left</kbd> to select the cell on the left of the focused cell.
 - <kbd>Shift</kbd> + <kbd>Arrow Right</kbd> to select the cell on the right of the focused cell.
+
+**When Ctrl key is clicked keyboard navigation functionality [stays the same](https://github.com/IgniteUI/igniteui-angular/wiki/igxGrid-Specification#kb-navigation)**
 
 ### 3.6. API
 
@@ -158,7 +153,7 @@ Clears all selected cells.
 | -------------------- | --------------------------- |
 | selectedCells        | Get the selected cell/cells, returns a list of selected objects |
 | clearSelectedCells   | Clears the cell selection   |
-| setSelectedCells     | Sets new cell selection     |
+| addSelectedCells     | Adds new cell selection     |
 
 ## 4. ARIA Support
 
