@@ -45,7 +45,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * get/set the value that is selected
 * clear the selected value
 * set place holder to show in the input when there is no selected value
-* specify a template for the way data should be visualized inside the dropdown list
+* specify a template with items for the dropdown list
 * be notified, when the value of the input has changed
 * be notified, when the dropdown list of the input is shown
 * be notified, when the dropdown list of the input is hidden
