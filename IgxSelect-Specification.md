@@ -101,8 +101,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | Name            | Description                                                         | Type           |
    |-----------------|---------------------------------------------------------------------|----------------|
    | focused       | Sets/gets if the given item is focused                                | boolean        |
-   | index           | Gets item index                                                     | number         |
-
+ 
 #### Inputs
 
    | Name            | Description                                                         | Type           |
