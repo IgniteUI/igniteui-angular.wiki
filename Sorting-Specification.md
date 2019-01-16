@@ -23,6 +23,7 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | 28.11.18     | Created Spec  |
+| 0.2       | Danail Marinov      | 16.01.19     | Updated Spec  |
 
 
 
@@ -30,12 +31,13 @@
 
 ## <a name='user-stories'>3. User Stories</a>
 **As a developer, I want to:**
-* have a clear sorting indication displayed out of the box for columns on which sorting can be applied (down arrow on hover over the column name label)
+* have a clear sorting indication displayed out of the box for columns on which sorting can be applied (up arrow on hover over the column name label)
 * have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted 
 
 **As an end user, I want to:**
 * know on which columns I can apply sorting 
 * know which columns are currently sorted/unsorted
+* whether ascending or descending sorting is applied
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -43,12 +45,12 @@
 ## <a name='user-interface'>4.2. User Interface</a>
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
-- on hover is displayed a down arrow (indicating that sorting can be performed) at gray.600 and the column label changes to gray.900
+- on hover is displayed an up arrow (indicating that sorting can be performed) at gray.600 and the column label changes to gray.900
 - on active both up/down arrow and label are displayed at gray.900
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
-- when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting down arrow (indicating that sorting can be applied); column label is at gray.900, down arrow is at gray.600
+- when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
 
 - when sorting is being applied - **on active state** the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900; **on hover** is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
 
