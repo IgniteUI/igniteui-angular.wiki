@@ -96,7 +96,7 @@ If I, as an end user, select more than two values from the list, the second inpu
 
 4.1.8 Complex filtering through the API that cannot be displayed with the existing UI components
 
-<a href="https://ibb.co/vx0Fk4F"><img src="https://i.ibb.co/vx0Fk4F/complex-filters.png" alt="complex-filters" border="0"></a>
+<a href="https://ibb.co/s5hPdvh"><img src="https://i.ibb.co/s5hPdvh/complex-filters.png" alt="complex-filters" border="0"></a>
 
 If I, as a developer, apply complex filters through the API and they cannot be displayed with the existing UI, I can see an info message and all the UI components are removed from the modal window except for the Close and Clear all buttons which remain active. Despite that complex filters are not displayed, the grid data is filtered according to the applied filters.
 
