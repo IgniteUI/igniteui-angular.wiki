@@ -64,6 +64,8 @@ _Filtering row is inactive, sorting is applied._
 On inactive filter row, on applied sorting the up/down arrow is at secondary.500 and label is at gray.900
 
 
+
+
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
 
 _Filtering row is active, sorting is idle._
