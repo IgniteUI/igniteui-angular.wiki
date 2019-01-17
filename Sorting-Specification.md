@@ -83,6 +83,8 @@ _Filtering row is active, sorting is applied._
 On active filter row, on applied sorting the up/down arrow is at secondary.500 and label is at gray.900
 
 
+
+
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
 - when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
