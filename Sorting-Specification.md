@@ -45,16 +45,13 @@
 ## <a name='user-interface'>4.2. User Interface</a>
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
-- on hover is displayed an up arrow (indicating that sorting can be performed) at gray.600 and the column label changes to gray.900
+- on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. If we have filtering row active, the sorting action is triggered on click only on the icon.
 - on active both up/down arrow and label are displayed at gray.900
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
 - when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
 
-- when sorting is being applied - **on active state** the column label is maximum displayed, without a sorting arrow (even sorted), but the column label is changed to gray.900; **on hover** is displayed the column label partially plus a sorting up/down arrow (down or up arrow depends on the last performed sorting), both at gray.900
-
-<a href="https://ibb.co/GTzjLm3"><img src="https://i.ibb.co/bJcnZtR/Screen-Shot-2018-11-29-at-11-46-51-AM.png" alt="Screen-Shot-2018-11-29-at-11-46-51-AM" border="0"></a>
 
 ## <a name='navigation'>4.3. Navigation</a>
 ## <a name='api'>4.4. API</a>
