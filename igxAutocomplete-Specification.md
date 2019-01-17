@@ -12,6 +12,8 @@
 - [API](#API)
       - [Output events](#Output-events)
       - [Input properties](#Input-properties)
+- [Assumptions and Limitations](#assumptions-and-limitations)
+- [References](#references)
 
 <!-- tocstop -->
 
@@ -20,7 +22,8 @@
 | Version | Author              | Date       | Notes         |
 | ------- | ------------------- | ---------- | ------------- |
 | 0.1     | Radoslav Karaivanov | 2019-01-08 | Initial Draft |
-| 0.2     | Nikolay Alipiev     | 2019-01-17 | Add test scenarios and `igxAutocompleteHighlightMatch`     |
+| 0.2     | Nikolay Alipiev     | 2019-01-17 | Test scenarios and `igxAutocompleteHighlightMatch`     |
+| 0.3     | Nikolay Alipiev     | 2019-01-17 | Assumptions and Limitations & References sections      |
 
 
 # Overview
@@ -115,3 +118,13 @@ Please follow the guidelines for a combo with a listbox popup defined [here](htt
 - `igxAutocompleteDisabled`: Enable/disable the directive. Does not affect the host component/element.
 - `igxAutocompleteHighlightMatch`: Highlight first match in the drop down
 
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+
+* igxAutocompleteSettings will be limited to positioning strategy settings
+
+## <a name='references'>7. References</a>
+[igxAutocomplete issue](https://github.com/IgniteUI/igniteui-angular/issues/3585)
+
+[Angular Material Autocomplete](https://material.angular.io/components/autocomplete/overview)
+
+[ARIA 1.1 Combobox role](https://www.w3.org/TR/wai-aria/#combobox) and [ARIA 1.1 Combobox with Listbox Popup Examples](https://www.w3.org/TR/wai-aria-practices/examples/combobox/aria1.1pattern/listbox-combo.html)
