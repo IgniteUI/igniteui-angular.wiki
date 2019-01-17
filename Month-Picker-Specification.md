@@ -1,4 +1,4 @@
-# ￼igx-datePicker Specification
+# ￼Month Picker Specification
 
 ### Contents
 [Revision History](#revision-history)
@@ -49,55 +49,27 @@
 Provide an Angular native month and year picker showing similar interface to the igx-calendar but just for the month and year, which lets users select a month/year value. The display format could be customized but the date value is always in UTC ISO 8601 format.
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
-The date picker widgets supports the following use scenarios: 
+The month picker supports the following use scenarios: 
 
-- Highlight todays’ date 
-- Allow fast navigating to the date today 
-- Indicate selected date and have it displayed(in text/input) 
-- Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
-- Allow date setting programmatically 
-- Allow only single date selection 
-- Multiple months displayed 
-- Vertical display 
-- Calendar could displays leading and trailing days from the previous and the following month
-- Calendar supports first day of the week customization (e.g. Sunday or Monday) 
-- Calendar shows in header the selected day (only for single selection)  
-- Calendar allows navigation to other months/years  
-- Date display format is customizable 
-- Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
-- Input Field integration 
-- Allow Hide/Show input label.
-- Allow customization of input label.
+- Indicate selected month and year
+- Allow selection for month/year to be set programmatically 
+- Allow only single selection 
+- Allows navigation to years  
+- Display format is customizable 
+- Year is spin-able with the keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing
 
-![](https://i.ibb.co/9pC1nyN/Date-1.png)
-![](https://image.ibb.co/geC2aV/Horizontal.png)
-![](https://image.ibb.co/dpfYhA/Vertical.png)
+![](https://i.ibb.co/njCcHJ0/Month.png)
+![](https://i.ibb.co/bRm9H25/Year.png)
 
-### <a id='as-an-end-user'>As an end user</a>
-- **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
-- **Story 2**: I want to be able to visually differentiate the current day.
-- **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
-- **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates. Editable date picker allows only for a single date selection and if the use case requires range selection, two editable date pickers should be used.
-- **Story 6**: I want to edit date in a text input when the date picker is editable.
-- **Story 7**: I want to clear the entered value in the input using clear button when the date picker is editable. 
-- **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
-- **Story 9**: I want to be able to navigate the calendar with the keyboard
-
-![](https://i.ibb.co/q1mLD7g/Date-3.png)
-
-- **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
-
-![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
+### <a id='as-an-end-user'>As an end user</a> 
+- **Story 1**: I want to be able to select a month and an year 
+- **Story 2**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
+- **Story 3**: I want to be able to navigate the calendar with the keyboard
 
 
 ### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: I want to be able to implement a date picker in my application. 
-- **Story 2**: I want to specify whether the date picker is editable and shows a dropdown or read-only that prompts a modal dialog.
-- **Story 3**: I want to implement a shortcut for the current day.  
-- **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
-- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
+- **Story 1**: I want to be able to implement a month picker in my application. 
+
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
@@ -153,3 +125,4 @@ Replicate the interactions from the [Date Picker](https://github.com/IgniteUI/ig
 
 ## <a name='references'>6. References</a>
  - [Angular Material Datepicker](https://material.angular.io/components/datepicker/overview)
+ - [Ignite UI for Angular Calendar](https://www.infragistics.com/products/ignite-ui-angular/angular/components/calendar.html)
