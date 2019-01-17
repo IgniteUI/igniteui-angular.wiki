@@ -57,6 +57,7 @@ Filtering row is inactive, sorting is applied.
 
 
 
+
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
 
 Filtering row is active, sorting is on hover.
