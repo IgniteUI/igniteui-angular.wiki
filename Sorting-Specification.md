@@ -24,7 +24,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | 28.11.18     | Created Spec  |
 | 0.2       | Danail Marinov      | 16.01.19     | Updated Spec  |
-
+| 0.3       | Danail Marinov      | 17.01.19     | Updated Spec  |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -45,8 +45,21 @@
 ## <a name='user-interface'>4.2. User Interface</a>
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
-- on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. If we have filtering row active, the sorting action is triggered on click only on the icon.
-- on active both up/down arrow and label are displayed at gray.900
+- on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. 
+
+<a href="https://ibb.co/cLjSmBb"><img src="https://i.ibb.co/cLjSmBb/Sorting-inactive-row-sorting-active.png" alt="Sorting-inactive-row-sorting-active" border="0"></a>
+
+<a href="https://ibb.co/hCwPS1q"><img src="https://i.ibb.co/hCwPS1q/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
+
+
+- If we have filtering row active, the sorting action is triggered on click only on the icon.
+
+<a href="https://ibb.co/bb8MNGF"><img src="https://i.ibb.co/bb8MNGF/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
+
+<a href="https://ibb.co/VYthvXb"><img src="https://i.ibb.co/VYthvXb/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
+
+
+- on active the up/down arrow is secondary.500 and label are displayed at gray.900
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
