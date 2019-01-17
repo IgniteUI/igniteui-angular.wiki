@@ -54,9 +54,11 @@ If the column width is enough to display both full label and sorting arrow on ho
 
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
 
-<a href="https://ibb.co/bb8MNGF"><img src="https://i.ibb.co/bb8MNGF/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
+Filtering row is active, sorting is on hover.
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/ZzVwhyv/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
 
-<a href="https://ibb.co/VYthvXb"><img src="https://i.ibb.co/VYthvXb/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
+Filtering row is active, sorting is applied.
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/VwPcMkx/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
 
 
 - on active the up/down arrow is secondary.500 and label are displayed at gray.900
