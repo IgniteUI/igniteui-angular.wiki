@@ -49,12 +49,13 @@ If the column width is enough to display both full label and sorting arrow on ho
 
 _Filtering row is inactive, sorting is on hover._
 
-<a href="https://imgbb.com/"><img src="https://i.ibb.co/52wNPx7/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/Vtx74Mq/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
 
 _Filtering row is inactive, sorting is applied._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/BN951p4/Sorting-inactive-row-sorting-active.png" alt="Sorting-inactive-row-sorting-active" border="0"></a>
 
+On inactive filter row, when column is sorted, the up/down arrow is secondary.500 and label are displayed at gray.900
 
 
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
@@ -68,7 +69,7 @@ _Filtering row is active, sorting is applied._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7Wv31JK/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
 
-- on active the up/down arrow is secondary.500 and label are displayed at gray.900
+On active filter row, when column is sorted, the up/down arrow is secondary.500 and label are displayed at gray.900
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
