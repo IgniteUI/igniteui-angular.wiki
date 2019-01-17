@@ -47,11 +47,11 @@ If the column width is enough to display both full label and sorting arrow on ho
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
 - on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. 
 
-Filtering row is inactive, sorting is on hover.
+_Filtering row is inactive, sorting is on hover._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/52wNPx7/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
 
-Filtering row is inactive, sorting is applied.
+_Filtering row is inactive, sorting is applied._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/BN951p4/Sorting-inactive-row-sorting-active.png" alt="Sorting-inactive-row-sorting-active" border="0"></a>
 
@@ -60,11 +60,11 @@ Filtering row is inactive, sorting is applied.
 
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
 
-Filtering row is active, sorting is on hover.
+_Filtering row is active, sorting is on hover._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/ZzVwhyv/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
 
-Filtering row is active, sorting is applied.
+_Filtering row is active, sorting is applied._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/VwPcMkx/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
 
