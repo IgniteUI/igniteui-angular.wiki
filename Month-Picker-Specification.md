@@ -80,12 +80,12 @@ All user stories must be satisfied.
 
 - Custom date display format 
     - List of date pattern is used: 
-    - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
-    - **YY**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
-    - **YYYY**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
-    - **M**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
-    - **MM**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
-    - **MMM**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
+    - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-** 
+    - **YY**: year field without century and with leading zero Sample display value: **09** for 2009-06-**
+    - **YYYY**: year field with leading zeros Sample display value: **2009** for 2009-06-**
+    - **M**: month field as digit without leading zero Sample display value: **7** for 2009-07-**
+    - **MM**: month field as digit with leading zero Sample display value: **07** for 2009-07-**
+    - **MMM**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-** 
 
     - |Short month name|Full month name|
       |:---|:---|
