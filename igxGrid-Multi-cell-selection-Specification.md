@@ -106,16 +106,12 @@ Clears all selected cells.
 
 ### 3.3. Other igxGrid features integration
 
-* Sorting- When sorting is performed selection **should be cleared**.
-* Paging - On paging selected cells **should remain selected**.
-* Virtualization - Selected cells **should remain selected** on scrolling. On continuos dragging of selected cells, the grid should scroll on multi-cell selection.
-* Filtering - When filtering is performed selection **should be cleared**.
-* Row Selection - When `rowSelectable` property is set to `true`, cell selection should work appropriately.
-* Resizing - Selected cells **should remain selected**.
-* Hiding - **Should deselect the cell** which is part of the hidden column.
-* Pinning - Selected cell **should remain selected**.
-* Updating - Selected cell **should remain selected**.
-* Copy from/to excel 
+* Sorting - When sorting is performed selection should not be cleared
+* Paging - On paging selected cells should remain selected.
+* Filtering - When filtering is performed selection should not be cleared
+* Resizing - Selected cells should remain selected.
+* Hiding - Should persist selected cells.
+* Pinning - Selected cell should remain selected.
 
 ### 3.4. [TODO - Design team] User Interface
 
