@@ -57,18 +57,16 @@ _Filtering row is inactive, sorting is applied._
 
 
 
-
 - If we have filtering row active, the sorting action is triggered on click only on the icon.
 
 _Filtering row is active, sorting is on hover._
 
-<a href="https://imgbb.com/"><img src="https://i.ibb.co/ZzVwhyv/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
+<a href="https://imgbb.com/"><img src="https://i.ibb.co/pxkSsd1/Sorting-active-row-sorting-hover.png" alt="Sorting-active-row-sorting-hover" border="0"></a>
 
 
 _Filtering row is active, sorting is applied._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7Wv31JK/Sorting-active-row-sorting-active.png" alt="Sorting-active-row-sorting-active" border="0"></a>
-
 
 - on active the up/down arrow is secondary.500 and label are displayed at gray.900
 
