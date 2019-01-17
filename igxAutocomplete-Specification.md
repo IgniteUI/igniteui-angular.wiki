@@ -7,6 +7,7 @@
     + [Developer](#Developer)
     + [End-User](#End-User)
 - [Functionality](#Functionality)
+- [Test Scenarios](#Test)
 - [WAI-ARIA Considerations](#WAI-ARIA-Considerations)
 - [API](#API)
       - [Output events](#Output-events)
@@ -19,6 +20,7 @@
 | Version | Author              | Date       | Notes         |
 | ------- | ------------------- | ---------- | ------------- |
 | 0.1     | Radoslav Karaivanov | 2019-01-08 | Initial Draft |
+| 0.2     | Nikolay Alipiev     | 2019-01-17 | Add test scenarios and `igxAutocompleteHighlightMatch`     |
 
 
 # Overview
@@ -56,6 +58,40 @@ As a developer, I want to be able to:
 # Functionality
 * TBD
 
+# Test Scenarios
+
+* Drop down opening
+    * Do not open when input is focused
+    * Do not open when `igxAutocompleteDisabled` is true
+    * Open when start typing in the input
+    * Do not open browsers' autofill drop down
+
+* Drop down closing
+    * Blur
+    * ESC
+    * Select item with click or ENTER
+
+* Drop down navigation
+    * Navigate through items with Arrow Up/Down
+    * Auto highlight first match when `igxAutocompleteHighlightMatch` is true
+
+* Item selection
+    * Update model on item selection
+
+* Templating
+
+* Custom filtering
+
+* [Input properties](#Input-properties) and [Output events](#Output-events)
+
+* ARIA
+
+* Textarea
+
+* Integration with other components
+
+
+
 # WAI-ARIA Considerations
 Please follow the guidelines for a combo with a listbox popup defined [here](https://www.w3.org/TR/wai-aria-practices-1.1/#combobox).
 
@@ -77,4 +113,5 @@ Please follow the guidelines for a combo with a listbox popup defined [here](htt
 - `igxAutocompleteSettings`: OverlaySettings to be applied when rendering the suggestion panel.
 - `igxAutocompleteItemTemplate`: A `TemplateRef` which when passed in will allow the users custom templating.
 - `igxAutocompleteDisabled`: Enable/disable the directive. Does not affect the host component/element.
+- `igxAutocompleteHighlightMatch`: Highlight first match in the drop down
 
