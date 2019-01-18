@@ -60,37 +60,35 @@ Initially, the dialog window is sticked to the column filtering was applied on. 
 
 <a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/s3HVpf4/Add-filter.png" alt="Add-filter" border="0"></a>
 
+As an end user, instead of typing value, I can also select from list with the column unique values.
 
-4.1.3 As an end user, instead of typing value, I can also select from list with the column unique values.
 
-<a href="https://ibb.co/QjX2F0X"><img src="https://i.ibb.co/QjX2F0X/2-2-Select-from-list.png" alt="2-2-Select-from-list" border="0"></a>
-
-4.1.4 Selection of Adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+4.1.3 Selection of Adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/GkY2sdv"><img src="https://i.ibb.co/GkY2sdv/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
 
-4.1.5 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new input consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
+4.1.4 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new input consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
 
 <a href="https://ibb.co/BtyQMcf"><img src="https://i.ibb.co/BtyQMcf/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
 
 
-4.1.6 After defining filter condition and value, all the grid data is filtered live according to the filters.
+4.1.5 After defining filter condition and value, all the grid data is filtered live according to the filters.
  
 <a href="https://ibb.co/4JzbfWB"><img src="https://i.ibb.co/4JzbfWB/5-First-condition-filled.png" alt="5-First-condition-filled" border="0"></a>
 
 
-4.1.7 As an end user, I can add more than two filters. 
+4.1.6 As an end user, I can add more than two filters. 
 
 <a href="https://ibb.co/BBbwkrF"><img src="https://i.ibb.co/BBbwkrF/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
 
-4.1.8 When the dialogue is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
+4.1.7 When the dialogue is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
 
 <a href="https://ibb.co/LxjJMdw"><img src="https://i.ibb.co/LxjJMdw/6.jpg" alt="6" border="0"></a>
 
 
-4.1.9 The list of unique values may include also "Blank cells" and the whole dialogue can be dragged inside the grid. 
+4.1.8 The list of unique values may include also "Blank cells" and the whole dialogue can be dragged inside the grid. 
 
 <a href="https://ibb.co/Ln0BfK1"><img src="https://i.ibb.co/Ln0BfK1/Blank-cells.png" alt="Blank-cells" border="0"></a>
 
