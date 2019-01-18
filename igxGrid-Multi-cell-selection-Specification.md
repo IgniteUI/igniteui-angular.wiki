@@ -106,13 +106,17 @@ this.grid.selectedRanges(null);
 Clears all selected cells.
 
 ### 3.3. Other igxGrid features integration
+The selection is index based (DOM elements selection).
 
-* Sorting - When sorting is performed selection **should not be cleared**.
-* Paging - On paging selected cells **should not be cleared**.
-* Filtering - When filtering is performed selection **should not be cleared**
+`getSelected()` will return all visible cells based on the data operation.
+
+* Sorting - When sorting is performed selection **should not be cleared**. It will leave currently selected cells the same while sorting ascending or descending.
+* Paging - On paging selected cells **should not be cleared**. Selection will be persisted across pages.
+* Filtering - When filtering is performed selection **should not be cleared**. `getSelected()` will return only the visible cells on filterin. If filtering is cleared it will return the initially selected cells.
 * Resizing - On column resizing selected cells **should not be cleared**.
-* Hiding - Should **should not clear** the selected cells.
-* Pinning - Selected cell **should not be cleared**.
+* Hiding - Should **should not clear** the selected cells. If column is hidden, the cells from the next visible column will be selected.
+* Pinning - Selected cell **should not be cleared**. Same as hiding
+* Group by - On column grouping selected cells **should not be cleared**.
 
 ### 3.4. [TODO - Design team] User Interface
 
