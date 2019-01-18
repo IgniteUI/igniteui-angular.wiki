@@ -16,6 +16,7 @@
 |--------:|------------------|------------------|-------------------------------------------|
 | 0.1     | Zdravko Kolev    | January 11, 2019 | Initial draft                             |
 | 0.2     | Zdravko Kolev    | January 14, 2019 | Adding all remaining sections of the spec |
+| 0.3     | Zdravko Kolev    | January 18, 2019 | Finalyzing spec |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -27,25 +28,27 @@ The feature includes the following:
 
 **Variety of multi-cell selection capabilities:**
 
-1. `By mouse drag` - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** Any other existing cell selection will be cleared. The selection should be `rectangular`.
+1. `By mouse drag` - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** The selection should be `rectangular`.
 
-2. `By Ctrl key press and Mouse drag` - Performing mouse drag action while `Ctrl key` is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted.
+2. `By Ctrl key press and Mouse drag` - Performing mouse drag action while `Ctrl key` is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted (multiple cell selections).
 
 3. `Instand multi-cell selection` by using `Shift key`. Select single cell and select another single cell by holding the `Shift key`. Cell range between the two cells will be selected. **Note:** If another `second` cell is selected while holding `Shift key` the cell selection range will be updated based on the `first` selected cell position (starting point).
 
 4. `Keyboard multi-cell selection` by using the `Arrow keys` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
+5. Continuous multiple cell selection is available, by clicking with the mouse and dragging outside the grid.
+
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
 
-- Should be able to set single or multiple cell selection type.
+- Multiple cell selection shoud be available by default.
 - Should be able to `add` multi/single selection with the API.
 - Should be able to `get` multi/single selection with the API.
 - Should be able to `clear` multi/single selection with the API.
 - Should be able to handle multi-selection `change` event.
 
-End user:
+[TODO - Design Team] End user:
 
 - Should be able to **select** multipe cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
@@ -62,33 +65,28 @@ End user:
 
 ### 3.2. Developer experience 
 
-The ability to enable multi-cell selection from the UI is by enabling `multiCellSelectable` property.
+Multiple cell selection will be available by default, no need to use `Input`
 
 ```typescript
-<igx-grid #grid1 [data]="data" [multiCellSelectable]="true">
+<igx-grid #grid1 [data]="data">
     <igx-column *ngFor="let c of columns" [field]="c.field" [groupable]="true">
     </igx-column>
 </igx-grid>
 ```
 
-`multiCellSelectable` for consistency with `rowSelectable`
 
-This peroperty will `enable` the multi-selection to all columns/rows of the grid.
+**Get/Set selected cells:**
 
-Both `select` and `deselect` capabilities are controllable through the grid's API.
-
-**Get selected cells:**
-
+Get:
 ```typescript
-this.grid.selectedCells();
+this.grid.selectedRanges();
 ```
 
-Returns array of the selected IgxGridCellComponent (IgxGridCellComponent {gridAPI: IgxGridAPIService, selection: IgxSelectionAPIService, cdr: ViewRef_, element: ElementRef..)
+Returns array of Objects based on the Cell values.
 
-**Set multi-cell selection(single and multi):**
-
+Set:
 ```typescript
-this.grid.setSelectedCells({
+this.grid.selectedRanges({
       rowStart: 4, // `number|IgxGridRowComponent` start row index
       rowEnd: 8, // `number|IgxGridRowComponent` end row index
       columnStart: "FirstName", // `string|IgxColumnComponent` Column of the starting column
@@ -99,19 +97,20 @@ this.grid.setSelectedCells({
 **Clear multi-cell selection:**
 
 ```typescript
-this.grid.clearSelectedCells();
+this.grid.selectedRanges([]);
+this.grid.selectedRanges(null);
 ```
 
 Clears all selected cells.
 
 ### 3.3. Other igxGrid features integration
 
-* Sorting - When sorting is performed selection should not be cleared
-* Paging - On paging selected cells should remain selected.
-* Filtering - When filtering is performed selection should not be cleared
-* Resizing - Selected cells should remain selected.
-* Hiding - Should persist selected cells.
-* Pinning - Selected cell should remain selected.
+* Sorting - When sorting is performed selection **should not be cleared**.
+* Paging - On paging selected cells **should not be cleared**.
+* Filtering - When filtering is performed selection **should not be cleared**
+* Resizing - On column resizing selected cells **should not be cleared**.
+* Hiding - Should **should not clear** the selected cells.
+* Pinning - Selected cell **should not be cleared**.
 
 ### 3.4. [TODO - Design team] User Interface
 
@@ -129,12 +128,6 @@ Clears all selected cells.
 
 **IgxGridComponent**
 
-**Inputs**
-
-| Name               | Type | Description                 |
-| ------------------ | ---- | --------------------------- |
-| multiCellSelectable | bool | Enable multi-cell selection | 
-
 **Outputs**
 
 | Name                 | Description                 |
@@ -147,9 +140,7 @@ Clears all selected cells.
 
 | Name                 | Description                 |
 | -------------------- | --------------------------- |
-| selectedCells        | Get the selected cell/cells, returns a list of selected objects |
-| clearSelectedCells   | Clears the cell selection   |
-| addSelectedCells     | Adds new cell selection     |
+| selectedRanges       | Gets/Sets the selected cells, returns array of selected Objects |
 
 ## 4. ARIA Support
 
