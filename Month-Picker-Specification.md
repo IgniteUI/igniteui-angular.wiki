@@ -56,7 +56,8 @@ The month picker supports the following use scenarios:
 - Allow only single selection 
 - Allows navigation to years  
 - Display format is customizable 
-- Year is spin-able with the keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing
+- Year is spin-able in year view with the keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing
+- Year is spin-able in month view when the year is in focus with the keys LEFT/RIGHT and PageUP/PageDown allow incrementing/decrementing
 
 ![](https://i.ibb.co/njCcHJ0/Month.png)
 ![](https://i.ibb.co/bRm9H25/Year.png)
@@ -69,7 +70,7 @@ The month picker supports the following use scenarios:
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a month picker in my application. 
-- **Story 2**: I want to be able to set the month/year format. 
+- **Story 2**: I want to be able to set the month/year date format. 
 
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
