@@ -38,6 +38,8 @@ The feature includes the following:
 
 5. Continuous multiple cell selection is available, by clicking with the mouse and dragging outside the grid.
 
+6. Clicking with the left mouse key while holding Ctrl key will add single cell ranges into the selected cells collection.
+
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
