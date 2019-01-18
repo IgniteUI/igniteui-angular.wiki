@@ -43,7 +43,7 @@
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
 |:---|:---|:---|:---|
-|igniteui-angular||#3126|MonthPicker - new component - feature request|
+|igniteui-angular||[#3126](https://github.com/IgniteUI/igniteui-angular/issues/3126)|MonthPicker - new component - feature request|
 
 ## <a id='objectives'>Objectives</a>
 Provide an Angular native month and year picker showing similar interface to the igx-calendar but just for the month and year, which lets users select a month/year value. The display format could be customized but the date value is always in UTC ISO 8601 format.
