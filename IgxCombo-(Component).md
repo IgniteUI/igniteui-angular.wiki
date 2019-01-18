@@ -21,6 +21,7 @@
 | 0.5     | Nikolay Alipiev  | June 6, 2018   | Features and API Update                   |
 | 0.6     | Nikolay Alipiev  | June 20, 2018  | Features and API Update                   |
 | 0.7     | Plamena Miteva   | June 20, 2018  | Test Scenarios Update                     |
+| 1.1     | Viktor Slavov    | Jan 18, 2019   | Add input group templating                |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -61,6 +62,9 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
     - be able to specify which property should be used for the value
 * bind the control to a remote set of data 
 * specify a template for the way data should be visualized inside the dropdown
+* specify a template for (or straight up remove) the icon for the combo's "clear" button
+* specify a template for (or straight up remove) the icon for the combo's "toggle" button
+* template the combo's read-only input like I would a standard input-group, using `igx-prefix`, `igx-suffix` and `igx-label`
 * alter the data to which the control is bound during runtime
 * filter the data of the dropdown during runtime
 * be notified, when the value of the input has changed
@@ -71,6 +75,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 
 ### Automation
 * Combo's input text box is read-only and user is not able to type in
+* Combo's input text box can be customized with elements of a standard `igx-input-group` (e.g. label, prefix, suffix)
 * Dropdown menu popup gets displayed when 
     - dropdown button is pressed
     - down arrow key is pressed
