@@ -48,7 +48,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 <a href="https://ibb.co/9gKMgLj"><img src="https://i.ibb.co/9gKMgLj/1.jpg" alt="1" border="0"></a>
 
 
-4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the modal. In the modal window are placed UI controls for:
+4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger dialog window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
 - sorting with predefined Ascending sorting
 - pinning column 
 - hiding column
@@ -56,9 +56,20 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
 - Close and Clear all (disabled until adding filter) buttons
 
-Initially, the modal window is sticked to the column filtering was applied on. The modal window is draggable along the grid area. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that modal box is opened.
+Initially, the dialog window is sticked to the column filtering was applied on. The dialog window is draggable along the grid area. The "drag" icon indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that dialog box is opened.
 
-<a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/dKg5sTv/Add-filter.png" alt="Add-filter" border="0"></a>
+<a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/s3HVpf4/Add-filter.png" alt="Add-filter" border="0"></a>
+
+
+4.1.3 Selection of adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+
+<a href="https://ibb.co/hm1gLJX"><img src="https://i.ibb.co/hm1gLJX/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
+
+
+---
+
+
+
 
 If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
 
