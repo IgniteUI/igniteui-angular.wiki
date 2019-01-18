@@ -72,7 +72,7 @@ As an end user, instead of typing value, I can also select from list with the co
 
 4.1.4 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new input consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
 
-<a href="https://ibb.co/BtyQMcf"><img src="https://i.ibb.co/BtyQMcf/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
+<a href="https://ibb.co/QCjTFyZ"><img src="https://i.ibb.co/QCjTFyZ/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
 
 
 4.1.5 After defining filter condition and value, all the grid data is filtered live according to the filters.
