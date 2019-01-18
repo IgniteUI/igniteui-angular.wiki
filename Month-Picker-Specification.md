@@ -69,6 +69,7 @@ The month picker supports the following use scenarios:
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a month picker in my application. 
+- **Story 2**: I want to be able to set the month/year format. 
 
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
