@@ -40,7 +40,6 @@
 ### 1. I should be able to apply all grid options on every grid of every level:
 * summaries - https://github.com/IgniteUI/igniteui-angular/wiki/Summaries-Specification 
 * filtering - https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row
-* group by - https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification
 * column pinning - https://github.com/IgniteUI/igniteui-angular/wiki/Column-Pinning
 * etc.
 
