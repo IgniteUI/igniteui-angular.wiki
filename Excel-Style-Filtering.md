@@ -61,61 +61,39 @@ Initially, the dialog window is sticked to the column filtering was applied on. 
 <a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/s3HVpf4/Add-filter.png" alt="Add-filter" border="0"></a>
 
 
-4.1.3 Selection of adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+4.1.3 As an end user, instead of typing value, I can also select from list with the column unique values.
 
-<a href="https://ibb.co/hm1gLJX"><img src="https://i.ibb.co/hm1gLJX/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
+<a href="https://ibb.co/QjX2F0X"><img src="https://i.ibb.co/QjX2F0X/2-2-Select-from-list.png" alt="2-2-Select-from-list" border="0"></a>
 
+4.1.4 Selection of Adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
----
-
-
-
-
-If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
-
-<a href="https://ibb.co/cwMKnZQ"><img src="https://i.ibb.co/cwMKnZQ/2-2.png" alt="2-2" border="0"></a>
-
-As an end user, instead of typing value, I can also select from list with the column unique values or choose "Select all".
-
-<a href="https://ibb.co/W2X9GM7"><img src="https://i.ibb.co/W2X9GM7/3-1.png" alt="3-1" border="0"></a>
+<a href="https://ibb.co/GkY2sdv"><img src="https://i.ibb.co/GkY2sdv/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
 
+4.1.5 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new input consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
 
-4.1.3 After typing at least one symbol, the And/Or selector, the second input and the Clear filters button go from disabled to inactive. Plus that, all the grid data is filtered live according to the typed value. The predefined value of the And/Or selector is And.
-
-<a href="https://ibb.co/FDfJPw8"><img src="https://i.ibb.co/FDfJPw8/3.jpg" alt="3" border="0"></a>
-
+<a href="https://ibb.co/BtyQMcf"><img src="https://i.ibb.co/BtyQMcf/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
 
 
-4.1.4 I, as an end user, can move to And/Or selector, after I complete my input value in the first input. 
-
-<a href="https://ibb.co/z4yP2H6"><img src="https://i.ibb.co/z4yP2H6/4.jpg" alt="4" border="0"></a>
-
-
-4.1.5 I, as an end user, can fill in the second input as well as to define its condition.
-
-<a href="https://ibb.co/zFWvvqF"><img src="https://i.ibb.co/zFWvvqF/5.jpg" alt="5" border="0"></a>
-
-If I, as an end user, select more than two values from the list, the second input and the And/Or selector go to disabled, because in ESF more than two filter conditions cannot be displayed, but still the filters are applied on the grid data. 
-
-<a href="https://ibb.co/LrLPVfx"><img src="https://i.ibb.co/LrLPVfx/3-2.png" alt="3-2" border="0"></a>
+4.1.6 After defining filter condition and value, all the grid data is filtered live according to the filters.
+ 
+<a href="https://ibb.co/4JzbfWB"><img src="https://i.ibb.co/4JzbfWB/5-First-condition-filled.png" alt="5-First-condition-filled" border="0"></a>
 
 
-4.1.6 When the modal is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
+4.1.7 As an end user, I can add more than two filters. 
+
+<a href="https://ibb.co/BBbwkrF"><img src="https://i.ibb.co/BBbwkrF/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
+
+
+4.1.8 When the dialogue is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
 
 <a href="https://ibb.co/LxjJMdw"><img src="https://i.ibb.co/LxjJMdw/6.jpg" alt="6" border="0"></a>
 
 
-4.1.7 The list of unique values may include also "Blank cells"
+4.1.9 The list of unique values may include also "Blank cells" and the whole dialogue can be dragged inside the grid. 
 
-<a href="https://ibb.co/jGnQdkN"><img src="https://i.ibb.co/jGnQdkN/2-2.jpg" alt="2-2" border="0"></a>
+<a href="https://ibb.co/Ln0BfK1"><img src="https://i.ibb.co/Ln0BfK1/Blank-cells.png" alt="Blank-cells" border="0"></a>
 
-
-4.1.8 Complex filtering through the API that cannot be displayed with the existing UI components
-
-<a href="https://ibb.co/s5hPdvh"><img src="https://i.ibb.co/s5hPdvh/complex-filters.png" alt="complex-filters" border="0"></a>
-
-If I, as a developer, apply complex filters through the API and they cannot be displayed with the existing UI, I can see an info message. All the UI components are removed from the modal window except for the Close and Clear all buttons which remain active. Despite that complex filters are not displayed, the grid data is filtered according to the applied filters.
 
 
 ### Acceptance criteria 
