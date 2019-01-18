@@ -65,7 +65,7 @@ As an end user, instead of typing value, I can also select from list with the co
 
 <a href="https://ibb.co/QjX2F0X"><img src="https://i.ibb.co/QjX2F0X/2-2-Select-from-list.png" alt="2-2-Select-from-list" border="0"></a>
 
-4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/GkY2sdv"><img src="https://i.ibb.co/GkY2sdv/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
