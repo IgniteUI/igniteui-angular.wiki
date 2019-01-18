@@ -56,12 +56,14 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
 - Close and Clear all (disabled until adding filter) buttons
 
-Initially, the dialog window is sticked to the column filtering was applied on. The dialog window is draggable along the grid area. The "drag" icon indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that dialog box is opened.
+Initially, the dialog window is sticked to the column filtering was applied on and all values from the list with column values are selected. The dialog window is draggable along the grid area. The "drag" icon indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that dialog box is opened.
 
 <a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/s3HVpf4/Add-filter.png" alt="Add-filter" border="0"></a>
 
+
 As an end user, instead of typing value, I can also select from list with the column unique values.
 
+<a href="https://ibb.co/QjX2F0X"><img src="https://i.ibb.co/QjX2F0X/2-2-Select-from-list.png" alt="2-2-Select-from-list" border="0"></a>
 
 4.1.3 Selection of Adding custom filter opens another dialog window where the user can custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
