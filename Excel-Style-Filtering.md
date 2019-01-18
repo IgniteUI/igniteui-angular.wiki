@@ -22,7 +22,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinovv | Jan 10, 2019      | Initial draft           |
-
+| 0.2       | Danail Marinovv | Jan 18, 2019      | Update           |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -48,11 +48,17 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 <a href="https://ibb.co/9gKMgLj"><img src="https://i.ibb.co/9gKMgLj/1.jpg" alt="1" border="0"></a>
 
 
-4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. Initially, there is a predefined condition selected (according to the type of column). The And/Or selector, the second input and the Clear filter button are disabled until the user types at least one symbol in the first input. The modal window is draggable along the grid area. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header.
-Sorting action in the header is also accessible despite that modal box is opened. If the grid values are being filtered, then sorting is performed on the filtered data. 
+4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger modal window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the modal. In the modal window are placed UI controls for:
+- sorting with predefined Ascending sorting
+- pinning column 
+- hiding column
+- option for adding custom filter base on the type of column (numeric, text etc)
+- inactive search bar plus list of all column values for quick filtering (by selecting them)
+- Close and Clear all (disabled until adding filter) buttons
 
-<a href="https://ibb.co/yB2qGBc"><img src="https://i.ibb.co/yB2qGBc/2-1.png" alt="2-1" border="0"></a>
+Initially, the modal window is sticked to the column filtering was applied on. The modal window is draggable along the grid area. The "drag" icon indicates that the modal window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that modal box is opened.
 
+<a href="https://ibb.co/s3HVpf4"><img src="https://i.ibb.co/dKg5sTv/Add-filter.png" alt="Add-filter" border="0"></a>
 
 If, I as an end user, want to change the predefined condition, I can do it by manual selection of the condition inside the input or I can press Shift+tab to put focus on the condition selector and then trigger the dropdown with Enter.
 
