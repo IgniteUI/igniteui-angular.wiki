@@ -48,7 +48,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 <a href="https://ibb.co/9gKMgLj"><img src="https://i.ibb.co/9gKMgLj/1.jpg" alt="1" border="0"></a>
 
 
-4.1.2 The Excel style filtering is opened by selecting the filter action icon which trigger dialog window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
+4.1.2 The Excel style filtering is opened by selecting the filter action icon which triggers dialog window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
 - sorting with predefined Ascending sorting
 - pinning column 
 - hiding column
