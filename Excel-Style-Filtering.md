@@ -85,12 +85,12 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/BBbwkrF"><img src="https://i.ibb.co/BBbwkrF/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
 
-4.1.7 When the dialogue is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
+4.1.7 When the dialog is being closed, a notification appears indicating that there are filters applied and their total number. The grid data stays filtered.
 
 <a href="https://ibb.co/LxjJMdw"><img src="https://i.ibb.co/LxjJMdw/6.jpg" alt="6" border="0"></a>
 
 
-4.1.8 The list of unique values may include also "Blank cells" and the whole dialogue can be dragged inside the grid. 
+4.1.8 The list of unique values may include also "Blank cells" and the whole dialog can be dragged inside the grid. 
 
 <a href="https://ibb.co/Ln0BfK1"><img src="https://i.ibb.co/Ln0BfK1/Blank-cells.png" alt="Blank-cells" border="0"></a>
 
