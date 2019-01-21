@@ -254,6 +254,8 @@ Description for all functionalities.
 
  - **Data Binding** � any type of services could be used for data binding. The Grid will focus on presenting data and delegate data access to a service.
 
+ - **Load on Demand** - the `shouldGenerate` public property allows for re-generation of columns when data arrives asynchronously from the creation of the control. Additionally the `isLoading` input can be used to show a loading template that can be modified. 
+
  - **Export to excel** - grid should provide the ability data to be exported into a Microsoft Excel document.
  
  ## <a name='end-user-experience'>4.1 End User Experience</a>  
@@ -437,7 +439,8 @@ Keyboard navigation:
 | oddRowCSS | CSS applied to odd Grid rows | string - default value is empty string |
 | rowHeight | Set row height | number - default value '50' |
 | sortingExpressions | Set sorting expressions | |
-| columnWidth| Set default column width| string - default value is null.|
+| columnWidth | Set default column width| string - default value is null.|
+| isLoading | Sets if the grid is waiting for data | bool - default value `false` |
 
 #### Outputs
 
