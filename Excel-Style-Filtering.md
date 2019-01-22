@@ -93,7 +93,7 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/xjGff3C"><img src="https://i.ibb.co/xjGff3C/7-Filters-applied.png" alt="7-Filters-applied" border="0"></a>
 
 
-4.1.8 The list of unique values may include also "Blank cells" and the whole dialog can be dragged inside the grid. 
+4.1.8 The list of unique values may include also "Blank cells".
 
 <a href="https://ibb.co/SX3Xnjd"><img src="https://i.ibb.co/SX3Xnjd/Blank-cells.png" alt="Blank-cells" border="0"></a>
 
