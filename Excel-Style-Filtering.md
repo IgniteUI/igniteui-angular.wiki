@@ -88,7 +88,7 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/k9FkjCR"><img src="https://i.ibb.co/k9FkjCR/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
 
-4.1.7 When the dialog is being closed, the filter icon on which filtering has been applied changes its color to Secondary.500 indicating that filters are applied. The grid data stays filtered.
+4.1.7 When the dialog is being closed, the filter icon on which filtering has been applied changes its color to Secondary.500 indicating that filters are applied. The grid data got filtered.
 
 <a href="https://ibb.co/xjGff3C"><img src="https://i.ibb.co/xjGff3C/7-Filters-applied.png" alt="7-Filters-applied" border="0"></a>
 
