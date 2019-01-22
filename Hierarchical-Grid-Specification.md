@@ -243,11 +243,9 @@ Using the information from the parent record identifier (PK or object reference)
 
 The following grid features work on a per grid level, which means that each grid instance manages these features independently from the rest of the grids.
 
-- Group By
 - Sorting
 - Filtering
 - Paging
-- Grouping
 - Multi-column headers
 - Hiding
 - Pinning
@@ -274,6 +272,10 @@ The following features work on the whole hierarchical grid as follows:
 
 - Navigation
     When navigating up/down if next/prev element is child grid navigation will continue in the related child grid, marking the related cell as selected and focused. In case child cell is outside the current visible view port it should be scrolled into view so that selected cell is always visible.
+
+The following features are no supported and not exposed in the API of the Hierarchical Grid.
+
+- Group By
 
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
@@ -422,14 +424,6 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Pinning:
 * Pinning area separator shouldn't overlap row islands when rows are expanded
-
-#### Grouping:
-##### Automation:
-* Child grids data should be correct after grouping in parent grid.
-* Data should be displayed correctly when children are expanded.
-* Virtualization should work as expected when scrolling in grid with expanded children and grouped columns.
-##### Manual:
-* Should not be possible to drag a column to the group area of another grid
 
 #### Sorting
 * Child grids data should be correct after sorting parent grid.
