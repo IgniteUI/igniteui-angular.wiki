@@ -230,30 +230,30 @@ The selection is index based (DOM elements selection).
 		*  Select a range and pin a column from this range. The selection should not be changed
 		*  Select a range from pinned column. Unpin this column. The selection should not be changed
 *  GroupBy:
-		*  It should be possible to select a range with mouse drag when there are groped columns.
-		*  When select a range and then group by a column same rows and cells should be selected.
-		*  When range is selected and remove grouped column. Same cells should be selected
-		*  When select a range and collapse a croup row. The next rows should be selected.
-		*  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
+		**  It should be possible to select a range with mouse drag when there are groped columns.
+		**  When select a range and then group by a column same rows and cells should be selected.
+		**  When range is selected and remove grouped column. Same cells should be selected
+		**  When select a range and collapse a croup row. The next rows should be selected.
+		**  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
 *  Moving
-		*  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
-		*  When range is selected and move a column inside a selection. It cells should be selected
+		**  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
+		**  When range is selected and move a column inside a selection. It cells should be selected
 *  Summaries
-- It should be possible to select a range with mouse drag when summaries are enabled
-- When enable/disable summaries should not change selection.
-- When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
+		** It should be possible to select a range with mouse drag when summaries are enabled
+		** When enable/disable summaries should not change selection.
+		** When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
 *  Crud
-		*  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
-		*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
-		*  When a range is selected and add new row, the selection should not be changed
-		*  When a range is selected and update a row, the selection should not be changed
-		*  When a range is selected and update a cell, the selection should not be changed
-		*  When transactions are enabled and add/delete/update a row, the selection should not be changed
+		**  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
+		**  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
+		**  When a range is selected and add new row, the selection should not be changed
+		**  When a range is selected and update a row, the selection should not be changed
+		**  When a range is selected and update a cell, the selection should not be changed
+		**  When transactions are enabled and add/delete/update a row, the selection should not be changed
 *  Search
-		*  When a range is selected, the search should highlight the found results in the selected cells.
+		**  When a range is selected, the search should highlight the found results in the selected cells.
 * Row Selectors
-		* Selecting/deselecting a row should not change cell selection
-		* When a row is selected it should stay selected when a range is selected
+		** Selecting/deselecting a row should not change cell selection
+		** When a row is selected it should stay selected when a range is selected
 
 ### Manual
 
