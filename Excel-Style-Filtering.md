@@ -22,7 +22,8 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinovv | Jan 10, 2019      | Initial draft           |
-| 0.2       | Danail Marinovv | Jan 18, 2019      | Update           |
+| 0.2       | Danail Marinovv | Jan 18, 2019      | Update                  |
+| 0.3       | Danail Marinovv | Jan 22, 2019      | Update                  |
 
 
 ## <a name='overview'>2. Overview</a>
