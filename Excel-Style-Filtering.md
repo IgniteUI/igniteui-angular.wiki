@@ -54,9 +54,11 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 - hiding column
 - option for adding custom filter base on the type of column (numeric, text etc)
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
-- Close and Clear all (disabled until adding filter) buttons
+- Cancel and Apply buttons
 
-Initially, the dialog window is sticked to the column filtering was applied on and all values from the list with column values are selected. The dialog window is draggable along the grid area. The "drag" icon indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the modal header. Sorting action in the header is also accessible despite that dialog box is opened.
+Initially, the dialog window is sticked to the column filtering was applied on and all values from the list. The column values are selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. 
+Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
+Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
 
 <a href="https://ibb.co/5cSVjdV"><img src="https://i.ibb.co/5cSVjdV/2-Add-filter.png" alt="2-Add-filter" border="0"></a>
 
@@ -65,24 +67,25 @@ As an end user, instead of typing value, I can also select from list with the co
 
 <a href="https://ibb.co/mvrRvNR"><img src="https://i.ibb.co/mvrRvNR/2-2-Select-from-list.png" alt="2-2-Select-from-list" border="0"></a>
 
-4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection (similar to Excel UX) and the focus is put on the value input. Filters can be fully edited and removed, as well as new filter input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+
+4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. Filters can be fully edited and removed, as well as new filters input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/St57CQy"><img src="https://i.ibb.co/St57CQy/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
 
-4.1.4 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new input consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
+4.1.4 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new filter consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
 
 <a href="https://ibb.co/TKGsYfM"><img src="https://i.ibb.co/TKGsYfM/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
 
 
-4.1.5 After defining filter condition and value, all the grid data is filtered live according to the filters.
+4.1.5 After defining filter condition and value, all the grid data stays unfiltered until user's confirmation.
  
-<a href="https://ibb.co/DQVn2x9"><img src="https://i.ibb.co/DQVn2x9/5-First-condition-filled.png" alt="5-First-condition-filled" border="0"></a>
+<a href="https://ibb.co/nsbn4fp"><img src="https://i.ibb.co/nsbn4fp/5-First-condition-filled.png" alt="5-First-condition-filled" border="0"></a>
 
 
 4.1.6 As an end user, I can add more than two filters. 
 
-<a href="https://ibb.co/Nn8v8DR"><img src="https://i.ibb.co/Nn8v8DR/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
+<a href="https://ibb.co/k9FkjCR"><img src="https://i.ibb.co/k9FkjCR/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
 
 4.1.7 When the dialog is being closed, the filter icon on which filtering has been applied changes its color to Secondary.500 indicating that filters are applied. The grid data stays filtered.
