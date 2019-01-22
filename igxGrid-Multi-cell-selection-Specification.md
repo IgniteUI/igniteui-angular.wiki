@@ -171,89 +171,89 @@ The selection is index based (DOM elements selection).
 * When event is canceled it should not be possible to select a range with mouse drag
 * When event is canceled it should not be possible to select a cell with and without holding Ctrl key
 * Should be able to add multi cell with API(event should not be fired):
-		*Test selection of single cell
-		*Test with 2 cells in the view port
-		*Test with 1 cell in view and one not visible
-		*Test with 2 not visible cells
-		*Test adding new range when there is already added range
-		*Test adding multiple ranges
-		*Test adding multiple ranges when they have same cells
-		*Test adding multiple ranges when some of their cell are same
-		*Test when start/end column is hidden
-		*Test when start/end column does not exist.
+	* Test selection of single cell
+	* Test with 2 cells in the view port
+	* Test with 1 cell in view and one not visible
+	* Test with 2 not visible cells
+	* Test adding new range when there is already added range
+	* Test adding multiple ranges
+	* Test adding multiple ranges when they have same cells
+	* Test adding multiple ranges when some of their cell are same
+	* Test when start/end column is hidden
+	* Test when start/end column does not exist.
 * Should be able to clear selection with API:
-		*Test clearing selection when there are not visible cells
-		*Test clearing selection when there is single cell selected
-		*Test clearing selection when there are no selected cells(event should not be fired)
+	* Test clearing selection when there are not visible cells
+	* Test clearing selection when there is single cell selected
+	* Test clearing selection when there are no selected cells(event should not be fired)
 		
 #### Keyboard
 
 * Range selection can be selected by clicking on cell holding Shift key and pressing Arrow keys:
-		* Test pressing arrow Up/Down/Left/Right and combinations of them
-		* Test pressing arrow key when it will need to move scroll(verify the event is fired)
-		* Test pressing arrow key when the cell cannot be moved(for example it is first row cell and press arrow left). The event should not be fired
+	* Test pressing arrow Up/Down/Left/Right and combinations of them
+	* Test pressing arrow key when it will need to move scroll(verify the event is fired)
+	* Test pressing arrow key when the cell cannot be moved(for example it is first row cell and press arrow left). The event should not be fired
 * Test changing the region with pressing arrow keys(for example when a region is selected with the keyboard and select smaller region)
 * When select a region with the keyboard and stop holding the Shift key when press Arrow keys only the cell next to active cell should be selected (according to the type of arrow key)
 * When a region is selected and press Ctrl+ Arrow keys the keyboard navigations should go to the Leftmost/Rightmost/top/bottom cell in the row according to the arrow key and only this cell should be selected
 * When the event is canceled it should not be possible to select range or cell with the keyboard
 * Test keyboard scenarios when there are grouped rows:
-		* Test the when there are grouped rows and press Shift key + arrow key Up/Down it will select the next cell and will continue the region without including the group row(test events)
-		* Test the when there are grouped rows and press Shift key + arrow key Left/Right it will not change selection(event should not be fired)
-		* Test when first select a group row and press Shift key with arrow Down it will select the cell under it and can select a region
+	* Test the when there are grouped rows and press Shift key + arrow key Up/Down it will select the next cell and will continue the region without including the group row(test events)
+	* Test the when there are grouped rows and press Shift key + arrow key Left/Right it will not change selection(event should not be fired)
+	* Test when first select a group row and press Shift key with arrow Down it will select the cell under it and can select a region
 * Test keyboard when summaries and grouping are enabled:
-		* Test when a cell is selected and press Shift+Arrow Up/Down and there is a summary cell. The selection will not be changed and the summary cell should not be activated and the event should not be fired
-		* When a range selection is started and go on a summary cell with navigation and press arrow Left/Right keys holding Shift key this will not change the selection and when press arrow Up/Down will continue the range selection
-		* Test when first activate a summary cell and start holding the chift key
+	* Test when a cell is selected and press Shift+Arrow Up/Down and there is a summary cell. The selection will not be changed and the summary cell should not be activated and the event should not be fired
+	* When a range selection is started and go on a summary cell with navigation and press arrow Left/Right keys holding Shift key this will not change the selection and when press arrow Up/Down will continue the range selection
+	* Test when first activate a summary cell and start holding the chift key
 
 #### Integration
 
 *  Sorting:
-		*  Select a range and sort a column. Same dom elements should be selected and the selection will not change. The event should not be fired.
-		*  Test when the range selection contains not visible cells and change sort. Same columns and rows should be selected and selection event should not be fired.
+	*  Select a range and sort a column. Same dom elements should be selected and the selection will not change. The event should not be fired.
+	*  Test when the range selection contains not visible cells and change sort. Same columns and rows should be selected and selection event should not be fired.
 *  Filtering:
-		*  Select a range and filter with rows which contains the selected cells. The selection should be at same rows and column and event should not be fired.
-		*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
-		*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
+	*  Select a range and filter with rows which contains the selected cells. The selection should be at same rows and column and event should not be fired.
+	*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
+	*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
 *  Paging
-		*  Select a range and change page. The same range should be selected on the next page
-		*  Select a range and change a page where are less rows. When call getSelected should return only cells on this page.
-		*  Select a range and change items per page to be less than selected cells. getSelected should return correct values. When return items pre page the correct cells should be selected.
+	*  Select a range and change page. The same range should be selected on the next page
+	*  Select a range and change a page where are less rows. When call getSelected should return only cells on this page.
+	*  Select a range and change items per page to be less than selected cells. getSelected should return correct values. When return items pre page the correct cells should be selected.
 *  Resizing
-		*  Select a range and resize a column. Selection should not be changed.
+	*  Select a range and resize a column. Selection should not be changed.
 *  Hiding:
-		*  Select a range and hide a column which is included in the range. The next columns cells should be selected. Event should not be fired.
-		*  Hide a column. Select a range which contains this column. Show column. Range should include this column and will not include the last column.
-		*  Select a range which includes the last grid column. Hide the last grid column. The selection will be changed and getSelected should returns correct values. Event should not be fired. Show column. Previous selection should be shown
+	*  Select a range and hide a column which is included in the range. The next columns cells should be selected. Event should not be fired.
+	*  Hide a column. Select a range which contains this column. Show column. Range should include this column and will not include the last column.
+	*  Select a range which includes the last grid column. Hide the last grid column. The selection will be changed and getSelected should returns correct values. Event should not be fired. Show column. Previous selection should be shown
 *  Pinning:
-		*  By mouse drag it should be able to select a range from not pinned to pinned columns. Test when the scroll is moved(all the cells between the start column and pinned column should be selected)
-		*  By mouse drag it should be possible to select from pinned to not pinned columns. Test than the scroll is moved all the cells between pinned and current column should be selected
-		*  Select a range and pin a column from this range. The selection should not be changed
-		*  Select a range from pinned column. Unpin this column. The selection should not be changed
+	*  By mouse drag it should be able to select a range from not pinned to pinned columns. Test when the scroll is moved(all the cells between the start column and pinned column should be selected)
+	*  By mouse drag it should be possible to select from pinned to not pinned columns. Test than the scroll is moved all the cells between pinned and current column should be selected
+	*  Select a range and pin a column from this range. The selection should not be changed
+	*  Select a range from pinned column. Unpin this column. The selection should not be changed
 *  GroupBy:
-		* **  It should be possible to select a range with mouse drag when there are groped columns.
-* 		**  When select a range and then group by a column same rows and cells should be selected.
-* 		**  When range is selected and remove grouped column. Same cells should be selected
-* 		**  When select a range and collapse a croup row. The next rows should be selected.
-* 		**  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
+	*  It should be possible to select a range with mouse drag when there are groped columns.
+	*  When select a range and then group by a column same rows and cells should be selected.
+	*  When range is selected and remove grouped column. Same cells should be selected
+	*  When select a range and collapse a croup row. The next rows should be selected.
+	*  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
 *  Moving
-		**  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
-		**  When range is selected and move a column inside a selection. It cells should be selected
+	*  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
+	*  When range is selected and move a column inside a selection. It cells should be selected
 *  Summaries
-		** It should be possible to select a range with mouse drag when summaries are enabled
-		** When enable/disable summaries should not change selection.
-		** When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
+	* It should be possible to select a range with mouse drag when summaries are enabled
+	* When enable/disable summaries should not change selection.
+	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
 *  Crud
-		**  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
-		**  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
-		**  When a range is selected and add new row, the selection should not be changed
-		**  When a range is selected and update a row, the selection should not be changed
-		**  When a range is selected and update a cell, the selection should not be changed
-		**  When transactions are enabled and add/delete/update a row, the selection should not be changed
+	*  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
+	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
+	*  When a range is selected and add new row, the selection should not be changed
+	*  When a range is selected and update a row, the selection should not be changed
+	*  When a range is selected and update a cell, the selection should not be changed
+	*  When transactions are enabled and add/delete/update a row, the selection should not be changed
 *  Search
-		**  When a range is selected, the search should highlight the found results in the selected cells.
+	*  When a range is selected, the search should highlight the found results in the selected cells.
 * Row Selectors
-		** Selecting/deselecting a row should not change cell selection
-		** When a row is selected it should stay selected when a range is selected
+	* Selecting/deselecting a row should not change cell selection
+	* When a row is selected it should stay selected when a range is selected
 
 ### Manual
 
