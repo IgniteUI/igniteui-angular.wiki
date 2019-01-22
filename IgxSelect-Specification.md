@@ -100,11 +100,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | Name            | Description                                                         | Type           |
    |-----------------|---------------------------------------------------------------------|----------------|
    | focused       | Sets/gets if the given item is focused                                | boolean        |
- 
-#### Inputs
-
-   | Name            | Description                                                         | Type           |
-   |-----------------|---------------------------------------------------------------------|----------------|
    | value           | The item value.                                                     | any            |
    | selected        | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
    | disabled        | Sets/Gets if the given item is disabled                             | boolean        |
@@ -118,8 +113,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | open            | Opens the IgxSelect.       | overlaySettings?        |
    | close           | Closes the IgxSelect.      | none                    |
  
-### Events/Outputs
-
+### Events
 `IgxSelectComponent`
 
    | Name        | Description                                                             | Cancelable | Parameters |
