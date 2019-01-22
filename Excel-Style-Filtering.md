@@ -83,7 +83,7 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/nsbn4fp"><img src="https://i.ibb.co/nsbn4fp/5-First-condition-filled.png" alt="5-First-condition-filled" border="0"></a>
 
 
-4.1.6 As an end user, I can add more than two filters. 
+4.1.6 As an end user, I can add more than two filters. The size of the dialog does not change, a scroll appears instead.
 
 <a href="https://ibb.co/k9FkjCR"><img src="https://i.ibb.co/k9FkjCR/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
