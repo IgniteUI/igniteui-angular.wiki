@@ -230,11 +230,11 @@ The selection is index based (DOM elements selection).
 		*  Select a range and pin a column from this range. The selection should not be changed
 		*  Select a range from pinned column. Unpin this column. The selection should not be changed
 *  GroupBy:
-		**  It should be possible to select a range with mouse drag when there are groped columns.
-		**  When select a range and then group by a column same rows and cells should be selected.
-		**  When range is selected and remove grouped column. Same cells should be selected
-		**  When select a range and collapse a croup row. The next rows should be selected.
-		**  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
+		* **  It should be possible to select a range with mouse drag when there are groped columns.
+* 		**  When select a range and then group by a column same rows and cells should be selected.
+* 		**  When range is selected and remove grouped column. Same cells should be selected
+* 		**  When select a range and collapse a croup row. The next rows should be selected.
+* 		**  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
 *  Moving
 		**  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
 		**  When range is selected and move a column inside a selection. It cells should be selected
