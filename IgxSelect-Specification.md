@@ -37,6 +37,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * have an input that allows me to select a single item from a dropdown list
 * be able to easily and quickly navigate through the list of items
 * be able to select and confirm one option from the dropdown list by using my keyboard
+* be able to iterate selection through all items that begin with a certain character by pressing that key
+* be able to type the first few characters of the option to select and confirm it from the dropdown list by using my keyboard
 * be able to close the dropdown list without selecting anything
 * see the currently selected item when opening the dropdown list
 
@@ -64,23 +66,27 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * Dropdown list gets displayed when:
     * input field is clicked
     * dropdown button is clicked
-    * down arrow + ALT keys are pressed
+    * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
 
 * When opened the dropdown list can be closed by:
     * click on an item of the dropdown list
-    * pressing up arrow + ALT keys
+    * pressing up/down arrow + ALT keys
     * pressing ENTER key 
     * pressing SPACE key 
     * pressing ESC key 
     * clicking outside the dropdown list
+    * dropdown button is clicked again
 
 * When Dropdown list is opened, navigate through the items with Up/Down arrow keys. 
+* When Dropdown list is opened, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (speed of pressing should not matter).
+* When Dropdown list is opened, navigate to a certain item by rapidly typing in the first few characters.
 
 * An item from the dropdown list can be selected by:
     * mouse click
     * ENTER key when item is focused
+    * SPACE key when item is focused
     * setting the value property in code
 
 ## <a name='API'>3.2. API</a> 
