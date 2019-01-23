@@ -38,9 +38,11 @@ The feature includes the following:
 
 4. `Keyboard multi-cell selection` by using the `Arrow keys` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
-5. Continuous multiple cell selection is available, by clicking with the mouse and dragging outside the grid.
+5. `Keyboard multi-cell selection` by using the `Ctrl+Arrow keys` and `Ctrl+Home/End` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
-6. Clicking with the left mouse key while holding Ctrl key will add single cell ranges into the selected cells collection.
+6. Continuous multiple cell selection is available, by clicking with the mouse and dragging outside the grid.
+
+7. Clicking with the left mouse key while holding Ctrl key will add single cell ranges into the selected cells collection.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -56,7 +58,7 @@ Developer:
 
 - Should be able to **select** multipe cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
-- Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow keys. The selection should be `rectangular`.
+- Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow, Ctrl+Arrow, Ctrl+Home/End keys. The selection should be `rectangular`.
 - Should be able to select single cell and range of cells by long-pressing `Ctrl key` and clicking with the left mouse key on the cells.
 
 ### Acceptance criteria 
@@ -129,8 +131,12 @@ The selection is index based (DOM elements selection).
 - <kbd>Shift</kbd> + <kbd>Arrow Down</kbd> to select the cell below the focused cell.
 - <kbd>Shift</kbd> + <kbd>Arrow Left</kbd> to select the cell on the left of the focused cell.
 - <kbd>Shift</kbd> + <kbd>Arrow Right</kbd> to select the cell on the right of the focused cell.
-
-**When Ctrl key is clicked keyboard navigation functionality [stays the same](https://github.com/IgniteUI/igniteui-angular/wiki/igxGrid-Specification#kb-navigation)**
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Arrow Up</kbd> to select all cells above the focused cell to the top cell in the column.
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Arrow Down</kbd> to select all cells below the focused cell to the bottom cell in the column.
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Arrow Left</kbd> to select all cells on the left of the focused cell to the first one in the row.
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Arrow Right</kbd> to select all cells on the right of the focused cell to the last one in the row.
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Home</kbd> to select all cells above and on the left of the focused cell to the first one in the grid.
+- <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>End</kbd> to select all cells below and on the right of the focused cell to the last one in the grid.
 
 ### 3.6. API
 
