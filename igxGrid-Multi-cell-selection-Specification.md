@@ -177,7 +177,7 @@ Drag selection event is not cancelable
 
 #### Basic
 
-* Should be able to select by mouse drag (event should be fired) 
+* Should be able to select by mouse drag (event should be fired)
 * Should be able to select multiple ranges with Ctrl key and mouse drag (event should be fired)
 * Should be able to select multiple cells with Ctrl key and mouse click (event should be fired)
 * Should be able to select range when click on a cell and hold Shift key and click on another Cell
@@ -186,9 +186,8 @@ Drag selection event is not cancelable
 * When a range is selected and click on a cell in it only the cell should be selected
 * When a range is selected and click on a cell in it and hold a Ctrl key the range should not be changed
 * Should be able to select continues cells by clicking a cell and dragging outside the grid
-* Should be able to add single cell selection with API. Test with cell in the view and with not visible 
-* When event is canceled it should not be possible to select a range with mouse drag
 * When event is canceled it should not be possible to select a cell with and without holding Ctrl key
+* When a range is selected by mouse drag and press Arrow up/down/left/right or tab key the navigation should start from the first active cell.
 * Should be able to add multi cell with API(event should not be fired):
 	* Test selection of single cell
 	* Test with 2 cells in the view port
@@ -213,8 +212,13 @@ Drag selection event is not cancelable
 	* Test pressing arrow key when the cell cannot be moved(for example it is first row cell and press arrow left). The event should not be fired
 * Test changing the region with pressing arrow keys(for example when a region is selected with the keyboard and select smaller region)
 * When select a region with the keyboard and stop holding the Shift key when press Arrow keys only the cell next to active cell should be selected (according to the type of arrow key)
-* When a region is selected and press Ctrl+ Arrow keys the keyboard navigations should go to the Leftmost/Rightmost/top/bottom cell in the row according to the arrow key and only this cell should be selected
-* When the event is canceled it should not be possible to select range or cell with the keyboard
+* When a region is selected and press Ctrl+ Arrow keys the keyboard navigation should go to the Leftmost/Rightmost/top/bottom cell in the row according to the arrow key and only this cell should be selected
+* When press Shift + Ctrl + Arrow Up all cells above the focused cell to the top cell in the column should be selected
+* When press Shift + Ctrl + Arrow Down all cells below the focused cell to the top cell in the column should be selected
+* When press Shift + Ctrl + Arrow Left all cells on the left of the focused cell to the first one in the row should be selected
+* When press Shift + Ctrl + Arrow Right all cells on the right of the focused cell to the last one in the row should be selected
+* When press Shift + Ctrl + Home all cells above and on the left of the focused cell to the first one in the grid should be selected
+* When press Shift + Ctrl + End all cells below and on the right of the focused cell to the last one should be selected.
 * Test keyboard scenarios when there are grouped rows:
 	* Test the when there are grouped rows and press Shift key + arrow key Up/Down it will select the next cell and will continue the region without including the group row(test events)
 	* Test the when there are grouped rows and press Shift key + arrow key Left/Right it will not change selection(event should not be fired)
@@ -234,7 +238,8 @@ Drag selection event is not cancelable
 	*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
 	*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
 *  Paging
-	*  Select a range and change page. The range wount be persistet in the next page.
+	*  Select a range and change page. The range should be cleared and the event should be fired.
+	*  Select a range and change items per page. The range should be cleared and the event should be fired.
 *  Resizing
 	*  Select a range and resize a column. Selection should not be changed.
 *  Hiding:
