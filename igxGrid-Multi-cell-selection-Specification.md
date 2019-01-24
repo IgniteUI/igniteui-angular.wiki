@@ -40,7 +40,7 @@ The feature includes the following:
 
 5. `Keyboard multi-cell selection` by using the `Ctrl+Arrow keys` and `Ctrl+Home/End` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
 
-6. Continuous multiple cell selection is available, by clicking with the mouse and dragging outside the grid.
+6. Continuous multiple cell selection is available, by clicking with the mouse and dragging. Continuous scroll is possible only within Grid's body.
 
 7. Clicking with the left mouse key while holding Ctrl key will add single cell ranges into the selected cells collection.
 
@@ -138,6 +138,14 @@ The selection is index based (DOM elements selection).
 - <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>Home</kbd> to select all cells above and on the left of the focused cell to the first one in the grid.
 - <kbd>Shift</kbd> + <kbd>Ctrl</kbd> + <kbd>End</kbd> to select all cells below and on the right of the focused cell to the last one in the grid.
 
+**Cover the following keyboard interactions while Ctrl + Shift keys are pressed**
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Arrow Up</kbd> to select all cells above the focused cell in the column.
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Arrow Down</kbd> to select all cells below the focused cell in the column.
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Arrow Left</kbd> to select all cells till the start of the row.
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Arrow Right</kbd> to select all cells till the end of the row.
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Home</kbd> to select all cells from the focused cell till the first-most cell in the grid
+- <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>End</kbd> to select all cells from the focused cell till the last-most cell in the grid
+
 ### 3.6. API
 
 **IgxGridComponent**
@@ -155,6 +163,11 @@ The selection is index based (DOM elements selection).
 | Name                 | Description                 |
 | -------------------- | --------------------------- |
 | selectedRanges       | Gets/Sets the selected cells, returns array of selected Objects |
+
+**Events**
+
+Drag selection event is not cancelable 
+
 
 ## 4. ARIA Support
 
