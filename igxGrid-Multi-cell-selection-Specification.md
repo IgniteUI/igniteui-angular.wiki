@@ -115,7 +115,7 @@ The selection is index based (DOM elements selection).
 `getSelected()` will return all visible cells based on the data operation.
 
 * Sorting - When sorting is performed selection **should not be cleared**. It will leave currently selected cells the same while sorting ascending or descending.
-* Paging - On paging selected cells **should not be cleared**. Selection will be persisted across pages.
+* Paging - On paging selected cells **should be cleared**. Selection wont be persisted across pages.
 * Filtering - When filtering is performed selection **should not be cleared**. `getSelected()` will return only the visible cells on filterin. If filtering is cleared it will return the initially selected cells.
 * Resizing - On column resizing selected cells **should not be cleared**.
 * Hiding - Should **should not clear** the selected cells. If column is hidden, the cells from the next visible column will be selected.
