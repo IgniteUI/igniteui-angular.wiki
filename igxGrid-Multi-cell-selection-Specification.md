@@ -234,9 +234,7 @@ Drag selection event is not cancelable
 	*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
 	*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
 *  Paging
-	*  Select a range and change page. The same range should be selected on the next page
-	*  Select a range and change a page where are less rows. When call getSelected should return only cells on this page.
-	*  Select a range and change items per page to be less than selected cells. getSelected should return correct values. When return items pre page the correct cells should be selected.
+	*  Select a range and change page. The range wount be persistet in the next page.
 *  Resizing
 	*  Select a range and resize a column. Selection should not be changed.
 *  Hiding:
