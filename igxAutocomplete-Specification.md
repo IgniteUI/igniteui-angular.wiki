@@ -24,39 +24,50 @@
 | 0.1     | Radoslav Karaivanov | 2019-01-08 | Initial Draft |
 | 0.2     | Nikolay Alipiev     | 2019-01-17 | Test scenarios and `igxAutocompleteHighlightMatch`     |
 | 0.3     | Nikolay Alipiev     | 2019-01-17 | Assumptions and Limitations & References sections      |
+| 0.4     | Nikolay Alipiev     | 2019-01-24 | Update entire specification with new requirements      |
 
 
 # Overview
 The `igxAutocomplete` directive provides a way to enhance a text input by showing a panel
 of suggested options provided by the developer.
 
-The simplest use-case for an end-user should be attaching the directive to an input element and providing an array
-of possible values for the autocomplete behavior. 
+The simplest use-case for an end-user should be attaching the directive to an input element and providing to a template for the panel.
 
 Example:
 
 ```html
-<input type="text" [igxAutocomplete]="completions" />
+<input type="text" [igxAutocomplete]="townsPanel" />
+<igx-drop-down #townsPanel>
+    <igx-drop-down-item *ngFor="let town of towns | startsWith:townSelected" [value]="town">
+        {{town}}
+    </igx-drop-down-item>
+</igx-drop-down>
 ```
 
 # Acceptance criteria
-1. Pass an array of data which will act as the source for autocompletion. 
+1. Pass an template for the panel that will act as an autocompletion drop down. 
 2. Keyboard navigation both inside the drop down panel and the text input while keeping the focus inside the text input.
 3. Selection; with mouse/touch and keyboard.
-3. A condition function for filtering the passed items for the user. A sane default should be provided off the shelf and the user should be able to provide a custom one.
-    + *[Open for consideration]* - the default condition will be case-insensitive `startsWith`
+4. Compatibility support
 
 
 # User Stories
 ### Developer
 As a developer, I want to be able to:
 1. provide my own template for the items in the suggestion panel.
-2. provide my own function which will act as a filter for the items displayed in the suggestion panel.
-3. control and modify where and how is the panel rendered.
-4. listen to and react when a end-user selects an item from the panel.
+2. control and modify where and how is the panel rendered.
+3. listen to and react when a end-user selects an item from the panel.
+4. Enable and disable dynamically the autocomplete panel
 
 ### End-User
-- TBD
+1. Open autocomplete panel when start typing in the input.
+2. Auto selection of the first item, so that it is easily selected with Enter key.
+3. Keyboard navigation both inside the drop down panel and the text input while keeping the focus inside the text input.
+4. Selection; with mouse/touch and keyboard.
+5. Default width of the autocomplete panel should map input or its parent group container.
+6. Closing the panel using ECS, TAB or loosing focus of the input.
+7. Compatibility support
+8. Disable browser default autofill
 
 # Functionality
 * TBD
@@ -73,17 +84,17 @@ As a developer, I want to be able to:
     * Blur
     * ESC
     * Select item with click or ENTER
+    * When disabled is set to true dynamically
 
 * Drop down navigation
     * Navigate through items with Arrow Up/Down
-    * Auto highlight first match when `igxAutocompleteHighlightMatch` is true
+    * Auto highlight first match when panel is opened
 
 * Item selection
-    * Update model on item selection
-
-* Templating
-
-* Custom filtering
+    * Update model on item selection with Enter key or mouse click
+    
+* Panel settings
+    * Use different positioning of the autocomplete
 
 * [Input properties](#Input-properties) and [Output events](#Output-events)
 
@@ -112,11 +123,12 @@ Please follow the guidelines for a combo with a listbox popup defined [here](htt
 *Open for consideration*
 
 - `igxAutocomplete`: an array of objects acting as a "data source" for the suggestion panel.
-- `igxAutocompleteCondition`: a user provided function with the signature `(value: any, term: any) -> boolean` which will act as a filtering condition for the suggestion panel.
 - `igxAutocompleteSettings`: OverlaySettings to be applied when rendering the suggestion panel.
-- `igxAutocompleteItemTemplate`: A `TemplateRef` which when passed in will allow the users custom templating.
 - `igxAutocompleteDisabled`: Enable/disable the directive. Does not affect the host component/element.
-- `igxAutocompleteHighlightMatch`: Highlight first match in the drop down
+
+#### Methods
+- `open` - open autocomplete panel
+- `close` - close autocomplete panel
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
