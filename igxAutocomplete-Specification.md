@@ -61,13 +61,15 @@ As a developer, I want to be able to:
 
 ### End-User
 1. Open autocomplete panel when start typing in the input.
-2. Auto selection of the first item, so that it is easily selected with Enter key.
+2. Auto selection of the first item, so that it can easily be confirmed with Enter key.
 3. Keyboard navigation both inside the drop down panel and the text input while keeping the focus inside the text input.
 4. Selection; with mouse/touch and keyboard.
 5. Default width of the autocomplete panel should map input or its parent group container.
 6. Closing the panel using ECS, TAB or loosing focus of the input.
 7. Compatibility support
 8. Disable browser default autofill
+
+![](https://i.ibb.co/t3vDrpg/Screen-Shot-2019-01-24-at-1-54-40-PM.png)
 
 # Functionality
 * TBD
