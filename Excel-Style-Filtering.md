@@ -89,17 +89,24 @@ As an end user, instead of typing value, I can also select from list with the co
 
 4.1.6 As an end user, I can add more than two filters. The size of the dialog does not change, a scroll appears instead.
 
-<a href="https://ibb.co/k9FkjCR"><img src="https://i.ibb.co/k9FkjCR/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
+<a href="https://ibb.co/6405Dpk"><img src="https://i.ibb.co/6405Dpk/6-Three-conditions.png" alt="6-Three-conditions" border="0"></a>
 
 
 4.1.7 When the dialog is being closed, the filter icon on which filtering has been applied changes its color to Secondary.500 indicating that filters are applied. The grid data got filtered.
 
-<a href="https://ibb.co/xjGff3C"><img src="https://i.ibb.co/xjGff3C/7-Filters-applied.png" alt="7-Filters-applied" border="0"></a>
+<a href="https://ibb.co/5YhQpSG"><img src="https://i.ibb.co/5YhQpSG/7-Filters-applied.png" alt="7-Filters-applied" border="0"></a>
 
 
-4.1.8 The list of unique values may include also "Blank cells".
+4.1.8 The list of unique values may include also "Blank cells". On the design below is shown also example when the dropdown's initial position is changed.
 
-<a href="https://ibb.co/SX3Xnjd"><img src="https://i.ibb.co/SX3Xnjd/Blank-cells.png" alt="Blank-cells" border="0"></a>
+<a href="https://ibb.co/c3nTtTD"><img src="https://i.ibb.co/c3nTtTD/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
+
+
+4.1.9 Column moving can be applied even on opened dropdown. If performed, then dropdown has to stay sticked to the column it has been applied to. 
+
+<a href="https://ibb.co/cXbJkvD"><img src="https://i.ibb.co/cXbJkvD/2-Dropdown-moved-column-end.png" alt="2-Dropdown-moved-column-end" border="0"></a>
+
+<a href="https://ibb.co/FXCFnnx"><img src="https://i.ibb.co/FXCFnnx/2-Dropdown-moved-column-middle.png" alt="2-Dropdown-moved-column-middle" border="0"></a>
 
 
 
