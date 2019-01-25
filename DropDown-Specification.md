@@ -12,16 +12,17 @@
 
 ## Revision History
 
-| Version | User               | Date           | Notes                                     |
-|--------:|--------------------|----------------|-------------------------------------------|
-| 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                             |
-| 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                        |
-| 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                        |
-| 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios             |
-| 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                          |
-| 0.6     | Milko Venkov       | May 15, 2018   | Updating the API                          |
-| 0.7     | Milko Venkov       | July 5, 2018   | Updating specification                    |
-| 0.8     | Milko Venkov       | July 24, 2018  | Add isSelected setter to igxDropDownItem  |
+| Version | User               | Date           | Notes                                      |
+|--------:|--------------------|----------------|--------------------------------------------|
+| 0.1     | Alexander Marinov  | April 20, 2018 | Initial Draft                              |
+| 0.2     | Milko Venkov       | April 25, 2018 | Add changes to API                         |
+| 0.3     | Alexander Marinov  | May 3, 2018    | Add changes to API                         |
+| 0.4     | Alexander Marinov  | May 9, 2018    | Update API and test scenarios              |
+| 0.5     | Milko Venkov       | May 10, 2018   | Updating the API                           |
+| 0.6     | Milko Venkov       | May 15, 2018   | Updating the API                           |
+| 0.7     | Milko Venkov       | July 5, 2018   | Updating specification                     |
+| 0.8     | Milko Venkov       | July 24, 2018  | Add isSelected setter to igxDropDownItem   |
+| 1.1     | Viktor Slavov      | Jan 25, 2019   | Add IgxDropDownGroup section, user stories |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -66,6 +67,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * default opening positions (Top start, Top end, Bottom start, Bottom end, attempt to vertically align the currently selected anchor with the list item.)
 * be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
 * add a separator in the dropdown items so that I can organize them better.
+* be able to group hierarchical data in groups without the need to flatten it
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -83,8 +85,49 @@ igxDropDown.setSelectedItem(2);
 
 Developers can also subscribe to an event emitted before the item selection is completed:
 
-```typescript
+```html
 <igx-dropdown #dropdown (onSelection)="itemSelection($event)"></igx-dropdown>
+```
+
+The ***igx-drop-down-item-group*** component can be used inside of the ***igx-drop-down*** to group ***igx-drop-down-items***. The example below illustrates how to display hierarchical data in drop down groups:
+```typescript
+    // in example.component.ts
+    export class MyExampleComponent {
+        ...
+        foods: any[] =  [{
+            name: 'Vegetables',
+            entries: [{
+                    name: 'Cucumber',
+                    refNo: `00000` 
+                }, {
+                    name: 'Lettuce',
+                    refNo: `00001`
+                },
+                ...
+            ]   
+        }, {
+            name: 'Fruits',
+            entries: [{
+                    name: 'Banana',
+                    refNo: `10000` 
+                }, {
+                    name: 'Tomato',
+                    refNo: `10001`
+                },
+                ...
+            ]   
+        }];
+    }
+```
+```html
+    <!-- in example.component.html -->
+    <igx-drop-down>
+        <igx-drop-down-item-group *ngFor="let foodGroup of foods" [label]="foodGroup.name">
+            <igx-drop-down-item *ngFor="let food of foodGroup.entries" [value]='food.refNo'>
+                {{ food.name }}
+            </igx-drop-down-item>
+        </igx-drop-down-item-group>
+    </igx-drop-down>
 ```
 
 3.3. Keyboard Navigation
@@ -111,7 +154,7 @@ H of an item = 32px
 
 Тext does not wrap.
 
-3.6. API
+3.5. API
 ### Properties
 
  `IgxDropDownComponent`
@@ -141,6 +184,14 @@ H of an item = 32px
    | element         | Get item html element                                               | ElementRef     |
 
    **Note**: igx-dropdown-item API `isSelected` setter will not trigger the `onSelection` event
+   **Note**: if an `igx-drop-down-item` is inside of a disabled `igx-drop-down-item-group`, the `disabled` get will always return `true`
+
+   `IgxDropDownGroupComponent`
+
+   | Name         | Description                                                                                                | Type         |
+   |--------------|------------------------------------------------------------------------------------------------------------|--------------|
+   | disabled     | Sets/gets if the given item group is disabled. When true, disables all drop down items inside of the group | boolean      |
+   | label        | The label of the group. Blank by default                                                                   | string       |
 
 ### Methods
 
@@ -183,6 +234,7 @@ The following components gets the corresponding aria attributes
 * Dropdown will not handle page up and page down key actions.
 * Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle, or by providing `OverlaySettings` with `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
+* The `igx-drop-down-item-group` tag should be used only to group `igx-drop-down-item`s. All other content will be disregarded by the `IgxDropDownGroupComponent`
 
 # <a name='tests'>6. Test Scenarios
 ## Automated
@@ -203,6 +255,8 @@ The following components gets the corresponding aria attributes
 * Disabled items cannot be focused 
 * Disabled items cannot be selected
 * Items do not loose focus when a disabled item is clicked
+* Drop down groups do render all items in them correctly
+* All drop down items in a disabled drop down group are also disabled
 
 ## Manual
 * The dropdown shows/hides in a timely manner with a big number of items
