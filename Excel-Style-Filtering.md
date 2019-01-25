@@ -62,7 +62,7 @@ Initially, the dialog window is sticked to the column filtering was applied on a
 Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
 Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
 
-<a href="https://ibb.co/3NQLh4n"><img src="https://i.ibb.co/3NQLh4n/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
+<a href="https://ibb.co/SXFn9d8"><img src="https://i.ibb.co/SXFn9d8/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
@@ -102,7 +102,7 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/c3nTtTD"><img src="https://i.ibb.co/c3nTtTD/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
 
 
-4.1.9 Column moving can be applied even on opened dropdown. If performed, then dropdown has to stay sticked to the column it has been applied to. 
+4.1.9 Column moving can be applied even on opened dropdown by dragging the columns header. If performed, then dropdown has to stay sticked to the column it has been applied to. Column moving can also be applied from the Move left/right buttons in the dropdown. If the user selects one of these buttons, the column and the dropdown move without closing the dropdown. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
 <a href="https://ibb.co/cXbJkvD"><img src="https://i.ibb.co/cXbJkvD/2-Dropdown-moved-column-end.png" alt="2-Dropdown-moved-column-end" border="0"></a>
 
