@@ -200,7 +200,7 @@ The hierarchical grid instances are uniquely identified by a complex key that is
 
 ```typescript
     export interface IPathSegment {
-        rowID: string | object,
+        rowID: any,
         rowIslandKey: string
     }
 
