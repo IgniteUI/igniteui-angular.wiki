@@ -85,35 +85,20 @@ As a developer, I want to be able to:
     * selecting an item with click or ENTER/SPACE key
     * calling the directive's onBlur() method
     * calling the directive's close() method
-* When disabled is set to true dynamically
+    * disabling the directive dynamically
 
 * Dropdown list is not displayed on input clicking or focusing
+* The autocomplete directive does not use the browsers' autofill feature
+* When disabled, typing a matching value in the input does not open the dropdown list
 * Dropdown list is populated with matching values if any, otherwise remains empty
+* When typing in the input, the dropdown list refreshes on every key stroke and displays the matching items only
 * The first suggestion in the dropdown list is highlighted 
-* Do not open when `igxAutocompleteDisabled` is true
-* Do not open browsers' autofill drop down
-
-    
-
-* Drop down navigation
-    * Navigate through items with Arrow Up/Down
-    * Auto highlight first match when panel is opened
-
-* Item selection
-    * Update model on item selection with Enter key or mouse click
-    
-* Panel settings
-    * Use different positioning of the autocomplete
-
-* [Input properties](#Input-properties) and [Output events](#Output-events)
-
-* ARIA
-
-* Textarea
-
-* Integration with other components
-
-
+* onItemSelected event is triggered on item selection
+* Dropdown items are navigable using Arrow Up/Down keys
+* The width of the dropdown list is equal to the input's width
+* The component/s that use 'igxAutocomlete' directive is positioned accordingly to the overlay settings if any
+* The directive can be used on HTML input or textarea element
+* The directive can be used with Angular Reactive forms
 
 # WAI-ARIA Considerations
 Please follow the guidelines for a combo with a listbox popup defined [here](https://www.w3.org/TR/wai-aria-practices-1.1/#combobox).
