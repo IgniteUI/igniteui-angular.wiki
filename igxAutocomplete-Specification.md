@@ -76,17 +76,24 @@ As a developer, I want to be able to:
 
 # Test Scenarios
 
-* Drop down opening
-    * Do not open when input is focused
-    * Do not open when `igxAutocompleteDisabled` is true
-    * Open when start typing in the input
-    * Do not open browsers' autofill drop down
+* Dropdown menu popup gets displayed when
+    * typing a matching value in the input   
+    * in code calling the public open() method
 
-* Drop down closing
-    * Blur
-    * ESC
-    * Select item with click or ENTER
-    * When disabled is set to true dynamically
+* When opened the dropdown can be closed by
+    * pressing ESC key
+    * selecting an item with click or ENTER/SPACE key
+    * calling the directive's onBlur() method
+    * calling the directive's close() method
+* When disabled is set to true dynamically
+
+* Dropdown list is not displayed on input clicking or focusing
+* Dropdown list is populated with matching values if any, otherwise remains empty
+* The first suggestion in the dropdown list is highlighted 
+* Do not open when `igxAutocompleteDisabled` is true
+* Do not open browsers' autofill drop down
+
+    
 
 * Drop down navigation
     * Navigate through items with Arrow Up/Down
