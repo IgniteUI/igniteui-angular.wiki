@@ -37,15 +37,16 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 * As an end user I want to put multiple filtering conditions in a single column.
 * As an end user I want to have overall experience very similar to Excel filtering.
 * As an end user I want to be able to perform filtering by using one of the unique values in the column (similar to Excel Filtering).
-* As an end user I want to be able to drag the modal window containing the ESF UI components.
+* As an end user I want to be able to drag the dialogue window containing the ESF UI components.
 * As an end user I want to be able to search in all unique values within a column.
 * As an end user I want to be able to perform ascending and descending sorting on a column for filtered and unfiltered values.
 * As an end user I want to be able to move columns within the grid.
+* As an end user I want to be able to hide columns from the grid.
 
 ## <a name='Functionality'>4. Functionality</a>
 
 ### 4.1 End user experience
-4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. Hiding column combobox is place in the toolbar.
+4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. Hiding column combobox is placed in the toolbar.
 
 <a href="https://ibb.co/9TpPyvz"><img src="https://i.ibb.co/9TpPyvz/1-Idle.png" alt="1-Idle" border="0"></a>
 
@@ -53,12 +54,12 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 4.1.2 The Excel style filtering is opened by selecting the filter action icon which triggers dialog window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
 - sorting with predefined Ascending sorting
 - pinning column 
-- hiding column - 
+- hiding column
 - option for adding custom filter base on the type of column (numeric, text etc)
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
 - Cancel and Apply buttons
 
-Initially, the dialog window is sticked to the column filtering was applied on and all values from the list. The column values are selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. 
+Initially, the dialog window is sticked to the column filtering was applied on and all values from the list. The column values are selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. Sorting can be performed also from the very dialog UI.
 Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
 Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
 
@@ -72,7 +73,7 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/HX6srFW"><img src="https://i.ibb.co/HX6srFW/2-Dropdown-selection.png" alt="2-Dropdown-selection" border="0"></a>
 
 
-4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. Filters can be fully edited and removed, as well as new filters input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. Filters can be fully edited and removed, as well as new filters input can be added.  The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/KL2dNfR"><img src="https://i.ibb.co/KL2dNfR/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
