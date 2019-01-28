@@ -134,11 +134,11 @@ If a row does not consist any records, then empty grid template is being display
 > **Must-have before we can consider the feature a sprint candidate**
 
 1. `IgxHierarchicalGrid` should be able to bind to and display hierarchical data in a "grid of grids"-style view
-2. Each layout should expose the same configuration options as a stand-alone `IgxGrid`
-3. Multiple layouts per parent can be defined for separate child properties for that record
-4. Layouts are displayed after their parent row is "expanded"
-5. Layout states are preserved during scrolling
-6. Users may enable features for each layout separately and all features for igxGrid are available for child layouts
+2. Each row island should expose the same configuration options as a stand-alone `IgxGrid`
+3. Multiple row islands per parent can be defined for separate child properties for that record
+4. Row islands are displayed after their parent row is "expanded"
+5. Child grid states are preserved during scrolling
+6. Users may enable features for each row island separately and all features for igxGrid are available for child row islands
 ...
 
 ## <a name='functionality'>4. Functionality</a>
@@ -179,7 +179,7 @@ A simplified diagram of the classes used to create a hierarchical grid follows:
 
 #### Row Islands Auto Generation
 
-Row islands may not be auto-generated. Each layout should be described in the hierarchical grid template.
+Row islands may not be auto-generated. Each one should be described in the hierarchical grid template.
 
 #### Using IgxRowIsland and IgxHierarchicalGrid Instances
 
@@ -196,12 +196,12 @@ The top-most instance is of type `IgxHierarchicalGridComponent`. It spawns a num
 
 `IgxRowIslandComponent` initializes `IgxHierarchicalGridComponent` instances upon row expansion. Option changes on a row island propagate down to its child hierarchical grid instances.
 
-The hierarchical grid instances are uniquely identified by a complex key that is the chain of layout keys and row identifiers that are its parents. The structure is represented by the following.
+The hierarchical grid instances are uniquely identified by a complex key that is the chain of row island keys and row identifiers that are its parents. If there is no primary key for rows, `rowID` would return row instance. The structure is represented by the following.
 
 ```typescript
     export interface IPathSegment {
-        layoutKey: string,
-        id: any
+        rowID: string | object,
+        rowIslandKey: string
     }
 
     export class IgxHierarchicalGridComponent extends IgxHierarchicalGridBaseComponent {
@@ -213,7 +213,7 @@ The hierarchical grid exposes methods that allow to obtain children through such
 
 #### Hierarchical Grid Pipes
 
-There is one specific pipe for hierarchical grids that is responsible for adding elements to initialize layouts in when the row is expanded. The expansion state is read from and applied from the following property of each hierarchical grid.
+There is one specific pipe for hierarchical grids that is responsible for adding elements to initialize row islands in when the row is expanded. The expansion state is read from and applied from the following property of each hierarchical grid.
 
 ```typescript
     @Input()
@@ -224,7 +224,7 @@ States are stored per row identifier and represent a state the is opposite to th
 
 #### Load on Demand
 
-Loading on demand is done on application level when the key for a layout does not represent a property in the parent data source (data is only available for each island when requested). Users can subscribe to the `onGridCreated` output to bind newly created grids for certain island based on client-server communication implementation of their own.
+Loading on demand is done on application level when the key for a row island does not represent a property in the parent data source (data is only available for each island when requested). Users can subscribe to the `onGridCreated` output to bind newly created grids for certain island based on client-server communication implementation of their own.
 
 ```typescript
     export interface IGridCreatedEventArgs {
@@ -237,7 +237,7 @@ Loading on demand is done on application level when the key for a layout does no
     public onGridCreated = new EventEmitter<IGridCreatedEventArgs>();
 ```
 
-Using the information from the parent record identifier (PK or object reference) and the layout instance users are able to obtain the context of the created grid.
+Using the information from the parent record identifier (PK or object reference) and the row island instance users are able to obtain the context of the created grid.
 
 #### Feature Integration
 
@@ -288,7 +288,7 @@ The following features are no supported and not exposed in the API of the Hierar
 
 ### <a name='navigation'>4.5. Navigation</a>
 
-Each layout participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
+Each row island participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
 
 The same applies to navigating up/down via the arrow keys. Navigation continues inside the deeper levels in the hierarchy.
 
@@ -319,7 +319,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
-    | key  | Unique identifier for the layout and the property to read for the array to bind to from a parent record | string | null |  |
+    | key  | Unique identifier for the row island and the property to read for the array to bind to from a parent record | string | null |  |
     | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all records | `boolean`    | `false` | `true`|`false` |
 
 #### Methods
