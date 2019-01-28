@@ -141,7 +141,7 @@ As an end user, instead of typing value, I can also select from list with the co
 * Deselecting all values and then selecting two should populate the inputs.
 * Selecting ‘all filters’ item should clear the filter.
 * When dialog is closed and the filter has been changed the filter icon should be updated.
-* Selecting 'Caontains', 'Does not contain', etc, from the menu should open another filter dialog and populates the correct operator.
+* Selecting 'Contains', 'Does not contain', etc, from the menu should open another filter dialog and populates the correct operator.
 
 ### Manual
 * Applying filter through API should correctly update filter dialog.
