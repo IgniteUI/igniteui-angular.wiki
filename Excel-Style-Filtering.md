@@ -131,7 +131,7 @@ As an end user, instead of typing value, I can also select from list with the co
 * Clicking 'Move left/right' should correctly move the column.
 * Clicking 'Pin/Unpin' column should correctly pin/unpin the column.
 * Clicking 'Hide column' should hide the column.
-* After entering value in first input, the grid should be filtered, 'And' operator should be selected.
+* After entering value in first input, the grid shouldn't be filtered, 'And' operator should be selected and clear button should become inactive.
 * If two values with And operator are entered, there shouldn’t be a selection in the list.
 * If two values with Or operator are entered and one of them has operator different from ‘equals’, there shouldn’t be a selection in the list.
 * If two values with Or operator are entered and they are in the list below, they should be selected.
