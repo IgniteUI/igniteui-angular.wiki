@@ -64,14 +64,13 @@ Initially, the dialog window is sticked to the column filtering was applied on a
 Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
 Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
 As to the keyboard interaction - by using TAB button, I, as an end user, can move focus on each button one after the other. Initially after opening the dialog, the focus is on the Ascending sorting button, so if clicking TAB will move it Descending sorting button. If Sorting action is triggered, it will be executed immediately without closing the dialog. Focusing on the Pin column button and then clicking ENTER will pin the column immediately and will close the dialog, because Pinning column may change column header position. Hiding column would immediately hide the column and close the dialog.
-Focusing on Text (or other depending on the data type) Filter
+Focusing on Text Filter option (the filter type depends on the data type) and the clicking ENTER, will open the menu with filter conditions. I, as an end user, can put focus on each of them using TAB and can trigger one of them by confirming with ENTER. Then, this dialog will be closed and the Custom Auto-filter will open.
 
 <a href="https://ibb.co/SXFn9d8"><img src="https://i.ibb.co/SXFn9d8/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
-
-As an end user, instead of typing value, I can also select from list with the column unique values.
+If using keyboard in the Search field, the focus will be placed first on the condition type (in the design below is shown condition Contains). Selecting with ENTER will trigger dropdown (similar to Filtering row UX) with all possible conditions. After selecting one of them and confirming with ENTER, the focus will be moved to the value input. Of course, as an end user, I can skip selection of condition and typing value manually and can select from list with the column unique values.
 
 <a href="https://ibb.co/HX6srFW"><img src="https://i.ibb.co/HX6srFW/2-Dropdown-selection.png" alt="2-Dropdown-selection" border="0"></a>
 
