@@ -75,12 +75,13 @@ If using keyboard in the Search field, the focus will be placed first on the con
 <a href="https://ibb.co/HX6srFW"><img src="https://i.ibb.co/HX6srFW/2-Dropdown-selection.png" alt="2-Dropdown-selection" border="0"></a>
 
 
-4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. Filters can be fully edited and removed, as well as new filters input can be added.  The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
+4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added. The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/KL2dNfR"><img src="https://i.ibb.co/KL2dNfR/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
 
 
-4.1.4 The Custom AutoFilter contains inputs where the user can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new filter consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
+4.1.4 The Custom AutoFilter contains inputs where I, as an end user, can define condition, type value or select (using the input dropdown) from the column values. In this dialog can be added more filters and removed the existing ones. If, I as an end user, add more filters, every new filter consists of two inputs - one for condition and another for specific value, as well as And/Or selector. After typing at least one symbol, the Clear filter button goes from disabled to inactive.
+Using keyboard navigation I, as an end user, can move to the value input (to start typing manually) or trigger the dropdown with this column unique values. After confirming my selection with ENTER, the focus moves to the Remove condition action icon. When it is focused, I, as an end user, can confirm removing the condition with ENTER which will remove also the And/Or selector attached to the condition input. Using the keyboard navigation, I, as an end user, can navigate to Add filter button, then Clear filter, Cancel and Apply.
 
 <a href="https://ibb.co/SmkwsRd"><img src="https://i.ibb.co/SmkwsRd/4-Defne-first-filter-focused.png" alt="4-Defne-first-filter-focused" border="0"></a>
 
