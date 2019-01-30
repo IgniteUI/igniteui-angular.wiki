@@ -25,6 +25,7 @@
 | 0.2       | Danail Marinov  | Jan 18, 2019      | Update                  |
 | 0.3       | Danail Marinov  | Jan 22, 2019      | Update                  |
 | 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
+| 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
 
 ## <a name='overview'>2. Overview</a>
 The Excel Style Filtering allow users to execute filtering based on the experience of the Excel style filtering plus some general UX improvements. The Excel style filtering reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter reacts when filtering condition/s has been set externally for its corresponding column. The Excel style filtering exposes to the end user a subset of filtering operations that can be applied to the whole grid following the experience that Excel user got used to.
@@ -51,7 +52,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 <a href="https://ibb.co/9TpPyvz"><img src="https://i.ibb.co/9TpPyvz/1-Idle.png" alt="1-Idle" border="0"></a>
 
 
-4.1.2 The Excel style filtering is opened by selecting the filter action icon which triggers dialog window. There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
+4.1.2 The Excel style filtering is opened by selecting the filter action icon which triggers dialog window or with ENTER (after having focus on the ESF action icon). There is indication on the header cell showing that filtering is applied on it plus the name of the column on the header of the dialog. In the dialog window are placed UI controls for:
 - sorting with predefined Ascending sorting
 - pinning column 
 - hiding column
@@ -59,9 +60,10 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
 - Cancel and Apply buttons
 
-Initially, the dialog window is sticked to the column filtering was applied on and all values from the list. The column values are selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. Sorting can be performed also from the very dialog UI.
+Initially, the dialog window is sticked to the column filtering was applied on and all values from the list. The column values are all selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. Sorting can be performed also from the very dialog UI.
 Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
 Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
+As to the keyboard interaction - by using TAB button, I, as an end user, can move focus on each button one after the other. Initially after opening the dialog, the focus is on the Ascending sorting button, so if clicking TAB will move it Descending sorting button. Triggering Sorting action will execute it immediately without closing the dialog. Focusing on the Pin column button and then clicking ENTER will pin the column immediately. 
 
 <a href="https://ibb.co/SXFn9d8"><img src="https://i.ibb.co/SXFn9d8/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
 
@@ -103,12 +105,11 @@ As an end user, instead of typing value, I can also select from list with the co
 <a href="https://ibb.co/c3nTtTD"><img src="https://i.ibb.co/c3nTtTD/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
 
 
-4.1.9 Column moving can be applied even on opened dropdown by dragging the columns header. If performed, then dropdown has to stay sticked to the column it has been applied to. Column moving can also be applied from the Move left/right buttons in the dropdown. If the user selects one of these buttons, the column and the dropdown move without closing the dropdown. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
+4.1.9 Column moving can be applied even on opened dropdown by dragging the columns header. Column moving can also be applied from the Move left/right buttons in the dropdown. If Column moving is executed while the dialog has been opened, then the dialog closes while the column header is being dragged. If Column moving is executed using the Move left/right buttons, then again the dialog closes and the column header is moved. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
 <a href="https://ibb.co/cXbJkvD"><img src="https://i.ibb.co/cXbJkvD/2-Dropdown-moved-column-end.png" alt="2-Dropdown-moved-column-end" border="0"></a>
 
 <a href="https://ibb.co/FXCFnnx"><img src="https://i.ibb.co/FXCFnnx/2-Dropdown-moved-column-middle.png" alt="2-Dropdown-moved-column-middle" border="0"></a>
-
 
 
 
