@@ -95,6 +95,7 @@ As a developer, I want to be able to:
 * The first suggestion in the dropdown list is highlighted 
 * onItemSelected event is triggered on item selection
 * Dropdown items are navigable using Arrow Up/Down keys
+* When dropdown list is opened, Home/End keys scroll up/down to the first/last item if any
 * The width of the dropdown list is equal to the input's width
 * The component/s that use 'igxAutocomlete' directive is positioned accordingly to the overlay settings if any
 * The directive can be used on HTML input or textarea element
