@@ -94,6 +94,7 @@ As a developer, I want to be able to:
 * When disabled, typing a matching value in the input does not open the dropdown list
 * Dropdown list is populated with matching values if any, otherwise remains empty
 * When typing in the input, the dropdown list refreshes on every key stroke and displays the matching items only
+* The previously selected item value is not preserved and attached to the input 
 * The first suggestion in the dropdown list is highlighted 
 * onItemSelected event is triggered on item selection
 * Dropdown items are navigable using Arrow Up/Down keys
