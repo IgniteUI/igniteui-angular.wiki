@@ -83,11 +83,13 @@ As a developer, I want to be able to:
 * When opened the dropdown can be closed by
     * pressing ESC key
     * selecting an item with click or ENTER key
-    * calling the directive's onBlur() method
+    * calling the directive's onTab() method
     * calling the directive's close() method
     * disabling the directive dynamically
 
 * Dropdown list is not displayed on input clicking or focusing
+* ENTER key does not open the dropdown list when the input is empty or filled with a matching item value
+* SPACE key does not open the dropdown list 
 * The autocomplete directive does not use the browsers' autofill feature
 * When disabled, typing a matching value in the input does not open the dropdown list
 * Dropdown list is populated with matching values if any, otherwise remains empty
