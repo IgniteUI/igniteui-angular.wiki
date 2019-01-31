@@ -82,7 +82,7 @@ As a developer, I want to be able to:
 
 * When opened the dropdown can be closed by
     * pressing ESC key
-    * selecting an item with click or ENTER/SPACE key
+    * selecting an item with click or ENTER key
     * calling the directive's onBlur() method
     * calling the directive's close() method
     * disabling the directive dynamically
