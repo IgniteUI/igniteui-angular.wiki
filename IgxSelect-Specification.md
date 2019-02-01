@@ -187,7 +187,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The component is decorated with the correct ARIA attributes.
 * The dropdown button of the component is decorated with `button` role and has `aria-label` attribute.
 * The items list container of the component is decorated with `listbox` role.
-*Each item in the dropdown list of IgxSelect is decorated with `option` role and has `aria-selected` or `aria-disabled` attribute if it is selected or disabled.
+* Each item in the dropdown list of IgxSelect is decorated with `option` role and has `aria-selected` or `aria-disabled` attribute if it is selected or disabled.
+* We should select options via the UP/DOWN arrow keys on a closed select.
+* We should select first/last options via the HOME/END keys on a closed select
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
