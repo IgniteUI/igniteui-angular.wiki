@@ -179,6 +179,11 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The dropdown list persists selection through scrolling
 * Disabled items cannot be focused and/or selected. In case the value property matches a disabled item the match is disregarded and the input is empty.
 * The component can be used on a form and its input can be validated.
+* Accessibility for select should set the role of the select to combobox.
+* The component is decorated with the correct ARIA attributes.
+* The dropdown button of the component is decorated with `button` role and has `aria-label` attribute.
+* The items list container of the component is decorated with `listbox` role.
+*Each item in the dropdown list of IgxSelect is decorated with `option` role and has `aria-selected` or `aria-disabled` attribute if it is selected or disabled.
 
 ## Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
