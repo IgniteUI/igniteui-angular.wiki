@@ -120,22 +120,22 @@ As an end user, I want to:
 * Column chooser title property controls what title would be displayed ("Column Chooser" by default)
 * The order of columns in Column Chooser is controlled by the columnDisplayOrder property
 * Checkboxes' checked state reflects each column's visibility (checked if hidden)
-* Columns' whose allowHiding is false are shown disabled
-* Visibility of columns' whose allowHiding=false cannot be toggled via Column Chooser UI
-* Changing columns' allowHiding value is reflected in Column Chooser UI
+* Columns' whose disableHiding is true are not shown
+* Visibility of columns' whose disableHiding=true cannot be toggled via Column Chooser UI
+* Changing columns' disableHiding value is reflected in Column Chooser UI
 * Toggling a column checkbox state immediately shows/hides the column from the grid
-* Hide All button hides all currently visible columns whose allowHiding is true
+* Hide All button hides all currently visible columns whose disableHiding is false
 * Hide All button gets disabled when there's no column to be hidden:
   - after pressing the button itself; 
   - after unchecking all enabled checkboxes;
-  - after setting allowHiding=false for all currently visible columns;
-  - initially, when all columns are hidden or their allowHiding=false.
-* Show All button shows all currently hidden columns whose allowHiding is true
+  - after setting disableHiding=true for all currently visible columns;
+  - initially, when all columns are hidden or their disableHiding=true.
+* Show All button shows all currently hidden columns whose disableHiding is false
 * Show All button gets disabled when all columns that can be visible are already visible:
   - after pressing the button itself; 
   - after checking all enabled checkboxes;
-  - after setting allowHiding=false for all currently hidden columns;
-  - initially, when all columns are visible or their allowHiding=false.
+  - after setting disableHiding=true for all currently hidden columns;
+  - initially, when all columns are visible or their disableHiding=true.
 * By default, Column Chooser displays a filter input with "Filter columns list � " text
 * "Filter columns list � " prompt can be changed via filterColumnsPrompt property
 * Columns list gets filtered while typing in the filter input on every stroke
