@@ -10,6 +10,10 @@
 
     [3.2. API](#API)
 4. [Test scenarios](#tests)
+    
+     [4.1. Automation](#automation)
+
+     [4.2. Manual tests](#manual)
 5. [ARIA support](#aria-support)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
@@ -131,7 +135,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | onClosed    | Emitted after the IgxSelect is closed.                                  | false      |            |
 
 # <a name='tests'>4. Test Scenarios
-## Automation
+## <a name='automation'> 4.1. Automation
 * Input text box is read-only
 * Dropdown list gets displayed when
     * input filed is pressed
@@ -185,7 +189,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The items list container of the component is decorated with `listbox` role.
 *Each item in the dropdown list of IgxSelect is decorated with `option` role and has `aria-selected` or `aria-disabled` attribute if it is selected or disabled.
 
-## Manual
+## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
 * Focus is changed in a timely manner when navigating via keyboard
 * The user may have more than one IgxSelect controls on the same page.
