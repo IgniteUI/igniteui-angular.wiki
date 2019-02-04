@@ -83,9 +83,12 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * clicking outside the dropdown list
     * dropdown button is clicked again
 
-* When Dropdown list is opened, navigate through the items with Up/Down arrow keys. 
-* When Dropdown list is opened, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (speed of pressing should not matter).
-* When Dropdown list is opened, navigate to a certain item by rapidly typing in the first few characters.
+* When Dropdown list is opened, navigate through the items with Up/Down arrow keys until there are list items. 
+* When Dropdown list is opened, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, spin around).
+* When Dropdown list is opened, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
+* When Dropdown list is closed, navigate through the items with Up/Down arrow keys until there are list items.
+* When Dropdown list is closed, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, speed of pressing matters, spin around).
+* When Dropdown list is closed, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
 
 * An item from the dropdown list can be selected by:
     * mouse click
