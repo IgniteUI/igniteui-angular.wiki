@@ -109,9 +109,14 @@ As a developer, I want to be able to:
 * The dropdown list should hide when the options list is empty.
 * The control value should be updated when autofilling.
 * After an option is selected, you may continue typing inside the input.
-* It should clear the input if value is reset programmatically
-* ARIA should set role of input to combobox
-* ARIA should set role of autocomplete panel to listbox
+* It should clear the input if value is reset programmatically.
+* ARIA should set role of input to combobox.
+* ARIA should set role of autocomplete panel to listbox.
+* It should throw if the user attempts to open the panel too early.
+* It should handle autocomplete being attached to number inputs.
+* It should update the width while the panel is open.
+* It should update the panel width if the window is resized.
+* It should be able to re-type the same value when it is reset while open.
 
 # WAI-ARIA Considerations
 Please follow the guidelines for a combo with a listbox popup defined [here](https://www.w3.org/TR/wai-aria-practices-1.1/#combobox).
