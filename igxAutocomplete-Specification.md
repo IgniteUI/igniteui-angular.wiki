@@ -103,6 +103,15 @@ As a developer, I want to be able to:
 * The component/s that use 'igxAutocomlete' directive is positioned accordingly to the overlay settings if any
 * The directive can be used on HTML input or textarea element
 * The directive can be used with Angular Reactive forms
+* The dropdown list should not open using the arrow keys
+* When opened the dropdown can be closed by clicking outside the control
+* It should not throw when attempting to close the panel of a destroyed autocomplete
+* The dropdown list should hide when the options list is empty.
+* The control value should be updated when autofilling.
+* After an option is selected, you may continue typing inside the input.
+* It should clear the input if value is reset programmatically
+* ARIA should set role of input to combobox
+* ARIA should set role of autocomplete panel to listbox
 
 # WAI-ARIA Considerations
 Please follow the guidelines for a combo with a listbox popup defined [here](https://www.w3.org/TR/wai-aria-practices-1.1/#combobox).
