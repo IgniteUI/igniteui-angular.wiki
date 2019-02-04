@@ -195,7 +195,10 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When selecting an option via mouse click or programmatically, any previously selected option is deselected.
 * The selection must be cleared if the selected option is removed from the list.
 * It should be possible to select an option that was added after initialization.
-* When opening the list, it should focus the first option if no option is selected
+* When scrolling via the keyboard, it should not scroll to options that are completely in the view.
+* It should scroll to the active option when typing.
+* When initialized without options, it should select the proper option when option list is initialized later.
+* onSelectionChange event should not fire multiple times for the same option.
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
