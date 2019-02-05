@@ -107,10 +107,11 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The input box is populated with the selected item value
 * The input box text is updated when the selected option text is changed
 * The input box is not populated with the text of an item that is focused but not selected
-* No text is appended to the input box when no item is selected and value is not set or does not match any item'
-* Disabled items are not selectable
+* No text is appended to the input box when no item is selected and value is not set or does not match any item
 * Selection is unchanged when setting the value property to non-existing item value
+* Disabled items are not selectable
 * Selection is removed if selected option has been deleted
+* When value is set to the value of duplicated items, the first one gets selected
 * onSelection event is emitted on item selection by mouse click
 * onSelection event is emitted on item selection by ENTER/SPACE key
 * onSelection event is emitted on setting the value property
