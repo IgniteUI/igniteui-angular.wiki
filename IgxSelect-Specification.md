@@ -100,6 +100,21 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * ENTER key when item is focused
     * SPACE key when item is focused
     * setting the value property in code
+    * setting item's selected property
+    * using the API selectItem() method
+* The igxSelect allows single-selection only
+* First item in the dropdown list is focused if there is not a selected item.
+* The input box is populated with the selected item value
+* The input box text is updated when the selected option text is changed
+* No text is appended to the input box when no item is selected and value is not set or does not match any item'
+* Disabled items are not selectable
+* Selection is unchanged when setting the value property to non-existing item value
+* Selection is removed if selected option has been deleted
+* onSelection event is emitted on item selection by mouse click
+* onSelection event is emitted on item selection by ENTER/SPACE key
+* onSelection event is emitted on setting the value property
+* onSelection event is emitted on item selection using the API selectItem() method
+* onSelection event is emitted on setting item's selected property
 
 ## <a name='API'>3.2. API</a> 
 
