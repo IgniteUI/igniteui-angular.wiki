@@ -86,6 +86,11 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * dropdown button is clicked again
     * using API close()/toggle() methods
 
+* Opening/closing events are emitted on input click.
+* Closing events are emitted on item click.
+* Opening/closing events are emitted on toggle button click.
+* Opening/closing events are triggered on key interaction.
+* Closing events are emitted on clicking outside the component.
 * When dropdown list is opened, items are navigable with Home, End and arrow keys.
 * When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items and selection is not wrapped. 
 * When dropdown list is opened, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
