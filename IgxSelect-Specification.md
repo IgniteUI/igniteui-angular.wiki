@@ -74,6 +74,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
+    * using API open()/toggle() methods
 
 * When opened the dropdown list can be closed by:
     * click on an item of the dropdown list
@@ -83,6 +84,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * pressing ESC key 
     * clicking outside the dropdown list
     * dropdown button is clicked again
+    * using API close()/toggle() methods
 
 * When dropdown list is opened, items are navigable with Home, End and arrow keys.
 * When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items and selection is not wrapped. 
