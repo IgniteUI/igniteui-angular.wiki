@@ -83,10 +83,15 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * clicking outside the dropdown list
     * dropdown button is clicked again
 
-* When Dropdown list is opened, navigate through the items with Up/Down arrow keys until there are list items. 
+* When dropdown list is opened, items are navigable with Home, End and arrow keys.
+* When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items. 
+* When dropdown list is opened, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
+* When dropdown list is opened, navigation with Up/Down arrow keys skips disabled items.
 * When Dropdown list is opened, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, spin around).
 * When Dropdown list is opened, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
-* When Dropdown list is closed, navigate through the items with Up/Down arrow keys until there are list items.
+* When Dropdown list is closed, interaction with Up/Down arrow keys navigates through items selecting the current one until there are list items.
+* When dropdown list is closed, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
+* When dropdown list is closed, navigation with Up/Down arrow keys skips and does not select disabled items.
 * When Dropdown list is closed, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, speed of pressing matters, spin around).
 * When Dropdown list is closed, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
 
