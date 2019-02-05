@@ -78,6 +78,8 @@
 
 **[Calendar Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxCalendar-Specification)**
 
+**[Calendar Views Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Calendar-Views-Specification)**
+
 **[Tooltip Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Tooltip-Specification)**
 
 **[Advanced Filter Dialog Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Advanced-Filter-Dialog)**
