@@ -38,7 +38,7 @@ As a developer I want to be notified when an year is selected.
 #### End User
 As an end user I want to be able to pick an year via mouse click.
 
-As an end user I want to be able to navigate to next/previous years with the keyboard.
+As an end user I want to be able to navigate to next/previous years and pick an year with the keyboard.
 
 As an end user I want to be able to scroll through the years with the mouse wheel.
 
@@ -102,7 +102,7 @@ As a developer I want to be notified when an year is selected.
 #### End User
 As an end user I want to be able to pick a month via mouse click.
 
-As an end user I want to be able to navigate through the months with the keyboard.
+As an end user I want to be able to navigate through the months and pick a month with the keyboard.
 
 As an end user I want to have the months displayed in different formatting and locale.
 
@@ -172,7 +172,7 @@ As a developer I want to mark certain days or a range of days as special.
 
 #### End User
 
-As an end user I want to be able to navigate through the days with the keyboard.
+As an end user I want to be able to navigate through the days and pick a date with the keyboard.
 
 As an end user I want to have the view displayed in different formatting and locale.
 
