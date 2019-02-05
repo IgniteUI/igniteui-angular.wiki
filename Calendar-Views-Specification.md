@@ -97,6 +97,8 @@ As a developer I want to be able to control the locale for the `igx-months-view`
 
 As a developer I want to be able to implement custom logic when a month is selected.
 
+As a developer I want to be notified when an year is selected.
+
 #### End User
 As an end user I want to be able to pick a month via mouse click.
 
@@ -156,6 +158,8 @@ As a developer I want to be able to apply formatting on the `igx-days-view` comp
 As a developer I want to be able to control the locale for the `igx-days-view` component.
 
 As a developer I want to be able to implement custom logic when a day is selected.
+
+As a developer I want to be notified when an year is selected.
 
 As a developer I want to be able to define the starting day of the week: Sun or Mon.
 
