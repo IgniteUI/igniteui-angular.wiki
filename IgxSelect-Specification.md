@@ -101,6 +101,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * dropdown button is clicked again
     * using API close()/toggle() methods
 
+* When no select-items are declared, there is no items container displayed.
+![](https://i.ibb.co/nm8PVHN/no-items.png)
+ 
 * Opening/closing events are emitted on input click.
 * Closing events are emitted on item click.
 * Opening/closing events are emitted on toggle button click.
