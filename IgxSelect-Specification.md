@@ -150,6 +150,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * onSelection event is emitted on item selection using the API selectItem() method
 * onSelection event is emitted on setting item's selected property
 * The component renders all aria attributes properly
+* All aria attributes of the dropdown items are set properly
 
 ## <a name='API'>3.2. API</a> 
 
