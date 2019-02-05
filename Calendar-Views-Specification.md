@@ -155,6 +155,8 @@ As a developer I want to be able to control the locale for the `igx-days-view` c
 
 As a developer I want to be able to implement custom logic when a day is selected.
 
+As a developer I want to be able to define the starting day of the week: Sun or Mon.
+
 As a developer I want to be able to define the type of selection (single, multi, range).
 
 As a developer I want to mark certain days or a range of days as disabled.
