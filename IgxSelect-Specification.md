@@ -101,7 +101,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * dropdown button is clicked again
     * using API close()/toggle() methods
 
-
 * Opening/closing events are emitted on input click.
 * Closing events are emitted on item click.
 * Opening/closing events are emitted on toggle button click.
@@ -147,6 +146,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * onSelection event is emitted on setting the value property
 * onSelection event is emitted on item selection using the API selectItem() method
 * onSelection event is emitted on setting item's selected property
+* The component renders all aria attributes properly
 
 ## <a name='API'>3.2. API</a> 
 
