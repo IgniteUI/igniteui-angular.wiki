@@ -62,6 +62,21 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * center - default html select positioning of overlay
 * right - positioning the overlay below (like the combo)
 ![](https://i.ibb.co/XXY7GFJ/Select.png)
+
+* Scenario:
+* Enough space on top&bottom. Always display the selected item on top of the input. If there is scroll, scroll to the selected item as well. (Imgs 1.1, 1.2, 1.3)
+* Not enough space on top to display all the visible list items above the selected item:  (Imgs 2.1, 2.2, 2.3)
+    * Display the items list starting on top of the input and list the items below.
+    * There is some partial space on top for one/several items + padding 5px. Display the items list in the visible port with default padding (5px). The container is scrolled with the remaining distance in order to Display the selected item on top of the input.(Img 2.2)
+    * Display the items list starting on top of the input and list the items below. Selected item is visible. (not enough space on top & no more scrolling )(Img 2.3)
+
+* Not enough space on bottom to display all the visible list items bellow the selected item: (Imgs 3.1, 3.2, 3.3)
+    * Display the items list starting on top of the input and list the items above.(Img 3.1)
+    * There is some partial space on bottom for one/several items + padding 5px. Display the items list in the visible port with default padding (5px). The container is scrolled with the remaining distance in order to Display the selected item on top of the input.(Img 3.3)
+    * Display the items list starting on top of the input and list the items above. Selected item is visible. (not enough space on bottom & no more scrolling ) (Img 3.2)
+* Less items and no scroll (Imgs 4.1, 4.2, 4.3)
+    * Not enough space on top or bottom – display all items in one direction starting on top of the input.(Imgs 4.1, 4.3)
+
 ![](https://i.ibb.co/WvnhPNY/igx-Select-positioning.png)
 
 # <a name='functionality'>3. Functionality</a>
@@ -85,6 +100,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * clicking outside the dropdown list
     * dropdown button is clicked again
     * using API close()/toggle() methods
+
 
 * Opening/closing events are emitted on input click.
 * Closing events are emitted on item click.
