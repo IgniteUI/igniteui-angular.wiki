@@ -33,6 +33,8 @@ As a developer I want to be able to control the locale for the `igx-years-view` 
 
 As a developer I want to be able to implement custom logic when an year is selected.
 
+As a developer I want to be notified when an year is selected.
+
 #### End User
 As an end user I want to be able to pick an year via mouse click.
 
