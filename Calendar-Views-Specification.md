@@ -56,7 +56,7 @@ public myDate = new Date(1984, 1, 7);
 </igx-years-view>
 ```
 #### End User Experience
-![](https://i.ibb.co/C88sM9m/years-view.jpg) ![](https://i.ibb.co/5L7r7yT/years-view-1.jpg)
+![](https://i.ibb.co/C88sM9m/years-view.jpg)
 
 ### API
 #### Inputs
@@ -193,7 +193,7 @@ public myDate = new Date(1984, 1, 7);
 
 #### End User Experience
 
-![](https://i.ibb.co/f9TBjV7/days-view-8.jpg)
+![](https://i.ibb.co/7RxbnW3/days-view-10.jpg)
 
 ### API
 #### Inputs
