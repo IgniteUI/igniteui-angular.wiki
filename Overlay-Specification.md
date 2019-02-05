@@ -26,6 +26,7 @@
 | 0.10    | Milko Venkov       | Aug 24, 2018 | Update the limitations                    |
 | 0.11    | Milko Venkov       | Sep 13, 2018 | onAnimation event added                   |
 | 0.12    | Milko Venkov       | Dec 06, 2018 | Elastic positioning startegy              |
+| 0.13    | Milko Venkov       | Feb 05, 2019 | Remove caching of the element height      |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -147,6 +148,8 @@ Developers are able to show a Component or ElementRef at desired position.
 If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will be not able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block, as described [here](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed).
 
 If you need to set scroll position of shown component you can achieve this in onOpening event. However, if you use ElasticPositionStrategy shown component could be resized and as a result scroll position will be incorrect.
+
+If you try to show element with height set to 100%, the element will shrink its height to its content. If you need to retain element height and set height to 100% you need to set also min-height to some reasonable value.
 
 ## <a name='tests'>5. Test Scenarios
 
