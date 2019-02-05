@@ -151,6 +151,14 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * onSelection event is emitted on setting item's selected property
 * The component renders all aria attributes properly
 * All aria attributes of the dropdown items are set properly
+* Selected item is displayed over the input when there is enough space above and below the input. 
+* The component scrolls to the selected item and displays it over the input when there is enough space above and below the input.
+* When there is some space above the input for one/several items to be displayed and first item is selected, the list displays starting from the input top left point so that the selected item is over the input.  
+* When there is some space above the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above as many items as possible so that the selected item is over the input. 
+* When there is some space above the input for the dropdown list to be displayed and one of the last items is selected, the dropdown is displayed over the input so that it starts from its top left point and the selected item is visible. 
+* When there is some space below the input for one/several items to be displayed and last item is selected, the list displays starting from the input bottom left point so that the selected item is over the input.  
+* When there is some space below the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above and below as many items as possible so that the selected item is over the input. 
+* When there is some space below the input for the dropdown list to be displayed and first item in list is selected, the dropdown is displayed over the input so that it starts from its bottom left point and the selected item is visible.
 
 ## <a name='API'>3.2. API</a> 
 
