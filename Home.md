@@ -68,6 +68,7 @@
 * [Filtering Row](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row)
 * [Combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-(Component))
 * [Calendar](https://github.com/IgniteUI/igniteui-angular/wiki/igxCalendar-Specification)
+* [Calendar Views](https://github.com/IgniteUI/igniteui-angular/wiki/Calendar-Views-Specification)
 
 ### Directives' Specifications
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
