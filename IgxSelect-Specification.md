@@ -87,13 +87,19 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items and selection is not wrapped. 
 * When dropdown list is opened, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
 * When dropdown list is opened, navigation with Up/Down arrow keys skips disabled items.
-* When Dropdown list is opened, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, spin around).
-* When Dropdown list is opened, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
+* When Dropdown list is opened, pressing character key/s iteratively navigates through all item values that start with the corresponding character
+* Character key navigation when dropdown is opened is case insensitive
+* Character key navigation when dropdown is opened wraps selection
+* When Dropdown list is opened, pressing foreign character key/s iteratively navigates through all item values that start with the corresponding character
+* Character key navigation when dropdown is opened does not change focus on pressing non-matching characters
 * When Dropdown list is closed, interaction with Up/Down arrow keys navigates through items selecting the current one until there are list items and selection is not wrapped. 
 * When dropdown list is closed, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
 * When dropdown list is closed, navigation with Up/Down arrow keys skips and does not select disabled items.
-* When Dropdown list is closed, iteratively navigate through all items that begin with a certain character by pressing the corresponding key (case insensitive, speed of pressing matters, spin around).
-* When Dropdown list is closed, navigate to a certain item by rapidly typing in the first few characters (speed of pressing matters).
+* When Dropdown list is closed, pressing character key/s iteratively selects through all item values that start with the corresponding character
+* Character key navigation when dropdown is closed is case insensitive
+* Character key navigation when dropdown is closed wraps selection
+* When Dropdown list is closed, pressing foreign character key/s iteratively selects through all item values that start with the corresponding character
+* Character key navigation when dropdown is closed does not change selection on pressing non-matching characters
 
 * An item from the dropdown list can be selected by:
     * mouse click
