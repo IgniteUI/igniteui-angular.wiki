@@ -62,7 +62,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * center - default html select positioning of overlay
 * right - positioning the overlay below (like the combo)
 ![](https://i.ibb.co/XXY7GFJ/Select.png)
-![](https://ibb.co/r2kjcK1)
+![](https://i.ibb.co/WvnhPNY/igx-Select-positioning.png)
 
 # <a name='functionality'>3. Functionality</a>
 
