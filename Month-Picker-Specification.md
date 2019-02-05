@@ -128,3 +128,4 @@ Replicate the interactions from the [Date Picker](https://github.com/IgniteUI/ig
 ## <a name='references'>6. References</a>
  - [Angular Material Datepicker](https://material.angular.io/components/datepicker/overview)
  - [Ignite UI for Angular Calendar](https://www.infragistics.com/products/ignite-ui-angular/angular/components/calendar.html)
+ - [Calendar Views Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Calendar-Views-Specification)
