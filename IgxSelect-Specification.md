@@ -106,6 +106,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * First item in the dropdown list is focused if there is not a selected item.
 * The input box is populated with the selected item value
 * The input box text is updated when the selected option text is changed
+* The input box is not populated with the text of an item that is focused but not selected
 * No text is appended to the input box when no item is selected and value is not set or does not match any item'
 * Disabled items are not selectable
 * Selection is unchanged when setting the value property to non-existing item value
