@@ -110,8 +110,8 @@ Aside from the key combinations "inherited" from the igx-Grid, the Tree Grid sho
 
 Feature | Key combination
 --|--
-Expand record (cell) |	Alt + → 
-Collapse record (cell) |  Alt + ← 
+Expand record (cell) |	Alt + → / Alt + &darr;
+Collapse record (cell) |  Alt + ← / Alt + &uarr;
 Move right from leftmost cell | → or Tab
 
 
@@ -234,8 +234,8 @@ The list below provides details about what changes have been made to the TreeGri
 * `Shift + Tab` move the selection to previous cell or previous row (last row cell) if the first cell is reached.
 * `Tab` if a cell is opened in edit mode next cell or next row first cell (if the last cell is reached) should be opened in edit mode. If the next cell is not editable, it have to be selected. 
 * `Shift + Tab` If a cell is opened in edit mode the previous cell or previous row (last row cell) if the first cell is reached should be opened in edit mode. If the cell is not editable, it have to be selected.
-* `Alt + Left Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be collapsed. 
-* `Alt + Right Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be expanded. 
+* `Alt + Up/Left Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be collapsed. 
+* `Alt + Down/Right Arrow Key` the cell should stay selected and focused and if the selected cell row has children the row should be expanded. 
 * `Ctrl + Up Arrow Key` move to top cell in column.
 * `Ctrl + Down Arrow Key` move to bottom cell in column.
 * `Ctrl + Left Arrow Key` move to leftmost cell in row.
