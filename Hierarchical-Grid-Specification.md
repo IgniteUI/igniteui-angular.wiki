@@ -296,8 +296,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 | Feature                | Key combination                   |
 | ---------------------- | --------------------------------- |
-| Expand record (cell)   | <kbd>ALT</kbd> + <kbd>RIGHT</kbd> |
-| Collapse record (cell) | <kbd>ALT</kbd> + <kbd>LEFT</kbd>  |
+| Expand record (cell)   | <kbd>ALT</kbd> + <kbd>RIGHT</kbd> / <kbd>DOWN</kbd> |
+| Collapse record (cell) | <kbd>ALT</kbd> + <kbd>LEFT</kbd> / <kbd>UP</kbd> |
 
 ### <a name='api'>4.6. API</a>
 
@@ -393,7 +393,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 ### Keyboard navigation:
 
 #### Automation:
-* 	Should expand/collapse records using keyboard using key combination alt + right and alt + left
+* 	Should expand/collapse records using keyboard using key combination alt + right/down and alt + left/up
 * 	Should move the focus inside its first child grid when pressing TAB while the focus is on the last cell of an expanded row.
 * 	Should move the focus inside its first child grid when pressing Arrow Down while the focus is on the parent cell of an expanded row.
 *   Should move the focus inside its last child grid when pressing SHIFT +TAB while the focus is on a cell from the next parent row.
