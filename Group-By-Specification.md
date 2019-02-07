@@ -300,7 +300,7 @@ Keyboard controls include the following:
 - For group rows (focus should be on the row or the expand/collapse cell)
    - <kbd>SPACE</kbd> - toggles the group
    - <kbd>Alt</kbd> + &darr; / &rarr; - expands the group
-   - <kbd>Alt</kbd> + &uarr; / &larr; - expands the group
+   - <kbd>Alt</kbd> + &uarr; / &larr; - collapse the group
 
 - For group `igxChip` components in the group by area (focus should be on the chip)
    - <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - moves the focused chip left, changing the grouping order, if possible
