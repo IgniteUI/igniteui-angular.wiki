@@ -158,3 +158,31 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 - Roles:
 	- List will need [list](https://www.w3.org/TR/wai-aria-1.1/#list) role
 	- List item will need [separator](https://www.w3.org/TR/wai-aria-1.1/#separator) role when it is a header and [listitem](https://www.w3.org/TR/wai-aria-1.1/#listitem) role when it is not.
+
+### Test Scenarios
+ - Test defining a list:
+   - with content items only;
+   - with items and header;
+   - with multiple headers.
+ - Test defining an empty list and verify the default empty template is used.
+ - Verify the specified list width is honored.
+ - Verify items' maxLeft, maxRight and left property values are properly reflected.
+ - Verify allowRightPanning properly controls whether panning items right is allowed.
+ - Verify allowLeftPanning properly controls whether panning items left is allowed.
+ - Verify custom empty template would be shown when specified instead of the default one.
+ - Verify the loading template is always shown when IgxList's isLoading property is set to true.
+ - Verify the loading template is hidden once IgxList's isLoading property is set to false.
+ - Verify a custom loading template would be shown when specified instead of the default one.
+ - Verify IgxList's ItemClicked event is emitted on clicking a list item.
+ - Verify ItemClicked event is emitted with the correct direction when swiping items.
+ - Verify items' roles are properly set.
+ - Verify items can be hidden.
+ - Test panning events.
+ - Verify list items get activated on click and on key press.
+ - Verify list items get focused on click and on key press.
+ - Verify Escape key clears the focus from the focused item.
+ - Verify Arrow keys navigate successfully through list items.
+ - Verify Space and Enter keys activate & focus the first list item if there's no active item already.
+ - Verify Home and End keys navigate to the first and last list item respectively.
+ 
+
