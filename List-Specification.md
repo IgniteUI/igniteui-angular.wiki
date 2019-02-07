@@ -63,7 +63,7 @@ As a developer I want to:
 ```
  - be able to set an active item.
  - be able to focus list items.
- - be able to change focused items via keyboard keys: Enter, Space, Arrow Keys.
+ - be able to change focused items via keyboard keys: Enter, Space, Home, End, Arrow keys.
  - be able to remove focus from an item via the Escape key.
  - be able to control whether keyboard navigation would continue when reaching the start/end of the list.
 
