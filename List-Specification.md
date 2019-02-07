@@ -61,6 +61,11 @@ As a developer I want to:
   </ng-template>
 </igx-list>
 ```
+ - be able to set an active item.
+ - be able to focus list items.
+ - be able to change focused items via keyboard key: Enter, Space, Arrow Keys.
+ - be able to remove focus from an item via the Escape key.
+ - be able to control whether keyboard navigation would continue when reaching the start/end of the list.
 
 ### End user
 As a end user, I want to:
@@ -69,6 +74,7 @@ As a end user, I want to:
  - be able to vertically scroll the list, so that I can review all of the available list items.
  - be able to use on-swipe gestures.
  - be able to click any item, so that a certain behavior gets triggered.
+ - be able to navigate through list items via the keyboard.
 
 ## Acceptance criteria 
 
