@@ -106,7 +106,7 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 <a href="https://ibb.co/12T7fQ9"><img src="https://i.ibb.co/12T7fQ9/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
 
 
-4.1.9 Column moving can be applied even on opened dropdown by dragging the columns header. Column moving can also be applied from the Move left/right buttons in the dropdown. If Column moving is executed while the dialog has been opened, then the dialog closes while the column header is being dragged and that column ESF action icon goes out of focus. If Column moving is executed using the Move left/right buttons, then again the dialog closes and the column header is moved. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
+4.1.9 Column moving can be applied even on opened dropdown by dragging the columns header. Column moving can also be applied from the Move left/right buttons in the dropdown. If Column moving is executed using the Move left/right buttons, then column header is moved and the dialog stays open. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
 <a href="https://ibb.co/8XN3D0Y"><img src="https://i.ibb.co/8XN3D0Y/2-Dropdown-moved-column-end.png" alt="2-Dropdown-moved-column-end" border="0"></a>
 
