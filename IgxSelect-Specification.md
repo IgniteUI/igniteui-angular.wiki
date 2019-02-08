@@ -80,8 +80,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 ![](https://i.ibb.co/WvnhPNY/igx-Select-positioning.png)
 
-* The items list default expansion arrow uses IgxSuffix and can be changed by the user.
-* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
 
 # <a name='functionality'>3. Functionality</a>
 
@@ -163,7 +161,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When there is some space below the input for one/several items to be displayed and last item is selected, the list displays starting from the input bottom left point so that the selected item is over the input.  
 * When there is some space below the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above and below as many items as possible so that the selected item is over the input. 
 * When there is some space below the input for the dropdown list to be displayed and first item in list is selected, the dropdown is displayed over the input so that it starts from its bottom left point and the selected item is visible.
-
+* The items list default expansion arrow uses IgxSuffix and can be changed by the user.
+* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
 ## <a name='API'>3.2. API</a> 
 
 ### Properties
