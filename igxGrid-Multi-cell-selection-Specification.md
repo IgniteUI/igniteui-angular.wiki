@@ -238,8 +238,8 @@ Drag selection event is not cancelable
 	*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
 	*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
 *  Paging
-	*  Select a range and change page. The range should be cleared and the event should be fired.
-	*  Select a range and change items per page. The range should be cleared and the event should be fired.
+	*  Select a range and change page. The range should be cleared.
+	*  Select a range and change items per page. The range should be cleared.
 *  Resizing
 	*  Select a range and resize a column. Selection should not be changed.
 *  Hiding:
@@ -262,7 +262,6 @@ Drag selection event is not cancelable
 	*  When range is selected and move a column inside a selection. It cells should be selected
 *  Summaries
 	* It should be possible to select a range with mouse drag when summaries are enabled
-	* When enable/disable summaries should not change selection.
 	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
 	* When grouping and summaries are enabled and change summaries position the selection should not be changed and getselected should return correct values.
 *  Crud
