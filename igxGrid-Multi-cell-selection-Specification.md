@@ -264,6 +264,7 @@ Drag selection event is not cancelable
 	* It should be possible to select a range with mouse drag when summaries are enabled
 	* When enable/disable summaries should not change selection.
 	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
+	* When grouping and summaries are enabled and change summaries position the selection should not be changed and getselected should return correct values.
 *  Crud
 	*  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
 	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
