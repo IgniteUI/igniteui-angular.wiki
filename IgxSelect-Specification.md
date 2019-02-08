@@ -80,6 +80,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 ![](https://i.ibb.co/WvnhPNY/igx-Select-positioning.png)
 
+* The items list default expansion arrow uses IgxSuffix and can be changed by the user.
+* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
+
 # <a name='functionality'>3. Functionality</a>
 
 ## <a name='navigation'>3.1. Keyboard Navigation</a> 
