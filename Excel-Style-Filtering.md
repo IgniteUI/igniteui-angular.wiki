@@ -58,20 +58,21 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 - option for adding custom filter base on the type of column (numeric, text etc)
 - inactive search bar plus list of all column values for quick filtering (by selecting them)
 - Cancel and Apply buttons
+Moving column, pinning, hiding depend on whether the feature is enabled.
 
-Initially, the dialog window is placed in the centre of the viewport. The column values are all selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. Sorting can be performed also from the very dialog UI.
+Initially, the dialog window is placed in the centre of the viewport. The column values are all selected. The dialog window is draggable along the grid area. The "drag" icon (in the dialog header) indicates that the dialog window is draggable but it is not an action icon because dragging can be performed at on-click everywhere on the dialog header. Sorting action in the header is also accessible despite that dialog box is opened. Sorting can be performed also from the dialog UI.
 Compared to Filtering Row, Excel-style filtering is set to defer which means that the filtering is NOT live by default, so changes will be applied after confirmation by the user.
 Also, I, as an end user, can apply custom filter with predefined condition (similar to Excel UX).
 As to the keyboard interaction - by using TAB button, I, as an end user, can move focus on each button one after the other. Initially after opening the dialog, the focus is on the Ascending sorting button, so if clicking TAB will move it Descending sorting button. If Sorting action is triggered, it will be executed immediately without closing the dialog. Focusing on the Pin column button and then clicking ENTER will pin the column immediately and will close the dialog, because Pinning column may change column header position. Hiding column would immediately hide the column and close the dialog.
 Focusing on Text Filter option (the filter type depends on the data type) and the clicking ENTER, will open the menu with filter conditions. I, as an end user, can put focus on each of them using TAB and can trigger one of them by confirming with ENTER. Then, this dialog will be closed and the Custom Auto-filter will open.
 
-<a href="https://ibb.co/KyxR6W9"><img src="https://i.ibb.co/KyxR6W9/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
+<a href="https://ibb.co/4PzBJz5"><img src="https://i.ibb.co/4PzBJz5/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
 If using keyboard in the Search field, the focus will be placed first on the condition type (in the design below is shown condition Contains). Selecting with ENTER will trigger dropdown (similar to Filtering row UX) with all possible conditions. After selecting one of them and confirming with ENTER, the focus will be moved to the value input. Of course, as an end user, I can skip selection of condition and typing value manually and can select from list with the column unique values.
 
-<a href="https://ibb.co/Jt9mFVN"><img src="https://i.ibb.co/Jt9mFVN/2-Dropdown-selection.png" alt="2-Dropdown-selection" border="0"></a>
+<a href="https://ibb.co/BV0pQbY"><img src="https://i.ibb.co/BV0pQbY/2-Dropdown-selection.png" alt="2-Dropdown-selection" border="0"></a>
 
 
 4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added, but minimum one filter will remain available (otherwise is pointless to have Custom auto-filter dialogue). The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
@@ -105,7 +106,8 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 <a href="https://ibb.co/12T7fQ9"><img src="https://i.ibb.co/12T7fQ9/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
 
 
-4.1.9 Column moving can be applied even on opened dropdown by dragging the columns headers. Column moving can also be applied from the Move left/right buttons in the dropdown. If Column moving is executed using the Move left/right buttons or by dragging, then while column header is being moved, the dialog stays open in the centre of the viewport or at the last position defined by the user. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
+4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
+Column moving can also be applied from the Move left/right buttons in the dropdown. If so, when clicking on the button Move left/right, the column headers moves, but the very dialog stays at its initial position. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
 
 
