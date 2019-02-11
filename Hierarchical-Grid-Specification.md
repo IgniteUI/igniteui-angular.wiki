@@ -360,6 +360,13 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | ---- | ----------- | ---------- | ---------- |
     | onGridCreated | Emitted when a grid is being created for this row island | false | parentRecord: `any`, owner: `IgxRowIslandComponent`, grid: `IgxHierarchicalGridComponent` |
 
+#### Properties
+
+- `IgxHierarchicalGrid`
+    | Name | Type | Getter | Setter | Description |
+    | ---- | ---- | ------ | ------ | ----------- |
+    | foreignKey | `any` | true | false | The unique identifier of the parent row |
+
 ## <a name='aria-support'>5. ARIA Support</a>
 
 > **Specify only if applicable**
