@@ -255,6 +255,7 @@ The following grid features work on a per grid level, which means that each grid
 The following features work on the whole hierarchical grid as follows:
 
 - Updating
+
    Updating requires a special service to function correctly with `IgxHierarchicalGrid` as each grid inside is a separate component and comes with a separate transaction log. In order to achieve that a service factory should be provided that creates new service instances for each component. A provider that can be imported in user applications is exposed as:
 
     ```typescript
@@ -268,10 +269,16 @@ The following features work on the whole hierarchical grid as follows:
     As the grid components of a single row island all show entities of the same type and are likely bound to the same remote end-point, child `IgxHierarchicalGridComponent`-s use the same service instance defined for their parent `IgxRowIslandComponent`. This means that users can obtain and operate with the transactions for every child grid of a given row island with the ```transactions``` property of the row island itself. Adding and deleting rows should still be done through the API of the separate `IgxHierarchicalGridComponents`.
 
 - Selection 
+
     Only one cell can be selected for the whole hierarchical grid instance.
 
 - Navigation
+
     When navigating up/down if next/prev element is child grid navigation will continue in the related child grid, marking the related cell as selected and focused. In case child cell is outside the current visible view port it should be scrolled into view so that selected cell is always visible.
+
+- Search
+
+    Search (findNext/findPrev API) highlights all occurrences of the searched string in parent and existing child grids. When active highlight changes the grid scroll so that the cell holding the active highlight is in view. In case the active highlight is inside a child grid, whose parent row is collapsed, the related row will be expanded.
 
 The following features are no supported and not exposed in the API of the Hierarchical Grid.
 
@@ -442,6 +449,15 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 #### Filtering
 * Should allow filtering in hierarchical grid.
 * Should not lose expansion states after filtering in parent grid.
+
+#### Search
+* Should highlight all cells in parent and in existing children.
+* Should highlight all cells in parent and in children when they get created.
+* Should honor the visible rows order when moving active highlight.
+* clearSearch should remove higlights from parent and child grids.
+* Should scroll to cell with active highlight in child grid, if child is not in view.
+* Should expand parent row and scroll child in view when active highligh moves to child grid in collapsed row.
+* Should change page and scoll to the cell with active highlight when there are expanded records.
 
 #### Toolbar
 * Should display and apply changed for columns for current grid.
