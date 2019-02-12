@@ -38,7 +38,7 @@ Provide a base component that can later be used for implementation of igx-accord
 
 > Story 3: As an end user, I expect that the expansion and collapsing happens smoothly (with a nice animation).
 
-> Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space or enter.
+> Story 4: As an end user, I want to expand/collapse a content area using my keyboard e.g. by pressing space, enter, alt + arrow down (to expand) or alt + arrow up (to collapse).
 
 > Story 5: As an end user, I expect that defined components, such as the igx-Navbar, can utilize the expansion/collapsing mechanics internally to offer smart behavior upon user interaction such as scrolling the view [EXAMPLE](https://stackoverflow.com/questions/36088108/create-extended-navigation-bar-ios).
 
@@ -47,7 +47,7 @@ Provide a base component that can later be used for implementation of igx-accord
 * The component gets expanded/collapsed on 
     - header clicking
     - expand/collapse icon clicking
-    - using the keyboard (enter/space key pressing)
+    - using the keyboard (enter/space/alt+arrowdown/alt+arrowup key pressing)
     - using the API toggle() method
     - using the API expand()/collapse() methods
     - setting component's collapsed property
