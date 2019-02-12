@@ -26,6 +26,7 @@
 | 0.3     | Nikolay Alipiev     | 2019-01-17 | Assumptions and Limitations & References sections      |
 | 0.4     | Nikolay Alipiev     | 2019-01-24 | Update entire specification with new requirements      |
 | 0.4     | Nikolay Alipiev     | 2019-02-08 | Features      |
+| 0.5     | Nikolay Alipiev     | 2019-02-12 | Home/End - default browser HTML input behavior      |
 
 
 # Overview
@@ -81,12 +82,12 @@ The following keyboards can be used when navigating through the drop down items:
  - Typing in the input will open drop down, if closed.
  - `Arrow Down` - will move to next drop down item, if drop down opened.
  - `Arrow Up` - will move to previous drop down item, if drop down opened.
- - `End` will move to last drop down item.
- - `Home` will move to first drop down item.
  - `Enter` will confirm the already selected item and will close the drop down.
  - `Esc` will close the drop down.
 
 > Note: When autocomplete is opened an then the first item in the list is automatically selected. The same is valid when list is filtered.
+
+> Note: The behavior of the other keyboard combinations will be the default HTML input behavior
 
 ## Selection and model binding
 
