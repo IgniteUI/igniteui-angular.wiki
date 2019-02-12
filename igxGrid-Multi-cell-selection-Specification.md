@@ -18,6 +18,7 @@
 | 0.2     | Zdravko Kolev    | January 14, 2019 | Adding all remaining sections of the spec |
 | 0.3     | Zdravko Kolev    | January 18, 2019 | Finalyzing spec |
 | 0.4     | Nadia Robakova   | January 22, 2019 | Adding automation test plan  |
+| 0.5     | Nadia Robakova   | February 12, 2019 | Update test plan add scenarios for treeGrid |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -265,17 +266,31 @@ Drag selection event is not cancelable
 	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
 	* When grouping and summaries are enabled and change summaries position the selection should not be changed and getselected should return correct values.
 *  Crud
-	*  When a range is selected and delete a row, the next row should be selected. Verify getSelected returns correct values.
-	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelected should return correct values. Test when add again the row.
+	*  When a range is selected and delete a row, the next row should be selected. Verify getSelectedData returns correct values.
+	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelectedData should return correct values. Test when add again the row.
 	*  When a range is selected and add new row, the selection should not be changed
 	*  When a range is selected and update a row, the selection should not be changed
 	*  When a range is selected and update a cell, the selection should not be changed
-	*  When transactions are enabled and add/delete/update a row, the selection should not be changed
+	*  When transactions are enabled and add/delete/update a row, the selection should not be changed and getSelectedData should return updated/deleted/added data
 *  Search
 	*  When a range is selected, the search should highlight the found results in the selected cells.
 * Row Selectors
 	* Selecting/deselecting a row should not change cell selection
 	* When a row is selected it should stay selected when a range is selected
+	
+#### TreeGrid
+
+*  Select a range from root and 2 levels deep. Verify correct cells are selected and getSelectedDataReturns correct values. Test with flatData and parent and child key data.
+*  Select a range and collapse a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
+*  Select a range and expand a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
+*  Verify range can be selected with mouse drag. 
+*  Verify range can be selected with keyboard when hold Shift key and press arrow keys.
+*  Test select when there is filter applied and results are only in children. Verify getSelectedData returns correct values
+*  Verify range can be selected with holding Shift key and mouse click.
+*  Verify selecting a range summaries are enabled.
+*  Verify selecting a range with keyboard when summaries are enabled.
+*  Verify selection when add/delete/update row and transactions are disabled
+*  Verify selection when add/delete/update row and transactions are enabled
 
 ### Manual
 
