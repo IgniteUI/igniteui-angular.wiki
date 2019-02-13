@@ -176,6 +176,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
    | collapsed       | Gets if the IgxSelect is collapsed.               | boolean                             | 
    | overlaySettings | Sets optional overlay settings.                   | overlaySettings                     | 
    | disabled        | Sets/Gets if the IgxSelect is disabled.           | boolean                             |
+   | type            | Sets Input Group style type.                      | string / enum IgxInputGroupType     |
+   | displayDensity  | Sets Input Group displayDensity.                  | string / enum DisplayDensity        |
+
 
    `IgxSelectItemComponent`
 
