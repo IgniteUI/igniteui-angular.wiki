@@ -123,6 +123,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When Dropdown list is closed, interaction with Up/Down arrow keys navigates through items selecting the current one until there are list items and selection is not wrapped. 
 * When dropdown list is closed, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
 * When dropdown list is closed, navigation with Up/Down arrow keys skips and does not select disabled items.
+* In case there are is an item with no value set, it will be possible to navigate with Up/Down arrow keys trough it when the select is in collapsed state. 
 * When Dropdown list is closed, pressing character key/s iteratively selects through all item values that start with the corresponding character
 * Character key navigation when dropdown is closed is case insensitive
 * Character key navigation when dropdown is closed wraps selection
