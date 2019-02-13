@@ -284,11 +284,11 @@ Drag selection event is not cancelable
 *  Select a range and collapse a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
 *  Select a range and expand a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
 *  Verify range can be selected with mouse drag. 
-*  Verify range can be selected with keyboard when hold Shift key and press arrow keys.
-*  Test select when there is filter applied and results are only in children. Verify getSelectedData returns correct values
 *  Verify range can be selected with holding Shift key and mouse click.
+*  Verify range can be selected with keyboard when hold Shift key and press arrow keys.
 *  Verify selecting a range summaries are enabled.
 *  Verify selecting a range with keyboard when summaries are enabled.
+*  Test select when there is filter applied and results are only in children. Verify getSelectedData returns correct values
 *  Verify selection when add/delete/update row and transactions are disabled
 *  Verify selection when add/delete/update row and transactions are enabled
 
