@@ -222,9 +222,7 @@ The drop-down component, used as provider for suggestions, will expose the follo
 * When opened the dropdown can be closed by
     * pressing ESC key
     * selecting an item with click or ENTER key
-    * calling the directive's onTab() method
     * calling the directive's close() method
-    * disabling the directive dynamically
 
 * Dropdown list is not displayed on input clicking or focusing
 * ENTER key does not open the dropdown list when the input is empty or filled with a matching item value
@@ -237,12 +235,12 @@ The drop-down component, used as provider for suggestions, will expose the follo
 * The first suggestion in the dropdown list is highlighted 
 * onItemSelected event is triggered on item selection
 * Dropdown items are navigable using Arrow Up/Down keys
-* When dropdown list is opened, Home/End keys scroll up/down to the first/last item if any
+* When dropdown list is opened, Home/End keys DO NOT scroll up/down to the first/last item if any, but instead move the caret to the start/end of the input.
 * The width of the dropdown list is equal to the input's width
 * The component/s that use 'igxAutocomlete' directive is positioned accordingly to the overlay settings if any
 * The directive can be used on HTML input or textarea element
 * The directive can be used with Angular Reactive forms
-* The dropdown list should not open using the arrow keys
+* The dropdown list should Open using the arrow keys (`Arrow Down`, `Arrow Up`, `Alt` + `Arrow Down`, `Alt` + `Arrow Up`)
 * When opened the dropdown can be closed by clicking outside the control
 * It should not throw when attempting to close the panel of a destroyed autocomplete
 * The dropdown list should hide when the options list is empty.
@@ -251,7 +249,6 @@ The drop-down component, used as provider for suggestions, will expose the follo
 * It should clear the input if value is reset programmatically.
 * ARIA should set role of input to combobox.
 * ARIA should set role of autocomplete panel to listbox.
-* It should throw if the user attempts to open the panel too early.
 * It should handle autocomplete being attached to number inputs.
 * It should update the width while the panel is open.
 * It should update the panel width if the window is resized.
