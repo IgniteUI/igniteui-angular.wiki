@@ -233,7 +233,7 @@ The following components gets the corresponding aria attributes
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
 * Dropdown will not handle page up and page down key actions.
-* By default Dropdown will not close on click outside and will be shown as modal and centered on the screen. Both these should be handled by the developer. To show dropdown as not modal and with close on outside click the developer may add IgxToggleAction directive to the caller of dropdown, or provide `OverlaySettings` with `modal` set to false and `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
+* By default Dropdown will not close on click outside and will be shown as modal and centered on the screen. To show dropdown as not modal and with close on outside click the developer may add IgxToggleAction directive to the caller of the dropdown, or provide `OverlaySettings` with `modal` set to false and `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
 * The `igx-drop-down-item-group` tag should be used only to group `igx-drop-down-item`s. All other content will be disregarded by the `IgxDropDownGroupComponent`
 
