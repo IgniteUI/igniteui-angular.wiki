@@ -73,8 +73,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 * Not enough space on bottom to display all the visible list items bellow the selected item: (Imgs 3.1, 3.2, 3.3)
     * Display the items list starting on top of the input and list the items above.(Img 3.1)
-    * There is some partial space on bottom for one/several items + padding 5px. Display the items list in the visible port with default padding (5px). The container is scrolled with the remaining distance in order to Display the selected item on top of the input.(Img 3.3)
-    * Display the items list starting on top of the input and list the items above. Selected item is visible. (not enough space on bottom & no more scrolling ) (Img 3.2)
+    * There is some partial space on bottom for one/several items + padding 5px. Display the items list in the visible port with default padding (5px). The container is scrolled with the remaining distance in order to Display the selected item on top of the input.(Img 3.2)
+    * Display the items list starting on top of the input and list the items above. Selected item is visible. (not enough space on bottom & no more scrolling ) (Img 3.3)
 * Less items and no scroll (Imgs 4.1, 4.2, 4.3)
     * Not enough space on top or bottom – display all items in one direction starting on top of the input.(Imgs 4.1, 4.3)
 
