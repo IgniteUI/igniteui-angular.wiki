@@ -232,7 +232,7 @@ The following components gets the corresponding aria attributes
 * moving the focus up and down via the keyboard will not change selection.
 * Pressing the Esc key will close the dropdown, but will not update the selection.
 * Dropdown will not handle page up and page down key actions.
-* Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown and setting its target to point to the dropdown's IgxToggle, or by providing `OverlaySettings` with `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
+* Dropdown will not close on click outside the dropdown. This should be handled by the developer by adding IgxToggleAction directive to the caller of dropdown, or by providing `OverlaySettings` with `closeOnOutsideClick` set to `true` to the `open`/`toggle` method.
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
 * The `igx-drop-down-item-group` tag should be used only to group `igx-drop-down-item`s. All other content will be disregarded by the `IgxDropDownGroupComponent`
 
