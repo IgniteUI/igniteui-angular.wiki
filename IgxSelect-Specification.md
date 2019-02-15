@@ -136,7 +136,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * SPACE key when item is focused
     * setting the value property in code
     * setting item's selected property
-    * using the API selectItem() method
+
 * The igxSelect allows single-selection only
 * First item in the dropdown list is focused if there is not a selected item.
 * The input box is populated with the selected item value
@@ -150,7 +150,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * onSelection event is emitted on item selection by mouse click
 * onSelection event is emitted on item selection by ENTER/SPACE key
 * onSelection event is emitted on setting the value property
-* onSelection event is emitted on item selection using the API selectItem() method
 * onSelection event is emitted on setting item's selected property
 * The component renders all aria attributes properly
 * All aria attributes of the dropdown items are set properly
