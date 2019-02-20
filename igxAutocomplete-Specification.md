@@ -27,6 +27,7 @@
 | 0.4     | Nikolay Alipiev     | 2019-01-24 | Update entire specification with new requirements      |
 | 0.4     | Nikolay Alipiev     | 2019-02-08 | Features      |
 | 0.5     | Nikolay Alipiev     | 2019-02-12 | Home/End - default browser HTML input behavior      |
+| 0.6     | Nikolay Alipiev     | 2019-02-20 | Update ARIA section                                 |
 
 
 # Overview
@@ -203,9 +204,11 @@ export class AutocompleteSampleComponent {
 
 Applying the `igxAutocomplete` directive will decorate the element with the following aria attributes:
  - role="combobox" - role of the element, where the directive is applied.
- - aria-haspopup="listbox" attribute to indicate that igxAutocomplete can popup a container to suggest values.
- - aria-owns="dropDownID" - id of the drop down used for displaying suggestions.
- - aria-expanded="true"/"false" - value depending on the collapsed state of the drop down.
+ - aria-autocomplete="list" - indicates that input completion suggestions are provided in the form of list
+ - aria-haspopup="listbox" attribute to indicate that `igxAutocomplete` can pop-up a container to suggest values.
+ - aria-expanded="true"/"false" - value depending on the collapsed state of the drop-down.
+ - aria-owns="dropDownID" - id of the drop-down used for displaying suggestions.
+ - aria-activedescendant="listItemId" - value is set to the id of the current active list element.
 
 The drop-down component, used as provider for suggestions, will expose the following aria attributes:
  - role="listbox" - applied on the `igx-drop-down` component container
