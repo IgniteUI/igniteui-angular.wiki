@@ -20,7 +20,7 @@
 
 
 ## Overview
-Multi-column headers allow grouping columns by placing them under a common header. The groups can be grouped further under one common header, and so on. The feature must be tested with other features which affect the columns’ loading, size, position and visibility.
+Visually merging cells is a visual enhancement over the grid data, where a different style can be applied on consecutive cells within the same column with matching values. This reduces the cognitive perception of the grid and reduces the perceived visual complexity of the component, especially when large amounts of data are presented.
 
 ## Objectives
 
@@ -28,7 +28,7 @@ Multi-column headers allow grouping columns by placing them under a common heade
 
 ### As an end user, I want to
 
-* have
+* be able to easily identify areas in the data where consecutive values match
 
 ### User Interface
 
@@ -39,7 +39,9 @@ Multi-column headers allow grouping columns by placing them under a common heade
 
 #### As a developer, I want to
 
-* have
+* provide visually merged areas of cells by configuring a property on the grid _functionality is disabled by default_
+* be able to customize the style of the merged cells area
+* expect that the visual merging happens within the limits of a given grid column
 
 ### Integration scenarios
 
