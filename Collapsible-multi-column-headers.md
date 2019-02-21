@@ -35,7 +35,7 @@ Collapsible multi-column headers make it possible to collapse all nested headers
 **Expanded State**
 ![Expanded state](https://i.ibb.co/TryHpb2/Collapsible-MCH-expanded.png)
 
-**Collapsed state**
+**Collapsing Address multi-column header**
 ![Collapsing the MCH for the first column group](https://i.ibb.co/LkvzdBK/Collapsible-MCH-partial.png)
 
 ### Developer Stories
