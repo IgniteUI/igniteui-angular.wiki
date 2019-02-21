@@ -32,7 +32,6 @@ Visually merging cells is a visual enhancement over the grid data, where a diffe
 
 ### User Interface
 
-**Expanded State**
 ![Visually merged cells for records with a sequence of matching values in a certain column](https://i.ibb.co/Th2PRkF/VCMerging.png)
 
 ### Developer Stories
