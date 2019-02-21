@@ -20,7 +20,7 @@
 
 
 ## Overview
-Multi-column headers allow grouping columns by placing them under a common header. The groups can be grouped further under one common header, and so on. The feature must be tested with other features which affect the columns’ loading, size, position and visibility.
+Multi-row layouts allow developers to create intricate cell arrangements within the same row by defining a template layout that is applied to header and body cells. This provides flexibility of the arrangement and makes it possible to create responsive web apps where grids would adapt and avoid horizontal scrolling when the available space becomes too narrow.
 
 ## Objectives
 
@@ -28,21 +28,22 @@ Multi-column headers allow grouping columns by placing them under a common heade
 
 ### As an end user, I want to
 
-* have
+* have a clear understanding of where a record starts and ends even for complex, multi-row layouts of the grid data
 
 ### User Interface
 
 **Expanded State**
 ![Expanded state](https://i.ibb.co/jV7z1fd/MRow-Layouts.png)
 
-**Collapsed state when there are further multi column headers that are not collapsed**
-![A collapsed header through the API for the multi-row layout](https://i.ibb.co/41PwjKR/MRow-Layouts-collapsed.png)
-
 ### Developer Stories
 
 #### As a developer, I want to
 
-* have
+* be able to define custom layouts for my grid rows, where cells can also be vertically stacked on multiple rows within the grid row in order to reduce the total grid width
+* have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
+* expect that filtering, sorting etc. work on the individual columns and their cells irrelevant of the layout, in the same fashion that they would affect a grid without multi-row layout
+* be able to collapse only the header area of a multi-row layout by calling the API
+![A collapsed header through the API for the multi-row layout](https://i.ibb.co/41PwjKR/MRow-Layouts-collapsed.png)
 
 ### Integration scenarios
 
