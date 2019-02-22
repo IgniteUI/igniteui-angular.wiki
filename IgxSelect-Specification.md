@@ -198,7 +198,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When Dropdown list is closed, pressing character key/s iteratively selects through all item values that start with the corresponding character
 * Character key navigation when dropdown is closed is case insensitive
 * Character key navigation when dropdown is closed wraps selection
-* When Dropdown list is closed, pressing foreign character key/s iteratively navigates through and selects all item values that start with the corresponding character
+* When Dropdown list is closed, pressing non-English character key/s iteratively navigates through and selects all item values that start with the corresponding character
 * Character key navigation when dropdown is closed does not change selection on pressing non-matching characters
 * An item from the dropdown list can be selected by:
     * mouse click
