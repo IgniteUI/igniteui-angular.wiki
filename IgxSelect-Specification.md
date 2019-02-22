@@ -159,14 +159,14 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 # <a name='tests'>4. Test Scenarios
 ## <a name='automation'> 4.1. Automation
-* Dropdown list gets displayed when:
+* Dropdown list is expanded when:
     * input field is clicked
     * dropdown button is clicked
     * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
     * using API open()/toggle() methods
-* When opened the dropdown list can be closed by:
+* When opened the dropdown list can be collapsed by:
     * click on an item of the dropdown list
     * pressing up/down arrow + ALT keys
     * pressing ENTER key 
