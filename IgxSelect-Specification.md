@@ -214,6 +214,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * No text is appended to the input box when no item is selected and value is not set or does not match any item
 * Selection is cleared when setting the value property to non-existing item value
 * Disabled items are not selectable
+* Group headers are not selectable
 * Selection is removed if selected option has been deleted
 * When value is set to the value of duplicated items, the first one gets selected
 * onSelection event is emitted on item selection by mouse click
@@ -230,8 +231,9 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * When there is some space below the input for one/several items to be displayed and last item is selected, the list displays starting from the input bottom left point so that the selected item is over the input.  
 * When there is some space below the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above and below as many items as possible so that the selected item is over the input. 
 * When there is some space below the input for the dropdown list to be displayed and first item in list is selected, the dropdown is displayed over the input so that it starts from its bottom left point and the selected item is visible.
+* Options text is indented to the input text even if there are one or more prefixes in the input 
 * The items list default expansion arrow uses IgxSuffix and can be changed by the user.
-* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
+* If several IgxSuffixes are used, the expansion arrow is displayed always at the rightmost side.
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
