@@ -92,78 +92,26 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
-    * using API open()/toggle() methods
 
 * When opened the dropdown list can be closed by:
     * click on an item of the dropdown list
+    * dropdown button click
     * pressing up/down arrow + ALT keys
     * pressing ENTER key 
     * pressing SPACE key 
     * pressing ESC key 
-    * clicking outside the dropdown list
-    * dropdown button is clicked again
-    * using API close()/toggle() methods
-
-* When no select-items are declared, there is no items container displayed.
-![](https://i.ibb.co/nm8PVHN/no-items.png)
- 
-* Opening/closing events are emitted on input click.
-* Closing events are emitted on item click.
-* Opening/closing events are emitted on toggle button click.
-* Opening/closing events are triggered on key interaction.
-* Closing events are emitted on clicking outside the component.
-* When dropdown list is opened, items are navigable with Home, End and arrow keys.
-* When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items and selection is not wrapped. 
-* When dropdown list is opened, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
-* When dropdown list is opened, navigation with Up/Down arrow keys skips disabled items.
-* When Dropdown list is opened, pressing character key/s iteratively navigates through all item values that start with the corresponding character
-* Character key navigation when dropdown is opened is case insensitive
-* Character key navigation when dropdown is opened wraps selection
-* When Dropdown list is opened, pressing foreign character key/s iteratively navigates through all item values that start with the corresponding character
-* Character key navigation when dropdown is opened does not change focus on pressing non-matching characters
-* When Dropdown list is closed, interaction with Up/Down arrow keys navigates through items selecting the current one until there are list items and selection is not wrapped. 
-* When dropdown list is closed, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
-* When dropdown list is closed, navigation with Up/Down arrow keys skips and does not select disabled items.
-* In case there are is an item with no value set, it will be possible to navigate with Up/Down arrow keys trough it when the select is in collapsed state(clearing input value). 
-* When Dropdown list is closed, pressing character key/s iteratively selects through all item values that start with the corresponding character
-* Character key navigation when dropdown is closed is case insensitive
-* Character key navigation when dropdown is closed wraps selection
-* When Dropdown list is closed, pressing foreign character key/s iteratively selects through all item values that start with the corresponding character
-* Character key navigation when dropdown is closed does not change selection on pressing non-matching characters
+    * clicking outside the dropdown list 
 
 * An item from the dropdown list can be selected by:
     * mouse click
     * ENTER key when item is focused
     * SPACE key when item is focused
-    * setting the value property in code
-    * setting item's selected property
 
-* The igxSelect allows single-selection only
-* First item in the dropdown list is focused if there is not a selected item.
-* The input box is populated with the selected item value
-* The input box text is updated when the selected option text is changed
-* The input box is not populated with the text of an item that is focused but not selected
-* No text is appended to the input box when no item is selected and value is not set or does not match any item
-* Selection is cleared when setting the value property to non-existing item value
-* Disabled items are not selectable
-* Selection is removed if selected option has been deleted
-* When value is set to the value of duplicated items, the first one gets selected
-* onSelection event is emitted on item selection by mouse click
-* onSelection event is emitted on item selection by ENTER/SPACE key
-* onSelection event is emitted on setting the value property
-* onSelection event is emitted on setting item's selected property
-* The component renders all aria attributes properly
-* All aria attributes of the dropdown items are set properly
-* Selected item is displayed over the input when there is enough space above and below the input. 
-* The component scrolls to the selected item and displays it over the input when there is enough space above and below the input.
-* When there is some space above the input for one/several items to be displayed and first item is selected, the list displays starting from the input top left point so that the selected item is over the input.  
-* When there is some space above the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above as many items as possible so that the selected item is over the input. 
-* When there is some space above the input for the dropdown list to be displayed and one of the last items is selected, the dropdown is displayed over the input so that it starts from its top left point and the selected item is visible. 
-* When there is some space below the input for one/several items to be displayed and last item is selected, the list displays starting from the input bottom left point so that the selected item is over the input.  
-* When there is some space below the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above and below as many items as possible so that the selected item is over the input. 
-* When there is some space below the input for the dropdown list to be displayed and first item in list is selected, the dropdown is displayed over the input so that it starts from its bottom left point and the selected item is visible.
-* The items list default expansion arrow uses IgxSuffix and can be changed by the user.
-* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
+* When expanded, the list items are navigable with up and down arrow keys and navigation is not wrapped.
+* HOME/END keys scroll up/down to the first/last list item and focus it when dropdown is expanded. 
+* When the component is collapsed and focused, the user can navigate and select list items with up and down arrow keys. Navigation is not wrapped.
+* Character key/s iteratively navigate through all item values that start with the corresponding character/s. It is case insensitive and wraps selection.
+
 ## <a name='API'>3.2. API</a> 
 
 ### Properties
@@ -211,69 +159,79 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 # <a name='tests'>4. Test Scenarios
 ## <a name='automation'> 4.1. Automation
-* Input text box is read-only
-* Dropdown list gets displayed when
-    * input filed is pressed
-    * dropdown button is pressed
-    * down arrow + ALT keys are pressed
+* Dropdown list gets displayed when:
+    * input field is clicked
+    * dropdown button is clicked
+    * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
-* When opened the dropdown list can be closed by
+    * using API open()/toggle() methods
+* When opened the dropdown list can be closed by:
     * click on an item of the dropdown list
-    * pressing up arrow + ALT keys
+    * pressing up/down arrow + ALT keys
     * pressing ENTER key 
     * pressing SPACE key 
     * pressing ESC key 
     * clicking outside the dropdown list
-* When dropdown list is closed and input is active
-    * pressing up/down arrow keys selects previous/next selectable item
-    * pressing home/end keys selects first/last selectable item
-    * typing in the input should select first item matching the typed input
-* An item from the dropdown list can be selected by
+    * dropdown button is clicked again
+    * using API close()/toggle() methods
+* The container is not displayed if the items property is not set.
+![](https://i.ibb.co/nm8PVHN/no-items.png)
+* Opening/closing events are emitted on input click.
+* Closing events are emitted on item click.
+* Opening/closing events are emitted on toggle button click.
+* Opening/closing events are triggered on key interaction.
+* Closing events are emitted on clicking outside the component.
+* When dropdown list is opened, items are navigable with Home, End and arrow keys.
+* When dropdown list is opened, items are navigable with Up/Down arrow keys until there are list items and selection is not wrapped. 
+* When dropdown list is opened, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
+* When dropdown list is opened, navigation with Up/Down arrow keys skips disabled items.
+* When Dropdown list is opened, pressing character key/s iteratively navigates through all item values that start with the corresponding character
+* Character key navigation when dropdown is opened is case insensitive
+* Character key navigation when dropdown is opened wraps selection
+* When Dropdown list is opened, pressing non-English character key/s iteratively navigates through all item values that start with the corresponding character
+* Character key navigation when dropdown is opened does not change focus on pressing non-matching characters
+* When Dropdown list is closed, interaction with Up/Down arrow keys navigates through items selecting the current one until there are list items and selection is not wrapped. 
+* When dropdown list is closed, navigation with Up/Down arrow starts from the selected item if any or first list item otherwise.
+* When dropdown list is closed, navigation with Up/Down arrow keys skips and does not select disabled items.
+* In case there is an item with no value set, it will be possible to navigate with Up/Down arrow keys trough it when the select is in collapsed state(clearing input value). 
+* When Dropdown list is closed, pressing character key/s iteratively selects through all item values that start with the corresponding character
+* Character key navigation when dropdown is closed is case insensitive
+* Character key navigation when dropdown is closed wraps selection
+* When Dropdown list is closed, pressing foreign character key/s iteratively selects through all item values that start with the corresponding character
+* Character key navigation when dropdown is closed does not change selection on pressing non-matching characters
+* An item from the dropdown list can be selected by:
     * mouse click
     * ENTER key when item is focused
+    * SPACE key when item is focused
     * setting the value property in code
-* igSelect allows single-selection only, there is always one or no dropdown item selected.
-* The input text box is populated with the selected item value.
-* The input text box is empty when none of the items is selected and the value property is not set or any item matches it.
-* In case there are several matching items with the same value the first one gets selected.
-* When an item is focused but not selected its value is not appended to the input.
-* When there is a selected item and the dropdown list is focused but not selected, its value is not appended to the input field.
-* When there is a selected item and the dropdown is opened the dropdown container overlays the input element so that the selected item is positioned exactly over the input element if there is enough space
-* When there is a selected item and the dropdown is opened the dropdown container is positioned above or bellow the input element if there is not enough space
-* When a prefix/es is/are applied to the input the text of the dropdown items aligns to the input text
-* The dropdown list can be closed without selecting anything
-* onOpening/onClosing event is fired on opening/closing the dropdown list and are cancelable
-* onOpened/onClosed event is fired after the dropdown list has been opened/closed
-* Pressing Home key scrolls up to the first non-disabled item of the dropdown list
-* Pressing End key scrolls down to the last non-disabled item of the dropdown list
-* Key navigation through disabled items should skip them 
-* Vertical scrollbar is visible only when the items does not fit inside the dropdown list container
-* Dropdown list appearance can be customized by applying templates
-* When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
-* onSelectionChange event is triggered when an item is being selected
-* Selected item is highlighted in the dropdown list and all appropriate classes are applied
-* IgxSelect applies all appropriate classes on initialization
-* The entire component itself or the dropdown items can be disabled/enabled at runtime
-* The dropdown list persists selection through scrolling
-* Disabled items cannot be focused and/or selected. In case the value property matches a disabled item the match is disregarded and the input is empty.
-* The component can be used on a form and its input can be validated.
-* Accessibility for select should set the role of the select to combobox.
-* The component is decorated with the correct ARIA attributes.
-* The dropdown button of the component is decorated with `button` role and has `aria-label` attribute.
-* The items list container of the component is decorated with `listbox` role.
-* Each item in the dropdown list of IgxSelect is decorated with `option` role and has `aria-selected` or `aria-disabled` attribute if it is selected or disabled.
-* The control should not shift focus when the selected option is updated programmatically.
-* The select should not open if there are not any options inside.
-* The select should close the list when tabbing out
-* The control should focus the first option when opened if no option is selected
-* When selecting an option via mouse click or programmatically, any previously selected option is deselected.
-* The selection must be cleared if the selected option is removed from the list.
-* It should be possible to select an option that was added after initialization.
-* When scrolling via the keyboard, it should not scroll to options that are completely in the view.
-* It should scroll to the active option when typing.
-* When initialized without options, it should select the proper option when option list is initialized later.
-* onSelectionChange event should not fire multiple times for the same option.
+    * setting item's selected property
+* The igxSelect allows single-selection only
+* First item in the dropdown list is focused if there is not a selected item.
+* The input box is populated with the selected item value
+* The input box text is updated when the selected option text is changed
+* The input box is not populated with the text of an item that is focused but not selected
+* No text is appended to the input box when no item is selected and value is not set or does not match any item
+* Selection is cleared when setting the value property to non-existing item value
+* Disabled items are not selectable
+* Selection is removed if selected option has been deleted
+* When value is set to the value of duplicated items, the first one gets selected
+* onSelection event is emitted on item selection by mouse click
+* onSelection event is emitted on item selection by ENTER/SPACE key
+* onSelection event is emitted on setting the value property
+* onSelection event is emitted on setting item's selected property
+* The component renders all aria attributes properly
+* All aria attributes of the dropdown items are set properly
+* Selected item is displayed over the input when there is enough space above and below the input. 
+* The component scrolls to the selected item and displays it over the input when there is enough space above and below the input.
+* When there is some space above the input for one/several items to be displayed and first item is selected, the list displays starting from the input top left point so that the selected item is over the input.  
+* When there is some space above the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above as many items as possible so that the selected item is over the input. 
+* When there is some space above the input for the dropdown list to be displayed and one of the last items is selected, the dropdown is displayed over the input so that it starts from its top left point and the selected item is visible. 
+* When there is some space below the input for one/several items to be displayed and last item is selected, the list displays starting from the input bottom left point so that the selected item is over the input.  
+* When there is some space below the input for one/several items to be displayed and the selected item is in the middle of the list, the list displays above and below as many items as possible so that the selected item is over the input. 
+* When there is some space below the input for the dropdown list to be displayed and first item in list is selected, the dropdown is displayed over the input so that it starts from its bottom left point and the selected item is visible.
+* The items list default expansion arrow uses IgxSuffix and can be changed by the user.
+* If more then one IgxSuffix is used, the expansion arrow will be displayed always as last.
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
