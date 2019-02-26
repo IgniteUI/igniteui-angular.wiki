@@ -432,9 +432,15 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should apply indication to the current and parent grids when a cell from a grid in it is selected
 
 #### Load On Demand:
+
+Automation:
+
 * Should show loading indicator while fetching data for expanded row islands
 * Should show "Nothing to display" when there is no data for the expanded row island
 * Should emit the onGridCreated event with the correct event args when a row is expanded and a new child grid is created.
+
+Manual:
+* Should not render scrollbar for child grid when it doesn't have widths defined for the columns and there are more levels further down.
 
 #### Pinning:
 * Pinning area separator shouldn't overlap row islands when rows are expanded
