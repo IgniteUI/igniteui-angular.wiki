@@ -104,7 +104,7 @@ Developers are able to show a Component or ElementRef at desired position.
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
    |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |element, overlaySettings?|
-   |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |component, overlaySettings?, moduleRef|
+   |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |component, overlaySettings?, moduleRef?|
    |show             | Shows the overlay for provided id                                               |id, overlaySettings?|
    |hide             | Remove the provided native element of for the component with provided id        |id          |
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
