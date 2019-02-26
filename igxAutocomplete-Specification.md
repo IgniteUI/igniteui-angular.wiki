@@ -253,8 +253,6 @@ The drop-down component, used as provider for suggestions, will expose the follo
 * ARIA should set role of input to combobox.
 * ARIA should set role of autocomplete panel to listbox.
 * It should handle autocomplete being attached to number inputs.
-* It should update the width while the panel is open.
-* It should update the panel width if the window is resized.
 * It should be able to re-type the same value when it is reset while open.
 
 # API
