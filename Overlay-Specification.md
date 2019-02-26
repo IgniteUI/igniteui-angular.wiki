@@ -27,6 +27,7 @@
 | 0.11    | Milko Venkov       | Sep 13, 2018 | onAnimation event added                   |
 | 0.12    | Milko Venkov       | Dec 06, 2018 | Elastic positioning startegy              |
 | 0.13    | Milko Venkov       | Feb 05, 2019 | Remove caching of the element height      |
+| 1.0     | Milko Venkov       | Feb 26, 2019 | API update. Attach method added           |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -102,7 +103,9 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |show             | Shows the provided component on the overlay                                     |component, overlaySettings?|
+   |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |element, overlaySettings?|
+   |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |component, overlaySettings?, moduleRef|
+   |show             | Shows the overlay for provided id                                               |id, overlaySettings?|
    |hide             | Remove the provided native element of for the component with provided id        |id          |
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
    |reposition       | Repositions the native element of the component with provided id                |id          |
@@ -112,7 +115,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |position         | Positions provided element                                                      |element, size?, document?, initialCall?, minSize?     |
+   |position         | Positions provided element                                                      |element, size?, document?, initialCall? |
 
 
  `IScrollStrategy`
@@ -145,7 +148,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
-If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will be not able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block, as described [here](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed).
+If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will not be able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block, as described [here](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed).
 
 If you need to set scroll position of shown component you can achieve this in onOpening event. However, if you use ElasticPositionStrategy shown component could be resized and as a result scroll position will be incorrect.
 
