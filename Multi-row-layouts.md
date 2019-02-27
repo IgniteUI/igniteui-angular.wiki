@@ -40,7 +40,7 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 #### As a developer, I want to
 
 * be able to define custom layouts for my grid rows by the use of a layout grid and relative sizing. Cells can also be vertically stacked on multiple rows within the grid row in order to reduce the total grid width
-![The layout grid for defining two columns' widths shown on their headers](https://i.ibb.co/jHNLzxF/MRLayouts-Grid.png)
+![The layout grid for defining two columns' widths shown on their headers](https://i.ibb.co/HCQsDZC/MRLayouts-Grid.png)
 * have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
 * expect that filtering, sorting etc. work on the individual columns and their cells irrelevant of the layout, in the same fashion that they would affect a grid without multi-row layout
 * be able to collapse only the header area of a multi-row layout by calling the API
