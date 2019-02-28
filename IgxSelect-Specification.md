@@ -234,6 +234,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * Options text is indented to the input text even if there are one or more prefixes in the input 
 * The items list default expansion arrow uses IgxSuffix and can be changed by the user.
 * If several IgxSuffixes are used, the expansion arrow is displayed always at the rightmost side.
+* Clicking an already selected item closes the drop-down
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
