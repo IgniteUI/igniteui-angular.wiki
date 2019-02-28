@@ -94,6 +94,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * SPACE key is pressed when select is active
 
 * When opened the dropdown list can be closed by:
+    * click on a selectable item (including already selected) of the dropdown list (excluding disabled, header, group header)
     * click on an item of the dropdown list
     * dropdown button click
     * pressing up/down arrow + ALT keys
@@ -234,7 +235,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * Options text is indented to the input text even if there are one or more prefixes in the input 
 * The items list default expansion arrow uses IgxSuffix and can be changed by the user.
 * If several IgxSuffixes are used, the expansion arrow is displayed always at the rightmost side.
-* Clicking an already selected item closes the drop-down
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
