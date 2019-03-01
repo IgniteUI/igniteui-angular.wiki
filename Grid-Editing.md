@@ -46,7 +46,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 ### Developer
 1. As a developer, I want to be able to provide my own custom template for editing.
-    - This feature is already supported. *Note*:
+    - This feature is already supported. 
 2. As a developer, I want to be able to override the default behavior for committing/discarding changes:
     - The current version won't provide the ability to set different keys for entering/exiting edit mode.
 3. As a developer, I want to be able to override the behavior of keyboard navigation/interaction with the cell editing:
@@ -82,7 +82,9 @@ with the default editing templates provided by the grid and/or the ones supplied
 `rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
 
 ### Outputs:
-`onRowEditDone` - emitted when row edit is exited and the changes **are** committed.
+`onRowEdit` - emitted when row edit is exited and the changes **are** committed.
+
+`onRowEditEnter` - emitted when an editable row enters in edit mode.
 
 `onRowEditCancel` - emitted when row edit is exited and the changes **are not** committed.
 
