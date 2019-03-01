@@ -236,7 +236,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The items list default expansion arrow uses IgxSuffix and can be changed by the user.
 * If several IgxSuffixes are used, the expansion arrow is displayed always at the rightmost side.
 * Cover positioning scenarios listed in the End User Experience section above.
-* When the items container is opened, it is correctly re-positioned upon wrapper element/document X or Y axis scroll.
+* When the items container is opened, it is correctly re-positioned relative to the input, upon wrapper element/document X or Y axis scroll.
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
