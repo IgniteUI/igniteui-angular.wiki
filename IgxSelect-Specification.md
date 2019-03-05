@@ -90,7 +90,6 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 * When opened the dropdown list can be closed by:
     * click on a selectable item (including already selected) of the dropdown list (excluding disabled, header, group header)
-    * click on an item of the dropdown list
     * dropdown button click
     * pressing up/down arrow + ALT keys
     * pressing ENTER key 
