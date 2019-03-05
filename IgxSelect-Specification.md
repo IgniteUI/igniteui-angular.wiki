@@ -60,12 +60,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * put igxSelect on a form and validate the input
 
 ### End User Experience
-* left - closed state
-* center - default html select positioning of overlay
-* right - positioning the overlay below (like the combo when passing custom positioning strategy)
-![](https://i.ibb.co/XXY7GFJ/Select.png)
-
-* Scenario:
+#### Scenarios:
 * Enough space on top&bottom. Always display the selected item on top of the input. If there is scroll, scroll to the selected item as well. (Imgs 1.1, 1.2, 1.3)
 * Not enough space on top to display all the visible list items above the selected item:  (Imgs 2.1, 2.2, 2.3)
     * Display the items list starting on top of the input and list the items below.
