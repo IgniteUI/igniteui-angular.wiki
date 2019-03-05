@@ -214,7 +214,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The input box is not populated with the text of an item that is focused but not selected
 * No text is appended to the input box when no item is selected and value is not set or does not match any item
 * Selection is cleared when setting the value property to non-existing item value
-* Disabled items are not selectable
+* Disabled items are not selectable (both as user interaction AND trough API)
 * Group headers are not selectable
 * Selection is removed if selected option has been deleted
 * When value is set to the value of duplicated items, the first one gets selected
@@ -237,6 +237,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * If several IgxSuffixes are used, the expansion arrow is displayed always at the rightmost side.
 * Cover positioning scenarios listed in the End User Experience section above.
 * When the items container is opened, it is correctly re-positioned relative to the input, upon wrapper element/document X or Y axis scroll.
+* Disabled select - can not be interacted with as an user.
+* Disabled select - can select item via API.
 
 ## <a name='manual'> 4.2. Manual
 * The IgxSelect's list shows/hides in a timely manner with a big number of items
