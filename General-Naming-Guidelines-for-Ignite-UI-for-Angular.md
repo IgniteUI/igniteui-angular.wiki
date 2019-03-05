@@ -20,3 +20,20 @@
 1. Use upper camel case when naming classes and interfaces (`exceptionService to ExceptionService`)
 2. Do use lower camel case to name properties and methods
 3. Use underscore for private properties (`private _size: string`)
+4. Use capitalized `enums`:
+
+bad:
+```ts
+export enum A: {
+   VALUE1,
+   VALUE2
+}
+```
+
+good:
+```ts
+export enum A: {
+   Value1,
+   Value2
+}
+```
