@@ -250,10 +250,6 @@ The IgxSelect is decorated with
 * `aria-owns` attribute referring the element holding the listbox items.
 * `aria-expanded` attribute showing if items container is visible.
 
-The dropdown button of IgxSelect is decorated with:
-* `button` role.
-* `aria-label` attribute.
-
 The items list container of IgxSelect is decorated with:
 * `listbox` role
 
