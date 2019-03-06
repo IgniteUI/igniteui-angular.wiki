@@ -29,6 +29,9 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 ### As an end user, I want to
 
 * have a clear understanding of where a record starts and ends even for complex, multi-row layouts of the grid data
+* have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
+* expect that filtering (excel-style only, no row filter) and sorting work on the individual columns and their cells agnostic of the layout, in the same fashion that they would affect a grid without multi-row layout
+* expect that I can **pin, resize, move** and **hide** column groups/blocks e.g. see the group below represnting Street, Floor, Apartment, City, State, Postal code
 
 ### User Interface
 
@@ -39,13 +42,12 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 #### As a developer, I want to
 
-* be able to define custom layouts for my grid rows by the use of a layout grid and relative sizing. Cells can also be vertically stacked on multiple rows within the grid row in order to reduce the total grid width.
+* have both vertical and horizontal virtualization work with the feature
+* be able to define custom layouts for my grid rows by the use of a layout grid and relative sizing (col-span and row-span). Cells can also be vertically stacked on multiple rows within the grid row in order to reduce the total grid width.
 
 **Layout grid shown for the headers where the top row headers take 3 relative column widths compared to the bottom row header, where each takes 2 relative column widths i.e. the relative column widths sum of all rows in a layout must be the same**
 ![The layout grid for defining two columns' widths shown on their headers](https://i.ibb.co/HCQsDZC/MRLayouts-Grid.png)
 
-* have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
-* expect that filtering, sorting etc. work on the individual columns and their cells irrelevant of the layout, in the same fashion that they would affect a grid without multi-row layout
 * be able to collapse only the header area of a multi-row layout by calling the API
 ![A collapsed header through the API for the multi-row layout](https://i.ibb.co/Cn15C6V/MRLayout-Collapsed-Header.png)
 
