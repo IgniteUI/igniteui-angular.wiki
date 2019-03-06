@@ -95,6 +95,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * pressing ENTER key 
     * pressing SPACE key 
     * pressing ESC key 
+    * pressing TAB key
+    * pressing SHIFT + TAB keys
     * clicking outside the dropdown list 
 
 * An item from the dropdown list can be selected by:
@@ -167,6 +169,8 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
     * pressing ENTER key 
     * pressing SPACE key 
     * pressing ESC key 
+    * pressing TAB key
+    * pressing SHIFT + TAB keys
     * clicking outside the dropdown list
     * dropdown button is clicked again
     * using API close()/toggle() methods
