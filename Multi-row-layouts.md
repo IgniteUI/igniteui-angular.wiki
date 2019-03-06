@@ -37,7 +37,7 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 ### User Interface
 
 **Expanded State**
-![Expanded state](https://i.ibb.co/wsqvs59/MRLayout.png)
+![Expanded state](https://i.ibb.co/mznyvzY/MRLayout.png)
 
 ### Developer Stories
 
@@ -47,7 +47,7 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * be able to define custom layouts for my grid rows by the use of a layout grid and relative sizing (col-span and row-span). Cells can also be vertically stacked on multiple rows within the grid row in order to reduce the total grid width.
 
 **Layout grid shown for the headers where the top row headers take 3 relative column widths compared to the bottom row header, where each takes 2 relative column widths i.e. the relative column widths sum of all rows in a layout must be the same**
-![The layout grid for defining two columns' widths shown on their headers](https://i.ibb.co/HCQsDZC/MRLayouts-Grid.png)
+![The layout grid for defining two columns' widths shown on their headers](https://i.ibb.co/bvt18W9/MRLayout-grid.png)
 
 * be able to collapse only the header area of a multi-row layout by calling the API
 ![A collapsed header through the API for the multi-row layout](https://i.ibb.co/Cn15C6V/MRLayout-Collapsed-Header.png)
