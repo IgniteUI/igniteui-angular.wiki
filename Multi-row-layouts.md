@@ -32,7 +32,7 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
 * expect that filtering (excel-style only, no row filter) and sorting work on the individual columns and their cells agnostic of the layout, in the same fashion that they would affect a grid without multi-row layout
 * expect that I can **pin, resize, move** and **hide** column groups/blocks e.g. see the group below represnting Street, Floor, Apartment, City, State, Postal code
-* expect that I can group by a certain column irrelevant from the block it is in e.g. group by State
+* expect that I can group by a certain column irrelevant from the column group/block it is in e.g. group by State
 
 ### User Interface
 
