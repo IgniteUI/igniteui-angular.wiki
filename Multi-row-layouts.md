@@ -54,6 +54,17 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 ### Integration scenarios
 
+* Excel-style filtering works on the individual columns and their cells agnostic of the layout.
+* Sorting works on the individual columns and their cells agnostic of the layout.
+* Group by works on the individual column level according to the values in cells agnostic of the layout.
+
+* Column pinning works with column groups/blocks rather than individual columns.
+* Column resizing works with column groups/blocks rather than individual columns.
+* Column moving works with column groups/blocks rather than individual columns.
+* Column hiding works with column groups/blocks rather than individual columns.
+
+Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. 
+
 ## API
 
 ## ARIA support
