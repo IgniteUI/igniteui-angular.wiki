@@ -68,6 +68,12 @@ Column group/block is a collection of columns defining a layout that may or may 
 
 ## Keyboard Navigation
 
+* **TAB** and **Shift + TAB** move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
+* **Arrow left** and **Arrow right** move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
+* **Arrow up** and **Arrow down** move to the cell above/below in relation to a starting position inside the active cell before these two keys have been pressed unaffected by the rows.
+
+![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
+
 ## API
 
 ## ARIA support
