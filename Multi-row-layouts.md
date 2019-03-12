@@ -64,6 +64,9 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * Column moving works with column groups/blocks rather than individual columns.
 * Column hiding works with column groups/blocks rather than individual columns.
 
+* Multi column headers are not supported. `igx-column-group` will be used either for MCH or for MRL, they cannot be combined. 
+* Virtualization is fully supported (horizontally and vertically), but it is based on groups/blocks.
+
 Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. Street, Floor, Apartment, City, State, Postal code in the images above.
 
 ## Keyboard Navigation
@@ -75,6 +78,12 @@ Column group/block is a collection of columns defining a layout that may or may 
 ![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
 
 ## API
+
+`IgxColumnComponent` will expose 4 @Input properties to determine the location and size of each cell:
+* colspan - amount of columns for the current field
+* rowspan - amount of rows for the current field
+* colIndex - column index from which the field is starting
+* rowIndex - row index from which the field is starting
 
 ## ARIA support
 
