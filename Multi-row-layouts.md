@@ -4,6 +4,7 @@
     - [Objectives](#objectives)
 - [User Stories](#user-stories)
     - [Developer](#developer)
+- [Keyboard Navigation](#keyboard-navigation)
 - [API](#api)
 - [ARIA Support](#aria-support)
 - [Test Scenarios](#test-scenarios)
@@ -63,7 +64,9 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * Column moving works with column groups/blocks rather than individual columns.
 * Column hiding works with column groups/blocks rather than individual columns.
 
-Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. 
+Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. Street, Floor, Apartment, City, State, Postal code in the images above.
+
+## Keyboard Navigation
 
 ## API
 
