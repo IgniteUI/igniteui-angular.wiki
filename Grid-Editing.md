@@ -28,6 +28,7 @@
 | 0.7       | Milko Venkov        | Oct 10, 2018 | Add row edit related testing scenarios    |
 | 0.8       | Nikolay Alipiev     | Oct 16, 2018 | Interaction with other features           |
 | 1.0       | Zdravko Kolev       | Dec 10, 2018 | Updating the cell editing section         |
+| 1.1       | Zdravko Kolev       | Mar 13, 2019 | Updating Exit edit mode section           |
 
 # Overview
 
@@ -240,13 +241,13 @@ Enabled if the column is set to be `editable`.
 
   * Without commiting the changes
     * On key press `Enter`
-	* When you perform sorting, filtering, searching and hiding operations;
+    * When you perform sorting, filtering, searching and hiding operations;
   * With changes commit
     * On key press `Enter`
     * On key press `F2`
     * On key press `Tab`
     * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
-    * Operations like paging, resize, pin, move, sort column or change page, will exit edit mode and changes will be submitted.
+    * Operations like paging, resize, pin, move, will exit edit mode and changes will be submitted.
 	
 ### Scrolling
 The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
