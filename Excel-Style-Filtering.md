@@ -27,6 +27,8 @@
 | 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
 | 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
 | 0.6       | Danail Marinov  | Mar 20, 2019      | Display density         |
+|                                                 | Design and UX changes   |
+
 
 
 ## <a name='overview'>2. Overview</a>
@@ -105,7 +107,7 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 
 4.1.8 The list of unique values may include also "Blank cells". On the design below is shown also example when the dropdown's initial position is changed.
 
-<a href="https://ibb.co/12T7fQ9"><img src="https://i.ibb.co/12T7fQ9/Blank-values-and-dragged-dropdown.png" alt="Blank-values-and-dragged-dropdown" border="0"></a>
+<a href="https://ibb.co/VQ72jxP"><img src="https://i.ibb.co/VQ72jxP/esf3.png" alt="esf3" border="0"></a>
 
 
 4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
@@ -114,6 +116,18 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 4.1.10 If I, as an end user, apply filter(s) by selecting a unique value(s), then close the dialog and open it again with intention to edit filtering, the ESF filtering changes its design and UX. After applying filter(s), the ESF dialog has "Reset all filters" button instead of Select all values checkbox.
 
 <a href="https://ibb.co/7rncpnv"><img src="https://i.ibb.co/7rncpnv/comparison.png" alt="comparison" border="0"></a>
+
+
+### 4.2 Display density
+
+4.2.1 Comfortable
+<a href="https://ibb.co/nPb0Y87"><img src="https://i.ibb.co/nPb0Y87/esf4.png" alt="esf4" border="0"></a>
+
+4.2.2 Cozy
+<a href="https://ibb.co/fSL8qwd"><img src="https://i.ibb.co/fSL8qwd/esf-cozy.png" alt="esf-cozy" border="0"></a>
+
+4.2.3 Compact
+<a href="https://ibb.co/sKd6QkR"><img src="https://i.ibb.co/sKd6QkR/esf-compact.png" alt="esf-compact" border="0"></a>
 
 
 ### Acceptance criteria 
