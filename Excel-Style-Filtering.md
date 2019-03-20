@@ -118,15 +118,19 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 <a href="https://ibb.co/7rncpnv"><img src="https://i.ibb.co/7rncpnv/comparison.png" alt="comparison" border="0"></a>
 
 
+
 ### 4.2 Display density
 
 4.2.1 Comfortable
+
 <a href="https://ibb.co/nPb0Y87"><img src="https://i.ibb.co/nPb0Y87/esf4.png" alt="esf4" border="0"></a>
 
 4.2.2 Cozy
+
 <a href="https://ibb.co/fSL8qwd"><img src="https://i.ibb.co/fSL8qwd/esf-cozy.png" alt="esf-cozy" border="0"></a>
 
 4.2.3 Compact
+
 <a href="https://ibb.co/sKd6QkR"><img src="https://i.ibb.co/sKd6QkR/esf-compact.png" alt="esf-compact" border="0"></a>
 
 
