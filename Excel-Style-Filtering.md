@@ -26,8 +26,8 @@
 | 0.3       | Danail Marinov  | Jan 22, 2019      | Update                  |
 | 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
 | 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
-| 0.6       | Danail Marinov  | Mar 20, 2019      | Display density         |
-|                                                 | Design and UX changes   |
+| 0.6       | Danail Marinov  | Mar 20, 2019      | Display density, Design and UX changes         |
+
 
 
 
