@@ -26,6 +26,8 @@
 | 0.3       | Danail Marinov  | Jan 22, 2019      | Update                  |
 | 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
 | 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
+| 0.6       | Danail Marinov  | Mar 20, 2019      | Display density         |
+
 
 ## <a name='overview'>2. Overview</a>
 The Excel Style Filtering allow users to execute filtering based on the experience of the Excel style filtering plus some general UX improvements. The Excel style filtering reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter reacts when filtering condition/s has been set externally for its corresponding column. The Excel style filtering exposes to the end user a subset of filtering operations that can be applied to the whole grid following the experience that Excel user got used to.
@@ -66,7 +68,7 @@ Also, I, as an end user, can apply custom filter with predefined condition (simi
 As to the keyboard interaction - by using TAB button, I, as an end user, can move focus on each button one after the other. Initially after opening the dialog, the focus is on the Ascending sorting button, so if clicking TAB will move it Descending sorting button. If Sorting action is triggered, it will be executed immediately without closing the dialog. Focusing on the Pin column button and then clicking ENTER will pin the column immediately and will close the dialog, because Pinning column may change column header position. Hiding column would immediately hide the column and close the dialog.
 Focusing on Text Filter option (the filter type depends on the data type) and the clicking ENTER, will open the menu with filter conditions. I, as an end user, can put focus on each of them using TAB and can trigger one of them by confirming with ENTER. Then, this dialog will be closed and the Custom Auto-filter will open.
 
-<a href="https://ibb.co/4PzBJz5"><img src="https://i.ibb.co/4PzBJz5/2-Dropdown-state-conditions.png" alt="2-Dropdown-state-conditions" border="0"></a>
+<a href="https://ibb.co/NKhHrTJ"><img src="https://i.ibb.co/NKhHrTJ/esf.png" alt="esf" border="0"></a>
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
@@ -109,6 +111,9 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
 Column moving can also be applied from the Move left/right buttons in the dropdown. If so, when clicking on the button Move left/right, the column headers moves, but the very dialog stays at its initial position. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
+4.1.10 If I, as an end user, apply filter(s) by selecting a unique value(s), then close the dialog and open it again with intention to edit filtering, the ESF filtering changes its design and UX. After applying filter(s), the ESF dialog has "Reset all filters" button instead of Select all values checkbox.
+
+<a href="https://ibb.co/7rncpnv"><img src="https://i.ibb.co/7rncpnv/comparison.png" alt="comparison" border="0"></a>
 
 
 ### Acceptance criteria 
