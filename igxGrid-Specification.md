@@ -208,7 +208,9 @@ The grid has the following achieved objectives:
 
  - Paging
 
- - Virtualization - Row and column
+ - Virtualization (local) - Row and column
+
+ - Remote Virtualization - Row only
 
  - Templates
 
@@ -230,7 +232,11 @@ Description for all functionalities.
 
  - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available.
 
- - **Virtualization** � the grid must support row and column virtualization that will improve large data sets performance. [IgxForOfDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification).
+ - **Virtualization (local)** Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data. igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizontally (columns).
+It works by rendering only the data is currently visible in the grid. Elements outside of the visible view port are loaded on demand as they are scrolled into view by the end-user.
+This feature is enabled by default, meaning that the grid will always virtualize the content that is not currently in the view.
+
+ - **Remote Virtualization** remote virtualization works the same like the local Virtualization with the difference that the data is requested on demand from the server. To implement remote virtualization the developer needs to handle the **onDataPreLoad** event and request the necessary data from the server asynchronously.
 
  - **Grouping** - grid should support functionality that enables the user to employ the data in one or more columns in a grid as a primary and secondary criteria for organizing the records in the group in groups.
 
@@ -451,7 +457,7 @@ Keyboard navigation:
 | onEditDone | Used on cell editing is completed, emits after exiting of cell edit mode. |
 | onColumnInit | Used on column initialization, emits before column is initialized. |
 | onSortingDone | Used on column sorting, emits after sorting has been done. |
-| onFilteringDone | Used on column filtering, emits after fildering has been done. |
+| onFilteringDone | Used on column filtering, emits after filtering has been done. |
 | onPagingDone | Used on grid paging, emits after loading of a new page has been done. |
 | onRowAdded | Used on row adding, emits after new row has been added to the grid. |
 | onRowDeleted | Used on row deleting, emits after row has been deleted from the grid. |
@@ -536,44 +542,38 @@ format `gridID_columnField`.
 - each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+- Remote virtualization works only for rows and not for columns
 
 ## <a name='test-scenarios'>6. Test Scenarios</a>
-
-### <a name='virtualization'> Virtualization </a>
-
-Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data.
-igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizonally (columns).
-It works by rendering only the data is currently visible in the grid. Elements outside of the visible viewport are loaded on demand as they are scrolled into view by the end-user.
-This feature is enabled by default, meaning that the grid will always virtualize the content that is not currently in the view.
 
 #### <a name='virt-test-automation'>Automation</a>
 
 ##### Basic
 
 * Only the visible items are rendered in the grid.
-* Correct data chunk is rendred when scrolling vertically/horizontally.
+* Correct data chunk is rendered when scrolling vertically/horizontally.
 * Keyboard navigation via arrow keys allows navigating vertically/horizontally outside of the current visible view port.
 * Horizontal scrolling and navigation allows viewing the columns in grid with variable widths.
 * Vertical/horizontal scrollbar renders when items exceed the available grid width/height.
-* Vertical/horizontal scrollbar does not render when items fit the available grid width/height.There are no whitespaces left where the scrollbar would be.
+* Vertical/horizontal scrollbar does not render when items fit the available grid width/height.There are no white spaces left where the scrollbar would be.
 * When grid width/height is in pixels/percentage/not set horizontal/vertical scrollbar renders correctly, scrolling renders the correct chunk of data and keyboard navigation works.
 * When grid width/height are set to null then virtualization is disabled - all records/columns are rendered.
 * When grid has width/height in % and the window is resized horizontal/vertical virtualization works as expected.
 * Changing the data runtime is applied and rendered correctly in virtual grid.
 * Changing the columns runtime is applied and rendered correctly in virtual grid.
-* Setting a differet rowHeight is applied to all rows and vertical virtualization works as expected.
+* Setting a different rowHeight is applied to all rows and vertical virtualization works as expected.
 
 ##### Integration Scenarios
 
 * Sorting
     * After sorting is applied vertical virtualization works as expected. The new chunks of data loaded while scrolling reflect the correct sorted data.
-    * After sorting a column, scrolling vertically out of its view and then returning back to it persists its sorted state. Sorted state is not incorrectly transfered to another column.
+    * After sorting a column, scrolling vertically out of its view and then returning back to it persists its sorted state. Sorted state is not incorrectly transferred to another column.
 
 * Filtering
     * After data is filtered vertical scrolling works as expected. Filtered records are virtualized and you can scroll through them.
     * After filters are removed vertical scrolling works as expected.
     * If a filter is open for a column, scrolling horizontally will close the filter.
-    * After data is filtered, scrolling horizontally out of the filtered column's view and then returning back to it persists its filtered state. State is not incorrectly transfered to another column.
+    * After data is filtered, scrolling horizontally out of the filtered column's view and then returning back to it persists its filtered state. State is not incorrectly transferred to another column.
 
 * Editing
 
@@ -614,7 +614,7 @@ This feature is enabled by default, meaning that the grid will always virtualize
 
 * Column Summaries
     * Vertical scrolling works as expected when summaries are enabled.
-    * Summaries summarise whole data when grid is virtualized.
+    * Summaries summarize whole data when grid is virtualized.
     * Summaries are synched with the content and headers when horizontally scrolling.
     * Summaries show for correct column when horizontally scrolling and changing the visible columns.
     * Summaries have same height when scrolling horizontally through columns that have different summaries count.
@@ -639,7 +639,7 @@ This feature is enabled by default, meaning that the grid will always virtualize
 ##### Basic
 * Grid vertical/horizontal scrollbar is visible and reflects the actual data size.
 * Grid can scroll up/down/left/right via the scrollbar, via the mouse wheel and via touch interactions.
-* There are no misalignments between header/content/footer cells when scrolling horizontally/vertically.
+* There are no misalignment between header/content/footer cells when scrolling horizontally/vertically.
 * Last row/column can be scrolled into view with different height/width (%, px, none set) and rowHeight/columnWidth settings.
 
 ### <a name='auto-sizing'>7.2. Auto-Sizing</a>
