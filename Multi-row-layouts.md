@@ -80,10 +80,10 @@ Column group/block is a collection of columns defining a layout that may or may 
 ## API
 
 `IgxColumnComponent` will expose 4 @Input properties to determine the location and size of each cell:
-* colspan - amount of columns for the current field
-* rowspan - amount of rows for the current field
-* colIndex - column index from which the field is starting
-* rowIndex - row index from which the field is starting
+* colEnd - column index where the current field should end(can use `span n` to specify that the current field is spanning on _`n`_ columns)
+* rowEnd - row index where the current field should end(can use `span n` to specify that the current field is spanning on _`n`_ rows)
+* colStart - column index from which the field is starting
+* rowStart- row index from which the field is starting
 
 ## ARIA support
 
