@@ -464,7 +464,7 @@ Keyboard navigation:
 | onDoubleClick | Used on cell double clicking, emits when cell has been double clicked from the grid. |
 | onContextMenu | Used on cell right clicking, emits when cell has been right clicked from the grid. |
 | onColumnResized | Used when column is resized, emits when column has been resized from the grid. |
-| onColumnPinning | Used when column is pinned through grid API, emits when cell has been pinned from the grid API. |
+| onColumnPinning | Used when column is pinned or unpinned through grid API, emits when cell has been pinned or unpinned from the grid API. |
 | onRowSelectionChange | Used when row selection has changed, emits when the row selection has been changed. |
 | onCellClick | Used on cell clicking, emits when cell has been clicked from the grid. |
 
