@@ -50,7 +50,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 ## <a name='Functionality'>4. Functionality</a>
 
 ### 4.1 End user experience
-4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. Hiding column combobox is placed in the toolbar.
+4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. Hiding/unhinding column combobox is placed in the toolbar.
 
 <a href="https://ibb.co/WPQn6Cy"><img src="https://i.ibb.co/WPQn6Cy/1-Idle.png" alt="1-Idle" border="0"></a>
 
@@ -112,7 +112,7 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
 Column moving can also be applied from the Move left/right buttons in the dropdown. If so, when clicking on the button Move left/right, the column headers moves, but the very dialog stays at its initial position. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
-4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, the ESF filtering changes its design and UX. After having filter(s) applied a Reset All button is added and the ESF dialog has the following design:
+4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, a Reset All button is added to the ESF dialog which has the following design:
 
 <a href="https://ibb.co/gr8FMs6"><img src="https://i.ibb.co/gr8FMs6/12.png" alt="12" border="0"></a>
 
