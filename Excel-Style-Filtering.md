@@ -120,10 +120,14 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 ### 4.2 Display density for Comfortable, Cozy and Compact.
 
 Dialog:
+
 <a href="https://ibb.co/t2jbY4r"><img src="https://i.ibb.co/t2jbY4r/11.png" alt="11" border="0"></a>
 
+
 Custom filter:
+
 <a href="https://ibb.co/vwvVmnj"><img src="https://i.ibb.co/vwvVmnj/DD.png" alt="DD" border="0"></a>
+
 
 
 ### Acceptance criteria 
