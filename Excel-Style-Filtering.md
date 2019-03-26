@@ -27,8 +27,7 @@
 | 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
 | 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
 | 0.6       | Danail Marinov  | Mar 20, 2019      | Display density, Design and UX changes         |
-
-
+| 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -70,13 +69,13 @@ Also, I, as an end user, can apply custom filter with predefined condition (simi
 As to the keyboard interaction - by using TAB button, I, as an end user, can move focus on each button one after the other. Initially after opening the dialog, the focus is on the Ascending sorting button, so if clicking TAB will move it Descending sorting button. If Sorting action is triggered, it will be executed immediately without closing the dialog. Focusing on the Pin column button and then clicking ENTER will pin the column immediately and will close the dialog, because Pinning column may change column header position. Hiding column would immediately hide the column and close the dialog.
 Focusing on Text Filter option (the filter type depends on the data type) and the clicking ENTER, will open the menu with filter conditions. I, as an end user, can put focus on each of them using TAB and can trigger one of them by confirming with ENTER. Then, this dialog will be closed and the Custom Auto-filter will open.
 
-<a href="https://ibb.co/2nG9zQK"><img src="https://i.ibb.co/2nG9zQK/esf1.png" alt="esf1" border="0"></a>
+<a href="https://ibb.co/C2nFMw3"><img src="https://i.ibb.co/C2nFMw3/2.png" alt="2" border="0"></a>
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
 If using keyboard in the Search field, the focus will be placed first on the condition type (in the design below is shown condition Contains). Selecting with ENTER will trigger dropdown (similar to Filtering row UX) with all possible conditions. After selecting one of them and confirming with ENTER, the focus will be moved to the value input. Of course, as an end user, I can skip selection of condition and typing value manually and can select from list with the column unique values.
 
-<a href="https://ibb.co/G7GzC2L"><img src="https://i.ibb.co/G7GzC2L/esf2.png" alt="esf2" border="0"></a>
+<a href="https://ibb.co/HKywt6g"><img src="https://i.ibb.co/HKywt6g/3.png" alt="3" border="0"></a>
 
 
 4.1.3 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added, but minimum one filter will remain available (otherwise is pointless to have Custom auto-filter dialogue). The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
@@ -107,31 +106,20 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 
 4.1.8 The list of unique values may include also "Blank cells". On the design below is shown also example when the dropdown's initial position is changed.
 
-<a href="https://ibb.co/VQ72jxP"><img src="https://i.ibb.co/VQ72jxP/esf3.png" alt="esf3" border="0"></a>
+<a href="https://ibb.co/D9V3swJ"><img src="https://i.ibb.co/D9V3swJ/9.png" alt="9" border="0"></a>
 
 
 4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
 Column moving can also be applied from the Move left/right buttons in the dropdown. If so, when clicking on the button Move left/right, the column headers moves, but the very dialog stays at its initial position. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
-4.1.10 If I, as an end user, apply filter(s) by selecting a unique value(s), then close the dialog and open it again with intention to edit filtering, the ESF filtering changes its design and UX. After applying filter(s), the ESF dialog has "Reset all filters" button instead of Select all values checkbox.
+4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, the ESF filtering changes its design and UX. After having filter(s) applied a Reset All button is added and the ESF dialog has the following design:
 
-<a href="https://ibb.co/7rncpnv"><img src="https://i.ibb.co/7rncpnv/comparison.png" alt="comparison" border="0"></a>
+<a href="https://ibb.co/gr8FMs6"><img src="https://i.ibb.co/gr8FMs6/12.png" alt="12" border="0"></a>
 
 
+### 4.2 Display density for Comfortable, Cozy and Compact.
 
-### 4.2 Display density
-
-4.2.1 Comfortable
-
-<a href="https://ibb.co/nPb0Y87"><img src="https://i.ibb.co/nPb0Y87/esf4.png" alt="esf4" border="0"></a>
-
-4.2.2 Cozy
-
-<a href="https://ibb.co/fSL8qwd"><img src="https://i.ibb.co/fSL8qwd/esf-cozy.png" alt="esf-cozy" border="0"></a>
-
-4.2.3 Compact
-
-<a href="https://ibb.co/sKd6QkR"><img src="https://i.ibb.co/sKd6QkR/esf-compact.png" alt="esf-compact" border="0"></a>
+<a href="https://ibb.co/t2jbY4r"><img src="https://i.ibb.co/t2jbY4r/11.png" alt="11" border="0"></a>
 
 
 ### Acceptance criteria 
