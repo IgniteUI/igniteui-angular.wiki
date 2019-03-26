@@ -66,6 +66,15 @@ As a developer I want to:
  - be able to change focused items via keyboard keys: Enter, Space, Home, End, Arrow keys.
  - be able to remove focus from an item via the Escape key.
  - be able to control whether keyboard navigation would continue when reaching the start/end of the list.
+ - be able to specify a display density for the layout of the list and its items:
+```html
+<igx-list [displayDensity]="'compact'">
+    <igx-list-item isHeader="true">Mildly Sweet</igx-list-item>
+    <igx-list-item>Red Delicious</igx-list-item>
+    <igx-list-item>Ambrosia</igx-list-item>
+    <igx-list-item>Rome</igx-list-item>
+</igx-list>
+```
 
 ### End user
 As a end user, I want to:
