@@ -93,4 +93,20 @@ Column group/block is a collection of columns defining a layout that may or may 
 
 ### Automation
 
+#### Basic
+
+-	Should allow defining a column group that contains a complete MRL layout.
+-	Should be no misalignment between header and content cells.
+-	Should allow defining multiple column groups, each one containing a complete MRL layout.
+-	Should not throw errors if layout inside column group is incomplete.
+-	In case columns do not have widths set should calculate default column widths based on the grid total column spans in all available column groups and apply correct value for the related column groups.
+-	The columns with the smallest col spans should take precedent when determining the column group’s widths.In case parent has width that does not match the related children then parent width will be disregarded.
+-	Should allow navigating between cells via Tab/Shift+Tab based on the column’s order in the columns collection.
+
+#### Virtualization
+
+-	Virtualization should work on the column groups (not on individual columns).
+-	Should virtualize content correctly when there are multiple complex column groups with/without widths defined.
+
 ### Manual
+- Complex column groups with/without widths defined should be tested for correct rendering in IE.
