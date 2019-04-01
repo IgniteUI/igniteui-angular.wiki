@@ -30,7 +30,7 @@
 * [Visual Cell Merging](https://github.com/IgniteUI/igniteui-angular/wiki/Visual-Cell-Merging)
 * [Collapsible multi-column headers](https://github.com/IgniteUI/igniteui-angular/wiki/Collapsible-multi-column-headers)
 * [Multi-row layouts](https://github.com/IgniteUI/igniteui-angular/wiki/Multi-row-layouts)
-* [Row Draging](https://github.com/IgniteUI/igniteui-angular/wiki/Records-Drag-and-Drop)
+* [Row Dragging](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Dragging)
 ***
 
 #### igxTreeGrid
