@@ -33,9 +33,11 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 ### User Interface
 
 ![Expanded state](https://user-images.githubusercontent.com/1702064/53790668-2dbf4280-3f30-11e9-8f27-652c5b83d9c1.png)
-**1. The grid when the feature is enabled before any user interaction
-2. The user has pressed down on the row drag icon in the beginning of the row and performed a small drag to the right
-3. Upon dragging if the area below the cursor supports drop of the row the row icon will change to reflect that it is a valid operation that can be executed**
+**1. The grid when the feature is enabled before any user interaction**
+
+**2. The user has pressed down on the row drag icon in the beginning of the row and performed a small drag to the right**
+
+**3. Upon dragging if the area below the cursor supports drop of the row the row icon will change to reflect that it is a valid operation that can be executed**
 
 ### Developer Stories
 
