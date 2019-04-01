@@ -114,7 +114,7 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 
 4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, a Reset All button is added to the ESF dialog which has the following design:
 
-<a href="https://ibb.co/gr8FMs6"><img src="https://i.ibb.co/gr8FMs6/12.png" alt="12" border="0"></a>
+<a href="https://ibb.co/TM4wj2d"><img src="https://i.ibb.co/TM4wj2d/12.png" alt="12" border="0"></a>
 
 
 ### 4.2 Display density for Comfortable, Cozy and Compact.
