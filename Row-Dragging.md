@@ -20,7 +20,7 @@
 
 
 ## Overview
-Multi-row layouts allow developers to create intricate cell arrangements within the same row by defining a template layout that is applied to header and body cells. This provides flexibility of the arrangement and makes it possible to create responsive web apps where grids would adapt and avoid horizontal scrolling when the available space becomes too narrow.
+Row dragging lets users pass the data of a grid record on to another surface, which has been configured to process/render this data in a particular way.
 
 ## Objectives
 
@@ -28,7 +28,8 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 ### As an end user, I want to
 
-* have 
+* be able to click on a grid row and drag it in order to provide its content as an input to another piece of UI
+* have a clear indication as I drag a row, whether I can drop it on the underlying area or not 
 
 ### User Interface
 
@@ -43,7 +44,8 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 #### As a developer, I want to
 
-* have 
+* define drop areas where the dragged row can be dropped in order for its data to be passed on
+* define ways and logic in which data is processed and/or rendered by the layout where a row is dropped 
 
 ### Integration scenarios
 
