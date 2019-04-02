@@ -101,6 +101,8 @@ Column group/block is a collection of columns defining a layout that may or may 
 -	Should not throw errors if layout inside column group is incomplete.
 -	In case columns do not have widths set should calculate default column widths based on the grid total column spans in all available column groups and apply correct value for the related column groups.
 -	The columns with the smallest col spans should take precedent when determining the column group’s widths.In case parent has width that does not match the related children then parent width will be disregarded.
+-	Should allow defining a MRL layout where columns have width in px.
+-	Should allow defining a MRL layout where columns have width in %.
 -	Should allow navigating between cells via Tab/Shift+Tab based on the column’s order in the columns collection.
 
 #### Virtualization
