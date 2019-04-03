@@ -1,4 +1,11 @@
 # Filtering Row
+
+## <a name='revision-history'>Revision History</a>
+
+| Version   | User            | Date              | Notes                   |
+| --------: | --------------- | ----------------- | ----------------------- |
+| 0.1       | Danail Marinov  | Apr 3, 2019       | Update concerining Filtering Input|
+
 ## Overview
 The filtering row is UI that exposes an input and default filtering condition, for each column it has been enabled on, to the end user. The filtering row reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter in the filtering row reacts when filtering condition/s has been set externally for its corresponding column. The filtering row exposes to the end user a subset of filtering operations that can be applied to the whole grid. The filtering row should replace the current column filter, but should not limit or reduce its functionality, and should enable us to take back the space taken by the filtering icon in each column header for other usage - e.g. Operations UI. The filtering row is not exclusive to a feature-rich grid query UI (advanced filtering UI) and also such other UI should not be exclusive to the filtering row. 
 
