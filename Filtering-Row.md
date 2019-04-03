@@ -131,7 +131,7 @@ After activating the filter row edit mode, an placeholder input value is placed.
 
 3. **Add input value** 
 
-<a href="https://ibb.co/P177NrV"><img src="https://i.ibb.co/P177NrV/5-Start-adding-input-value-0-symbols.png" alt="5-Start-adding-input-value-0-symbols" border="0"></a>
+<a href="https://ibb.co/bvMNnrK"><img src="https://i.ibb.co/bvMNnrK/5-Start-adding-input-value-0-symbols.png" alt="5-Start-adding-input-value-0-symbols" border="0"></a>
 <a href="https://ibb.co/kH7HHRw"><img src="https://i.ibb.co/kH7HHRw/7-Add-input-value.png" alt="7-Add-input-value" border="0"></a>
 
 After selecting condition with the keyboard arrows and confirming with ENTER, the focus moves to the input value. It is being visualized chip only after typing at least one character (or in other words - chip with only selected condition without input value is not being visualized). When typing, the input value appears both in the input and in the chip, but typing cannot be performed in the chip. The X icon in the right end of the input removes the typed value, while the X icon in the chip removes the whole chip. The Checkmark action icon is for confirmation that the filtering is completed; confirmation can be done also with Enter, if using the keyboard. If I, as an end user, confirm end of editing of a chip without having typed any input value (even if there is condition selected), then chip is not displayed because chip without input value cannot be displayed. If I, as an end user press Alt+Arrow Down while the input is focused, 2. will prompt the condition icon to be focused and dropdown will open. After typing input value, the RESET button goes from disabled to inactive. Confirmation is performed by ENTER.
