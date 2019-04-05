@@ -1,4 +1,4 @@
-# [In Progress] igxGrid Multi-cell Selection Specification
+# igxGrid Multi-cell Selection Specification
 
 ### Contents
 
@@ -19,6 +19,7 @@
 | 0.3     | Zdravko Kolev    | January 18, 2019 | Finalyzing spec |
 | 0.4     | Nadia Robakova   | January 22, 2019 | Adding automation test plan  |
 | 0.5     | Nadia Robakova   | February 12, 2019 | Update test plan add scenarios for treeGrid |
+| 1.0     | Zdravko Kolev    | March 30, 2019   | Final updates |
 
 
 ## <a name='overview'>1. Overview</a>
