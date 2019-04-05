@@ -82,38 +82,98 @@ Multiple cell selection will be available by default, no need to use `Input`
 ```
 
 
-**Get/Set selected cells:**
+**Get selected cells:**
+
+will not return any result if the cell is not visible in grids view port, although `getSelectedData()` will return the selected cell data.
 
 Get:
 ```typescript
-this.grid.selectedRanges();
+this.grid.selectedCells();
 ```
 
-Returns array of Objects based on the Cell values.
+**Get selected data:**
 
-Set:
+will return array of the selected data in format depending on the selection
+
+Get:
 ```typescript
-this.grid.selectedRanges({
-      rowStart: 4, // `number|IgxGridRowComponent` start row index
-      rowEnd: 8, // `number|IgxGridRowComponent` end row index
-      columnStart: "FirstName", // `string|IgxColumnComponent` Column of the starting column
-      columnEnd: "Age" // `string|IgxColumnComponent` Column of the ending column
-   });
+this.grid.getSelectedData();
 ```
 
-**Clear multi-cell selection:**
+Examples below:
+
+1. If three different single cells are selected:
+```
+expectedData = [
+    { CompanyName: "Infragistics" },
+    { Name: "Michael Langdon" },
+    { ParentID: 147 }
+];
+```
+		
+2. If three cells from one column are selected
+```
+expectedData = [
+    { Address: "Obere Str. 57"},
+    { Address: "Avda. de la Constitución 2222"},
+    { Address: "Mataderos 2312"}
+];
+```
+
+3. If three cells are selected with mouse drag from one row and three columns:
+```
+expectedData = [
+    { Address: "Avda. de la Constitución 2222", City: "México D.F.", ContactTitle: "Owner" }
+];
+```
+
+4. If three cells are selected with mouse drag from two rows and three columns:
+```
+expectedData = [
+    { ContactTitle: "Sales Agent", Address: "Cerrito 333", City: "Buenos Aires"},
+    { ContactTitle: "Marketing Manager", Address: "Sierras de Granada 9993", City: "México D.F."}
+];
+```
+
+5. If two different ranges are selected:
+```
+expectedData = [
+    { ContactName: "Martín Sommer", ContactTitle: "Owner"},
+    { ContactName: "Laurence Lebihan", ContactTitle: "Owner"},
+    { Address: "23 Tsawassen Blvd.", City: "Tsawassen"},
+    { Address: "Fauntleroy Circus", City: "London"}
+];
+```
+
+6. If two overlapping ranges are selected, the format would be:
+```
+expectedData = [
+    { ContactName: "Diego Roel", ContactTitle: "Accounting Manager", Address: "C/ Moralzarzal, 86"},
+    { ContactName: "Martine Rancé", ContactTitle: "Assistant Sales Agent", Address: "184, chaussée de Tournai", City: "Lille"},
+    { ContactName: "Maria Larsson", ContactTitle: "Owner", Address: "Åkergatan 24", City: "Bräcke"},
+    { ContactTitle: "Marketing Manager", Address: "Berliner Platz 43", City: "München"}
+];
+```
+
+**Get selected ranges**
+
+will return the current selected ranges in the grid from both keyboard and pointer interactions. The type is GridSelectionRange[].
 
 ```typescript
-this.grid.selectedRanges([]);
-this.grid.selectedRanges(null);
+this.grid.getSelectedRanges();
 ```
 
-Clears all selected cells.
+**Clear selection:**
+
+Will clear the current cell selection
+
+```typescript
+this.grid.clearCellSelection()
+```
+
 
 ### 3.3. Other igxGrid features integration
 The selection is index based (DOM elements selection).
-
-`getSelected()` will return all visible cells based on the data operation.
 
 * Sorting - When sorting is performed selection **should not be cleared**. It will leave currently selected cells the same while sorting ascending or descending.
 * Paging - On paging selected cells **should be cleared**. Selection wont be persisted across pages.
@@ -163,7 +223,7 @@ The selection is index based (DOM elements selection).
 
 | Name                 | Description                 |
 | -------------------- | --------------------------- |
-| selectedRanges       | Gets/Sets the selected cells, returns array of selected Objects |
+| getSelectedRanges    | Gets the selected cells, returns array of selected Objects |
 
 **Events**
 
