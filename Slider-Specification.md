@@ -91,6 +91,14 @@ As end user I would like to:
 |--|--|--|--|
 |id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
 |disabled|Disables or enables UI interaction.|boolean|false|
+|isContinuous|Marks slider as continuous. By default is considered that the slider is discrete. Discrete slider does not have ticks and does not shows bubble labels for values.|boolean|false|
+|lowerBound|The lower boundary of the slider value. If not set is the same as min value.|number|0|
+|upperBound|The lower boundary of the slider value. If not set is the same as max value.|number|100|
+|minValue|The minimum value for the slider.|number|0|
+|maxValue|The maximal value for the slider.|number|100|
+|step|The incremental/decremental step of the value when dragging the thumb. The step should be greater than 0.|number|1|
+|thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 milliseconds|
+|type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 
 ### Methods
 
