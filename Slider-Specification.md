@@ -1,5 +1,3 @@
-# Slider Specification 
-
 ### Contents
 
 1. [Overview](#overview)
