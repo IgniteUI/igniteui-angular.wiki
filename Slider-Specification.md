@@ -19,7 +19,7 @@ Developer:
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
- - As a developer I want to be able to change the type of the slider as a single or range.
+ - As a developer I want to be able to change the type of the slider as a **single **or **range**.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
