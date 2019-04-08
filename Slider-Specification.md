@@ -66,6 +66,25 @@ As end user I would like to:
 
 3.6. API
 
+### Enums
+
+#### SliderType
+
+| Name | Description |
+| :--- | :---------- |
+| SLIDER | Slider with single thumb. |
+| RANGE | Range slider with multiple thumbs, that can mark the range. |
+
+### Interfaces
+
+#### IRangeSliderValue
+
+| Name | Type | Description |
+| :--- | :--- | :---------- |
+| lower | number | The lower value of the range slider |
+| upper | number | The upper value of the range slider |
+
+
 ### Options
 
 |Name|Description|Type|Default value|Valid values|
