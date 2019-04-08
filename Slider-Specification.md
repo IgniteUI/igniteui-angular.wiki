@@ -88,7 +88,7 @@ As end user I would like to:
 
 | Name | Type | Description |
 | :--- | :--- | :---------- |
-| oldValue | number \| string \| [IRangeSliderValue](#irangeslidervalue) \| IRangeSliderValueLabel \| Previous value of the slider |
+| oldValue | number \| string \| [IRangeSliderValue](#irangeslidervalue) \| IRangeSliderValueLabel | Previous value of the slider |
 | new | number \| string \| [IRangeSliderValue](#irangeslidervalue) \| IRangeSliderValueLabel | Current value of the slider |
 
 ### Inputs
