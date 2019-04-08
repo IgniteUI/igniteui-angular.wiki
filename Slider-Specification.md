@@ -25,8 +25,9 @@ Developer:
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
 </igx-slider>
 ```
- - Story 2: As a citizen developer, I want…, so that I can…  
- - Story 3: As a citizen developer, I want…, so that I can…
+ - As a developer I want to be able to track the changes of the values per every slide.
+ - As a developer I want to have the ability to change the slider values through two way data bind.
+ - As a developer I want to have a continuous and discontinued(stepped) representation of the slider.
 
 End user:
 
