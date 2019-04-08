@@ -13,21 +13,22 @@ The Slider component allows selection in a given range by moving the thumb along
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
- - As a developer I want to be able to provide an array of strings that the slider could spread and visualize it as labels of the thumbs.
+As a developer I would like to:
+ - be able to provide an array of strings that the slider could spread and visualize it as labels of the thumbs.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
- - As a developer I want to be able to change the type of the slider as a **single** or **range**.
+ - be able to change the type of the slider as a **single** or **range**.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
 </igx-slider>
 ```
- - As a developer I want to be able to track the changes of the values per every slide.
- - As a developer I want to have the ability to change the slider values through two way data bind.
- - As a developer I want to have a continuous and discontinued(stepped) representation of the slider.
+ - be able to track the changes of the values per every slide.
+ - have the ability to change the slider values through two way data bind.
+ - have a continuous and discontinued(stepped) representation of the slider.
 
 End user:
 
