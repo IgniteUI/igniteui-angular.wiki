@@ -84,6 +84,12 @@ As end user I would like to:
 | lower | number | The lower value of the range slider |
 | upper | number | The upper value of the range slider |
 
+#### ISliderValueChangeEventArgs
+
+| Name | Type | Description |
+| :--- | :--- | :---------- |
+| oldValue | number | string | [IRangeSliderValue](#irangeslidervalue) | IRangeSliderValueLabel | Previous value of the slider |
+| new | number | string | [IRangeSliderValue](#irangeslidervalue) | IRangeSliderValueLabel | Current value of the slider |
 
 ### Inputs
 
@@ -112,7 +118,7 @@ As end user I would like to:
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+|onValueChange|This event is emitted when user has stopped interacting the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
