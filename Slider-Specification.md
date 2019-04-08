@@ -97,7 +97,7 @@ As end user I would like to:
 |minValue|The minimum value for the slider.|number|0|
 |maxValue|The maximal value for the slider.|number|100|
 |step|The incremental/decremental step of the value when dragging the thumb. The step should be greater than 0.|number|1|
-|thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 milliseconds|
+|thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 ms|
 |type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
 |||||
