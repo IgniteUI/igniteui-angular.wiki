@@ -8,7 +8,7 @@
 6. [References](#references)
 
 ### Objectives
-The Slider component allows selection in a given range by moving the thumb along the track. The track can be defined as continuous or stepped and you can choose between **SINGLE **and **RANGE** slider types.
+The Slider component allows selection in a given range by moving the thumb along the track. The track can be defined as continuous or stepped and you can choose between **SINGLE** and **RANGE** slider types.
 
 ## <a name='user-stories'>2. User Stories</a>
 
