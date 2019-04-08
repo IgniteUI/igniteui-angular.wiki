@@ -118,7 +118,7 @@ As end user I would like to:
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|onValueChange|This event is emitted when user has stopped interacting the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
+|onValueChange|This event is emitted when user has stopped interacting with the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
