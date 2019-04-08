@@ -28,14 +28,16 @@ As a developer I would like to:
 </igx-slider>
 ```
  - be able to track the changes of the values per every slide.
- - have the ability to change the slider values through two way data bind.
+ - have the ability to manipulate the slider values through two way data binding.
  - have a continuous and discontinued(stepped) representation of the slider.
 
 End user:
 
- - Story 1: As an end user, I want…, so that I can…
- - Story 2: As an end user, I want…, so that I can…
- - Story 3: As an end user, I want…, so that I can…
+As end user I would like to:
+
+ - be able to pass an array of values represented by the **thumbs** of the **slider**.
+ - be able to navigate through the slider by dragging the pins.
+ - be able to change the positioning of the **pins** through the **API**.
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
