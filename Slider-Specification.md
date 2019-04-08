@@ -40,12 +40,10 @@ As end user I would like to:
  - be able to change the positioning of the **pins** through the **API**.
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
-
-1.
-2.
-3.
-...
+1. Have a slider that represents a sequence of numbers [1...n]
+2. Have a slider that allows smooth navigation with mouse drag.
+3. Have the ability to put boundaries for sliding and rendering.
+4. Have a slider that shows the values we are navigating through.
 
 ## <a name='functionality'>3. Functionality</a>
 
