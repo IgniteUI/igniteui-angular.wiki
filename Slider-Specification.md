@@ -85,11 +85,12 @@ As end user I would like to:
 | upper | number | The upper value of the range slider |
 
 
-### Options
+### Inputs
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+|Name|Description|Type|Default value|
+|--|--|--|--|
+|id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
+|disabled|Disables or enables UI interaction.|boolean|false|
 
 ### Methods
 
