@@ -13,6 +13,7 @@ The Slider component allows selection in a given range by moving the thumb along
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
+
 As a developer I would like to:
  - be able to provide an array of strings that the slider could spread and visualize it as labels of the thumbs.
 
