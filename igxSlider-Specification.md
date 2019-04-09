@@ -1,5 +1,6 @@
-### Contents
+# igxSlider Specification
 
+### Contents
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
@@ -14,27 +15,26 @@ The Slider component allows selection in a given range by moving the thumb along
 
 ### Developer:
 
-As a developer I would like to:
- - be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
+> Story 1: As a developer I want to be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
- - be able to change the type of the slider as a **single** or **range**.
+> Story 2: As a developer, I want to be able to change the type of the slider as a **single** or **range**.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
 </igx-slider>
 ```
- - be able to track the changes of the values per every slide.
- - have the ability to manipulate the slider values through two way data binding.
- - have a continuous and discontinued(stepped) representation of the slider.
+> Story 3: As a developer, I want to be able to track the changes of the values per every slide.
+> Story 4: As a developer, I want to have the ability to manipulate the slider values through two way data binding.
+> Story 5: As a developer, I want to be able to change the sliding behavior from continuous to discontinued(stepped) and vica versa.
 ```html
 <igx-slider [isContinuous]="true">
 </igx-slider>
 ```
- - be able to set a minimum and maximum values representing the beginning and end of a number sequence.
+> Story 6: As a developer, I want to be able to set a minimum and maximum values representing the beginning and end of a number sequence.
 ```
 [begin....end]
 ```
@@ -42,7 +42,7 @@ As a developer I would like to:
 <igx-slider [minValue]="20" [maxValue]="80">
 </igx-slider>
 ```
- - have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
+> Story 6: As a developer, I want to have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
 ```
 [begin..lowerBound.......upperBound...end]
 ```
@@ -50,18 +50,18 @@ As a developer I would like to:
 <igx-slider [lowerBound]="30" [upperBound]="70">
 </igx-slider>
 ```
- - be able to prevent user from interacting with the slider through the UI.
- - have the ability the set the visibility duration of the thumb label that shows the slider value.
- - have the ability to manipulate the sliding step.
- - be able to manipulate the positioning of the slider pins(thumbs) through the API.
+> Story 7: As a developer, I want to be able to prevent user from interacting with the slider through the UI.
+> Story 8: As a developer, I want to have the ability the set the visibility duration of the thumb label that shows the slider value.
+> Story 9: As a developer, I want to have the ability to manipulate the sliding step.
+> Story 10: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
 ### End user:
 
 As end user I would like to:
 
- - be able to pass an array of values represented by the **thumbs** of the **slider**.
- - be able to navigate through the slider by dragging the pins.
- - be able to change the positioning of the **pins** through the **API**.
+> Story 1: As a developer, I want to be able to pass an array of values represented by the **thumbs** of the **slider**.
+> Story 2: As a developer, I want to be able to navigate through the slider by dragging the pins.
+> Story 3: As a developer, I want to be able to change the positioning of the **pins** through the **API**.
 
 ### Acceptance criteria 
 1. Have a slider that represents a sequence of numbers [1...n]
