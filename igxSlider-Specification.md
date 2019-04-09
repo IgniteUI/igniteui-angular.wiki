@@ -73,8 +73,8 @@ As end user I would like to:
 ### Acceptance criteria 
 1. Have a slider that represents a sequence of numbers [1...n]
 2. Have a slider that allows smooth navigation with mouse drag.
-3. Have the ability to put boundaries for sliding and rendering.
-4. Have a slider that shows the values we are navigating through.
+3. Have the ability to put range limits for sliding and rendering.
+4. Have a slider that shows the values we are navigating through as thumb labels.
 
 ## <a name='functionality'>3. Functionality</a>
 
