@@ -30,18 +30,30 @@ As a developer I would like to:
  - be able to track the changes of the values per every slide.
  - have the ability to manipulate the slider values through two way data binding.
  - have a continuous and discontinued(stepped) representation of the slider.
+```html
+<igx-slider [isContinuous]="true">
+</igx-slider>
+```
  - be able to set a minimum and maximum values representing the beginning and end of a number sequence.
+```
+[begin....end]
+```
+```html
+<igx-slider [minValue]="20" [maxValue]="80">
+</igx-slider>
+```
+ - have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
+```
+[begin..lowerBound.......upperBound...end]
+```
+```html
+<igx-slider [lowerBound]="30" [upperBound]="70">
+</igx-slider>
+```
  - be able to prevent user from interacting with the slider through the UI.
  - have the ability the set the visibility duration of the thumb label that shows the slider value.
  - have the ability to manipulate the sliding step.
  - be able to manipulate the positioning of the slider pins(thumbs) through the API.
-```
-[begin....end]
-```
- - have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
-```
-[begin..lowerBoundary.......upperBoundary...end]
-```
 
 End user:
 
