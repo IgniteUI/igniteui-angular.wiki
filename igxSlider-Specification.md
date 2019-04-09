@@ -28,7 +28,9 @@ The Slider component allows selection in a given range by moving the thumb along
 </igx-slider>
 ```
 > Story 3: As a developer, I want to be able to track the changes of the values per every slide.
+
 > Story 4: As a developer, I want to have the ability to manipulate the slider values through two way data binding.
+
 > Story 5: As a developer, I want to be able to change the sliding behavior from continuous to discontinued(stepped) and vica versa.
 ```html
 <igx-slider [isContinuous]="true">
@@ -51,8 +53,11 @@ The Slider component allows selection in a given range by moving the thumb along
 </igx-slider>
 ```
 > Story 7: As a developer, I want to be able to prevent user from interacting with the slider through the UI.
+
 > Story 8: As a developer, I want to have the ability the set the visibility duration of the thumb label that shows the slider value.
+
 > Story 9: As a developer, I want to have the ability to manipulate the sliding step.
+
 > Story 10: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
 ### End user:
@@ -60,7 +65,9 @@ The Slider component allows selection in a given range by moving the thumb along
 As end user I would like to:
 
 > Story 1: As a developer, I want to be able to pass an array of values represented by the **thumbs** of the **slider**.
+
 > Story 2: As a developer, I want to be able to navigate through the slider by dragging the pins.
+
 > Story 3: As a developer, I want to be able to change the positioning of the **pins** through the **API**.
 
 ### Acceptance criteria 
