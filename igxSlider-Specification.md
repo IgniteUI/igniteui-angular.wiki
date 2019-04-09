@@ -44,7 +44,7 @@ The Slider component allows selection in a given range by moving the thumb along
 <igx-slider [minValue]="20" [maxValue]="80">
 </igx-slider>
 ```
-> Story 6: As a developer, I want to have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
+> Story 7: As a developer, I want to have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
 ```
 [begin..lowerBound.......upperBound...end]
 ```
@@ -52,13 +52,13 @@ The Slider component allows selection in a given range by moving the thumb along
 <igx-slider [lowerBound]="30" [upperBound]="70">
 </igx-slider>
 ```
-> Story 7: As a developer, I want to be able to prevent user from interacting with the slider through the UI.
+> Story 8: As a developer, I want to be able to prevent user from interacting with the slider through the UI.
 
-> Story 8: As a developer, I want to have the ability the set the visibility duration of the thumb label that shows the slider value.
+> Story 9: As a developer, I want to have the ability the set the visibility duration of the thumb label that shows the slider value.
 
-> Story 9: As a developer, I want to have the ability to manipulate the sliding step.
+> Story 10: As a developer, I want to have the ability to manipulate the sliding step.
 
-> Story 10: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
+> Story 11: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
 ### End user:
 
