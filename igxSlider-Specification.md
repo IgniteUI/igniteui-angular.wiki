@@ -64,11 +64,13 @@ The Slider component allows selection in a given range by moving the thumb along
 
 As end user I would like to:
 
-> Story 1: As a developer, I want to be able to pass an array of values represented by the **thumbs** of the **slider**.
+> Story 1: As an end user, I want to be able to pass an array of values represented by the **thumbs** of the **slider**.
 
-> Story 2: As a developer, I want to be able to navigate through the slider by dragging the pins.
+> Story 2: As an end user, I want to be able to navigate through the slider by dragging the pins/thumbs.
 
-> Story 3: As a developer, I want to be able to change the positioning of the **pins** through the **API**.
+> Story 3: As an end user, I want to be able to change the positioning of the **pins/thumbs** through two way data bound fields.
+
+> Story 4: As an end user, I want to have boundaries that prevent me to drag the **pins/thumbs** to the max or min values of the slider
 
 ### Acceptance criteria 
 1. Have a slider that represents a sequence of numbers [1...n]
