@@ -15,7 +15,7 @@ The Slider component allows selection in a given range by moving the thumb along
 Developer:
 
 As a developer I would like to:
- - be able to provide an array of strings that the slider could spread and visualize it as labels of the thumbs.
+ - be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
 
 ```html
 <igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']">
@@ -30,7 +30,11 @@ As a developer I would like to:
  - be able to track the changes of the values per every slide.
  - have the ability to manipulate the slider values through two way data binding.
  - have a continuous and discontinued(stepped) representation of the slider.
- - be able to set a minimum and maximum values representing the beginning and end of a number sequence. 
+ - be able to set a minimum and maximum values representing the beginning and end of a number sequence.
+ - be able to prevent user from interacting with the slider through the UI.
+ - have the ability the set the visibility duration of the thumb label that shows the slider value.
+ - have the ability to manipulate the sliding step.
+ - be able to manipulate the positioning of the slider pins(thumbs) through the API.
 ```
 [begin....end]
 ```
