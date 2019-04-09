@@ -30,13 +30,13 @@ As a developer I would like to:
  - be able to track the changes of the values per every slide.
  - have the ability to manipulate the slider values through two way data binding.
  - have a continuous and discontinued(stepped) representation of the slider.
- - be able to set a minimum and maximum values representing the beginning and end of a number sequence 
+ - be able to set a minimum and maximum values representing the beginning and end of a number sequence. 
 ```
-[begin....end].
+[begin....end]
 ```
- - have the ability to set boundaries, limiting the sliding range in a given sequence of numbers 
+ - have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
 ```
-[begin..lowerBoundary.......upperBoundary...end].
+[begin..lowerBoundary.......upperBoundary...end]
 ```
 
 End user:
