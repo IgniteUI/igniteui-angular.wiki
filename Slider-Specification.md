@@ -12,7 +12,7 @@ The Slider component allows selection in a given range by moving the thumb along
 
 ## <a name='user-stories'>2. User Stories</a>
 
-# Developer:
+### Developer:
 
 As a developer I would like to:
  - be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
@@ -55,7 +55,7 @@ As a developer I would like to:
  - have the ability to manipulate the sliding step.
  - be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
-# End user:
+### End user:
 
 As end user I would like to:
 
