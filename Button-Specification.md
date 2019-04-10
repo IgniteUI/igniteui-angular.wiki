@@ -9,10 +9,11 @@ The `igxButton` directive should provide a way to use html elements like button,
 ## User Stories 
 ### Developer
 
-As a developer I want to be able to provide a way to use and customize button element, and use set different types.
+- As a developer I want to be able to provide a way to use and customize button element, and use set different types.
+- As a developer I want to be able to to specify a display density for the button from predefined values.
 
 ```html
-<div igxButton [options]>Click me!</div>
+<div igxButton [displayDensity]="'compact'" [options]>Click me!</div>
 ```
 
 ## Acceptance criteria 
@@ -24,6 +25,7 @@ As a developer I want to be able to provide a way to use and customize button el
 * `igxButton` - Set the type of igxButton to be used. Default is set to flat.
 * `igxButtonColor` -   Set the button text color. You can pass any CSS valid color value.
 * `igxButtonBackground` - Set the button background color. You can pass any CSS valid color value.
+* `displayDensity` - Set the button display density (defaults to 'comfortable').
 
 Button types:
 - `flat` - The default button type. Transparent background and primary theme color for text. 
