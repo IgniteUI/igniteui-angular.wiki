@@ -17,6 +17,7 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | Feb 21, 2019 | Spec and design initial creation |
+| 0.2       | Deyan Kamburov      | Apr 11, 2019 | IgxColumnLayoutComponent info  |
 
 
 
@@ -79,11 +80,28 @@ Column group/block is a collection of columns defining a layout that may or may 
 
 ## API
 
+In order to enable Multi Row Layout within IgxGridComponent all of the columns should be defined within specific blocks - `IgxColumnLayoutComponent`. There should be no columns outside of those blocks and no usage of `IgxColumnGroupComponent` when using Multi Row Layout. It is not possible to mix `IgxColumnLayoutComponent` and `IgxColumnGroupComponent` at a time.
+Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1/) structure. The virtual directive will use those blocks as a base to determine the virtual chunks. Good practice will be splitting the columns into more blocks(`IgxColumnLayoutComponent`)
+
 `IgxColumnComponent` will expose 4 @Input properties to determine the location and size of each cell:
 * colEnd - column index where the current field should end(can use `span n` to specify that the current field is spanning on _`n`_ columns)
 * rowEnd - row index where the current field should end(can use `span n` to specify that the current field is spanning on _`n`_ rows)
 * colStart - column index from which the field is starting
 * rowStart- row index from which the field is starting
+
+```
+<igx-column-layout>
+	<igx-column [rowStart]="1" [colStart]="1" [colEnd]="'span 4'" field="ContactName"></igx-column>
+	<igx-column [rowStart]="1" [colStart]="5" field="ContactTitle"></igx-column>
+	<igx-column [rowStart]="1" [colStart]="6" field="Country"></igx-column>
+	<igx-column [rowStart]="2" [colStart]="1" [colEnd]="'span 2'" field="Phone"></igx-column>
+	<igx-column [rowStart]="2" [colStart]="3" [colEnd]="'span 2'" field="City"></igx-column>
+	<igx-column [rowStart]="2" [colStart]="5" [colEnd]="'span 2'" field="Address"></igx-column>
+	<igx-column [rowStart]="3" [colStart]="1" sortable="true" resizable="true"  field="CompanyName"></igx-column>
+	<igx-column [rowStart]="3" [colStart]="2"  field="PostalCode"></igx-column>
+	<igx-column [rowStart]="3" [colStart]="3" [colEnd]="'span 4'" field="Fax"></igx-column>
+</igx-column-layout>
+```
 
 ## ARIA support
 
