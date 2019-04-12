@@ -63,9 +63,9 @@ The Slider component allows selection in a given range by moving the thumb along
 > Story 12: As a developer, I want to be able to pass a custom templates that could modify the thumb label representation
 ```html
 <igx-slider>
-	<ng-template igxSliderthumbFrom let-val let-labels="labels">
-		<span>{{ val.lower }}</span>
-	</ng-template>
+ <ng-template igxSliderthumbFrom let-val let-labels="labels">
+    <span>{{ val.lower }}</span>
+  </ng-template>
 </igx-slider>
 ```
 ### End user:
