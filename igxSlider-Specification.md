@@ -147,14 +147,7 @@ The Slider component allows selection in a given range by moving the thumb along
 |thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 ms|
 |type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
-|||||
-
-
-### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|stepLabels| Allows you to pass a collection of literal values that the slider could spread and visualize each element as a thumb label|array|null
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -162,16 +155,7 @@ The Slider component allows selection in a given range by moving the thumb along
 |onValueChange|This event is emitted when user has stopped interacting with the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
 ## <a name='aria-support'>4. ARIA Support</a>
-
 > **Specify only if applicable**
-
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
-
-## <a name='references'>6. References</a>
-> **Specify all referenced external sources**
 
 ## <a name='references'>Test Scenarios</a>
 ### Automation
