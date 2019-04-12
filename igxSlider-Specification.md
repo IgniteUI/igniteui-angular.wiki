@@ -190,4 +190,5 @@ As end user I would like to:
 - The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
 - When the slider is **disabled** the interaction with the UI should not be possible.
 - Tick marks(**steps**) should appear when the **step** is more then 1.
-**- should be able to track the value changes per every slide action.**
+- **should be able to track the value changes per every slide action.**
+- **Custom templates for the lower/upper thumb labels should be allowed**
