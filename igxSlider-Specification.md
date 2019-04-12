@@ -164,3 +164,11 @@ As end user I would like to:
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources**
+
+## <a name='references'>Test Scenarios</a>
+### Automation
+#### Base
+- When no set lower/upper bound should be equal to min/max values.
+- Change runtime min/max/lower/upper values and lower/upper bounds.
+- Min value should not exceed but reduce when it's bigger than the max value.
+- Max value should not go below min.
