@@ -61,7 +61,13 @@ The Slider component allows selection in a given range by moving the thumb along
 > Story 11: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
 > Story 12: As a developer, I want to be able to pass a custom templates that could modify the thumb label representation
-
+```html
+<igx-slider>
+	<ng-template igxSliderthumbFrom let-val let-labels="labels">
+		<span>{{ val.lower }}</span>
+	</ng-template>
+</igx-slider>
+```
 ### End user:
 
 As end user I would like to:
