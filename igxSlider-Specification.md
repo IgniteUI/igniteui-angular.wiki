@@ -181,7 +181,7 @@ As end user I would like to:
 ##### Label view
 - When **stepLabels** is set, the rendering of the slider should corresponds to that collection.
 - When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations, and the default values should be taken.
-- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **steLabels** length.
+- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **stepLabels** length.
 - When **lower**/**upper** bounds are set, the slide limitations should be applied.
 - Continuous(smooth) sliding should not be allowed.
 
@@ -189,12 +189,15 @@ As end user I would like to:
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
 - The slider instance should allow modifying **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds and **value**.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
-- **Max** value should not go below **min** value.
+- **Max** value should not go below **min** value and increase with 1.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
-- When **upper** bound is lower than the **lower** bound it should take the value of the **max**.
+- **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****.
 - The **value** should always track as first the range between **lower**/**upper** bound, then the range between **min**/**max** value, independently of the slider **type**.
 - The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
 - When the slider is **disabled** the interaction with the UI should not be possible.
 - Tick marks(**steps**) should appear when the **step** is more then 1.
-- **should be able to track the value changes per every slide action.**
+- **should be able to track the value changes per every slide action through an event emitter.**
 - **Custom templates for the lower/upper thumb labels should be allowed**
+
+- **Dinamically change the type of the slider SLIDE,RANGE, LABEL**
+- **Set stepLabels to empty array and null**
