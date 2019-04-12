@@ -168,10 +168,19 @@ As end user I would like to:
 ## <a name='references'>Test Scenarios</a>
 ### Automation
 #### Base
+
+##### SLIDER TYPE
+##### RANGE TYPE
+- When lower/upper values are not set, they should take the values of lower/upper bounds.
+- When the lower thumb gets to the upper thumb, the focus should change to the upper, in order to continue sliding and vica versa.
+##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
 - Change runtime **min**/**max**/**lower**/**upper** values and **lower**/**upper** bounds.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
 - **Max** value should not go below **min** value.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
 - When **upper** bound is lower than the **lower** bound it should take the value of the **max**.
-- The **value** should always track as first the range between **lower**/**upper** bound then the range between **min**/**max** value, independently of the slider **type**.
+- The **value** should always track as first the range between **lower**/**upper** bound, then the range between **min**/**max** value, independently of the slider **type**.
+- The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
+- When the slider is **disabled** the interaction with the UI should not be possible.
+- Tick marks(**steps**) should appear when the **step** is more then 1.
