@@ -137,7 +137,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 ### Inputs
 
 |Name|Description|Type|Default value|
-|--|--|--|--|
+|:--|:--|:--|:--|
 |id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
 |disabled|Disables or enables UI interaction.|boolean|false|
 |isContinuous|Marks slider as continuous. By default is considered that the slider is discrete. Discrete slider does not have ticks and does not shows bubble labels for values.|boolean|false|
@@ -153,13 +153,13 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 ### Getters
 |Name|Description|Type|
-|--|--|--|
+|:--|:--|:--|
 |lowerLabel|Returns the value of the lower thumb label|number\|string|
 |upperLabel|Returns the value of the upper thumb label|number\|string|
 
 ### Events
 |Name|Description|Cancelable|Parameters|
-|--|--|--|--|
+|:--|:--|:--|:--|
 |onValueChange|This event is emitted when user has stopped interacting with the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
 ## <a name='aria-support'>4. ARIA Support</a>
