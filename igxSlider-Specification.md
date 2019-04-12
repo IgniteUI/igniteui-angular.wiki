@@ -54,11 +54,13 @@ The Slider component allows selection in a given range by moving the thumb along
 ```
 > Story 8: As a developer, I want to be able to prevent user from interacting with the slider through the UI.
 
-> Story 9: As a developer, I want to have the ability the set the visibility duration of the thumb label that shows the slider value.
+> Story 9: As a developer, I want to have the ability to set the visibility duration of the thumb label that shows the slider value.
 
 > Story 10: As a developer, I want to have the ability to manipulate the sliding step.
 
 > Story 11: As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
+
+> Story 12: As a developer, I want to be able to pass a custom templates that could modify the thumb label representation
 
 ### End user:
 
