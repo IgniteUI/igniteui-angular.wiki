@@ -29,6 +29,7 @@
 | 0.12    | Milko Venkov       | Dec 06, 2018 | Elastic positioning startegy              |
 | 0.13    | Milko Venkov       | Feb 05, 2019 | Remove caching of the element height      |
 | 1.0     | Milko Venkov       | Feb 26, 2019 | API update. Attach method added           |
+| 1.1     | Milko Venkov       | Apr 12, 2019 | Functionality section updated             |
 
 ## <a name='overview'>2. Overview</a>
 
@@ -41,7 +42,7 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 ## <a name='user-stories'>3. User Stories</a>
 
 #### As an end user, I want
-* there is no end users stories as `igx-overlay` should be an Angular Action.
+* there is no end users stories as `igx-overlay` should be an Angular Service.
 ### Developer Stories
 
 #### As a developer, I want to
@@ -57,6 +58,36 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * force the overlay to be or not in modal state
 
 ## <a name='functionality'>4. Functionality</a>
+
+In order to show any content in `igx-overlay` developer should provide `igx-overlay` service as dependency injection. Then developer should call `attach` method of the `igx-overlay` instance. This will generate unique `id`. `attach` method accepts `ElementRef`/`Component`. When `Component is provided `igx-overlay` will create the component trough `ComponentFactoryResolver`. Then `igx-overlay` will take the `ElementRef` of created component and will use it when should show its content. With the `id` in hand developer may call `show` method of the `igx-overlay` instance. `show` method will take the `nativeElement` of the `ElementRef` and will show it depending on the provided `OverlaySettings`. After the content is shown in the overlay developer may reposition the content by calling `reposition` method. Finally developer may hide the content by calling `hide` method. If several overlays are shown developer may hide all of them by calling `hideAll` method.
+
+The way content will be shown in the overlay depends on the provided `OverlaySettings`. Here is how each setting affects the overlay:
+- `closeOnOutsideClick` - this is a boolean property with default value `true`. When set to `true` if user clicks outside of the content shown in the overlay, the overlay will close itself. When set to `false` outside clicks will have no effect.
+- `modal` - this is boolean property with default value `true`. When set to `true` `igx-overlay` will draw dimmed layer over the entire screen and behind the shown content. `igx-overlay` will also prevent all possible interaction with all the elements on the screen, but content shown in the overlay. Note: when set to `true` and `closeOnOutsideClick` is set to `false` developer should provide a way to the end user to close the overlay via interaction with shown content. When set to `false` the page content will remain interactable.
+- `outlet` - this is a property of `IgxOverlayOutletDirective` or `ElementRef` type. By default `outlet` is `undefined`. When overlay is shown it attaches its main element as last child of the document's body. If `outlet` is provided `igx-overlay` will attach the overlay as last child of provided `outlet`'s `nativeElement`.
+- `positionStrategy` - this is property of `IPositionStrategy` type. By default `positionStrategy` is set to `GlobalPositionStrategy`. Position strategy determines how shown in overlay content will be positioned on the screen. There are four positioning strategies:
+	- `GlobalPositionStrategy` - positions the content based on directions provided in `PositionSettings`. The content may be shown to the left, center or right in horizontal direction, and to the top, middle and bottom in vertical direction. By default the content is shown centered on the screen, or outlet if one is provided;
+	- `ConnectedPositioningStrategy` - postions the content related to provided HTMLElement or screen point provided in `PositionSettings`. The content is shown in direction also provided in `PositionSettings`. By default the content is shown starting from the bottom left point of provided target in bottom right direction. If target is not provided content is shown starting from top left corner of the screen;
+	- `AutoPositionStrategy` - positions the content as `ConnectedPositioningStrategy`. If content does not fit on the screen tries to fit it. Initially it will try to flip the content, e.g. if direction is set to right it will try to show the content to the left. If after the flip the content is still out of the screen `igx-overlay` will try to push the content on the screen by translating it. If push does not succeed, e.g. content is wider/taller than the screen, `igx-overlay` will show the content starting from the left/top border of the screen;
+	- `ElasticPositionStrategy` - positions the content as `ConnectedPositioningStrategy`. If the content does not fit on the screen `igx-overlay` will try to fit it by reducing the content's wrapper size. The size of reduction is limited by the `minSize` provided in `PositionSettings`.
+	Each position strategy accepts `PositionSettings` parameter when is initialized and also expose `setting` property of `PositionSettings` type. `PositionSettings` determines how position strategy will position overlay's content. These are all the properties of `PositionSettings`:
+	- `target` - this property is of HTMLElement or Point type. It determines the place where the shown content will be attached to. This property has no effect when `GlobalPositionStrategy` is used;
+	- `horizontalDirection` and `verticalDirection` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the direction in which the content will be shown. When `GlobalPositionStrategy` is used these properties determines location of the content related to the screen/`outlet`.
+	- `horizontalStartPoint` and `verticalStartPoint` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the starting point of the `target` related to which the content will be shown. These properties has no effect when `GlobalPositionStrategy` is used, as well as when `target` is `Point`.
+	- `openAnimation` and `closeAnimation` - these properties are of `AnimationReferenceMetadata` type. When provided they determine whit what animation the content will be shown/hidden.
+	- `minSize` - this property is of `Size` type. It has effect only when `ElasticPositionStrategy` is used. This property determines the minimum size the shown content can be reduced to.
+- `scrollStrategy` - this is a property of `IScrollStrategy` type. By default it is set to `NoOpScrollStrategy`. Scroll strategy determines how overlay will react to scrolling. There are four scroll strategies:
+	- `NoOpScrollStrategy` - this scroll strategy does nothing. If end user scrolls the page overlay will not react and will stay in place;
+	- `BlockScrollStrategy` - this scroll strategy will prevent any scrolling on the page. If end user tries to scroll nothing will happen;
+	- `CloseScrollStrategy` - this scroll strategy will close the overlay if a tolerance is exceeded. If end user scrolls the `scrollContainer` (document.body by default) the overlay will close;
+	- `AbsoluteScrollStrategy` - this scroll strategy will scroll the page content together with content shown in the overlay. If end user scrolls the `scrollContainer` (document.body by default) the overlay content will reposition together with page content.
+
+When showing content in the overlay several events will fire. Here is when each of them happens:
+- `onOpening` - fires just before the content is shown on the screen and before opening animation, if any, starts. This event is cancelable.
+- `onOpened` - fires after content is shown on the screen. If opening animation is provided this event will fire after animation is over.
+- `onClosing` - fires just before the content starts to hide from the screen and before closing animation, if any, starts. This event is cancelable.
+- `onClosed` - fires after content is completely hidden from the screen. If closing animation is provided this event will fire after animation is over.
+- `onAnimation` - fires before open or close animation starts.
 
 4.1. End User Experience
 
@@ -166,7 +197,7 @@ Test with several different fixed window sizes.
 1) **GlobalPositioningStrategy** (show components, by default, in the window center).
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is inside the contend div, which is inside wrapper div as a last child.
+* The shown component is inside the content div, which is inside wrapper div as a last child.
 * The shown component, by default, is in the center of igx-overlay (visible window).
 * When adding more than one component to show in igx-overlay:
     - When adding a new instance of a component with the same options, it is rendered exactly on top of the previous one.
@@ -176,7 +207,7 @@ Test with several different fixed window sizes.
 2) **ConnectedPositioningStrategy** (show components based on a specified target (point or Html element), horizontal and vertical alignment, and horizontal and vertical starting directions)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is child element of the contend div, which is inside wrapper div.
+* The shown component is child element of the content div, which is inside wrapper div.
 * the shown component is positioned according to the options passed (target / alignment / starting position / animations).
 * If using a ConnectedPositioningStrategy without passing options, the omitted default to (Window top left corner shown in bottom right direction).
 * When adding more than one component to show in igx-overlay:
@@ -191,7 +222,7 @@ Test with several different fixed window sizes.
 3) **AutoPositionStrategy** (fit the shown component into the visible window.)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is inside  contend div, which is inside wrapper div.
+* The shown component is inside  content div, which is inside wrapper div.
 * igx-overlay displays each shown component based on the options specified if the component fits into the visible window.
 * The component repositioned and rendered correctly in the window even when the rendering options passed should result in otherwise a partially hidden component. No scrollbars should appear.
 * igx-overlay margins should be rendered correctly
@@ -205,7 +236,7 @@ Test with several different fixed window sizes.
 4) **ElasticPositionStrategy** (resize the shown component to fit into the visible window.)
 * igx-overlay is rendered on top of all other views/components (any previously existing html on the page) etc.             
 * igx-overlay covers the whole window 100% width and height.
-* The shown component is inside  contend div, which is inside wrapper div.
+* The shown component is inside  content div, which is inside wrapper div.
 * igx-overlay displays each shown component based on the options specified if the component fits into the visible window.
 * The component repositioned and rendered correctly in the window even when the rendering options passed should result in otherwise a partially hidden component.
 * igx-overlay margins should be rendered correctly
