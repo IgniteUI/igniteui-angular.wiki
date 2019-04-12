@@ -6,6 +6,7 @@
 2. [Overview](#overview)
 3. [User Stories](#user-stories)
 4. [Functionality](#functionality)
+
    4.1 [End user experience](#end-user-experience)
    4.2 [Developer experience](#developer-experience)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
