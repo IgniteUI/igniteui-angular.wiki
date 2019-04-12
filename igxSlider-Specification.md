@@ -187,7 +187,7 @@ As end user I would like to:
 
 ##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
-- The slider instance should provide API for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **isContinuous** and **isDisabled**.
+- API modifications should be allowed for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **isContinuous** and **isDisabled**.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
 - **Max** value should not go below **min** value and increase with 1.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
