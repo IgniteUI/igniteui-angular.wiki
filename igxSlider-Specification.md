@@ -184,6 +184,7 @@ As end user I would like to:
 - When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **stepLabels** length.
 - When **lower**/**upper** bounds are set, the slide limitations should be applied.
 - Continuous(smooth) sliding should not be allowed.
+- **Set stepLabels to empty array and null**
 
 ##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
@@ -198,6 +199,4 @@ As end user I would like to:
 - Tick marks(**steps**) should appear when the **step** is more then 1.
 - **should be able to track the value changes per every slide action through an event emitter.**
 - **Custom templates for the lower/upper thumb labels should be allowed**
-
 - **Dinamically change the type of the slider SLIDE,RANGE, LABEL**
-- **Set stepLabels to empty array and null**
