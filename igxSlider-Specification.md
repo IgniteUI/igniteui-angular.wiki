@@ -177,7 +177,7 @@ As end user I would like to:
 - When а collection of values is passed through **stepLabels** the rendering of the slide should corresponds to that collection.
 - When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations and the default values should be taken.
 - When **labels** view is enabled tick marks(steps) should be shown equally spread based on the **steLabels** length.
-- When lower/upper bounds are set slide limitations should be applied.
+- When **lower**/**upper** bounds are set the slide limitations should be applied. 
 
 ##### COMMON / SLIDER type
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
