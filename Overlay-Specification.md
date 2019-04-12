@@ -2,15 +2,16 @@
 
 ### Contents
 
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [Assumptions and Limitations](#assumptions-and-limitations)
-5. [Test scenarios](#tests)
-6. [References](#references)
+1. [Revision history](#revision-history) 
+2. [Overview](#overview)
+3. [User Stories](#user-stories)
+4. [Functionality](#functionality)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [Test scenarios](#tests)
+7. [References](#references)
 
 
-## Revision History
+## <a name='revision-history'>1. Revision History</a>
 
 | Version | User               | Date         | Notes                                     |
 |--------:|--------------------|--------------|-------------------------------------------|
@@ -29,7 +30,7 @@
 | 0.13    | Milko Venkov       | Feb 05, 2019 | Remove caching of the element height      |
 | 1.0     | Milko Venkov       | Feb 26, 2019 | API update. Attach method added           |
 
-## <a name='overview'>1. Overview</a>
+## <a name='overview'>2. Overview</a>
 
 ### Objectives
 
@@ -37,7 +38,7 @@ The `igx-overlay` should be able to display and position provided Component/Elem
 
 The `igx-overlay` should be able to handle specific mouse and keyboard interactions.
 
-## <a name='user-stories'>2. User Stories</a>
+## <a name='user-stories'>3. User Stories</a>
 
 #### As an end user, I want
 * there is no end users stories as `igx-overlay` should be an Angular Action.
@@ -55,15 +56,15 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * force an element to show at specific position related to an anchor element (Top, Bottom, Left, Right and so on)
 * force the overlay to be or not in modal state
 
-## <a name='functionality'>3. Functionality</a>
+## <a name='functionality'>4. Functionality</a>
 
-3.1. End User Experience
+4.1. End User Experience
 
-3.2. Developer Experience
+4.2. Developer Experience
 
 Developers are able to show a Component or ElementRef at desired position.
 
-3.3. API
+4.3. API
 ### Properties
 
  `IPositionStrategy`
@@ -146,7 +147,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |onClosed     | Emitted after overlay hides         | false      |            |
    |onAnimation  | Emitted before animation is started | false      |            |
 
-## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
 If you show the overlay in an outlet, and if the outlet is child of element with transform, perspective or filter css set you will not be able to show modal overlay. The reason for this is when one of above mentioned css properties is set the browser creates a new containing block and the overlay is limited to this containing block, as described [here](https://developer.mozilla.org/en-US/docs/Web/CSS/position#fixed).
 
@@ -154,7 +155,7 @@ If you need to set scroll position of shown component you can achieve this in on
 
 If you try to show element with height set to 100%, the element will shrink its height to its content. If you need to retain element height and set height to 100% you need to set also min-height to some reasonable value.
 
-## <a name='tests'>5. Test Scenarios
+## <a name='tests'>6. Test Scenarios
 
 ### Automated
 
@@ -254,7 +255,7 @@ Test with several different fixed window sizes.
 
 ### Manual
 
-## <a name='references'>6. References</a>
+## <a name='references'>7. References</a>
 Angular Material CDK - overlay and portal categories
 https://material.angular.io/cdk/categories
 
