@@ -4,7 +4,9 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [API](#api)
+4. [Aria support](#aria-support)
+5. [API](#api)
+6. [Test Scenarios](#test-scenarios)
 
 ## <a name='overview'>1. Overview</a>
 The Slider component allows selection in a given range by moving the thumb along the track. The track can be defined as continuous or stepped and you can choose between **SINGLE** and **RANGE** slider types.
@@ -128,7 +130,11 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 3.5. Navigation
 
-## <a name='api'>4.API</a>
+
+## <a name='aria-support'>4. ARIA Support</a>
+> **Specify only if applicable**
+
+## <a name='api'>5. API</a>
 ### Enums
 
 #### SliderType
@@ -182,10 +188,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 |:--|:--|:--|:--|
 |onValueChange|This event is emitted when user has stopped interacting with the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
-## <a name='aria-support'>4. ARIA Support</a>
-> **Specify only if applicable**
-
-## <a name='references'>Test Scenarios</a>
+## <a name='test-scenarios'>6. Test Scenarios</a>
 ### Automation
 #### Base
 
