@@ -149,6 +149,11 @@ The Slider component allows selection in a given range by moving the thumb along
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
 |stepLabels| Allows you to pass a collection of literal values that the slider could spread and visualize each element as a **thumb** label|array|null|
 
+### Getters
+|Name|Description|Type|
+|lowerLabel|Returns the value of the lower thumb label|number\|string|
+|upperLabel|Returns the value of the upper thumb label|number\|string|
+
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
