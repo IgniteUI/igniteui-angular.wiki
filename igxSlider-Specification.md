@@ -4,11 +4,9 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+4. [API](#api)
 
-### Objectives
+## <a name='overview'>1. Overview</a>
 The Slider component allows selection in a given range by moving the thumb along the track. The track can be defined as continuous or stepped and you can choose between **SINGLE** and **RANGE** slider types.
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -106,8 +104,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 3.5. Navigation
 
-3.6. API
-
+## <a name='api'>4.API></a>
 ### Enums
 
 #### SliderType
