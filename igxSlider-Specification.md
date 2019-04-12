@@ -169,11 +169,17 @@ As end user I would like to:
 ### Automation
 #### Base
 
-##### SLIDER TYPE
-##### RANGE TYPE
+##### RANGE type
 - When lower/upper values are not set, they should take the values of lower/upper bounds.
 - When the lower thumb gets to the upper thumb, the focus should change to the upper, in order to continue sliding and vica versa.
-##### COMMON
+
+##### Label view
+- When а collection of values is passed through **stepLabels** the rendering of the slide should corresponds to that collection.
+- When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations and the default values should be taken.
+- When **labels** view is enabled tick marks(steps) should be shown equally spread based on the **steLabels** length.
+- When lower/upper bounds are set slide limitations should be applied.
+
+##### COMMON / SLIDER type
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
 - Change runtime **min**/**max**/**lower**/**upper** values and **lower**/**upper** bounds.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
@@ -184,3 +190,4 @@ As end user I would like to:
 - The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
 - When the slider is **disabled** the interaction with the UI should not be possible.
 - Tick marks(**steps**) should appear when the **step** is more then 1.
+**- should be able to track the value changes per every slide action.**
