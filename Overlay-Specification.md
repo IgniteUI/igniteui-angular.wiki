@@ -6,6 +6,8 @@
 2. [Overview](#overview)
 3. [User Stories](#user-stories)
 4. [Functionality](#functionality)
+   4.1 End user experience(#end-user-experience)
+   4.2 Developer experience(#developer-experience)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [Test scenarios](#tests)
 7. [References](#references)
@@ -89,9 +91,9 @@ When showing content in the overlay several events will fire. Here is when each 
 - `onClosed` - fires after content is completely hidden from the screen. If closing animation is provided this event will fire after animation is over.
 - `onAnimation` - fires before open or close animation starts.
 
-4.1. End User Experience
+## <a name='end-user-experience'>4.1. End User Experience</a>
 
-4.2. Developer Experience
+## <a name='developer-experience'>4.2. Developer Experience</a>
 
 Developers are able to show a Component or ElementRef at desired position.
 
