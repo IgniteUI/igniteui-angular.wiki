@@ -122,15 +122,15 @@ The Slider component allows selection in a given range by moving the thumb along
 
 | Name | Type | Description |
 | :--- | :--- | :---------- |
-| lower | number | The lower value of the range slider |
-| upper | number | The upper value of the range slider |
+| lower | number | The lower value of the range slider or the lower index of the **stepLabels** collection |
+| upper | number | The upper value of the range slider or the upper index of the **stepLabels** collection |
 
 #### ISliderValueChangeEventArgs
 
 | Name | Type | Description |
 | :--- | :--- | :---------- |
-| oldValue | number \| string \| [IRangeSliderValue](#irangeslidervalue) \| IRangeSliderValueLabel | Previous value of the slider |
-| new | number \| string \| [IRangeSliderValue](#irangeslidervalue) \| IRangeSliderValueLabel | Current value of the slider |
+| oldValue | number \| [IRangeSliderValue](#irangeslidervalue) | Previous value of the slider |
+| new | number \| [IRangeSliderValue](#irangeslidervalue) | Current value of the slider |
 
 ### Inputs
 
