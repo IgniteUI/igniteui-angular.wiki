@@ -151,6 +151,7 @@ The Slider component allows selection in a given range by moving the thumb along
 
 ### Getters
 |Name|Description|Type|
+|--|--|--|
 |lowerLabel|Returns the value of the lower thumb label|number\|string|
 |upperLabel|Returns the value of the upper thumb label|number\|string|
 
