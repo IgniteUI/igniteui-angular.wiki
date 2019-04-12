@@ -64,13 +64,11 @@ The Slider component allows selection in a given range by moving the thumb along
 ```html
 <igx-slider>
  <ng-template igxSliderthumbFrom let-val let-labels="labels">
-    <span>{{ val.lower }}</span>
+    <span>{{ val }}</span>
   </ng-template>
 </igx-slider>
 ```
 ### End user:
-
-As end user I would like to:
 
 > Story 1: As an end user, I want to be able to pass an array of values represented by the **thumbs** of the **slider**.
 
@@ -78,7 +76,9 @@ As end user I would like to:
 
 > Story 3: As an end user, I want to be able to change the positioning of the **pins/thumbs** through two way data bound fields.
 
-> Story 4: As an end user, I want to have boundaries that prevent me to drag the **pins/thumbs** to the max or min values of the slider
+> Story 4: As an end user, I want to be able to change the positioning of the thumbs by the left/right arrow keyboard buttons.
+
+> Story 5: As an end user, I want to have boundaries that prevent me to drag the **pins/thumbs** to the max or min values of the slider
 
 ### Acceptance criteria 
 1. Have a slider that represents a sequence of numbers [1...n]
