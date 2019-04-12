@@ -92,7 +92,31 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 3.1. End User Experience 
 
-3.2. Developer Experience 
+3.2. Developer Experience
+```html
+<igx-slider
+  (onValueChange)="valueChange($event)"
+  [minValue]="10"
+  [maxValue]="90"
+  [lowerBound]="30"
+  [upperBound]="80"
+  [step]="10"
+  [isContinuous]="true">
+</igx-slider>   
+```
+
+```html
+<igx-slider
+  (onValueChange)="valueChange($event)"
+  [stepLabels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
+  <ng-template igxSliderthumbFrom let-val let-labels="labels">
+    <span>{{ labels[val.lower] }}</span>
+  </ng-template>
+  <ng-template igxSliderThumbTo let-val let-labels="labels">
+    <span>{{ labels[val.upper] }} </span>
+   </ng-template>
+</igx-slider>
+```
 
 3.3. Globalization/Localization 
 
@@ -104,7 +128,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 3.5. Navigation
 
-## <a name='api'>4.API></a>
+## <a name='api'>4.API</a>
 ### Enums
 
 #### SliderType
