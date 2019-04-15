@@ -18,13 +18,13 @@ The Slider component allows selection in a given range by moving the thumb along
 > Story 1: As a developer I want to be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
 
 ```html
-<igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']">
+<igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
 > Story 2: As a developer, I want to be able to change the type of the slider as a **single** or **range**.
 
 ```html
-<igx-slider [stepLabels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
+<igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
 </igx-slider>
 ```
 > Story 3: As a developer, I want to be able to track the changes of the values per every slide.
@@ -108,7 +108,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 ```html
 <igx-slider
   (onValueChange)="valueChange($event)"
-  [stepLabels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
+  [labels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
   <ng-template igxSliderthumbFrom let-val let-labels="labels">
     <span>{{ labels[val.lower] }}</span>
   </ng-template>
@@ -146,8 +146,8 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 | Name | Type | Description |
 | :--- | :--- | :---------- |
-| lower | number | The lower value of the range slider or the lower index of the **stepLabels** collection |
-| upper | number | The upper value of the range slider or the upper index of the **stepLabels** collection |
+| lower | number | The lower value of the range slider or the lower index of the **labels** collection |
+| upper | number | The upper value of the range slider or the upper index of the **labels** collection |
 
 #### ISliderValueChangeEventArgs
 
@@ -171,7 +171,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 |thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 ms|
 |type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
-|stepLabels|Allows you to pass a collection of literal values that the slider could spread and visualize each element as a **thumb** label|array|null|
+|labels|Enables **lableView**, by accepting a collection of literal values with more than one element. Each element will be equally spread over the slider and it will serve as a thumb label.|array|null|
 
 ### Getters
 |Name|Description|Type|
@@ -198,12 +198,12 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 - **Continuous(smooth) sliding should be allowed** - `should be tested`
 
 ##### Label view
-- When **stepLabels** is set, the rendering of the slider should corresponds to that collection. - `should be tested`
+- When **labels** is set, the rendering of the slider should corresponds to that collection. - `should be tested`
 - When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations, and the default values should be taken. - - `should be tested`
-- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **stepLabels** length. - `should be tested`
+- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **labels** length. - `should be tested`
 - When **lower**/**upper** bounds are set, the slide limitations should be applied. - `should be tested`
 - Continuous(smooth) sliding should not be allowed. - `should be tested`
-- Set stepLabels to empty array and null. - `should be tested`
+- Set labels to empty array and null. - `should be tested`
 - The view should be enabled only when the collection has more than 1 element. - `should be tested`
 
 ##### COMMON
