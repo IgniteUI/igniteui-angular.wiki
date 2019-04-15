@@ -212,7 +212,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
 - **Max** value should not go below **min** value and increase with 1.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
-- **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****.
+- **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****. - `should be tested`
 - The **value** should always track as first the range between **lower**/**upper** bound, then the range between **min**/**max** value, independently of the slider **type**.
 - The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
 - When the slider is **disabled** the interaction with the UI should not be possible.
