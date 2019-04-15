@@ -190,20 +190,21 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 
 ##### SLIDER type
 - The value should be correlated with the **upperValue**.
-- **Continuous(smooth) sliding should be allowed**
+- **Continuous(smooth) sliding should be allowed** - `should be tested`
 
 ##### RANGE type
 - When lower/upper values are not set, they should take the values of lower/upper bounds.
 - When the lower thumb gets to the upper thumb, the focus should change to the upper, in order to continue sliding and vica versa.
-- **Continuous(smooth) sliding should be allowed**
+- **Continuous(smooth) sliding should be allowed** - `should be tested`
 
 ##### Label view
-- When **stepLabels** is set, the rendering of the slider should corresponds to that collection.
-- When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations, and the default values should be taken.
-- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **stepLabels** length.
-- When **lower**/**upper** bounds are set, the slide limitations should be applied.
-- Continuous(smooth) sliding should not be allowed.
-- **Set stepLabels to empty array and null**
+- When **stepLabels** is set, the rendering of the slider should corresponds to that collection. - `should be tested`
+- When **labels** view is enabled the **min**/**max** and **step** setters should not respond to user manipulations, and the default values should be taken. - - `should be tested`
+- When **labels** view is enabled, tick marks(steps) should be shown equally spread based on the **stepLabels** length. - `should be tested`
+- When **lower**/**upper** bounds are set, the slide limitations should be applied. - `should be tested`
+- Continuous(smooth) sliding should not be allowed. - `should be tested`
+- Set stepLabels to empty array and null. - `should be tested`
+- The view should be enabled only when the collection has more than 1 element. - `should be tested`
 
 ##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
@@ -216,8 +217,8 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 - The slider thumb/s should be moving when pressing **left**/**right** arrow keys.
 - When the slider is **disabled** the interaction with the UI should not be possible.
 - Tick marks(**steps**) should appear when the **step** is more then 1.
-- **should be able to track the value changes per every slide action through an event emitter.**
-- **Custom templates for the lower/upper thumb labels should be allowed**
-- **Dynamically change the type of the slider SLIDE, RANGE, LABEL**
-- **The aria properties should be successfully applied.**
+- **should be able to track the value changes per every slide action through an event emitter.** - `should be tested`
+- **Custom templates for the lower/upper thumb labels should be allowed** - `should be tested`
+- **Dynamically change the type of the slider SLIDE, RANGE, LABEL** - `should be tested`
+- **The aria properties should be successfully applied.** - `should be tested`
 
