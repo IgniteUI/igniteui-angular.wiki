@@ -52,6 +52,20 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * Row dragging works together with cell and row selection.
 
 ## API
+### Properties
+
+1. `IgxGridComponent`
+
+| Name                     | Description                                       | Type                        |
+|--------------------------|---------------------------------------------------|-----------------------------|
+|  `rowDraggable`          | Enables/Disables row dragging                     | boolean                     |
+
+### Events
+| Name                | Description                                                             | Cancelable   | Parameters                              |
+|------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
+| `onRowDraggingStart` | Emitted when row dragging starts | false | { source: IgxRowComponent } |
+| `onRowDragging` | Emitted when row is dragging          | true  | { source: IgxRowComponent, cancel: boolean, ghost: HTMLElement } |
+| `onRowDraggingEnd` | Emitted when row is dropped        | true  | { source: IgxRowComponent, cancel: boolean } |
 
 ## ARIA support
 
