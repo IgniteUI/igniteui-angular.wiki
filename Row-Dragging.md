@@ -68,6 +68,10 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 | `onRowDraggingEnd` | Emitted when row is dropped        | true  | { source: IgxRowComponent, cancel: boolean } |
 
 ## ARIA support
+[W3C Drag and Drop Spec](https://www.w3.org/TR/wai-aria-1.1/#attrs_dragdrop)
+
+aria-grabbed
+
 
 ## Scenarios not covered
 
