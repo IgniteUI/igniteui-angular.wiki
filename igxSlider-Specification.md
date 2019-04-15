@@ -125,10 +125,10 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 3.5. Navigation
 
 ## <a name='aria-support'>4. ARIA Support</a>
- - `role` - indicates the type of the widget (slider).
- - `aria-valuemin` - minimum allowed value for a range selector
- - `aria-valuemax` - maximum allowed value for a range selector
- - `aria-readonly` - Indicates whether the element is editable.
+- `role` - indicates the type of the widget (slider).
+- `aria-valuemin` - minimum allowed value for a range selector
+- `aria-valuemax` - maximum allowed value for a range selector
+- `aria-readonly` - Indicates whether the element is editable.
 
 ## <a name='api'>5. API</a>
 ### Enums
@@ -218,6 +218,6 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 - Tick marks(**steps**) should appear when the **step** is more then 1.
 - **should be able to track the value changes per every slide action through an event emitter.**
 - **Custom templates for the lower/upper thumb labels should be allowed**
-- **Dinamically change the type of the slider SLIDE,RANGE, LABEL**
-
+- **Dynamically change the type of the slider SLIDE, RANGE, LABEL**
+- **The aria properties should be successfully applied.**
 
