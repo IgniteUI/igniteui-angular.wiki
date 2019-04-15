@@ -90,8 +90,6 @@ The Slider component allows selection in a given range by moving the thumb along
 ## <a name='functionality'>3. Functionality</a>
 The slider could represent an arithmetic progression, range of numbers [n...n+1] or a representation of collection consisting of literal values.
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
 3.1. End User Experience 
 
 3.2. Developer Experience
@@ -120,19 +118,17 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 </igx-slider>
 ```
 
-3.3. Globalization/Localization 
-
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
-
 3.4. User Interface
 
 > **Include a diagram linking the elements with the visual representation of the feature**
 
 3.5. Navigation
 
-
 ## <a name='aria-support'>4. ARIA Support</a>
-> **Specify only if applicable**
+ - `role` - indicates the type of the widget (slider).
+ - `aria-valuemin` - minimum allowed value for a range selector
+ - `aria-valuemax` - maximum allowed value for a range selector
+ - `aria-readonly` - Indicates whether the element is editable.
 
 ## <a name='api'>5. API</a>
 ### Enums
