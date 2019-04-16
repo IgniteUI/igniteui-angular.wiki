@@ -45,7 +45,8 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 #### As a developer, I want to
 
 * define drop areas where the dragged row can be dropped in order for its data to be passed on
-* define ways and logic in which data is processed and/or rendered by the layout where a row is dropped 
+* define ways and logic in which data is processed and/or rendered by the layout where a row is dropped
+* be able to programmatically drag a row
 
 ### Integration scenarios
 
