@@ -17,6 +17,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | Apr 1, 2019  | Spec and design initial creation |
 | 0.2       | Alexander Marinov   | Apr 16, 2019 | API and Stories updated          |
+| 0.3       | Plamena Miteva      | Apr 16, 2019 | Draft test scenarios             |
 
 
 ## Overview
@@ -86,5 +87,17 @@ ARIA support would not be available for this feature
 ## Test Scenarios
 
 ### Automation
+* Grid row can be dropped only to a configured droppable area.
+* Row dragging operation is canceled if dropping a row on a non-interactive area.
+* All row data is processed and/or rendered correctly in the drop area. 
+* Changing the data in the drop area does not affect the dropped row data.
+* Row dragging operation is possible only when the cursor is over the drag icon.
+* The row icon changes accordingly upon dragging to reflect the operation possibility to be executed.
+* A row can be dragged programmatically. 
+* All row drag events are fired correctly with correct values of the event arguments. Cancelable events can be 
+  canceled.
+* The onRowDragEnd event is not fired if dropping a row on a non-valid drop target.
+* The onRowDragEnd event is not triggered in case the mouse dragging is interrupted before the row has been dropped onto the droppable area.
+
 
 ### Manual
