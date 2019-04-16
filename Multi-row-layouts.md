@@ -128,5 +128,16 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 -	Virtualization should work on the column groups (not on individual columns).
 -	Should virtualize content correctly when there are multiple complex column groups with/without widths defined.
 
+#### Pinning
+
+-	Should allow pinning/unpinning a whole group.
+-	Should pin/unpin whole group if a single child column is pinned/unpinned.
+-	Should not allow pinning if group width exceeds max allowed.
+-	Should emit onColumnPinning event with correct parameters.
+-	Should work with horizontal virtualization on the unpinned groups.
+-	Pinned columns count and drop-down items text in Pinning Toolbar should be correct when group is pinned.
+-	Toggling column checkbox in Pinning Toolbar checked state successfully changes the column's pinned state. 
+
+
 ### Manual
 - Complex column groups with/without widths defined should be tested for correct rendering in IE.
