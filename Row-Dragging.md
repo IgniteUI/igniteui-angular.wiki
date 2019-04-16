@@ -31,6 +31,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * be able to click on a grid row and drag it in order to provide its content as an input to another piece of UI
 * have a clear indication as I drag a row, whether I can drop it on the underlying area or not
 * see a ghost of the dragged row while dragging
+* be able to cancel the dragging by pressing the `Esc` key while dragging is performed
 
 ### User Interface
 
