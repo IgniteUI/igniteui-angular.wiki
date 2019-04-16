@@ -88,7 +88,7 @@ The Slider component allows selection in a given range by moving the thumb along
 5. The developer can set custom templates representing the **thumb(s)** label(s).
 
 ## <a name='functionality'>3. Functionality</a>
-The slider could represent an arithmetic progression, range of numbers [n...n+1] or a representation of collection consisting of literal values.
+The slider could represent an arithmetic progression, range of numbers [n...n+1] or a representation of collection consisting of primitive values.
 
 3.1. End User Experience 
 
@@ -171,7 +171,7 @@ The slider could represent an arithmetic progression, range of numbers [n...n+1]
 |thumbLabelVisibilityDuration|The duration visibility of thumbs labels.|number|750 ms|
 |type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
-|labels|Enables **lableView**, by accepting a collection of literal values with more than one element. Each element will be equally spread over the slider and it will serve as a thumb label.|array|empty array|
+|labels|Enables **lableView**, by accepting a collection of primitive values with more than one element. Each element will be equally spread over the slider and it will serve as a thumb label.|array|empty array|
 
 ### Getters
 |Name|Description|Type|
