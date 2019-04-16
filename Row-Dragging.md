@@ -16,7 +16,7 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | Apr 1, 2019  | Spec and design initial creation |
-
+| 0.2       | Alexander Marinov   | Apr 16, 2019 | API and Stories updated          |
 
 
 ## Overview
@@ -29,7 +29,8 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 ### As an end user, I want to
 
 * be able to click on a grid row and drag it in order to provide its content as an input to another piece of UI
-* have a clear indication as I drag a row, whether I can drop it on the underlying area or not 
+* have a clear indication as I drag a row, whether I can drop it on the underlying area or not
+* see a ghost of the dragged row while dragging
 
 ### User Interface
 
@@ -47,7 +48,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * define drop areas where the dragged row can be dropped in order for its data to be passed on
 * define ways and logic in which data is processed and/or rendered by the layout where a row is dropped
 * be able to programmatically drag a row
-*  be notified when row dragging starts and ends, so that I can add custom logic.
+* be notified when row dragging starts and ends, so that I can add custom logic.
 
 ### Integration scenarios
 
