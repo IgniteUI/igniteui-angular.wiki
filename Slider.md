@@ -41,11 +41,15 @@ Slider component allows users to make selections from a range of values. They of
 
 
 
+## <a name='Behavior'>3. Behavior</a>
 
+### 3.1 Click and drag - continuous and discrete sliders are controlled by clicking on the slider thumb, then dragging it along the slider bar.
 
-## <a name='Functionality'>4. Functionality</a>
+### 3.2 Click jump - continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb.
 
-### 4.1 End user experience
-4.1.1 Initially, there are no filters applied on the grid columns. As it is shown on the design example below, there are several types of columns(not all combinations are covered in the example): filterable and sortable, not filterable and not sortable and just sortable. Hiding/unhinding column combobox is placed in the toolbar.
+### 3.3 Click and arrows - continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
+
+### 3.4 Tab and arrows - continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
+
 
 <a href="https://ibb.co/WPQn6Cy"><img src="https://i.ibb.co/WPQn6Cy/1-Idle.png" alt="1-Idle" border="0"></a>
