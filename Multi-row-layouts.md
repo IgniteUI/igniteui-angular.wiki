@@ -138,6 +138,16 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 -	Pinned columns count and drop-down items text in Pinning Toolbar should be correct when group is pinned.
 -	Toggling column checkbox in Pinning Toolbar checked state successfully changes the column's pinned state. 
 
+#### Hiding
+
+-	Should allow setting a whole group as hidden/shown.
+-	Should hide/show whole group if a single child column is hidden/shown.
+-	Should work with horizontal virtualization when some groups are hidden/shown.
+-	Hidden columns count and drop-down items text in hiding toolbar should be correct when group is hidden/shown.
+-	Toggling column checkbox in Hiding Toolbar checked state successfully changes the column's hiding state.
+-	Should emit onColumnVisibilityChanged event on toggling checkboxes in Hiding Toolbar.
+
+
 
 ### Manual
 - Complex column groups with/without widths defined should be tested for correct rendering in IE.
