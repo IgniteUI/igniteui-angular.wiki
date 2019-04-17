@@ -25,14 +25,21 @@ Slider component allows users to make selections from a range of values. They of
 
 ### 2.1 Types
 **- continuous slider** - allows users to select a value along a subjective range
+
 **- discrete slider** - can be adjusted to a specific value by referencing its value indicator
 
 
 ## <a name='user-stories'>3. User Stories</a>
 * As an end user I want to see the range available for selection.
 * As an end user I want to be able to use thumb on the slider along the track, that will display the selected value through its position.
-* As an end user, if I am using discrete slider, I want to have snapping to closest predetermined values for my selection when moving the sliders thumb.
 * As an end user I want to be able to focus slider and to change its values through keyboard.
+* As an end user, if I am using discrete slider, I want to have snapping to closest predetermined values for my selection when moving the sliders thumb.
+* As an end user, if I am using discrete slider, I want predetermined values to be clearly visible.
+* As an end user I want to be able to make my selection of the slider's values through dragging the thumb.
+* As an end user I want to be able to make my selection of the slider's values through clicking on the track.
+* As an end user I want to be able to click on the thumb, then move it through the keyboard arrows.
+
+
 
 
 
