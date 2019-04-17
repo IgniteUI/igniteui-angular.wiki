@@ -4,13 +4,9 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-4. [Functionality](#functionality)
-    1. [End User Experience](#end-user-experience)
-    2. [Developer Experience](#developer-experience)
-    3. [Globalization/Localization](#globalization)
-    4. [User Interface](#user-interface)
-    5. [Navigation](#navigation)
-    6. [API](#api)
+3. [Behavior](#behavior)
+4. [States](#states)
+
 
 ## <a name='revision-history'>1. Revision History</a>
 
@@ -20,16 +16,17 @@
 
 
 
-## <a name='overview'>2. Overview</a>
+## <a name='overview'>1. Overview</a>
 Slider component allows users to make selections from a range of values. They offer range of values from which the user can select a single value. Changes applied through a slider are immediate. Usually slider bars have icons, inputs or titles on their both sides. Sliders indicate the current state of the settings they control.
 
-### 2.1 Types
-**- continuous slider** - allows users to select a value along a subjective range
+### 1.1 Types
+**continuous slider** - allows users to select a value along a subjective range
 
-**- discrete slider** - can be adjusted to a specific value by referencing its value indicator
+**discrete slider** - can be adjusted to a specific value by referencing its value indicator
 
 
-## <a name='user-stories'>3. User Stories</a>
+
+## <a name='user-stories'>2. User Stories</a>
 * As an end user I want to see the range available for selection.
 * As an end user I want to be able to use thumb on the slider along the track, that will display the selected value through its position.
 * As an end user I want to be able to focus slider and to change its values through keyboard.
@@ -52,4 +49,19 @@ Slider component allows users to make selections from a range of values. They of
 ### 3.4 Tab and arrows - continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
 
 
-<a href="https://ibb.co/WPQn6Cy"><img src="https://i.ibb.co/WPQn6Cy/1-Idle.png" alt="1-Idle" border="0"></a>
+
+## <a name='States'>4. States</a>
+
+### 4.1 Enabled
+### 4.2 Disabled
+### 4.3 Hover
+### 4.4 Hover
+### 4.5 Focus
+### 4.6 Pressed
+
+
+
+
+
+
+
