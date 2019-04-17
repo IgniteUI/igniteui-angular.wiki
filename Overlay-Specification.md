@@ -34,6 +34,7 @@
 | 0.13    | Milko Venkov       | Feb 05, 2019 | Remove caching of the element height      |
 | 1.0     | Milko Venkov       | Feb 26, 2019 | API update. Attach method added           |
 | 1.1     | Milko Venkov       | Apr 12, 2019 | Functionality section updated             |
+| 1.2     | Milko Venkov       | Apr 17, 2019 | Remove cancelable events                  |
 
 ## <a name='overview'>2. Overview</a>
 
@@ -88,9 +89,9 @@ The way content will be shown in the overlay depends on the provided `OverlaySet
 	- `AbsoluteScrollStrategy` - this scroll strategy will scroll the page content together with content shown in the overlay. If end user scrolls the `scrollContainer` (document.body by default) the overlay content will reposition together with page content.
 
 When showing content in the overlay several events will fire. Here is when each of them happens:
-- `onOpening` - fires just before the content is shown on the screen and before opening animation, if any, starts. This event is cancelable.
+- `onOpening` - fires just before the content is shown on the screen and before opening animation, if any, starts.
 - `onOpened` - fires after content is shown on the screen. If opening animation is provided this event will fire after animation is over.
-- `onClosing` - fires just before the content starts to hide from the screen and before closing animation, if any, starts. This event is cancelable.
+- `onClosing` - fires just before the content starts to hide from the screen and before closing animation, if any, starts.
 - `onClosed` - fires after content is completely hidden from the screen. If closing animation is provided this event will fire after animation is over.
 - `onAnimation` - fires before open or close animation starts.
 
