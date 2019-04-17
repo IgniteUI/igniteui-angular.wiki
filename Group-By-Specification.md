@@ -163,7 +163,7 @@ To clear grouping from a particular column by its field name:
 grid.clearGrouping(fieldName);
 ```
 
-`groupsRecords` is a property that users may get a collection of visible groups created for the current data view from (children of collapsed parents are not included). It has the following signature:
+`groupsRecords` is a property that users may get a collection of groups created for the current data view from. It has the following signature:
 
 ```typescript
 public groupsRecords: IGroupByRecord[]
