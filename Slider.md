@@ -40,13 +40,17 @@ Slider component allows users to make selections from a range of values. They of
 
 ## <a name='Behavior'>3. Behavior</a>
 
-### 3.1 Click and drag ### - continuous and discrete sliders are controlled by clicking on the slider thumb, then dragging it along the slider bar.
+### 3.1 Click and drag 
+Continuous and discrete sliders are controlled by clicking on the slider thumb, then dragging it along the slider bar.
 
-### 3.2 Click jump ### - continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb.
+### 3.2 Click jump 
+Continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb.
 
-### 3.3 Click and arrows ### - continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
+### 3.3 Click and arrows 
+Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
 
-### 3.4 Tab and arrows ### - continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
+### 3.4 Tab and arrows
+Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
 
 
 
