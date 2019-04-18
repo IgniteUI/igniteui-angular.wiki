@@ -20,9 +20,9 @@
 Slider component allows users to make selections from a range of values. They offer range of values from which the user can select a single value. Changes applied through a slider are immediate. Usually slider bars have icons, inputs or titles on their both sides. Sliders indicate the current state of the settings they control.
 
 ### 1.1 Types
-**continuous slider** - allows users to select a value along a subjective range
+**1. Continuous slider** - allows users to select a value along a subjective range
 
-**discrete slider** - can be adjusted to a specific value by referencing its value indicator
+**2. Discrete slider** - can be adjusted to a specific value by referencing its value indicator
 
 
 
@@ -45,14 +45,17 @@ Slider component allows users to make selections from a range of values. They of
 Continuous and discrete sliders are controlled by clicking on the slider thumb, then dragging it along the slider bar.
 
 
+
 **3.2 Click jump**
 
 Continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb.
 
 
+
 **3.3 Click and arrows**
 
 Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
+
 
 
 **3.4 Tab and arrows**
@@ -64,10 +67,15 @@ Continuous and discrete sliders are selected on using TAB key, then thumb's posi
 ## <a name='States'>4. States</a>
 
 **4.1 Enabled
+
 **4.2 Disabled
+
 **4.3 Hover
+
 **4.4 Hover
+
 **4.5 Focus
+
 **4.6 Pressed
 
 
