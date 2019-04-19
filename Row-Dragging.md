@@ -51,6 +51,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * define ways and logic in which data is processed and/or rendered by the layout where a row is dropped
 * be able to programmatically drag a row
 * be notified when row dragging starts and ends, so that I can add custom logic.
+* be able to change the drag icon for all rows (grid level).
 
 ### Integration scenarios
 
@@ -68,8 +69,8 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 ### Events
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
-| `onRowDragStart` | Emitted when row dragging starts | false | { source: IgxRowComponent } |
-| `onRowDragEnd` | Emitted when row is dropped        | true  | { source: IgxRowComponent, cancel: boolean } |
+| `onRowDragStart` | Emitted when row dragging starts | true| { source: IgxRowComponent, cancel: boolean } |
+| `onRowDragEnd` | Emitted when row is dropped        | false| { source: IgxRowComponent } |
 
 ### Methods
 
