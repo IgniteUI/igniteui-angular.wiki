@@ -8,7 +8,7 @@
 4. [States](#states)
 
 
-## <a name='revision-history'>1. Revision History</a>
+## <a name='revision-history'>Revision History</a>
 
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
