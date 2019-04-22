@@ -17,7 +17,7 @@
 
 | Approved by:      | Date              |
 | ----------------- | ----------------- | 
-| [-] Stefan Ivanov     |                   |
+| - [ ] Stefan Ivanov     |                   |
 | - [ ] Simeon Simeonoff   |                   |
 | - [ ] Slav Karaslavov     |                   |
 | - [ ] Konstantin Dinev     |                   |
