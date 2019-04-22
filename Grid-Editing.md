@@ -29,7 +29,7 @@
 | 0.8       | Nikolay Alipiev     | Oct 16, 2018 | Interaction with other features           |
 | 1.0       | Zdravko Kolev       | Dec 10, 2018 | Updating the cell editing section         |
 | 1.1       | Zdravko Kolev       | Mar 13, 2019 | Updating Exit edit mode section           |
-
+| 1.2       | Nadia Robakova      | Mar 23, 2019 | Updating Exit edit mode section           |
 # Overview
 
 The grid provides default cell templates for editable columns which are
@@ -172,8 +172,8 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should exit row editing AND COMMIT on clicking the DONE button in row edit overlay.
   * Should exit row editing AND COMMIT on add row.
   * Should exit row editing AND COMMIT on delete row.
-  * Should exit row editing AND COMMIT on filter. 
-  * Should exit row editing AND COMMIT on sort.
+  * Should exit row editing AND DISCARD on filter. 
+  * Should exit row editing AND DISCARD on sort.
   * Should exit row editing AND COMMIT on click on non-editable cell in same row.
   * Should exit row editing AND COMMIT on click on non-editable cell in other row.
   * Should exit row editing AND COMMIT on click on editable cell in other row.
@@ -240,7 +240,7 @@ Enabled if the column is set to be `editable`.
 ### Exit edit mode
 
   * Without commiting the changes
-    * On key press `Enter`
+    * On key press `Escape`
     * When you perform sorting, filtering, searching and hiding operations;
   * With changes commit
     * On key press `Enter`
