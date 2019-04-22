@@ -91,16 +91,16 @@ ARIA support would not be available for this feature
 ## Test Scenarios
 
 ### Automation
-* Grid row can be dropped only to a configured droppable area.
-* Row dragging operation is canceled if dropping a row on a non-interactive area.
-* All row data is processed and/or rendered correctly in the drop area. 
+* Grid row can be dropped to a droppable container.
+* Row dragging operation is possible only when dragging the row by the drag icon.
+* Row dragging operation is canceled and the onRowDragEnd event is not fired if dropping a row on a non-interactive area.
 * Changing the data in the drop area does not affect the dropped row data.
-* Row dragging operation is possible only when the cursor is over the drag icon.
 * The row icon changes accordingly upon dragging to reflect the operation possibility to be executed.
 * A row can be dragged programmatically. 
-* All row drag events are fired correctly with correct values of the event arguments. Cancelable events can be 
-  canceled.
-* The onRowDragEnd event is not fired if dropping a row on a non-valid drop target.
+* Row dragging can be canceled by ESC key pressing.
+* All row drag events are fired correctly with correct values of the event arguments. 
+* All drop events are fired correctly with correct values of the event arguments. 
+* onRowDragStart event is cancelable.
 * The onRowDragEnd event is not triggered in case the mouse dragging is interrupted before the row has been dropped onto the droppable area.
 
 
