@@ -97,7 +97,7 @@ ARIA support would not be available for this feature
 * Changing the data in the drop area does not affect the dropped row data.
 * The row icon changes accordingly upon dragging to reflect the operation possibility to be executed.
 * A row can be dragged programmatically. 
-* Row dragging can be canceled by ESC key pressing.
+* Pressing ESC key upon row dragging cancels the operation.
 * All row drag events are fired correctly with correct values of the event arguments. 
 * All drop events are fired correctly with correct values of the event arguments. 
 * onRowDragStart event is cancelable.
