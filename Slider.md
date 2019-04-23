@@ -35,7 +35,7 @@ Slider component allows users to make selections from a range of values. They of
 
 ## <a name='user-stories'>2. User Stories</a>
 * As an end user I want to see the range available for selection.
-* As an end user I want to be able to use thumb on the slider along the track, that will display the selected value through its position.
+* As an end user I want to be able to use label on the slider along the track, that will display the selected value through its position.
 * As an end user I want to be able to focus slider and to change its values through keyboard.
 * As an end user, if I am using discrete slider, I want to have snapping to closest predetermined values for my selection when moving the sliders thumb.
 * As an end user, if I am using discrete slider, I want predetermined values to be clearly visible.
