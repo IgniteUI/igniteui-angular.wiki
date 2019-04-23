@@ -39,7 +39,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 
 ### User Interface
 
-![Expanded state](https://user-images.githubusercontent.com/1702064/53790668-2dbf4280-3f30-11e9-8f27-652c5b83d9c1.png)
+![Row drag and drop states](https://i.ibb.co/c3R0sg7/Row-drag.png)
 **1. The grid when the feature is enabled before any user interaction**
 
 **2. The user has pressed down on the row drag icon in the beginning of the row and performed a small drag to the right**
