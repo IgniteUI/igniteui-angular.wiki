@@ -95,3 +95,14 @@ Continuous and discrete sliders are selected on using TAB key, then thumb's posi
 Sketch file: https://infragisticsinc297.sharepoint.com/:u:/s/DesignSystem/ETimcS8FV71CqZANihsLyp4BghnBJ63EixvVSuhppdcJpw?e=FKHeCn
 
 Zeplin: https://zpl.io/25JJ1rr
+
+
+## <a name='States'>6. Dev stories</a>
+* As a developer I want to be able to set always visible label (not only on hover).
+
+<a href="https://ibb.co/tcyB1g4"><img src="https://i.ibb.co/92Rnd6N/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/kXYT9Yw"><img src="https://i.ibb.co/zZKg7KB/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/2qPsJKw"><img src="https://i.ibb.co/dB6LZKS/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/MNnH40y"><img src="https://i.ibb.co/x5hb0TK/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
+
+
