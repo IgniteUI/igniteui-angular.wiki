@@ -18,7 +18,7 @@
 
 
  
- - [ ] This PR includes unit tests covering all the new code - [ ] Stefan Ivanov | Date:
+- [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
 - [ ] Konstantin Dinev | Date:
 - [ ] Slav Karaslavov | Date:
@@ -101,14 +101,12 @@ Zeplin: https://zpl.io/25JJ1rr
 
 ## <a name='States'>6. Dev stories</a>
 * As a developer I want to be able to set always visible label (not only on hover).
-* As a developer I want to be able to choose between discrete and continuous slider.
-* As a developer I want to be able to specify intervals in discrete slider.
-* As a developer I want to be able to enable or disable slider.
-
 
 <a href="https://ibb.co/tcyB1g4"><img src="https://i.ibb.co/92Rnd6N/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
 <a href="https://ibb.co/kXYT9Yw"><img src="https://i.ibb.co/zZKg7KB/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
 <a href="https://ibb.co/2qPsJKw"><img src="https://i.ibb.co/dB6LZKS/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
 <a href="https://ibb.co/MNnH40y"><img src="https://i.ibb.co/x5hb0TK/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
 
-
+* As a developer I want to be able to choose between discrete and continuous slider.
+* As a developer I want to be able to specify intervals in discrete slider.
+* As a developer I want to be able to enable or disable slider.
