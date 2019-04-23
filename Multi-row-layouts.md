@@ -7,6 +7,7 @@
 - [Keyboard Navigation](#keyboard-navigation)
 - [API](#api)
 - [ARIA Support](#aria-support)
+- [Assumptions and Limitations](#assumptions-and-limitations)
 - [Test Scenarios](#test-scenarios)
     - [Automation](#automation)
     - [Manual](#manual)
@@ -57,17 +58,21 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 ### Integration scenarios
 
-* Excel-style filtering works on the individual columns and their cells agnostic of the layout.
-* Sorting works on the individual columns and their cells agnostic of the layout.
-* Group by works on the individual column level according to the values in cells agnostic of the layout.
-
-* Column pinning works with column groups/blocks rather than individual columns.
-* Column resizing works with column groups/blocks rather than individual columns.
-* Column moving works with column groups/blocks rather than individual columns.
-* Column hiding works with column groups/blocks rather than individual columns.
-
-* Multi column headers are not supported. `igx-column-group` will be used either for MCH or for MRL, they cannot be combined. 
 * Virtualization is fully supported (horizontally and vertically), but it is based on groups/blocks.
+* Excel-style Filtering - Excel-style filtering works on the individual columns and their cells agnostic of the layout.
+* Sorting - Sorting works on the individual columns and their cells agnostic of the layout.
+* Group By - Group by works on the individual column level according to the values in cells agnostic of the layout.
+* Column Pinning - Column pinning works with column groups/blocks rather than individual columns.
+* Column Resizing - Column resizing works with column groups/blocks rather than individual columns.
+* Column Moving - Column moving works with column groups/blocks rather than individual columns. When moving a column the user will see the individual column header instead of the group/block, because the grid doesn't know whether the operation is column moving or grouping.
+* Column Hiding - Column hiding works with column groups/blocks rather than individual columns.
+* Paging - Paging works on records, not visual rows.
+* Summaries - 
+* Editing - both cell and row editing are supported
+* Selection - 
+* Searching - 
+* ~~Multi column headers~~ - Multi column headers are not supported. `igx-column-group` will be used either for MCH or for MRL, they cannot be combined. 
+* ~~Export to Excel~~ - Export to excel is not supported.
 
 Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. Street, Floor, Apartment, City, State, Postal code in the images above.
 
@@ -105,6 +110,14 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 ```
 
 ## ARIA support
+
+## Assumptions and Limitations
+
+- Multi column headers are not supported
+- Hierarchical Grid is not supported
+- Tree Grid - is not supported
+- Filtering (quick filtering) is not supported
+- Export to Excel is not supported
 
 ## Scenarios not covered
 
