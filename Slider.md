@@ -71,15 +71,14 @@ Continuous and discrete sliders are selected on using TAB key, then thumb's posi
 
 ## <a name='States'>4. States</a>
 
-**4.1 Dark version
+4.1 Dark version
 - continuous
 <a href="https://ibb.co/Jxg4Y9L"><img src="https://i.ibb.co/28HQzT2/Artboard.png" alt="Artboard" border="0"></a>
 
 - discrete
 <a href="https://ibb.co/4WTKtNN"><img src="https://i.ibb.co/LStYRpp/Artboard-Copy.png" alt="Artboard-Copy" border="0"></a>
 
-
-**4.2 Light version
+4.2 Light version
 - continuous
 <a href="https://ibb.co/KjLpJfz"><img src="https://i.ibb.co/0jFRx6V/Artboard-Copy-2.png" alt="Artboard-Copy-2" border="0"></a>
 
