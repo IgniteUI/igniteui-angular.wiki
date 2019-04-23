@@ -71,18 +71,16 @@ Continuous and discrete sliders are selected on using TAB key, then thumb's posi
 
 ## <a name='States'>4. States</a>
 
-**4.1 Enabled
+**4.1 Dark version
 
-**4.2 Disabled
+<a href="https://ibb.co/4WTKtNN"><img src="https://i.ibb.co/LStYRpp/Artboard-Copy.png" alt="Artboard-Copy" border="0"></a>
+<a href="https://ibb.co/Jxg4Y9L"><img src="https://i.ibb.co/28HQzT2/Artboard.png" alt="Artboard" border="0"></a>
 
-**4.3 Hover
 
-**4.4 Hover
+**4.2 Light version
 
-**4.5 Focus
-
-**4.6 Pressed
-
+<a href="https://ibb.co/KjLpJfz"><img src="https://i.ibb.co/0jFRx6V/Artboard-Copy-2.png" alt="Artboard-Copy-2" border="0"></a>
+<a href="https://ibb.co/gPZNFkj"><img src="https://i.ibb.co/HxT6p5F/Artboard-Copy-3.png" alt="Artboard-Copy-3" border="0"></a><br /><a target='_blank' href='https://carinsuranceguru.org/how-to-insure-a-car-with-a-salvage-title-in-texas'>what does salvage title mean in texas</a><br />
 
 
 
