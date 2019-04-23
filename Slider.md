@@ -5,7 +5,9 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Behavior](#behavior)
-4. [States](#states)
+4. [Anatomy](#anatomy)
+5. [States](#states)
+6. [Dev Stories](#dev-stories)
 
 
 ## <a name='revision-history'>Revision History</a>
@@ -68,22 +70,26 @@ Continuous and discrete sliders are controlled by clicking on the slider thumb, 
 Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
 
 
+## <a name='Anatomy'>4. Anatomy</a>
+<a href="https://ibb.co/dKqVfSY"><img src="https://i.ibb.co/4NGXFcr/Anatomy.png" alt="Anatomy" border="0"></a>
 
-## <a name='States'>4. States</a>
 
-4.1 Dark version
+## <a name='States'>5. States</a>
+
+5.1 Dark version
 - continuous
-<a href="https://ibb.co/Jxg4Y9L"><img src="https://i.ibb.co/28HQzT2/Artboard.png" alt="Artboard" border="0"></a>
+<a href="https://ibb.co/TMxthB0"><img src="https://i.ibb.co/jkPD4vw/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
 
 - discrete
-<a href="https://ibb.co/4WTKtNN"><img src="https://i.ibb.co/LStYRpp/Artboard-Copy.png" alt="Artboard-Copy" border="0"></a>
+<a href="https://ibb.co/smHNwLF"><img src="https://i.ibb.co/dWgV2nQ/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
-4.2 Light version
+
+5.2 Light version
 - continuous
-<a href="https://ibb.co/KjLpJfz"><img src="https://i.ibb.co/0jFRx6V/Artboard-Copy-2.png" alt="Artboard-Copy-2" border="0"></a>
+<a href="https://ibb.co/s9VjPBc"><img src="https://i.ibb.co/MkCnhXK/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
 
 - discrete
-<a href="https://ibb.co/gPZNFkj"><img src="https://i.ibb.co/HxT6p5F/Artboard-Copy-3.png" alt="Artboard-Copy-3" border="0"></a>
+<a href="https://ibb.co/6sk1xG0"><img src="https://i.ibb.co/Jk9y48j/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
 
 Sketch file: https://infragisticsinc297.sharepoint.com/:u:/s/DesignSystem/ETimcS8FV71CqZANihsLyp4BghnBJ63EixvVSuhppdcJpw?e=FKHeCn
