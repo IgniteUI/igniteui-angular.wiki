@@ -42,6 +42,9 @@ Slider component allows users to make selections from a range of values. They of
 * As an end user I want to be able to make my selection of the slider's values through dragging the thumb.
 * As an end user I want to be able to make my selection of the slider's values through clicking on the track.
 * As an end user I want to be able to click on the thumb, then move it through the keyboard arrows.
+* As an end user I want to be able to view the selected range (track) when using two-thumb slider.
+* As an end user I want to be able to view the tick marks when using discrete slider.
+
 
 
 
@@ -110,3 +113,6 @@ Zeplin: https://zpl.io/25JJ1rr
 * As a developer I want to be able to choose between discrete and continuous slider.
 * As a developer I want to be able to specify intervals in discrete slider.
 * As a developer I want to be able to enable or disable slider.
+* As a developer I want to be able to edit all sliders components and their properties.
+* As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
+
