@@ -86,4 +86,5 @@ Continuous and discrete sliders are selected on using TAB key, then thumb's posi
 <a href="https://ibb.co/gPZNFkj"><img src="https://i.ibb.co/HxT6p5F/Artboard-Copy-3.png" alt="Artboard-Copy-3" border="0"></a>
 
 
-
+Sketch file: https://infragisticsinc297.sharepoint.com/:u:/s/DesignSystem/ETimcS8FV71CqZANihsLyp4BghnBJ63EixvVSuhppdcJpw?e=FKHeCn
+Zeplin: https://zpl.io/25JJ1rr
