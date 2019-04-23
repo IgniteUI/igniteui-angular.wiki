@@ -58,19 +58,24 @@ Continuous and discrete sliders are controlled by clicking on the slider thumb, 
 
 **3.2 Click jump**
 
-Continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb.
+Continuous and discrete sliders are controlled by clicking on the slider bar, which determines slider thumb position.
 
 
 
 **3.3 Click and arrows**
 
-Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
-
+Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows or dragging.
 
 
 **3.4 Tab and arrows**
 
-Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
+Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows or dragging.
+
+**3.5 Using arrows**
+
+Using keyboard arrows for controlling slider thumb position on:
+- continuous slider results in continuously increment/decrement 
+- discrete slider results in increment/decrement and the thumb changes its position on predefined steps.
 
 
 ## <a name='Anatomy'>4. Anatomy</a>
