@@ -152,3 +152,7 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 
 ### Manual
 - Complex column groups with/without widths defined should be tested for correct rendering in IE.
+- Grid is rendered with display density "compact"
+- Grid is rendered with display density "cosy"
+- Grid is rendered with display density "comfort"
+- Changing display density at run-time works
