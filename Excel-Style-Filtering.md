@@ -28,6 +28,7 @@
 | 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
 | 0.6       | Danail Marinov  | Mar 20, 2019      | Display density, Design and UX changes         |
 | 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
+| 0.8       | Danail Marinov  | Apr 24, 2019      | No items found screen        |
 
 
 ## <a name='overview'>2. Overview</a>
