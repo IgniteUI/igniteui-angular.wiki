@@ -131,7 +131,7 @@ Custom filter:
 
 ### 4.3 No results found when searching in the ESF list:
 
-<a href="https://ibb.co/qMSCgTS"><img src="https://i.ibb.co/LzFrgVF/No-results.png" alt="No-results" border="0"></a>
+<a href="https://ibb.co/qMSCgTS"><img src="https://i.ibb.co/qMSCgTS/No-results.png" alt="No-results" border="0"></a>
 
 
 ### Acceptance criteria 
