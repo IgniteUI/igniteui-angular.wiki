@@ -9,6 +9,7 @@
 5. [States](#states)
 6. [Dev Stories](#dev-stories)
 7. [Acceptance Criteria](#acceptance-criteria)
+8. [Functionality](#functionality)
 
 
 
