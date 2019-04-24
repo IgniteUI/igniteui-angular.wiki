@@ -103,7 +103,6 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 
 
 
-Sketch file: https://infragisticsinc297.sharepoint.com/:u:/s/DesignSystem/ETimcS8FV71CqZANihsLyp4BghnBJ63EixvVSuhppdcJpw?e=FKHeCn
 
 Zeplin: https://zpl.io/25JJ1rr
 
