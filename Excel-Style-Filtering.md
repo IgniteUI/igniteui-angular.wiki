@@ -129,6 +129,10 @@ Custom filter:
 <a href="https://ibb.co/vwvVmnj"><img src="https://i.ibb.co/vwvVmnj/DD.png" alt="DD" border="0"></a>
 
 
+### 4.3 No results found when searching in the ESF list:
+
+<a href="https://ibb.co/qMSCgTS"><img src="https://i.ibb.co/LzFrgVF/No-results.png" alt="No-results" border="0"></a>
+
 
 ### Acceptance criteria 
 
