@@ -120,3 +120,56 @@ Zeplin: https://zpl.io/25JJ1rr
 * As a developer I want to be able to enable or disable slider.
 * As a developer I want to be able to edit all sliders components and their properties.
 * As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
+* As a developer I want to be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
+
+```html
+<igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
+</igx-slider>
+```
+* As a developer, I want to be able to change the type of the slider as a **single** or **range**.
+
+```html
+<igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
+</igx-slider>
+```
+* As a developer, I want to be able to track the changes of the values per every slide.
+
+* As a developer, I want to have the ability to manipulate the slider values through two way data binding.
+
+* As a developer, I want to be able to change the sliding behavior from continuous to discrete and vice versa.
+```html
+<igx-slider [isContinuous]="true">
+</igx-slider>
+```
+* As a developer, I want to be able to set a minimum and maximum values representing the beginning and end of a number sequence.
+```
+[begin....end]
+```
+```html
+<igx-slider [minValue]="20" [maxValue]="80">
+</igx-slider>
+```
+* As a developer, I want to have the ability to set boundaries, limiting the sliding range in a given sequence of numbers. 
+```
+[begin..lowerBound.......upperBound...end]
+```
+```html
+<igx-slider [lowerBound]="30" [upperBound]="70">
+</igx-slider>
+```
+* As a developer, I want to be able to prevent user from interacting with the slider through the UI.
+
+* As a developer, I want to have the ability to set the visibility duration of the thumb label that shows the slider value.
+
+* As a developer, I want to have the ability to manipulate the sliding step.
+
+* As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
+
+* As a developer, I want to be able to pass a custom templates that could modify the thumb label representation
+```html
+<igx-slider>
+ <ng-template igxSliderthumbFrom let-val let-labels="labels">
+    <span>{{ val }}</span>
+  </ng-template>
+</igx-slider>
+```
