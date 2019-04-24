@@ -52,7 +52,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 
 * define drop areas where the dragged row can be dropped in order for its data to be passed on
 * define ways and logic in which data is processed and/or rendered by the layout where a row is dropped
-* be able to programmatically drag a row
+* be able to allow row drag to start even if the drag indicators are not visible.
 * be notified when row dragging starts and ends, so that I can add custom logic.
 * be able to change the drag icon for all rows (grid level).
 
