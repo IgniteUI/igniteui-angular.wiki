@@ -8,6 +8,8 @@
 4. [Anatomy](#anatomy)
 5. [States](#states)
 6. [Dev Stories](#dev-stories)
+7. [Acceptance Criteria](#acceptance-criteria)
+
 
 
 ## <a name='revision-history'>Revision History</a>
@@ -44,7 +46,8 @@ Slider component allows users to make selections from a range of values. They of
 * As an end user I want to be able to click on the thumb, then move it through the keyboard arrows.
 * As an end user I want to be able to view the selected range (track) when using two-thumb slider.
 * As an end user I want to be able to view the tick marks when using discrete slider.
-
+* As an end user, I want to be able to change the positioning of the **pins/thumbs** through two way data bound fields.
+* As an end user, I want to have boundaries that prevent me to drag the **pins/thumbs** to the max or min values of the slider
 
 
 
@@ -173,3 +176,13 @@ Zeplin: https://zpl.io/25JJ1rr
   </ng-template>
 </igx-slider>
 ```
+## <a name='Acceptance criteria'>7. Acceptance criteria</a>
+1. The developer can create a slider by only giving the **min/max** ranges.
+2. The developer can create sliders consisting of one or two **thumb(s)/pin(s)**.
+3. The developer can set boundaries limiting the slider range.
+4. The developer can choose between smooth or intermittent slide.
+5. The developer can set custom templates representing the **thumb(s)** label(s).
+
+
+## <a name='Functionality'>8. Functionality</a>
+The slider could represent an arithmetic progression, range of numbers [n...n+1] or a representation of collection consisting of primitive values.
