@@ -133,7 +133,17 @@ Zeplin: https://zpl.io/25JJ1rr
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
-* As a developer, I want to be able to change the type of the slider as a **single** or **range**.
+* As a developer I want to be able to customize the **label** value(s) representation.
+```html
+<igx-slider
+  [labels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
+  <ng-template igxSliderThumbTo let-val let-labels="labels">
+    <span>{{ labels[val.upper] }} </span>
+   </ng-template>
+</igx-slider>
+```
+
+* As a developer I want to be able to change the type of the slider as a **single** or **range**.
 
 ```html
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
