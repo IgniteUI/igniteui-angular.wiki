@@ -176,7 +176,7 @@ Zeplin: https://zpl.io/25JJ1rr
   </ng-template>
 </igx-slider>
 ```
-## <a name='Acceptance criteria'>7. Acceptance criteria</a>
+## <a name='acceptance-criteria'>7. Acceptance criteria</a>
 1. The developer can create a slider by only giving the **min/max** ranges.
 2. The developer can create sliders consisting of one or two **thumb(s)/pin(s)**.
 3. The developer can set boundaries limiting the slider range.
