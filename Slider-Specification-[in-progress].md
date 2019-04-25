@@ -95,19 +95,18 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 
 5.1 Dark version
 - continuous
-<a href="https://ibb.co/TMxthB0"><img src="https://i.ibb.co/jkPD4vw/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
+<a href="https://ibb.co/txGPttZ"><img src="https://i.ibb.co/txGPttZ/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
 
 - discrete
-<a href="https://ibb.co/smHNwLF"><img src="https://i.ibb.co/dWgV2nQ/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
+<a href="https://ibb.co/fnTHzG5"><img src="https://i.ibb.co/fnTHzG5/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
 
 5.2 Light version
 - continuous
-<a href="https://ibb.co/s9VjPBc"><img src="https://i.ibb.co/MkCnhXK/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
+<a href="https://ibb.co/w0P9psR"><img src="https://i.ibb.co/w0P9psR/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
 
 - discrete
-<a href="https://ibb.co/6sk1xG0"><img src="https://i.ibb.co/Jk9y48j/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
-
+<a href="https://ibb.co/8rqyRvz"><img src="https://i.ibb.co/8rqyRvz/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
 
 
@@ -117,10 +116,10 @@ Zeplin: https://zpl.io/25JJ1rr
 ## <a name='States'>6. Dev stories</a>
 * As a developer I want to be able to set always visible label (not only on hover).
 
-<a href="https://ibb.co/tcyB1g4"><img src="https://i.ibb.co/92Rnd6N/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
-<a href="https://ibb.co/kXYT9Yw"><img src="https://i.ibb.co/zZKg7KB/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
-<a href="https://ibb.co/z4HvNdM"><img src="https://i.ibb.co/3CYZkK3/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
-<a href="https://ibb.co/72v8LMk"><img src="https://i.ibb.co/XSXNM0Y/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/v3t9FR2"><img src="https://i.ibb.co/v3t9FR2/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/Nxx4DwX"><img src="https://i.ibb.co/Nxx4DwX/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/Rcyg77s"><img src="https://i.ibb.co/Rcyg77s/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/mDF734S"><img src="https://i.ibb.co/mDF734S/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
 
 * As a developer I want to be able to choose between discrete and continuous slider.
 * As a developer I want to be able to specify intervals in discrete slider.
