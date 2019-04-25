@@ -9,7 +9,8 @@
 5. [States](#states)
 6. [Dev Stories](#dev-stories)
 7. [Acceptance Criteria](#acceptance-criteria)
-8. [Functionality](#functionality)
+8. [ARIA](#aria-support)
+9. [API](#api)
 
 
 
@@ -182,51 +183,13 @@ Zeplin: https://zpl.io/25JJ1rr
 4. The developer can choose between smooth or intermittent slide.
 5. The developer can set custom templates representing the **thumb(s)** label(s).
 
-
-## <a name='Functionality'>8. Functionality</a>
-The slider could represent an arithmetic progression, range of numbers [n...n+1] or a representation of collection consisting of primitive values.
-
-8.1. End User Experience 
-
-8.2. Developer Experience
-```html
-<igx-slider
-  (onValueChange)="valueChange($event)"
-  [minValue]="10"
-  [maxValue]="90"
-  [lowerBound]="30"
-  [upperBound]="80"
-  [step]="10"
-  [isContinuous]="true">
-</igx-slider>   
-```
-
-```html
-<igx-slider
-  (onValueChange)="valueChange($event)"
-  [labels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
-  <ng-template igxSliderthumbFrom let-val let-labels="labels">
-    <span>{{ labels[val.lower] }}</span>
-  </ng-template>
-  <ng-template igxSliderThumbTo let-val let-labels="labels">
-    <span>{{ labels[val.upper] }} </span>
-   </ng-template>
-</igx-slider>
-```
-
-8.4. User Interface
-
-> **Include a diagram linking the elements with the visual representation of the feature**
-
-8.5. Navigation
-
-## <a name='aria-support'>9. ARIA Support</a>
+## <a name='aria-support'>8. ARIA Support</a>
 - `role` - indicates the type of the widget (slider).
 - `aria-valuemin` - minimum allowed value for a range selector
 - `aria-valuemax` - maximum allowed value for a range selector
 - `aria-readonly` - Indicates whether the element is editable.
 
-## <a name='api'>10. API</a>
+## <a name='api'>9. API</a>
 ### Enums
 
 #### SliderType
