@@ -163,11 +163,7 @@ Zeplin: https://zpl.io/25JJ1rr
 <igx-slider [lowerBound]="30" [upperBound]="70">
 </igx-slider>
 ```
-* As a developer, I want to be able to prevent user from interacting with the slider through the UI.
-
 * As a developer, I want to have the ability to set the visibility duration of the thumb label that shows the slider value.
-
-* As a developer, I want to have the ability to manipulate the sliding step.
 
 * As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
 
