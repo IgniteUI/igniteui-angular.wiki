@@ -96,11 +96,11 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 5.1 Dark version
 - continuous
 
-<a href="https://ibb.co/txGPttZ"><img src="https://i.ibb.co/txGPttZ/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
+<a href="https://ibb.co/txGPttZ"><img src="https://i.ibb.co/txGPttZ/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a> 
 
 - discrete
 
-<a href="https://ibb.co/fnTHzG5"><img src="https://i.ibb.co/fnTHzG5/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
+<a href="https://ibb.co/8r52SKB"><img src="https://i.ibb.co/8r52SKB/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
 
 5.2 Light version
