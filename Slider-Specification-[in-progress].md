@@ -126,7 +126,7 @@ Zeplin: https://zpl.io/25JJ1rr
 * As a developer I want to be able to enable or disable slider.
 * As a developer I want to be able to edit all sliders components and their properties.
 * As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
-* As a developer I want to be able to provide an array of strings that the slider could spread and visualize as labels of the thumbs.
+* As a developer I want to be able to provide an array of primitive values that the slider could spread and visualize as labels of the thumbs.
 
 ```html
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
