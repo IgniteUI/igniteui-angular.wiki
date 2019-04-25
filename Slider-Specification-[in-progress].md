@@ -133,7 +133,7 @@ Zeplin: https://zpl.io/25JJ1rr
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
-* As a developer I want to be able to customize the **label** value(s) representation.
+* As a developer I want to be able to customize the **label(s)** representation.
 ```html
 <igx-slider
   [labels]="['spring', 'autumn', 'winter', 'summer']">
