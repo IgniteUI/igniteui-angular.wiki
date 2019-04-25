@@ -136,7 +136,7 @@ Zeplin: https://zpl.io/25JJ1rr
 * As a developer I want to be able to customize the **label** value(s) representation.
 ```html
 <igx-slider
-  [labels]="['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']">
+  [labels]="['spring', 'autumn', 'winter', 'summer']">
   <ng-template igxSliderThumbTo let-val let-labels="labels">
     <span>{{ labels[val.upper] }} </span>
    </ng-template>
