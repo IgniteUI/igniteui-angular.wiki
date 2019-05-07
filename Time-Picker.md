@@ -3,6 +3,8 @@
 |:---|:---|:---|:---|
 |0.1|Stefan Ivanov|2018|initial draft|
 |0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
+|0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
+
 
 The `Time Picker` is the editor for selecting the time portion of a date. 
 
@@ -18,8 +20,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * select the time from the (default)dialog or dropdown with scrollable time portions
 * be able to increment each portion of the time separately i.e. Hours and Minutes
 
-![](https://i.ibb.co/VvQpJ86/Time-1.png)
-![](https://i.ibb.co/2MZ1Xnk/Time-2.png)
+![](https://i.ibb.co/MCkHn8b/1-30.png)
+![](https://i.ibb.co/nn5SnDH/2-30.png)
 
 * be able to increment the time portion where the caret currently is ( focusing the input will cause the dropdown to close if open)
 * be able to type in the time input a new value
@@ -37,6 +39,9 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to type in values for time portions with the keyboard
 * have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
+* be able to close the drop-down and discard any changes via a CANCEL button (identical behavior to hitting the ESC key)
+* be able to set the time to the current system time via a NOW button
+![](https://i.ibb.co/MCkHn8b/1-30.png)
 
 ### User Interface
 
@@ -46,7 +51,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 **input with dropdown**
 
-![](https://i.ibb.co/VvQpJ86/Time-1.png)
+![](https://i.ibb.co/MCkHn8b/1-30.png)
 
 ### Developer Stories
 
