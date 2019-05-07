@@ -23,8 +23,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * select the time from the (default)dialog or dropdown with scrollable time portions
 * be able to increment each portion of the time separately i.e. Hours and Minutes
 
-![](https://i.ibb.co/MCkHn8b/1-30.png)
-![](https://i.ibb.co/nn5SnDH/2-30.png)
+![](https://i.ibb.co/wJbFkJK/1-30.png)
+![](https://i.ibb.co/znzt2Jg/2-30.png)
 
 * be able to increment the time portion where the caret currently is ( focusing the input will cause the dropdown to close if open)
 * be able to type in the time input a new value
@@ -52,7 +52,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 
 **input with dropdown**
 
-![](https://i.ibb.co/MCkHn8b/1-30.png)
+![](https://i.ibb.co/wJbFkJK/1-30.png)
 
 ### Developer Stories
 
