@@ -284,7 +284,7 @@ Zeplin: https://zpl.io/25JJ1rr
 
 ##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
-- API modifications should be allowed for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **isContinuous** and **isDisabled**.
+- API modifications should be allowed for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **isContinuous** and **disabled**.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
 - **Max** value should not go below **min** value and increase with 1.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
