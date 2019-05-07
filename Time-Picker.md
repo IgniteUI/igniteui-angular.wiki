@@ -77,6 +77,9 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have my own custom handling if time outside this range is selected through events that are raised accordingly
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
 * have the dropdown with a min width that does not allow the time picker to be squeezed too much and be distorted
+* be able to customize the content in the time picker dropdown button area e.g. remove the CANCEL button or add a third one
+*: have a mechanism to cancel the closing of the date picker dropdown
+
 
 ### API
 
