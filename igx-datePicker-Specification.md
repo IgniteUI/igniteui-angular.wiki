@@ -43,6 +43,10 @@
 |0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
 |0.2|Stefan Ivanov|22.11.2018||
 
+- [ ] Borislav Kulov | Date:
+- [ ] Konstantin Dinev | Date:
+- [ ] Slav Karaslavov | Date:
+
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
 |:---|:---|:---|:---|
@@ -74,7 +78,10 @@ The date picker widgets supports the following use scenarios:
 - Allow Hide/Show input label.
 - Allow customization of input label.
 
-![](https://i.ibb.co/9pC1nyN/Date-1.png)
+**View shown as a drop down from a date picker input**
+![](https://i.ibb.co/tcn8qgp/15th.png)
+
+**Views with header for placing in the page content**
 ![](https://image.ibb.co/geC2aV/Horizontal.png)
 ![](https://image.ibb.co/dpfYhA/Vertical.png)
 
@@ -89,12 +96,21 @@ The date picker widgets supports the following use scenarios:
 - **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
 - **Story 9**: I want to be able to navigate the calendar with the keyboard
 
-![](https://i.ibb.co/q1mLD7g/Date-3.png)
+![](https://i.ibb.co/tcn8qgp/15th.png)
+![](https://i.ibb.co/1MW7RqG/22nd.png)
+![](https://i.ibb.co/mBqJmdr/23rd.png)
 
 - **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
 
 ![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
 
+- **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CANCEL button (behavior is identical to hitting the ESC key).
+
+![](https://i.ibb.co/tcn8qgp/15th.png)
+
+- **Story 12**: I want to be able to set the focus to the current date upon clicking on the TODAY button.
+
+![](https://i.ibb.co/tcn8qgp/15th.png)
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date picker in my application. 
@@ -103,6 +119,7 @@ The date picker widgets supports the following use scenarios:
 - **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
 - **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
 - **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
+- **Story 7**: I want to be able to customize the content in the date picker dropdown button area e.g. remove the CANCEL button or add a third one
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
