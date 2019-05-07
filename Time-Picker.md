@@ -5,6 +5,9 @@
 |0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
 
+- [ ] Borislav Kulov | Date:
+- [ ] Konstantin Dinev | Date:
+- [ ] Slav Karaslavov | Date:
 
 The `Time Picker` is the editor for selecting the time portion of a date. 
 
