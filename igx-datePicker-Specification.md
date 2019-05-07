@@ -121,6 +121,7 @@ The date picker widgets supports the following use scenarios:
 - **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
 - **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
 - **Story 7**: I want to be able to customize the content in the date picker dropdown button area e.g. remove the CANCEL button or add a third one
+- **Story 8**: I want to have a mechanism for cancel the closing of the date picker dropdown
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
