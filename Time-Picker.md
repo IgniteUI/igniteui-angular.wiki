@@ -5,7 +5,7 @@
 |0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
 
-- [ ] Borislav Kulov | Date:
+- [x] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
 - [ ] Slav Karaslavov | Date:
 
