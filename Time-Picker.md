@@ -42,8 +42,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * be able to type in values for time portions with the keyboard
 * have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
-* be able to close the drop-down and discard any changes via a CANCEL button (identical behavior to hitting the ESC key)
-* be able to set the time to the current system time via a NOW button
+* be able to close the drop-down and discard any changes via a CANCEL button or click outside the drop-down (identical behavior to hitting the ESC key)
+* be able to set the time to the current system time via a NOW button, which will scroll and select the hours and minutes without closing the drop-down
 ![](https://i.ibb.co/MCkHn8b/1-30.png)
 
 ### User Interface
@@ -77,8 +77,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have my own custom handling if time outside this range is selected through events that are raised accordingly
 * be able to embed a time picker within another component e.g. in a grid with a date column that is formatted to only show time or a list used as a collection of settings
 * have the dropdown with a min width that does not allow the time picker to be squeezed too much and be distorted
-* be able to customize the content in the time picker dropdown button area e.g. remove the CANCEL button or add a third one
-*: have a mechanism to cancel the closing of the date picker dropdown
+* be able to customize the buttons in the time picker dropdown e.g. remove the CANCEL button or add a third one
+* have a mechanism to cancel the closing of the date picker dropdown
 
 
 ### API
