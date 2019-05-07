@@ -43,8 +43,6 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 * be able to close the drop-down and discard any changes via a CANCEL button or click outside the drop-down (identical behavior to hitting the ESC key)
-* be able to set the time to the current system time via a NOW button, which will scroll and select the hours and minutes without closing the drop-down
-![](https://i.ibb.co/MCkHn8b/1-30.png)
 
 ### User Interface
 
