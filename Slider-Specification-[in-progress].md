@@ -162,7 +162,7 @@ Zeplin: https://zpl.io/25JJ1rr
 
 * As a developer, I want to be able to change the sliding behavior from continuous to discrete and vice versa.
 ```html
-<igx-slider [isContinuous]="true">
+<igx-slider [continuous]="true">
 </igx-slider>
 ```
 * As a developer, I want to be able to set a minimum and maximum values representing the beginning and end of a number sequence.
@@ -238,7 +238,7 @@ Zeplin: https://zpl.io/25JJ1rr
 |:--|:--|:--|:--|
 |id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
 |disabled|Disables or enables UI interaction.|boolean|false|
-|isContinuous|Marks slider as continuous. By default is considered that the slider is discrete. Discrete slider does not have ticks and does not shows bubble labels for values.|boolean|false|
+|continuous|Marks slider as continuous. By default is considered that the slider is discrete. Discrete slider does not have ticks and does not shows bubble labels for values.|boolean|false|
 |lowerBound|The lower boundary of the slider value. If not set is the same as min value.|number|0|
 |upperBound|The lower boundary of the slider value. If not set is the same as max value.|number|100|
 |minValue|The minimum value for the slider.|number|0|
@@ -284,7 +284,7 @@ Zeplin: https://zpl.io/25JJ1rr
 
 ##### COMMON
 - When lower/upper bound are not set, they should take the values of **min**/**max**.
-- API modifications should be allowed for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **isContinuous** and **disabled**.
+- API modifications should be allowed for the **min**/**max**/**lower**/**upper** values, **lower**/**upper** bounds, **value**, **continuous** and **disabled**.
 - **Min** value should not exceed but decrease when it's bigger than the **max** value.
 - **Max** value should not go below **min** value and increase with 1.
 - When **lower** bound exceeds **upper **bound it should take the value of the **min**.
