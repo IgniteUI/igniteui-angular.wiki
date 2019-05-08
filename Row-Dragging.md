@@ -106,3 +106,4 @@ ARIA support would not be available for this feature
 * When dragging-and-dropping a grouped row the correct row data are dropped to the drop container.
 
 ### Manual
+* When scrolling the grid horizontally, no elements of the grid UI are overlapping the drag indicators.
