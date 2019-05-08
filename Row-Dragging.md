@@ -84,6 +84,7 @@ ARIA support would not be available for this feature
 ## Test Scenarios
 
 ### Automation
+#### General scenarios
 * Grid row can be dropped to a droppable container.
 * Row dragging operation is possible only when dragging the row by the drag icon.
 * Grid header is not draggable.
@@ -95,5 +96,13 @@ ARIA support would not be available for this feature
 * Row dragging operation is canceled and the onRowDragEnd event is fired if dropping a row on a non-interactive area.
 * onRowDragStart event is cancelable.
 
+#### Grid features integration
+* Grid column moving does not affect the dragged row data and they are dropped in the proper columns of the drop grid.
+* Grid column pinning does not affect the dragged row data and they are dropped in the proper columns of the drop grid.
+* When dragging-and-dropping a selected row, it keeps its selection state in the drag-grid and is unselected in the drop-grid.
+* When dragging-and-dropping a row with selected cell/s, it keeps its selection state in the drag-grid and all its cells are unselected in the drop-grid.
+* When dragging a selected row/row containing selected cell/s, the ghost element does not contain any selection-related classes
+* When grouping is enabled, the user is able to drag any grid row except grid and group headers.
+* When dragging-and-dropping a grouped row the correct row data are dropped to the drop container.
 
 ### Manual
