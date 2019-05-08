@@ -86,15 +86,14 @@ ARIA support would not be available for this feature
 ### Automation
 * Grid row can be dropped to a droppable container.
 * Row dragging operation is possible only when dragging the row by the drag icon.
-* Row dragging operation is canceled and the onRowDragEnd event is not fired if dropping a row on a non-interactive area.
-* Changing the data in the drop area does not affect the dropped row data.
-* The row icon changes accordingly upon dragging to reflect the operation possibility to be executed.
-* A row can be dragged programmatically. 
+* Grid header row is not draggable.
 * Pressing ESC key upon row dragging cancels the operation.
-* All row drag events are fired correctly with correct values of the event arguments. 
-* All drop events are fired correctly with correct values of the event arguments. 
+* When dragging starts a drag ghost element is spawned and moves along with the mouse cursor and is removed from the DOM after the mouse has been released.
+* The 'igx-grid__tr--drag' class is applied the the dragged row upon dragging.
+* The grid's horizontal scrollbar is aligned with the first non-pinned grid column.
+* All row drag events are fired correctly with correct values of the event arguments.
+* Row dragging operation is canceled and the onRowDragEnd event is fired if dropping a row on a non-interactive area.
 * onRowDragStart event is cancelable.
-* The onRowDragEnd event is not triggered in case the mouse dragging is interrupted before the row has been dropped onto the droppable area.
 
 
 ### Manual
