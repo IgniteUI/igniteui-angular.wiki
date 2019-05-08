@@ -59,7 +59,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 ### Integration scenarios
 
 * Row dragging works together with cell and row selection.
-* Row dragging should work correctly with Column Pinning, Column Moving, Column Grouping
+* Row dragging should work correctly with Column Pinning, Column Moving, Column Grouping and Filtering
 
 ## API
 ### Properties
