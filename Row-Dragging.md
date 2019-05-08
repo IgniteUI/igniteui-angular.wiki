@@ -34,7 +34,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * have a clear indication as I drag a row, whether I can drop it on the underlying area or not
 * see a ghost of the dragged row while dragging
 * be able to cancel the dragging by pressing the `Esc` key while dragging is performed
-* When I drag a rowthat is in edit mode I want to exit edit mode and to save the changes that are made
+* When I drag a row that is in edit mode I want to exit edit mode and to save the changes that are made
 * If I am dragging a row that is selected or has selected cell no selection-related classes should be copied to the ghost
 
 ### User Interface
@@ -59,6 +59,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 ### Integration scenarios
 
 * Row dragging works together with cell and row selection.
+* Row dragging should work correctly with Column Pinning, Column Moving, Column Grouping
 
 ## API
 ### Properties
