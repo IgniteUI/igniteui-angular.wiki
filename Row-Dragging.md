@@ -99,6 +99,8 @@ ARIA support would not be available for this feature
 #### Grid features integration
 * Grid column moving does not affect the dragged row data and they are dropped in the proper columns of the drop grid.
 * Grid column pinning does not affect the dragged row data and they are dropped in the proper columns of the drop grid.
+* User is able to drag and drop a filtered grid row.
+* User is able to drag and drop a sorted grid row.
 * When dragging-and-dropping a selected row, it keeps its selection state in the drag-grid and is unselected in the drop-grid.
 * When dragging-and-dropping a row with selected cell/s, it keeps its selection state in the drag-grid and all its cells are unselected in the drop-grid.
 * When dragging a selected row/row containing selected cell/s, the ghost element does not contain any selection-related classes
