@@ -17,6 +17,12 @@
 | 0.2       | Stefan Ivanov       | 21.11.18     | Grid summaries, Tree-grid summaries, Hierarchical summaries |
 | 0.3       | Nadia Robakova     | 29.11.18     | Grid summaries add automation test plan |
 | 0.4       | Zdravko Kolev     | 29.11.18     | Updating functionality and additional features sections |
+| 0.5       | Stefan Ivanov     | 09.05.19     | Updating functionality and additional features sections |
+
+- [ ] Simeon Simeonov | Date:
+- [ ] Zdravko Kolev | Date:
+- [ ] Konstantin Dinev | Date:
+- [ ] Slav Karaslavov | Date:
 
 ### Objectives
 > Summaries allow you to display types of summaries within a data container.
@@ -75,7 +81,7 @@ As an user, I want to:
 
 * set the position of the summary row for the data-island-related summaries to **bottom** (default) and top
 * implement custom functions.
-* support an advanced summary results container that adjusts it's size and layout to the number of summaries switched on.
+* support an advanced summary results container that adjusts its size and layout to the number of summaries switched on.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -92,6 +98,9 @@ As an user, I want to:
 * Grid with Transaction – On Row updating, Deleting or Adding – Summaries should be updated, before commit (Slav – if performance is affected, we will change that)
 * Row Editing – While editing, summaries are not updated; Summaries should be updated on Done button click. 
 * One event before ‘operate’ and one after ‘operate’.
+* The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
+![](https://i.ibb.co/FKNtG74/Summaries-Defined.png)
+* The summaries inherit the grid display density
 
 3.1. End User Experience 
 
