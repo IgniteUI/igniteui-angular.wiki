@@ -42,9 +42,6 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * expect that I can **pin, resize, move** and **hide** column groups/blocks e.g. see the group below representing Street, Floor, Apartment, City, State, Postal code
 * expect that I can group by a certain column irrelevant from the column group/block it is in e.g. group by State
 * expect that I can navigate through the grid cells using Arrow Up/Down/Left/Right and Tab/Shift+Tab.
-* expect that I can hide column blocks
-* expect that I can resize columns inside a column block.
-* expect that I can pin column block
 
 ### User Interface
 
