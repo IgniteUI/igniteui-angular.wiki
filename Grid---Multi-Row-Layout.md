@@ -168,41 +168,64 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 
 #### Basic
 
--	Should allow defining a column group that contains a complete MRL layout.
--	Should be no misalignment between header and content cells.
--	Should allow defining multiple column groups, each one containing a complete MRL layout.
--	Should not throw errors if layout inside column group is incomplete.
--	In case columns do not have widths set should calculate default column widths based on the grid total column spans in all available column groups and apply correct value for the related column groups.
--	The columns with the smallest col spans should take precedent when determining the column group’s widths.In case parent has width that does not match the related children then parent width will be disregarded.
--	Should allow defining a MRL layout where columns have width in px.
--	Should allow defining a MRL layout where columns have width in %.
--	Should allow navigating between cells via Tab/Shift+Tab based on the column’s order in the columns collection.
+- Should allow defining a column group that contains a complete MRL layout.
+- Should be no misalignment between header and content cells.
+- Should allow defining multiple column groups, each one containing a complete MRL layout.
+- Should not throw errors if layout inside column group is incomplete.
+- In case columns do not have widths set should calculate default column widths based on the grid total column spans in all available column groups and apply correct value for the related column groups.
+- The columns with the smallest col spans should take precedent when determining the column group’s widths.In case parent has width that does not match the related children then parent width will be disregarded.
+- Should allow defining a MRL layout where columns have width in px.
+- Should allow defining a MRL layout where columns have width in %.
+- Should allow navigating between cells via Tab/Shift+Tab based on the column’s order in the columns collection.
 
 #### Virtualization
 
--	Virtualization should work on the column groups (not on individual columns).
--	Should virtualize content correctly when there are multiple complex column groups with/without widths defined.
+- Virtualization should work on the column groups (not on individual columns).
+- Should virtualize content correctly when there are multiple complex column groups with/without widths defined.
 
 #### Pinning
 
--	Should allow pinning/unpinning a whole group.
--	Should pin/unpin whole group if a single child column is pinned/unpinned.
--	Should not allow pinning if group width exceeds max allowed.
--	Should emit onColumnPinning event with correct parameters.
--	Should work with horizontal virtualization on the unpinned groups.
--	Pinned columns count and drop-down items text in Pinning Toolbar should be correct when group is pinned.
--	Toggling column checkbox in Pinning Toolbar checked state successfully changes the column's pinned state. 
+- Should allow pinning/unpinning a whole group.
+- Should pin/unpin whole group if a single child column is pinned/unpinned.
+- Should not allow pinning if group width exceeds max allowed.
+- Should emit onColumnPinning event with correct parameters.
+- Should work with horizontal virtualization on the unpinned groups.
+- Pinned columns count and drop-down items text in Pinning Toolbar should be correct when group is pinned.
+- Toggling column checkbox in Pinning Toolbar checked state successfully changes the column's pinned state. 
 
 #### Hiding
 
--	Should allow setting a whole group as hidden/shown.
--	Should hide/show whole group if a single child column is hidden/shown.
--	Should work with horizontal virtualization when some groups are hidden/shown.
--	Hidden columns count and drop-down items text in hiding toolbar should be correct when group is hidden/shown.
--	Toggling column checkbox in Hiding Toolbar checked state successfully changes the column's hiding state.
--	Should emit onColumnVisibilityChanged event on toggling checkboxes in Hiding Toolbar.
+- Should allow setting a whole group as hidden/shown.
+- Should hide/show whole group if a single child column is hidden/shown.
+- Should work with horizontal virtualization when some groups are hidden/shown.
+- Hidden columns count and drop-down items text in hiding toolbar should be correct when group is hidden/shown.
+- Toggling column checkbox in Hiding Toolbar checked state successfully changes the column's hiding state.
+- Should emit onColumnVisibilityChanged event on toggling checkboxes in Hiding Toolbar.
 
+#### Resizing
 
+- Should correctly resize column on upper level with 3 spans and the two cols below it with span 1 that have width.
+- Should correctly resize column with span 2 and the ones below it that have span 1 with width set.
+- Should correctly resize column that spans 1 column that is used to size the column templates.
+- Should correctly resize column with span 1 and bigger columns that start with same colStart with bigger span.
+- Should correctly resize column while there is another column that does not have width set.
+- Should correctly resize column that does not have width set, but is intersected by a column with width set.
+
+#### Keyboard Navigation
+
+- Should navigate through a single layout with right and left arrow keys.
+- Should navigate between column layouts with right arrow key.
+- Should navigate between column layouts with right left key.
+- Should navigate down and up to a cell from the same column layout from a cell with bigger col span.
+- Should navigate down and up to a cell from the same column layout to a cell with bigger col span.
+- Should navigate down and up to a cell from the same column layout according to its starting location.
+- Should allow navigating down to a cell from the next row.
+- Should allow navigating down to a cell from the next row with hidden column layout.
+- Should allow navigating down with scrolling.
+- Should retain the focus when the first cell is reached.
+- Should navigate up correctly.
+- Should navigate to right and left with hidden columns.
+- Should navigate to the last cell from the layout by pressing Home/End or Ctrl + ArrowLeft/ArrowRight key.
 
 ### Manual
 - Complex column groups with/without widths defined should be tested for correct rendering in IE.
