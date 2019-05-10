@@ -39,6 +39,7 @@
 | 0.3       | Zdravko Kolev       | 05.10.18     | Add keyboard navigation test scenarios |
 | 0.4       | Zdravko Kolev       | 10.10.18     | Add more kb navigation scenarios|
 | 0.5       | Zdravko Kolev       | 15.10.18     | Add end user story for blur on wheel scroll |
+| 0.6       | Galina Edinakova    | 10.05.19     | Hide pager when there are no records to show |
 
 
 
@@ -230,7 +231,7 @@ Description for all functionalities.
 
  - **Editing** � cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. 
 
- - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available.
+ - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available. The pager will be hidden when there are no records to show in the grid.
 
  - **Virtualization (local)** Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data. igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizontally (columns).
 It works by rendering only the data is currently visible in the grid. Elements outside of the visible view port are loaded on demand as they are scrolled into view by the end-user.
