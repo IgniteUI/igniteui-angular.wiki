@@ -4,7 +4,11 @@
     - [Objectives](#objectives)
 - [User Stories](#user-stories)
     - [Developer](#developer)
-- [Keyboard Navigation](#keyboard-navigation)
+- [Features](#features)
+    - [Column Hiding](#hiding)
+    - [Column Pinning](#pinning)
+    - [Column Resizing](#resizing)
+    - [Keyboard Navigation](#keyboard-navigation)
 - [API](#api)
 - [ARIA Support](#aria-support)
 - [Assumptions and Limitations](#assumptions-and-limitations)
@@ -35,8 +39,12 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * have a clear understanding of where a record starts and ends even for complex, multi-row layouts of the grid data
 * have both the grid header cells and body cells reflect the provided layout and show other related functionality e.g. filtering icon to show an excel-style filter
 * expect that filtering (excel-style only, no row filter) and sorting work on the individual columns and their cells agnostic of the layout, in the same fashion that they would affect a grid without multi-row layout
-* expect that I can **pin, resize, move** and **hide** column groups/blocks e.g. see the group below represnting Street, Floor, Apartment, City, State, Postal code
+* expect that I can **pin, resize, move** and **hide** column groups/blocks e.g. see the group below representing Street, Floor, Apartment, City, State, Postal code
 * expect that I can group by a certain column irrelevant from the column group/block it is in e.g. group by State
+* expect that I can navigate through the grid cells using Arrow Up/Down/Left/Right and Tab/Shift+Tab.
+* expect that I can hide column blocks
+* expect that I can resize columns inside a column block.
+* expect that I can pin column block
 
 ### User Interface
 
@@ -56,14 +64,15 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * be able to collapse only the header area of a multi-row layout by calling the API
 ![A collapsed header through the API for the multi-row layout](https://i.ibb.co/Cn15C6V/MRLayout-Collapsed-Header.png)
 
-### Integration scenarios
+### Feature integration scenarios
 
+* Keyboard Navigation - Navigation should works between groups/blocks and is not limited inside them.
 * Virtualization is fully supported (horizontally and vertically), but it is based on groups/blocks.
 * Excel-style Filtering - Excel-style filtering works on the individual columns and their cells agnostic of the layout.
 * Sorting - Sorting works on the individual columns and their cells agnostic of the layout.
 * Group By - Group by works on the individual column level according to the values in cells agnostic of the layout.
 * Column Pinning - Column pinning works with column groups/blocks rather than individual columns.
-* Column Resizing - Column resizing works with column groups/blocks rather than individual columns.
+* Column Resizing - Column resizing works with individual columns that result in resizing the whole group/block.
 * Column Moving - Column moving works with column groups/blocks rather than individual columns. When moving a column the user will see the individual column header instead of the group/block, because the grid doesn't know whether the operation is column moving or grouping.
 * Column Hiding - Column hiding works with column groups/blocks rather than individual columns.
 * Paging - Paging works on records, not visual rows.
@@ -76,7 +85,42 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 
 Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. Street, Floor, Apartment, City, State, Postal code in the images above.
 
-## Keyboard Navigation
+## <a id="features">Features</a>
+
+### <a id="hiding">Column Hiding</a>
+
+ - Hiding should work like the default column hiding but only on column layout level.
+ - Hiding should be possible through the grid toolbar when enabled, again only by hiding column layouts.
+ - If a column is hidden the whole column layout it is part of should hide accordingly.
+
+### <a id="pinning">Column Pinning</a>
+
+ - Pinning should work like the regular pinning but only a column layout level.
+ - Pinning should be possible through the grid toolbar when enabled, again only by hiding column layouts.
+ - If a single column is pinned the whole column layout it is part of should pin accordingly.
+ - If a maximum pinned area will be exceeded if column layout it pinned, that column layout should not be possible to be pinned.
+ - If column layout is not complete for a pinned column layout, there should be not visible cells bellow the pinned cells.
+
+### <a id="resizing">Column Resizing</a>
+ 
+#### Resizing column with span 1
+
+ - Since for grid column template sizing the first column with the least span is taken, if this column is used for it only that column will be resized.
+ - Any other columns ,no matter their span, that use the same column for their size will be resized as well.
+ - The whole column layout will resize also the same amount of pixels the column is resized.
+ - If a column reaches its min/max width when resizing, it should not be allowed to exceed these limits.
+ - By default the min width of a column remains '80px' if it has span 1.
+ - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
+
+#### Resizing column with span bigger than 1
+
+ - Resizing a column that has more than 1 span should resize it to where the resizing indicator ends.
+ - Since widths are determined by the smallest columns available for the grid column template, if the width of the resized column is determined by smaller columns, the widths of these smaller columns should resize equally. Ex:
+ - If the width of the resized column is determined by smaller columns and at the start/end the smaller column is half intersecting it, that column should also resize.
+ - When a columns has a span 2 for example, its default min width is 2 * '80px'. Similarly for span 3 it is 3 * '80px'.
+ - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
+
+### Keyboard Navigation
 
 * **TAB** and **Shift + TAB** move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
 * **Arrow left** and **Arrow right** move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
