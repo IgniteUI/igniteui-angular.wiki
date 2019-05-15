@@ -100,7 +100,7 @@ As an user, I want to:
 * One event before ‘operate’ and one after ‘operate’.
 * The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
 
-![](https://i.ibb.co/FKNtG74/Summaries-Defined.png)
+![](https://i.ibb.co/N3xbRr2/Summaries-Defined.png)
 
 * The summaries inherit the grid display density
 
