@@ -119,11 +119,40 @@ Column group/block is a collection of columns defining a layout that may or may 
 
 ### Keyboard Navigation
 
-* **TAB** and **Shift + TAB** move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
-* **Arrow left** and **Arrow right** move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
-* **Arrow up** and **Arrow down** move to the cell above/below in relation to a starting position (see the green dot below) inside the active cell before these two keys have been pressed and is unaffected by the rows.
-
 ![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
+
+#### Tab Navigation
+
+* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
+* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> should move through cells once for each row, meaning that it should skip cell if doesn't have the same rowStart as the currently selected cell.
+
+![](https://i.ibb.co/gd5jp7K/Tab-Navigation.gif)
+
+#### Horizontal Navigation
+
+* <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
+* If the current cell spans on more than one row, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> should navigate to the first cell on the left and right with the same rowStart.
+
+![](https://i.ibb.co/QF1HDWP/Horizontal-Navigation.gif)
+
+* <kbd>CTRL</kbd> + <kbd>LEFT</kbd> and <kbd>HOME</kbd> should navigate to the start of the row and select the cell with the same rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>RIGHT</kbd> and <kbd>END</kbd> should navigate to the end of the row and select the cell with the same rowStart as the currently selected cell.
+
+![](https://i.ibb.co/R2YwL8N/Ctrl-Horizontal-Navigation.gif)
+
+#### Vertical Navigation
+
+* <kbd>UP</kbd> and <kbd>DOWN</kbd> move to the cell above/below in relation to a starting position (see the green dot below) inside the active cell before these two keys have been pressed and is unaffected by the rows.
+* If the current cell spans on more than one column, <kbd>UP</kbd> and <kbd>DOWN</kbd> should move to the first cell bellow or above.
+
+![](https://i.ibb.co/DCC0tXY/Vertical-Navigation.gif)
+
+* <kbd>CTRL</kbd> + <kbd>UP</kbd> should navigate to the first row and select the cell with the same colStart and rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>DOWN</kbd> should navigate to the last row and select the cell with the same colStart and rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>HOME</kbd> should navigate to the first row and first cell.
+* <kbd>CTRL</kbd> + <kbd>END</kbd> should navigate to the last row and last cell.
+
+![](https://i.ibb.co/Wfz8Q2J/Ctrl-Vertical-Navigation.gif)
 
 ## API
 
