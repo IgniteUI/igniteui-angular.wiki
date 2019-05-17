@@ -4,13 +4,13 @@
     - [Objectives](#objectives)
 - [User Stories](#user-stories)
     - [Developer](#developer)
+- [Column setup](#column-setup)
+    - [Column widths](#column-widths)
 - [Features](#features)
     - [Column Hiding](#hiding)
     - [Column Pinning](#pinning)
     - [Column Resizing](#resizing)
     - [Keyboard Navigation](#keyboard-navigation)
-- [Column setup](#column-setup)
-    - [Column widths](#column-widths)
 - [ARIA Support](#aria-support)
 - [Assumptions and Limitations](#assumptions-and-limitations)
 - [Test Scenarios](#test-scenarios)
@@ -82,78 +82,6 @@ Multi-row layouts allow developers to create intricate cell arrangements within 
 * ~~Export to Excel~~ - Export to excel is not supported.
 
 Column group/block is a collection of columns defining a layout that may or may not span the full grid but have a start and end that match for all header row cells e.g. Street, Floor, Apartment, City, State, Postal code in the images above.
-
-## <a id="features">Features</a>
-
-### <a id="hiding">Column Hiding</a>
-
- - Hiding should work like the default column hiding but only on column layout level.
- - Hiding should be possible through the grid toolbar when enabled, again only by hiding column layouts.
- - If a column is hidden the whole column layout it is part of should hide accordingly.
-
-### <a id="pinning">Column Pinning</a>
-
- - Pinning should work like the regular pinning but only a column layout level.
- - Pinning should be possible through the grid toolbar when enabled, again only by hiding column layouts.
- - If a single column is pinned the whole column layout it is part of should pin accordingly.
- - If a maximum pinned area will be exceeded if column layout it pinned, that column layout should not be possible to be pinned.
- - If column layout is not complete for a pinned column layout, there should be not visible cells bellow the pinned cells.
-
-### <a id="resizing">Column Resizing</a>
- 
-#### Resizing column with span 1
-
- - Since for grid column template sizing the first column with the least span is taken, if this column is used for it only that column will be resized.
- - Any other columns ,no matter their span, that use the same column for their size will be resized as well.
- - The whole column layout will resize also the same amount of pixels the column is resized.
- - If a column reaches its min/max width when resizing, it should not be allowed to exceed these limits.
- - By default the min width of a column remains '80px' if it has span 1.
- - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
-
-#### Resizing column with span bigger than 1
-
- - Resizing a column that has more than 1 span should resize it to where the resizing indicator ends.
- - Since widths are determined by the smallest columns available for the grid column template, if the width of the resized column is determined by smaller columns, the widths of these smaller columns should resize equally. Ex:
- - If the width of the resized column is determined by smaller columns and at the start/end the smaller column is half intersecting it, that column should also resize.
- - When a columns has a span 2 for example, its default min width is 2 * '80px'. Similarly for span 3 it is 3 * '80px'.
- - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
-
-### <a id="keyboard-navigation">Keyboard Navigation</a>
-
-![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
-
-#### Tab Navigation
-
-* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
-* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> should move through cells once for each row, meaning that it should skip cell if doesn't have the same rowStart as the currently selected cell.
-
-![](https://i.ibb.co/gd5jp7K/Tab-Navigation.gif)
-
-#### Horizontal Navigation
-
-* <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
-* If the current cell spans on more than one row, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> should navigate to the first cell on the left and right with the same rowStart.
-
-![](https://i.ibb.co/QF1HDWP/Horizontal-Navigation.gif)
-
-* <kbd>CTRL</kbd> + <kbd>LEFT</kbd> and <kbd>HOME</kbd> should navigate to the start of the row and select the cell with the same rowStart as the currently selected cell.
-* <kbd>CTRL</kbd> + <kbd>RIGHT</kbd> and <kbd>END</kbd> should navigate to the end of the row and select the cell with the same rowStart as the currently selected cell.
-
-![](https://i.ibb.co/R2YwL8N/Ctrl-Horizontal-Navigation.gif)
-
-#### Vertical Navigation
-
-* <kbd>UP</kbd> and <kbd>DOWN</kbd> move to the cell above/below in relation to a starting position (see the green dot below) inside the active cell before these two keys have been pressed and is unaffected by the rows.
-* If the current cell spans on more than one column, <kbd>UP</kbd> and <kbd>DOWN</kbd> should move to the first cell bellow or above.
-
-![](https://i.ibb.co/DCC0tXY/Vertical-Navigation.gif)
-
-* <kbd>CTRL</kbd> + <kbd>UP</kbd> should navigate to the first row and select the cell with the same colStart and rowStart as the currently selected cell.
-* <kbd>CTRL</kbd> + <kbd>DOWN</kbd> should navigate to the last row and select the cell with the same colStart and rowStart as the currently selected cell.
-* <kbd>CTRL</kbd> + <kbd>HOME</kbd> should navigate to the first row and first cell.
-* <kbd>CTRL</kbd> + <kbd>END</kbd> should navigate to the last row and last cell.
-
-![](https://i.ibb.co/Wfz8Q2J/Ctrl-Vertical-Navigation.gif)
 
 ## <a id="column-setup">Column setup</a>
 
@@ -249,6 +177,78 @@ When columns have width set it pixels it takes the widths of those which col spa
 #### Width in percentages
 
 When the columns have widths in percentages the widths for each track should be taken in a similar manner compared to when the widths are set in pixels. The difference would be that this time the each for this track will be based on the width of the grid and when the grid is resized the tracks/columns should also resize.
+
+## <a id="features">Features</a>
+
+### <a id="hiding">Column Hiding</a>
+
+ - Hiding should work like the default column hiding but only on column layout level.
+ - Hiding should be possible through the grid toolbar when enabled, again only by hiding column layouts.
+ - If a column is hidden the whole column layout it is part of should hide accordingly.
+
+### <a id="pinning">Column Pinning</a>
+
+ - Pinning should work like the regular pinning but only a column layout level.
+ - Pinning should be possible through the grid toolbar when enabled, again only by hiding column layouts.
+ - If a single column is pinned the whole column layout it is part of should pin accordingly.
+ - If a maximum pinned area will be exceeded if column layout it pinned, that column layout should not be possible to be pinned.
+ - If column layout is not complete for a pinned column layout, there should be not visible cells bellow the pinned cells.
+
+### <a id="resizing">Column Resizing</a>
+ 
+#### Resizing column with span 1
+
+ - Since for grid column template sizing the first column with the least span is taken, if this column is used for it only that column will be resized.
+ - Any other columns ,no matter their span, that use the same column for their size will be resized as well.
+ - The whole column layout will resize also the same amount of pixels the column is resized.
+ - If a column reaches its min/max width when resizing, it should not be allowed to exceed these limits.
+ - By default the min width of a column remains '80px' if it has span 1.
+ - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
+
+#### Resizing column with span bigger than 1
+
+ - Resizing a column that has more than 1 span should resize it to where the resizing indicator ends.
+ - Since widths are determined by the smallest columns available for the grid column template, if the width of the resized column is determined by smaller columns, the widths of these smaller columns should resize equally. Ex:
+ - If the width of the resized column is determined by smaller columns and at the start/end the smaller column is half intersecting it, that column should also resize.
+ - When a columns has a span 2 for example, its default min width is 2 * '80px'. Similarly for span 3 it is 3 * '80px'.
+ - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
+
+### <a id="keyboard-navigation">Keyboard Navigation</a>
+
+![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
+
+#### Tab Navigation
+
+* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> move to the next/previous cell from left to right row after row unaffected by the column groups/blocks that are defined.
+* <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd> should move through cells once for each row, meaning that it should skip cell if doesn't have the same rowStart as the currently selected cell.
+
+![](https://i.ibb.co/gd5jp7K/Tab-Navigation.gif)
+
+#### Horizontal Navigation
+
+* <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
+* If the current cell spans on more than one row, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> should navigate to the first cell on the left and right with the same rowStart.
+
+![](https://i.ibb.co/QF1HDWP/Horizontal-Navigation.gif)
+
+* <kbd>CTRL</kbd> + <kbd>LEFT</kbd> and <kbd>HOME</kbd> should navigate to the start of the row and select the cell with the same rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>RIGHT</kbd> and <kbd>END</kbd> should navigate to the end of the row and select the cell with the same rowStart as the currently selected cell.
+
+![](https://i.ibb.co/R2YwL8N/Ctrl-Horizontal-Navigation.gif)
+
+#### Vertical Navigation
+
+* <kbd>UP</kbd> and <kbd>DOWN</kbd> move to the cell above/below in relation to a starting position (see the green dot below) inside the active cell before these two keys have been pressed and is unaffected by the rows.
+* If the current cell spans on more than one column, <kbd>UP</kbd> and <kbd>DOWN</kbd> should move to the first cell bellow or above.
+
+![](https://i.ibb.co/DCC0tXY/Vertical-Navigation.gif)
+
+* <kbd>CTRL</kbd> + <kbd>UP</kbd> should navigate to the first row and select the cell with the same colStart and rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>DOWN</kbd> should navigate to the last row and select the cell with the same colStart and rowStart as the currently selected cell.
+* <kbd>CTRL</kbd> + <kbd>HOME</kbd> should navigate to the first row and first cell.
+* <kbd>CTRL</kbd> + <kbd>END</kbd> should navigate to the last row and last cell.
+
+![](https://i.ibb.co/Wfz8Q2J/Ctrl-Vertical-Navigation.gif)
 
 ## ARIA support
 
