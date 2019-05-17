@@ -25,7 +25,7 @@
 * [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)
 * [Column Moving](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)
 * [Advanced Filter Dialog](https://github.com/IgniteUI/igniteui-angular/wiki/Advanced-Filter-Dialog)
-* [Multi-cell selection](https://github.com/IgniteUI/igniteui-angular/wiki/igxGrid-Multi-cell-selection-Specification)
+* [Multi-cell selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Multi-cell-selection-Specification)
 * [Excel Style Filtering](https://github.com/IgniteUI/igniteui-angular/wiki/Excel-Style-Filtering)
 * [Visual Cell Merging](https://github.com/IgniteUI/igniteui-angular/wiki/Visual-Cell-Merging)
 * [Collapsible multi-column headers](https://github.com/IgniteUI/igniteui-angular/wiki/Collapsible-multi-column-headers)
