@@ -9,7 +9,8 @@
     - [Column Pinning](#pinning)
     - [Column Resizing](#resizing)
     - [Keyboard Navigation](#keyboard-navigation)
-- [API](#api)
+- [Column setup](#column-setup)
+    - [Column widths](#column-widths)
 - [ARIA Support](#aria-support)
 - [Assumptions and Limitations](#assumptions-and-limitations)
 - [Test Scenarios](#test-scenarios)
@@ -117,7 +118,7 @@ Column group/block is a collection of columns defining a layout that may or may 
  - When a columns has a span 2 for example, its default min width is 2 * '80px'. Similarly for span 3 it is 3 * '80px'.
  - When resizing a column that is part of a pinned column layout, the max pinned width should not be able to be exceeded.
 
-### Keyboard Navigation
+### <a id="keyboard-navigation">Keyboard Navigation</a>
 
 ![](https://i.ibb.co/T22PcxV/Screen-Shot-2019-03-12-at-11-47-28-AM.png)
 
@@ -154,7 +155,7 @@ Column group/block is a collection of columns defining a layout that may or may 
 
 ![](https://i.ibb.co/Wfz8Q2J/Ctrl-Vertical-Navigation.gif)
 
-## API
+## <a id="column-setup">Column setup</a>
 
 In order to enable Multi Row Layout within IgxGridComponent all of the columns should be defined within specific blocks - `IgxColumnLayoutComponent`. There should be no columns outside of those blocks and no usage of `IgxColumnGroupComponent` when using Multi Row Layout. It is not possible to mix `IgxColumnLayoutComponent` and `IgxColumnGroupComponent` at a time.
 Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1/) structure. The virtual directive will use those blocks as a base to determine the virtual chunks. Good practice will be splitting the columns into more blocks(`IgxColumnLayoutComponent`)
@@ -178,6 +179,76 @@ Each block should define complete [grid layout](https://www.w3.org/TR/css-grid-1
 	<igx-column [rowStart]="3" [colStart]="3" [colEnd]="7" field="Fax"></igx-column>
 </igx-column-layout>
 ```
+
+### Column widths
+
+When rendering multi-row layout block the amount of tracks rendered is determined based on the biggest 'colEnd' and the biggest 'rowEnd' specified in the template. The height of each track in the block's structure is determined by the grid's `rowHeight`. The width of each track in this structure is determined by a few criteria based on which columns have width specified and if it is in pixels or percentages, but the main logic is as it follows:
+
+- For each track the width is taken from the column that corresponds to it and spans the least. (If a columns spans on two or more tracks it has respectively two or more tracks that it corresponds to.)
+
+- If a column span on two or more tracks and no smaller one is found for these tracks, the width for each track it corresponds to is taken from the width of the column divided by its `colSpan`. (track width = col width / col span).
+
+- If a column with the same span is found compared to the one found for a track it is skipped and only the first match is saved.
+
+#### Default width
+
+By default when columns inside a column layout does not have width set, their tracks size automatically so all of them could fit the view area of the igxGrid. Auto sized columns have minimum width of `"136px"` per track. This means that if all tracks for all layouts cannot be fit into the view area they will have width `"136px"` and horizontal scrollbar will be rendered. That does not limit the tracks to increase their size when the grid width is increased and there is enough space for them to size and it will increase the size of the corresponding columns.
+
+When deciding which columns to take in order to calculate the layout track sizes, since the width of columns is not set, only the 'colSpan' is taken into consideration. If a column that has width is found and the current taken column for the track does not have width, the one with the width is taken then despite the current one having smaller 'colSpan'.
+
+For actually sizing the tracks in this scenario, the grid takes the flattened array of sizes for the tracks and takes those that don't have width set. Then from the grid visible area width is subtracted the combined width of all tracks that have width set. The remaining width is spread equally across all tracks that do not have width equally. The width set to those tracks then is set as default width to those columns that don't have it set by the user.
+
+**Example:**
+
+![](https://i.ibb.co/dBV3N7K/width-not-Set.jpg)
+![](https://i.ibb.co/QKmx1xz/width-not-Set-hover.jpg)
+
+In this case the grid has a width set to "1300px", a single layout set for demonstration and no columns have width set. The tracks in this case are 6 and the visible area of the grid is "1278px". Here the width of the grid is enough so all would fit and that is why the width of each track is "213px".
+
+In the picture bellow the grid width is not big enough to handle 6 * 136px columns and that is why there is scrollbar and the tracks have the minimum width of "136px".
+
+![](https://i.ibb.co/hBgHzPr/width-not-Set-scrollbar.jpg)
+
+#### Width in pixels
+
+When columns have width set it pixels it takes the widths of those which col span the less. Same as described earlier on how widths are assigned. For those columns that have bigger span than some and are not taken into account their width is ignored.
+
+- If all columns have width set, the smallest available are taken.
+- If width of the grid is greater than the calculated grid widths there will be empty space.
+- When the columns have set width by the user the default minimum width of `"80px"` is not taken into account. This is not to be mistaken with the minimum width of `"136px"` since it is only applicable for auto sized columns.
+- If a suitable column is found for a track that spans for example 2 column but the next track is already assigned to a more suitable column, the current track receives the width of the column divided by 2.
+
+  **Example:**
+
+  ![](https://i.ibb.co/YRjyWbY/width-pixels-1.jpg)
+  ![](https://i.ibb.co/Zd9CyFv/width-pixels-2.jpg)
+
+  In the picture above the columns in green have been used in setting each track width. For those that span more tracks they are divided respectively based on how much they span and which tracks they can populate. The grayed out columns represent those columns that their width is ignored.
+
+- If the column with the smallest span available for a track does not have it's width set by a user and there is a column with bigger span but with width set, the column with the widths set will be taken into consideration instead. Since that bigger column would span on more than one tracks, the width for that track will equal to the "width of the column / column span".
+
+  **Example:**
+
+  ![](https://i.ibb.co/s5VGd94/width-pixels-3.jpg)
+  ![](https://i.ibb.co/6y1r7xm/width-pixels-4-b.jpg)
+
+  In this case the "Contact Name" column does not have width set and the track with index 3 takes width from the "Company 
+  Name" column. Since the "Company Name" column span on 3 tracks the width for a single track would be "300px" and this is 
+  how much will be assigned.
+
+- If the column with the smallest span available for a track does not have width and there are not other columns that have with, no matter their span, that specific track that is left 'undefined' will auto size to the remaining width of the grid.
+
+  **Example:**
+
+  ![](https://i.ibb.co/ZfjjLgw/width-pixels-5.jpg)
+  ![](https://i.ibb.co/C6HG8Tf/width-pixels-5-b.jpg)
+
+  In this case since there's nowhere we can get the width for the 3rd track, it is auto sized based on the remaining width 
+  of the view area.
+
+#### Width in percentages
+
+When the columns have widths in percentages the widths for each track should be taken in a similar manner compared to when the widths are set in pixels. The difference would be that this time the each for this track will be based on the width of the grid and when the grid is resized the tracks/columns should also resize.
 
 ## ARIA support
 
