@@ -126,14 +126,17 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 Zeplin file: 
 
 Comfortable
+
 <a href="https://ibb.co/fXHgG2n"><img src="https://i.ibb.co/fXHgG2n/Comfortable.png" alt="Comfortable" border="0"></a>  
 
 
 Cozy
+
 <a href="https://ibb.co/tYD8j98"><img src="https://i.ibb.co/tYD8j98/Cozy.png" alt="Cozy" border="0"></a>
 
 
 Compact
+
 <a href="https://ibb.co/M91wnmR"><img src="https://i.ibb.co/M91wnmR/Compact.png" alt="Compact" border="0"></a>
 
 
