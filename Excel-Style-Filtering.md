@@ -30,6 +30,10 @@
 | 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
 | 0.8       | Danail Marinov  | Apr 24, 2019      | No items found screen        |
 
+- [ ] Stefan Ivanov | Date:
+- [ ] Simeon Simeonoff | Date:
+- [ ] Konstantin Dinev | Date:
+
 
 ## <a name='overview'>2. Overview</a>
 The Excel Style Filtering allow users to execute filtering based on the experience of the Excel style filtering plus some general UX improvements. The Excel style filtering reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter reacts when filtering condition/s has been set externally for its corresponding column. The Excel style filtering exposes to the end user a subset of filtering operations that can be applied to the whole grid following the experience that Excel user got used to.
@@ -122,12 +126,18 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 
 Dialog:
 
-<a href="https://ibb.co/t2jbY4r"><img src="https://i.ibb.co/t2jbY4r/11.png" alt="11" border="0"></a>
+Comfortable
+<a href="https://ibb.co/Rj5wg1V"><img src="https://i.ibb.co/Rj5wg1V/Comfortable.png" alt="Comfortable" border="0"></a>
 
 
-Custom filter:
+Cozy
+<a href="https://ibb.co/4TRrxQ0"><img src="https://i.ibb.co/4TRrxQ0/Cozy.png" alt="Cozy" border="0"></a>
 
-<a href="https://ibb.co/vwvVmnj"><img src="https://i.ibb.co/vwvVmnj/DD.png" alt="DD" border="0"></a>
+
+Compact
+<a href="https://ibb.co/bbWK8Ft"><img src="https://i.ibb.co/bbWK8Ft/Compact.png" alt="Compact" border="0"></a>
+
+
 
 
 ### 4.3 No results found when searching in the ESF list:
