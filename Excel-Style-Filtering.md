@@ -137,7 +137,7 @@ Cozy
 
 Compact
 
-<a href="https://ibb.co/M91wnmR"><img src="https://i.ibb.co/M91wnmR/Compact.png" alt="Compact" border="0"></a>
+<a href="https://ibb.co/88DqgVc"><img src="https://i.ibb.co/88DqgVc/Compact.png" alt="Compact" border="0"></a>
 
 
 
