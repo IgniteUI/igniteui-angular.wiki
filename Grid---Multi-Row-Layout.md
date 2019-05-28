@@ -228,8 +228,9 @@ When the columns have widths in percentages the widths for each track should be 
 
 * <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> move to the adjacent cell on the left/right within the current row unaffected by the column groups/blocks that are defined.
 * If the current cell spans on more than one row, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> should navigate to the first cell on the left and right with the same rowStart.
+* The horizontal navigation does not wrap around to the next/previous row by default when reaching end/start and continuing to navigate right/left.
 
-![](https://i.ibb.co/QF1HDWP/Horizontal-Navigation.gif)
+![](https://i.ibb.co/Yfnnksy/Horizontal-Navigation.gif)
 
 * <kbd>CTRL</kbd> + <kbd>LEFT</kbd> and <kbd>HOME</kbd> should navigate to the start of the row and select the cell with the same rowStart as the currently selected cell.
 * <kbd>CTRL</kbd> + <kbd>RIGHT</kbd> and <kbd>END</kbd> should navigate to the end of the row and select the cell with the same rowStart as the currently selected cell.
@@ -240,8 +241,9 @@ When the columns have widths in percentages the widths for each track should be 
 
 * <kbd>UP</kbd> and <kbd>DOWN</kbd> move to the cell above/below in relation to a starting position (see the green dot below) inside the active cell before these two keys have been pressed and is unaffected by the rows.
 * If the current cell spans on more than one column, <kbd>UP</kbd> and <kbd>DOWN</kbd> should move to the first cell bellow or above.
+* The vertical navigation does not wrap around to the top/bottom of the grid if reaching the bottom/top and continuing to navigate down/up.
 
-![](https://i.ibb.co/DCC0tXY/Vertical-Navigation.gif)
+![](https://i.ibb.co/1nsHJp9/Vertical-Navigation.gif)
 
 * <kbd>CTRL</kbd> + <kbd>UP</kbd> should navigate to the first row and select the cell with the same colStart and rowStart as the currently selected cell.
 * <kbd>CTRL</kbd> + <kbd>DOWN</kbd> should navigate to the last row and select the cell with the same colStart and rowStart as the currently selected cell.
