@@ -57,7 +57,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 * be able to allow row drag to start even if the drag indicators are not visible.
 * be notified when row dragging starts and ends, so that I can add custom logic.
 * be able to change the drag icon for all rows (grid level).
-* be able to enable animations when the row is dropped on a non-droppable area, by setting the "onRowDragEnd" event's "hasAnimation" parameter to 'true'. When dropping a row on a droppable area, no animations would be triggered even if 'onDrop' is canceled.
+* be able to enable animations when the row is dropped on a non-droppable area, by setting the "onRowDragEnd" event's "animation" parameter to 'true'. When dropping a row on a droppable area, no animations would be triggered even if 'onDrop' is canceled.
 
 ### Integration scenarios
 
@@ -77,7 +77,7 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
 | `onRowDragStart` | Emitted when row dragging starts | true| { owner: IgxDragDirective, dragData: IgxRowComponent, cancel: boolean } |
-| `onRowDragEnd` | Emitted when row is dropped        | false| { owner: IgxDragDirective, dragData: IgxRowComponent, hasAnimation: boolean } |
+| `onRowDragEnd` | Emitted when row is dropped        | false| { owner: IgxDragDirective, dragData: IgxRowComponent, animation: boolean } |
 
 ## ARIA support
 ARIA support would not be available for this feature
