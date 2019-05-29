@@ -75,8 +75,8 @@ Row dragging lets users pass the data of a grid record on to another surface, wh
 ### Events
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
-| `onRowDragStart` | Emitted when row dragging starts | true| { source: IgxRowComponent, cancel: boolean } |
-| `onRowDragEnd` | Emitted when row is dropped        | false| { source: IgxRowComponent } |
+| `onRowDragStart` | Emitted when row dragging starts | true| { owner: IgxDragDirective, dragData: IgxRowComponent, cancel: boolean } |
+| `onRowDragEnd` | Emitted when row is dropped        | false| { owner: IgxDragDirective, dragData: IgxRowComponent, hasAnimation: boolean } |
 
 ## ARIA support
 ARIA support would not be available for this feature
