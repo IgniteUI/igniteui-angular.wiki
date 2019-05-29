@@ -19,6 +19,7 @@
 | 0.2       | Alexander Marinov   | Apr 16, 2019 | API and Stories updated          |
 | 0.3       | Plamena Miteva      | Apr 16, 2019 | Draft test scenarios             |
 | 0.4       | Alexander Marinov   | Apr 22, 2019 | Adding user scenarios            |
+| 0.5       | Alexander Marinov   | May 29, 2019 | Changing event parameters        |
 
 
 ## Overview
