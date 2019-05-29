@@ -669,11 +669,20 @@ Define new defaults for grid width/height:
      - 5 columns in a 1600px wide viewport, with two of the columns set at 500px width, should be displayed by each column being 200px wide, except for the two that are 500px wide.
      - 15 columns in a 1600px wide viewport, with two of the columns set at 500px width, should be displayed with a horizontal scrollbar and each column will be 136px wide, except for the two that are 500px wide - this will also be virtualized.
 
-#### height 
- - 100% - if parent is a top-level container and it's height = 0 then use the height of the viewport/window. 
- - if rowHeight * rowCount <  height then set height = null.
- - null - the grid should grow vertically according to it's content, making all the content visible and not displaying a scrollbar in its container.
- - cannot determine - if parent is not a top level contain and it's height = 0, then height needs to be explicitly set to `null` to allow the grid to grow, or to a fixed size.
+#### height
+1)	Height is set in px => Grid renders with the specified height.
+2)	Height in set in %  or no height is set (which defaults to height=100%).
+    
+    -	Can resolve height. =>  Grid renders with the resolved height in px. In case browser is resized – recalculate based on new sizes.
+    
+    -	Cannot resolve height (ex. container has no height, container is hidden etc.). => Calculate and set default body height on data change based on data:
+
+        -	No data (0 data records) =>  Grid renders with height of headers/footers + the height of the ‘No records’ template for the content. 
+
+        -	Some data (data records less than 10) => Grid renders with height of headers/footers + number of records * rowHeight for the content.
+
+        -	Large data (data records more than 10) => grid renders with height of headers/footers +  10 * rowHeight for the content. 
+3)	Height is set to null => All records are rendered. Grid renders with height of headers/footers + the height all records for the content.
 
 ### <a name='kb-navigation'>Keyboard navigation scenarios</a>
 
