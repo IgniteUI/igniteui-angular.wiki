@@ -123,7 +123,7 @@ Column moving can also be applied from the Move left/right buttons in the dropdo
 
 
 ### 4.2 Display density for Comfortable, Cozy and Compact.
-Zeplin file: 
+**Zeplin file:**
 zpl://project?pid=5ce53acf5f66941e1fafe414
 
 Comfortable
