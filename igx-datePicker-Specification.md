@@ -46,7 +46,6 @@
 
 - [x] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
-- [ ] Slav Karaslavov | Date:
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
