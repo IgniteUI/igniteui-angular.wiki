@@ -79,7 +79,7 @@ The date picker widgets supports the following use scenarios:
 - Allow customization of input label.
 
 **View shown as a drop down from a date picker input**
-![](https://i.ibb.co/tcn8qgp/15th.png)
+![](https://i.ibb.co/kX0K8L4/15th.png)
 
 **Views with header for placing in the page content**
 ![](https://image.ibb.co/geC2aV/Horizontal.png)
@@ -96,9 +96,9 @@ The date picker widgets supports the following use scenarios:
 - **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
 - **Story 9**: I want to be able to navigate the calendar with the keyboard
 
-![](https://i.ibb.co/tcn8qgp/15th.png)
-![](https://i.ibb.co/1MW7RqG/22nd.png)
-![](https://i.ibb.co/mBqJmdr/23rd.png)
+![](https://i.ibb.co/kX0K8L4/15th.png)
+![](https://i.ibb.co/QHcB1Q2/22nd.png)
+![](https://i.ibb.co/xmv7Wpr/23rd.png)
 
 - **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
 
@@ -106,11 +106,11 @@ The date picker widgets supports the following use scenarios:
 
 - **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
 
-![](https://i.ibb.co/tcn8qgp/15th.png)
+![](https://i.ibb.co/kX0K8L4/15th.png)
 
 - **Story 12**: I want to be able to select the current date upon clicking on the TODAY button, which will also close the drop-down.
 
-![](https://i.ibb.co/tcn8qgp/15th.png)
+![](https://i.ibb.co/kX0K8L4/15th.png)
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date picker in my application. 
