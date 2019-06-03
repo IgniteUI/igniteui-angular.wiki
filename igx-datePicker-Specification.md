@@ -104,7 +104,7 @@ The date picker widgets supports the following use scenarios:
 
 ![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
 
-- **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CANCEL button or outside of the drop-down (behavior is identical to hitting the ESC key).
+- **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
 
 ![](https://i.ibb.co/tcn8qgp/15th.png)
 
@@ -119,8 +119,8 @@ The date picker widgets supports the following use scenarios:
 - **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
 - **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
 - **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
-- **Story 7**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CANCEL button or add a third one
-- **Story 8**: I want to have a mechanism for cancel the closing of the date picker dropdown
+- **Story 7**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CLOSE button or add a third one
+- **Story 8**: I want to have a mechanism for canceling the closing of the date picker dropdown
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
