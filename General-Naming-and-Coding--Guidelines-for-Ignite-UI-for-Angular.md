@@ -8,7 +8,7 @@
 - [ ] Konstantin Dinev | Date:
 
 ## Coding Conventions
-1. Use `upper camel case` when naming `classes` and `interfaces` (`exceptionService` to `ExceptionService`)
+1. Use `upper camel case (PascalCase)` when naming `classes` and `interfaces` (`exceptionService` to `ExceptionService`)
 2. Use `camelCase` for `methods`, `properties` and `local variables`.
 3. Use `capitalized` enums. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 4. Use `underscore` for `private properties` (private _size: string). [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
