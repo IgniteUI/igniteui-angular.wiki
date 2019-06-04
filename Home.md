@@ -2,8 +2,7 @@
 
 ### You will find guidance and documentation here!
 
-* [Coding Guidelines](/IgniteUI/igniteui-angular/wiki/Coding-guidelines-for-Ignite-UI-for-Angular)
-* [General Naming Guidelines](/IgniteUI/igniteui-angular/wiki/General-Naming-Guidelines-for-Ignite-UI-for-Angular)
+* [General Naming and Coding Guidelines](IgniteUI/igniteui-angular/wiki/General-Naming-and-Coding--Guidelines-for-Ignite-UI-for-Angular)
 * [Template for writing a specification](/IgniteUI/igniteui-angular/wiki/Template-for-writing-a-specification)
 * [Ignite UI for Angular versioning](/IgniteUI/igniteui-angular/wiki/Ignite-UI-for-Angular-versioning)
 * [How to log an issue](/IgniteUI/igniteui-angular/wiki/How-to-log-an-Issue-on-Github)
