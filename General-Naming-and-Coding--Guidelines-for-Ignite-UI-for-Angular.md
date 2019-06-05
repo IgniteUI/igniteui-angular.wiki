@@ -80,21 +80,36 @@ export class IgxAutocompleteDirective
 ```
 
 ## Test implementation guidelines
-1. Use separate `describes`. When tests are using the same `testbed` it can be initialized in `beforeEach`. Example:
+1. Use separate `describes`. When tests are using the same `testBed` it can be initialized in `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
 ```typescript
-let fix;
-let grid: IgxGridComponent;
-beforeEach(() => {
-    fix = TestBed.createComponent(SummaryColumnComponent);
-    fix.detectChanges();
-    grid = fix.componentInstance.grid;
-});
+describe('IgxGrid - Multi Cell selection', () => {
+    configureTestSuite();
+    beforeEach(async(() => {
+        TestBed.configureTestingModule({
+            declarations: [
+                SelectionWithScrollsComponent,
+                SelectionWithTransactionsComponent
+            ],
+            imports: [NoopAnimationsModule, IgxGridModule]
+        }).compileComponents();
+    }));
+    describe('Base', () => {
+        ...
+        beforeEach(fakeAsync(/** height/width setter rAF */() => {
+        ...
+        }));
+
+        it('Should be able to select a range with mouse dragging', () => {
+...
 ```
 2. The functions helpers for the tests are in HelperUtils. They can be used form the tests instead of rewriting them. For example, `verifyCheckbox()`, `clearOverlay()` etc.
 
 3. Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
-pending('my pending comment').it('my it block', function() {  });
+it('my it block', () => {
+   pending('my pending comment');
+   ...
+});
 ```
 4. When writing tests for a new control/functionality the method `configureTestSuite()` should be called.
 5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beads from the files `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended. This is needed because tests from different files can be reused.
@@ -114,15 +129,23 @@ const SUMMARY_CELL = 'igx-grid-summary-cell';
 ```
 10. Consider `fakeAsync`
 - When using animations
-- Using of `detectChanges` and `tick`
+- Using of `fixture.detectChanges` and `tick()`
 - Do not use `fakeAsync` and `setTimeout`
 - Keep in mind requests cannot be made, we should mock the service.
-11. Consider `async` and `callback`:
-- When using promises - whenStable, rendering done etc.
+11. Consider `native` async when `fakeAsync` is not an option - [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/navigation-drawer/navigation-drawer.component.spec.ts#L507).
+12. Consider Jasmine `async` and `callback`:
+- When using promises - whenStable, rendering done, etc.
 - When using `await wait` with `fixture.detectChanges()`.
 12. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
-13. Consider using of `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
+13. Consider using Jasmine `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 14. For tests with animations specifics, consider using of `NoopAnimationsModule`
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+```
+15. Use `Spies` to check for different calls. Example:
+```typescript
+    it('should not trigger onRemove event when ..', () => {
+        ...
+        const firstChipComp = fix.componentInstance.chips.toArray()[0];
+        spyOn(firstChipComp.onRemove, 'emit');
 ```
