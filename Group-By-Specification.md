@@ -293,12 +293,11 @@ When clicking the button the groups are going to be collapse or expand depending
 
 3.5. Navigation
 
-Elements from the grouping UI participate in the document's tab sequence. Both column pins in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and pins in the toolbar follow the toolbar's one.
+Elements from the grouping UI participate in the document's tab sequence. Both column chips in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and chips in the toolbar follow the toolbar's one.
 
 Keyboard controls include the following:
 
-- For group rows (focus should be on the row or the expand/collapse cell)
-   - <kbd>SPACE</kbd> - toggles the group
+- For group rows (focus should be on the row)
    - <kbd>Alt</kbd> + &darr; / &rarr; - expands the group
    - <kbd>Alt</kbd> + &uarr; / &larr; - collapse the group
 
