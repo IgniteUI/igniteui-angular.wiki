@@ -136,13 +136,13 @@ const SUMMARY_CELL = 'igx-grid-summary-cell';
 12. Consider Jasmine `async` and `callback`:
 - When using promises - whenStable, rendering done, etc.
 - When using `await wait` with `fixture.detectChanges()`.
-12. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
-13. Consider using Jasmine `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
-14. For tests with animations specifics, consider using of `NoopAnimationsModule`
+13. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
+14. Consider using Jasmine `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
+15. For tests with animations specifics, consider using of `NoopAnimationsModule`
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
-15. Use `Spies` to check for different calls. Example:
+16. Use `Spies` to check for different calls. Example:
 ```typescript
     it('should not trigger onRemove event when ..', () => {
         ...
