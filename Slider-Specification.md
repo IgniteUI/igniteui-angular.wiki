@@ -25,6 +25,7 @@
  
 - [x] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
+- [ ] Zdravko Kolev | Date:
 - [ ] Konstantin Dinev | Date:
 
 ## <a name='overview'>1. Overview</a>
