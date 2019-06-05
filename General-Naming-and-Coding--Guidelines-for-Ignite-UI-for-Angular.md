@@ -13,8 +13,8 @@
 3. Use `capitalized` enums. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 4. Use `underscore` for `private properties` (private _size: string). [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 5. Use `underscore` for `private events` (private _onOpening(event: OverlayCancelableEventArgs))
-6. Use "I" as a prefix for `interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
-7. Infer the type of a returned element. Example with `HTMLElement` below:
+6. Use "I" as a prefix for `Interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
+7. Explicitly set the type of a returned element. Example with `HTMLElement` below:
 ```
 public get element(): HTMLElement {
     return this.elementRef.nativeElement;
@@ -27,7 +27,7 @@ public get element(): HTMLElement {
  */
 public toggleRowEditingOverlay(show) { .. }
 ```
-9. Provide detailed descriptions to properties, methods and events:
+9. Provide detailed descriptions to classes, properties, methods and events. This is mandatory for `public` and optional for `private` and `protected` members:
 ```
 /**
  * An @Input property that autogenerates the `IgxGridComponent` columns.
