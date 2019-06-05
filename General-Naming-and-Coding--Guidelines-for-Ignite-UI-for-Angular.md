@@ -43,6 +43,11 @@ public autoGenerate = false;
 10. Use whole words in names when possible.
 
 ## General Naming Guidelines
+1. Use upper camel case for class names `export class IgxAvatar`
+2. Add 'Igx' prefix to class names `export class IgxAvatar`
+3. Do use consistent names for all pipes, named after their feature
+4. Do name events with the prefix on. [Different in Angular guideline](https://angular.io/guide/styleguide#style-05-16).
+5. Use attribute directives when you have presentation logic without a template.
 1. Use dashes to separate words in the descriptive name (Separate File Names with Dots and Dashes)
 2. File names, do give the filename the conventional suffix (such as `.component.ts`, `.directive.ts`, `.module.ts`, `.pipe.ts`, or `.service.ts`) for a file of that type. Follow a pattern that describes the symbol's feature then its type.  `Example`: The recommended pattern is `feature.type.ts` (badge.component.ts)
 3. Do name test specification files the same as the component they test (with a suffix of `.spec`; `Example`: `badge.component.spec.ts`)
@@ -66,10 +71,6 @@ selector: '[igxAutocomplete]'
 })
 export class IgxAutocompleteDirective
 ```
-8. Use attribute directives when you have presentation logic without a template.
-   1. Use upper camel case for class names `export class IgxAvatar`
-   2. Add 'Igx' prefix to class names `export class IgxAvatar`
-   3. Do use consistent names for all pipes, named after their feature
-   4. Do name events with the prefix on. [Different in Angular guideline](https://angular.io/guide/styleguide#style-05-16).
+
 
 ## [In progress] Test implementation guidelines
