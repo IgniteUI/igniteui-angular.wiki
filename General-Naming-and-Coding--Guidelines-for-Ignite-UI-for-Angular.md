@@ -48,12 +48,12 @@ public autoGenerate = false;
 3. Do use consistent names for all pipes, named after their feature
 4. Do name events with the prefix on. [Different in Angular guideline](https://angular.io/guide/styleguide#style-05-16).
 5. Use attribute directives when you have presentation logic without a template.
-1. Use dashes to separate words in the descriptive name (Separate File Names with Dots and Dashes)
-2. File names, do give the filename the conventional suffix (such as `.component.ts`, `.directive.ts`, `.module.ts`, `.pipe.ts`, or `.service.ts`) for a file of that type. Follow a pattern that describes the symbol's feature then its type.  `Example`: The recommended pattern is `feature.type.ts` (badge.component.ts)
-3. Do name test specification files the same as the component they test (with a suffix of `.spec`; `Example`: `badge.component.spec.ts`)
-4. Extract templates and styles into a separate file, when more than 3 lines. Name the template file `[component-name].component.html`, where `[component-name]` is the component name the style file with `[component-name].component.css`.	
-5. Do define small functions and consider limiting to no more than 75 lines.
-6. Component selectors - Use `igx` as a selector prefix and `dashed-case` or `kebab-case` for naming the element selectors of components.
+6. Use dashes to separate words in the descriptive name (Separate File Names with Dots and Dashes)
+7. File names, do give the filename the conventional suffix (such as `.component.ts`, `.directive.ts`, `.module.ts`, `.pipe.ts`, or `.service.ts`) for a file of that type. Follow a pattern that describes the symbol's feature then its type.  `Example`: The recommended pattern is `feature.type.ts` (badge.component.ts)
+8. Do name test specification files the same as the component they test (with a suffix of `.spec`; `Example`: `badge.component.spec.ts`)
+9. Extract templates and styles into a separate file, when more than 3 lines. Name the template file `[component-name].component.html`, where `[component-name]` is the component name the style file with `[component-name].component.css`.	
+10. Do define small functions and consider limiting to no more than 75 lines.
+11. Component selectors - Use `igx` as a selector prefix and `dashed-case` or `kebab-case` for naming the element selectors of components.
 
 ```
 @Component({
@@ -63,7 +63,7 @@ templateUrl: 'badge.component.html'
 export class IgxBadgeComponent {}
 ```
 
-7. Directive selector - Use `igx` as a selector prefix and lower camel case for naming the selectors of directives.
+12. Directive selector - Use `igx` as a selector prefix and lower camel case for naming the selectors of directives.
 
 ```
 @Directive({
