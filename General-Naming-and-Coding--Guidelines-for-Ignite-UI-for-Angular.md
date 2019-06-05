@@ -1,3 +1,8 @@
+- [Revision history](#revision-history)
+- [Coding conventions](#coding-conventions)
+- [General naming guidelines](#general-naming-guidelines)
+- [Test implementation guidelines](#test-implementation-guidelines)
+
 ## <a name='revision-history'>Revision History</a>
 
 | Version   | User            | Date              | Notes                   |
@@ -7,7 +12,7 @@
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Konstantin Dinev | Date:
 
-## Coding Conventions
+## <a name='coding-conventions'>Coding Conventions<a>
 1. Use `upper camel case (PascalCase)` when naming `classes` and `interfaces` (`exceptionService` to `ExceptionService`)
 2. Use `camelCase` for `methods`, `properties` and `local variables`.
 3. Use `capitalized` enums. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
@@ -15,20 +20,20 @@
 5. Use `underscore` for `private events` (private _onOpening(event: OverlayCancelableEventArgs))
 6. Use "I" as a prefix for `Interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 7. Explicitly set the type of a returned element. Example with `HTMLElement` below:
-```
+```typescript
 public get element(): HTMLElement {
     return this.elementRef.nativeElement;
 }
 ```
 8. Use `@hidden` tag to hide classes, methods, properties, and events from the API documentation:
-```
+```typescript
 /**
  * @hidden
  */
 public toggleRowEditingOverlay(show) { .. }
 ```
 9. Provide detailed descriptions to classes, properties, methods and events. This is mandatory for `public` and optional for `private` and `protected` members:
-```
+```typescript
 /**
  * An @Input property that autogenerates the `IgxGridComponent` columns.
  * The default value is false.
@@ -43,7 +48,7 @@ public autoGenerate = false;
 10. Use whole words in names when possible.
 11. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
 
-## General Naming Guidelines
+## <a name='general-naming-guidelines'>General Naming Guidelines<a>
 1. Use upper camel case for class names `export class IgxAvatar`
 2. Add 'Igx' prefix to class names `export class IgxAvatar`
 3. Do use consistent names for all pipes, named after their feature
@@ -57,7 +62,7 @@ public autoGenerate = false;
 11. Component selectors - Use `igx` as a selector prefix and `dashed-case` or `kebab-case` for naming the element selectors of components.
 12. Component styling follows the [BEM methodology](http://getbem.com/)
 
-```
+```typescript
 @Component({
 selector: 'igx-badge',
 templateUrl: 'badge.component.html'
@@ -67,7 +72,7 @@ export class IgxBadgeComponent {}
 
 13. Directive selector - Use `igx` as a selector prefix and lower camel case for naming the selectors of directives.
 
-```
+```typescript
 @Directive({
 selector: '[igxAutocomplete]'
 })
@@ -76,7 +81,7 @@ export class IgxAutocompleteDirective
 
 ## Test implementation guidelines
 1. Use separate `describes`. When tests are using the same `testbed` it can be initialized in `beforeEach`. Example:
-```
+```typescript
 let fix;
 let grid: IgxGridComponent;
 beforeEach(() => {
@@ -95,14 +100,14 @@ pending('my pending comment').it('my it block', function() {  });
 5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beads from the files `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended. This is needed because tests from different files can be reused.
 6. Implement different tests for each scenario, based on the `Test plan`.
 7. Common logic should be exposed in separete functions, Example:
-```
+```typescript
 // tests column and column group header rendering
 function testColumnGroupHeaderRendering(column: DebugElement, width: number, height: number,
 title: string, descendentColumnCssClass?: string, descendentColumnCount?: number) {}
 ```
 8. When keyboard or mause event are neede, the functions from the UIInteractions should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc.
 9. When using a `class` as a selector to find an element, the class name should be as `constant`, and when the value need to be changed, it can be changed from once place only.
-```
+```typescript
 const ITEM_CLASS = 'igx-grid-summary__item';
 const SUMMARY_ROW = 'igx-grid-summary-row';
 const SUMMARY_CELL = 'igx-grid-summary-cell';
@@ -118,6 +123,6 @@ const SUMMARY_CELL = 'igx-grid-summary-cell';
 12. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
 13. Consider using of `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 14. For tests with animations specifics, consider using of `NoopAnimationsModule`
-```
+```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
