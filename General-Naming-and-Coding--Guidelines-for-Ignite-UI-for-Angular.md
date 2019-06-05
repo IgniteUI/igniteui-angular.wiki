@@ -41,6 +41,7 @@ public toggleRowEditingOverlay(show) { .. }
 public autoGenerate = false;
 ```
 10. Use whole words in names when possible.
+?11. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
 
 ## General Naming Guidelines
 1. Use upper camel case for class names `export class IgxAvatar`
