@@ -41,7 +41,7 @@ public toggleRowEditingOverlay(show) { .. }
 public autoGenerate = false;
 ```
 10. Use whole words in names when possible.
-?11. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
+11. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
 
 ## General Naming Guidelines
 1. Use upper camel case for class names `export class IgxAvatar`
@@ -55,6 +55,7 @@ public autoGenerate = false;
 9. Extract templates and styles into a separate file, when more than 3 lines. Name the template file `[component-name].component.html`, where `[component-name]` is the component name the style file with `[component-name].component.css`.	
 10. Do define small functions and consider limiting to no more than 75 lines.
 11. Component selectors - Use `igx` as a selector prefix and `dashed-case` or `kebab-case` for naming the element selectors of components.
+12. Component styling follows the [BEM methodology](http://getbem.com/)
 
 ```
 @Component({
@@ -64,7 +65,7 @@ templateUrl: 'badge.component.html'
 export class IgxBadgeComponent {}
 ```
 
-12. Directive selector - Use `igx` as a selector prefix and lower camel case for naming the selectors of directives.
+13. Directive selector - Use `igx` as a selector prefix and lower camel case for naming the selectors of directives.
 
 ```
 @Directive({
@@ -73,5 +74,50 @@ selector: '[igxAutocomplete]'
 export class IgxAutocompleteDirective
 ```
 
+## Test implementation guidelines
+1. Use separate `describes`. When tests are using the same `testbed` it can be initialized in `beforeEach`. Example:
+```
+let fix;
+let grid: IgxGridComponent;
+beforeEach(() => {
+    fix = TestBed.createComponent(SummaryColumnComponent);
+    fix.detectChanges();
+    grid = fix.componentInstance.grid;
+});
+```
+2. The functions helpers for the tests are in HelperUtils. They can be used form the tests instead of rewriting them. For example, `verifyCheckbox()`, `clearOverlay()` etc.
 
-## [In progress] Test implementation guidelines
+3. Tests should be excluded with pending() function; Do not use `x`. Example:
+```
+pending('my pending comment').it('my it block', function() {  });
+```
+4. When writing tests for a new control/functionality the method `configureTestSuite()` should be called.
+5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beads from the files `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended. This is needed because tests from different files can be reused.
+6. Implement different tests for each scenario, based on the `Test plan`.
+7. Common logic should be exposed in separete functions, Example:
+```
+// tests column and column group header rendering
+function testColumnGroupHeaderRendering(column: DebugElement, width: number, height: number,
+title: string, descendentColumnCssClass?: string, descendentColumnCount?: number) {}
+```
+8. When keyboard or mause event are neede, the functions from the UIInteractions should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc.
+9. When using a `class` as a selector to find an element, the class name should be as `constant`, and when the value need to be changed, it can be changed from once place only.
+```
+const ITEM_CLASS = 'igx-grid-summary__item';
+const SUMMARY_ROW = 'igx-grid-summary-row';
+const SUMMARY_CELL = 'igx-grid-summary-cell';
+```
+10. Consider `fakeAsync`
+- When using animations
+- Using of `detectChanges` and `tick`
+- Do not use `fakeAsync` and `setTimeout`
+- Keep in mind requests cannot be made, we should mock the service.
+11. Consider `async` and `callback`:
+- When using promises - whenStable, rendering done etc.
+- When using `await wait` with `fixture.detectChanges()`.
+12. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
+13. Consider using of `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
+14. For tests with animations specifics, consider using of `NoopAnimationsModule`
+```
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+```
