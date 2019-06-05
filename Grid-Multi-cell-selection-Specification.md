@@ -16,10 +16,11 @@
 |--------:|------------------|------------------|-------------------------------------------|
 | 0.1     | Zdravko Kolev    | January 11, 2019 | Initial draft                             |
 | 0.2     | Zdravko Kolev    | January 14, 2019 | Adding all remaining sections of the spec |
-| 0.3     | Zdravko Kolev    | January 18, 2019 | Finalyzing spec |
+| 0.3     | Zdravko Kolev    | January 18, 2019 | Finalizing spec |
 | 0.4     | Nadia Robakova   | January 22, 2019 | Adding automation test plan  |
-| 0.5     | Nadia Robakova   | February 12, 2019 | Update test plan add scenarios for treeGrid |
+| 0.5     | Nadia Robakova   | February 12, 2019 | Update test plan add scenarios for `IgxTreeGrid`|
 | 1.0     | Zdravko Kolev    | March 30, 2019   | Final updates |
+| 1.1     | Radoslav Karaivanov | June 5, 2019 | Update spec for non-primary pointer interactions |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -32,25 +33,29 @@ The feature includes the following:
 
 **Variety of multi-cell selection capabilities:**
 
-1. `By mouse drag` - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** The selection should be `rectangular`.
+1. By mouse drag - Click the left mouse button and drag over another cell, on releasing of the mouse a range will be created between the two cells. **Note:** The selection should be rectangular.
 
-2. `By Ctrl key press and Mouse drag` - Performing mouse drag action while `Ctrl key` is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted (multiple cell selections).
+2. By <kbd>Ctrl</kbd> key press and Mouse drag - Performing mouse drag action while <kbd>Ctrl</kbd> is pressed, will create a new range selection. **Note:** Any other existing cell selection will be persisted (multiple cell selections).
 
-3. `Instand multi-cell selection` by using `Shift key`. Select single cell and select another single cell by holding the `Shift key`. Cell range between the two cells will be selected. **Note:** If another `second` cell is selected while holding `Shift key` the cell selection range will be updated based on the `first` selected cell position (starting point).
+3. Multi-cell selection by using <kbd>Shift</kbd>. Select single cell and select another single cell by holding the <kbd>Shift</kbd>. Cell range between the two cells will be selected. **Note:** If another second cell is selected while holding <kbd>Shift</kbd> the cell selection range will be updated based on the first selected cell position (starting point).
 
-4. `Keyboard multi-cell selection` by using the `Arrow keys` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
+4. Keyboard multi-cell selection by using the arrow keys while holding <kbd>Shift</kbd> **Note:** Multi-cell selection range will be created based on the focused cell.
 
-5. `Keyboard multi-cell selection` by using the `Ctrl+Arrow keys` and `Ctrl+Home/End` while holding `Shift key` **Note:** Multi-cell selection range will be created based on the focused cell.
+5. Keyboard multi-cell selection by using the <kdb>Ctrl</kbd> + arrow keys and <kbd>Ctrl</kbd>+ <kbd>Home/End</kbd> while holding <kbd>Shift</kbd> **Note:** Multi-cell selection range will be created based on the focused cell.
 
-6. Continuous multiple cell selection is available, by clicking with the mouse and dragging. Continuous scroll is possible only within Grid's body.
+6. Default behavior for keyboard multi-cell selection is disabled when a custom keyboard navigation for a grid is implemented.
 
-7. Clicking with the left mouse key while holding Ctrl key will add single cell ranges into the selected cells collection.
+7. Continuous multiple cell selection is available, by clicking with the mouse and dragging. Continuous scroll is possible only within grid's body.
+
+8. Clicking with the left mouse key while holding <kbd>Ctrl</kbd> key will add single cell ranges into the selected cells collection.
+
+9. Non primary pointer interaction. "Clicking" by using the non primary button of a pointer device (mouse, touch pad, etc.) will not cause existing selection(s) to reset. If there is a grid cell currently in edit mode, it will be submitted and it will exit edit mode.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 Developer:
 
-- Multiple cell selection shoud be available by default.
+- Multiple cell selection should be available by default.
 - Should be able to `add` multi/single selection with the API.
 - Should be able to `get` multi/single selection with the API.
 - Should be able to `clear` multi/single selection with the API.
@@ -58,7 +63,7 @@ Developer:
 
 [TODO - Design Team] End user:
 
-- Should be able to **select** multipe cells with mouse dragging.
+- Should be able to **select** multiple cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
 - Should be able to select/deselect range of cells by long-pressing `Shift key` and using the Arrow, Ctrl+Arrow, Ctrl+Home/End keys. The selection should be `rectangular`.
 - Should be able to select single cell and range of cells by long-pressing `Ctrl key` and clicking with the left mouse key on the cells.
@@ -228,7 +233,7 @@ The selection is index based (DOM elements selection).
 
 **Events**
 
-Drag selection event is not cancelable 
+Drag selection event is not cancel-able 
 
 
 ## 4. ARIA Support
@@ -293,12 +298,12 @@ Drag selection event is not cancelable
 #### Integration
 
 *  Sorting:
-	*  Select a range and sort a column. Same dom elements should be selected and the selection will not change. The event should not be fired.
+	*  Select a range and sort a column. Same DOM elements should be selected and the selection will not change. The event should not be fired.
 	*  Test when the range selection contains not visible cells and change sort. Same columns and rows should be selected and selection event should not be fired.
 *  Filtering:
 	*  Select a range and filter with rows which contains the selected cells. The selection should be at same rows and column and event should not be fired.
-	*  Select a range and filter with less rows than selected. When call getSelected should return only filtered cells and event should not be fired. When clear filter previous selected values should be selected.
-	*  Select a range and filter with no values found. Event should not be fired and getSelected should return empty array. When clear filter previous selected values should be selected.
+	*  Select a range and filter with less rows than selected. When called, `getSelected` should return only the filtered cells and event should not be fired. When clear filter previous selected values should be selected.
+	*  Select a range and filter with no values found. Event should not be fired and `getSelected` should return an empty array. When clear filter previous selected values should be selected.
 *  Paging
 	*  Select a range and change page. The range should be cleared.
 	*  Select a range and change items per page. The range should be cleared.
@@ -307,7 +312,7 @@ Drag selection event is not cancelable
 *  Hiding:
 	*  Select a range and hide a column which is included in the range. The next columns cells should be selected. Event should not be fired.
 	*  Hide a column. Select a range which contains this column. Show column. Range should include this column and will not include the last column.
-	*  Select a range which includes the last grid column. Hide the last grid column. The selection will be changed and getSelected should returns correct values. Event should not be fired. Show column. Previous selection should be shown
+	*  Select a range which includes the last grid column. Hide the last grid column. The selection will be changed and `getSelected` should returns correct values. Event should not be fired. Show column. Previous selection should be shown
 *  Pinning:
 	*  By mouse drag it should be able to select a range from not pinned to pinned columns. Test when the scroll is moved(all the cells between the start column and pinned column should be selected)
 	*  By mouse drag it should be possible to select from pinned to not pinned columns. Test than the scroll is moved all the cells between pinned and current column should be selected
@@ -318,21 +323,21 @@ Drag selection event is not cancelable
 	*  When select a range and then group by a column same rows and cells should be selected.
 	*  When range is selected and remove grouped column. Same cells should be selected
 	*  When select a range and collapse a croup row. The next rows should be selected.
-	*  When select a range and collapse all rows the getSelected method should return empty array. When expand all the previous selection should be shown
+	*  When select a range and collapse all rows the `getSelected` method should return empty array. When expand all the previous selection should be shown
 *  Moving
 	*  When range is selected and move a column which has cells in the section. The next column cells should be selected. The event should not be fired
 	*  When range is selected and move a column inside a selection. It cells should be selected
 *  Summaries
 	* It should be possible to select a range with mouse drag when summaries are enabled
-	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and getselected should return correct values.
-	* When grouping and summaries are enabled and change summaries position the selection should not be changed and getselected should return correct values.
+	* When grouping and summaries are enabled and enable/disable summaries the selection should not be changed and `getselected` should return correct values.
+	* When grouping and summaries are enabled and change summaries position the selection should not be changed and `getselected` should return correct values.
 *  Crud
-	*  When a range is selected and delete a row, the next row should be selected. Verify getSelectedData returns correct values.
-	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and getSelectedData should return correct values. Test when add again the row.
+	*  When a range is selected and delete a row, the next row should be selected. Verify `getSelectedData` returns correct values.
+	*  When a range is selected and it is for all the rows and delete a row the selection should be updated and `getSelectedData` should return correct values. Test when add again the row.
 	*  When a range is selected and add new row, the selection should not be changed
 	*  When a range is selected and update a row, the selection should not be changed
 	*  When a range is selected and update a cell, the selection should not be changed
-	*  When transactions are enabled and add/delete/update a row, the selection should not be changed and getSelectedData should return updated/deleted/added data
+	*  When transactions are enabled and add/delete/update a row, the selection should not be changed and `getSelectedData` should return updated/deleted/added data
 *  Search
 	*  When a range is selected, the search should highlight the found results in the selected cells.
 * Row Selectors
@@ -341,15 +346,15 @@ Drag selection event is not cancelable
 	
 #### TreeGrid
 
-*  Select a range from root and 2 levels deep. Verify correct cells are selected and getSelectedDataReturns correct values. Test with flatData and parent and child key data.
-*  Select a range and collapse a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
-*  Select a range and expand a row. Verify correct cells are selected and getSelectedData returns correct values. Test with flatData and parent and child key data.
+*  Select a range from root and 2 levels deep. Verify correct cells are selected and `getSelectedData` returns correct values. Test with flat data and parent and child key data.
+*  Select a range and collapse a row. Verify correct cells are selected and `getSelectedData` returns correct values. Test with flat data and parent and child key data.
+*  Select a range and expand a row. Verify correct cells are selected and `getSelectedData` returns correct values. Test with flat data and parent and child key data.
 *  Verify range can be selected with mouse drag. 
 *  Verify range can be selected with holding Shift key and mouse click.
 *  Verify range can be selected with keyboard when hold Shift key and press arrow keys.
 *  Verify selecting a range summaries are enabled.
 *  Verify selecting a range with keyboard when summaries are enabled.
-*  Test select when there is filter applied and results are only in children. Verify getSelectedData returns correct values
+*  Test select when there is filter applied and results are only in children. Verify `getSelectedData` returns correct values
 *  Verify selection when add/delete/update row and transactions are disabled
 *  Verify selection when add/delete/update row and transactions are enabled
 
