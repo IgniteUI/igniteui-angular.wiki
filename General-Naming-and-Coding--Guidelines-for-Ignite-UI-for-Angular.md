@@ -13,8 +13,34 @@
 3. Use `capitalized` enums. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 4. Use `underscore` for `private properties` (private _size: string). [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 5. Use `underscore` for `private events` (private _onOpening(event: OverlayCancelableEventArgs))
-5. Use "I" as a prefix for `interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
-6. Use whole words in names when possible.
+6. Use "I" as a prefix for `interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
+7. Infer the type of a returned element. Example with `HTMLElement` below:
+```
+public get element(): HTMLElement {
+    return this.elementRef.nativeElement;
+}
+```
+8. Use `@hidden` tag to hide classes, methods, properties, and events from the API documentation:
+```
+/**
+ * @hidden
+ */
+public toggleRowEditingOverlay(show) { .. }
+```
+9. Provide detailed descriptions to properties, methods and events:
+```
+/**
+ * An @Input property that autogenerates the `IgxGridComponent` columns.
+ * The default value is false.
+ * ```html
+ * <igx-grid [data]="Data" [autoGenerate]="true"></igx-grid>
+ * ```
+ * @memberof IgxGridBaseComponent
+ */
+@Input()
+public autoGenerate = false;
+```
+10. Use whole words in names when possible.
 
 ## General Naming Guidelines
 1. Use dashes to separate words in the descriptive name (Separate File Names with Dots and Dashes)
@@ -45,3 +71,5 @@ export class IgxAutocompleteDirective
    2. Add 'Igx' prefix to class names `export class IgxAvatar`
    3. Do use consistent names for all pipes, named after their feature
    4. Do name events with the prefix on. [Different in Angular guideline](https://angular.io/guide/styleguide#style-05-16).
+
+## Test implementation guidelines
