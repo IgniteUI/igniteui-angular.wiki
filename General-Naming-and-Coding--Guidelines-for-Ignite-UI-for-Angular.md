@@ -72,4 +72,4 @@ export class IgxAutocompleteDirective
    3. Do use consistent names for all pipes, named after their feature
    4. Do name events with the prefix on. [Different in Angular guideline](https://angular.io/guide/styleguide#style-05-16).
 
-## Test implementation guidelines
+## [In progress] Test implementation guidelines
