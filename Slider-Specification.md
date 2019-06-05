@@ -23,7 +23,7 @@
 
 
  
-- [ ] Stefan Ivanov | Date:
+- [x] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
 - [ ] Konstantin Dinev | Date:
 
@@ -43,14 +43,13 @@ Slider component allows users to make selections from a range of values. They of
 * As an end user I want to be able to use label on the slider along the track, that will display the selected value through its position.
 * As an end user I want to be able to focus slider and to change its values through keyboard.
 * As an end user, if I am using discrete slider, I want to have snapping to closest predetermined values for my selection when moving the sliders thumb.
-* As an end user, if I am using discrete slider, I want predetermined values to be clearly visible.
+* As an end user, if I am using discrete slider, I want predetermined values to be clearly visible shown as tick marks.
 * As an end user I want to be able to make my selection of the slider's values through dragging the thumb.
 * As an end user I want to be able to make my selection of the slider's values through clicking on the track.
 * As an end user I want to be able to click on the thumb, then move it through the keyboard arrows.
 * As an end user I want to be able to view the selected range (track) when using two-thumb slider.
-* As an end user I want to be able to view the tick marks when using discrete slider.
-* As an end user, I want to be able to change the positioning of the **pins/thumbs** through two way data bound fields.
-* As an end user, I want to have boundaries that prevent me to drag the **pins/thumbs** to the max or min values of the slider
+* As an end user, I want to be able to change the positioning of the **thumbs** through separate data bound fields.
+* As an end user, I want to have boundaries that prevent me to drag the **thumbs** to the max or min values of the slider
 
 
 
@@ -70,17 +69,17 @@ Continuous and discrete sliders are controlled by clicking on the slider bar, wh
 
 **3.3 Click and arrows**
 
-Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows or dragging.
+Continuous and discrete sliders are controlled by clicking on the slider thumb, which puts it on focus, then thumb's position is controlled by the keyboard arrows.
 
 
 **3.4 Tab and arrows**
 
-Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows or dragging.
+Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
 
 **3.5 Using arrows**
 
 Using keyboard arrows for controlling slider thumb position on:
-- continuous slider results in continuously increment/decrement 
+- continuous slider results in continuously increment/decrement.
 - discrete slider results in increment/decrement and the thumb changes its position on predefined steps.
 
 
@@ -131,7 +130,7 @@ Zeplin: https://zpl.io/25JJ1rr
 * As a developer I want to be able to choose between discrete and continuous slider.
 * As a developer I want to be able to specify intervals in discrete slider.
 * As a developer I want to be able to enable or disable slider.
-* As a developer I want to be able to edit all sliders components and their properties.
+* As a developer I want to be able to edit all slider components such as thumb, track etc. and their properties such as color, shape etc.
 * As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
 * As a developer I want to be able to provide an array of primitive values that the slider could spread and visualize as labels of the thumbs.
 
@@ -139,7 +138,7 @@ Zeplin: https://zpl.io/25JJ1rr
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
 </igx-slider>
 ```
-* As a developer I want to be able to customize the **label(s)** representation.
+* As a developer I want to be able to customize the **label(s)'** content.
 ```html
 <igx-slider
   [labels]="['spring', 'autumn', 'winter', 'summer']">
@@ -149,7 +148,7 @@ Zeplin: https://zpl.io/25JJ1rr
 </igx-slider>
 ```
 
-* As a developer I want to be able to change the type of the slider as a **single** or **range**.
+* As a developer I want to be able to change the type of the slider affecting value selection as **single** or **range**.
 
 ```html
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']" [type]="sliderType">
@@ -182,7 +181,7 @@ Zeplin: https://zpl.io/25JJ1rr
 ```
 * As a developer, I want to have the ability to set the visibility duration of the thumb label that shows the slider value.
 
-* As a developer, I want to be able to manipulate the positioning of the slider pins(thumbs) through the API.
+* As a developer, I want to be able to manipulate the positioning of the slider thumb through the API.
 
 * As a developer, I want to be able to pass a custom templates that could modify the thumb label representation
 ```html
@@ -194,9 +193,9 @@ Zeplin: https://zpl.io/25JJ1rr
 ```
 ## <a name='acceptance-criteria'>7. Acceptance criteria</a>
 1. The developer can create a slider by only giving the **min/max** ranges.
-2. The developer can create sliders consisting of one or two **thumb(s)/pin(s)**.
+2. The developer can create sliders consisting of one or two **thumb(s)**.
 3. The developer can set boundaries limiting the slider range.
-4. The developer can choose between smooth or intermittent slide.
+4. The developer can choose between continuous or discrete slide.
 5. The developer can set custom templates representing the **thumb(s)** label(s).
 
 ## <a name='aria-support'>8. ARIA Support</a>
