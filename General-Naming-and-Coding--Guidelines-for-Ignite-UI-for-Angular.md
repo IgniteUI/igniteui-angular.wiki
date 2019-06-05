@@ -12,6 +12,7 @@
 2. Use `camelCase` for `methods`, `properties` and `local variables`.
 3. Use `capitalized` enums. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 4. Use `underscore` for `private properties` (private _size: string). [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
+5. Use `underscore` for `private events` (private _onOpening(event: OverlayCancelableEventArgs))
 5. Use "I" as a prefix for `interface names`. [Different in TypeScript guidelines](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines).
 6. Use whole words in names when possible.
 
