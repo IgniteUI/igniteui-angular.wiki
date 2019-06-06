@@ -80,7 +80,7 @@ export class IgxAutocompleteDirective
 ```
 
 ## Test implementation guidelines
-1. Use separate `describes`. When tests are using the same `testBed` it can be initialized in `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
+1. Use separate `describes`. When multiple tests are using the same `testBed`, it should be initialized in a `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
 ```typescript
 describe('IgxGrid - Multi Cell selection', () => {
     configureTestSuite();
@@ -96,13 +96,14 @@ describe('IgxGrid - Multi Cell selection', () => {
     describe('Base', () => {
         ...
         beforeEach(fakeAsync(/** height/width setter rAF */() => {
-        ...
+           fixture = TestBed.createComponent(TestComponentX);
+           ...
         }));
 
         it('Should be able to select a range with mouse dragging', () => {
 ...
 ```
-2. The functions helpers for the tests are in HelperUtils. They can be used form the tests instead of rewriting them. For example, `verifyCheckbox()`, `clearOverlay()` etc.
+2. The helper functions for the tests are in HelperUtils. Review and reuse them in tests instead of rewriting them. For example, `verifyCheckbox()`, `clearOverlay()` etc.
 
 3. Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
@@ -111,17 +112,17 @@ it('my it block', () => {
    ...
 });
 ```
-4. When writing tests for a new control/functionality the method `configureTestSuite()` should be called.
-5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beads from the files `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended. This is needed because tests from different files can be reused.
+4. When writing tests for a new control/functionality the method `configureTestSuite()` must be called.
+5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. Avoid defining test components in the test files.   
 6. Implement different tests for each scenario, based on the `Test plan`.
-7. Common logic should be exposed in separete functions, Example:
+7. Common logic should be exposed in separate functions. Example:
 ```typescript
 // tests column and column group header rendering
 function testColumnGroupHeaderRendering(column: DebugElement, width: number, height: number,
 title: string, descendentColumnCssClass?: string, descendentColumnCount?: number) {}
 ```
-8. When keyboard or mause event are neede, the functions from the UIInteractions should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc.
-9. When using a `class` as a selector to find an element, the class name should be as `constant`, and when the value need to be changed, it can be changed from once place only.
+8. When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc. New event functions should also be added here.
+9. Define constants when using a class name as a selector to find an element for easier maintenance.
 ```typescript
 const ITEM_CLASS = 'igx-grid-summary__item';
 const SUMMARY_ROW = 'igx-grid-summary-row';
