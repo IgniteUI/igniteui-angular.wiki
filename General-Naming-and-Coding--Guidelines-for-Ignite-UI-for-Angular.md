@@ -45,8 +45,9 @@ public toggleRowEditingOverlay(show) { .. }
 @Input()
 public autoGenerate = false;
 ```
-10. Use whole words in names when possible.
-11. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
+10. Using of `Anonymous objects` is not a good practice. Instead of having an anonymous object type define a specific `Interface` that can be referenced by our code.
+11. Use whole words in names when possible.
+12. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
 
 ## <a name='general-naming-guidelines'>General Naming Guidelines<a>
 1. Use upper camel case for class names `export class IgxAvatar`
