@@ -130,11 +130,7 @@ const ITEM_CLASS = 'igx-grid-summary__item';
 const SUMMARY_ROW = 'igx-grid-summary-row';
 const SUMMARY_CELL = 'igx-grid-summary-cell';
 ```
-11. Consider `fakeAsync`
-- When using animations
-- Using of `fixture.detectChanges` and `tick()`
-- Do not use `fakeAsync` and `setTimeout`
-- Keep in mind requests cannot be made, we should mock the service.
+11. Use `fakeAsync` when there are async operations (animations, rAF, timeouts). Most grid testbeds setups need to be `fakeAsync` (or `async`).
 12. Use `native` async (when `fakeAsync` is not an option) - [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/navigation-drawer/navigation-drawer.component.spec.ts#L507).
 - When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 - When using `await wait` with `fixture.detectChanges()`.
