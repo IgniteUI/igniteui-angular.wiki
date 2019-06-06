@@ -113,40 +113,46 @@ it('my it block', () => {
 });
 ```
 4. When writing tests for a new control/functionality the method `configureTestSuite()` must be called.
-5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. Avoid defining test components in the test files.   
-6. Implement different tests for each scenario, based on the `Test plan`.
-7. Common logic should be exposed in separate functions. Example:
+5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
+6. Avoid defining test components in the test files. Define them in a separate file instead (for example, `grid-samples.spec.ts`) so they can be easily reused in other test files.  
+7. Implement different tests for each scenario, based on the `Test plan`.
+8. Common logic should be exposed in separate functions. Example:
 ```typescript
 // tests column and column group header rendering
 function testColumnGroupHeaderRendering(column: DebugElement, width: number, height: number,
 title: string, descendentColumnCssClass?: string, descendentColumnCount?: number) {}
 ```
-8. When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc. New event functions should also be added here.
-9. Define constants when using a class name as a selector to find an element for easier maintenance.
+9. When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc. New event functions should also be added here.
+10. Define constants when using a class name as a selector to find an element for easier maintenance.
 ```typescript
 const ITEM_CLASS = 'igx-grid-summary__item';
 const SUMMARY_ROW = 'igx-grid-summary-row';
 const SUMMARY_CELL = 'igx-grid-summary-cell';
 ```
-10. Consider `fakeAsync`
+11. Consider `fakeAsync`
 - When using animations
 - Using of `fixture.detectChanges` and `tick()`
 - Do not use `fakeAsync` and `setTimeout`
 - Keep in mind requests cannot be made, we should mock the service.
-11. Consider `native` async when `fakeAsync` is not an option - [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/navigation-drawer/navigation-drawer.component.spec.ts#L507).
-12. Consider Jasmine `async` and `callback`:
-- When using promises - whenStable, rendering done, etc.
+12. Use `native` async (when `fakeAsync` is not an option) - [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/navigation-drawer/navigation-drawer.component.spec.ts#L507).
+- When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 - When using `await wait` with `fixture.detectChanges()`.
-13. Using of `done()` callback, with `timeout()` and `fixture.whenStable`.
-14. Consider using Jasmine `done` callback or `setTimeout` when there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
-15. For tests with animations specifics, consider using of `NoopAnimationsModule`
+13. Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
+14. Avoid using `done()` callback, with `timeout()` and `fixture.whenStable` when possible.
+15. Use `NoopAnimationsModule` in tests where animations are not the subject of tests.
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
-16. Use `Spies` to check for different calls. Example:
+16. Use `Spies` to:
+ - check for different calls. Example:
 ```typescript
     it('should not trigger onRemove event when ..', () => {
         ...
         const firstChipComp = fix.componentInstance.chips.toArray()[0];
         spyOn(firstChipComp.onRemove, 'emit');
+```
+ - prevent a certain function from execution. For example:
+```
+    // Spy the saveBlobToFile method so the files are not really created
+    spyOn(ExportUtilities as any, 'saveBlobToFile');
 ```
