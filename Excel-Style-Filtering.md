@@ -117,9 +117,9 @@ Using keyboard navigation I, as an end user, can move to the value input (to sta
 4.1.9 Column moving can be applied on opened dropdown by dragging the columns headers. If so, when clicking out of the dialog, it closes and the user rearrange column headers.
 Column moving can also be applied from the Move left/right buttons in the dropdown. If so, when clicking on the button Move left/right, the column headers moves, but the very dialog stays at its initial position. If the column that the user wants to move is the last one on left/right, then the button Move left/right is disabled.
 
-4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, a Reset All button is added to the ESF dialog which has the following design:
+4.1.10 If I, as an end user, apply filter(s), then close the dialog and open it again with intention to edit filtering, a Clear column filters button is added to the ESF dialog which has the following design:
 
-<a href="https://ibb.co/TM4wj2d"><img src="https://i.ibb.co/TM4wj2d/12.png" alt="12" border="0"></a>
+<a href="https://ibb.co/RSvTR2F"><img src="https://i.ibb.co/RSvTR2F/Screen-Shot-2019-06-07-at-3-53-01-PM.png" alt="Screen-Shot-2019-06-07-at-3-53-01-PM" border="0"></a>
 
 
 ### 4.2 Display density for Comfortable, Cozy and Compact.
