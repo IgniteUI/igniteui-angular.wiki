@@ -228,7 +228,7 @@ H of an item = 32px
 
    **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
 
-   ## <a name='aria-support'>4. ARIA Support</a>
+   ## <a name='aria-support'>5. ARIA Support</a>
 
 We provide the `aria-selected` property which lets the screen readers know if an item is selected or not.
 
