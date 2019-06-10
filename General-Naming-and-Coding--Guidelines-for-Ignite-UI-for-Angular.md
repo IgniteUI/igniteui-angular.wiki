@@ -7,7 +7,7 @@
 
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Zdravko Kolev   | June 4, 2019      | Initial version         |
+| 0.1       | Zdravko Kolev   | June 10, 2019      | Initial version         |
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Konstantin Dinev | Date:
