@@ -24,6 +24,8 @@
 | 0.8     | Milko Venkov       | July 24, 2018  | Add isSelected setter to igxDropDownItem   |
 | 1.1     | Viktor Slavov      | Jan 25, 2019   | Add IgxDropDownGroup section, user stories |
 | 1.2     | Milko Venkov       | Feb 15, 2019   | Assumptions and Limitations update - modal |
+| 1.3     | Danail Marinov     | Jun 10, 2019   | Display Density variations                 |
+
 
 ## <a name='overview'>1. Overview</a>
 
@@ -34,7 +36,14 @@ The `igx-dropdown` should display a scrollable list of items which may be visual
 
 The `igx-dropdown` should appear above all other in-app UI elements.
 
-## <a name='user-stories'>2. User Stories</a>
+
+## <a name='Display Density Design'>2. Display Density Design</a>
+
+###Comfortable, Cozy and Compact display density 
+<a href="https://ibb.co/z87XVsD"><img src="https://i.ibb.co/cbC6hJV/Dropdown.png" alt="Dropdown" border="0"></a>
+
+
+## <a name='user-stories'>3. User Stories</a>
 
 #### As an end user, I want
 * to see a dropdown list of available choices
@@ -70,13 +79,13 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * add a separator in the dropdown items so that I can organize them better.
 * be able to group hierarchical data in groups without the need to flatten it
 
-## <a name='functionality'>3. Functionality</a>
+## <a name='functionality'>4. Functionality</a>
 
-3.1. End User Experience
+4.1. End User Experience
 
 Users are able to select an item from a predefined list of items which is displayed in the application UI.
 
-3.2. Developer Experience
+4.2. Developer Experience
 
 Developers are able to select items programatically like:
 
@@ -131,7 +140,7 @@ The ***igx-drop-down-item-group*** component can be used inside of the ***igx-dr
     </igx-drop-down>
 ```
 
-3.3. Keyboard Navigation
+4.3. Keyboard Navigation
 
 The default way to select an item from the dropdown is by mouse click. To enable keyboard navigation IgxDropDownItemNavigationDirective should be added. If keyboard navigation is enabled, selection is also possible using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
 
@@ -141,7 +150,7 @@ Pressing the Home key is scrolling the list and set the focus to the first item 
 
 Pressing the End key is scrolling the list and set the focus to the last item which is not disabled or header.
 
-3.4. User Interface
+4.4. User Interface
 
 <img width="760" alt="components-menus-specs1-desktop" src="https://user-images.githubusercontent.com/21260963/39303245-0d5f3dba-495e-11e8-9489-bfe3e690fd21.png">
 
@@ -155,7 +164,7 @@ H of an item = 32px
 
 Тext does not wrap.
 
-3.5. API
+4.5. API
 ### Properties
 
  `IgxDropDownComponent`
@@ -226,7 +235,7 @@ We provide the `aria-selected` property which lets the screen readers know if an
 The following components gets the corresponding aria attributes
 * selected item - aria-selected=true (https://www.w3.org/TR/wai-aria-1.1/#aria-selected)
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
 * the only mode of selection will be single
  - multiple selection is out of scope for the dropdown component and will be provided by another component.
@@ -237,7 +246,7 @@ The following components gets the corresponding aria attributes
 * We will provide default values for min/max-width with CSS and will allow the users to override those using the `width` property.
 * The `igx-drop-down-item-group` tag should be used only to group `igx-drop-down-item`s. All other content will be disregarded by the `IgxDropDownGroupComponent`
 
-# <a name='tests'>6. Test Scenarios
+# <a name='tests'>7. Test Scenarios
 ## Automated
 * The user should be able to select an item by SPACE/ENTER keys and by click
 * The selection can be changed indefinitely
@@ -266,6 +275,6 @@ The following components gets the corresponding aria attributes
 * The dropdown content should not "flicker" when opening
 
 
-## <a name='references'>7. References</a>
+## <a name='references'>8. References</a>
 [igxDropDown Issue](https://github.com/IgniteUI/igniteui-angular/issues/984)
 https://material-components-web.appspot.com/select.html https://material.angular.io/components/select/overview https://material.angular.io/components/menu/overview https://material.io/guidelines/components/menus.html#menus-simple-menus
