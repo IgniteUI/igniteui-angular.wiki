@@ -34,7 +34,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 ## <a name='design-display-density'>2. Design and Display Density</a>
 
 ### Comfortable, Cozy and Compact Display density
-<a href="https://ibb.co/X8H6fDY"><img src="https://i.ibb.co/Ry8tGNj/Combo.png" alt="Combo" border="0"></a>
+<a href="https://ibb.co/JytxpjW"><img src="https://i.ibb.co/4YtsSRw/Combo.png" alt="Combo" border="0"></a>
 
 
 ## <a name='user-stories'>3. User Stories</a>
