@@ -40,7 +40,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 ## <a name='Display Density Design'>2. Display Density Design</a>
 
 ### Comfortable, Cozy and Compact display density 
-<a href="https://ibb.co/z87XVsD"><img src="https://i.ibb.co/cbC6hJV/Dropdown.png" alt="Dropdown" border="0"></a>
+<a href="https://ibb.co/25M4kkK"><img src="https://i.ibb.co/QXHwKKm/Dropdown.png" alt="Dropdown" border="0"></a>
 
 
 ## <a name='user-stories'>3. User Stories</a>
