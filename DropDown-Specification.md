@@ -56,7 +56,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * to change the selected values indefinitely, so that I can change my choice.
 * to have or not animations on dropdown open, so that I have a meaningful interactions.
 * to have dropdown opening positions that are meaningful and dependent on my needs.
-* to have separators in the dropdown list, so that I have the items organized depening on my needs.
+* to have separators in the dropdown list, so that I have the items organized depending on my needs.
 
 ### Developer Stories
 
@@ -72,6 +72,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
 * add a separator in the dropdown items so that I can organize them better.
 * be able to group hierarchical data in groups without the need to flatten it
+* to be able to set Display Density variations
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -148,6 +149,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
 
 DropDown can be configured for Comfortable, Cosy and Compact Display Density with the following settings: 
 <a href="https://ibb.co/25M4kkK"><img src="https://i.ibb.co/QXHwKKm/Dropdown.png" alt="Dropdown" border="0"></a>
+
+Comfortable Display Density is recommended for mobile.
 
 Тext does not wrap.
 
