@@ -37,13 +37,7 @@ The `igx-dropdown` should display a scrollable list of items which may be visual
 The `igx-dropdown` should appear above all other in-app UI elements.
 
 
-## <a name='Display Density Design'>2. Display Density Design</a>
-
-### Comfortable, Cozy and Compact display density 
-<a href="https://ibb.co/25M4kkK"><img src="https://i.ibb.co/QXHwKKm/Dropdown.png" alt="Dropdown" border="0"></a>
-
-
-## <a name='user-stories'>3. User Stories</a>
+## <a name='user-stories'>2. User Stories</a>
 
 #### As an end user, I want
 * to see a dropdown list of available choices
@@ -79,13 +73,13 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * add a separator in the dropdown items so that I can organize them better.
 * be able to group hierarchical data in groups without the need to flatten it
 
-## <a name='functionality'>4. Functionality</a>
+## <a name='functionality'>3. Functionality</a>
 
-4.1. End User Experience
+3.1. End User Experience
 
 Users are able to select an item from a predefined list of items which is displayed in the application UI.
 
-4.2. Developer Experience
+3.2. Developer Experience
 
 Developers are able to select items programatically like:
 
@@ -140,7 +134,7 @@ The ***igx-drop-down-item-group*** component can be used inside of the ***igx-dr
     </igx-drop-down>
 ```
 
-4.3. Keyboard Navigation
+3.3. Keyboard Navigation
 
 The default way to select an item from the dropdown is by mouse click. To enable keyboard navigation IgxDropDownItemNavigationDirective should be added. If keyboard navigation is enabled, selection is also possible using the ENTER and SPACE keys. Pressing UP and DOWN keys is changing the focus to the previous/next item but is not changing the selection. Pressing ENTER or SPACE key is closing the dropdown after the selection is changed.
 
@@ -150,17 +144,10 @@ Pressing the Home key is scrolling the list and set the focus to the first item 
 
 Pressing the End key is scrolling the list and set the focus to the last item which is not disabled or header.
 
-4.4. User Interface
+3.4. User Interface
 
-<img width="760" alt="components-menus-specs1-desktop" src="https://user-images.githubusercontent.com/21260963/39303245-0d5f3dba-495e-11e8-9489-bfe3e690fd21.png">
-
-<img width="760" alt="components-menus-specs4" src="https://user-images.githubusercontent.com/21260963/39303272-2c24d66a-495e-11e8-9091-3f02741de2f6.png">
-
-Desktop:
-
-Min Width = 2x64
-Max WIdth 7x64
-H of an item = 32px
+DropDown can be configured for Comfortable, Cosy and Compact Display Density with the following settings: 
+<a href="https://ibb.co/25M4kkK"><img src="https://i.ibb.co/QXHwKKm/Dropdown.png" alt="Dropdown" border="0"></a>
 
 Тext does not wrap.
 
