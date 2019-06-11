@@ -72,7 +72,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * be able to customize the opening position by anchor margins (Top, Bottom, Left, Right) in pixels.
 * add a separator in the dropdown items so that I can organize them better.
 * be able to group hierarchical data in groups without the need to flatten it
-* to be able to set Display Density variations
+* to be able to set Comfortable, Cosy or Compact Display Density 
 
 ## <a name='functionality'>3. Functionality</a>
 
