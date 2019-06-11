@@ -3,13 +3,12 @@
 ### Contents
 
 1. [Overview](#overview)
-2. [Design and Display Density](#design-display-density)
-3. [User Stories](#user-stories)
-4. [Test Scenarios](#test-scenarios)
-5. [Functionality](#functionality)
-6. [ARIA support](#aria-support)
-7. [Assumptions and Limitations](#assumptions-and-limitations)
-8. [References](#references)
+2. [User Stories](#user-stories)
+3. [Test Scenarios](#test-scenarios)
+4. [Functionality](#functionality)
+5. [ARIA support](#aria-support)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 ## Revision History
 
@@ -31,13 +30,8 @@
 ### Objectives
 The `igx-combo` provides a powerful input, combining features of the basic HTML `input`, `select` and the IgniteUI for Angular `igx-drop-down` controls
 
-## <a name='design-display-density'>2. Design and Display Density</a>
 
-### Comfortable, Cozy and Compact Display density
-<a href="https://ibb.co/7zcHVCp"><img src="https://i.ibb.co/H2v0Y4P/Combo.png" alt="Combo" border="0"></a>
-
-
-## <a name='user-stories'>3. User Stories</a>
+## <a name='user-stories'>2. User Stories</a>
 
 #### As an end user, I want to:
 * have an input that allows me to select a single item from a dropdown menu
@@ -79,8 +73,13 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be notified, when the value of the input has changed
 * be notified, when the dropdown of the input is shown
 * be notified, when the user fires keyboard events inside of the input's dropdown
+* to be able to set Comfortable, Cosy or Compact Display Density 
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+**Comfortable, Cozy and Compact Display density**
+<a href="https://ibb.co/zbXcm0g"><img src="https://i.ibb.co/Y8c9NqS/Dropdown.png" alt="Dropdown" border="0"></a>
+
+
+## <a name='test-scenarios'>3. Test Scenarios</a>
 
 ### Automation
 * Combo's input text box is read-only and user is not able to type in
@@ -131,9 +130,9 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * Browser loads the combo dropdown list with a big number of items in a timely manner
 * Scrolling the combo dropdown list with a big number of items is fast
 
-## <a name='functionality'>5. Functionality</a>
+## <a name='functionality'>4. Functionality</a>
 
-5.1. End User Experience
+4.1. End User Experience
 
 Users are provided with an input field that has a dropdown with possible values. 
 The user can open the dropdown using the keyboard or by clicking the dropdown button or the textbox itself.
@@ -143,14 +142,14 @@ Depending on the setup of the control, the user can also enter custom values.
 The user can select a single value or multiple values.
 Values can be cleared.
 
-5.2. Developer Experience
+4.2. Developer Experience
 
 Adding a combo-box:
 
 ```html
 <igx-combo #myCombo [data]="localData"></igx-combo>
 ```
-5.3 Features
+4.3 Features
 * Data Binding
   * Local Data
   * Remote Data
@@ -170,7 +169,7 @@ Adding a combo-box:
 * Cascading Combos
 * Forms support - Template Driven and Reactive Forms
 
-5.4. Keyboard Interaction
+4.4. Keyboard Interaction
 * Navigate through open drop down items - Arrow Up, Arrow Down, Home, End
 * Select an item - Space 
 * Open/Close Drop Down - Arrow Up, Arrow Down, Esc, Enter
@@ -230,14 +229,14 @@ Adding a combo-box:
 | `onClosing`   | Emitted before the dropdown is closed                                   | false        | { event: Event }                        |
 | `onClosed`    | Emitted after the dropdown is closed                                    | false        | { event: Event }                        |
 
-## <a name='aria-support'>6. ARIA Support</a>
+## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
 
 The igxCombo component without text or label should be given a meaningful label via aria-label or aria-labelledby.
 
 The igxCombo component has role="listbox" and options inside select have role="option".
 
-## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
 Following the Material Design Guidelines the following setting were omitted, to allow easy configuration of the feature:
 
@@ -249,5 +248,5 @@ Due to limitations imposed by different browsers, be aware of the following:
   - Hitting the *Backspace* key while on a disabled input in IE functions as the browser's *Back* navigation button
 ###TBD
 
-## <a name='references'>8. References</a>
+## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
