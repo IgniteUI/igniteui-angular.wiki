@@ -80,12 +80,12 @@ As an end user, I want to:
 
 | Name | Description | Cancelable | Parameters |
 |------|-------------|------------|------------|
-
 |  |  |  |  |
+
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes |
 |-------------|------------------|
-| | |
+| |
 
 ## <a name='testing'>6. Test Scenarios</a>
 
