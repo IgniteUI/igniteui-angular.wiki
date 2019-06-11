@@ -150,7 +150,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
 DropDown can be configured for Comfortable, Cosy and Compact Display Density with the following settings: 
 <a href="https://ibb.co/25M4kkK"><img src="https://i.ibb.co/QXHwKKm/Dropdown.png" alt="Dropdown" border="0"></a>
 
-Comfortable Display Density is recommended for mobile.
+**Comfortable Display Density** is recommended for mobile.
+**Cosy and Compact Display Density** are recommended for desktop.
 
 Тext does not wrap.
 
