@@ -148,7 +148,8 @@ Pressing the End key is scrolling the list and set the focus to the last item wh
 3.4. User Interface
 
 DropDown can be configured for Comfortable, Cosy and Compact Display Density with the following settings: 
-<a href="https://ibb.co/xXCQbjv"><img src="https://i.ibb.co/17vxNqV/Dropdown.png" alt="Dropdown" border="0"></a>
+<a href="https://ibb.co/zbXcm0g"><img src="https://i.ibb.co/Y8c9NqS/Dropdown.png" alt="Dropdown" border="0"></a>
+
 
 **Comfortable Display Density** is recommended for mobile.
 
