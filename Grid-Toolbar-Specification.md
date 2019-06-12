@@ -1,3 +1,12 @@
+## <a name='revision-history'>1. Revision History</a>
+
+| Version   | User            | Date              | Notes                   |
+| --------: | --------------- | ----------------- | ----------------------- |
+| 0.1       | -               | -                 | Initial Draft           |
+| 0.2       | Danail Marinov  | Jun 12, 2019      | User Interface Update   |
+
+
+
 The IgxGrid's toolbar is located at the top of the IgxGrid matching its size and contains other grid-related controls.
 
 ## Objectives
@@ -34,6 +43,7 @@ As an end user, I want to:
 - be able to access the column hiding feature popup after clicking on the column hiding button
 - have an export button to access the exporting feature
 - be able to access the exporting popup with exporting options after pressing the export button
+
 
 ### Developer Experience 
 
@@ -75,7 +85,15 @@ The components used in the toolbar does not have any predefined text labels. The
 
 ## User Interface
 
-The end user interface of the toolbar contain UI controls used to configure the IgxGrid's features.
+The end user interface of the toolbar contain UI controls used to configure the IgxGrid's features. The toolbar  has fixed-height Display Density variations. The UI components nested in the toolbar and the toolbar itself inherit Grid's Display Density. 
+
+<a href="https://ibb.co/dtgB9jr"><img src="https://i.ibb.co/0KtqNmc/Hands-off.png" alt="Hands-off" border="0"></a>
+
+
+Sample:
+
+<a href="https://ibb.co/DzBntLJ"><img src="https://i.ibb.co/PF28NtL/sample.png" alt="sample" border="0"></a>
+
 
 ## Navigation
 
