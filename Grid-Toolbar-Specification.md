@@ -87,7 +87,7 @@ The components used in the toolbar does not have any predefined text labels. The
 
 The end user interface of the toolbar contain UI controls used to configure the IgxGrid's features. The toolbar  has fixed-height Display Density variations. The UI components nested in the toolbar and the toolbar itself inherit Grid's Display Density. 
 
-<a href="https://ibb.co/26LNh9V"><img src="https://i.ibb.co/mBY8TjZ/Hands-off.png" alt="Hands-off" border="0"></a>
+<a href="https://ibb.co/F3B7WGR"><img src="https://i.ibb.co/B3gsP80/Hands-off.png" alt="Hands-off" border="0"></a>
 
 
 Sample:
