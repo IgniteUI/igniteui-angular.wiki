@@ -164,7 +164,7 @@ If the `renderGhost` input is set to `true` the base element the `igxDrag` direc
 | `onDragLeave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
 | `onDragDrop` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
 
-#### <a name='api-ghost'>4.3 IgxDragGhost</a>
+### <a name='api-ghost'>4.3 IgxDragGhost</a>
 
 #### Inputs
 
@@ -185,7 +185,7 @@ If the `renderGhost` input is set to `true` the base element the `igxDrag` direc
 | `onCreate` | Event triggered after it has been created | false | owner, dragRef, originalEvent |
 | `onDestroy` | Event triggered right before being destroyed | false |  owner, dragRef, originalEvent |
 
-#### <a name='api-placeholder'>4.4 IgxDragPlaceholder</a>
+### <a name='api-placeholder'>4.4 IgxDragPlaceholder</a>
 
 #### Inputs
 
