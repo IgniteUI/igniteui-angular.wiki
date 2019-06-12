@@ -65,7 +65,7 @@ Specific data can be stored inside the `igxDrag` for various purposes like ident
 <div [igxDrag]="myData">Drag me!</div>
 ```
 
-By default the dragging would not start immediately in order to provide some room for error as well as not interrupt if the user wants to click the element instead. By default the default tolerance is `5px` in any direction and if it is exceeded then the dragging would start. This can be configured using the `dragTolerance` input.
+By default the dragging would not start immediately in order to provide some room for error as well as not interrupt if the user wants to click the element instead. The tolerance for it is `5px` in any direction and if it is exceeded then the dragging would start. This can be configured using the `dragTolerance` input.
 
 #### Default Dragging
 
