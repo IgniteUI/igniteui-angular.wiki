@@ -88,14 +88,14 @@ The components used in the toolbar does not have any predefined text labels. The
 The End User interface of the toolbar contain UI controls used to configure the IgxGrid's features. The toolbar  has fixed-height Display Density variations. The UI components nested in the toolbar may not inherit Grid's Display Density. For example Grid and Toolbar in Comfortable Display Density would have Search input in Cosy. If user needs to have Comfortable Search Input, it is recommended to be put outside of grid, as it is shown in this sample:
 https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/search.html
 
-<a href="https://ibb.co/Rc37FVc"><img src="https://i.ibb.co/rHxvj1H/V3-Hands-off.png" alt="V3-Hands-off" border="0"></a>
+<a href="https://ibb.co/t4tcrT7"><img src="https://i.ibb.co/CzZvG3k/V3-Hands-off.png" alt="V3-Hands-off" border="0"></a>
 
-<a href="https://ibb.co/HqMsqL2"><img src="https://i.ibb.co/DQ6yQPb/V3-Sample.png" alt="V3-Sample" border="0"></a>
+<a href="https://ibb.co/WVPZ0DT"><img src="https://i.ibb.co/7kRPQg9/V3-Sample.png" alt="V3-Sample" border="0"></a>
 
 
 Sample:
 
-<a href="https://ibb.co/LC9f1gN"><img src="https://i.ibb.co/brNnXvb/V3-Sample-2.png" alt="V3-Sample-2" border="0"></a>
+<a href="https://ibb.co/t2wNzqP"><img src="https://i.ibb.co/R6GMN34/V3-Sample-2.png" alt="V3-Sample-2" border="0"></a>
 
 ## Navigation
 
