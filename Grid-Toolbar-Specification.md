@@ -4,6 +4,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | -               | -                 | Initial Draft           |
 | 0.2       | Danail Marinov  | Jun 12, 2019      | User Interface Update   |
+| 0.3       | Danail Marinov  | Jun 13, 2019      | Update Dev stories and Display Density |
 
 
 
@@ -20,9 +21,8 @@ As a developer, I want to:
 
 - enable the igxGridToolbar and have it positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
 - have the width of the toolbar equal to the width of the grid(+scrolls)
-- have the toolbar not scrollable but the content may wrap.
+- have the toolbar not scrollable
 - have right aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
-- be able to set H/ material 64dp card header height
 - be able to specify a title which will be left aligned
 - be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them
 
@@ -85,15 +85,17 @@ The components used in the toolbar does not have any predefined text labels. The
 
 ## User Interface
 
-The end user interface of the toolbar contain UI controls used to configure the IgxGrid's features. The toolbar  has fixed-height Display Density variations. The UI components nested in the toolbar and the toolbar itself inherit Grid's Display Density. 
+The End User interface of the toolbar contain UI controls used to configure the IgxGrid's features. The toolbar  has fixed-height Display Density variations. The UI components nested in the toolbar may not inherit Grid's Display Density. For example Grid and Toolbar in Comfortable Display Density would have Search input in Cosy. If user needs to have Comfortable Search Input, it is recommended to be put outside of grid, as it is shown in this sample:
+https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/search.html
 
-<a href="https://ibb.co/F3B7WGR"><img src="https://i.ibb.co/B3gsP80/Hands-off.png" alt="Hands-off" border="0"></a>
+<a href="https://ibb.co/Rc37FVc"><img src="https://i.ibb.co/rHxvj1H/V3-Hands-off.png" alt="V3-Hands-off" border="0"></a>
+
+<a href="https://ibb.co/HqMsqL2"><img src="https://i.ibb.co/DQ6yQPb/V3-Sample.png" alt="V3-Sample" border="0"></a>
 
 
 Sample:
 
-<a href="https://ibb.co/DzBntLJ"><img src="https://i.ibb.co/PF28NtL/sample.png" alt="sample" border="0"></a>
-
+<a href="https://ibb.co/LC9f1gN"><img src="https://i.ibb.co/brNnXvb/V3-Sample-2.png" alt="V3-Sample-2" border="0"></a>
 
 ## Navigation
 
