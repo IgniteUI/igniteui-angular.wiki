@@ -8,10 +8,8 @@
     * 3.1. [Drag](#functionality-drag)
     * 3.2. [Drop](#functionality-drop)
 4. [API](#api)
-    * 4.1. [IgxDrag](#api-drag)
-    * 4.2. [IgxDrop](#api-drop)
-    * 4.3. [IgxDragGhost](#api-ghost)
-    * 4.4. [IgxDragPlaceholder](#apit-placeholder)
+    * 4.1. [Directives](#directives)
+    * 4.2. [Interfaces](#interfaces)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [Test Scenarios](#testing)
     * 6.1. [Manual](#testing-manual)
@@ -59,13 +57,13 @@ As an end user, I want to:
 
 The `igxDrag` directive can be instantiated on any type of element. It can be used on its own without depending on the `igxDrop`. It should provide enough functionality so the user could determine where it has been released and so implements a custom logic.
 
-Specific data can be stored inside the `igxDrag` for various purposes like identifying it among other draggable elements and etc. It can be specified by assigning it on the initialization tag `[igxDrag]` or by using the `data` input where it is stored:
+Specific data can be stored inside the `igxDrag` for various purposes like identifying it among other draggable elements and etc. It can be specified by assigning it on the initialization tag `[igxDrag]` or by using the data input where it is stored:
 
 ```html
 <div [igxDrag]="myData">Drag me!</div>
 ```
 
-By default the dragging would not start immediately in order to provide some room for error as well as not interrupt if the user wants to click the element instead. The tolerance for it is `5px` in any direction and if it is exceeded then the dragging would start. This can be configured using the `dragTolerance` input.
+By default the dragging will not start immediately in order to provide some room for error as well as not interrupt if the user wants to click the element instead. The tolerance for it is `5px` in any direction and if it is exceeded then the dragging would start. This can be configured using the `dragTolerance` input.
 
 #### Default Dragging
 
@@ -123,91 +121,186 @@ If the `renderGhost` input is set to `true` the base element the `igxDrag` direc
 
 #### Animations
 
+By default when an element is being dragged there are no animations applied. 
+
 ### <a name='functionality-drop'>3.2 Drop</a>
+
+For achieving a drop functionality with the `igxDrag` directive the `igxDrop` directive should be used. It can be applied on any kind of element and it specifies an area where the `igxDrag` can be dropped.
+
+By default the drop logic appends the dragged element as a direct child of the `igxDrop` element.
+If there the `igxDrag` is dropped onto a direct child of the `igxDrop` directive it will append that element on the position of the child and shift the remaining children. If it dropped in the general area of the `igxDrop` element it will be appended as a last child.
+
+If the user would like to implement its own drop logic it can easily be done by canceling either the `onDrop` event from the `igxDrag` or the `onDragDrop` event from the `igxDrop` directive by setting their `cancel` attribute to `true`. Both events should provide enough context so the user could implement their own logic.
+
+#### Animations
 
 ## <a name='api'>4. API</a>
 
-### <a name='api-drag'>4.1. IgxDrag</a>
+### <a name='directives'>4.1. Directives</a>
 
-#### Inputs
+* <a name='api-drag'>**IgxDrag**</a>
 
-| Name | Description | Type | Default value |
-|------|-------------|------|---------------|
-| `data` | Sets information to be stored in the directive. | any | undefined |
-| `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
-| `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned. | boolean | false |
-| `hideBase` | Sets if the base element when a drag ghost is created should hide. Will working only in conjunction with the `renderGhost` input. | boolean| false |
+    *Inputs*
 
-#### Outputs
+    | Name | Description | Type | Default value |
+    |------|-------------|------|---------------|
+    | `data` | Sets information to be stored in the directive. | any | undefined |
+    | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
+    | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned. | boolean | false |
+    | `hideBase` | Sets if the base element when a drag ghost is created should hide. Will working only in conjunction with the `renderGhost` input. | boolean| false |
 
-| Name | Description | Cancelable | Parameters |
-|------|-------------|------------|------------|
-| `onDragStart` | Event triggered when the dragging starts. | true | owner, originalEvent, startX, startY, pageX, pageY |
-| `onDragEnd` | Event triggered when dragging ends and the element is released. | false | owner, originalEvent, startX, startY, pageX, pageY, dropped, dropTarget |
-| `onGhostCreated` | Event triggered right before the ghost element is created | false | owner, originalEvent, ghostDirective |
-| `onGhostDestroyed` | Event triggered right before the ghost element is destroyed | false | owner, originalEvent, ghostDirective |
+    *Outputs*
 
-### <a name='api-drop'>4.2 IgxDrop</a>
+    | Name | Description | Cancelable | Parameters |
+    |------|-------------|------------|------------|
+    | `onMoveStart` | Event triggered when the user dragging starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onMove` | Event triggered for every frame where the `igxDrag` element has been moved. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
+    | `onRelease` | Event triggered when the user releases the element. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onMoveEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
+    | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
+    | `onDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
+    | `onGhostCreated` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onGhostDestroyed` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
-#### Inputs
+* <a name='api-drop'>**IgxDrop**</a>
 
-| Name | Description | Type | Default value |
-|------|-------------|------|---------------|
-| `data` | Sets information to be stored in the directive. | any | undefined |
+    *Inputs*
 
-#### Outputs
+    | Name | Description | Type | Default value |
+    |------|-------------|------|---------------|
+    | `data` | Sets information to be stored in the directive. | any | undefined |
 
-| Name | Description | Cancelable | Parameters |
-|------|-------------|------------|------------|
-| `onDragEnter` | Event triggered once an `IgxDrag` instanced element enters the boundaries of the drop area. Similar to *MouseEnter*. | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
-| `onDragOver` | Event triggered when an `IgxDrag` instanced element moves inside the boundaries of the drop area similar to *MouseOver*. | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
-| `onDragLeave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
-| `onDragDrop` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | false | originalEvent, owner, dragRef, startX, startY, pageX, pageY, offsetX, offsetY |
+    *Outputs*
 
-### <a name='api-ghost'>4.3 IgxDragGhost</a>
+    | Name | Description | Cancelable | Type |
+    |------|-------------|------------|------------|
+    | `onDragEnter` | Event triggered once an `IgxDrag` instanced element enters the boundaries of the drop area. Similar to *MouseEnter*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `onDragOver` | Event triggered when an `IgxDrag` instanced element moves inside the boundaries of the drop area similar to *MouseOver*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `onDragLeave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `onDragDrop` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | true | [`IDropDragDropEventArgs`](#IDropDragDropEventArgs) |
 
-#### Inputs
+* <a name='api-ghost'>**IgxDragGhost**</a>
 
-| Name | Description | Type | Default value |
-|------|-------------|------|---------------|
-| `host` | Set the parent element of the ghost to which it will be attached to. | HTMLElement, ElementRef | null |
+    *Inputs*
 
-#### Properties
+    | Name | Description | Type | Default value |
+    |------|-------------|------|---------------|
+    | `host` | Set the parent element of the ghost to which it will be attached to. | HTMLElement, ElementRef | null |
 
-| Name | Description | Type |
-|------|-------------|------|
-| `elementRef` | Contains the reference to the ghost element when rendered. | ElementRef |
+    *Properties*
 
-#### Outputs
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `elementRef` | Contains the reference to the ghost element when rendered. | ElementRef |
 
-| Name | Description | Cancelable | Parameters |
-|------|-------------|------------|------------|
-| `onCreate` | Event triggered after it has been created | false | owner, dragRef, originalEvent |
-| `onDestroy` | Event triggered right before being destroyed | false |  owner, dragRef, originalEvent |
+    *Outputs*
 
-### <a name='api-placeholder'>4.4 IgxDragPlaceholder</a>
+    | Name | Description | Cancelable | Parameters |
+    |------|-------------|------------|------------|
+    | `onCreate` | Event triggered after it has been created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onDestroy` | Event triggered right before being destroyed | false |  [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
-#### Inputs
+* <a name='api-placeholder'>**IgxDragPlaceholder**</a>
 
-| Name | Description | Type | Default value |
-|------|-------------|------|---------------|
-| - | - | - | - |
+    *Inputs*
 
-#### Properties
+    | Name | Description | Type | Default value |
+    |------|-------------|------|---------------|
+    | - | - | - | - |
 
-| Name | Description | Type |
-|------|-------------|------|
-| `elementRef` | Contains the reference to the placeholder element when rendered. | ElementRef |
+    *Properties*
 
-#### Outputs
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `elementRef` | Contains the reference to the placeholder element when rendered. | ElementRef |
 
-| Name | Description | Cancelable | Parameters |
-|------|-------------|------------|------------|
-| `onCreate` | Triggered after it has been created | false | owner, dragRef, originalEvent |
-| `onDestroy` | Triggered right before being destroyed | false | owner, dragRef, originalEvent |
+    *Outputs*
+
+    | Name | Description | Cancelable | Parameters |
+    |------|-------------|------------|------------|
+    | `onCreate` | Triggered after it has been created | false | [`IDragPlaceholderBaseEventArgs`](#IDragPlaceholderBaseEventArgs) |
+    | `onDestroy` | Triggered right before being destroyed | false | [`IDragPlaceholderBaseEventArgs`](#IDragPlaceholderBaseEventArgs) |
+
+### <a name='interfaces'>4.2. Interfaces</a>
+
+* <a name='IDragMoveBaseEventArgs'>**IDragMoveBaseEventArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `originalEvent` | The original event that starting this interaction. | PointerEvent/MouseEvent/TouchEvent |
+    | `owner` | The owner that triggered this event. In this case the `igxDrag`. | IgxDragDirective |
+    | `startX` | The start pageX position of pointer that initiated the drag. | number |
+    | `startY` | The start pageY position of pointer that initiated the drag. | number |
+    | `pageX` | The current pageX position of pointer that initiated the drag. | number |
+    | `pageY` | The current pageY position of pointer that initiated the drag. | number |
+
+* <a name='IDragMoveEventArgs'>**IDragMoveEventArgs** </a>
+    > Extends [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs).
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `cancel` | Property specifying if the default logic which that event is related should be canceled | boolean |
+
+* <a name='IDragEnterLeaveEventArgs'>**IDragEnterLeaveEventArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `originalEvent` | The original event that starting this interaction. | PointerEvent/MouseEvent/TouchEvent |
+    | `owner` | The owner that triggered this event. In this case the `igxDrag`. | `IgxDragDirective` |
+    | `dropDirective` | The start pageX position of pointer that initiated the drag. | `IgxDropDirective` |
+    | `startX` | The start pageX position of pointer that initiated the drag. | number |
+    | `startY` | The start pageY position of pointer that initiated the drag. | number |
+    | `pageX` | The current pageX position of pointer that performs the dragging. | number |
+    | `pageY` | The current pageY position of pointer that performs the dragging. | number |
+    | `offsetX` | The current offset of the pointer relative to the pageX position of the `igxDrop`. | number |
+    | `offsetY` | The current offset of the pointer relative to the pageY position of the `igxDrop`. | number |
+
+* <a name='IDragDropEventArgs'>**IDragDropEventArgs** </a>
+    > Extends [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs)
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `originalEvent` | The original event that caused the interaction. | PointerEvent/MouseEvent/TouchEvent |
+
+* <a name='IDragGhostBaseEventArgs'>**IDragGhostBaseEventArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `owner` | Null or the owner directive that was used to specify custom ghost. | `IgxDragGhostDirective` |
+    | `dragDirective` | The owner `igxDrag` directive that created/destroyed the ghost. | `IgxDragDirective` |
+
+* <a name='IDragPlaceholderBaseEventArgs'>**IDragPlaceholderBaseEventArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `owner` | Null or the owner directive that was used to specify custom placeholder of the base element. | `IgxDragPlaceholderDirective` |
+    | `dragDirective` | The owner `igxDrag` directive that created/destroyed the ghost. | `IgxDragDirective` |
+
+* <a name='IDropBaseEventArgs'>**IDropBaseEventArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `originalEvent` | The original event that caused the interaction. | PointerEvent/MouseEvent/TouchEvent |
+    | `owner` | The owner element that triggered this event. In this case the `igxDrop`. | `IgxDropDirective` |
+    | `dragDirective` | The owner `igxDrag` directive of the element being dragged over the drop area. | `IgxDragDirective` |
+    | `startX` | The start pageX position of pointer that initiated the drag. | number |
+    | `startY` | The start pageY position of pointer that initiated the drag. | number |
+    | `pageX` | The current pageX position of pointer that performs the dragging. | number |
+    | `pageY` | The current pageY position of pointer that performs the dragging.| number |
+    | `offsetX` | The current offset of the pointer relative to the pageX position of the `igxDrop`. | number |
+    | `offsetY` | The current offset of the pointer relative to the pageY position of the `igxDrop`. | number | |
+
+* <a name='IDropDragDropEventArgs'>**IDropDragDropEventArgs** </a>
+    > Extends [`IDropBaseEventArgs`](#IDropBaseEventArgs)
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `cancel` | Specifies if the default drop logic related to the event should be canceled. | boolean |
 
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+
 | Assumptions  | Limitation Notes |
 |--------------|------------------|
 | Drag/Drop on iOS 11.0 and earlier | Due to missing implementation of vital document functions that the `IgxDrag` uses in iOS 11.0 and the combination of `IgxDrag` with `IgxDrop` would not work. `IgxDrag` on its own should still work. |
