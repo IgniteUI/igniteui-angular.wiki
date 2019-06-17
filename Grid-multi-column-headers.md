@@ -46,6 +46,7 @@ image::https://image.ibb.co/bF6Wdx/Multi_Column_Headers.png[design]
 * have the grid respond appropriately when a group is created by adjusting the height of the header of ordinary columns and less-nested groups
 * include the creation and destruction of multicolumn headers a non-data operation in the operations UI
 * provide contextual operations UI for the group as a whole, as well as for each individual column or group under it
+* provide a custom header template
 
 ### Integration scenarios
 * Showing and hiding of a group all at once should be possible through the operations UI
