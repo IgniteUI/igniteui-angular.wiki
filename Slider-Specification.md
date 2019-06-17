@@ -99,7 +99,7 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 
 - discrete (default)
 
-<a href="https://ibb.co/8r52SKB"><img src="https://i.ibb.co/8r52SKB/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
+<a href="https://ibb.co/56Wk7Yd"><img src="https://i.ibb.co/9N9hMwJ/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
 
 5.2 Light version
@@ -109,7 +109,7 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 
 - discrete (default)
 
-<a href="https://ibb.co/8rqyRvz"><img src="https://i.ibb.co/8rqyRvz/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
+<a href="https://ibb.co/d4mVsJb"><img src="https://i.ibb.co/v4XTCvs/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
 
 
