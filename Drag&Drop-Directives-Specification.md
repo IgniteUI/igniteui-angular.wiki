@@ -303,7 +303,7 @@ If the user would like to implement its own drop logic it can easily be done by 
 
 | Assumptions  | Limitation Notes |
 |--------------|------------------|
-| Drag/Drop on earlier versions than iOS 11.0 | Due to missing implementation of elementsFromPoint function that the `IgxDrag` uses in Safari 11.0 and the combination of `IgxDrag` with `IgxDrop` would not work. `IgxDrag` on its own should still work. |
+| Drag/Drop on earlier versions than iOS 11.0 | Due to missing implementation of document function that the `IgxDrag` uses in Safari 11.0 and the combination of `IgxDrag` with `IgxDrop` would not work. `IgxDrag` on its own should still work. |
 
 ## <a name='testing'>6. Test Scenarios</a>
 
