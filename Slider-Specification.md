@@ -20,7 +20,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinov  | Apr 17, 2019      | Initial draft           |
 | 0.2       | Danail Marinov  | Apr 24, 2019      | Update           |
-
+| 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update         |
 
  
 - [x] Stefan Ivanov | Date:
