@@ -93,21 +93,21 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 ## <a name='States'>5. States</a>
 
 5.1 Dark version
-- continuous
+- continuous (default)
 
-<a href="https://ibb.co/txGPttZ"><img src="https://i.ibb.co/txGPttZ/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a> 
+<a href="https://ibb.co/8zBdhLJ"><img src="https://i.ibb.co/GsJth4X/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
 
-- discrete
+- discrete (default)
 
 <a href="https://ibb.co/8r52SKB"><img src="https://i.ibb.co/8r52SKB/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
 
 5.2 Light version
-- continuous
+- continuous (default)
 
-<a href="https://ibb.co/w0P9psR"><img src="https://i.ibb.co/w0P9psR/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
+<a href="https://ibb.co/SNQFm23"><img src="https://i.ibb.co/R2hR61D/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
 
-- discrete
+- discrete (default)
 
 <a href="https://ibb.co/8rqyRvz"><img src="https://i.ibb.co/8rqyRvz/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
