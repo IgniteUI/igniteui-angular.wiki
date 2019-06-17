@@ -85,7 +85,7 @@ Using keyboard arrows for controlling slider thumb position on:
 
 
 ## <a name='Anatomy'>4. Anatomy</a>
-<a href="https://ibb.co/dKqVfSY"><img src="https://i.ibb.co/4NGXFcr/Anatomy.png" alt="Anatomy" border="0"></a>
+<a href="https://ibb.co/VTx7kp9"><img src="https://i.ibb.co/PgM7Vzj/Anatomy.png" alt="Anatomy" border="0"></a>
 
 The size of the label has to be shrink or enlarge based on the data type and size inside the label.
 
@@ -95,21 +95,21 @@ The size of the label has to be shrink or enlarge based on the data type and siz
 5.1 Dark version
 - continuous (default)
 
-<a href="https://ibb.co/8zBdhLJ"><img src="https://i.ibb.co/GsJth4X/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
+<a href="https://ibb.co/vcQVLd8"><img src="https://i.ibb.co/K5LbVsH/Dark-Continuous.png" alt="Dark-Continuous" border="0"></a>
 
 - discrete (default)
 
-<a href="https://ibb.co/56Wk7Yd"><img src="https://i.ibb.co/9N9hMwJ/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
+<a href="https://ibb.co/3vDWYRD"><img src="https://i.ibb.co/RNxP4jx/Dark-Discrete.png" alt="Dark-Discrete" border="0"></a>
 
 
 5.2 Light version
 - continuous (default)
 
-<a href="https://ibb.co/SNQFm23"><img src="https://i.ibb.co/R2hR61D/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
+<a href="https://ibb.co/kHhBKxF"><img src="https://i.ibb.co/TvH2ck5/Light-Continuous.png" alt="Light-Continuous" border="0"></a>
 
 - discrete (default)
 
-<a href="https://ibb.co/d4mVsJb"><img src="https://i.ibb.co/v4XTCvs/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
+<a href="https://ibb.co/0K5JY2w"><img src="https://i.ibb.co/zFdfPxk/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
 
 
