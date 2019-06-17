@@ -129,6 +129,9 @@ image::https://image.ibb.co/bF6Wdx/Multi_Column_Headers.png[design]
     11.7. Summaries - Summaries should be rendered for each child column.<br />
     11.8. Group by - Grouping by child columns only. Example: https://jsfiddle.net/010unhx3/<br />
     11.9. Grid exporting - Grid is exporting only child and individual columns, without the header grouping.<br />
+12. Verify custom header templates.<br />
+    12.1. On initialization<br />
+    12.2. Changing header templates dynamically<br />
 
 ### Manual
 * Grid loads in a timely manner with a big number of multi column headers/nested columns.
