@@ -119,13 +119,13 @@ Zeplin: https://zpl.io/25JJ1rr
 ## <a name='States'>6. Dev stories</a>
 * As a developer I want to be able to set always visible label (not only on hover).
 
-<a href="https://ibb.co/v3t9FR2"><img src="https://i.ibb.co/v3t9FR2/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/80xZqKp"><img src="https://i.ibb.co/KXsvd0k/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/Nxx4DwX"><img src="https://i.ibb.co/Nxx4DwX/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/Qfvjsfn"><img src="https://i.ibb.co/s29JL2Q/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/Rcyg77s"><img src="https://i.ibb.co/Rcyg77s/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/vPHpYcw"><img src="https://i.ibb.co/sw2nHgm/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/mDF734S"><img src="https://i.ibb.co/mDF734S/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/zrcVZv1"><img src="https://i.ibb.co/kxn2XCp/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
 
 
 * As a developer I want to be able to choose between discrete and continuous slider.
