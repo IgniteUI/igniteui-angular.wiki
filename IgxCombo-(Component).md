@@ -23,6 +23,7 @@
 | 0.7     | Plamena Miteva   | June 20, 2018  | Test Scenarios Update                     |
 | 1.1     | Viktor Slavov    | Jan 18, 2019   | Add input group templating                |
 | 1.2     | Danail Marinov   | Jun 10, 2019   | Display Density designs added             |
+| 1.3     | Viktor Slavov    | Jun 18, 2019   | Added display density + itemHeight example|
 
 
 ## <a name='overview'>1. Overview</a>
@@ -74,6 +75,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be notified, when the dropdown of the input is shown
 * be notified, when the user fires keyboard events inside of the input's dropdown
 * to be able to set Comfortable, Cosy or Compact Display Density 
+* to be able to override the Display Density item height via the `itemHeight` `@Input`
 
 **Comfortable, Cozy and Compact Display density**
 <a href="https://ibb.co/zbXcm0g"><img src="https://i.ibb.co/Y8c9NqS/Dropdown.png" alt="Dropdown" border="0"></a>
@@ -237,7 +239,9 @@ The igxCombo component without text or label should be given a meaningful label 
 The igxCombo component has role="listbox" and options inside select have role="option".
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-
+When using the display density input or providing it through Angular's DI:
+ - if no `itemHeight` input is provided OR is set to `null`, the combo with adhere to the Display Density's standard
+ - if `itemHeight` input is provided, only the combo **input** with adhere to the Display Density's standard. Items will have the specified in `itemHeight` height
 Following the Material Design Guidelines the following setting were omitted, to allow easy configuration of the feature:
 
   - Drop down items inside of the combo have a minimum height of `2 rem`
@@ -246,7 +250,6 @@ Due to limitations imposed by different browsers, be aware of the following:
 
   - In Firefox and IE, the combo input displays a cursor even though input is disabled
   - Hitting the *Backspace* key while on a disabled input in IE functions as the browser's *Back* navigation button
-###TBD
 
 ## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
