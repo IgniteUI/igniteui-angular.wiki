@@ -130,9 +130,29 @@ For achieving a drop functionality with the `igxDrag` directive the `igxDrop` di
 By default the drop logic appends the dragged element as a direct child of the `igxDrop` element.
 If there the `igxDrag` is dropped onto a direct child of the `igxDrop` directive it will append that element on the position of the child and shift the remaining children. If it dropped in the general area of the `igxDrop` element it will be appended as a last child.
 
-If the user would like to implement its own drop logic it can easily be done by canceling either the `onDrop` event from the `igxDrag` or the `onDragDrop` event from the `igxDrop` directive by setting their `cancel` attribute to `true`. Both events should provide enough context so the user could implement their own logic.
+If the user would like to implement its own drop logic it can easily be done by canceling either the `onDrop` event from the `igxDrag` or the `onDragDrop` event from the `igxDrop` directive by setting their `cancel` attribute to `true`. Both events should provide enough context so the user could implement their own logic. It can be achieved the following way:
+
+HTML:
+```html
+<div igxDrag (onDrop)="onDragDropped($event)"></div>
+<!-- ... -->
+<div igxDrop></div>
+```
+
+TypeScript:
+```typescript
+public onDragDropped(event) {
+    event.cancel = true;
+}
+```
 
 #### Animations
+
+If the user decides that he want to use animations when dropping an element he can do that by using Angular Animations that can be applied to the `igxDrag` by calling the `animateToOrigin` or `animateTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
+
+The `animateToOrigin` method as the name suggest animates the currently dragged element or its ghost to the start position where the dragging began. The `animateTo` method animates the element to a specific location relative to the page (i.e. `pageX` and `pageY`) or to the position of a specified element. If the element is not being currently dragged it will animate anyway or create ghost and animate it to the desired position. If specific start location is specified it will animate the element from there.
+
+When the animation ends if a ghost is created it will be removed and the `igxDrag` directive will return to its initial state or if no ghost is created it will keep its position. In both cases then the `onMoveEnd` event will be triggered.
 
 ## <a name='api'>4. API</a>
 
@@ -153,15 +173,28 @@ If the user would like to implement its own drop logic it can easily be done by 
 
     | Name | Description | Cancelable | Parameters |
     |------|-------------|------------|------------|
-    | `onMoveStart` | Event triggered when the user dragging starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
-    | `onMove` | Event triggered for every frame where the `igxDrag` element has been moved. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
+    | `onMoveStart` | Event triggered when any movement starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onDrag` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
     | `onRelease` | Event triggered when the user releases the element. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
-    | `onMoveEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onMoveEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
     | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
     | `onGhostCreated` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
     | `onGhostDestroyed` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+
+    *Properties*
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `location` | Gets the current location of the element relative to the page. If it is currently being dragged it will get the new location or the location of the ghost | [`IDragLocation`](#IDragLocation) |
+
+    *Methods*
+
+    | Name | Description | Parameters | Return Type |
+    |------|-------------|------------|-------------|
+    | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | startLocation?: [`IDragLocation`](#IDragLocation) | void |
+    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | target: [`IDragLocation`](#IDragLocation)\|ElementRef, startLocation?: [`IDragLocation`](#IDragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
@@ -179,6 +212,12 @@ If the user would like to implement its own drop logic it can easily be done by 
     | `onDragOver` | Event triggered when an `IgxDrag` instanced element moves inside the boundaries of the drop area similar to *MouseOver*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
     | `onDragLeave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
     | `onDragDrop` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | true | [`IDropDragDropEventArgs`](#IDropDragDropEventArgs) |
+
+    *Properties*
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `location` | Gets the current location of the element relative to the page. | [`IDragLocation`](#IDragLocation) |
 
 * <a name='api-ghost'>**IgxDragGhost**</a>
 
@@ -223,6 +262,13 @@ If the user would like to implement its own drop logic it can easily be done by 
     | `onDestroy` | Triggered right before being destroyed | false | [`IDragPlaceholderBaseEventArgs`](#IDragPlaceholderBaseEventArgs) |
 
 ### <a name='interfaces'>4.2. Interfaces</a>
+
+* <a name='IDragLocation'>**IDragLocation** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `pageX` | The far left location of the drag element relative to the page horizontally. | number |
+    | `pageY` | The far top location of the drag element relative to the page vertically. | number |
 
 * <a name='IDragMoveBaseEventArgs'>**IDragMoveBaseEventArgs** </a>
 
@@ -303,7 +349,7 @@ If the user would like to implement its own drop logic it can easily be done by 
 
 | Assumptions  | Limitation Notes |
 |--------------|------------------|
-| Drag/Drop on earlier versions than iOS 11.0 | Due to missing implementation of document function that the `IgxDrag` uses in Safari 11.0 and the combination of `IgxDrag` with `IgxDrop` would not work. `IgxDrag` on its own should still work. |
+| Drag/Drop on iOS 11.0 and earlier | Due to missing implementation of vital document functions that the `IgxDrag` uses in iOS 11.0 and the combination of `IgxDrag` with `IgxDrop` would not work. `IgxDrag` on its own should still work. |
 
 ## <a name='testing'>6. Test Scenarios</a>
 
