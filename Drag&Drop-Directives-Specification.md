@@ -15,6 +15,18 @@
     * 6.1. [Manual](#testing-manual)
     * 6.2. [Automation](#testing-automation)
 
+## <a name='revision-history'>Revision History</a>
+
+| Version   | User              | Date              | Notes                   |
+| --------: | ----------------- | ----------------- | ----------------------- |
+| 0.1       | Svetoslav Krastev | Jun 20, 2019      | Initial draft           |
+
+ 
+- [ ] Stefan Ivanov | Date:
+- [ ] Radoslav Karaivanov | Date:
+- [ ] Martin Pavlov | Date:
+- [ ] Konstantin Dinev | Date:
+
 ## <a name='overview'>1. Overview</a>
 
 `IgxDrag` provides a way to move an element by click and dragging it around. In combination with `igxDrop` directive that specifies where element can be put it allows an element to be moved from one place to another.
