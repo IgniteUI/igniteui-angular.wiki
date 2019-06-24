@@ -215,8 +215,8 @@ When the transition animation ends if a ghost is created it will be removed and 
 
     | Name | Description | Parameters | Return Type |
     |------|-------------|------------|-------------|
-    | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | duration?: number, timingFunction?: string, delay?: number, startLocation?: [`IDragLocation`](#IDragLocation), | void |
-    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | target: [`IDragLocation`](#IDragLocation)\|ElementRef, duration?: number, timingFunction?: string, delay?: number, startLocation?: [`IDragLocation`](#IDragLocation) | void |
+    | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation), | void |
+    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IDragLocation`](#IDragLocation)\|ElementRef, `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
