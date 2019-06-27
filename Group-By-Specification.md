@@ -24,6 +24,7 @@
 | 0.7     | Martin Pavlov    | May 31, 2018   | Adding visual designs                     |
 | 0.8     | Stamen Stoychev  | June 11, 2018  | Final updates                             |
 | 1.0     | Stamen Stoychev  | June 22, 2018  | Pipe and implementation amendments        |
+| 1.1     | Stamen Stoychev  | June 27, 2019  | Paging integration changes                |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -190,25 +191,30 @@ Group by works in conjunction with sorting. Grouping expressions are essentially
 
 - When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. If the sort order is set to None then grouping is removed.
 
-Grouping is achieved through two pipes that are **always** called after the sorting one. They have the following input structure:
+Grouping is achieved through a pipe that must be called after the sorting one. It has the following structure:
 
 ```typescript
-export class IgxGridPreGroupingPipe implements PipeTransform {
-    public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
-                     expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
-                     id: string, pipeTrigger: number): IGroupByResult {
-    }
-}
-
-export class IgxGridPostGroupingPipe implements PipeTransform {
+export class IgxGridGroupingPipe implements PipeTransform {
     public transform(collection: any[], expression: ISortingExpression | ISortingExpression[],
                      expansion: IGroupByExpandState | IGroupByExpandState[], defaultExpanded: boolean,
                      id: string, pipeTrigger: number): any[] {
+    }
+}
 ```
 
-The first executes the actual grouping routine that creates the group records and their hierarchy. The internal implementation for it is done through the `SortingStrategy` used and may be overridden by users. After the paging pipe pages the data, the second is responsible for flattening the data records and group records into a single collection that can be consumed by the grid template.
+It serves the purpose of processing the sorted data and creating the tree grouping structure based on the values equality. The values are compared with the `SortingStrategy`'s comparer which can be overridden by the user. Afterwards, the tree is flattened based on the groups' expansion state producing a view that can be rendered with a structural directive (such as `igxForOf`).
 
-This structure of the grid data pipes allows for paging to work on data records level without compromising the integrity of the produced grouping result.
+This result of the grouping pipe is then sent to the paging one so that all group records participate in the paging process and are part of the total page size for each page. This can be observed in the following sample with a page size of 5:
+
+![1](https://user-images.githubusercontent.com/2188411/60179516-7e7fe180-9826-11e9-8c20-89e1cbde2d48.JPG)
+
+Groups that span multiple pages are split between them. The group summary information is consistent for the whole group but the header itself is not created for each page:
+
+![2](https://user-images.githubusercontent.com/2188411/60179761-0c5bcc80-9827-11e9-988e-3e2a23e1842c.JPG)
+
+Expanding and collapsing groups would change the paging state as it alters the total amount of items participating in paging:
+
+![3](https://user-images.githubusercontent.com/2188411/60179855-4e850e00-9827-11e9-8b85-07c1e47dd0c1.JPG)
 
 The expand state has the following structure:
 
@@ -400,10 +406,10 @@ Keyboard controls include the following:
     * When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
    * When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
 * Paging 
-    * When paging is applied the data is split based on the data records only. Page count and page size are calculated based on the data records, group records are not included.
-    * Expanding/Collapsing group rows does not affect the page count/page size.
+    * When paging is applied the data is split based on flat records + group records view. Page count and page size include both item types.
+    * Expanding/Collapsing groups affect the page count/page size.
     * Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
-    * If a group spans multiple pages, expanding/collapsing that group should change its expand/collapse state on all relevant pages.
+    * If a group spans multiple pages, its group header is rendered only on the first one;
 * Virtualization
     * Group rows are virtualized.
     * Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
