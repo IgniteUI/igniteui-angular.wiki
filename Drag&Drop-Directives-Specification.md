@@ -20,7 +20,7 @@
 | Version   | User              | Date              | Notes                   |
 | --------: | ----------------- | ----------------- | ----------------------- |
 | 0.1       | Svetoslav Krastev | Jun 20, 2019      | Initial draft           |
-
+| 0.2       | Svetoslav Krastev | Jun 27, 2019      | Updated draft           |
  
 - [ ] Stefan Ivanov | Date:
 - [ ] Radoslav Karaivanov | Date:
@@ -43,14 +43,12 @@ As a developer, I want to:
 * easily use a custom ghost element that is created from the drag directive after dragging starts.
 * provide a way to set where the default/custom ghost should be rendered (what it's parent element should be).
 * ? dynamically update the custom ghost based on my provided template
-* hide the original element or easily use a placeholder for it after dragging starts.
 * have elements inside dragged elements that should not trigger dragging and can be interacted with.
 * be able to listen to events when the drag has started/ended, when clicked or when the preview element is being created.
 * be able to listen to events when element has been dropped onto a drop area.
 * provide specific data that the `igxDrag` carries so when a specific element is dropped it can be distinguished.
 * set new position in the DOM for the `igxDrag` instanced element and have animation that transitions to that new location.
 * have ability to customize the animations applied to the `igxDrag` element when interacting with it
-
 
 As an end user, I want to:
 
@@ -105,25 +103,21 @@ The `renderGhost` input is set to `true` by default which means that the base el
 
 * *Customizing the base*
 
-    Since when using a ghost element leaves us with the base element being still rendered at its original location we can hide it by setting the `hideBase` input or by completely replacing it by a placeholder.
-    The base placeholder can be specified via a template the same way as the ghost by using the `*igxDragPlaceholder`:
+    Since when using a ghost element leaves us with the base element being still rendered at its original location we can hide it by setting applying custom visibility style when dragging starts or by completely replacing its content using `ngIf`.
 
-
+    Hiding the base element:
     ```html
-    <div [igxDrag]="'Dolphin'">
+    <div [igxDrag]="'Dolphin'" [ngStyle]="{ 'visibility': dragged ? 'hidden' : 'visible' }">
         Drag me!
-        <div *igxDragPlaceholder>Pewww!</div>
     </div>
     ```
 
-    or 
+    Customizing the base content:
 
     ```html
-    <div [igxDrag]="'Dolphin'">
-        Drag me!
-        <ng-template igxDragPlaceholder>
-            <div>Pewww!</div>
-        </ng-template>
+    <div [igxDrag]="'Dolphin'" [ngStyle]="{ 'visibility': dragged ? 'hidden' : 'visible' }">
+        <div *ngIf="dragged; else originTemplate">Drag me!</div>
+        <ng-template #originTemplate>Origin!</ng-template>
     </div>
     ```
 
@@ -131,15 +125,38 @@ The `renderGhost` input is set to `true` by default which means that the base el
 
 If `renderGhost` input is set to false the dragging logic for the `igxDrag` provides dragging ability for the initialized element itself. This means that it can freely move an element around by click and hold and when released it will keep its position where it was dragged.
 
+#### Dragging using a handle
+
+The user can specify an element that is a child of the `igxDrag` by which to drag since by default the whole element is used to perform that action. It can be done using the `igxDragHandle` directive and can be applied to multiple elements inside the `igxDrag`.
+
+Example: 
+
+```html
+<div igxDrag>
+    <div igxDragHandle>X</div>
+    Drag me!
+</div>
+```
+
 #### Animations
 
-By default when an element is being dragged there are no animations applied. 
+By default when an element is being dragged there are no animations applied.
+
+The user can apply transition animation to the `igxDrag` any time, but it is advised to use it when dragging ends or the element is not currently dragged. This can be achieved using the `animateToOrigin` and the `animateTo` methods.
+
+The `animateToOrigin` method as the name suggest animates the currently dragged element or its ghost to the start position where the dragging began. The `animateTo` method animates the element to a specific location relative to the page (i.e. `pageX` and `pageY`) or to the position of a specified element. If the element is not being currently dragged it will animate anyway or create ghost and animate it to the desired position.
+
+Both function have arguments that the user can set to customize the transition animation and set duration, timing function or delay. If specific start location is set it will animate the element starting from there.
+
+When the transition animation ends if a ghost is created it will be removed and the `igxDrag` directive will return to its initial state or if no ghost is created it will keep its position. In both cases then the `onAnimationEnd` event will be triggered depending on how long the animation lasts. If no animation is applied it will triggered instantly.
+
+If the user want to have other types of animations that involve element transformations he can do that like any other element either using the Angular Animations or straight CSS Animations to either the base `igxDrag` element or its ghost. If he wants to apply them to the ghost he would need to define a custom ghost and apply animations to that element.
 
 ### <a name='functionality-drop'>3.2 Drop</a>
 
 For achieving a drop functionality with the `igxDrag` directive the `igxDrop` directive should be used. It can be applied on any kind of element and it specifies an area where the `igxDrag` can be dropped. 
 
-By default the `igxDrop` does not apply any logic to the dragged element when it is dropped onto it. The user could choose between a few different drop strategies if he would like the `igxDrop` to perform some action or he could implement his own drop logic that would result in the `igxDrag` changing its parent element.
+By default the `igxDrop` does not apply any logic to the dragged element when it is dropped onto it. The user could choose between a few different drop strategies if he would like the `igxDrop` to perform some action or he could implement his own drop logic using the provided `onDragDrop` events.
 
 The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDropStrategy` and has the following values - `Append`, `Prepend`, `Insert`:
 
@@ -149,31 +166,60 @@ The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDro
 
 * The `Insert` strategy inserts the dragged element at the dropped position. If there is a child under the element when it was dropped, the `igxDrag` instanced element will be inserted at that child's index. 
 
-If the user would like to implement its own drop logic it can easily be done by binding either to `onDrop` event from the `igxDrag` or the `onDragDrop` event from the `igxDrop` directive and executing their logic when the event is triggered. Both events should provide enough context so the user could implement their own logic. It can be achieved the following way:
+When using a specific drop strategy, its behavior can be canceled in the `onDrop` or `onDragDrop` events by setting the cancel property to true. The `onDrop` event is specific to the `igxDrag` and the `onDragDrop` event to the `igxDrop`. If the user does not have drop strategy applied to the `igxDrop` canceling the event would have no side effects.
 
-HTML:
+HTML
 ```html
 <div igxDrag (onDrop)="onDragDropped($event)"></div>
 <!-- ... -->
 <div igxDrop></div>
 ```
 
-TypeScript:
+TypeScript
 ```typescript
 public onDragDropped(event) {
     event.cancel = true;
 }
 ```
 
+If the user would like to implement its own drop logic it can easily be done by binding either to `onDrop`  or the `onDragDrop` event and executing their logic when the event is triggered. Both events should provide enough context so the user could implement it on their own.
+
 #### Animations
 
-If the user decides that he want to use transition animations when dropping an element he can do that by using Angular Animations that can be applied to the `igxDrag` by calling the `animateToOrigin` or `animateTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
+If the user decides that he want to use transition animations when dropping an element he can do that by using transition animations that can be applied to the `igxDrag` by calling the `animateToOrigin` or `animateTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
 
-The `animateToOrigin` method as the name suggest animates the currently dragged element or its ghost to the start position where the dragging began. The `animateTo` method animates the element to a specific location relative to the page (i.e. `pageX` and `pageY`) or to the position of a specified element. If the element is not being currently dragged it will animate anyway or create ghost and animate it to the desired position.
+Example:
 
-Both function provide function arguments that the user can use to customize the transition animation and set duration, timing function or delay. If specific start location is specified it will animate the element from there.
+HTML
+```html
+<div>Products:</div>
+<div #productsContainer>
+    <div *ngFor="let product of availableProducts; let i = index" [igxDrag]="{index: i}" (onRelease)="onDragReleased($event)" (onDrop)="onDragDropped($event)" (onAnimationEnd)="onDragAnimationEnd($event)">{{product}</div>
+<div>
 
-When the transition animation ends if a ghost is created it will be removed and the `igxDrag` directive will return to its initial state or if no ghost is created it will keep its position. In both cases then the `onMoveEnd` event will be triggered.
+<div>Basket:</div>
+<div igxDrop>
+    <div *ngFor="let product of basketProducts">{{product}}</div>
+</div>
+```
+
+TypeScript
+```typescript
+public availableProducts = ["milk", "cheese", "banana"];
+public basketProducts = [];
+
+public onDragReleased(event) {
+    event.owner.animateToOrigin();
+}
+public onDragDropped(event) {
+    event.owner.animateTo(event.dropDirective.element);
+}
+public onDragAnimationEnd(event) {
+    const removeIndex = event.owner.data.index;
+    const removedElem = availableProducts.splice(removeIndex, 1);
+    basketProducts.push(removedElem);
+}
+```
 
 ## <a name='api'>4. API</a>
 
@@ -188,8 +234,7 @@ When the transition animation ends if a ghost is created it will be removed and 
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
     | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
-    | `hideBase` | Sets if the base element when a drag ghost is created should hide. Will working only in conjunction with the `renderGhost` input. | boolean| false |
-    | `linkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `linkChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
 
     *Outputs*
 
@@ -197,8 +242,8 @@ When the transition animation ends if a ghost is created it will be removed and 
     |------|-------------|------------|------------|
     | `onMoveStart` | Event triggered when any movement starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
     | `onDrag` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
-    | `onRelease` | Event triggered when the user releases the element. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
-    | `onMoveEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onRelease` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
     | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
@@ -225,7 +270,7 @@ When the transition animation ends if a ghost is created it will be removed and 
     | Name | Description | Type | Default value |
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
-    | `linkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `linkChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
 
     *Outputs*
 
@@ -264,27 +309,6 @@ When the transition animation ends if a ghost is created it will be removed and 
     |------|-------------|------------|------------|
     | `onCreate` | Event triggered after it has been created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
     | `onDestroy` | Event triggered right before being destroyed | false |  [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
-
-* <a name='api-placeholder'>**IgxDragPlaceholder**</a>
-
-    *Inputs*
-
-    | Name | Description | Type | Default value |
-    |------|-------------|------|---------------|
-    | - | - | - | - |
-
-    *Properties*
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | `elementRef` | Contains the reference to the placeholder element when rendered. | ElementRef |
-
-    *Outputs*
-
-    | Name | Description | Cancelable | Parameters |
-    |------|-------------|------------|------------|
-    | `onCreate` | Triggered after it has been created | false | [`IDragPlaceholderBaseEventArgs`](#IDragPlaceholderBaseEventArgs) |
-    | `onDestroy` | Triggered right before being destroyed | false | [`IDragPlaceholderBaseEventArgs`](#IDragPlaceholderBaseEventArgs) |
 
 ### <a name='interfaces'>4.2. Interfaces</a>
 
@@ -342,13 +366,6 @@ When the transition animation ends if a ghost is created it will be removed and 
     | `dragDirective` | The owner `igxDrag` directive that created/destroyed the ghost. | `IgxDragDirective` |
     | `offsetX` | Sets/Gets how many pixels the ghost should offset from the current pointer location on X axis | number | Dynamic, based on where the user initiates dragging |
     | `offsetY` | Sets/Gets how many pixels the ghost should offset from the current pointer location on Y axis | number | Dynamic, based on where the user initiates dragging |
-
-* <a name='IDragPlaceholderBaseEventArgs'>**IDragPlaceholderBaseEventArgs** </a>
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | `owner` | Null or the owner directive that was used to specify custom placeholder of the base element. | `IgxDragPlaceholderDirective` |
-    | `dragDirective` | The owner `igxDrag` directive that created/destroyed the ghost. | `IgxDragDirective` |
 
 * <a name='IDropBaseEventArgs'>**IDropBaseEventArgs** </a>
 
