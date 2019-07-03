@@ -43,8 +43,8 @@ As an end user:
 - I want to be able to select the number of records displayed per page
 - I want to see on which Grid page I am currently on
 - I want to know what is the total number of pages according to the number of records displayed
-- I want to be able to navigate to the first/last Grid page through a button icon
-- I want to be able to navigate to the next/previous Grid page through a button icon
+- I want to be able to navigate to the first/last Grid page through the icon button 
+- I want to be able to navigate to the next/previous Grid page through the icon button
 
 
 As a developer:
