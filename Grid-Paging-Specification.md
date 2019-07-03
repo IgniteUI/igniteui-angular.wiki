@@ -38,7 +38,7 @@ The Grid Paging Component is used to:
 
 ## <a name='user-stories'>3. User Stories</a>
 
-* As an end user:
+As an end user:
 - I want to see how many records are currently being displayed per page
 - I want to be able to select the number of records displayed per page
 - I want to see on which Grid page I am currently on
@@ -46,7 +46,8 @@ The Grid Paging Component is used to:
 - I want to be able to navigate to the first/last Grid page through a button icon
 - I want to be able to navigate to the next/previous Grid page through a button icon
 
-* As a developer:
+
+As a developer:
 - I want to be able to set the number of records shown per page
 - I want to be able to set Grid Paging display density 
 - I want to be able to enable/disable Pager buttons and Dropdown
