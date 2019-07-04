@@ -144,7 +144,7 @@ When multiple channels are applied to an `igxDrag` and one of them matches one o
 
 Using the `linkChannel` input on both `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
 
->**When using either single or multiple channels using an array, each channel is compared using the `Strict Equality` comparison.**
+>**When assigning either single or multiple channels using an array, each channel is compared using the `Strict Equality` comparison.**
 
 *Example:*
 
