@@ -223,7 +223,11 @@ HTML
 ```html
 <div>Products:</div>
 <div #productsContainer>
-    <div *ngFor="let product of availableProducts; let i = index" [igxDrag]="{index: i}" (igxDragOnRelease)="onDragReleased($event)" (igxDragOnDrop)="onDragDropped($event)" (igxDragOnAnimationEnd)="onDragAnimationEnd($event)">{{product}</div>
+    <div *ngFor="let product of availableProducts; let i = index" [igxDrag]="{index: i}"
+        (igxDragOnRelease)="onDragReleased($event)" (igxDragOnDrop)="onDragDropped($event)"
+        (igxDragOnAnimationEnd)="onDragAnimationEnd($event)">
+        {{product}
+    </div>
 <div>
 
 <div>Basket:</div>
