@@ -85,3 +85,5 @@
 **[Advanced Filter Dialog Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Advanced-Filter-Dialog)**
 
 **[Date Picker Input Specification](https://github.com/IgniteUI/igniteui-angular/wiki/DatePicker-Input-Specification)**
+
+**[Drag and Drop Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Drag&Drop-Directives-Specification)**
