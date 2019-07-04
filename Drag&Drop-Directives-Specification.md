@@ -129,7 +129,9 @@ If `renderGhost` input is set to false the dragging logic for the `igxDrag` prov
 
 The user can specify an element that is a child of the `igxDrag` by which to drag since by default the whole element is used to perform that action. It can be done using the `igxDragHandle` directive and can be applied to multiple elements inside the `igxDrag`.
 
-Example: 
+When multiple channels are applied to an `igxDrag` and one of them matches one of applied channels to an `igxDrop`, then all events and applied behaviors would be executed when that element is dropped.
+
+*Example:*
 
 ```html
 <div igxDrag>
@@ -137,6 +139,27 @@ Example:
     Drag me!
 </div>
 ```
+
+#### Linking Drag to Drop element
+
+Using the `linkChannel` input on both `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
+
+>**When using either single or multiple channels using an array, each channel is compared using the `Strict Equality` comparison.**
+
+*Example:*
+
+```html
+<div igxDrag [channel]="['Mammals', 'Land']"> Human </div>
+<div igxDrag [channel]="['Mammals', 'Water']"> Dolphin </div>
+<div igxDrag [channel]="['Insects', 'Air']"> Butterfly </div>
+<div igxDrag [channel]="['Insects', 'Land']"> Ant </div>
+
+<div igxDrop [channel]="['Mammals']"> Mammals </div>
+<div igxDrop [channel]="['Insects']"> Insects </div>
+<div igxDrop [channel]="['Land']"> Land </div>
+```
+
+As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' class but not in the 'Insects' class, where only the `Butterfly` and `Bee` can be dropped. Same for the 'Land' drop area where only `Ant` and `Human` can be dropped.
 
 #### Animations
 
@@ -158,6 +181,8 @@ For achieving a drop functionality with the `igxDrag` directive the `igxDrop` di
 
 By default the `igxDrop` does not apply any logic to the dragged element when it is dropped onto it. The user could choose between a few different drop strategies if he would like the `igxDrop` to perform some action or he could implement his own drop logic using the provided `onDragDrop` events.
 
+#### Drop Strategies
+
 The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDropStrategy` and has the following values - `Append`, `Prepend`, `Insert`:
 
 * As the names suggest the first `Append` strategy inserts the dropped element as a last child. 
@@ -166,7 +191,11 @@ The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDro
 
 * The `Insert` strategy inserts the dragged element at the dropped position. If there is a child under the element when it was dropped, the `igxDrag` instanced element will be inserted at that child's index. 
 
+#### Canceling a Drop Strategy
+
 When using a specific drop strategy, its behavior can be canceled in the `onDrop` or `onDragDrop` events by setting the cancel property to true. The `onDrop` event is specific to the `igxDrag` and the `onDragDrop` event to the `igxDrop`. If the user does not have drop strategy applied to the `igxDrop` canceling the event would have no side effects.
+
+*Example:*
 
 HTML
 ```html
@@ -188,7 +217,7 @@ If the user would like to implement its own drop logic it can easily be done by 
 
 If the user decides that he want to use transition animations when dropping an element he can do that by using transition animations that can be applied to the `igxDrag` by calling the `animateToOrigin` or `animateTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
 
-Example:
+*Example:*
 
 HTML
 ```html
