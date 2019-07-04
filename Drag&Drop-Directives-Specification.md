@@ -149,14 +149,14 @@ Using the `linkChannel` input on both `igxDrag` and `igxDrop` directives the use
 *Example:*
 
 ```html
-<div igxDrag [linkChannel]="['Mammals', 'Land']"> Human </div>
-<div igxDrag [linkChannel]="['Mammals', 'Water']"> Dolphin </div>
-<div igxDrag [linkChannel]="['Insects', 'Air']"> Butterfly </div>
-<div igxDrag [linkChannel]="['Insects', 'Land']"> Ant </div>
+<div igxDrag [igxDragLinkChannel]="['Mammals', 'Land']"> Human </div>
+<div igxDrag [igxDragLinkChannel]="['Mammals', 'Water']"> Dolphin </div>
+<div igxDrag [igxDragLinkChannel]="['Insects', 'Air']"> Butterfly </div>
+<div igxDrag [igxDragLinkChannel]="['Insects', 'Land']"> Ant </div>
 
-<div igxDrop [linkChannel]="['Mammals']"> Mammals </div>
-<div igxDrop [linkChannel]="['Insects']"> Insects </div>
-<div igxDrop [linkChannel]="['Land']"> Land </div>
+<div igxDrop [igxDropLinkChannel]="['Mammals']"> Mammals </div>
+<div igxDrop [igxDropLinkChannel]="['Insects']"> Insects </div>
+<div igxDrop [igxDropLinkChannel]="['Land']"> Land </div>
 ```
 
 As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' class but not in the 'Insects' class, where only the `Butterfly` and `Bee` can be dropped. Same for the 'Land' drop area where only `Ant` and `Human` can be dropped.
@@ -199,7 +199,7 @@ When using a specific drop strategy, its behavior can be canceled in the `onDrop
 
 HTML
 ```html
-<div igxDrag (onDrop)="onDragDropped($event)"></div>
+<div igxDrag (igxDragOnDrop)="onDragDropped($event)"></div>
 <!-- ... -->
 <div igxDrop></div>
 ```
@@ -223,7 +223,7 @@ HTML
 ```html
 <div>Products:</div>
 <div #productsContainer>
-    <div *ngFor="let product of availableProducts; let i = index" [igxDrag]="{index: i}" (onRelease)="onDragReleased($event)" (onDrop)="onDragDropped($event)" (onAnimationEnd)="onDragAnimationEnd($event)">{{product}</div>
+    <div *ngFor="let product of availableProducts; let i = index" [igxDrag]="{index: i}" (igxDragOnRelease)="onDragReleased($event)" (igxDragOnDrop)="onDragDropped($event)" (igxDragOnAnimationEnd)="onDragAnimationEnd($event)">{{product}</div>
 <div>
 
 <div>Basket:</div>
