@@ -80,4 +80,4 @@
 * [igxFocus Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxFocusDirective-Specification)
 * [igxTextHighlight Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive)
 * [igxTooltipDirective Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Tooltip-Specification)
-* [Drag and Drop Directives Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Drag&Drop-Directives-Specification)
+* [Drag and Drop Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Drag&Drop-Directives-Specification)
