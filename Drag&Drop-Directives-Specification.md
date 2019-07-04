@@ -149,14 +149,14 @@ Using the `linkChannel` input on both `igxDrag` and `igxDrop` directives the use
 *Example:*
 
 ```html
-<div igxDrag [channel]="['Mammals', 'Land']"> Human </div>
-<div igxDrag [channel]="['Mammals', 'Water']"> Dolphin </div>
-<div igxDrag [channel]="['Insects', 'Air']"> Butterfly </div>
-<div igxDrag [channel]="['Insects', 'Land']"> Ant </div>
+<div igxDrag [linkChannel]="['Mammals', 'Land']"> Human </div>
+<div igxDrag [linkChannel]="['Mammals', 'Water']"> Dolphin </div>
+<div igxDrag [linkChannel]="['Insects', 'Air']"> Butterfly </div>
+<div igxDrag [linkChannel]="['Insects', 'Land']"> Ant </div>
 
-<div igxDrop [channel]="['Mammals']"> Mammals </div>
-<div igxDrop [channel]="['Insects']"> Insects </div>
-<div igxDrop [channel]="['Land']"> Land </div>
+<div igxDrop [linkChannel]="['Mammals']"> Mammals </div>
+<div igxDrop [linkChannel]="['Insects']"> Insects </div>
+<div igxDrop [linkChannel]="['Land']"> Land </div>
 ```
 
 As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' class but not in the 'Insects' class, where only the `Butterfly` and `Bee` can be dropped. Same for the 'Land' drop area where only `Ant` and `Human` can be dropped.
