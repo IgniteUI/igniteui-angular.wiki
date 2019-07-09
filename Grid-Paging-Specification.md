@@ -75,10 +75,12 @@ Compact
 
 
 **4.3 Pagination with a Tree Grid**
+
 If paging is integrated with Tree Grid, the number of displayed items includes all rows regardless of the level they belong to. Because of that, if I, as an end user, collapse/expand some of the rows that have nested items, that would affect the total number of pages within the grid. Minimum number of pages is displayed when all top level rows are collapsed. Maximum number of pages is displayed when all available rows are expanded. 
 <a href="https://ibb.co/Nrkcx7H"><img src="https://i.ibb.co/C6XRBWT/Tree-Grid.png" alt="Tree-Grid" border="0"></a>
 
 **4.4 Pagination with a Hierarchical Grid**
+
 If paging is integrated with Hierarchical Grid, then each grid (that have at least one item) has its own paging. If a grid does not have any records, then Paging is not displayed.
 
 <a href="https://ibb.co/dBxbv22"><img src="https://i.ibb.co/b1DHVBB/Hierarhical-Grid-1.png" alt="Hierarhical-Grid-1" border="0"></a>
