@@ -84,7 +84,7 @@ If paging is integrated with Tree Grid, the number of displayed items includes a
 
 **4.4 Pagination with a Hierarchical Grid**
 
-If paging is integrated with Hierarchical Grid, then each grid (that have at least one item) has its own paging. If a grid does not have any records, then Paging is not displayed. Note that the Paging component on the top parent level is indicating the number of items only on its level, without including nested items.
+If paging is integrated with Hierarchical Grid, then each grid (that have at least one item) has its own paging. If a grid does not have any records, then Paging is not displayed. Note that the Paging component on the top parent level is indicating the number of items only on its level, without including nested items.//**here also explain that paging is enabled per grid, so we may have a page-able root-level grid and all the others inside of it can be not-page-able or any such combination basically
 
 <a href="https://ibb.co/dBxbv22"><img src="https://i.ibb.co/b1DHVBB/Hierarhical-Grid-1.png" alt="Hierarhical-Grid-1" border="0"></a>
 
