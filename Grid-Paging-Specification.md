@@ -55,11 +55,11 @@ As a developer:
 
 
 ## <a name='Functionality'>4. Functionality</a>
-### 4.1 Overview:
+**4.1 Overview:**
 The Grid Paging component is attached to the Grid bottom and if the Grid includes Summary, then Paging row is placed after the Summaries. As an end user, I can change the number of records displayed per page through the dropdown that by default is positioned in the left end of the Paging row. Changing the number of records displayed per page may result in change of the total number of Grid pages. As an end user, I can move to the first/last or next/previous page through the icon buttons that are by default placed in the right end of the Paging row.
 
 
-### 4.2 Paging display density for Comfortable, Cozy and Compact.
+**4.2 Display density - Comfortable, Cozy and Compact**
 
 Comfortable
 
@@ -75,6 +75,12 @@ Compact
 <a href="https://ibb.co/FY6HdK9"><img src="https://i.ibb.co/t2BL14S/Compact.png" alt="Compact" border="0"></a>
 
 
+**4.3 Pagination with a Tree Grid **
+
+When pagination is integrated with Tree Grid, the number of displayed items includes all rows regardless of the level they belong to. Because of that, if I, as an end user, collapse/expand some of the rows that have nested items, that would affect the total number of pages within the grid. Minimum number of pages is displayed when all top level rows are collapsed. Maximum number of pages is displayed when all available rows are expanded. 
+<a href="https://ibb.co/Dw1RX5M"><img src="https://i.ibb.co/JrcsL5p/Tree-Grid.png" alt="Tree-Grid" border="0"></a>
+
+**4.4 Pagination with a Hierarchical Grid **
 
 
 ### Acceptance criteria 
