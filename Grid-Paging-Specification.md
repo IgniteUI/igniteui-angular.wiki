@@ -56,20 +56,21 @@ As a developer:
 
 ## <a name='Functionality'>4. Functionality</a>
 **4.1 Overview:**
+
 The Grid Paging component is attached to the Grid bottom and if the Grid includes Summary, then Paging row is placed after the Summaries. As an end user, I can change the number of records displayed per page through the dropdown that by default is positioned in the left end of the Paging row. As an end user, I can move to the first/last or next/previous page through the icon buttons that are by default placed in the right end of the Paging row. Changing the number of rows displayed per page may result in change of the total number of Grid pages. The number of pages depends on the total number of grid rows and the rows displayed per page.
 
 
 **4.2 Display density - Comfortable, Cozy and Compact**
 
-Comfortable
+- Comfortable
 
 <a href="https://ibb.co/xG60rRd"><img src="https://i.ibb.co/QnMRx1t/Comfortable.png" alt="Comfortable" border="0"></a>
 
-Cozy
+- Cozy
 
 <a href="https://ibb.co/LYfqjKr"><img src="https://i.ibb.co/6r5p9Q8/Cosy.png" alt="Cosy" border="0"></a>
 
-Compact
+- Compact
 
 <a href="https://ibb.co/CP4Pwq2"><img src="https://i.ibb.co/tLnLHSX/Compact.png" alt="Compact" border="0"></a>
 
@@ -78,6 +79,7 @@ Compact
 
 If paging is integrated with Tree Grid, the number of displayed items includes all rows regardless of the level they belong to. Because of that, if I, as an end user, collapse/expand some of the rows that have nested items, that would affect the total number of pages within the grid. Minimum number of pages is displayed when all top level rows are collapsed. Maximum number of pages is displayed when all available rows are expanded. 
 <a href="https://ibb.co/Nrkcx7H"><img src="https://i.ibb.co/C6XRBWT/Tree-Grid.png" alt="Tree-Grid" border="0"></a>
+
 
 **4.4 Pagination with a Hierarchical Grid**
 
