@@ -63,22 +63,21 @@ The Grid Paging component is attached to the Grid bottom and if the Grid include
 
 Comfortable
 
-<a href="https://ibb.co/Zg43gF8"><img src="https://i.ibb.co/6t92tTP/Comfortable.png" alt="Comfortable" border="0"></a>
+<a href="https://ibb.co/xG60rRd"><img src="https://i.ibb.co/QnMRx1t/Comfortable.png" alt="Comfortable" border="0"></a>
 
 Cozy
 
-<a href="https://ibb.co/t8RyNL9"><img src="https://i.ibb.co/3BKt8Rn/Cosy.png" alt="Cosy" border="0"></a>
-
+<a href="https://ibb.co/LYfqjKr"><img src="https://i.ibb.co/6r5p9Q8/Cosy.png" alt="Cosy" border="0"></a>
 
 Compact
 
-<a href="https://ibb.co/FY6HdK9"><img src="https://i.ibb.co/t2BL14S/Compact.png" alt="Compact" border="0"></a>
+<a href="https://ibb.co/CP4Pwq2"><img src="https://i.ibb.co/tLnLHSX/Compact.png" alt="Compact" border="0"></a>
 
 
 **4.3 Pagination with a Tree Grid **
 
 When pagination is integrated with Tree Grid, the number of displayed items includes all rows regardless of the level they belong to. Because of that, if I, as an end user, collapse/expand some of the rows that have nested items, that would affect the total number of pages within the grid. Minimum number of pages is displayed when all top level rows are collapsed. Maximum number of pages is displayed when all available rows are expanded. 
-<a href="https://ibb.co/Dw1RX5M"><img src="https://i.ibb.co/JrcsL5p/Tree-Grid.png" alt="Tree-Grid" border="0"></a>
+<a href="https://ibb.co/Nrkcx7H"><img src="https://i.ibb.co/C6XRBWT/Tree-Grid.png" alt="Tree-Grid" border="0"></a>
 
 **4.4 Pagination with a Hierarchical Grid **
 
