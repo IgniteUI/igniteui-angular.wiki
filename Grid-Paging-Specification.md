@@ -31,7 +31,7 @@
 
 ## <a name='overview'>2. Overview</a>
 The Grid Paging Component is used to:
-- inform the user on which Grid page he is currently on
+- inform the user on which Grid page he currently is
 - allow navigation to the previous/next and first/last pages of the Grid content
 - to inform the user how many records are being displayed per page and to let him select number of records to be displayed per page
 
