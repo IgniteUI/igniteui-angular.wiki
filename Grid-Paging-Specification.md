@@ -41,8 +41,8 @@ The Grid Paging Component is used to:
 As an end user:
 - I want to see how many records are currently being displayed per page
 - I want to be able to select the number of records displayed per page
-- I want to see on which Grid page I am currently on
-- I want to know what is the total number of pages according to the number of records displayed
+- I want to see on which Grid page I currently am
+- I want to know what is the total number of pages according to the number of records displayed //**not clear do you mean number of pages???**
 - I want to be able to navigate to the first/last Grid page through the icon button 
 - I want to be able to navigate to the next/previous Grid page through the icon button
 
@@ -52,6 +52,7 @@ As a developer:
 - I want to be able to set Grid Paging display density 
 - I want to be able to enable/disable Pager buttons and Dropdown
 - I want to be able to apply theme on the Paging according to the Grid theme
+//**add a story for the template**
 
 
 ## <a name='Functionality'>4. Functionality</a>
