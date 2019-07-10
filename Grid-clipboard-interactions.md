@@ -6,6 +6,15 @@
 |     1.0 | Radoslav Karaivanov | 07/10/2019    | Initial draft   |
 |     1.1 | Zdravko Kolev       | 07/10/2019    | Finalizing spec |
 
+### Table of content
+
+1. [Overview](#overview)
+3. [Functionality](#functionality)
+4. [Implementation](#implementation)
+4. [Issues and limitations](#issues-and-limitations)
+6. [API](#api)
+5. [Test Scenarios](#test-scenarios)
+
 ## Overview
 The premise of this document is to expose a sufficiently fast, easy and customizable
 way of transferring data in/out of the grid through the current selection. The main idea
@@ -36,15 +45,13 @@ defined by the browser and operating system. Thus for the copy and paste behavio
 
 ## Implementation
 There is a new @Input property object exposed from the grid - `clipboardOptions`,
-and a new @Output notifing when copy is performed.
-
+and a new @Output `onGridCopy` notifying when a copy is performed.
 
 ## Issues and limitations
 
 1. Both the **cut** and **copy** events are not natively supported in Internet Explorer. The exception is the
 **paste** event (IE 11) which is emitted but does not expose the `clipboardData` property in the event.
-2. The copy behavior is disabled while a the grid is in edit mode.
-
+2. The copy behavior is disabled while the grid is in edit mode.
 
 ## API
 
@@ -57,16 +64,26 @@ and a new @Output notifing when copy is performed.
 | separator      | The string separator to use the for formatting the data in the clipboard | String  | `\t`          |
 
 
-
 #### @Outputs
 | Name       | Description                                                                | Cancelable | Event arguments     |
 | ---------- | -------------------------------------------------------------------------- | ---------- | ------------------- |
 | onGridCopy | Emitted before processing the selected cells and writing to the clipboard. | True       | IGridClipboardEvent |
 
-**Note:** When the `IGridClipboardEvent` is cancelled the default browser copy behavior takes place.
+**Note:** When the `IGridClipboardEvent` is canceled the default browser copy behavior takes place.
 
 #### IGridClipboardEvent
 | Name   | Description                                            | Type       | Default value |
 | ------ | ------------------------------------------------------ | ---------- | ------------- |
 | data   | The data from the all the selected cells in the grid   | Array<any> | `[]`          |
 | cancel | When canceled the default browser behavior takes place | Boolean    | `false`       |
+
+## Test scenarios
+#### Automation 
+- Copy data with default settings
+- Copy data when there are no selected cells
+- Copy data with different separator
+- Copy data without headers
+- Copy data with Disabled `clipboardOptions`
+- With Disabled copyFormatters
+- Cancel `onGridCopy` event
+- Copy when there is a cell in edit mode
