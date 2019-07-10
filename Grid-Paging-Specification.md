@@ -50,7 +50,7 @@ As an end user:
 As a developer:
 - I want to be able to set the number of records shown per page
 - I want to be able to set Grid Paging display density 
-- I want to be able to enable/disable Pager buttons and Dropdown
+- I want to be able to enable/disable/hide Pager buttons and Dropdown
 - I want to be able to apply theme on the Paging according to the Grid theme
 //**add a story for the template**
 
