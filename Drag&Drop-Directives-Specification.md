@@ -142,21 +142,21 @@ When multiple channels are applied to an `igxDrag` and one of them matches one o
 
 #### Linking Drag to Drop element
 
-Using the `linkChannel` input on both `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
+Using the `dragLinkTo` and `dropLinkTo` input on respectively `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
 
 >**When assigning either single or multiple channels using an array, each channel is compared using the `Strict Equality` comparison.**
 
 *Example:*
 
 ```html
-<div igxDrag [igxDragLinkChannel]="['Mammals', 'Land']"> Human </div>
-<div igxDrag [igxDragLinkChannel]="['Mammals', 'Water']"> Dolphin </div>
-<div igxDrag [igxDragLinkChannel]="['Insects', 'Air']"> Butterfly </div>
-<div igxDrag [igxDragLinkChannel]="['Insects', 'Land']"> Ant </div>
+<div igxDrag [dragLinkTo]="['Mammals', 'Land']"> Human </div>
+<div igxDrag [dragLinkTo]="['Mammals', 'Water']"> Dolphin </div>
+<div igxDrag [dragLinkTo]="['Insects', 'Air']"> Butterfly </div>
+<div igxDrag [dragLinkTo]="['Insects', 'Land']"> Ant </div>
 
-<div igxDrop [igxDropLinkChannel]="['Mammals']"> Mammals </div>
-<div igxDrop [igxDropLinkChannel]="['Insects']"> Insects </div>
-<div igxDrop [igxDropLinkChannel]="['Land']"> Land </div>
+<div igxDrop [dropLinkTo]="['Mammals']"> Mammals </div>
+<div igxDrop [dropLinkTo]="['Insects']"> Insects </div>
+<div igxDrop [dropLinkTo]="['Land']"> Land </div>
 ```
 
 As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' class but not in the 'Insects' class, where only the `Butterfly` and `Bee` can be dropped. Same for the 'Land' drop area where only `Ant` and `Human` can be dropped.
@@ -269,7 +269,7 @@ public onDragAnimationEnd(event) {
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
     | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
-    | `linkChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `dragLinkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
 
     *Outputs*
 
@@ -305,7 +305,7 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type | Default value |
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
-    | `linkChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `dropLinkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
 
     *Outputs*
 
@@ -328,9 +328,9 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Type | Default value |
     |------|-------------|------|---------------|
-    | `host` | Set the parent element of the ghost to which it will be attached to. | HTMLElement, ElementRef | null |
-    | `offsetX` | Sets how many pixels the ghost should offset from the current pointer location on X axis | number | Dynamic, based on where the user initiates dragging |
-    | `offsetY` | Sets how many pixels the ghost should offset from the current pointer location on Y axis | number | Dynamic, based on where the user initiates dragging |
+    | `host` / `igxDragGhostHost` | Set the parent element of the ghost to which it will be attached to. | HTMLElement, ElementRef | null |
+    | `offsetX` / `igxDragGhostOffsetX` | Sets how many pixels the ghost should offset from the current pointer location on X axis | number | Dynamic, based on where the user initiates dragging |
+    | `offsetY` / `igxDragGhostOffsetY` | Sets how many pixels the ghost should offset from the current pointer location on Y axis | number | Dynamic, based on where the user initiates dragging |
 
     *Properties*
 
@@ -342,8 +342,8 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Cancelable | Parameters |
     |------|-------------|------------|------------|
-    | `onCreate` | Event triggered after it has been created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
-    | `onDestroy` | Event triggered right before being destroyed | false |  [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onCreate` / `igxDragGhostOnCreate` | Event triggered after it has been created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onDestroy` / `igxDragGhostOnDestroy` | Event triggered right before being destroyed | false |  [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
 ### <a name='interfaces'>4.2. Interfaces</a>
 
