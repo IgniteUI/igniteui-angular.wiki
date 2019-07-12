@@ -371,6 +371,8 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type |
     |------|-------------|------|
     | `cancel` | Property specifying if the default logic which that event is related should be canceled | boolean |
+    | `newPageX` | The new pageX position that the igxDrag will set next. It can be overridden. | number |
+    | `newPageY` | The new pageX position that the igxDrag will set next. It can be overridden. | number |
 
 * <a name='IDragEnterLeaveEventArgs'>**IDragEnterLeaveEventArgs** </a>
 
