@@ -289,12 +289,13 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. If it is currently being dragged it will get the new location or the location of the ghost | [`IDragLocation`](#IDragLocation) |
+    | `location` | Gets the current location of the element relative to the page. If ghost is enabled it will get the location of the ghost, if the user is not currently dragging it will return the location of the base element. | [`IDragLocation`](#IDragLocation) |
 
     *Methods*
 
     | Name | Description | Parameters | Return Type |
     |------|-------------|------------|-------------|
+    | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`IDragLocation`](#IDragLocation) | void |
     | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation), | void |
     | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IDragLocation`](#IDragLocation)\|ElementRef, `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation) | void |
 
@@ -436,4 +437,27 @@ public onDragAnimationEnd(event) {
 
 ### <a name='testing-manual'>6.1. Manual</a>
 
+#### IdxDrag
+
+#### IgxDrop (combined with igxDrag)
+
 ### <a name='testing-automation'>6.2. Automation</a>
+
+#### IdxDrag
+
+* Should correctly initialize drag and drop directives
+* Should create drag ghost element and trigger onGhostCreated/onGhostDestroyed/onCreate/onDestroy.
+* Should trigger onDragStart,onDragMove and onDragEnd events in correct order.
+* Should trigger igxDrag onEnter/onLeave events when it enters and leaves igxDrop area.
+* Should trigger igxDrag onDrop event when it is dropped onto and igxDrop area.
+* Should correctly move igxDrag element when no ghost is rendered relative to mouse move start.
+* Should not apply `dragTolerance` when dragging starts when it is being set to 0 and no ghost is rendered;
+* Should position ghost at the same position relative to the mouse when drag started.
+* Should position ghost at the same position relative to the mouse when drag started when host is defined.
+* Should position custom ghost correctly at the same position relative to mouse where drag started.
+* Should position custom ghost relative to the mouse using offsetX and offsetY correctly.
+* Should position custom ghost relative to the mouse using offsetX and offsetY correctly.
+
+#### IgxDrop
+
+* Should trigger onEnter, onDrop and onLeave events when element is dropped inside igxDrop element
