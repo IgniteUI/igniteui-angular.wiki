@@ -275,9 +275,9 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Cancelable | Parameters |
     |------|-------------|------------|------------|
-    | `onMoveStart` | Event triggered when any movement starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
-    | `onDrag` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
-    | `onRelease` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onDragStart` | Event triggered when any movement starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onDragMove` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
+    | `onDragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
     | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
     | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
