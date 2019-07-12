@@ -275,10 +275,10 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Cancelable | Parameters |
     |------|-------------|------------|------------|
-    | `onDragStart` | Event triggered when any movement starts. | true | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onDragStart` | Event triggered when any movement starts. | true | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
     | `onDragMove` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
-    | `onDragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
-    | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs) |
+    | `onDragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
+    | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
     | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
@@ -354,7 +354,7 @@ public onDragAnimationEnd(event) {
     | `pageX` | The far left location of the drag element relative to the page horizontally. | number |
     | `pageY` | The far top location of the drag element relative to the page vertically. | number |
 
-* <a name='IDragMoveBaseEventArgs'>**IDragMoveBaseEventArgs** </a>
+* <a name='IDragBaseEventArgs'>**IDragBaseEventArgs** </a>
 
     | Name | Description | Type |
     |------|-------------|------|
@@ -366,7 +366,7 @@ public onDragAnimationEnd(event) {
     | `pageY` | The current pageY position of pointer that initiated the drag. | number |
 
 * <a name='IDragMoveEventArgs'>**IDragMoveEventArgs** </a>
-    > Extends [`IDragMoveBaseEventArgs`](#IDragMoveBaseEventArgs).
+    > Extends [`IDragBaseEventArgs`](#IDragBaseEventArgs).
 
     | Name | Description | Type |
     |------|-------------|------|
