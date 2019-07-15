@@ -133,21 +133,21 @@ When multiple channels are applied to an `igxDrag` and one of them matches one o
 
 #### Linking Drag to Drop element
 
-Using the `dragLinkTo` and `dropLinkTo` input on respectively `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
+Using the `dragChannel` and `dropChannel` input on respectively `igxDrag` and `igxDrop` directives the user can link different elements to interact only between each other. For example if an `igxDrag` element needs to be constrained so it can be dropped on specific `igxDrop` element and not all available this can easily be achieved by assigning them same channel.
 
 >**When assigning either single or multiple channels using an array, each channel is compared using the `Strict Equality` comparison.**
 
 *Example:*
 
 ```html
-<div igxDrag [dragLinkTo]="['Mammals', 'Land']"> Human </div>
-<div igxDrag [dragLinkTo]="['Mammals', 'Water']"> Dolphin </div>
-<div igxDrag [dragLinkTo]="['Insects', 'Air']"> Butterfly </div>
-<div igxDrag [dragLinkTo]="['Insects', 'Land']"> Ant </div>
+<div igxDrag [dragChannel]="['Mammals', 'Land']"> Human </div>
+<div igxDrag [dragChannel]="['Mammals', 'Water']"> Dolphin </div>
+<div igxDrag [dragChannel]="['Insects', 'Air']"> Butterfly </div>
+<div igxDrag [dragChannel]="['Insects', 'Land']"> Ant </div>
 
-<div igxDrop [dropLinkTo]="['Mammals']"> Mammals </div>
-<div igxDrop [dropLinkTo]="['Insects']"> Insects </div>
-<div igxDrop [dropLinkTo]="['Land']"> Land </div>
+<div igxDrop [dropChannel]="['Mammals']"> Mammals </div>
+<div igxDrop [dropChannel]="['Insects']"> Insects </div>
+<div igxDrop [dropChannel]="['Land']"> Land </div>
 ```
 
 As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' class but not in the 'Insects' class, where only the `Butterfly` and `Bee` can be dropped. Same for the 'Land' drop area where only `Ant` and `Human` can be dropped.
@@ -259,7 +259,7 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
-    | `dragLinkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `dragChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
     | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
     | `ghostTemplate` | A custom template for the ghost element that completely replaces the default one. | TempalteRef<any> | undefined |
     | `ghostHost` | Sets the element to which the drag ghost element will be appended to. By default it's set to null and the ghost element is appended to the body. | ElementRef | undefined |
@@ -301,7 +301,7 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type | Default value |
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
-    | `dropLinkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `dropChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
 
     *Outputs*
 
