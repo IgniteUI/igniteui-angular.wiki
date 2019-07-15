@@ -425,18 +425,26 @@ public onDragAnimationEnd(event) {
 #### IdxDrag
 
 * Should correctly initialize drag and drop directives
-* Should create drag ghost element and trigger onGhostCreated/onGhostDestroyed/onCreate/onDestroy.
-* Should trigger onDragStart,onDragMove and onDragEnd events in correct order.
-* Should trigger igxDrag onEnter/onLeave events when it enters and leaves igxDrop area.
-* Should trigger igxDrag onDrop event when it is dropped onto and igxDrop area.
-* Should correctly move igxDrag element when no ghost is rendered relative to mouse move start.
-* Should not apply `dragTolerance` when dragging starts when it is being set to 0 and no ghost is rendered;
+* Should create drag ghost element and trigger `onGhostCreated`/`onGhostDestroyed`.
+* Should trigger `onDragStart`,`onDragMove` and `onDragEnd` events in correct order.
+* Should trigger igxDrag `onEnter`/`onLeave` events when it enters and leaves igxDrop area.
+* Should trigger igxDrag `onDrop` event when it is dropped onto and igxDrop area.
 * Should position ghost at the same position relative to the mouse when drag started.
 * Should position ghost at the same position relative to the mouse when drag started when host is defined.
 * Should position custom ghost correctly at the same position relative to mouse where drag started.
-* Should position custom ghost relative to the mouse using offsetX and offsetY correctly.
-* Should position custom ghost relative to the mouse using offsetX and offsetY correctly.
+* Should position custom ghost relative to the mouse using `offsetX` and `offsetY` correctly.
+* Should allow customizing of ghost element by passing template reference to `ghostTemplate`.
+* Should correctly move igxDrag element when no ghost is rendered relative to mouse move start.
+* Should correctly apply `dragTolerance` of 0 when it is set to 0 and no ghost is rendered;
+* Should correctly set location using `setLocation()` method when no ghost is rendered
 
 #### IgxDrop
 
-* Should trigger onEnter, onDrop and onLeave events when element is dropped inside igxDrop element
+* Should trigger onEnter/onDrop/onLeave events when element is dropped inside igxDrop element
+* Should trigger onEnter/onDrop/onLeave events when element is dropped inside and is linked with it.
+* Should not trigger onEnter/onDrop/onLeave events when element is dropped inside and is not linked with it.
+* Should not perform any action by default when an element is dropped inside.
+* Should put dropped element as a first child when `Prepend` drop strategy is used.
+* Should put dropped element as a last child when `Append` drop strategy is used.
+* Should put dropped element as a second child when `Insert` drop strategy is used and element is dropped over the second child already in the igxDrop area.
+* Should cancel drop strategy when the `onDrop` event is canceled.
