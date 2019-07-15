@@ -81,24 +81,15 @@ The `renderGhost` input is set to `true` by default which means that the base el
 
 * *Customizing the ghost*
 
-    The ghost element by default is a copy of the base element the `igxDrag` is used on. It can be customized by providing a custom template using the `*igxDragGhost` directly on the desired element or using `igxDragGhost` onto a `<ng-template>` element. It can be done the following way:
+    The ghost element by default is a copy of the base element the `igxDrag` is used on. It can be customized by providing a template reference to the `ghostTemplate` input directly. The template itself can be position anyway, since the only thing provided is reference to it. It can be done the following way:
 
     ```html
-    <div [igxDrag]="'Dolphin'">
+    <div [igxDrag]="'Dolphin'" [ghostTemplate]="customGhost">
         Drag me!
-        <div *igxDragGhost>I can fly!</div>
     </div>
-    ```
-
-    or 
-
-    ```html
-    <div [igxDrag]="'Dolphin'">
-        Drag me!
-        <ng-template igxDragGhost>
-            <div>I can fly!</div>
-        </ng-template>
-    </div>
+    <ng-template #customGhost>
+        <div>I can fly!</div>
+    </ng-template>
     ```
 
 * *Customizing the base*
@@ -268,8 +259,12 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
-    | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
     | `dragLinkTo` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
+    | `ghostTemplate` | A custom template for the ghost element that completely replaces the default one. | TempalteRef<any> | undefined |
+    | `ghostHost` | Sets the element to which the drag ghost element will be appended to. By default it's set to null and the ghost element is appended to the body. | ElementRef | undefined |
+    | `ghostOffsetX` | Sets the offset position of the ghost element relative to the mouse horizontally. | number | undefined |
+    | `ghostOffsetY` | Sets the offset position of the ghost element relative to the mouse vertically. | number | undefined |
 
     *Outputs*
 
@@ -322,29 +317,6 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type |
     |------|-------------|------|
     | `location` | Gets the current location of the element relative to the page. | [`IDragLocation`](#IDragLocation) |
-
-* <a name='api-ghost'>**IgxDragGhost**</a>
-
-    *Inputs*
-
-    | Name | Description | Type | Default value |
-    |------|-------------|------|---------------|
-    | `host` / `igxDragGhostHost` | Set the parent element of the ghost to which it will be attached to. | HTMLElement, ElementRef | null |
-    | `offsetX` / `igxDragGhostOffsetX` | Sets how many pixels the ghost should offset from the current pointer location on X axis | number | Dynamic, based on where the user initiates dragging |
-    | `offsetY` / `igxDragGhostOffsetY` | Sets how many pixels the ghost should offset from the current pointer location on Y axis | number | Dynamic, based on where the user initiates dragging |
-
-    *Properties*
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | `elementRef` | Contains the reference to the ghost element when rendered. | ElementRef |
-
-    *Outputs*
-
-    | Name | Description | Cancelable | Parameters |
-    |------|-------------|------------|------------|
-    | `onCreate` / `igxDragGhostOnCreate` | Event triggered after it has been created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
-    | `onDestroy` / `igxDragGhostOnDestroy` | Event triggered right before being destroyed | false |  [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
 ### <a name='interfaces'>4.2. Interfaces</a>
 
@@ -402,8 +374,6 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|
     | `owner` | Null or the owner directive that was used to specify custom ghost. | `IgxDragGhostDirective` |
     | `dragDirective` | The owner `igxDrag` directive that created/destroyed the ghost. | `IgxDragDirective` |
-    | `offsetX` | Sets/Gets how many pixels the ghost should offset from the current pointer location on X axis | number | Dynamic, based on where the user initiates dragging |
-    | `offsetY` | Sets/Gets how many pixels the ghost should offset from the current pointer location on Y axis | number | Dynamic, based on where the user initiates dragging |
 
 * <a name='IDropBaseEventArgs'>**IDropBaseEventArgs** </a>
 
