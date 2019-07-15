@@ -292,7 +292,7 @@ public onDragAnimationEnd(event) {
     |------|-------------|------------|-------------|
     | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`IDragLocation`](#IDragLocation) | void |
     | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation), | void |
-    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IDragLocation`](#IDragLocation)\|ElementRef, `duration?:` number, `timingFunction?:` string, `delay?:` number, `startLocation?:` [`IDragLocation`](#IDragLocation) | void |
+    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IDragLocation`](#IDragLocation)\|ElementRef, customAnimationArgs?: `[`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs)`, `startLocation?:` [`IDragLocation`](#IDragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
@@ -326,6 +326,14 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|
     | `pageX` | The far left location of the drag element relative to the page horizontally. | number |
     | `pageY` | The far top location of the drag element relative to the page vertically. | number |
+
+* <a name='IDragCustomAnimationArgs'>**IDragCustomAnimationArgs** </a>
+
+    | Name | Description | Type |
+    |------|-------------|------|
+    | `duration` | Specifies how many seconds or milliseconds the animation takes to complete. | number |
+    | `timingFunction` | Specifies the speed curve for the animation effect. | number |
+    | `delay` | Specifies a delay (in seconds) for the animation to start. | number |
 
 * <a name='IDragBaseEventArgs'>**IDragBaseEventArgs** </a>
 
