@@ -4,8 +4,8 @@
 
 0. [References](#references)
 1. [Overview](#overview)
+2. [Functionality](#functionality)
 2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
@@ -29,7 +29,7 @@ Different selection scenarios should be supported by the igxGrid.
 2. Both selection types should be working simultaneously.
 ..
 
-### Functionality
+## Functionality
 Provide a way to configure different selection scenarios with the usage of just one `selection` @Input. This input will accept Enumeration value with five different types:
 1. `None` - Row and Cell selections would be disabled for the Grid
 2. `Single-cell selection` - Selection of only one cell within the grid would be available.
@@ -43,6 +43,11 @@ Provide a way to configure different selection scenarios with the usage of just 
 - `Selected rows` should be exposed as a collection in the `Copy Clipboard functionality`
 - Integration of the new Selection with MRL and KB navigation
 - Consider removing of the `focus` on a cell - Note: KB navigation will benefit from this
+
+### End User Experience
+[To be updated with action images after the design meeting]
+
+### Developer experience
 
 ------------------------------------------------------------------------------------------
 **(Alternative approach)**
