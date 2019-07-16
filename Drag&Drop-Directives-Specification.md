@@ -190,7 +190,7 @@ When using a specific drop strategy, its behavior can be canceled in the `onDrop
 
 HTML
 ```html
-<div igxDrag (igxDragOnDrop)="onDragDropped($event)"></div>
+<div igxDrag (onDragDrop)="onDragDropped($event)"></div>
 <!-- ... -->
 <div igxDrop></div>
 ```
@@ -216,9 +216,9 @@ HTML
 <div #productsContainer>
     <div *ngFor="let product of availableProducts; let i = index"
         [igxDrag]="{index: i}"
-        (igxDragOnRelease)="onDragReleased($event)"
-        (igxDragOnDrop)="onDragDropped($event)"
-        (igxDragOnAnimationEnd)="onDragAnimationEnd($event)">
+        (onDragEnd)="onDragReleased($event)"
+        (onDragDrop)="onDragDropped($event)"
+        (onAnimationEnd)="onDragAnimationEnd($event)">
         {{product}
     </div>
 <div>
@@ -274,10 +274,10 @@ public onDragAnimationEnd(event) {
     | `onDragMove` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
     | `onDragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
     | `onDragClick` | Even triggered when the user performs a click and not dragging | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
+    | `onDragEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
+    | `onDragLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
+    | `onDragDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
     | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
-    | `onLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
-    | `onDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
     | `onGhostCreated` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
     | `onGhostDestroyed` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
