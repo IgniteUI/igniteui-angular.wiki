@@ -425,7 +425,7 @@ public onDragAnimationEnd(event) {
 #### IdxDrag
 
 * Should correctly initialize drag and drop directives
-* Should create drag ghost element and trigger `onGhostCreated`/`onGhostDestroyed`.
+* Should create drag ghost element and trigger `onGhostCreate`/`onGhostDestroy`.
 * Should trigger `onDragStart`,`onDragMove` and `onDragEnd` events in correct order.
 * Should trigger igxDrag `onEnter`/`onLeave` events when it enters and leaves igxDrop area.
 * Should trigger igxDrag `onDrop` event when it is dropped onto and igxDrop area.
