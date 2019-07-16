@@ -61,7 +61,7 @@ Developer:
 - Should be able to `clear` multi/single selection with the API.
 - Should be able to handle multi-selection `change` event.
 
-[TODO - Design Team] End user:
+End user:
 
 - Should be able to **select** multiple cells with mouse dragging.
 - Should be able to **deselect** multiple cells with mouse dragging.
@@ -72,7 +72,7 @@ Developer:
 
 ## <a name='functionality'>3. Functionality</a>
 
-### [TODO - Design team] 3.1. End User Experience
+### 3.1. End User Experience
 
 [To be updated with action images after the design meeting]
 
@@ -189,7 +189,7 @@ The selection is index based (DOM elements selection).
 * Pinning - Selected cell **should not be cleared**. Same as hiding
 * Group by - On column grouping selected cells **should not be cleared**.
 
-### 3.4. [TODO - Design team] User Interface
+### 3.4. User Interface
 
 ### 3.5. Keyboard Navigation
 
@@ -238,7 +238,7 @@ Drag selection event is not cancel-able
 
 ## 4. ARIA Support
 
-## <a name='testing'>5. [TODO - Phoenix team] Test Scenarios</a>
+## <a name='testing'>5. Test Scenarios</a>
 
 ### Automation
 
