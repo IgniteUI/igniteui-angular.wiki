@@ -34,12 +34,12 @@ Provide a way to configure different selection scenarios with the usage of just 
 1. `None` - Row and Cell selections would be disabled for the Grid
 2. `Single-cell selection` - Selection of only one cell within the grid would be available.
 3. `Single-cell and single-row selection` - when a cell is clicked, the cell and row will be both selected, different styling will be applied to both row and cell element
-4. `Multi-cell selection` - Currently, this is the default state of the selection in the grid. Multi-cell selection is available by mouse dragging over the cells, after left button mouse click.
-5. `Multi-row selection` - Cell selection wont be possible, multi row selection would be available by using key combination like `ctrl`+`click`, or by pressing the `space` key once a cell is focused.
+4. `Multi-cell selection` - Currently, this is the default state of the selection in the grid. Multi-cell selection is available by mouse dragging over the cells, after a left button mouse click.
+5. `Multi-row selection` - Cell selection won't be possible, multi-row selection would be available by using a key combination like `ctrl`+`click`, or by pressing the `space` key once a cell is focused.
 
 ### Limitations and concerns
 - Simultaneous Multi-cell and multi-row selection - If we want to have both multi-cell and multi-row selection, `rowSelectable` should be `true` and `multiCell` selection should be set.
-- `Selection` is set to `none` along with `rowSelectable=true` - in this case you will have multi row selection with checkboxes, we are not going to prevent the selection.
+- `Selection` is set to `none` along with `rowSelectable=true` - in this case, you will have multi-row selection with checkboxes, we are not going to prevent the selection.
 - `Selected rows` should be exposed as a collection in the `Copy Clipboard functionality`
 - Integration of the new Selection with MRL and KB navigation
 - Consider removing of the `focus` on a cell - Note: KB navigation will benefit from this
