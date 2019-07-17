@@ -426,14 +426,15 @@ public onDragAnimationEnd(event) {
 
 * Should correctly initialize drag and drop directives
 * Should create drag ghost element and trigger `onGhostCreate`/`onGhostDestroy`.
+* Should not create drag ghost element when the dragged amount is less than `dragTolerance`.
 * Should trigger `onDragStart`,`onDragMove` and `onDragEnd` events in correct order.
-* Should trigger igxDrag `onEnter`/`onLeave` events when it enters and leaves igxDrop area.
+* Should trigger igxDrag `onDragEnter`/`onDragLeave` events when it enters and leaves igxDrop area.
 * Should trigger igxDrag `onDrop` event when it is dropped onto and igxDrop area.
 * Should position ghost at the same position relative to the mouse when drag started.
+* Should position ghost relative to the mouse using offsetX and offsetY correctly.
 * Should position ghost at the same position relative to the mouse when drag started when host is defined.
-* Should position custom ghost correctly at the same position relative to mouse where drag started.
+* Should allow customizing of ghost element by passing template reference and position it correctly.
 * Should position custom ghost relative to the mouse using `offsetX` and `offsetY` correctly.
-* Should allow customizing of ghost element by passing template reference to `ghostTemplate`.
 * Should correctly move igxDrag element when no ghost is rendered relative to mouse move start.
 * Should correctly apply `dragTolerance` of 0 when it is set to 0 and no ghost is rendered;
 * Should correctly set location using `setLocation()` method when no ghost is rendered
