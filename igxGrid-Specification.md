@@ -32,14 +32,15 @@
 
 ## <a name='revision-history'>1. Revision history</a>
 
-| Version   | User                | Date         | Notes         |
-| --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Zdravko Kolev       | 29.09.18     | Add Revision History section    |
-| 0.2       | Zdravko Kolev       | 05.10.18     | Update Keyboard Navigation spec |
-| 0.3       | Zdravko Kolev       | 05.10.18     | Add keyboard navigation test scenarios |
-| 0.4       | Zdravko Kolev       | 10.10.18     | Add more kb navigation scenarios|
-| 0.5       | Zdravko Kolev       | 15.10.18     | Add end user story for blur on wheel scroll |
-| 0.6       | Galina Edinakova    | 10.05.19     | Hide pager when there are no records to show |
+| Version   | User                | Date             | Notes         |
+| --------: | ------------------- | ------------     | ------------- |
+| 0.1       | Zdravko Kolev       | Sep 29, 2018     | Add Revision History section    |
+| 0.2       | Zdravko Kolev       | Oct 05, 2018     | Update Keyboard Navigation spec |
+| 0.3       | Zdravko Kolev       | Oct 05, 2018     | Add keyboard navigation test scenarios |
+| 0.4       | Zdravko Kolev       | Oct 10, 2018     | Add more kb navigation scenarios|
+| 0.5       | Zdravko Kolev       | Oct 15, 2018     | Add end user story for blur on wheel scroll |
+| 0.6       | Galina Edinakova    | May 10, 2019     | Hide pager when there are no records to show |
+| 0.6.1     | Martin Pavlov       | Jul 17, 2019     | Adding Known Limitations |
 
 
 
@@ -543,7 +544,18 @@ format `gridID_columnField`.
 - each grid header component has `id` attribute in format `gridID_columnField`.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-- Remote virtualization works only for rows and not for columns
+## Known Limitations
+
+|Limitation|Description|
+|--- |--- |
+|Column widths set in `percentage` and `px`|Currently we do not support mixing of column widths with `%` and `px`.|
+|When trying to filter a column of type `number`|If a value different than `number` is entered into the filtering input, `NaN` is returned due to an incorrect cast.|
+|Grid [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width) does not depend on the column widths | The [`width`]({environment:angularApiUrl}/classes/igxcolumncomponent.html#width) of all columns does not determine the spanning of the grid itself. It is determined by the parent container dimensions or the defined grid's [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width).|
+|Grid nested in parent container | When grid's [`width`]({environment:angularApiUrl}/classes/igxgridcomponent.html#width) is not set and it is placed in a parent container with defined dimensions, the grid spans to this container.|
+|Grid `OnPush` ChangeDetectionStrategy |The grid operates with `ChangeDetectionStrategy.OnPush` so whenever some customization appears make sure that the grid is notified about the changes that happens.|
+| Columns have a minimum allowed column width. Depending on the [`displayDensity`]({environment:angularApiUrl}/classes/igxgridcomponent.html#displaydensity) option, they are as follows: <br/>"compact": 24px <br/> "cosy": 32px <br/> "comfortable ": 48px | If width less than the minimum allowed is set it will not affect the rendered elements. They will render with the minimum allowed width for the corresponding [`displayDensity`]({environment:angularApiUrl}/classes/igxgridcomponent.html#displaydensity). This may lead to an unexpected behavior with horizontal virtualization and is therefore not supported.
+| Row height is not affected by the height of cells that are not currently rendered in view. | Because of virtualization a column with a custom template (that changes the cell height) that is not in the view will not affect the row height. The row height will be affected only while the related column is scrolled in the view.
+|Remote virtualization works only for rows and not for columns| The remote virtualization for columns is not implemented.|
 
 ## <a name='test-scenarios'>6. Test Scenarios</a>
 
