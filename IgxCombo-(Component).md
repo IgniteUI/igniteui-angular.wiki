@@ -24,6 +24,7 @@
 | 1.1     | Viktor Slavov    | Jan 18, 2019   | Add input group templating                |
 | 1.2     | Danail Marinov   | Jun 10, 2019   | Display Density designs added             |
 | 1.3     | Viktor Slavov    | Jun 18, 2019   | Added display density + itemHeight example|
+| 1.4     | Viktor Slavov    | Jul 19, 2019   | Add overlay settings + fix typo          |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -74,8 +75,9 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be notified, when the value of the input has changed
 * be notified, when the dropdown of the input is shown
 * be notified, when the user fires keyboard events inside of the input's dropdown
-* to be able to set Comfortable, Cosy or Compact Display Density 
-* to be able to override the Display Density item height via the `itemHeight` `@Input`
+* be able to set Comfortable, Cosy or Compact Display Density 
+* be able to override the Display Density item height via the `itemHeight` `@Input`
+* be able to override the Combo's default `OverlaySettings`, configuring how the items drop down is shown
 
 **Comfortable, Cozy and Compact Display density**
 <a href="https://ibb.co/zbXcm0g"><img src="https://i.ibb.co/Y8c9NqS/Dropdown.png" alt="Dropdown" border="0"></a>
@@ -194,7 +196,7 @@ Adding a combo-box:
 |  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
 |  `totalItemCount`        | total count of the virtual data items, when using remote service                                | number                      |
 |  `width `                | defines combo width                               | string                      |
-|  `heigth`                | defines combo height                              | string                      |
+|  `height`                | defines combo height                              | string                      |
 |  `itemsMaxHeight `       | defines drop down maximum height                  | number                      |
 |  `itemsWidth `           | defines drop down width                           | string                      |
 |  `itemHeight `           | defines drop down item height                     | number                      |
@@ -204,6 +206,7 @@ Adding a combo-box:
 |  `disabled`              | defines whether the control is active or not      | boolean                     |
 |  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
 |  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
+|  `overlaySettings`       | control how the drop-down is displayed            | IOverlaySettings            |
 
 * *Note:* the combo items inside of the combo drop down have a minimum height of `2 rem`
 ### Methods
