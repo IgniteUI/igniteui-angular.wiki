@@ -44,6 +44,7 @@ This input will accept Enumeration value with five different types:
 4. `Multi-cell selection` - Currently, this is the default state of the selection in the grid. Multi-cell selection is available by mouse dragging over the cells, after a left button mouse click.
 5. `Multi-row selection` - Cell selection won't be possible, multi-row selection would be available by using a key combination like `ctrl`+`click`, or by pressing the `space` key once a cell is focused
 6. `Multi-row and multi-cell selection`- Simultaneously select cells and rows, Row checkboxes will be available for the row selection
+7. `Single row, multi-cell` -
 
 Use `hideRowSelectors` in order to hide the Row selectors on row selection (old property name was `rowSelectable`), the default value is `false`, which means that when the user sets `selectionMode` to **single-cell and single-row selection**, **multi-row selection** or **multi-row and multi-cell selection** Row selectors will be visible (checkboxes). The end user should explicitly set `hideRowSelectors` to `true` in order to hide them.
 
