@@ -1,5 +1,3 @@
-# Row Selection Templating (Grid feature)
-
 ## Row Selection Templating Specification
 
 ### Contents
