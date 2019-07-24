@@ -9,7 +9,7 @@
 
 
 ## <a name='overview'>1. Overview</a>
-A user should be able to template the default checkbox elements that are used in the `igx-grid`.
+A user should be able to template the default selector elements in the `igx-grid`.
 
 ### Objectives
 The `igx-grid` should provide API for templating any `HTML` element as an entity that handles row selection both in the grid's row element and in the grid's header.
@@ -21,16 +21,18 @@ The `igx-grid` should provide API for templating any `HTML` element as an entity
     <igx-column [field]="'ProductName'"></igx-column>
     <igx-column [field]="'UnitsInStock'"></igx-column>
      <ng-template igxSelectionHeader let-headContext>
-        <igx-switch (change)="headContext.onHeaderCheckboxClick($event)"></igx-switch>
+        <igx-switch (change)="headContext.onSelectionsChange($event)"></igx-switch>
     </ng-template>
     <ng-template igxSelectionRow let-rowContext>
-        <igx-switch [checked]="rowContext.isSelected" (change)="rowContext.onCheckboxClick($event)"></igx-switch>
+        <igx-switch [checked]="rowContext.isSelected" (change)="rowContext.onSelectionChange($event)"></igx-switch>
     </ng-template>
 </igx-grid>
 ```
 
 ## <a name='user-stories'>2. User Stories</a>
 #### As an end user, I want to:
+- be able to determine if the current row is selected
+- be able to determine the index of the data record for the current row
 - be able to select a row using a row-selection element in the grid's rows
 - be able to deselect a row using a row-selection element in the grid's rows
 - be able to select all rows using the header selection element in the grid
@@ -55,27 +57,27 @@ With the `igxSelectionRow` directive you can bind to the row's context and acces
 | Name | Type |
 |:-------|:-------|
 | index | property |
-| onCheckBoxClick | method |
+| onSelectionChange | method |
 | isSelected | property |
 
 #### Index
-`index` can be used to access the rows' indexes:
+`index` can be used to access the indexes of data records for related rows:
 ```html
 <ng-template igxSelectionRow let-rowContext>
     {{rowContext.index}}
 </ng-template>
 ```
 
-#### onCheckBoxClick
-`onCheckboxClick` is used to apply selection onto the currently selected row:
+#### onSelectionChange
+`onSelectioChange` is used to apply selection onto the currently selected row:
 ```html
 <ng-template igxSelectionRow let-rowContext>
-     <igx-switch (change)="rowContext.onCheckboxClick($event)"></igx-switch>
+     <igx-switch (change)="rowContext.onSelectionChange($event)"></igx-switch>
 </ng-template>
 ```
 Binding this method to a `change` event for instance will make sure that every time the `igx-switch` changes its state, the current row will be selected.
 
-#### NOTE: `onCheckboxClick` should be refactored to be a generic function that handles row selection for any template, it is not meant to handle only checkbox clicks.
+##### NOTE: `onSelectionChange` should be a generic function that handles row selection for any template, it is not meant to handle only checkbox clicks.
 
 #### isSelected
 `isSelected` is a property that allows you to define your own logic on what to do when a row is selected, this could be a change of styling, for example, or anything that would signal the end user that a row has been selected.
@@ -93,16 +95,16 @@ With the `igxSelectionHeader` directive you can bind to the grid icon's header c
 
 | Name | Type |
 |:-----|:-----|
-| onHeaderCheckboxClick | method
+| onSelectionsChange | method
 
 ```html
 <ng-template igxSelectionHeader let-headContext>
-    <igx-switch (change)="headContext.onHeaderCheckboxClick($event)"></igx-switch>
+    <igx-switch (change)="headContext.onSelectionsChange($event)"></igx-switch>
 </ng-template>
 ```
-Here we bind the `onHeaderCheckboxClick` method to the `change` event of an `igx-switch`. And the `igxSelectionHeader` directive ensures that this is applied to the grid's header template. By binding it like this, we ensure that every time the `igx-switch` changes its state, all of the grid's rows will have their selection states changed. A good thing to note is that when a row has its selection state changed, the row's `isSelected` property changes and since we pass this to the `row's context`, you can bind to that change and handle it. See `isSelected`.
+Here we bind the `onSelectionsChange` method to the `change` event of an `igx-switch`. And the `igxSelectionHeader` directive ensures that this is applied to the grid's header template. By binding it like this, we ensure that every time the `igx-switch` changes its state, all of the grid's rows will have their selection states changed. A good thing to note is that when a row has its selection state changed, the row's `isSelected` property changes and since we pass this to the `row's context`, you can bind to that change and handle it. See `isSelected`.
 
-#### NOTE: The `onHeaderCheckboxClick` function should be refactored to be a generic function that handles row selection for any template, it is not meant to handle only checkbox clicks.
+##### NOTE: The `onSelectionsChange` function should be a generic function that handles row selection for any template, it is not meant to handle only checkbox clicks.
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
