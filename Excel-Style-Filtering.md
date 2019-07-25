@@ -157,7 +157,7 @@ If I, as an end user, use Move Column Left action from the ESF dialog for a colu
 
 <a href="https://ibb.co/VgCkPCh"><img src="https://i.ibb.co/VgCkPCh/Pinned-line.png" alt="Pinned-line" border="0"></a>
 
-<a href="https://ibb.co/zVq4HsZ"><img src="https://i.ibb.co/k2NS6KX/move-left.gif" alt="move-left" border="0"></a>
+<a href="https://ibb.co/zVq4HsZ"><img src="https://i.ibb.co/zVq4HsZ/move-left.gif" alt="move-left" border="0"></a>
 
 After applying Pin column for some of the grid columns, I, as an end user, may reach the maximum width of the Pinned area (the grid area that includes all pinned columns). The total width of all the pinned columns cannot exceed the grid width. Note that maximum width of the Pinned area is not determined by the number of pinned column, it is determined only by the total width of the pinned columns. If I, as an end user, reach the maximum of the Pinned area, then the Move Column Left button action from the ESF dialog goes disabled. 
 If I, as an end user, reach the maximum width of the Pinned area, I cannot pin more columns and the Pin Column button within the ESF dialog goes disabled.
