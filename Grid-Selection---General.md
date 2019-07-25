@@ -5,7 +5,9 @@
 1. [References](#references)
 2. [Overview](#overview)
 3. [Functionality](#functionality)
+
     [3.1. End User Experience](#end-user-experience)
+
     [3.2. API](#api)
 4. [User Stories](#user-stories)
 5. [ARIA support](#aria-support)
