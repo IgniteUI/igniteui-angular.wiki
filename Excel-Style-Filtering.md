@@ -29,6 +29,7 @@
 | 0.6       | Danail Marinov  | Mar 20, 2019      | Display density, Design and UX changes         |
 | 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
 | 0.8       | Danail Marinov  | Apr 24, 2019      | No items found screen        |
+| 0.9       | Danail Marinov  | July 24, 2019     | Move Column and Pinning Behavior within ESF dialog   |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -147,6 +148,21 @@ Compact
 ### 4.3 No results found when searching in the ESF list:
 
 <a href="https://ibb.co/mDNb2M5"><img src="https://i.ibb.co/mDNb2M5/No-results.png" alt="No-results" border="0"></a>
+
+
+
+### 4.4 Move Column and Pin Column in the context of the ESF
+
+If I, as an end user, use Move Column Left action from the ESF dialog for a column that is the first not pinned column, then this column moves over the pinning line. In addition, it becomes the last column in the Pinned area (the grid area that includes all pinned columns). In this way I, as an end user, can perform Pin column action through Move Column action and reverse.
+
+<a href="https://ibb.co/zVq4HsZ"><img src="https://i.ibb.co/zVq4HsZ/move-left.gif" alt="move-left" border="0"></a>
+
+After applying Pin column for some of the grid columns, I, as an end user, may reach the maximum width of the Pinned area (the grid area that includes all pinned columns). The total width of all the pinned columns cannot exceed the grid width. Note that maximum width of the Pinned area is not determined by the number of pinned column, it is determined by the total width of the pinned columns. If I, as an end user, reach the maximum of the Pinned area, then the Move Column Left button action from the ESF dialog goes disabled. 
+
+<a href="https://ibb.co/VgCkPCh"><img src="https://i.ibb.co/VgCkPCh/Pinned-line.png" alt="Pinned-line" border="0"></a>
+
+If I, as an end user, reach the maximum width of the Pinned area, I cannot pin more columns and the Pin Column button within the ESF dialog goes disabled.
+(image+gif)
 
 
 ### Acceptance criteria 
