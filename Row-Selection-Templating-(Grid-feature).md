@@ -12,12 +12,12 @@
 A user should be able to template the default selector elements in the `igx-grid`.
 
 ### Objectives
-The `igx-grid` should provide API for templating any `HTML` element as an entity that handles row selection both in the grid's row element and in the grid's header.
+The `igx-grid` should provide API for templating any `HTML` element as an entity that handles row-selection both in the grid's row elements and in the grid's header.
 
 ```html
-<igx-grid [data]="gridData" [primaryKey]="'ProductID'"
-    [rowSelectable]="true" (onSelection)="handleRowSelection($event)">
-    <igx-column [field]="'ProductID'" [editable]="true" [width]="'80%'"></igx-column>
+<igx-grid [data]="gridData" [primaryKey]="'ProductID'" 
+    [rowSelectable]="true" (onRowSelectionChange)="handleRowSelection($event)">
+    <igx-column [field]="'ProductID'" [editable]="true"></igx-column>
     <igx-column [field]="'ProductName'"></igx-column>
     <igx-column [field]="'UnitsInStock'"></igx-column>
      <ng-template igxSelectionHeader let-headContext>
@@ -30,7 +30,7 @@ The `igx-grid` should provide API for templating any `HTML` element as an entity
 ```
 
 ## <a name='user-stories'>2. User Stories</a>
-#### As an end-user, I want to:
+#### As an end user, I want to:
 - be able to determine if the current row is selected
 - be able to determine the index of the data record for the current row
 - be able to select a row using a row-selection element in the grid's rows
@@ -46,10 +46,10 @@ The `igx-grid` should provide API for templating any `HTML` element as an entity
 #### As a developer, I want to:
 - be able to template the selection element of the grid's rows
 - be able to template the grid's header selection element
-- be able to handle the rows' states and to style accordingly
+- be able to handle the rows' states and to style said rows accordingly
 
 ## <a name='functionality'>3. Functionality</a>
-With the `igx-grid` row selection, you can bind to the row's and header's contexts and use the members that they expose.
+With the `igx-grid` row-selection, you can bind to the rows' and headers' contexts and use the members that they expose.
 
 ### igxSelectionRow
 With the `igxSelectionRow` directive you can bind to the row's context and access the following members:
@@ -69,16 +69,16 @@ With the `igxSelectionRow` directive you can bind to the row's context and acces
 ```
 
 #### onSelectionChange
-`onSelectioChange` is used to apply selection onto the currently selected row:
+`onSelectionChange` is used to apply selection onto the currently selected row:
 ```html
 <ng-template igxSelectionRow let-rowContext>
      <igx-switch (change)="rowContext.onSelectionChange($event)"></igx-switch>
 </ng-template>
 ```
-Binding this method to a `change` event for instance will make sure that every time the `igx-switch` changes its state, the current row will be selected.
+Binding this method to a `change` event, for instance, will make sure that every time the `igx-switch` changes its state, the current row will be selected.
 
 #### isSelected
-`isSelected` is a property that allows you to define your own logic on what to do when a row is selected, this could be a change of styling, for example, or anything that would signal the end-user that a row has been selected.
+`isSelected` is a property that allows you to define your own logic on what to do when a row is selected, this could be a change of styling, for example, or anything that would signal the end user that a row has been selected.
 ```html
 <ng-template>
      <ng-template igxSelectionRow let-rowContext>
@@ -86,10 +86,10 @@ Binding this method to a `change` event for instance will make sure that every t
     </ng-template>
 </ng-template>
 ```
-In the above example we are using an `igx-switch` and we bind the `rowContext.isSelected` property to the switch's `checked` property. By doing so, we ensure that every time we select the row in any way besides clicking on the switch, the switch will also update its state and will be either selected or deselected depending on the row's state.
+In the above example we are using an `igx-switch` and we bind the `rowContext.isSelected` property to the switch's `checked` property. By doing so, we ensure that every time we select the row in any way, without clicking on the switch, the switch will also update its state and will be either selected or deselected depending on the row's state.
 
 ### igxSelectionHeader
-With the `igxSelectionHeader` directive you can bind to the grid icon's header context and access the following members:
+With the `igxSelectionHeader` directive you can bind to the header-icon's context and access the following members:
 
 | Name               | Type   |
 |:-------------------|:-------|
