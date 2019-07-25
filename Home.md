@@ -22,6 +22,7 @@
 * [General Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Selection---General)
 * [Multi-cell selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Multi-cell-selection-Specification)
 * [Row Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-(Grid-feature))
+* [Row Selection Templating](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-Templating-(Grid-feature))
 * [Grid Search](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)
 * [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)
 * [Column Moving](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Moving)
