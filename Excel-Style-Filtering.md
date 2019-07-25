@@ -155,14 +155,15 @@ Compact
 
 If I, as an end user, use Move Column Left action from the ESF dialog for a column that is the first not pinned column, then this column moves over the pinning line. In addition, it becomes the last column in the Pinned area (the grid area that includes all pinned columns). In this way I, as an end user, can perform Pin column action through Move Column action and reverse.
 
-<a href="https://ibb.co/zVq4HsZ"><img src="https://i.ibb.co/zVq4HsZ/move-left.gif" alt="move-left" border="0"></a>
-
-After applying Pin column for some of the grid columns, I, as an end user, may reach the maximum width of the Pinned area (the grid area that includes all pinned columns). The total width of all the pinned columns cannot exceed the grid width. Note that maximum width of the Pinned area is not determined by the number of pinned column, it is determined by the total width of the pinned columns. If I, as an end user, reach the maximum of the Pinned area, then the Move Column Left button action from the ESF dialog goes disabled. 
-
 <a href="https://ibb.co/VgCkPCh"><img src="https://i.ibb.co/VgCkPCh/Pinned-line.png" alt="Pinned-line" border="0"></a>
 
+<a href="https://ibb.co/zVq4HsZ"><img src="https://i.ibb.co/k2NS6KX/move-left.gif" alt="move-left" border="0"></a>
+
+After applying Pin column for some of the grid columns, I, as an end user, may reach the maximum width of the Pinned area (the grid area that includes all pinned columns). The total width of all the pinned columns cannot exceed the grid width. Note that maximum width of the Pinned area is not determined by the number of pinned column, it is determined only by the total width of the pinned columns. If I, as an end user, reach the maximum of the Pinned area, then the Move Column Left button action from the ESF dialog goes disabled. 
 If I, as an end user, reach the maximum width of the Pinned area, I cannot pin more columns and the Pin Column button within the ESF dialog goes disabled.
-(image+gif)
+
+<a href="https://ibb.co/5hX5pCb"><img src="https://i.ibb.co/5hX5pCb/Move-left-pinning-disabled.png" alt="Move-left-pinning-disabled" border="0"></a>
+
 
 
 ### Acceptance criteria 
