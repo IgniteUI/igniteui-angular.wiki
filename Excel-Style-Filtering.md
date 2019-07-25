@@ -164,7 +164,7 @@ If I, as an end user, reach the maximum width of the Pinned area, I cannot pin m
 
 <a href="https://ibb.co/5hX5pCb"><img src="https://i.ibb.co/5hX5pCb/Move-left-pinning-disabled.png" alt="Move-left-pinning-disabled" border="0"></a>
 
-
+In order to be able to Move a column to the left or Pin it, I, as an end user, first have to Unpin some of the pinned column to reduce the Pinned area width.
 
 ### Acceptance criteria 
 
