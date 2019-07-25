@@ -56,8 +56,8 @@ Use `hideRowSelectors` @Input in order to hide the Row selectors on row selectio
 
 |Name|Type|Description|
 |:---|:--|:--|
-| rowSelection| Enumeration | Set row selection type - `none`, `single`, `multi` |
-| cellSelection| Enumeration | Set cell selection type - `none`, `single`, `multi` |
+| rowSelection| Enumeration | Set row selection type - `none`, `single`, `multi`, default value is `none`|
+| cellSelection| Enumeration | Set cell selection type - `none`, `single`, `multi`, default value is `multi`|
 | hideRowSelectors| Boolean | Hide `Row selectors`, default value is `false` |
 
 ### Limitations and concerns
