@@ -4,8 +4,11 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [Assumptions and Limitations](#assumptions-and-limitations)
-5. [References](#references)
+4. [Test](#tests)
+5. [Samples and documentation](#samples)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [Notes](#notes)
+7. [References](#references)
 
 
 ## <a name='overview'>1. Overview</a>
@@ -102,8 +105,20 @@ With the `igxSelectionHeader` directive you can bind to the header-icon's contex
 ```
 Here we bind the `onSelectionsChange` method to the `change` event of an `igx-switch`. And the `igxSelectionHeader` directive ensures that this is applied to the grid's header template. By binding it like this, we ensure that every time the `igx-switch` changes its state, all of the grid's rows will have their selection states changed. A good thing to note is that when a row has its selection state changed, the row's `isSelected` property changes and since we pass this to the `row's context`, you can bind to that change and handle it. See `isSelected`.
 
-## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
+## <a name='tests'>4. Tests </a>
+
+## <a name='samples'>5. Samples and documentation </a>
+1. Row numbering
+2. Row selectors
+3. Conditional row selectors
+
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 - deselecting all rows and toggling between select all and deselect all, resets the states of the header and row selector elements
 
-## <a name='references'>5. References</a>
+## <a name='notes'>7. Notes</a>
+1. Multiple row selection with drag over the row selector column?
+2. Multiple row selection with Shift + Click?
+3. Cancelable onRowSelectionChange?
+
+## <a name='references'>8. References</a>
 [`Custom template for selection checkbox issue.`](https://github.com/IgniteUI/igniteui-angular/issues/4998)
