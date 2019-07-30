@@ -350,7 +350,7 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type |
     |------|-------------|------|
     | `duration` | Specifies how many seconds or milliseconds the animation takes to complete. | number |
-    | `timingFunction` | Specifies the speed curve for the animation effect. | number |
+    | `timingFunction` | Specifies the speed curve for the animation effect. | string|
     | `delay` | Specifies a delay (in seconds) for the animation to start. | number |
 
 * <a name='IDragBaseEventArgs'>**IDragBaseEventArgs** </a>
