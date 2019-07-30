@@ -174,13 +174,29 @@ By default the `igxDrop` does not apply any logic to the dragged element when it
 
 #### Drop Strategies
 
-The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDropStrategy` and has the following values - `Append`, `Prepend`, `Insert`:
+The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDropStrategy` and has the following values - `Default`, `Append`, `Prepend`, `Insert`:
 
-* As the names suggest the first `Append` strategy inserts the dropped element as a last child. 
+* The `Default` strategy does not perform any action when an element is dropped onto an IgxDrop element and is implemented as a class named `IgxDefaultDropStrategy`.
 
-* The `Prepend` strategy inserts the dropped element as first child.
+* As the names suggest the first `Append` strategy inserts the dropped element as a last child  and is implemented as a class named `IgxAppendDropStrategy`. 
 
-* The `Insert` strategy inserts the dragged element at the dropped position. If there is a child under the element when it was dropped, the `igxDrag` instanced element will be inserted at that child's index. 
+* The `Prepend` strategy inserts the dropped element as first child and is implemented as a class named `IgxPrependDropStrategy`.
+
+* The `Insert` strategy inserts the dragged element at the dropped position. If there is a child under the element when it was dropped, the `igxDrag` instanced element will be inserted at that child's index. It is implemented as a class named `IgxInsertDropStrategy`
+
+The way a strategy can be applied is by setting the `dropStrategy` input to one of the listed classes above. The value provided has to be e type and not an instance, since the `igxDrop` has to create the instance itself.
+
+**Example:**
+
+TypeScript:
+```typescript
+public insertStrategy = IgxInsertDropStrategy;
+```
+
+HTML:
+```html
+<div igxDrop [dropStrategy]="insertStrategy"></div>
+```
 
 #### Canceling a Drop Strategy
 
@@ -303,6 +319,7 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dropChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrag` elements in those channels | number \| string \| number[] \| string[] | undefined |
+    | `dropStrategy` | Sets a drop strategy that should be applied once an element is dropped into the current `igxDrop` element. | class reference | IgxDefaultDropStrategy |
 
     *Outputs*
 
