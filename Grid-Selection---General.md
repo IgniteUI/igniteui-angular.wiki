@@ -105,7 +105,7 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 * When change type to multiple row selector checkboxes should be shown.
 * When change type to single row selector checkboxes should be shown.
 * Test that multiple rows can be selected from the API
-* When set hideRowSelectors to true, row selector checkboxes should be shown. 
+* When set hideRowSelectors to true or false, row selector checkboxes should not be shown. 
 
 #### Row Selection Single
 
