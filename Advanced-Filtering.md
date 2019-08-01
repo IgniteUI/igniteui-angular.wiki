@@ -5,46 +5,44 @@
 1. [Revision History](#revision-history)
 2. [Overview](#overview)
 3. [User Stories](#user-stories)
-4. [Functionality](#functionality)
     1. [End User Experience](#end-user-experience)
     2. [Developer Experience](#developer-experience)
-    3. [Globalization/Localization](#globalization)
+4. [Functionality](#functionality)
     4. [User Interface](#user-interface)
-    5. [Navigation](#navigation)
+    3. [Globalization/Localization](#globalization)
+    4. [Navigation](#navigation)
     6. [API](#api)
 5. [ARIA support](#aria-support)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [Test Scenarios](#test-scenarios)
 8. [References](#references)
 
+- [ ] Konstantin Dinev | Date:
+- [ ] Radloslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
+- [ ] Simeon Simeonoff | Date:
+
 ## <a name='revision-history'>1. Revision History</a>
 
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Danail Marinov  | -      | Initial draft           |
-| 0.2       | Danail Marinov  | Jan 18, 2019      | Update                  |
-| 0.3       | Danail Marinov  | Jan 22, 2019      | Update                  |
-| 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
+| 0.1       | Danail Marinov  | Oct 5, 2018      | Initial draft           |
+| 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
 
-1. [User Stories](#user-stories)
-2. [Functionality](#functionality)
-3. [Test Scenarios](#test-scenarios)
-
-
-### Objectives
-
+## <a name='revision-history'>2. Overview</a>
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. 
 
-## <a name='user-stories'>1. User Stories</a>
+## <a name='user-stories'>3. User Stories</a>
+## <a name='functionality'>4. Functionality</a>
+###<a name='end-user-experience'>4.1 End User Experience</a>
+###<a name='developer-experience'>4.2 Developer Experience</a>
 
 
 
-### 1.1. Developer
+
 
 * As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
-
 * As a developer, I want to be able to define the initial state of the Advanced Filter Dialog expressions tree.
- 
 * As a developer, I want to be able to clear the applied filtering expression programmatically.
 
 
