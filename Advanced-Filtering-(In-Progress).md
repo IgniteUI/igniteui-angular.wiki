@@ -30,9 +30,42 @@
 | 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
 
 ## <a name='revision-history'>2. Overview</a>
-Advanced Filter Dialog provides means for creating and editing complex filtering logic. 
+Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on.
 
 ## <a name='user-stories'>3. User Stories</a>
+### <a name='end-user-stories'>End User Stories</a>
+* As an end user, I want to be able to add single filter or group of filters (expression) that are applied on selected grid column.
+* As an end user, I want to be able to edit a filter condition, I want to be able to specify column field, filtering operand and value for each filter. All this should be achieved interactively.
+* As an end user, I want to be able to select on which grid column to apply filters.
+* As an end user, I want to be able to select the type of operand based on the grid column type.
+* As an end user, I want to be provided with a convenient end-user interface for creating and editing complex filtering expressions that contain multiple filters.
+* As an end user, I want to be able to add or remove filters interactively.
+* As an end user, I want to be able to group filters interactively. I want to be able to clear a group interactively.
+* As an end user, I want to be able to interactively select the logical operation (AND, OR) that will define the connection between filters and filter expressions.
+* As an end user, I want to be able to view the applied filtering expression in a readable format.
+* As an end user, I want to be able to clear the applied filtering expression.
+* As an end user, I want to be able to ungroup filters that are grouped in expression (group of filters).
+* As an end user, I want to be able to reorder filters and group of filters.
+* As an end user, I want to have always exposed the name of the column on which the filter is applied on, the name of the filter operand applied and the typed filter value.
+* As an end user, I want to be able to perform selection on condition or group of conditions.
+* As an end user, I want to be have exposed color code indication about the condition between filters AND or OR.
+* As an end user, I want to be be able to insert filter or group of filters after selected filter or group of filters.
+
+
+
+
+
+
+
+
+
+
+
+### <a name='developer-stories'>Developer Stories</a>
+* As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
+* As a developer, I want to be able to define the initial state of the Advanced Filter Dialog expressions tree.
+* As a developer, I want to be able to clear the applied filtering expression programmatically.
+
 ## <a name='functionality'>4. Functionality</a>
 ###<a name='end-user-experience'>4.1 End User Experience</a>
 ###<a name='developer-experience'>4.2 Developer Experience</a>
@@ -41,9 +74,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 
 
-* As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
-* As a developer, I want to be able to define the initial state of the Advanced Filter Dialog expressions tree.
-* As a developer, I want to be able to clear the applied filtering expression programmatically.
+
 
 
  
