@@ -97,18 +97,26 @@ After having at least one completed filter condition, the action buttons in the 
 
 
 6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
+End Group action ends the current group of conditions. Group of conditions has to have at least two single filter conditions.
 
-<a href="https://ibb.co/ZKcnrf0"><img src="https://i.ibb.co/ZKcnrf0/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
+<a href="https://ibb.co/kQfw9gG"><img src="https://i.ibb.co/kQfw9gG/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
 
 
 7. If, I, as an end user, select a filter chip, it goes to selected state and an Edit and Insert Filter action icons are displayed. Selecting Edit turns the filter into Edit Mode.
 
-<a href="https://ibb.co/LkyLBq2"><img src="https://i.ibb.co/LkyLBq2/FIlter-Tree-Last-created-condition-is-selected.png" alt="FIlter-Tree-Last-created-condition-is-selected" border="0"></a>
+<a href="https://ibb.co/gZjHrvJ"><img src="https://i.ibb.co/gZjHrvJ/FIlter-Tree-Last-created-condition-is-selected.png" alt="FIlter-Tree-Last-created-condition-is-selected" border="0"></a>
 
 
-8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group.
+8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
 <a href="https://ibb.co/4pxjVp3"><img src="https://i.ibb.co/4pxjVp3/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+
+
+9*. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected ones or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
+
+<a href="https://ibb.co/rdMzjzf"><img src="https://i.ibb.co/rdMzjzf/FIlter-Tree-More-than-one-selected-group-conditions.png" alt="FIlter-Tree-More-than-one-selected-group-conditions" border="0"></a>
+
+
 
 
 **1. Idle state**
