@@ -82,6 +82,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 <a href="https://ibb.co/7CcxvMR"><img src="https://i.ibb.co/7CcxvMR/2-AF.png" alt="2-AF" border="0"></a>
 
 3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
+
 <a href="https://ibb.co/YLLgk4z"><img src="https://i.ibb.co/YLLgk4z/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
 
 4. Starting "And" or "Or" group of conditions will show on left a vertical line that indicates the "And" or "Or" condition between the filters through a color code. In order to have valid filter condition, I, as an end user, have to define on which column to apply the filter and what is the operand, as well as to type value. Typing value completes creating valid filter conditions, so that I, as an end user, will be able to confirm filter creation through the Confirmation action icon after the third input (the Value input). After completing the filter, the action buttons below the filtering condition would go from Disabled to Inactive mode. 
