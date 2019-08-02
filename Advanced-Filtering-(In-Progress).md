@@ -20,7 +20,6 @@
 - [ ] Konstantin Dinev | Date:
 - [ ] Radloslav Mirchev | Date:
 - [ ] Stefan Ivanov | Date:
-- [ ] Simeon Simeonoff | Date:
 
 ## <a name='revision-history'>1. Revision History</a>
 
@@ -33,6 +32,7 @@
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on.
 
 ## <a name='user-stories'>3. User Stories</a>
+
 ### <a name='end-user-stories'>End User Stories</a>
 * As an end user, I want to be able to add single filter or group of filters (expression) that are applied on selected grid column. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
 * As an end user, I want to be able to edit a filter condition, I want to be able to specify column field, filtering operand and value for each filter. All this should be achieved interactively.
@@ -49,19 +49,49 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As an end user, I want to be able to perform selection on condition and group of conditions.
 * As an end user, I want to be have exposed color code indication about the logical operation (AND, OR) applied for group of filters.
 * As an end user, I want to be be able to insert filter or group of filters after selected filter or group of filters.
+* As an end user, I want to be able to select more than one filter or group of filters. 
 * As an end user, I want to have exposed contextual menu having meaningful actions for more than one selected filter.
-
-
-
+* As an end user, I want to be able to trigger Advanced Filtering Dialog from the grid toolbar.
+* As an end user, I want to be able to clear all created filters within the Advanced Filtering. 
+* As an end user, I want to be able to apply all created filters within the Advanced Filtering. 
+* As an end user, I want to be able to turn on/off the filtering made through the Advanced Filtering.
+* As an end user, I want to be able to close the Advanced Filtering Dialog without keeping all created filters through Cancel button. 
+* As an end user, I want to be able to quickly clear filter using a clear icon in the filter chip.
+* As an end user, I want to be able to view the applied filtering expression in a readable format.
 
 ### <a name='developer-stories'>Developer Stories</a>
 * As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
 * As a developer, I want to be able to define the initial state of the Advanced Filter Dialog expressions tree.
 * As a developer, I want to be able to clear the applied filtering expression programmatically.
+* As a developer, I want to be able to specify the operands applicable for a grid column corresponding to the type of data of that column.
+* As a developer I want to be able to programmatically set filtering conditions that override the default ones.
+* As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
+* As a developer I want to create custom filtering conditions.
+* As a developer I want to be able to set display density for the Advanced Filtering.
+
 
 ## <a name='functionality'>4. Functionality</a>
-###<a name='end-user-experience'>4.1 End User Experience</a>
-###<a name='developer-experience'>4.2 Developer Experience</a>
+
+### End User Experience 
+1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar
+
+<a href="https://ibb.co/GRzmxsW"><img src="https://i.ibb.co/GRzmxsW/1-AF.png" alt="1-AF" border="0"></a>
+
+2. After triggering, the AF dialog pops up over the grid. The AF dialog is draggable along the grid area.
+
+<a href="https://ibb.co/7CcxvMR"><img src="https://i.ibb.co/7CcxvMR/2-AF.png" alt="2-AF" border="0"></a>
+
+3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
+<a href="https://ibb.co/YLLgk4z"><img src="https://i.ibb.co/YLLgk4z/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
+
+4. Starting "And" or "Or" group of conditions will show on left a vertical line that indicates the "And" or "Or" condition between the filters through a color code. In order to have valid filter condition, I, as an end user, have to define on which column to apply the filter and what is the operand, as well as to type value. Typing value completes creating valid filter conditions, so that I, as an end user, will be able to confirm filter creation through the Confirmation action icon after the third input (the Value input). After completing the filter, the action buttons below the filtering condition would go from Disabled to Inactive mode. 
+
+<a href="https://ibb.co/JBW1Bws"><img src="https://i.ibb.co/JBW1Bws/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
+
+
+5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value. After having at least one completed filter condition, the action buttons in the bottom the AF dialog (Clear, Cancel, Apply) goes from Disabled to Inactive. 
+
+<a href="https://ibb.co/FbNXYx5"><img src="https://i.ibb.co/FbNXYx5/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
 
 
 
@@ -69,47 +99,6 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 
 
-
- 
-### 1.2. End user
-
-* As an end user, I want to be provided with a convenient end-user interface for creating and editing complex filtering expressions that contain multiple filter conditions.
-
-* As an end user, I want to be able to add or remove filter conditions interactively.
-
-* As an end user, I want to be able to edit a filter condition. I want to be able to specify column field, filtering condition and filter value for each condition. All this should be achieved interactively.
-
-* As an end user, I want to be able to group conditions interactively. I want to be able to clear a group interactively.
-* As an end user, I want to be able to interactively select the logical operation (AND, OR) that will define the connection between filters and filter expressions.
-* As an end user, I want to be able to view the applied filtering expression in a readable format.
-* As an end user, I want to be able to clear the applied filtering expression.
-
-
-## <a name='functionality'>2. Functionality</a>
-
-### 2.1. End User Experience 
-
-The user journey starts from Idle state where no filter are applied on the Advanced filter dialog. Note that below is presented only the dialog window.
-
-
-**Before applying advanced filtering**
-<a href="https://ibb.co/SfFtrJR"><img src="https://i.ibb.co/g4kSV6z/No-filtering-applied.png" alt="No-filtering-applied" border="0"></a>
-
-The button triggering the advanced is placed in the Toolbar and if there are no filters applied, then button background color is Gray.200.
-
-
-
-**After applying advanced filtering**
-<a href="https://ibb.co/80Zpnrj"><img src="https://i.ibb.co/qdQfLNR/Filtering-applied.png" alt="Filtering-applied" border="0"></a>
-
-After applying advanced filtering and then closing the filtering dialogue, the toolbar button background changes to Secondary.500. In that way it would get users' attention indicating that changes had been performed.
-
-
-
-**Advanced filtering dialogue**
-<a href="https://ibb.co/1QMmprf"><img src="https://i.ibb.co/9ghrfb9/dialogue.png" alt="dialogue" border="0"></a>
-
-The Advanced filtering dialogue opens above the grid and adds an overlay of grays.700 above the grid. 
 
 
 
