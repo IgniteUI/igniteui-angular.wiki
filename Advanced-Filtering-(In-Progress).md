@@ -96,6 +96,7 @@ After having at least one completed filter condition, the action buttons in the 
 <a href="https://ibb.co/FbNXYx5"><img src="https://i.ibb.co/FbNXYx5/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
 
 
+
 6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
 End Group action ends the current group of conditions. Group of conditions has to have at least two single filter conditions.
 
@@ -109,15 +110,20 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
-<a href="https://ibb.co/4pxjVp3"><img src="https://i.ibb.co/4pxjVp3/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+<a href="https://ibb.co/tLt8hs9"><img src="https://i.ibb.co/tLt8hs9/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
-9*. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected ones or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
+9*. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
 
 <a href="https://ibb.co/rdMzjzf"><img src="https://i.ibb.co/rdMzjzf/FIlter-Tree-More-than-one-selected-group-conditions.png" alt="FIlter-Tree-More-than-one-selected-group-conditions" border="0"></a>
 
 
+10. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
+When a group of filters is selected, all nested filters get selected, too.
 
+<a href="https://ibb.co/F0tC0Wx"><img src="https://i.ibb.co/F0tC0Wx/FIlter-Tree-Group-Actions.png" alt="FIlter-Tree-Group-Actions" border="0"></a>
+
+--------
 
 **1. Idle state**
 When entering the advanced filter dialogue (AFD) by default:
