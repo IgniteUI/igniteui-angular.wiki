@@ -26,7 +26,7 @@
 | 0.3       | Danail Marinov  | January 10 , 2018 | End-user documentation  |
 | 0.4       | Martin Pavlov   | August 2 , 2019 | Adding templates for "Collapse All" header button and "Expand/Collapse" row button  |
 
-- [ ] Stefan Ivanov | Date:
+- [x] Stefan Ivanov | Date: 2 Aug 2019
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Stamen Stoychev | Date:
 - [ ] Konstantin Dinev | Date:
