@@ -90,17 +90,25 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 <a href="https://ibb.co/JBW1Bws"><img src="https://i.ibb.co/JBW1Bws/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
 
 
-5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value. After having at least one completed filter condition, the action buttons in the bottom the AF dialog (Clear, Cancel, Apply) goes from Disabled to Inactive. 
+5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value.
+After having at least one completed filter condition, the action buttons in the bottom the AF dialog (Clear, Cancel, Apply) goes from Disabled to Inactive. 
 
 <a href="https://ibb.co/FbNXYx5"><img src="https://i.ibb.co/FbNXYx5/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
 
 
+6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
+
+<a href="https://ibb.co/ZKcnrf0"><img src="https://i.ibb.co/ZKcnrf0/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
 
 
+7. If, I, as an end user, select a filter chip, it goes to selected state and an Edit and Insert Filter action icons are displayed. Selecting Edit turns the filter into Edit Mode.
+
+<a href="https://ibb.co/LkyLBq2"><img src="https://i.ibb.co/LkyLBq2/FIlter-Tree-Last-created-condition-is-selected.png" alt="FIlter-Tree-Last-created-condition-is-selected" border="0"></a>
 
 
+8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group.
 
-
+<a href="https://ibb.co/4pxjVp3"><img src="https://i.ibb.co/4pxjVp3/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
 **1. Idle state**
