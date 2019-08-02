@@ -77,17 +77,24 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 <a href="https://ibb.co/GRzmxsW"><img src="https://i.ibb.co/GRzmxsW/1-AF.png" alt="1-AF" border="0"></a>
 
+
+
 2. After triggering, the AF dialog pops up over the grid. The AF dialog is draggable along the grid area.
 
 <a href="https://ibb.co/7CcxvMR"><img src="https://i.ibb.co/7CcxvMR/2-AF.png" alt="2-AF" border="0"></a>
+
+
 
 3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
 
 <a href="https://ibb.co/YLLgk4z"><img src="https://i.ibb.co/YLLgk4z/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
 
+
+
 4. Starting "And" or "Or" group of conditions will show on left a vertical line that indicates the "And" or "Or" condition between the filters through a color code. In order to have valid filter condition, I, as an end user, have to define on which column to apply the filter and what is the operand, as well as to type value. Typing value completes creating valid filter conditions, so that I, as an end user, will be able to confirm filter creation through the Confirmation action icon after the third input (the Value input). After completing the filter, the action buttons below the filtering condition would go from Disabled to Inactive mode. 
 
 <a href="https://ibb.co/JBW1Bws"><img src="https://i.ibb.co/JBW1Bws/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
+
 
 
 5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value.
@@ -97,10 +104,13 @@ After having at least one completed filter condition, the action buttons in the 
 
 
 
+
 6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
 End Group action ends the current group of conditions. Group of conditions has to have at least two single filter conditions.
 
 <a href="https://ibb.co/kQfw9gG"><img src="https://i.ibb.co/kQfw9gG/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
+
+
 
 
 7. If, I, as an end user, select a filter chip, it goes to selected state and an Edit and Insert Filter action icons are displayed. Selecting Edit turns the filter into Edit Mode.
@@ -108,14 +118,17 @@ End Group action ends the current group of conditions. Group of conditions has t
 <a href="https://ibb.co/gZjHrvJ"><img src="https://i.ibb.co/gZjHrvJ/FIlter-Tree-Last-created-condition-is-selected.png" alt="FIlter-Tree-Last-created-condition-is-selected" border="0"></a>
 
 
+
 8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
 <a href="https://ibb.co/tLt8hs9"><img src="https://i.ibb.co/tLt8hs9/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
+
 9*. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
 
 <a href="https://ibb.co/rdMzjzf"><img src="https://i.ibb.co/rdMzjzf/FIlter-Tree-More-than-one-selected-group-conditions.png" alt="FIlter-Tree-More-than-one-selected-group-conditions" border="0"></a>
+
 
 
 10. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
