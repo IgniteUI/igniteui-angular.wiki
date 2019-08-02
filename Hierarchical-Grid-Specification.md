@@ -24,7 +24,12 @@
 | 0.1       | Stamen Stoychev | November 11, 2018 | Initial draft           |
 | 0.2       | Stamen Stoychev | November 27, 2018 | API and LoD information |
 | 0.3       | Danail Marinov  | January 10 , 2018 | End-user documentation  |
+| 0.4       | Martin Pavlov   | August 2 , 2019 | Adding templates for "Collapse All" header button and "Expand/Collapse" row button  |
 
+- [ ] Stefan Ivanov | Date:
+- [ ] Radoslav Karaivanov | Date:
+- [ ] Stamen Stoychev | Date:
+- [ ] Konstantin Dinev | Date:
 
 ## <a name='overview'>2. Overview</a>
 
@@ -239,6 +244,35 @@ Loading on demand is done on application level when the key for a row island doe
 
 Using the information from the parent record identifier (PK or object reference) and the row island instance users are able to obtain the context of the created grid.
 
+#### Expand/Collapse Row Button
+
+By default the expand/collapse button is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
+Button behavior can be customized with template. This is done via `expandRowButtonTemplate` property.
+The default template is:
+
+```html
+<ng-template igxHierachicalRowExpander let-hierarachicalRow>
+	<div (click)="hierarachicalRow.toggle()" class="igx-grid__hierarchical-expander" *ngIf="hasChildren" #expander>
+		<igx-icon *ngIf="!hierarachicalRow.expanded" fontSet="material">expand_more</igx-icon>
+		<igx-icon *ngIf="hierarachicalRow.expanded" fontSet="material">expand_less</igx-icon>
+	</div>
+</ng-template>
+```
+
+#### Collapse All Header Button
+
+By default `igxHierarchicalGrid` provides an UI for the end users to collapse all rows. Other scenarios can be achieved by customizing the template of the "Collapse All" button.
+This is done via `collapseAllButtonTemplate`. The default template is:
+
+```html
+<ng-template #igxHierachical>
+	<igx-icon role="button" fontSet="material"
+	[isActive]='hierarchicalState.length > 0 && hasExpandableChildren' (click)="collapseAllRows()">unfold_less</igx-icon>
+</ng-template>
+```
+
+**Note**: As expanding all rows might lead to performance degradation this functionality is not exposed by default.
+
 #### Feature Integration
 
 The following grid features work on a per grid level, which means that each grid instance manages these features independently from the rest of the grids.
@@ -303,8 +337,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 | Feature                | Key combination                   |
 | ---------------------- | --------------------------------- |
-| Expand record (cell)   | <kbd>ALT</kbd> + <kbd>RIGHT</kbd> / <kbd>DOWN</kbd> |
-| Collapse record (cell) | <kbd>ALT</kbd> + <kbd>LEFT</kbd> / <kbd>UP</kbd> |
+| Expand row (cell)   | <kbd>ALT</kbd> + <kbd>RIGHT</kbd> / <kbd>DOWN</kbd> |
+| Collapse row (cell) | <kbd>ALT</kbd> + <kbd>LEFT</kbd> / <kbd>UP</kbd> |
 
 ### <a name='api'>4.6. API</a>
 
@@ -326,8 +360,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
-    | key  | Unique identifier for the row island and the property to read for the array to bind to from a parent record | string | null |  |
-    | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all records | `boolean`    | `false` | `true`|`false` |
+    | key  | Unique identifier for the row island and the property to read for the array to bind to from a parent row | string | null |  |
+    | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all rows | `boolean`    | `false` | `true`|`false` |
 
 #### Methods
 
@@ -341,6 +375,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Return type | Parameters |
     | ---- | ----------- | ----------- | ---------- |
+	| expandAll| Expands all rows of the current hierarchical grid| | |
+	| collapseAll| Collapses all rows of the current hierarchical grid| | |
 
 - `IgxRowIsland`
 
@@ -362,7 +398,15 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Properties
 
+- `IgxHierarchicalGridBaseComponent`
+
+    | Name | Description | Type | Default value | Valid values |
+    | ---- | ----------- | ---- | ------------- | ------------ |
+    | expandRowButtonTemplate | The custom template, if any, that should be used when rendering the expand/collapse button | `TemplateRef<any>` | | |
+    | collapseAllButtonTemplate | The custom template, if any, that should be used when rendering the "Collapse All" button | `TemplateRef<any>` | | |
+
 - `IgxHierarchicalGrid`
+
     | Name | Type | Getter | Setter | Description |
     | ---- | ---- | ------ | ------ | ----------- |
     | foreignKey | `any` | true | false | The unique identifier of the parent row |
