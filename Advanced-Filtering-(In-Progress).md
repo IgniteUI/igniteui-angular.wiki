@@ -123,6 +123,11 @@ When a group of filters is selected, all nested filters get selected, too.
 
 <a href="https://ibb.co/F0tC0Wx"><img src="https://i.ibb.co/F0tC0Wx/FIlter-Tree-Group-Actions.png" alt="FIlter-Tree-Group-Actions" border="0"></a>
 
+
+As an end user, I can also select more than one groups of filters which will trigger action menu like in p. 9
+
+<a href="https://ibb.co/SJ5HZqQ"><img src="https://i.ibb.co/SJ5HZqQ/FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS" border="0"></a>
+
 --------
 
 **1. Idle state**
