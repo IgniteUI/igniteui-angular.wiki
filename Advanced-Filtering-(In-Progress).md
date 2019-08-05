@@ -159,7 +159,7 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 
 
-13. 
+13. Display Density
 
 
 
