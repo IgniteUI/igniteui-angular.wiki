@@ -115,9 +115,12 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 <a href="https://ibb.co/mcP49Fv"><img src="https://i.ibb.co/mcP49Fv/FIlter-Tree-Selected-Filters.png" alt="FIlter-Tree-Selected-Filters" border="0"></a>
 
+
+
 8. Selecting Edit turns the filter into Edit Mode and the current filter data is displayed within the inputs.
 
 <a href="https://ibb.co/yYbfwZr"><img src="https://i.ibb.co/yYbfwZr/Filter-Tree-Edit-Filter.png" alt="Filter-Tree-Edit-Filter" border="0"></a>
+
 
 
 9. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
@@ -144,13 +147,13 @@ Single filter conditions can be grouped with other filters or groups of filters 
 
 
 
-10. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
+12. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
 When a group of filters is selected, all nested filters get selected, too.
 
 <a href="https://ibb.co/F0tC0Wx"><img src="https://i.ibb.co/F0tC0Wx/FIlter-Tree-Group-Actions.png" alt="FIlter-Tree-Group-Actions" border="0"></a>
 
 
-As an end user, I can perform selection of groups of filters. Then, all nested within the group filters are getting selected.
+As an end user, I can perform selection of more than one group of filters. Then, all nested within the group filters are getting selected.
 
 <a href="https://ibb.co/cxbRVZY"><img src="https://i.ibb.co/cxbRVZY/FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS" border="0"></a>
 
