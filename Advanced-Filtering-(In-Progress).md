@@ -122,6 +122,10 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 9. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
+<a href="https://ibb.co/3B2WvbR"><img src="https://i.ibb.co/3B2WvbR/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+
+
+
 10. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
 <a href="https://ibb.co/tLt8hs9"><img src="https://i.ibb.co/tLt8hs9/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
