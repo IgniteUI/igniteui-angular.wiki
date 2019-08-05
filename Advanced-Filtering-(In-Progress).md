@@ -125,7 +125,7 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 
 
-9*. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
+9. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
 
 <a href="https://ibb.co/rdMzjzf"><img src="https://i.ibb.co/rdMzjzf/FIlter-Tree-More-than-one-selected-group-conditions.png" alt="FIlter-Tree-More-than-one-selected-group-conditions" border="0"></a>
 
