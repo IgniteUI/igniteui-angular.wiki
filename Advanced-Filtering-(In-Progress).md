@@ -92,14 +92,14 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 4. Starting "And" or "Or" group of conditions will show on left a vertical line that indicates the "And" or "Or" condition between the filters through a color code. In order to have valid filter condition, I, as an end user, have to define on which column to apply the filter and what is the operand, as well as to type value. Typing value completes creating valid filter conditions, so that I, as an end user, will be able to confirm filter creation through the Confirmation action icon after the third input (the Value input). After completing the filter, the action buttons below the filtering condition would go from Disabled to Inactive mode. 
 
-<a href="https://ibb.co/JBW1Bws"><img src="https://i.ibb.co/JBW1Bws/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
+<a href="https://ibb.co/fXg1kqc"><img src="https://i.ibb.co/fXg1kqc/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
 
 
 
 5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value.
 After having at least one completed filter condition, the action buttons in the bottom the AF dialog (Clear, Cancel, Apply) goes from Disabled to Inactive. 
 
-<a href="https://ibb.co/FbNXYx5"><img src="https://i.ibb.co/FbNXYx5/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
+<a href="https://ibb.co/6JvgN54"><img src="https://i.ibb.co/6JvgN54/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
 
 
 
@@ -107,8 +107,7 @@ After having at least one completed filter condition, the action buttons in the 
 6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
 End Group action ends the current group of conditions. Group of conditions has to have at least two single filter conditions.
 
-<a href="https://ibb.co/kQfw9gG"><img src="https://i.ibb.co/kQfw9gG/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
-
+<a href="https://ibb.co/d2w2fhn"><img src="https://i.ibb.co/d2w2fhn/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
 
 
 
