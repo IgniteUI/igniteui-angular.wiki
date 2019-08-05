@@ -135,14 +135,14 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 
 
-11. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. 
+11. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected condition.
 
-<a href="https://ibb.co/DYSPGKG"><img src="https://i.ibb.co/DYSPGKG/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
+<a href="https://ibb.co/9ygZWDr"><img src="https://i.ibb.co/9ygZWDr/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
 
 
 Single filter conditions can be grouped with other filters or groups of filters from different levels. 
 
-<a href="https://ibb.co/1dJLP1f"><img src="https://i.ibb.co/1dJLP1f/FIlter-Tree-Conditions-from-different-groups.png" alt="FIlter-Tree-Conditions-from-different-groups" border="0"></a>
+<a href="https://ibb.co/4MZG27N"><img src="https://i.ibb.co/4MZG27N/FIlter-Tree-Conditions-from-different-groups.png" alt="FIlter-Tree-Conditions-from-different-groups" border="0"></a>
 
 
 
@@ -150,15 +150,16 @@ Single filter conditions can be grouped with other filters or groups of filters 
 12. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
 When a group of filters is selected, all nested filters get selected, too.
 
-<a href="https://ibb.co/F0tC0Wx"><img src="https://i.ibb.co/F0tC0Wx/FIlter-Tree-Group-Actions.png" alt="FIlter-Tree-Group-Actions" border="0"></a>
+<a href="https://ibb.co/jkTKkgK"><img src="https://i.ibb.co/jkTKkgK/FIlter-Tree-Selected-Group-of-conditions.png" alt="FIlter-Tree-Selected-Group-of-conditions" border="0"></a>
 
 
 As an end user, I can perform selection of more than one group of filters. Then, all nested within the group filters are getting selected.
 
-<a href="https://ibb.co/cxbRVZY"><img src="https://i.ibb.co/cxbRVZY/FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS" border="0"></a>
+<a href="https://ibb.co/VY2FNVV"><img src="https://i.ibb.co/VY2FNVV/FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS" border="0"></a>
 
 
 
+13. 
 
 
 
