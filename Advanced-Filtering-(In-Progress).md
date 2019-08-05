@@ -43,8 +43,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As an end user, I want to be able to add or remove group of filters interactively.
 * As an end user, I want to be able to group filters interactively. 
 * As an end user, I want to be able to ungroup existing groups interactively.
-* As an end user, I want to be able to view the applied filtering expression in a readable format. //SI do we really want this or it is legacy 
-* As an end user, I want to be able to ungroup filters that are grouped in expression (group of filters). // SI this repeats the story two items above
+* As an end user, I want to be able to ungroup filters have been grouped in expression (group of filters).
 * As an end user, I want to be able to reorder filters and group of filters through drag and drop.
 * As an end user, I want to have always exposed the name of the column on which the filter is applied on, the name of the filter operand applied and the typed filter value.
 * As an end user, I want to have always exposed the logical operation (AND, OR) applied for group of filters.
@@ -56,10 +55,8 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As an end user, I want to be able to trigger Advanced Filtering Dialog from the grid toolbar.
 * As an end user, I want to be able to clear all created filters within the Advanced Filtering. 
 * As an end user, I want to be able to apply all created filters within the Advanced Filtering. 
-* As an end user, I want to be able to turn on/off the filtering made through the Advanced Filtering. //SI isn't this an application level scenario
 * As an end user, I want to be able to close the Advanced Filtering Dialog discarding the created filters through Cancel button. 
 * As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
-* As an end user, I want to be able to view the applied filtering expression in a readable format. //SI what is it we need to be more specific
 
 ### <a name='developer-stories'>Developer Stories</a>
 * As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
@@ -75,21 +72,21 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 ## <a name='functionality'>4. Functionality</a>
 
 ### End User Experience 
-1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar
+1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar.
 
 <a href="https://ibb.co/GRzmxsW"><img src="https://i.ibb.co/GRzmxsW/1-AF.png" alt="1-AF" border="0"></a>
 
 
 
-2. After triggering, the AF dialog pops up over the grid. The AF dialog is draggable along the grid area.
+2. After triggering, the AF modal pops up over the grid. The AF modal is draggable along the grid area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF modal, it will still keep changes made so far.
 
-<a href="https://ibb.co/7CcxvMR"><img src="https://i.ibb.co/7CcxvMR/2-AF.png" alt="2-AF" border="0"></a>
+<a href="https://ibb.co/hW0jYbn"><img src="https://i.ibb.co/hW0jYbn/2-AF.png" alt="2-AF" border="0"></a>
 
 
 
 3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
 
-<a href="https://ibb.co/YLLgk4z"><img src="https://i.ibb.co/YLLgk4z/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
+<a href="https://ibb.co/m91NC0q"><img src="https://i.ibb.co/m91NC0q/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
 
 
 
