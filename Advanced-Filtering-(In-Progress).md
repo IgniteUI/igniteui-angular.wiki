@@ -122,19 +122,24 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 9. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
-<a href="https://ibb.co/3B2WvbR"><img src="https://i.ibb.co/3B2WvbR/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+<a href="https://ibb.co/dthtp3k"><img src="https://i.ibb.co/dthtp3k/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
 
-10. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
+10. If selected, Insert/Add Filter action inserts a row below the filter containing actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
-<a href="https://ibb.co/tLt8hs9"><img src="https://i.ibb.co/tLt8hs9/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+<a href="https://ibb.co/Z8G2BKW"><img src="https://i.ibb.co/Z8G2BKW/FIlter-Tree-Insert-Filter.png" alt="FIlter-Tree-Insert-Filter" border="0"></a>
 
 
 
-9. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete them. Single filter conditions can be grouped with other single filters or groups of filters only if they are in the same parent level.
+9. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. 
 
-<a href="https://ibb.co/rdMzjzf"><img src="https://i.ibb.co/rdMzjzf/FIlter-Tree-More-than-one-selected-group-conditions.png" alt="FIlter-Tree-More-than-one-selected-group-conditions" border="0"></a>
+<a href="https://ibb.co/DYSPGKG"><img src="https://i.ibb.co/DYSPGKG/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
+
+
+Single filter conditions can be grouped with other single filters or groups of filters from different level. Then, all nested single filters are getting selected.
+
+<a href="https://ibb.co/cxbRVZY"><img src="https://i.ibb.co/cxbRVZY/FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUP-OF-CONDITIONS" border="0"></a>
 
 
 
