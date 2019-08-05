@@ -111,13 +111,18 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 
 
-7. If, I, as an end user, select a filter chip, it goes to selected state and an Edit and Insert Filter action icons are displayed. Selecting Edit turns the filter into Edit Mode.
+7. If, I, as an end user, select a filter chip, it goes from view to selected state. If the filter chip is NOT the last one in the filter tree, then Edit and Insert/Add Filter action icons are displayed. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
-<a href="https://ibb.co/gZjHrvJ"><img src="https://i.ibb.co/gZjHrvJ/FIlter-Tree-Last-created-condition-is-selected.png" alt="FIlter-Tree-Last-created-condition-is-selected" border="0"></a>
+<a href="https://ibb.co/mcP49Fv"><img src="https://i.ibb.co/mcP49Fv/FIlter-Tree-Selected-Filters.png" alt="FIlter-Tree-Selected-Filters" border="0"></a>
+
+8. Selecting Edit turns the filter into Edit Mode and the current filter data is displayed within the inputs.
+
+<a href="https://ibb.co/yYbfwZr"><img src="https://i.ibb.co/yYbfwZr/Filter-Tree-Edit-Filter.png" alt="Filter-Tree-Edit-Filter" border="0"></a>
 
 
+9. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
-8. Mouseover on filter chip displays Edit and Insert Filter actions icons. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
+10. If selected, Insert Filter action inserts a row below the filter with actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
 <a href="https://ibb.co/tLt8hs9"><img src="https://i.ibb.co/tLt8hs9/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
