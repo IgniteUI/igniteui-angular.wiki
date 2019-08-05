@@ -34,30 +34,32 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 ## <a name='user-stories'>3. User Stories</a>
 
 ### <a name='end-user-stories'>End User Stories</a>
-* As an end user, I want to be able to add single filter or group of filters (expression) that are applied on selected grid column. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
-* As an end user, I want to be able to edit a filter condition, I want to be able to specify column field, filtering operand and value for each filter. All this should be achieved interactively.
+* As an end user, I want to be able to create groups of filters (expression) that are applied on selected grid columns. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
+* As an end user, I want to be able to edit a filter condition: specifying column field, filtering operand and value for each filter. All this should be achieved interactively.
 * As an end user, I want to be able to choose the type of operand based on the grid column type.
-* As an end user, I want to be provided with a convenient end-user interface for creating and editing complex filtering expressions that contain multiple filters.
+* As an end user, I want to be provided with a convenient end-user interface for creating and editing complex filtering expressions that contain multiple filters, spreading across and combining different data columns.
 * As an end user, I want to be able to interactively select the logical operation (AND, OR) that will define the connection between filters and filter expressions.
-* As an end user, I want to be able to add or remove filters and group of filters interactively.
-* As an end user, I want to be able to group filters interactively. I want to be able to clear a group interactively.
-* As an end user, I want to be able to view the applied filtering expression in a readable format.
-* As an end user, I want to be able to ungroup filters that are grouped in expression (group of filters).
+* As an end user, I want to be able to add or remove filters interactively.
+* As an end user, I want to be able to add or remove group of filters interactively.
+* As an end user, I want to be able to group filters interactively. 
+* As an end user, I want to be able to ungroup existing groups interactively.
+* As an end user, I want to be able to view the applied filtering expression in a readable format. //SI do we really want this or it is legacy 
+* As an end user, I want to be able to ungroup filters that are grouped in expression (group of filters). // SI this repeats the story two items above
 * As an end user, I want to be able to reorder filters and group of filters through drag and drop.
 * As an end user, I want to have always exposed the name of the column on which the filter is applied on, the name of the filter operand applied and the typed filter value.
 * As an end user, I want to have always exposed the logical operation (AND, OR) applied for group of filters.
 * As an end user, I want to be able to perform selection on condition and group of conditions.
 * As an end user, I want to be have exposed color code indication about the logical operation (AND, OR) applied for group of filters.
 * As an end user, I want to be be able to insert filter or group of filters after selected filter or group of filters.
-* As an end user, I want to be able to select more than one filter or group of filters. 
-* As an end user, I want to have exposed contextual menu having meaningful actions for more than one selected filter.
+* As an end user, I want to be able to select multiple filter conditions. 
+* As an end user, I want to have exposed contextual menu having meaningful actions when more than one filtering conditions are selected.
 * As an end user, I want to be able to trigger Advanced Filtering Dialog from the grid toolbar.
 * As an end user, I want to be able to clear all created filters within the Advanced Filtering. 
 * As an end user, I want to be able to apply all created filters within the Advanced Filtering. 
-* As an end user, I want to be able to turn on/off the filtering made through the Advanced Filtering.
-* As an end user, I want to be able to close the Advanced Filtering Dialog without keeping all created filters through Cancel button. 
-* As an end user, I want to be able to quickly clear filter using a clear icon in the filter chip.
-* As an end user, I want to be able to view the applied filtering expression in a readable format.
+* As an end user, I want to be able to turn on/off the filtering made through the Advanced Filtering. //SI isn't this an application level scenario
+* As an end user, I want to be able to close the Advanced Filtering Dialog discarding the created filters through Cancel button. 
+* As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
+* As an end user, I want to be able to view the applied filtering expression in a readable format. //SI what is it we need to be more specific
 
 ### <a name='developer-stories'>Developer Stories</a>
 * As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
