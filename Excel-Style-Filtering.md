@@ -24,6 +24,7 @@
 | 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
 | 0.8       | Danail Marinov  | Apr 24, 2019      | No items found screen        |
 | 0.9       | Danail Marinov  | July 24, 2019     | Move Column and Pinning Behavior within ESF dialog   |
+| 1.0       | Tacho Zhelev    | August 6, 2019    | Developer user stories   |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -35,17 +36,22 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 
 
 ## <a name='user-stories'>3. User Stories</a>
-* As an end user I want to filter the data (simple filter - contains).
-* As an end user I want to filter data on one or more data containers.
-* As an end user I want to choose the filtering condition.
-* As an end user I want to put multiple filtering conditions in a single column.
-* As an end user I want to have overall experience very similar to Excel filtering.
-* As an end user I want to be able to perform filtering by using one of the unique values in the column (similar to Excel Filtering).
-* As an end user I want to be able to drag the dialogue window containing the ESF UI components.
-* As an end user I want to be able to search in all unique values within a column.
-* As an end user I want to be able to perform ascending and descending sorting on a column for filtered and unfiltered values.
-* As an end user I want to be able to move columns within the grid.
-* As an end user I want to be able to hide columns from the grid.
+As a developer, I want to:
+* load unique column values on demand (remotely).
+* provide custom templates for the column pinning, column hiding, column moving and column sorting inside the dialog.
+
+As an end user, I want to:
+* filter the data (simple filter - contains).
+* filter data on one or more data containers.
+* choose the filtering condition.
+* put multiple filtering conditions in a single column.
+* have overall experience very similar to Excel filtering.
+* be able to perform filtering by using one of the unique values in the column (similar to Excel Filtering).
+* be able to drag the dialogue window containing the ESF UI components.
+* be able to search in all unique values within a column.
+* be able to perform ascending and descending sorting on a column for filtered and unfiltered values.
+* be able to move columns within the grid.
+* be able to hide columns from the grid.
 
 ## <a name='end-user-experience'>4. End User Experience</a>
 
