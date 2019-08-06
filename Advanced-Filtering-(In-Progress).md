@@ -169,6 +169,11 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/259Kg0J"><img src="https://i.ibb.co/259Kg0J/Display-Density.png" alt="Display-Density" border="0"></a>
 
 
+15. Buttons overlapping - despite it is an edge case, if happens that Add Group/Buttons actions overlap with the contextual menu when having selection of more than one condition, priority is given to the contextual menu.
+
+<a href="https://ibb.co/HPqJG88"><img src="https://i.ibb.co/HPqJG88/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
+
+
 
 ### 2.2. Developer Experience 
 
