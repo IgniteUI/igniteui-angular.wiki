@@ -87,7 +87,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
 
-<a href="https://ibb.co/m91NC0q"><img src="https://i.ibb.co/m91NC0q/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
+<a href="https://ibb.co/dc22Zhh"><img src="https://i.ibb.co/dc22Zhh/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
 
 
 
