@@ -27,6 +27,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinov  | Oct 5, 2018      | Initial draft           |
 | 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
+| 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and End Group (p.7)              |
 
 ## <a name='revision-history'>2. Overview</a>
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on.
@@ -110,32 +111,36 @@ End Group action ends the current group of conditions. Group of conditions has t
 <a href="https://ibb.co/d2w2fhn"><img src="https://i.ibb.co/d2w2fhn/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
 
 
+7. If the last created condition is nested in a group of conditions, then additional button "End Group" is displayed. It indicates ending of the current group of filters and moving one level down.
 
-7. If, I, as an end user, select a filter chip, it goes from view to selected state. If the filter chip is NOT the last one in the filter tree, then Edit and Insert/Add Filter action icons are displayed. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
+<a href="https://ibb.co/5vkVDjq"><img src="https://i.ibb.co/5vkVDjq/FIlter-Tree-End-Group.png" alt="FIlter-Tree-End-Group" border="0"></a>
+
+
+8. If, I, as an end user, select a filter chip, it goes from view to selected state. If the filter chip is NOT the last one in the filter tree, then Edit and Insert/Add Filter action icons are displayed. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
 <a href="https://ibb.co/mcP49Fv"><img src="https://i.ibb.co/mcP49Fv/FIlter-Tree-Selected-Filters.png" alt="FIlter-Tree-Selected-Filters" border="0"></a>
 
 
 
-8. Selecting Edit turns the filter into Edit Mode and the current filter data is displayed within the inputs.
+9. Selecting Edit turns the filter into Edit Mode and the current filter data is displayed within the inputs.
 
 <a href="https://ibb.co/yYbfwZr"><img src="https://i.ibb.co/yYbfwZr/Filter-Tree-Edit-Filter.png" alt="Filter-Tree-Edit-Filter" border="0"></a>
 
 
 
-9. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
+10. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
 <a href="https://ibb.co/dthtp3k"><img src="https://i.ibb.co/dthtp3k/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
 
-10. If selected, Insert/Add Filter action inserts a row below the filter containing actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
+11. If selected, Insert/Add Filter action inserts a row below the filter containing actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
 <a href="https://ibb.co/Z8G2BKW"><img src="https://i.ibb.co/Z8G2BKW/FIlter-Tree-Insert-Filter.png" alt="FIlter-Tree-Insert-Filter" border="0"></a>
 
 
 
-11. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected condition.
+12. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected condition.
 
 <a href="https://ibb.co/9ygZWDr"><img src="https://i.ibb.co/9ygZWDr/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
 
@@ -147,7 +152,7 @@ Single filter conditions can be grouped with other filters or groups of filters 
 
 
 
-12. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
+13. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. 
 When a group of filters is selected, all nested filters get selected, too.
 
 <a href="https://ibb.co/jkTKkgK"><img src="https://i.ibb.co/jkTKkgK/FIlter-Tree-Selected-Group-of-conditions.png" alt="FIlter-Tree-Selected-Group-of-conditions" border="0"></a>
@@ -159,7 +164,7 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 
 
-13. Display Density
+14. Display Density
 
 
 
