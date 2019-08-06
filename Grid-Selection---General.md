@@ -87,13 +87,14 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 #### Cell Selection Single
 
 * When click on a cell it  be selected and event onSelection  should be fired.
-* When click with Ctrl on a cell it should be selected and previous selected cell should be unselected and event onSelection  should be fired.
+* When click with Ctrl on a cell it should be selected and previous selected cell should be unselected and event onSelection should be fired.
 * When navigate with the arrow keys the selected cell should be changed, the event should be fired.
 * When navigating with Shift+ arrow keys only one cell should be selected, onRangeSelection event should not be fired
 * It should not be possible to select multiple cells with mouse drag. , onRangeSelection event should not be fired
 * Verify that multiple cells can be selected form API
 * When change GridSelectionMode to multiple, should be able to select a range
 * When GridSelectionMode to none or multiple, the selected cells should be cleared
+* When click on already selected cell, the event onSelection should not be fired
 
 #### Cell Selection Multi
 
@@ -120,6 +121,7 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 * Test canceling of onRowSelectionChange event
 * When change type to none row selector checkboxes should be hidden
 * When change type to none or multiple the previous selected rows should be cleared
+* When click on a cell in already selected row, the event onRowSelectionChange should not be fired
 
 #### Row Selection Multi
 
@@ -127,8 +129,15 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 * Select multiple row with Shift + click, a range of rows should be selected
 * Select multiple row with Ctrl + click
 * Verify that when click on a cell only the current row should be selected
-* Verify selected rows when add/delete a row
-* Verify select all does not selects deleted rows
 * Test canceling of onRowSelectionChange event
 * When change type to none row selector checkboxes should be hidden. And previous selected rows should be cleared
 * When change type to single header row selector checkbox should be hidden. And previous selected rows should be cleared
+* When click on a cell in already selected row, the event onRowSelectionChange should not be fired
+
+#### Row Selection Integration
+
+* Verify selected rows when add/delete a row
+* Verify select all does not selects deleted rows
+* Verify selecting rows with Shift+Click when change page
+* Verify selecting rows with Shift+Click when apply a filter
+* Verify selecting rows with Shift+Click when apply grouping
