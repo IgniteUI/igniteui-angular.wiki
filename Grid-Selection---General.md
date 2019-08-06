@@ -116,7 +116,7 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 * Test selecting a row with clicking on a cell. onRowSelectionChange event should be fired.
 * Test Selection a row with Ctrl and click, only one row should be selected. onRowSelectionChange event should be fired.
 * Test selection with Shift+click, only one row should be selected. onRowSelectionChange event should be fired.
-* Test selecting a row with pressing Space on a cell. onRowSelectionChange event should be fired.
+* Test toggle row selection with pressing Space on a cell. onRowSelectionChange event should be fired.
 * Test that multiple rows can be selected from the API
 * Test canceling of onRowSelectionChange event
 * When change type to none row selector checkboxes should be hidden
@@ -129,6 +129,7 @@ Methods getSelectedRanges, getSelectedData and get selected cells should return 
 * Select multiple row with Shift + click, a range of rows should be selected
 * Select multiple row with Ctrl + click
 * Verify that when click on a cell only the current row should be selected
+* Test toggle row selection with pressing Space on a cell. onRowSelectionChange event should be fired.
 * Test canceling of onRowSelectionChange event
 * When change type to none row selector checkboxes should be hidden. And previous selected rows should be cleared
 * When change type to single header row selector checkbox should be hidden. And previous selected rows should be cleared
