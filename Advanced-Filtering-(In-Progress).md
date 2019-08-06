@@ -27,7 +27,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinov  | Oct 5, 2018      | Initial draft           |
 | 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
-| 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and End Group (p.7)              |
+| 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and Hands Off             |
 
 ## <a name='revision-history'>2. Overview</a>
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on.
