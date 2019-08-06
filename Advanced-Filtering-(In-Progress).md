@@ -167,7 +167,7 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 14. Display Density
 
-<a href="https://ibb.co/9t3MxNP"><img src="https://i.ibb.co/9t3MxNP/Display-Density.png" alt="Display-Density" border="0"></a>
+<a href="https://ibb.co/259Kg0J"><img src="https://i.ibb.co/259Kg0J/Display-Density.png" alt="Display-Density" border="0"></a>
 
 
 
