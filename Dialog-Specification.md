@@ -130,3 +130,10 @@ You can access all properties of the button component with the following attribu
 * Dialog has the dialog role. https://www.w3.org/TR/wai-aria/roles#dialog
 * Alert Dialog has the alert role/ alertdialog. https://www.w3.org/TR/wai-aria/roles#alert
 * Title has the aria-label. https://www.w3.org/TR/wai-aria/states_and_properties#aria-label
+
+### Test plan
+
+#### Positioning and animations
+- Check `openAnimation` and `closeAnimation`- animation type and duration
+- Check `horizontalDirection` and `verticalDirection` - left, right, middle
+- Check `horizontalStartPoint` and `verticalStartPoint` - left, right, middle
