@@ -93,7 +93,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 4. Starting "And" or "Or" group of conditions will show on left a vertical line that indicates the "And" or "Or" condition between the filters through a color code. In order to have valid filter condition, I, as an end user, have to define on which column to apply the filter and what is the operand, as well as to type value. Typing value completes creating valid filter conditions, so that I, as an end user, will be able to confirm filter creation through the Confirmation action icon after the third input (the Value input). After completing the filter, the action buttons below the filtering condition would go from Disabled to Inactive mode. 
 
-<a href="https://ibb.co/fXg1kqc"><img src="https://i.ibb.co/fXg1kqc/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
+<a href="https://ibb.co/R7DKzSm"><img src="https://i.ibb.co/R7DKzSm/FIlter-Tree-Initial-Condition-creation.png" alt="FIlter-Tree-Initial-Condition-creation" border="0"></a>
 
 
 
