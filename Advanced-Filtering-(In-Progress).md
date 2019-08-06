@@ -179,12 +179,11 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 
 
-### 2.2. Developer Experience 
+### Globalization/Localization
 
+### Navigation
 
-### 2.3. User Interface
-
-### 2.4. API
+### API
 
 ### Inputs
  
