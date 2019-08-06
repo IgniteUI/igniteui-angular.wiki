@@ -100,7 +100,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 5. After completing a filter condition, I, as an end user, have to confirm it which makes the filter condition go from Edit in View mode. While Edit mode of the filter is represented as a set of three inputs (for Column, Operand, Value), View mode is shown through a complex chip component that is holding the properties about the filter that has been defined - selected column, operand, value.
 After having at least one completed filter condition, the action buttons in the bottom the AF dialog (Clear, Cancel, Apply) goes from Disabled to Inactive. 
 
-<a href="https://ibb.co/6JvgN54"><img src="https://i.ibb.co/6JvgN54/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
+<a href="https://ibb.co/qMHbW8V"><img src="https://i.ibb.co/qMHbW8V/FIlter-Tree-Initial-Condition.png" alt="FIlter-Tree-Initial-Condition" border="0"></a>
 
 
 
