@@ -108,12 +108,12 @@ After having at least one completed filter condition, the action buttons in the 
 6. I, as an end user, may add nested group of conditions instead of single filter conditions. Then, I, as an end user, have to select whether to add "And" or "Or" group. This action creates nested group with indent and color line on its left that indicates the connection between the filters in it (connected with "And" or "Or" condition). In addition, the length of that line marks the included filter conditions.
 End Group action ends the current group of conditions. Group of conditions has to have at least two single filter conditions.
 
-<a href="https://ibb.co/d2w2fhn"><img src="https://i.ibb.co/d2w2fhn/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
+<a href="https://ibb.co/HT5qg9P"><img src="https://i.ibb.co/HT5qg9P/FIlter-Tree-Group-of-Condition.png" alt="FIlter-Tree-Group-of-Condition" border="0"></a>
 
 
 7. If the last created condition is nested in a group of conditions, then additional button "End Group" is displayed. It indicates ending of the current group of filters and moving one level down.
 
-<a href="https://ibb.co/5vkVDjq"><img src="https://i.ibb.co/5vkVDjq/FIlter-Tree-End-Group.png" alt="FIlter-Tree-End-Group" border="0"></a>
+<a href="https://ibb.co/Z6LHy9c"><img src="https://i.ibb.co/Z6LHy9c/FIlter-Tree-End-Group.png" alt="FIlter-Tree-End-Group" border="0"></a>
 
 
 8. If, I, as an end user, select a filter chip, it goes from view to selected state. If the filter chip is NOT the last one in the filter tree, then Edit and Insert/Add Filter action icons are displayed. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
