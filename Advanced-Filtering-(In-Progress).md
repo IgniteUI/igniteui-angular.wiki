@@ -164,7 +164,10 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 
 
-14. Display Density
+14. Display Density - affects component and AF modal properties.
+
+- Compact
+<a href="https://ibb.co/Fn55VhB"><img src="https://i.ibb.co/Fn55VhB/Compact-Display-Density.png" alt="Compact-Display-Density" border="0"></a>
 
 
 
