@@ -294,8 +294,8 @@ public onDragAnimationEnd(event) {
     | `onDragLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
     | `onDragDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
     | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onGhostCreated` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
-    | `onGhostDestroyed` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onGhostCreate` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `onGhostDestroy` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
     *Properties*
 
