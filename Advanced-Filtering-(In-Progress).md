@@ -76,6 +76,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 **Design Hands-Off: https://cloud.indigo.design/share/eqv7214w1c48**
 
+
 1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar.
 
 <a href="https://ibb.co/GRzmxsW"><img src="https://i.ibb.co/GRzmxsW/1-AF.png" alt="1-AF" border="0"></a>
@@ -84,13 +85,13 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 2. After triggering, the AF modal pops up over the grid. The AF modal is draggable along the grid area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF modal, it will still keep changes made so far.
 
-<a href="https://ibb.co/hW0jYbn"><img src="https://i.ibb.co/hW0jYbn/2-AF.png" alt="2-AF" border="0"></a>
+<a href="https://ibb.co/GvC6gDP"><img src="https://i.ibb.co/GvC6gDP/AF.png" alt="AF" border="0"></a>
 
 
 
 3. Initially, the AF dialog is empty and lets users create group of filter conditions connected with "And" or "Or".
 
-<a href="https://ibb.co/dc22Zhh"><img src="https://i.ibb.co/dc22Zhh/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
+<a href="https://ibb.co/cwrbbgp"><img src="https://i.ibb.co/cwrbbgp/FIlter-Tree-Initial-State.png" alt="FIlter-Tree-Initial-State" border="0"></a>
 
 
 
