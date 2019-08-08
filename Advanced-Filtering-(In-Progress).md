@@ -30,7 +30,7 @@
 | 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and Hands Off             |
 
 ## <a name='revision-history'>2. Overview</a>
-Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on.
+Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on. Advanced Filtering allows cross-column filtering across the grid.
 
 ## <a name='user-stories'>3. User Stories</a>
 
@@ -221,11 +221,6 @@ As an end user, I can perform selection of more than one group of filters. Then,
 
 
 ## <a name='user-stories'>3. Test Scenarios </a>
-
-
-
-
-
 
 
 
