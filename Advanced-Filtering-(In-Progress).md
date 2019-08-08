@@ -117,12 +117,12 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 7. If the last created condition is nested in a group of conditions, then additional button "End Group" is displayed. It indicates ending of the current group of filters and moving one level down.
 
-<a href="https://ibb.co/Z6LHy9c"><img src="https://i.ibb.co/Z6LHy9c/FIlter-Tree-End-Group.png" alt="FIlter-Tree-End-Group" border="0"></a>
+<a href="https://ibb.co/HhzMyzC"><img src="https://i.ibb.co/HhzMyzC/FIlter-Tree-End-Group.png" alt="FIlter-Tree-End-Group" border="0"></a>
 
 
 8. If, I, as an end user, select a filter chip, it goes from view to selected state. If the filter chip is NOT the last one in the filter tree, then Edit and Insert/Add Filter action icons are displayed. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
-<a href="https://ibb.co/mcP49Fv"><img src="https://i.ibb.co/mcP49Fv/FIlter-Tree-Selected-Filters.png" alt="FIlter-Tree-Selected-Filters" border="0"></a>
+<a href="https://ibb.co/NWS460g"><img src="https://i.ibb.co/NWS460g/FIlter-Tree-Selected-Filters.png" alt="FIlter-Tree-Selected-Filters" border="0"></a>
 
 
 
