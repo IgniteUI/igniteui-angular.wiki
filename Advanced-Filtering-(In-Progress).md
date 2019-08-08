@@ -74,7 +74,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 ### <a name='user-interface'>User Interface</a>
 
-**Design Hands-Off: https://cloud.indigo.design/share/eqv7214w1c48**
+**Design Hands-Off: https://cloud.indigo.design/share/jcvp2e8px0q4**
 
 
 1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar.
