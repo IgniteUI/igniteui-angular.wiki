@@ -154,6 +154,10 @@ Single filters can be grouped with other filters or groups of filters from diffe
 <a href="https://ibb.co/wNB30v9"><img src="https://i.ibb.co/wNB30v9/FIlter-Tree-Conditions-from-different-groups.png" alt="FIlter-Tree-Conditions-from-different-groups" border="0"></a>
 
 
+When grouping filters, the newly created group appears on the level of the upper filter that has been previously selected.
+
+<a href="https://ibb.co/VD34dzS"><img src="https://i.ibb.co/VD34dzS/FIlter-Tree-Chip-New-created-Group.png" alt="FIlter-Tree-Chip-New-created-Group" border="0"></a>
+
 
 
 13. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. The contextual menu is top aligned with the first of the selected filters. When a group of filters is selected, all nested filters get selected, too. 
