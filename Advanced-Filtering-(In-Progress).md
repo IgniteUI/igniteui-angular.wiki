@@ -128,13 +128,13 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 9. Selecting Edit turns the filter into Edit Mode and the current filter data is displayed within the inputs.
 
-<a href="https://ibb.co/yYbfwZr"><img src="https://i.ibb.co/yYbfwZr/Filter-Tree-Edit-Filter.png" alt="Filter-Tree-Edit-Filter" border="0"></a>
+<a href="https://ibb.co/Q8zFv5B"><img src="https://i.ibb.co/Q8zFv5B/Filter-Tree-Edit-Filter.png" alt="Filter-Tree-Edit-Filter" border="0"></a>
 
 
 
 10. Mouseover on filter chip displays Edit and Insert/Add Filter action icons, if the filter chip is NOT the last one in the filter tree. If the filter chip is the last one in the filter tree, then only Edit action icon is displayed. 
 
-<a href="https://ibb.co/dthtp3k"><img src="https://i.ibb.co/dthtp3k/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
+<a href="https://ibb.co/64tGKTF"><img src="https://i.ibb.co/64tGKTF/FIlter-Tree-Chip-on-hover.png" alt="FIlter-Tree-Chip-on-hover" border="0"></a>
 
 
 
