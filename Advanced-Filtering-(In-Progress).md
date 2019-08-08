@@ -140,7 +140,7 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 11. If selected, Insert/Add Filter action inserts a row below the filter containing actions to insert single filter, "And" group or "Or" group. These actions can be hidden by the close Action icon.
 
-<a href="https://ibb.co/Z8G2BKW"><img src="https://i.ibb.co/Z8G2BKW/FIlter-Tree-Insert-Filter.png" alt="FIlter-Tree-Insert-Filter" border="0"></a>
+<a href="https://ibb.co/1J69hDq"><img src="https://i.ibb.co/1J69hDq/FIlter-Tree-Insert-Filter-whole-UX.png" alt="FIlter-Tree-Insert-Filter-whole-UX" border="0"></a>
 
 
 
