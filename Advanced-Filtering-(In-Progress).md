@@ -165,19 +165,21 @@ Single filters can be grouped with other filters or groups of filters from diffe
 
 As an end user, I can perform selection of more than one group of filters. Then, all nested within the group filters are getting selected.
 
-<a href="https://ibb.co/7x3Ps60"><img src="https://i.ibb.co/7x3Ps60/FIlter-Tree-SELECTED-GROUPS-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUPS-OF-CONDITIONS" border="0"></a>
+<a href="https://ibb.co/PcYNN0b"><img src="https://i.ibb.co/PcYNN0b/FIlter-Tree-SELECTED-GROUPS-OF-CONDITIONS.png" alt="FIlter-Tree-SELECTED-GROUPS-OF-CONDITIONS" border="0"></a>
 
 
 14. Buttons overlapping - despite it is an edge case, if happens that Add Group/Buttons actions overlap with the contextual menu when having selection of more than one condition, priority is given to the contextual menu.
 
-<a href="https://ibb.co/HPqJG88"><img src="https://i.ibb.co/HPqJG88/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
+<a href="https://ibb.co/2q5Hfhb"><img src="https://i.ibb.co/2q5Hfhb/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
 
 
 15. Display Density
 
-<a href="https://ibb.co/dmMtw3b"><img src="https://i.ibb.co/dmMtw3b/Display-Density.png" alt="Display-Density" border="0"></a>
+<a href="https://ibb.co/m9Qf4jM"><img src="https://i.ibb.co/m9Qf4jM/Display-Density-Compact.png" alt="Display-Density-Compact" border="0"></a>
 
+<a href="https://ibb.co/0s56M6C"><img src="https://i.ibb.co/0s56M6C/Display-Density-Cosy.png" alt="Display-Density-Cosy" border="0"></a>
 
+<a href="https://ibb.co/q7kPTCh"><img src="https://i.ibb.co/q7kPTCh/Display-Density-Comfortable.png" alt="Display-Density-Comfortable" border="0"></a> 
 
 
 
