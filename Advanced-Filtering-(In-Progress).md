@@ -42,9 +42,8 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As an end user, I want to be able to interactively select the logical operation (AND, OR) that will define the connection between filters and filter expressions.
 * As an end user, I want to be able to add or remove filters interactively.
 * As an end user, I want to be able to add or remove group of filters interactively.
-* As an end user, I want to be able to group filters interactively. 
-* As an end user, I want to be able to ungroup existing groups interactively.
-* As an end user, I want to be able to ungroup filters have been grouped in expression (group of filters).
+* As an end user, I want to be able to group filters interactively.
+* As an end user, I want to be able to ungroup filters that have been grouped before.
 * As an end user, I want to be able to reorder filters and group of filters through drag and drop.
 * As an end user, I want to have always exposed the name of the column on which the filter is applied on, the name of the filter operand applied and the typed filter value.
 * As an end user, I want to have always exposed the logical operation (AND, OR) applied for group of filters.
