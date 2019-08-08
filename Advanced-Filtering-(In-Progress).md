@@ -144,14 +144,14 @@ End Group action ends the current group of conditions. Group of conditions has t
 
 
 
-12. If, I, as an end user, select more than one filter conditions, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected condition.
+12. If, I, as an end user, select more than one filters, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected filter.
 
-<a href="https://ibb.co/z5BN3XV"><img src="https://i.ibb.co/z5BN3XV/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
+<a href="https://ibb.co/b5gF8Rw"><img src="https://i.ibb.co/b5gF8Rw/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
 
 
-Single filter conditions can be grouped with other filters or groups of filters from different levels. 
+Single filters can be grouped with other filters or groups of filters from different levels. 
 
-<a href="https://ibb.co/72DKQLV"><img src="https://i.ibb.co/72DKQLV/FIlter-Tree-Conditions-from-different-groups.png" alt="FIlter-Tree-Conditions-from-different-groups" border="0"></a>
+<a href="https://ibb.co/wNB30v9"><img src="https://i.ibb.co/wNB30v9/FIlter-Tree-Conditions-from-different-groups.png" alt="FIlter-Tree-Conditions-from-different-groups" border="0"></a>
 
 
 
