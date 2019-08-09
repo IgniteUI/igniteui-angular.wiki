@@ -21,6 +21,7 @@
 | 0.4       | Nadia Robakova      | 01/10/2018   | Update test scenarios for the new `deselectDate` method for range selection     |
 | 0.5       | Zdravko Kolev       | 02/10/2018   | Update test scenarios for the new `deselectDate` method for range selection     |
 | 0.6       | Hristo Anastasov      | 30/07/2019   | Update the Objectives, User Stories, End Stories, Test Scenarios and API Inputs regarding multi view calendar  |
+| 0.7       | Hristo Anastasov      | 09/08/2019   | Update User Stories and API Inputs regarding multi view calendar  |
 
 ## Overview
 
@@ -68,13 +69,16 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 > Story 9: As a citizen developer, I want to configure the step used to shift to next/previous months displayed.
 
+
+> Story 10: As a citizen developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
+
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
 - desktop environment
 - tablet-size touch environment
 - phone-size touch environment
 
-> Story 2: As an end user, I want the calendar to be touch-friendly so that I can select and navigate to different dates and montsh on touch-only environment.
+> Story 2: As an end user, I want the calendar to be touch-friendly so that I can select and navigate to different dates and months on touch-only environment.
 
 
 > Story 3: As an end user, I want the capability to select range of dates in order to define a multi-day selection.
@@ -124,6 +128,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | formatViews | Object | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. Defaults are { day: false, month: true, year: false }. Does not affect rendering in the header. |
 | vertical | boolean | Controls the layout of the calendar component. When vertical is set to true the calendar header will be rendered to the side of the calendar body. |
 | monthViewsNumber | number | Controls the number of month views displayed. |
+| hideInactiveDates| boolean | Controls the visibility of the dates that do not belong to the current month. |
 
 ### Outputs
 | Name | Return Type | Description |
@@ -157,9 +162,8 @@ When the igxCalendar component is focused:
  - Home will focus the first day of the current month that is in view (or earliest month when more than one month view is displayed)
  - End will focus the last day of the current month that is in view. (or latest month when more than one month view is displayed)
 
-
 When a day inside the current month is focused:
- - Arrow keys will navigate through the days.
+ - Arrow keys will navigate through the days in the month.
  - Enter will select the currently focused day. 
  - When more than one month view is displayed, navigating with the arrow keys should move to next/previous month after navigating from first/last day in current month.
 
