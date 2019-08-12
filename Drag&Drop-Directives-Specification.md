@@ -300,16 +300,16 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. If ghost is enabled it will get the location of the ghost, if the user is not currently dragging it will return the location of the base element. | [`DragLocation`](#DragLocation) |
-    | `originLocation` | Gets the origin location of the element before dragging started. If ghost is enabled it will get the location of the base. | [`DragLocation`](#DragLocation) |
+    | `location` | Gets the current location of the element relative to the page. If ghost is enabled it will get the location of the ghost, if the user is not currently dragging it will return the location of the base element. | [`IgxDragLocation`](#IgxDragLocation) |
+    | `originLocation` | Gets the origin location of the element before dragging started. If ghost is enabled it will get the location of the base. | [`IgxDragLocation`](#IgxDragLocation) |
 
     *Methods*
 
     | Name | Description | Parameters | Return Type |
     |------|-------------|------------|-------------|
-    | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`DragLocation`](#DragLocation) | void |
-    | `transitionToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`DragLocation`](#DragLocation), | void |
-    | `transitionTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`DragLocation`](#DragLocation)\|ElementRef, customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`DragLocation`](#DragLocation) | void |
+    | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`IgxDragLocation`](#IgxDragLocation) | void |
+    | `transitionToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`IgxDragLocation`](#IgxDragLocation), | void |
+    | `transitionTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IgxDragLocation`](#IgxDragLocation)\|ElementRef, customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`IgxDragLocation`](#IgxDragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
@@ -334,11 +334,11 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. | [`DragLocation`](#DragLocation) |
+    | `location` | Gets the current location of the element relative to the page. | [`IgxDragLocation`](#IgxDragLocation) |
 
 ### <a name='classes'>4.2. Classes</a>
 
-* <a name='DragLocation'>**DragLocation** </a>
+* <a name='IgxDragLocation'>**IgxDragLocation** </a>
 
     | Name | Description | Type |
     |------|-------------|------|
