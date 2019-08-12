@@ -308,8 +308,8 @@ public onDragAnimationEnd(event) {
     | Name | Description | Parameters | Return Type |
     |------|-------------|------------|-------------|
     | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`DragLocation`](#DragLocation) | void |
-    | `transitionToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`DragLocation`](#DragLocation), | void |
-    | `transitionTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`DragLocation`](#DragLocation)\|ElementRef, customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`DragLocation`](#DragLocation) | void |
+    | `transitionToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`DragLocation`](#DragLocation), | void |
+    | `transitionTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`DragLocation`](#DragLocation)\|ElementRef, customTransitionArgs?: [`IDragCustomTransitionArgs`](#IDragCustomTransitionArgs), `startLocation?:` [`DragLocation`](#DragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
@@ -347,7 +347,7 @@ public onDragAnimationEnd(event) {
 
 ### <a name='interfaces'>4.3. Interfaces</a>
 
-* <a name='IDragCustomAnimationArgs'>**IDragCustomAnimationArgs** </a>
+* <a name='IDragCustomTransitionArgs'>**IDragCustomTransitionArgs** </a>
 
     | Name | Description | Type |
     |------|-------------|------|
