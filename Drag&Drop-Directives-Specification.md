@@ -9,7 +9,8 @@
     * 3.2. [Drop](#functionality-drop)
 4. [API](#api)
     * 4.1. [Directives](#directives)
-    * 4.2. [Interfaces](#interfaces)
+    * 4.2. [Classes](#classes)
+    * 4.3. [Interfaces](#interfaces)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [Test Scenarios](#testing)
     * 6.1. [Manual](#testing-manual)
@@ -21,6 +22,7 @@
 | --------: | ----------------- | ----------------- | ----------------------- |
 | 0.1       | Svetoslav Krastev | Jun 20, 2019      | Initial draft           |
 | 0.2       | Svetoslav Krastev | Jun 27, 2019      | Updated draft           |
+| 0.3       | Svetoslav Krastev | Aug 12, 2019      | Updated API             |
  
 - [ ] Stefan Ivanov | Date:
 - [ ] Radoslav Karaivanov | Date:
@@ -286,30 +288,28 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Cancelable | Parameters |
     |------|-------------|------------|------------|
-    | `onDragStart` | Event triggered when any movement starts. | true | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onDragMove` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
-    | `onDragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onDragClick` | Even triggered when the user performs a click and not dragging | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onDragEnter` | Event triggered once the drag element enters an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
-    | `onDragLeave` | Event triggered once the drag element leaves an `igxDrop` element | false | [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs) |
-    | `onDragDrop` | Event triggered once the drag element has been released over an `igxDrop` element. | true | [`IDragDropEventArgs`](#IDragDropEventArgs) |
-    | `onAnimationEnd` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
-    | `onGhostCreate` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
-    | `onGhostDestroy` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `dragStart` | Event triggered when any movement starts. | true | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
+    | `dragMove` | Event triggered for every frame where the `igxDrag` element has been dragged. | true | [`IDragMoveEventArgs`](#IDragMoveEventArgs) |
+    | `dragEnd` | Event triggered when the user releases the element area that is not inside an `igxDrop`. This is triggered before any animation starts. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
+    | `click` | Even triggered when the user performs a click and not dragging. This is the native event. | false | MouseEvent |
+    | `transitioned` | Event triggered after any movement of the drag element has ended. This is triggered after all animations have ended and before the ghost is removed. | false | [`IDragBaseEventArgs`](#IDragBaseEventArgs) |
+    | `ghostCreate` | Event triggered right before the ghost element is created | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
+    | `ghostDestroy` | Event triggered right before the ghost element is destroyed | false | [`IDragGhostBaseEventArgs`](#IDragGhostBaseEventArgs) |
 
     *Properties*
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. If ghost is enabled it will get the location of the ghost, if the user is not currently dragging it will return the location of the base element. | [`IDragLocation`](#IDragLocation) |
+    | `location` | Gets the current location of the element relative to the page. If ghost is enabled it will get the location of the ghost, if the user is not currently dragging it will return the location of the base element. | [`DragLocation`](#DragLocation) |
+    | `originLocation` | Gets the origin location of the element before dragging started. If ghost is enabled it will get the location of the base. | [`DragLocation`](#DragLocation) |
 
     *Methods*
 
     | Name | Description | Parameters | Return Type |
     |------|-------------|------------|-------------|
-    | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`IDragLocation`](#IDragLocation) | void |
-    | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`IDragLocation`](#IDragLocation), | void |
-    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`IDragLocation`](#IDragLocation)\|ElementRef, customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`IDragLocation`](#IDragLocation) | void |
+    | `setLocation` | Sets new location for the igxDrag directive. When ghost is enable and it is not rendered it will be ignored. | `newLocation?:` [`DragLocation`](#DragLocation) | void |
+    | `animateToOrigin` | Animates the element from its current location to its initial position. If it was not moved or no start location is specified nothing would happen . | customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`DragLocation`](#DragLocation), | void |
+    | `animateTo` | Animates the element from its current location to specific location or DOM element. If it was not moved or no start location is specified nothing would happen. | `target:` [`DragLocation`](#DragLocation)\|ElementRef, customAnimationArgs?: [`IDragCustomAnimationArgs`](#IDragCustomAnimationArgs), `startLocation?:` [`DragLocation`](#DragLocation) | void |
 
 * <a name='api-drop'>**IgxDrop**</a>
 
@@ -325,25 +325,27 @@ public onDragAnimationEnd(event) {
 
     | Name | Description | Cancelable | Type |
     |------|-------------|------------|------------|
-    | `onEnter` | Event triggered once an `IgxDrag` instanced element enters the boundaries of the drop area. Similar to *MouseEnter*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
-    | `onOver` | Event triggered when an `IgxDrag` instanced element moves inside the boundaries of the drop area similar to *MouseOver*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
-    | `onLeave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
-    | `onDrop` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | true | [`IDropDragDropEventArgs`](#IDropDragDropEventArgs) |
+    | `enter` | Event triggered once an `IgxDrag` instanced element enters the boundaries of the drop area. Similar to *MouseEnter*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `over` | Event triggered when an `IgxDrag` instanced element moves inside the boundaries of the drop area similar to *MouseOver*. | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `leave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
+    | `dropped` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | true | [`IDropDragDropEventArgs`](#IDropDragDropEventArgs) |
 
     *Properties*
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. | [`IDragLocation`](#IDragLocation) |
+    | `location` | Gets the current location of the element relative to the page. | [`DragLocation`](#DragLocation) |
 
-### <a name='interfaces'>4.2. Interfaces</a>
+### <a name='classes'>4.2. Classes</a>
 
-* <a name='IDragLocation'>**IDragLocation** </a>
+* <a name='DragLocation'>**DragLocation** </a>
 
     | Name | Description | Type |
     |------|-------------|------|
     | `pageX` | The far left location of the drag element relative to the page horizontally. | number |
     | `pageY` | The far top location of the drag element relative to the page vertically. | number |
+
+### <a name='interfaces'>4.3. Interfaces</a>
 
 * <a name='IDragCustomAnimationArgs'>**IDragCustomAnimationArgs** </a>
 
