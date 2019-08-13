@@ -18,7 +18,7 @@
 8. [References](#references)
 
 - [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date:
+- [x] Radoslav Mirchev | Date: 13 Aug 2019
 - [x] Stefan Ivanov | Date: 08 Aug 2019
 
 ## <a name='revision-history'>1. Revision History</a>
