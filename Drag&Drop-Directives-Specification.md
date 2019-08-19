@@ -335,6 +335,7 @@ public onDragAnimationEnd(event) {
     | Name | Description | Type |
     |------|-------------|------|
     | `location` | Gets the current location of the element relative to the page. | [`IgxDragLocation`](#IgxDragLocation) |
+    | `originLocation` | Gets the original location of the element before dragging started. | [`IgxDragLocation`](#IgxDragLocation) |
 
 ### <a name='classes'>4.2. Classes</a>
 
@@ -366,35 +367,21 @@ public onDragAnimationEnd(event) {
     | `pageX` | The current pageX position of pointer that initiated the drag. | number |
     | `pageY` | The current pageY position of pointer that initiated the drag. | number |
 
-* <a name='IDragMoveEventArgs'>**IDragMoveEventArgs** </a>
+* <a name='IDragStartEventArgs'>**IDragStartEventArgs** </a>
     > Extends [`IDragBaseEventArgs`](#IDragBaseEventArgs).
 
     | Name | Description | Type |
     |------|-------------|------|
     | `cancel` | Property specifying if the default logic which that event is related should be canceled | boolean |
-    | `newPageX` | The new pageX position that the igxDrag will set next. It can be overridden. | number |
-    | `newPageY` | The new pageX position that the igxDrag will set next. It can be overridden. | number |
 
-* <a name='IDragEnterLeaveEventArgs'>**IDragEnterLeaveEventArgs** </a>
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | `originalEvent` | The original event that starting this interaction. | PointerEvent/MouseEvent/TouchEvent |
-    | `owner` | The owner that triggered this event. In this case the `igxDrag`. | `IgxDragDirective` |
-    | `dropDirective` | The start pageX position of pointer that initiated the drag. | `IgxDropDirective` |
-    | `startX` | The start pageX position of pointer that initiated the drag. | number |
-    | `startY` | The start pageY position of pointer that initiated the drag. | number |
-    | `pageX` | The current pageX position of pointer that performs the dragging. | number |
-    | `pageY` | The current pageY position of pointer that performs the dragging. | number |
-    | `offsetX` | The current offset of the pointer relative to the pageX position of the `igxDrop`. | number |
-    | `offsetY` | The current offset of the pointer relative to the pageY position of the `igxDrop`. | number |
-
-* <a name='IDragDropEventArgs'>**IDragDropEventArgs** </a>
-    > Extends [`IDragEnterLeaveEventArgs`](#IDragEnterLeaveEventArgs)
+* <a name='IDragMoveEventArgs'>**IDragMoveEventArgs** </a>
+    > Extends [`IDragStartEventArgs`](#IDragStartEventArgs).
 
     | Name | Description | Type |
     |------|-------------|------|
-    | `originalEvent` | The original event that caused the interaction. | PointerEvent/MouseEvent/TouchEvent |
+    | `cancel` | Property specifying if the default logic which that event is related should be canceled | boolean |
+    | `newPageX` | The new pageX position of the pointer that the igxDrag will use. It can be overridden. | number |
+    | `newPageY` | The new pageX position of the pointer that the igxDrag will use. It can be overridden. | number |
 
 * <a name='IDragGhostBaseEventArgs'>**IDragGhostBaseEventArgs** </a>
 
