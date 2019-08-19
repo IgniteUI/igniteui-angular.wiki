@@ -21,8 +21,8 @@ The `igx-grid` should provide API for templating any `HTML` element as an entity
     <igx-column [field]="'UnitsInStock'"></igx-column>
     <ng-template igxHeadSelector let-headContext>
         <igx-checkbox
-            [checked]="isChecked()"
-            [indeterminate]="isIndeterminate()"
+            [checked]="isChecked(headContext)"
+            [indeterminate]="isIndeterminate(headContext)"
             (change)="handleHeadSelection($event, headContext)">
         </igx-checkbox>
     </ng-template>
