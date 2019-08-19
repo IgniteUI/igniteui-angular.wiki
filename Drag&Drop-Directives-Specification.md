@@ -330,13 +330,6 @@ public onDragAnimationEnd(event) {
     | `leave` | Event triggered once an `IgxDrag` instanced element leaves the boundaries of the drop area. Similar to *MouseLeave*.  | false | [`IDropBaseEventArgs`](#IDropBaseEventArgs) |
     | `dropped` | Event triggered once an `IgxDrag` instanced element inside the drop area is released. | true | [`IDropDragDropEventArgs`](#IDropDragDropEventArgs) |
 
-    *Properties*
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | `location` | Gets the current location of the element relative to the page. | [`IgxDragLocation`](#IgxDragLocation) |
-    | `originLocation` | Gets the original location of the element before dragging started. | [`IgxDragLocation`](#IgxDragLocation) |
-
 ### <a name='classes'>4.2. Classes</a>
 
 * <a name='IgxDragLocation'>**IgxDragLocation** </a>
