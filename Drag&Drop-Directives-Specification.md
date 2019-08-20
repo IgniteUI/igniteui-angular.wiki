@@ -79,7 +79,7 @@ By default the dragging will not start immediately in order to provide some room
 
 #### Dragging with ghost element
 
-The `renderGhost` input is set to `true` by default which means that the base element the `igxDrag` directive is initialized will keep its position and a ghost will be rendered under the user pointer once the dragging starts. While still holding and moving the ghost created will move along the user pointer instead of the base element.
+The `ghost` input is set to `true` by default which means that the base element the `igxDrag` directive is initialized will keep its position and a ghost will be rendered under the user pointer once the dragging starts. While still holding and moving the ghost created will move along the user pointer instead of the base element.
 
 * *Customizing the ghost*
 
@@ -158,13 +158,13 @@ As displayed above only `Human` and `Dolphin` can be dropped in the 'Mammals' cl
 
 By default when an element is being dragged there are no animations applied.
 
-The user can apply transition animation to the `igxDrag` any time, but it is advised to use it when dragging ends or the element is not currently dragged. This can be achieved using the `animateToOrigin` and the `animateTo` methods.
+The user can apply transition animation to the `igxDrag` any time, but it is advised to use it when dragging ends or the element is not currently dragged. This can be achieved using the `transitionToOrigin` and the `transitionTo` methods.
 
-The `animateToOrigin` method as the name suggest animates the currently dragged element or its ghost to the start position where the dragging began. The `animateTo` method animates the element to a specific location relative to the page (i.e. `pageX` and `pageY`) or to the position of a specified element. If the element is not being currently dragged it will animate anyway or create ghost and animate it to the desired position.
+The `transitionToOrigin` method as the name suggest animates the currently dragged element or its ghost to the start position where the dragging began. The `transitionTo` method animates the element to a specific location relative to the page (i.e. `pageX` and `pageY`) or to the position of a specified element. If the element is not being currently dragged it will animate anyway or create ghost and animate it to the desired position.
 
 Both function have arguments that the user can set to customize the transition animation and set duration, timing function or delay. If specific start location is set it will animate the element starting from there.
 
-When the transition animation ends if a ghost is created it will be removed and the `igxDrag` directive will return to its initial state or if no ghost is created it will keep its position. In both cases then the `onAnimationEnd` event will be triggered depending on how long the animation lasts. If no animation is applied it will triggered instantly.
+When the transition animation ends if a ghost is created it will be removed and the `igxDrag` directive will return to its initial state or if no ghost is created it will keep its position. In both cases then the `transitioned` event will be triggered depending on how long the animation lasts. If no animation is applied it will triggered instantly.
 
 If the user want to have other types of animations that involve element transformations he can do that like any other element either using the Angular Animations or straight CSS Animations to either the base `igxDrag` element or its ghost. If he wants to apply them to the ghost he would need to define a custom ghost and apply animations to that element.
 
@@ -208,23 +208,23 @@ When using a specific drop strategy, its behavior can be canceled in the `onDrop
 
 HTML
 ```html
-<div igxDrag (onDragDrop)="onDragDropped($event)"></div>
+<div igxDrag></div>
 <!-- ... -->
-<div igxDrop></div>
+<div igxDrop (dropped)="onDropped($event)"></div>
 ```
 
 TypeScript
 ```typescript
-public onDragDropped(event) {
+public onDropped(event) {
     event.cancel = true;
 }
 ```
 
-If the user would like to implement its own drop logic it can easily be done by binding either to `onDrop`  or the `onDragDrop` event and executing their logic when the event is triggered. Both events should provide enough context so the user could implement it on their own.
+If the user would like to implement its own drop logic it can easily be done by binding to `dropped` and executing their logic when the event is triggered or extending the default drop strategy.
 
 #### Animations
 
-If the user decides that he want to use transition animations when dropping an element he can do that by using transition animations that can be applied to the `igxDrag` by calling the `animateToOrigin` or `animateTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
+If the user decides that he want to use transition animations when dropping an element he can do that by using transition animations that can be applied to the `igxDrag` by calling the `transitionToOrigin` or `transitionTo` methods whenever he wants. Preferably that should be done when dragging of an element ends or when it is dropped onto a `igxDrop` instanced element.
 
 *Example:*
 
@@ -234,15 +234,14 @@ HTML
 <div #productsContainer>
     <div *ngFor="let product of availableProducts; let i = index"
         [igxDrag]="{index: i}"
-        (onDragEnd)="onDragReleased($event)"
-        (onDragDrop)="onDragDropped($event)"
-        (onAnimationEnd)="onDragAnimationEnd($event)">
+        (dragEnd)="onDragEnd($event)"
+        (transitioned)="onDragAnimationEnd($event)">
         {{product}
     </div>
 <div>
 
 <div>Basket:</div>
-<div igxDrop>
+<div igxDrop (dropped)="onDragDropped($event)">
     <div *ngFor="let product of basketProducts">{{product}}</div>
 </div>
 ```
@@ -252,11 +251,11 @@ TypeScript
 public availableProducts = ["milk", "cheese", "banana"];
 public basketProducts = [];
 
-public onDragReleased(event) {
-    event.owner.animateToOrigin();
+public onDragEnd(event) {
+    event.owner.transitionToOrigin();
 }
 public onDragDropped(event) {
-    event.owner.animateTo(event.dropDirective.element);
+    event.drag.transitionTo(event.dropDirective.element);
 }
 public onDragAnimationEnd(event) {
     const removeIndex = event.owner.data.index;
