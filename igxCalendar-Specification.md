@@ -22,6 +22,7 @@
 | 0.5       | Zdravko Kolev       | 02/10/2018   | Update test scenarios for the new `deselectDate` method for range selection     |
 | 0.6       | Hristo Anastasov      | 30/07/2019   | Update the Objectives, User Stories, End Stories, Test Scenarios and API Inputs regarding multi view calendar  |
 | 0.7       | Hristo Anastasov      | 09/08/2019   | Update User Stories and API Inputs regarding multi view calendar  |
+| 0.8       | Hristo Anastasov      | 09/08/2019   | Update User Stories and API Inputs regarding multi view calendar  |
 
 ## Overview
 
@@ -166,6 +167,9 @@ When a day inside the current month is focused:
  - Arrow keys will navigate through the days in the month.
  - Enter will select the currently focused day. 
  - When more than one month view is displayed, navigating with the arrow keys should move to next/previous month after navigating from first/last day in current month.
+- Navigating next (arrow right or arrow down) from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.
+- Navigating back (arrow left or arrow up) from the first month will shift the months in the view by one, and focus will stay in the first view.
+ - BREAKING CHANGE: When next date to be focused is in previous/next month, and the date is visible both in current month and in previous/next month, it will always focus the date in the corresponding prev/next month. All dates that are not part of the current month will not be focusable.
 
 
 ## Test Scenarios
