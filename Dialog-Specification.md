@@ -112,6 +112,10 @@ The end user interface consists of:
 ### Navigation
 The modal control can be dismissed by touching/clicking outside of a dialog window or by using the system back button.
 
+### Positioning and animations
+- You can use `positionSettings` input in order to specify specific location of the dialog to be opened and change the animation
+- Another way to specify a dialog position is to pass overlaySettings to the [`open` method](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/classes/igxdialogcomponent.html#open)
+
 ### API
 
 You can access all properties of the button component with the following attributes:
