@@ -28,6 +28,7 @@
 | 0.1       | Danail Marinov  | Oct 5, 2018      | Initial draft           |
 | 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
 | 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and Hands Off             |
+| 0.4       | Danail Marinov  | Aug 21, 2019     | Dragging             |
 
 ## <a name='revision-history'>2. Overview</a>
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on. Advanced Filtering allows cross-column filtering across the grid.
@@ -190,6 +191,9 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/q7kPTCh"><img src="https://i.ibb.co/q7kPTCh/Display-Density-Comfortable.png" alt="Display-Density-Comfortable" border="0"></a> 
 
 
+16. Dragging the AF modal
+
+AF modal can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF modal.
 
 ### Globalization/Localization
 
