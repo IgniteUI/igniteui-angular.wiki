@@ -83,7 +83,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 
 
-2. After triggering, the AF modal pops up over the grid. The AF modal is draggable along the grid area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF modal, it will still keep changes made so far.
+2. After triggering, the AF modal pops up over the grid. The AF modal is draggable along the whole application area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF modal, it will still keep changes made so far.
 
 <a href="https://ibb.co/GvC6gDP"><img src="https://i.ibb.co/GvC6gDP/AF.png" alt="AF" border="0"></a>
 
