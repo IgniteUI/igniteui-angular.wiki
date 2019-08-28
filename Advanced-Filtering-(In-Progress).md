@@ -58,6 +58,8 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As an end user, I want to be able to apply all created filters within the Advanced Filtering. 
 * As an end user, I want to be able to close the Advanced Filtering Dialog discarding the created filters through Cancel button. 
 * As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
+* As an end user, I want to be able to drag and move AF dialog window along the application area.
+* As an end user, I want to be able to interact with the grid while AF dialog window opened.
 
 ### <a name='developer-stories'>Developer Stories</a>
 * As a developer, I want to be able to open/close the Advanced Filter Dialog programmatically.
@@ -68,7 +70,6 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
 * As a developer I want to create custom filtering conditions.
 * As a developer I want to be able to set display density for the Advanced Filtering.
-
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -83,7 +84,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 
 
-2. After triggering, the AF modal pops up over the grid. The AF modal is draggable along the whole application area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF modal, it will still keep changes made so far.
+2. After triggering, the AF dialog pops up over the grid. The AF AF dialog window is draggable along the whole application area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF dialog, it will not be closed.
 
 <a href="https://ibb.co/GvC6gDP"><img src="https://i.ibb.co/GvC6gDP/AF.png" alt="AF" border="0"></a>
 
@@ -191,9 +192,9 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/q7kPTCh"><img src="https://i.ibb.co/q7kPTCh/Display-Density-Comfortable.png" alt="Display-Density-Comfortable" border="0"></a> 
 
 
-16. Dragging the AF modal
+16. Dragging the AF dialog
 
-AF modal can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF modal.
+AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
 
 ### Globalization/Localization
 
