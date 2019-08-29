@@ -226,5 +226,93 @@ AF dialog can be dragged within the whole application area, it is not restricted
 
 ## <a name='user-stories'>3. Test Scenarios </a>
 
+### Automation
 
+#### Initial view
 
+* _(To be reviewed) Should show/hide 'Adv. Filtering' button in toolbar based on <property> input._
+* _(To be reviewed) Should disable 'Adv. Filtering' button in toolbar if there are no filterable columns._
+* Should open Advanced Filtering dialog when the 'Adv. Filtering' button is clicked.
+* Should display a message, 'and' and 'or' buttons and no groups in AF dialog when grid is not filtered.
+* _Should display an operator color legend in the AF dialog's header._
+* _'And' and 'Or' groups should have a correctly colored operator line._
+
+#### Interaction
+
+* _Should add a new 'And' group when clicking the respective 'add and' button._
+* _Should add a new 'Or' group when clicking the respective 'add or' button._
+* _Newly added group should have disabled adding buttons and disabled 'end group' button._
+* _Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button._
+* _Newly added group should be discarded when clicking the 'cancel' button of its initial condition._
+* _Newly added condition should be empty and should have disabled adding buttons._
+* _Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button._
+* _Each condition field should be enabled only if the field on its left is populated. (except for unary operators)_
+* _First condition field/dropdown should contain only filterable columns._
+* _Second condition field/dropdown should contain operators based on the column's datatype._
+* _Third condition field should open calendar when the column is of 'date' type._
+* _Third condition field should contain editable text when the column is of non 'date' type._
+* _Condition should have enabled 'commit' button only when all fields are populated._
+* _Should commit currently edited condition when the 'commit' button is clicked._
+* _Should not commit and close currently edited condition when the 'cancel' button is clicked._
+* _Should close the condition that is currently in edit mode when the 'cancel' button is clicked._
+* _Should display the 'adding' buttons and the 'cancel' button when trying to add a new condition/group to existing group._
+* _Should hide the 'adding' buttons and the 'cancel' button when the 'cancel' button is clicked._
+* _Should add a new condition or a group to existing group by using add buttons._
+* _Should remove a condition from an existing group by using delete icon of respective chip._
+* _Should end a group when clicking its 'end group' button._
+* _Should select a condition when its respective chip is clicked._
+* _Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group._
+* _Selecting multiple conditions should display the (create group)/(delete filters) context menu._
+* _Unselecting conditions until one selected remains should hide the (create group)/(delete filters) context menu._
+* _When a condition is selected, clicking its 'edit' button should put it in edit mode._
+* _Double-clicking a condition should put it in edit mode._
+* _Should create an 'and'/'or' group from multiple selected conditions when respective context menu button is clicked._
+* _Should delete all selected conditions when the 'delete filters' option from context menu is clicked._
+* _Should select/deselect all child conditions and groups when clicking a group's operator line._
+* _Should show/hide group's context menu when clicking its operator line._
+* _Should change the group's operator when using its context menu buttons._
+* _Ungroup button of the root group's context menu should be disabled._
+* _Should ungroup the group's children and append them to next parent group when click 'ungroup' from context menu._
+* _Should remove a group from the expr tree when click 'delete' from context menu._
+* _Group with a single condition cannot be ended. ('end' button is disabled)_
+* _Should filter the grid correctly when adding conditions and groups through AF dialog._
+* _Should scroll to the respective 'edit mode chip' when entering its edit mode._
+* _Should scroll to the respective 'add buttons' when clicking '+' button for adding conditions to the group._
+* _Should clear all conditions and groups when the 'clear filter' button is clicked._
+* _Should apply all conditions and groups and close the AF dialog when the 'apply' button is clicked._
+* _Should keep edited conditions and groups inside AF dialog when applying and opening it again._
+* _Should not keep changes over edited conditions and groups inside AF dialog when canceling and opening it again._
+* _Should apply display density of the AF dialog correctly when changing the displayDensity of the grid._
+* _Should not close the AF dialog when clicking outside of it._
+
+#### Keyboard Navigation/Interaction
+
+* _Should navigate with Tab/Shift+Tab through chips, their respective delete icons and the operator lines._
+* _Should navigate with Tab/Shift+Tab through chips' 'edit', 'cancel' and 'adding' buttons._
+* _Should navigate with Tab/Shift+Tab through the buttons and fields of a condition in edit mode._
+* _Should put a chip in edit mode when pressing 'Enter'._
+* _Should remove a chip in when pressing 'Enter' on its 'remove' icon._
+* _Should add a condition/group pressing 'Enter' on its respective 'add' button._
+* _Should hide the 'adding' buttons and the 'cancel' button when pressing 'Enter' on its 'cancel' button._
+* _Should select a chip when pressing 'Enter' on it._
+* _Should select/deselect all child conditions and groups when pressing 'Enter' on a group's operator line._
+* _Should open group's context menu when pressing 'Enter' on its operator line._
+* _Should clear all conditions and groups when pressing 'Enter' on the 'clear filter' button._
+* _Should apply all conditions and groups and close the AF dialog when pressing 'Enter' on the 'apply' button._
+* _Should close the AF dialog when pressing 'Enter' on the 'cancel' button._
+
+#### API <-> UI updates
+
+* _Applying filter through the API should correctly update the AF dialog._
+* _Applying filter through the AF dialog should correctly update the API._
+* _Clearing filter through the API should clear the AF dialog's filters._
+* _Clearing filter through the AF dialog should clear the API's filters._
+
+#### Localization
+
+* _Should correctly localize all Advanced Filtering dialog related strings._
+
+### Manual
+
+* _Should drag the AF dialog anywhere in the application by using 'press and hold' of its header area._
+* _Should be able to fully interact with the grid while the dialog is opened._
