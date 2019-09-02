@@ -176,7 +176,7 @@ By default the `igxDrop` does not apply any logic to the dragged element when it
 
 #### Drop Strategies
 
-The `igxDrop` comes with 4 drop strategies which are defined in the enum `IgxDropStrategy` and has the following values - `Default`, `Append`, `Prepend`, `Insert`:
+The `igxDrop` comes with 4 separate drop strategies and each is defined a separate class that has specific functionality:
 
 * The `Default` strategy does not perform any action when an element is dropped onto an IgxDrop element and is implemented as a class named `IgxDefaultDropStrategy`.
 
