@@ -241,24 +241,24 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should show/hide 'Adv. Filtering' button in toolbar based on **allowAdvancedFiltering** input.
 * Should open Advanced Filtering dialog when the 'Adv. Filtering' button is clicked.
 * Should display a message, 'and' and 'or' buttons and no groups in AF dialog when grid is not filtered.
-* _'And' and 'Or' groups should have a correctly colored operator line._
+* _'And' and 'Or' groups should have a correct operator lines._
 
 #### Interaction
 
-* _Should add a new 'And' group when clicking the respective 'add and' button._
+* Should add a new 'And' group when clicking the respective 'add and' button.
 * _Should add a new 'Or' group when clicking the respective 'add or' button._
 * _Newly added group should have disabled adding buttons and disabled 'end group' button._
 * _Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button._
 * _Newly added group should be discarded when clicking the 'cancel' button of its initial condition._
 * _Newly added condition should be empty and should have disabled adding buttons._
 * _Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button._
-* _Each condition field should be enabled only if the field on its left is populated. (except for unary operators)_
+* Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * _First condition field/dropdown should contain only filterable columns._
 * _Second condition field/dropdown should contain operators based on the column's datatype._
 * _Third condition field should open calendar when the column is of 'date' type._
 * _Third condition field should contain editable text when the column is of non 'date' type._
 * _Condition should have enabled 'commit' button only when all fields are populated._
-* _Should commit currently edited condition when the 'commit' button is clicked._
+* Should commit currently edited condition when the 'commit' button is clicked.
 * _Should not commit and close currently edited condition when the 'cancel' button is clicked._
 * _Should close the condition that is currently in edit mode when the 'cancel' button is clicked._
 * _Should display the 'adding' buttons and the 'cancel' button when trying to add a new condition/group to existing group._
@@ -306,6 +306,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should clear all conditions and groups when pressing 'Enter' on the 'clear filter' button._
 * _Should apply all conditions and groups and close the AF dialog when pressing 'Enter' on the 'apply' button._
 * _Should close the AF dialog when pressing 'Enter' on the 'cancel' button._
+* Should emit the onFilteringDone event when applying filters.
 
 #### API <-> UI updates
 
