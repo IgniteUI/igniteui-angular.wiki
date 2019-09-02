@@ -28,7 +28,9 @@
 | 0.1       | Danail Marinov  | Oct 5, 2018      | Initial draft           |
 | 0.2       | Danail Marinov  | Aug 1, 2019      | Update                  |
 | 0.3       | Danail Marinov  | Aug 6, 2019      | Display Density and Hands Off             |
-| 0.4       | Danail Marinov  | Aug 21, 2019     | Dragging             |
+| 0.4       | Danail Marinov  | Aug 21, 2019     | Dragging the AF dialog          |
+| 0.5       | Danail Marinov  | Sept 02, 2019     | Min/Max Height      |
+
 
 ## <a name='revision-history'>2. Overview</a>
 Advanced Filter Dialog provides means for creating and editing complex filtering logic. Through the Advanced Filtering (AF) can be created complex filters and group of filters holding operands. The set of operands depend on the type of the values in the column that filter is applied on. Advanced Filtering allows cross-column filtering across the grid.
@@ -183,18 +185,26 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/2q5Hfhb"><img src="https://i.ibb.co/2q5Hfhb/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
 
 
-15. Display Density
-
-<a href="https://ibb.co/m9Qf4jM"><img src="https://i.ibb.co/m9Qf4jM/Display-Density-Compact.png" alt="Display-Density-Compact" border="0"></a>
-
-<a href="https://ibb.co/0s56M6C"><img src="https://i.ibb.co/0s56M6C/Display-Density-Cosy.png" alt="Display-Density-Cosy" border="0"></a>
-
-<a href="https://ibb.co/q7kPTCh"><img src="https://i.ibb.co/q7kPTCh/Display-Density-Comfortable.png" alt="Display-Density-Comfortable" border="0"></a> 
-
-
-16. Dragging the AF dialog
+15. Dragging the AF dialog
 
 AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
+
+
+16. Display Density
+
+<a href="https://ibb.co/cxV2rft"><img src="https://i.ibb.co/cxV2rft/handoff.png" alt="handoff" border="0"></a>
+
+**Comfortable:**
+The AF dialog **MIN height is 324px**, based on the height of a dialog with 3 filters and a set of buttons.
+The AF dialog **MAX height is 564px** and if its content has to go beyond, a vertical scroll appears. 
+
+**Cosy:**
+The AF dialog **MIN height is 260px**, based on the height of a dialog with 3 filters and a set of buttons.
+The AF dialog **MAX height is 440px** and if its content has to go beyond, a vertical scroll appears. 
+
+**Compact:**
+The AF dialog **MIN height is 222px**, based on the height of a dialog with 3 filters and a set of buttons.
+The AF dialog **MAX height is 384px** and if its content has to go beyond, a vertical scroll appears. 
 
 ### Globalization/Localization
 
