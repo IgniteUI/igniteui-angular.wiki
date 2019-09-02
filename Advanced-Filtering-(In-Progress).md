@@ -231,10 +231,8 @@ AF dialog can be dragged within the whole application area, it is not restricted
 #### Initial view
 
 * Should show/hide 'Adv. Filtering' button in toolbar based on **allowAdvancedFiltering** input.
-* _(To be reviewed) Should disable 'Adv. Filtering' button in toolbar if there are no filterable columns._
 * Should open Advanced Filtering dialog when the 'Adv. Filtering' button is clicked.
 * Should display a message, 'and' and 'or' buttons and no groups in AF dialog when grid is not filtered.
-* _Should display an operator color legend in the AF dialog's header._
 * _'And' and 'Or' groups should have a correctly colored operator line._
 
 #### Interaction
