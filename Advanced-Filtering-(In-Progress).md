@@ -152,7 +152,7 @@ Example:
 
 
 
-12. If, I, as an end user, select more than one filters, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected filter.
+12. If, I, as an end user, select more than one filters, then contextual menu appears with options to create "And" or "Or" group of filters with the selected filters or to delete all of them. If, I, as an end user, create a new group from the selected filters, then it is placed on the level of the first selected filter. If, I as an end user, close the contextual menu (through the Close button or ESC), then all selected filters go from selected to idle state.
 
 <a href="https://ibb.co/b5gF8Rw"><img src="https://i.ibb.co/b5gF8Rw/FIlter-Tree-More-than-one-selected-conditions.png" alt="FIlter-Tree-More-than-one-selected-conditions" border="0"></a>
 
@@ -168,7 +168,7 @@ When grouping filters, the newly created group appears on the level of the upper
 
 
 
-13. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. The contextual menu is top aligned with the first of the selected filters. When a group of filters is selected, all nested filters get selected, too. 
+13. I, as an end user, can perform selection of a whole group of filters by selecting the color line of that filter group. Then contextual menu appears with available actions to change the "And"/"Or" condition, Ungroup the filters in the group or to Delete the whole group of conditions. The contextual menu is top aligned with the first of the selected filters. When a group of filters is selected, all nested filters get selected, too. If, I as an end user, close the contextual menu (through the Close button or ESC), then the selected group of filters goes from selected to idle state.
 
 <a href="https://ibb.co/ZMw2Ghr"><img src="https://i.ibb.co/ZMw2Ghr/FIlter-Tree-Selected-Group-of-conditions-AND.png" alt="FIlter-Tree-Selected-Group-of-conditions-AND" border="0"></a>
 
@@ -185,9 +185,7 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/2q5Hfhb"><img src="https://i.ibb.co/2q5Hfhb/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
 
 
-15. Dragging the AF dialog
-
-AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
+15. Dragging the AF dialog - AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
 
 
 16. Display Density
