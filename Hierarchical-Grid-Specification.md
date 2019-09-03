@@ -247,7 +247,7 @@ Using the information from the parent record identifier (PK or object reference)
 #### Expand Row Indicator
 
 By default the expand indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
-Expand/collapse indicator visibility can be configured via `toggleIndicatorVisibilityProperty`, which holds the property in the data source responsible for the hiding/showing the indicator.
+Expand/collapse indicator visibility can be customized with `hasChildrenKey` input, which holds the property/field in the data source indicating if there are children.
 The indicator can also be customized with template. This is done via `rowExpandedIndicatorTemplate` property.
 The default template input is `defaultExpandedTemplate` and has the following template:
 
@@ -260,7 +260,7 @@ The default template input is `defaultExpandedTemplate` and has the following te
 #### Collapse Row Indicator
 
 By default the collapse indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
-Expand/collapse indicator visibility can be configured via `toggleIndicatorVisibilityProperty`, which holds the property in the data source responsible for the hiding/showing the indicator.
+Expand/collapse indicator visibility can be customized with `hasChildrenKey` input, which holds the property/field in the data source indicating if there are children.
 Button behavior can be customized with template. This is done via `rowCollapsedIndicatorTemplate` property.
 The default template input is `defaultCollapsedTemplate` and has the following template:
 
@@ -373,6 +373,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | ---- | ----------- | ---- | ------------- | ------------ |
     | key  | Unique identifier for the row island and the property to read for the array to bind to from a parent row | string | null |  |
     | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all rows | `boolean`    | `false` | `true`|`false` |
+    | hasChildrenKey | Contains the property(boolean) in the data source, if any, that indicates whether there are children. When not set inherits the setting from IgxHierarchicalGrid | `string` | | |
 
 #### Methods
 
@@ -415,7 +416,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | ---- | ----------- | ---- | ------------- | ------------ |
     | rowExpandedIndicatorTemplate | The custom template, if any, that should be used when rendering the expanded button | `TemplateRef<any>` | | |
     | rowCollapsedIndicatorTemplate | The custom template, if any, that should be used when rendering the collapsed button | `TemplateRef<any>` | | |
-    | toggleIndicatorVisibilityProperty | Contains the property(boolean) in the data source, if any, that is responsible for the hiding/showing the indicator | `string` | | |
+    | hasChildrenKey | Contains the property(boolean) in the data source, if any, that indicates whether there are children. If set and there are no children the expandAll/collapseAll APIs won't have effect on those rows.| `string` | | |
 
 
 - `IgxHierarchicalGrid`
