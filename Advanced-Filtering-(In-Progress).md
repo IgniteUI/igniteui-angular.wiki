@@ -248,9 +248,9 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 #### Interaction
 
 * Should add a new 'And' group when clicking the respective 'add and' button.
-* _Should add a new 'Or' group when clicking the respective 'add or' button._
-* _Newly added group should have disabled adding buttons and disabled 'end group' button._
-* _Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button._
+* Should add a new 'Or' group when clicking the respective 'add or' button.
+* Newly added group should have disabled adding buttons and disabled 'end group' button.
+* Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button.
 * _Newly added group should be discarded when clicking the 'cancel' button of its initial condition._
 * _Newly added condition should be empty and should have disabled adding buttons._
 * _Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button._
@@ -259,7 +259,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Second condition field/dropdown should contain operators based on the column's datatype._
 * _Third condition field should open calendar when the column is of 'date' type._
 * _Third condition field should contain editable text when the column is of non 'date' type._
-* _Condition should have enabled 'commit' button only when all fields are populated._
+* Condition should have enabled 'commit' button only when all fields are populated.
 * Should commit currently edited condition when the 'commit' button is clicked.
 * _Should not commit and close currently edited condition when the 'cancel' button is clicked._
 * _Should close the condition that is currently in edit mode when the 'cancel' button is clicked._
@@ -312,10 +312,10 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 
 #### API <-> UI updates
 
-* _Applying filter through the API should correctly update the AF dialog._
-* _Applying filter through the AF dialog should correctly update the API._
-* _Clearing filter through the API should clear the AF dialog's filters._
-* _Clearing filter through the AF dialog should clear the API's filters._
+* Applying filter through the API should correctly update the AF dialog.
+* Applying filter through the AF dialog should correctly update the API.
+* Clearing filter through the API should clear the AF dialog's filters.
+* Clearing filter through the AF dialog should clear the API's filters.
 
 #### Localization
 
