@@ -64,7 +64,7 @@ _If a grid initially has at least one row expanded, then the grid has action ico
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/7G4rS1Z/Screen-Shot-2018-12-04-at-12-29-53-PM.png" alt="Screen-Shot-2018-12-04-at-12-29-53-PM" border="0"></a>
 
-_If a grid initially has no expanded rows, then the Collapse all action icon is disabled. Note: there is no Expand all action icon._
+_If a grid initially has no expanded rows, then the Collapse all action icon is disabled. Note: there is no Expand all action icon by default. Expand All Action can be accomplished with custom logic._
 
 <a href="https://ibb.co/59J0JF2"><img src="https://i.ibb.co/59J0JF2/collapse-all.png" alt="collapse-all" border="0"></a>
 
@@ -244,18 +244,29 @@ Loading on demand is done on application level when the key for a row island doe
 
 Using the information from the parent record identifier (PK or object reference) and the row island instance users are able to obtain the context of the created grid.
 
-#### Expand/Collapse Row Button
+#### Expand Row Indicator
 
-By default the expand/collapse button is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
-Button behavior can be customized with template. This is done via `expandRowButtonTemplate` property.
-The default template is:
+By default the expand indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
+Expand/collapse indicator visibility can be configured via `toggleIndicatorVisibilityProperty`, which holds the property in the data source responsible for the hiding/showing the indicator.
+The indicator can also be customized with template. This is done via `rowExpandedIndicatorTemplate` property.
+The default template input is `defaultExpandedTemplate` and has the following template:
 
 ```html
-<ng-template igxHierachicalRowExpander let-hierarachicalRow>
-	<div (click)="hierarachicalRow.toggle()" class="igx-grid__hierarchical-expander" *ngIf="hasChildren" #expander>
-		<igx-icon *ngIf="!hierarachicalRow.expanded" fontSet="material">expand_more</igx-icon>
-		<igx-icon *ngIf="hierarachicalRow.expanded" fontSet="material">expand_less</igx-icon>
-	</div>
+<ng-template #defaultExpandedTemplate>
+    <igx-icon fontSet="material">expand_more</igx-icon>
+</ng-template>
+```
+
+#### Collapse Row Indicator
+
+By default the collapse indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
+Expand/collapse indicator visibility can be configured via `toggleIndicatorVisibilityProperty`, which holds the property in the data source responsible for the hiding/showing the indicator.
+Button behavior can be customized with template. This is done via `rowCollapsedIndicatorTemplate` property.
+The default template input is `defaultCollapsedTemplate` and has the following template:
+
+```html
+<ng-template #defaultCollapsedTemplate>
+        <igx-icon fontSet="material">chevron_right</igx-icon>
 </ng-template>
 ```
 
@@ -402,8 +413,10 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
-    | expandRowButtonTemplate | The custom template, if any, that should be used when rendering the expand/collapse button | `TemplateRef<any>` | | |
-    | collapseAllButtonTemplate | The custom template, if any, that should be used when rendering the "Collapse All" button | `TemplateRef<any>` | | |
+    | rowExpandedIndicatorTemplate | The custom template, if any, that should be used when rendering the expanded button | `TemplateRef<any>` | | |
+    | rowCollapsedIndicatorTemplate | The custom template, if any, that should be used when rendering the collapsed button | `TemplateRef<any>` | | |
+    | toggleIndicatorVisibilityProperty | Contains the property(boolean) in the data source, if any, that is responsible for the hiding/showing the indicator | `string` | | |
+
 
 - `IgxHierarchicalGrid`
 
