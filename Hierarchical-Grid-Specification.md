@@ -249,7 +249,7 @@ Using the information from the parent record identifier (PK or object reference)
 By default the expand indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
 Expand/collapse indicator visibility can be customized with `hasChildrenKey` input, which holds the property/field in the data source indicating if there are children.
 The indicator can also be customized with template. This is done via `rowExpandedIndicatorTemplate` property.
-The default template input is `defaultExpandedTemplate` and has the following template:
+The default template property is `defaultExpandedTemplate` and has the following template:
 
 ```html
 <ng-template #defaultExpandedTemplate>
@@ -261,8 +261,8 @@ The default template input is `defaultExpandedTemplate` and has the following te
 
 By default the collapse indicator is always visible no matter whether children grids have data or not. This is because in Load on Demand scenario there will be no data in the child grids, but still the end-user should be able to expand the row.
 Expand/collapse indicator visibility can be customized with `hasChildrenKey` input, which holds the property/field in the data source indicating if there are children.
-Button behavior can be customized with template. This is done via `rowCollapsedIndicatorTemplate` property.
-The default template input is `defaultCollapsedTemplate` and has the following template:
+The indicator can also be customized with template. This is done via `rowCollapsedIndicatorTemplate` property.
+The default template property is `defaultCollapsedTemplate` and has the following template:
 
 ```html
 <ng-template #defaultCollapsedTemplate>
@@ -270,19 +270,34 @@ The default template input is `defaultCollapsedTemplate` and has the following t
 </ng-template>
 ```
 
-#### Collapse All Header Button
+#### Collapse All Header Indicator
 
-By default `igxHierarchicalGrid` provides an UI for the end users to collapse all rows. Other scenarios can be achieved by customizing the template of the "Collapse All" button.
-This is done via `collapseAllButtonTemplate`. The default template is:
+By default `igxHierarchicalGrid` provides an UI for the end users to collapse all rows. Other scenarios can be achieved by customizing the template of the "Collapse All" Indicator. This is done via `igxHeaderExpandedIndicator` property. 
+The default template property is `defaultExpandedTemplate` and has the following template:
 
 ```html
-<ng-template #igxHierachical>
-	<igx-icon role="button" fontSet="material"
-	[isActive]='hierarchicalState.length > 0 && hasExpandableChildren' (click)="collapseAllRows()">unfold_less</igx-icon>
+<ng-template #defaultExpandedTemplate>
+    <igx-icon role="button" [isActive]='true' fontSet="material" (click)="collapseAll()">unfold_less</igx-icon>
 </ng-template>
 ```
 
-**Note**: As expanding all rows might lead to performance degradation this functionality is not exposed by default.
+#### Expand All Header Indicator
+By default `igxHierarchicalGrid` doesn't provide an UI for the end users to expand all rows. As expanding all rows might lead to performance degradation the indicator is disabled by default. Other scenarios can be achieved by customizing the template of the "Expand All" Indicator. This is done via `igxHeaderCollapsedIndicator` property. 
+The default template property is `defaultCollapsedTemplate` and has the following template:
+
+```html
+<ng-template #defaultCollapsedTemplate>
+    <igx-icon role="button" [isActive]='false' fontSet="material">unfold_less</igx-icon>
+</ng-template>
+```
+
+Example - enabling expand all rows
+
+```html
+<ng-template igxHeaderCollapsedIndicator let-hgrid>
+	<igx-icon role="button" fontSet="material" (click)="hgrid.expandAll(hgrid)">add</igx-icon>
+</ng-template>
+```
 
 #### Feature Integration
 
