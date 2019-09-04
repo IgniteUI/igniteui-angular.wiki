@@ -295,7 +295,7 @@ Example - enabling expand all rows
 
 ```html
 <ng-template igxHeaderCollapsedIndicator let-hgrid>
-	<igx-icon role="button" fontSet="material" (click)="hgrid.expandAll(hgrid)">add</igx-icon>
+	<igx-icon role="button" fontSet="material" (click)="hgrid.expandAll()">add</igx-icon>
 </ng-template>
 ```
 
