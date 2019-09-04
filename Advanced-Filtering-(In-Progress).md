@@ -255,8 +255,8 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Newly added condition should be empty and should have disabled adding buttons.
 * Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
-* _First condition field/dropdown should contain only filterable columns._
-* _Second condition field/dropdown should contain operators based on the column's datatype._
+* First condition field/dropdown should contain only filterable columns.
+* Second condition field/dropdown should contain operators based on the column's datatype.
 * _Third condition field should open calendar when the column is of 'date' type._
 * _Third condition field should contain editable text when the column is of non 'date' type._
 * Condition should have enabled 'commit' button only when all fields are populated.
