@@ -277,25 +277,25 @@ The default template property is `defaultExpandedTemplate` and has the following
 
 ```html
 <ng-template #defaultExpandedTemplate>
-    <igx-icon role="button" [isActive]='true' fontSet="material" (click)="collapseAll()">unfold_less</igx-icon>
+    <igx-icon role="button" [isActive]='true' fontSet="material">unfold_less</igx-icon>
 </ng-template>
 ```
 
 #### Expand All Header Indicator
-By default `igxHierarchicalGrid` doesn't provide an UI for the end users to expand all rows. As expanding all rows might lead to performance degradation the indicator is disabled by default. Other scenarios can be achieved by customizing the template of the "Expand All" Indicator. This is done via `igxHeaderCollapsedIndicator` property. 
-The default template property is `defaultCollapsedTemplate` and has the following template:
+By default `igxHierarchicalGrid` doesn't provide an UI for the end users to expand all rows. As expanding all rows might lead to performance degradation the indicator is disabled by default. In order to show the expand all icon, the `showExpandAll` option should be set to true for the related hierarchical grid or row island.
+
+Example - enabling expand all header icon
 
 ```html
-<ng-template #defaultCollapsedTemplate>
-    <igx-icon role="button" [isActive]='false' fontSet="material">unfold_less</igx-icon>
-</ng-template>
-```
+ <igx-hierarchical-grid [data]="localData" [showExpandAll]="true">
+ </igx-hierarchical-grid>
+ ```
 
-Example - enabling expand all rows
+Other scenarios can be achieved by customizing the template of the "Expand All" Indicator. This is done via igxHeaderCollapsedIndicator property. The default template property is defaultCollapsedTemplate and has the following template:
 
 ```html
 <ng-template igxHeaderCollapsedIndicator let-hgrid>
-	<igx-icon role="button" fontSet="material" (click)="hgrid.expandAll()">add</igx-icon>
+	<igx-icon role="button" fontSet="material" >add</igx-icon>
 </ng-template>
 ```
 
@@ -389,6 +389,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | key  | Unique identifier for the row island and the property to read for the array to bind to from a parent row | string | null |  |
     | expandChildren    | Should child island be expanded. Setting it during runtime will expand or collapse all rows | `boolean`    | `false` | `true`|`false` |
     | hasChildrenKey | Contains the property(boolean) in the data source, if any, that indicates whether there are children. When not set inherits the setting from IgxHierarchicalGrid | `string` | | |
+    | showExpandAll | Determined whether the hierarchical grids for this row island should show an expand all icon. When not set inherits the setting from IgxHierarchicalGrid | `boolean` |`false` | `true`|`false` |
 
 #### Methods
 
@@ -432,6 +433,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | rowExpandedIndicatorTemplate | The custom template, if any, that should be used when rendering the expanded button | `TemplateRef<any>` | | |
     | rowCollapsedIndicatorTemplate | The custom template, if any, that should be used when rendering the collapsed button | `TemplateRef<any>` | | |
     | hasChildrenKey | Contains the property(boolean) in the data source, if any, that indicates whether there are children. If set and there are no children the expandAll/collapseAll APIs won't have effect on those rows.| `string` | | |
+    | showExpandAll | Determined whether the hierarchical grid should show an expand all icon. | `boolean` |`false` | `true`|`false` |
 
 
 - `IgxHierarchicalGrid`
