@@ -319,9 +319,9 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 
 #### Localization
 
-* _Should correctly localize all Advanced Filtering dialog related strings._
+* Should correctly localize all Advanced Filtering dialog related strings.
 
 ### Manual
 
-* _Should drag the AF dialog anywhere in the application by using 'press and hold' of its header area._
-* _Should be able to fully interact with the grid while the dialog is opened._
+* Should drag the AF dialog anywhere in the application by using 'press and hold' of its header area.
+* Should be able to fully interact with the grid while the dialog is opened.
