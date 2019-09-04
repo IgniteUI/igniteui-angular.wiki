@@ -254,6 +254,8 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Newly added group should be discarded when clicking the 'cancel' button of its initial condition.
 * Newly added condition should be empty and should have disabled adding buttons.
 * Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button.
+* Should scroll the adding buttons into view when the add icon of a chip is clicked.
+* Should scroll the newly added expression into view when the respective add button is clicked.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * First condition field/dropdown should contain only filterable columns.
 * Second condition field/dropdown should contain operators based on the column's datatype.
