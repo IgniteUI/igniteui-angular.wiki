@@ -251,9 +251,9 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should add a new 'Or' group when clicking the respective 'add or' button.
 * Newly added group should have disabled adding buttons and disabled 'end group' button.
 * Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button.
-* _Newly added group should be discarded when clicking the 'cancel' button of its initial condition._
-* _Newly added condition should be empty and should have disabled adding buttons._
-* _Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button._
+* Newly added group should be discarded when clicking the 'cancel' button of its initial condition.
+* Newly added condition should be empty and should have disabled adding buttons.
+* Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * _First condition field/dropdown should contain only filterable columns._
 * _Second condition field/dropdown should contain operators based on the column's datatype._
