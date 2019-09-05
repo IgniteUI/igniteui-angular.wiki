@@ -243,7 +243,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should open Advanced Filtering dialog when the **openAdvancedFilteringDialog** method is called.
 * Should close Advanced Filtering dialog when the **closeAdvancedFilteringDialog** method is called by respecting the provided **applyChanges** parameter.
 * Should display a message, 'and' and 'or' buttons and no groups in AF dialog when grid is not filtered.
-* _'And' and 'Or' groups should have a correct operator lines._
+* 'And' and 'Or' groups should have correct operator lines.
 
 #### Interaction
 
