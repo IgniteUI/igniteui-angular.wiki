@@ -289,11 +289,11 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should scroll to the respective 'edit mode chip' when entering its edit mode._
 * _Should scroll to the respective 'add buttons' when clicking '+' button for adding conditions to the group._
 * Should clear all conditions and groups when the 'clear filter' button is clicked.
-* _Should apply all conditions and groups and close the AF dialog when the 'apply' button is clicked._
+* Should apply all conditions and groups and close the AF dialog when the 'apply' button is clicked.
 * Should keep edited conditions and groups inside AF dialog when applying and opening it again.
 * Should not keep changes over edited conditions and groups inside AF dialog when canceling and opening it again.
 * _Should apply display density of the AF dialog correctly when changing the displayDensity of the grid._
-* _Should not close the AF dialog when clicking outside of it._
+* Should not close the AF dialog when clicking outside of it.
 
 #### Keyboard Navigation/Interaction
 
