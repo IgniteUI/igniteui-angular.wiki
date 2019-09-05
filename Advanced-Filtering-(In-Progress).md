@@ -256,6 +256,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Newly added condition should have a disabled 'commit' button and an enabled 'cancel' button.
 * Should scroll the adding buttons into view when the add icon of a chip is clicked.
 * Should scroll the newly added expression into view when the respective add button is clicked.
+* Should scroll to the expression when entering its edit mode.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * First condition field/dropdown should contain only filterable columns.
 * Second condition field/dropdown should contain operators based on the column's datatype.
@@ -287,8 +288,6 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should remove a group from the expr tree when click 'delete' from context menu._
 * _Group with a single condition cannot be ended. ('end' button is disabled)_
 * _Should filter the grid correctly when adding conditions and groups through AF dialog._
-* _Should scroll to the respective 'edit mode chip' when entering its edit mode._
-* _Should scroll to the respective 'add buttons' when clicking '+' button for adding conditions to the group._
 * Should clear all conditions and groups when the 'clear filter' button is clicked.
 * Should apply all conditions and groups and close the AF dialog when the 'apply' button is clicked.
 * Should keep edited conditions and groups inside AF dialog when applying and opening it again.
