@@ -294,6 +294,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should not keep changes over edited conditions and groups inside AF dialog when canceling and opening it again.
 * _Should apply display density of the AF dialog correctly when changing the displayDensity of the grid._
 * Should not close the AF dialog when clicking outside of it.
+* Should emit the onFilteringDone event when applying filters.
 
 #### Keyboard Navigation/Interaction
 
@@ -310,7 +311,6 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should clear all conditions and groups when pressing 'Enter' on the 'clear filter' button._
 * _Should apply all conditions and groups and close the AF dialog when pressing 'Enter' on the 'apply' button._
 * _Should close the AF dialog when pressing 'Enter' on the 'cancel' button._
-* Should emit the onFilteringDone event when applying filters.
 
 #### API <-> UI updates
 
