@@ -265,8 +265,8 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Condition should have enabled 'commit' button only when all fields are populated.
 * Should commit currently edited condition when the 'commit' button is clicked.
 * Should correctly filter by string, number, date and boolean columns through UI.
-* _Should not commit and close currently edited condition when the 'cancel' button is clicked._
-* _Should close the condition that is currently in edit mode when the 'cancel' button is clicked._
+* Should not commit and close currently edited condition when the 'close' button is clicked.
+* Should close the condition that is currently in edit mode when the 'close' button is clicked.
 * _Should display the 'adding' buttons and the 'cancel' button when trying to add a new condition/group to existing group._
 * _Should hide the 'adding' buttons and the 'cancel' button when the 'cancel' button is clicked._
 * _Should add a new condition or a group to existing group by using add buttons._
