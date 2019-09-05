@@ -259,10 +259,11 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * First condition field/dropdown should contain only filterable columns.
 * Second condition field/dropdown should contain operators based on the column's datatype.
-* _Third condition field should open calendar when the column is of 'date' type._
-* _Third condition field should contain editable text when the column is of non 'date' type._
+* Third condition field should open calendar when the column is of 'date' type.
+* Third condition field should contain editable text when the column is of non 'date' type.
 * Condition should have enabled 'commit' button only when all fields are populated.
 * Should commit currently edited condition when the 'commit' button is clicked.
+* Should correctly filter by string, number, date and boolean columns through UI.
 * _Should not commit and close currently edited condition when the 'cancel' button is clicked._
 * _Should close the condition that is currently in edit mode when the 'cancel' button is clicked._
 * _Should display the 'adding' buttons and the 'cancel' button when trying to add a new condition/group to existing group._
