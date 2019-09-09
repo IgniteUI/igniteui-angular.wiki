@@ -282,14 +282,14 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should create an 'and'/'or' group from multiple selected conditions when respective context menu button is clicked.
 * Should delete all selected conditions when the 'delete filters' option from context menu is clicked.
 * _Should select/deselect all child conditions and groups when clicking a group's operator line._
-* _Should show/hide group's context menu when clicking its operator line._
+* Should show/hide group's context menu when clicking its operator line.
 * Should discard added group when clicking its operator line without having a single expression.
-* _Should change the group's operator when using its context menu buttons._
+* Should change the group's operator when using its context menu buttons.
 * _Ungroup button of the root group's context menu should be disabled._
-* _Should ungroup the group's children and append them to next parent group when click 'ungroup' from context menu._
-* _Should remove a group from the expr tree when click 'delete' from context menu._
+* Should ungroup the group's children and append them to next parent group when click 'ungroup' from context menu.
+* Should remove a group from the expr tree when click 'delete' from context menu.
 * _Group with a single condition cannot be ended. ('end' button is disabled)_
-* _Should filter the grid correctly when adding conditions and groups through AF dialog._
+* Should filter the grid correctly when adding conditions and groups through AF dialog.
 * Should clear all conditions and groups when the 'clear filter' button is clicked.
 * Should apply all conditions and groups and close the AF dialog when the 'apply' button is clicked.
 * Should keep edited conditions and groups inside AF dialog when applying and opening it again.
