@@ -211,18 +211,19 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 ### API
 
 ### Inputs
- 
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   |                 |                                                   |                             |
+| Name            | Description                                       | Type                        |
+|-----------------|---------------------------------------------------|-----------------------------|
+|allowAdvancedFiltering|Gets/sets a value indicating whether the advanced filtering is enabled|boolean|
+|advancedFilteringExpressionsTree|Gets/sets the state of the advanced filtering|IFilteringExpressionsTree|
 
 
 ### Methods
 
-   | Name        | Description                | Return type                                     | Parameters           |
-   |-------------|----------------------------|-------------------------------------------------|----------------------|
-   |             |                            |                                                 |                      |
+| Name        | Description                | Return type                                     | Parameters           |
+|-------------|----------------------------|-------------------------------------------------|----------------------|
+|openAdvancedFilteringDialog|Opens the advanced filtering dialog|                            |                      |
+|closeAdvancedFilteringDialog|Closes the advanced filtering dialog|                          |applyChanges: boolean |
 
 ### Outputs
 
