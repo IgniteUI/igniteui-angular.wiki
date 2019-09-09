@@ -282,6 +282,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should delete all selected conditions when the 'delete filters' option from context menu is clicked._
 * _Should select/deselect all child conditions and groups when clicking a group's operator line._
 * _Should show/hide group's context menu when clicking its operator line._
+* Should discard added group when clicking its operator line without having a single expression.
 * _Should change the group's operator when using its context menu buttons._
 * _Ungroup button of the root group's context menu should be disabled._
 * _Should ungroup the group's children and append them to next parent group when click 'ungroup' from context menu._
