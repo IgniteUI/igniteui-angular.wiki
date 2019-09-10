@@ -14,7 +14,7 @@ A user should be able to template the default selector elements in the `igx-grid
 The `igx-grid` should provide API for templating any element as an entity that handles row-selection both in the grid's row elements and in the grid's header.
 
 ```html
-<igx-grid #grid [data]="gridData" [primaryKey]="'ProductID'" [rowSelectable]="true">
+<igx-grid #grid [data]="gridData" [primaryKey]="'ProductID'" [rowSelection]="'multiple'">
     <igx-column [field]="'ProductID'"></igx-column>
     <igx-column [field]="'ProductName'"></igx-column>
     <igx-column [field]="'UnitsInStock'"></igx-column>
