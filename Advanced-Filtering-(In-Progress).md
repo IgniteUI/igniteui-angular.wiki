@@ -271,10 +271,10 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should display the 'adding' buttons and the 'cancel' button when trying to add a new condition/group to existing group.
 * Should hide the 'adding' buttons and the 'cancel' button when the 'cancel' button is clicked.
 * Should add a new condition or a group to existing group by using add buttons.
-* _Should remove a condition from an existing group by using delete icon of respective chip._
-* _Should end a group when clicking its 'end group' button._
-* _Should select a condition when its respective chip is clicked._
-* _Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group._
+* Should remove a condition from an existing group by using delete icon of respective chip.
+* Should end a group when clicking its 'end group' button.
+* Should select/unselect a condition when its respective chip is clicked.
+* Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group.
 * Selecting multiple conditions should display the (create group)/(delete filters) context menu.
 * Unselecting conditions until one selected remains should hide the (create group)/(delete filters) context menu.
 * _When a condition is selected, clicking its 'edit' button should put it in edit mode._
