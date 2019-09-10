@@ -277,15 +277,15 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group.
 * Selecting multiple conditions should display the (create group)/(delete filters) context menu.
 * Unselecting conditions until one selected remains should hide the (create group)/(delete filters) context menu.
-* _When a condition is selected, clicking its 'edit' button should put it in edit mode._
-* _Double-clicking a condition should put it in edit mode._
+* When a condition is selected, clicking its 'edit' button should put it in edit mode.
+* Double-clicking a condition should put it in edit mode.
 * Should create an 'and'/'or' group from multiple selected conditions when respective context menu button is clicked.
 * Should delete all selected conditions when the 'delete filters' option from context menu is clicked.
-* _Should select/deselect all child conditions and groups when clicking a group's operator line._
+* Should select/deselect all child conditions and groups when clicking a group's operator line.
 * Should show/hide group's context menu when clicking its operator line.
 * Should discard added group when clicking its operator line without having a single expression.
 * Should change the group's operator when using its context menu buttons.
-* _Ungroup button of the root group's context menu should be disabled._
+* Ungroup button of the root group's context menu should be disabled.
 * Should ungroup the group's children and append them to next parent group when click 'ungroup' from context menu.
 * Should remove a group from the expr tree when click 'delete' from context menu.
 * _Group with a single condition cannot be ended. ('end' button is disabled)_
