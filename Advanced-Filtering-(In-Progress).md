@@ -258,6 +258,7 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should scroll the adding buttons into view when the add icon of a chip is clicked.
 * Should scroll the newly added expression into view when the respective add button is clicked.
 * Should scroll to the expression when entering its edit mode.
+* Should keep the context menu in view when scrolling the expressions container.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators)
 * First condition field/dropdown should contain only filterable columns.
 * Second condition field/dropdown should contain operators based on the column's datatype.
@@ -303,8 +304,8 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * _Should navigate with Tab/Shift+Tab through chips, their respective delete icons and the operator lines._
 * _Should navigate with Tab/Shift+Tab through chips' 'edit', 'cancel' and 'adding' buttons._
 * _Should navigate with Tab/Shift+Tab through the buttons and fields of a condition in edit mode._
-* _Should put a chip in edit mode when pressing 'Enter'._
-* _Should remove a chip in when pressing 'Enter' on its 'remove' icon._
+* Should put a chip in edit mode when pressing 'Enter'.
+* Should remove a chip in when pressing 'Enter' on its 'remove' icon.
 * _Should add a condition/group pressing 'Enter' on its respective 'add' button._
 * _Should hide the 'adding' buttons and the 'cancel' button when pressing 'Enter' on its 'cancel' button._
 * _Should select a chip when pressing 'Enter' on it._
