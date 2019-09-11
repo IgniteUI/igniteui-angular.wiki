@@ -14,6 +14,10 @@
 7. [Test strategy](#test-strategy)
 8. [Test scenarios](#test-scenario)
 
+| Version   | User            | Date              | Notes                   |
+| --------: | --------------- | ----------------- | ----------------------- |
+| 0.1       | Stefan Ivanov  | Nov 19, 2018      | Initial spec version         |
+| 0.2       | Danail Marinov  | Sept 11, 2019      | Update on maximum width    |
 
 ### Objectives
 > Provide compact elements that represent an input, attribute, or action. 
@@ -72,7 +76,7 @@ Example of using `igxChip` with `igxChipArea`:
     </igx-chip>
 </igx-chips-area>
 ```
-The chip content has a maximum width of 24ch . If the chip content exceeds the maximum width, it's overflown content will be hidden and ellipsis will be displayed.
+The chip content has a maximum width of 32ch. If the prefix and suffix are text fields, their maximum width is 32 ch, too. If the chip content exceeds the maximum width, its overflown content will be hidden and ellipsis will be displayed. The chip adopts the native behavior of the browser (e.g. on hover, it can be shown tooltip on desktop exposing the full content).
 
 #### Templating
 
