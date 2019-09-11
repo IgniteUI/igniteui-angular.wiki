@@ -313,9 +313,9 @@ The AF dialog **MAX height is 384px** and if its content has to go beyond, a ver
 * Should remove a chip in when pressing 'Enter' on its 'remove' icon.
 * _Should add a condition/group pressing 'Enter' on its respective 'add' button._
 * _Should hide the 'adding' buttons and the 'cancel' button when pressing 'Enter' on its 'cancel' button._
-* _Should select a chip when pressing 'Enter' on it._
-* _Should select/deselect all child conditions and groups when pressing 'Enter' on a group's operator line._
-* _Should open group's context menu when pressing 'Enter' on its operator line._
+* Should select/deselect a chip when pressing 'Enter' on it.
+* Should select/deselect all child conditions and groups when pressing 'Enter' on a group's operator line.
+* Should open group's context menu when pressing 'Enter' on its operator line.
 * _Should clear all conditions and groups when pressing 'Enter' on the 'clear filter' button._
 * _Should apply all conditions and groups and close the AF dialog when pressing 'Enter' on the 'apply' button._
 * _Should close the AF dialog when pressing 'Enter' on the 'cancel' button._
