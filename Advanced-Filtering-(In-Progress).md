@@ -185,10 +185,15 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/0MRzgKg"><img src="https://i.ibb.co/0MRzgKg/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
 
 
-15. Dragging the AF dialog - AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
+15. Active Advanced Filtering - after creating filtering tree within Advanced Filtering and applying it, Advanced Filtering icon in the toolbar goes to Active state, indicated by changing its color to Primary.500 or Secondary.500
+
+<a href="https://ibb.co/sgHYd1N"><img src="https://i.ibb.co/sgHYd1N/Active-Filter.png" alt="Active-Filter" border="0"></a>
 
 
-16. Display Density
+16. Dragging the AF dialog - AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
+
+
+17. Display Density
 
 <a href="https://ibb.co/cxV2rft"><img src="https://i.ibb.co/cxV2rft/handoff.png" alt="handoff" border="0"></a>
 
