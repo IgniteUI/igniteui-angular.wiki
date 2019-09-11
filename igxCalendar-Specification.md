@@ -129,7 +129,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | formatViews | Object | Controls whether the date components in the different calendar views should be formatted according to the provided locale and formatOptions. Defaults are { day: false, month: true, year: false }. Does not affect rendering in the header. |
 | vertical | boolean | Controls the layout of the calendar component. When vertical is set to true the calendar header will be rendered to the side of the calendar body. |
 | monthViewsNumber | number | Controls the number of month views displayed. |
-| hideInactiveDates| boolean | Controls the visibility of the dates that do not belong to the current month. |
+| hideOutsideDays| boolean | Controls the visibility of the dates that do not belong to the current month. |
 
 ### Outputs
 | Name | Return Type | Description |
