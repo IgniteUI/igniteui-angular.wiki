@@ -35,6 +35,7 @@
 | 1.0     | Milko Venkov       | Feb 26, 2019 | API update. Attach method added           |
 | 1.1     | Milko Venkov       | Apr 12, 2019 | Functionality section updated             |
 | 1.2     | Milko Venkov       | Apr 17, 2019 | Remove cancelable events                  |
+| 1.3     | Milko Venkov       | Sep 13, 2019 | Container position strategy               |
 
 ## <a name='overview'>2. Overview</a>
 
@@ -61,6 +62,7 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 * force an element to show at specific positions (Top, Bottom, Center and so on)
 * force an element to show at specific position related to an anchor element (Top, Bottom, Left, Right and so on)
 * force the overlay to be or not in modal state
+* show an element positioned globally into outlet element
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -70,16 +72,17 @@ The way content will be shown in the overlay depends on the provided `OverlaySet
 - `closeOnOutsideClick` - this is a boolean property with default value `true`. When set to `true` if user clicks outside of the content shown in the overlay, the overlay will close itself. When set to `false` outside clicks will have no effect.
 - `modal` - this is boolean property with default value `true`. When set to `true` `igx-overlay` will draw dimmed layer over the entire screen and behind the shown content. `igx-overlay` will also prevent all possible interaction with all the elements on the screen, but content shown in the overlay. Note: when set to `true` and `closeOnOutsideClick` is set to `false` developer should provide a way to the end user to close the overlay via interaction with shown content. When set to `false` the page content will remain interactable.
 - `outlet` - this is a property of `IgxOverlayOutletDirective` or `ElementRef` type. By default `outlet` is `undefined`. When overlay is shown it attaches its main element as last child of the document's body. If `outlet` is provided `igx-overlay` will attach the overlay as last child of provided `outlet`'s `nativeElement`.
-- `positionStrategy` - this is property of `IPositionStrategy` type. By default `positionStrategy` is set to `GlobalPositionStrategy`. Position strategy determines how shown in overlay content will be positioned on the screen. There are four positioning strategies:
+- `positionStrategy` - this is property of `IPositionStrategy` type. By default `positionStrategy` is set to `GlobalPositionStrategy`. Position strategy determines how shown in overlay content will be positioned on the screen. There are five positioning strategies:
 	- `GlobalPositionStrategy` - positions the content based on directions provided in `PositionSettings`. The content may be shown to the left, center or right in horizontal direction, and to the top, middle and bottom in vertical direction. By default the content is shown centered on the screen;
-	- `ConnectedPositioningStrategy` - postions the content related to provided HTMLElement or screen point provided in `PositionSettings`. The content is shown in direction also provided in `PositionSettings`. By default the content is shown starting from the bottom left point of provided target in bottom right direction. If target is not provided content is shown starting from top left corner of the screen;
+	- `ContainerPositionStrategy` - positions the content as `GlobalPositionStrategy`. Instead of position related to the screen `ContainerPositionStrategy` positions the content related to the provided in `OverlaySettings` `outlet`.
+	- `ConnectedPositioningStrategy` - positions the content related to provided HTMLElement or screen point provided in `PositionSettings`. The content is shown in direction also provided in `PositionSettings`. By default the content is shown starting from the bottom left point of provided target in bottom right direction. If target is not provided content is shown starting from top left corner of the screen;
 	- `AutoPositionStrategy` - positions the content as `ConnectedPositioningStrategy`. If content does not fit on the screen tries to fit it. Initially it will try to flip the content, e.g. if direction is set to right it will try to show the content to the left. If after the flip the content is still out of the screen `igx-overlay` will try to push the content on the screen by translating it. If push does not succeed, e.g. content is wider/taller than the screen, `igx-overlay` will show the content starting from the left/top border of the screen;
 	- `ElasticPositionStrategy` - positions the content as `ConnectedPositioningStrategy`. If the content does not fit on the screen `igx-overlay` will try to fit it by reducing the content's wrapper size. The size of reduction is limited by the `minSize` provided in `PositionSettings`.
 
 	Each position strategy accepts `PositionSettings` parameter when is initialized and also expose `setting` property of `PositionSettings` type. `PositionSettings` determines how position strategy will position overlay's content. These are all the properties of `PositionSettings`:
 	- `target` - this property is of HTMLElement or Point type. It determines the place where the shown content will be attached to. This property has no effect when `GlobalPositionStrategy` is used;
-	- `horizontalDirection` and `verticalDirection` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the direction in which the content will be shown. When `GlobalPositionStrategy` is used these properties determines location of the content related to the screen.
-	- `horizontalStartPoint` and `verticalStartPoint` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the starting point of the `target` related to which the content will be shown. These properties has no effect when `GlobalPositionStrategy` is used, as well as when `target` is `Point`.
+	- `horizontalDirection` and `verticalDirection` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the direction in which the content will be shown. When `GlobalPositionStrategy` is used these properties determines location of the content related to the screen. When `ContainerPositionStrategy` is used these properties determines location of the content related to the provided in `OverlaySettings` `outlet`.
+	- `horizontalStartPoint` and `verticalStartPoint` - these properties are of `HorizontalAlignment`/`VerticalAlignment` type. These properties determines the starting point of the `target` related to which the content will be shown. These properties has no effect when `GlobalPositionStrategy` or `ContainerPositionStrategy` are used, as well as when `target` is `Point`.
 	- `openAnimation` and `closeAnimation` - these properties are of `AnimationReferenceMetadata` type. When provided they determine whit what animation the content will be shown/hidden.
 	- `minSize` - this property is of `Size` type. It has effect only when `ElasticPositionStrategy` is used. This property determines the minimum size the shown content can be reduced to.
 - `scrollStrategy` - this is a property of `IScrollStrategy` type. By default it is set to `NoOpScrollStrategy`. Scroll strategy determines how overlay will react to scrolling. There are four scroll strategies:
@@ -252,6 +255,9 @@ Test with several different fixed window sizes.
     - When the options used will not fit the component in the window and ElasticPosition is used - adding a new instance of the component with the same options, will render it on top of the previous one.(For both scenarios when options used fit the component in the window and when ElasticPosition is used to fit the component) 
 * When adding a component like Menu that has a sub-menu near the visible window, upon opening the submenu, no scrollbar will appear but the submenus are rearranged in order to fit in the visible window. 
 * If the width/height allows, the submenu should be show in the window and if not, it should be positioned in the window.
+
+5) **ContainerPositionStrategy**
+* The shown component, by default, is in the center of the outlet.
 
 **II. Scroll Strategy**
 1) **NoOperation**
