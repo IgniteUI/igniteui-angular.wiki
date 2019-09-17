@@ -245,7 +245,7 @@ When a day inside the current month is focused:
  - Verify difference between `special` day style and regular non-working days.
  - Verify style and behavior on disabling selected date. (same for `today`).
  - Verify disabled dates are not selected on Range Date selection.
-9. Multi View Calendar
+#### 9. Multi View Calendar
 - Component Should render properly when using monthsViewNumber property
 - Component Should render properly when using hideOutside days property
 - Should be able to change hideOutsideDays and monthsViewNumber runtime
