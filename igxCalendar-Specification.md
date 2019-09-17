@@ -246,33 +246,33 @@ When a day inside the current month is focused:
  - Verify style and behavior on disabling selected date. (same for `today`).
  - Verify disabled dates are not selected on Range Date selection.
 9. Multi View Calendar
-9.1 Component Should render properly when using monthsViewNumber property
-9.2 Component Should render properly when using hideOutside days property
-9.3 Should be able to change hideOutsideDays and monthsViewNumber runtime
+- Component Should render properly when using monthsViewNumber property
+- Component Should render properly when using hideOutside days property
+- Should be able to change hideOutsideDays and monthsViewNumber runtime
 10. Multi View Calendar KB Navigation
-10.1 Should open years view, navigate through and select an year via KB, new month Should come at correct position
-10.2 Should open months view, navigate through and select a month via KB, new month Should come at correct position
-10.3 Should navigate to the first enabled date from the previous visible month when using "arrow up" key
-10.4 Should navigate to the first enabled date from the previous visible month when using "arrow left" key
-10.5 Should navigate to the first enabled date from the previous invisible month when using "arrow up" key
-10.6 Should navigate to the first enabled date from the previous invisibile month when using "arrow left" key
-10.7 Should navigate to the first enabled date from the next visible month when using "arrow down" key
-10.8 Should navigate to the first enabled date from the next invisiblee month when using "arrow down" key
-10.9 Should navigate to the first enabled date from the next visible month when using "arrow right" key.
-10.10 Should navigate to the first enabled date from the next invisible month when using "arrow right" key
-10.11 Should preserve the active date on (shift) pageup and pagedown.
-10.12 Should increment/decrement months continuously on mousedown.
-10.13 Should increment/decrement months continuously on enter keydwon.
-10.14 Should not apply igx-calendar-date--range to any day class when selection is not range
+- Should open years view, navigate through and select an year via KB, new month Should come at correct position
+- Should open months view, navigate through and select a month via KB, new month Should come at correct position
+- Should navigate to the first enabled date from the previous visible month when using "arrow up" key
+- Should navigate to the first enabled date from the previous visible month when using "arrow left" key
+- Should navigate to the first enabled date from the previous invisible month when using "arrow up" key
+- Should navigate to the first enabled date from the previous invisibile month when using "arrow left" key
+- Should navigate to the first enabled date from the next visible month when using "arrow down" key
+- Should navigate to the first enabled date from the next invisiblee month when using "arrow down" key
+- Should navigate to the first enabled date from the next visible month when using "arrow right" key.
+- Should navigate to the first enabled date from the next invisible month when using "arrow right" key
+- Should preserve the active date on (shift) pageup and pagedown.
+- Should increment/decrement months continuously on mousedown.
+- Should increment/decrement months continuously on enter keydwon.
+- Should not apply igx-calendar-date--range to any day class when selection is not range
 Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
-10.15 When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
-10.16 When clicking on year/month in the picker, new month Should come at the corresponding position, not first
+- When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
+- When clicking on year/month in the picker, new month Should come at the corresponding position, not first
 Shift + tab goes to arrow next element after last visible day
-10.17 PgUp + pgUp/pgDown + pgDown changes the view twice, does not lose focus after first change
-10.18 Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
-10.19 Should change days view when selecting an outside day
+- PgUp + pgUp/pgDown + pgDown changes the view twice, does not lose focus after first change
+- Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
+- Should change days view when selecting an outside day
 11. Multi View Calendar Selection
-11.1 When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
-11.2 When selection is range, outside days which are part of the range should not be highlighted as selected
+- When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
+- When selection is range, outside days which are part of the range should not be highlighted as selected
 Should correctly change views using the arrow keys
-11.3 Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
+-Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
