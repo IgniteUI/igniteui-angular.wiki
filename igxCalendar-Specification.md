@@ -176,18 +176,18 @@ When a day inside the current month is focused:
 ## Test Scenarios
 
 ### Automation
-1. Verify a proper calendar model:
+#### 1. Verify a proper calendar model:
 - 2017 June with first day set to Sunday
 - 2017 June with first day set to Sunday and extra week
 - 2017 June with first day set to Friday
 - Leap year tests
-2. Verify correct using of utility functions - leap year, monthRange, calendar timedelta, year timedelta, quarter timedelta, month timedelta, week timedelta, day timedelta, day timedelta, hour timedelta, minute timedelta, seconds timedelta;
-3. Verify proper rendering of the calendar:
+#### 2. Verify correct using of utility functions - leap year, monthRange, calendar timedelta, year timedelta, quarter timedelta, month timedelta, week timedelta, day timedelta, day timedelta, hour timedelta, minute timedelta, seconds timedelta;
+#### 3. Verify proper rendering of the calendar:
 - Initialize a calendar component
 - Initialize a calendar component with `id` property
 - Properly set @Input properties and setters, formatOptions and formatViews
 - Properly render calendar DOM structure, year view, month view, day view
-4. Verify Calendar select and deselect interactions
+#### 4. Verify Calendar select and deselect interactions
 - Single selection
   - With event
   - Outside of current month - 1, -2 etc
@@ -226,13 +226,13 @@ When a day inside the current month is focused:
      - select array of 5 days and deselect one day (array) working without errors
      - select array of 1 day and deselect one day (not array)
 
-5. Verify Keyboard navigation interactions
+#### 5. Verify Keyboard navigation interactions
 - PageUp/PageDown
 - Home/End/Enter
 - Using of Arrow keys
-6. Should persist the focus when select date in the (next/prev) month.
-7. Should change the focus when select date in the (next/prev) month, when multiple month views are displayed.
-8. Disabled dates
+#### 6. Should persist the focus when select date in the (next/prev) month.
+#### 7. Should change the focus when select date in the (next/prev) month, when multiple month views are displayed.
+#### 8. Disabled dates
  - Verify dates are disabled for each `DateRangeType` - Before, After, Between, Specfic, Weekdays, Weekends.
  - Verify date is disabled when `Between` DateRangeType is used with the same date items. Example [new Date(2018, 3, 1), new Date(2018, 3, 1)]
  - Verify date range is disabled when `Between` DateRangeType is used with dates in switched order. Example [new Date(2018, 3, 1), new Date(2018, 2, 20)];
@@ -246,33 +246,44 @@ When a day inside the current month is focused:
  - Verify style and behavior on disabling selected date. (same for `today`).
  - Verify disabled dates are not selected on Range Date selection.
 #### 9. Multi View Calendar
-- Component Should render properly when using monthsViewNumber property
-- Component Should render properly when using hideOutside days property
-- Should be able to change hideOutsideDays and monthsViewNumber runtime
-10. Multi View Calendar KB Navigation
-- Should open years view, navigate through and select an year via KB, new month Should come at correct position
-- Should open months view, navigate through and select a month via KB, new month Should come at correct position
-- Should navigate to the first enabled date from the previous visible month when using "arrow up" key
-- Should navigate to the first enabled date from the previous visible month when using "arrow left" key
-- Should navigate to the first enabled date from the previous invisible month when using "arrow up" key
-- Should navigate to the first enabled date from the previous invisibile month when using "arrow left" key
-- Should navigate to the first enabled date from the next visible month when using "arrow down" key
-- Should navigate to the first enabled date from the next invisiblee month when using "arrow down" key
-- Should navigate to the first enabled date from the next visible month when using "arrow right" key.
-- Should navigate to the first enabled date from the next invisible month when using "arrow right" key
-- Should preserve the active date on (shift) pageup and pagedown.
-- Should increment/decrement months continuously on mousedown.
-- Should increment/decrement months continuously on enter keydwon.
-- Should not apply igx-calendar-date--range to any day class when selection is not range
+  - Base Tests
+    - Component Should render properly when using monthsViewNumber property
+    - Component Should render properly when using hideOutside days property
+    - Should be able to change hideOutsideDays and monthsViewNumber runtime
+    - Verify setting of headerTemplate and subheaderTemplate 
+    - Verify calendar can be vertical when monthsViewNumber  is set
+    - Verify setting of weekStart
+    - Verify event onSelection is fired when select a date
+  - Multi View Calendar KB Navigation
+    - Should open years view, navigate through and select an year via KB, new month Should come at correct position
+    - Should open months view, navigate through and select a month via KB, new month Should come at correct position
+    - Should navigate to the first enabled date from the previous visible month when using `Arrow Key Up` 
+    - Should navigate to the first enabled date from the previous visible month when using `Arrow Key Left` 
+    - Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Up` 
+    - Should navigate to the first enabled date from the previous invisibile month when using `Arrow Key Left` 
+    - Should navigate to the first enabled date from the next visible month when using `Arrow Key Down`
+    - Should navigate to the first enabled date from the next invisiblee month when using `Arrow Key Down`
+    - Should navigate to the first enabled date from the next visible month when using `Arrow Key Right`
+    - Should navigate to the first enabled date from the next invisible month when using `Arrow Key Right`
+    - Should preserve the active date on (shift) `Page Up` and `Page Down`.
+    - Should increment/decrement months continuously on mousedown.
+    - Should increment/decrement months continuously on enter keydwon.
+    - Should not apply igx-calendar-date--range to any day class when selection is not range
 Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
-- When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
-- When clicking on year/month in the picker, new month Should come at the corresponding position, not first
-Shift + tab goes to arrow next element after last visible day
-- PgUp + pgUp/pgDown + pgDown changes the view twice, does not lose focus after first change
-- Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
-- Should change days view when selecting an outside day
-11. Multi View Calendar Selection
-- When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
-- When selection is range, outside days which are part of the range should not be highlighted as selected
+    - When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
+    - When clicking on year/month in the picker, new month should come at the corresponding position, not first
+`Shift + Tab` goes to arrow next element after last visible day
+    - `Page Up`+ `Page Up`/`Page Down`+ `Page Down`changes the view twice, does not lose focus after first change
+    - Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
+    - Should change days view when selecting an outside day
+  - Multi View Calendar Selection
+    - When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
+    - When selection is range, outside days which are part of the range should not be highlighted as selected
 Should correctly change views using the arrow keys
--Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
+    - Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
+    - When selection is multi and selecting dates should not create a range
+    - Verify that disabled dates cannot be selected when selection is single, range or multi
+    - Verify API methods selectDate and deselectDate when selection is single
+    - Verify API methods selectDate and deselectDate when selection is multi
+    - Verify API methods selectDate and deselectDate when selection is range
+
