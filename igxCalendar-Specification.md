@@ -286,4 +286,7 @@ Should correctly change views using the arrow keys
     - Verify API methods selectDate and deselectDate when selection is single
     - Verify API methods selectDate and deselectDate when selection is multi
     - Verify API methods selectDate and deselectDate when selection is range
+  - Multi View Calendar Integration
+    - Verify opening Multi View Calendar from datepicker
+    - Verify setting hideOutsideDays and monthsViewNumber from datepicker
 
