@@ -268,8 +268,6 @@ When a day inside the current month is focused:
     - Should preserve the active date on (shift) `Page Up` and `Page Down`.
     - Should increment/decrement months continuously on mousedown.
     - Should increment/decrement months continuously on enter keydwon.
-    - Should not apply igx-calendar-date--range to any day class when selection is not range
-Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
     - When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
     - When clicking on year/month in the picker, new month should come at the corresponding position, not first
 `Shift + Tab` goes to arrow next element after last visible day
@@ -282,6 +280,8 @@ Outside days should be applied igx-calendar-date--hidden when hideInactiveDays i
 Should correctly change views using the arrow keys
     - Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
     - When selection is multi and selecting dates should not create a range
+    - Should not apply igx-calendar-date--range to any day class when selection is not range
+Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
     - Verify that disabled dates cannot be selected when selection is single, range or multi
     - Verify API methods selectDate and deselectDate when selection is single
     - Verify API methods selectDate and deselectDate when selection is multi
