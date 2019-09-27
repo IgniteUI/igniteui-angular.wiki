@@ -273,7 +273,6 @@ When a day inside the current month is focused:
 `Shift + Tab` goes to arrow next element after last visible day
     - `Page Up`+ `Page Up`/`Page Down`+ `Page Down`changes the view twice, does not lose focus after first change
     - Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
-    - Should change days view when selecting an outside day
   - Multi View Calendar Selection
     - When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
     - When selection is range, outside days which are part of the range should not be highlighted as selected
@@ -282,6 +281,7 @@ Should correctly change views using the arrow keys
     - When selection is multi and selecting dates should not create a range
     - Should not apply igx-calendar-date--range to any day class when selection is not range
 Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
+    - Should change days view when selecting an outside day
     - Verify that disabled dates cannot be selected when selection is single, range or multi
     - Verify API methods selectDate and deselectDate when selection is single
     - Verify API methods selectDate and deselectDate when selection is multi
