@@ -2,9 +2,9 @@
 2. [Objectives](#objectives)
 3. [User Stories](#user-stories)
 4. [Acceptance criteria](#acceptance-criteria)
-5. Functionality(#functionality)
-7. API(#api)
-7. ARIA support(#aria-support)
+5. [Functionality](#functionality)
+7. [API](#api)
+7. [ARIA support](#aria-support)
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date: 
