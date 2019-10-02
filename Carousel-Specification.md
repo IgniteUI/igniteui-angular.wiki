@@ -1,9 +1,28 @@
+1. [Revision History](#revision-history)
+2. [Objectives](#objectives)
+3. [User Stories](#user-stories)
+4. [Acceptance criteria](#acceptance-criteria)
+5. Functionality(#functionality)
+7. API(#api)
+7. ARIA support(#aria-support)
+
+- [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Simeon Simeonov | Date: 
+
+## <a name='revision-history'>1. Revision History</a>
+
+| Version   | User              | Date              | Notes                   |
+| --------: | ----------------- | ----------------- | ----------------------- |
+| 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft           |
+| 0.2       | Stefan Ivanov     | Oct 2, 2019       | Update - in progress    |
+
 A carousel component is used to browse or navigate through a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
 
-## Objectives
+## <a name='objectives'>2. Objectives</a>
 `igx-carousel` could be used as standalone component in order to show set of images. It should be highly customizable, providing capabilities like `manipulation images transition`, `hide\show navigation buttons`, `load dynamically images`.
 
-## User Stories 
+## ## <a name='user-stories'>3. User Stories</a> 
 ### Developer
 
 * As a developer I want to be able to provide the slides to be displayed using ngFor directive. 
@@ -59,13 +78,13 @@ As end user I would like to:
 * Be able to use carousel indicators to navigate through the images.
 * Be able to stop, pause or play the image transition.
 
-## Acceptance criteria 
+## <a name='acceptance-criteria'>4. Acceptance criteria</a> 
 1. Have carousel that shows image/set of images.
 2. Have carousel that should navigation button and image indicators.
 3. Have the ability to stop, pause or play the image transition.
 4. Have the ability to change current active slide.
 
-## Functionality
+## <a name='functionality'>5. Functionality</a>
 ### End User Experience 
 `igx-carousel` should always display initial image and navigation buttons or image indicators.
 ### Developer Experience
@@ -80,7 +99,7 @@ The end user interface consists of:
 
 3. Images container
 
-### API
+## <a name='api'>5. API</a>
 ### Options
 * `loop` - Should the carousel wrap back to the first slide after it reaches the last. Defaults to `true`. 
 * `pause` - Should the carousel stop playing on user interaction. Defaults to `true`.  
@@ -108,7 +127,7 @@ The end user interface consists of:
 * `get(index: Number)` - Returns the slide with the given index or null.
 * `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `onSlideChanged` event.
 
-### ARIA support
+## <a name='aria-support'>7. ARIA support</a>
 * `Roles`: 
  * role="button" https://www.w3.org/TR/wai-aria/roles#button
  * role="list" https://www.w3.org/TR/wai-aria/roles#list
