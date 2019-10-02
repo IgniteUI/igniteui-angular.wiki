@@ -47,6 +47,8 @@ unpinning a docked item moves it in a sidebar tray from which you should be able
 tray is flyout that upon tap expands to show the contents
 there are global docking indicators for the 4 edges of the component
 VS Code / Options -> tabs and windows settings
+layout persistence
+
 
 ### <a name='end-user-stories'>End User Stories</a>
 * As an end user, I want to be able to create groups of filters (expression) that are applied on selected grid columns. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
