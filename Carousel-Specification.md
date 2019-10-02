@@ -99,7 +99,7 @@ The end user interface consists of:
 
 3. Images container
 
-## <a name='api'>5. API</a>
+## <a name='api'>6. API</a>
 ### Options
 * `loop` - Should the carousel wrap back to the first slide after it reaches the last. Defaults to `true`. 
 * `pause` - Should the carousel stop playing on user interaction. Defaults to `true`.  
