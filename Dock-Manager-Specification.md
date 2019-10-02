@@ -33,6 +33,21 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 ## <a name='user-stories'>3. User Stories</a>
 
+### Notes
+content control
+docked left-right-bottom-top
+each section can be split to provide two or more view in a docked area
+content area that is left out from the docked areas
+docked areas are recursive in the way that they support nested docking
+joystick ui (docking indicator) that allows as you drag to select where to dock
+minimum threshold vertical/horizontal
+it is a tree layout structure
+each content area contains tab items
+unpinning a docked item moves it in a sidebar tray from which you should be able to dock it again somewhere
+tray is flyout that upon tap expands to show the contents
+there are global docking indicators for the 4 edges of the component
+VS Code / Options -> tabs and windows settings
+
 ### <a name='end-user-stories'>End User Stories</a>
 * As an end user, I want to be able to create groups of filters (expression) that are applied on selected grid columns. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
 * As an end user, I want to be able to edit a filter condition: specifying column field, filtering operand and value for each filter. All this should be achieved interactively.
