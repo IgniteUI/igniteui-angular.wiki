@@ -58,6 +58,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be notified, when the dropdown list of the input is shown
 * be notified, when the dropdown list of the input is hidden
 * put igxSelect on a form and validate the input
+* add a header/footer template in the dropdown to precede/follow the list of values with content defined by me
 
 ### End User Experience
 #### Scenarios:
