@@ -29,6 +29,7 @@
 | 0.5     | Ivaylo Ganchev     | Jan 22, 2019   | Update API section                        |
 | 0.6     | Ivaylo Ganchev     | Feb 05, 2019   | Update positioning and keyboard navigation|
 | 0.7     | Ivaylo Ganchev     | Feb 15, 2019   | Cleanup and fixed screenshot reference    |
+| 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story       |
 
 ## <a name='overview'>1. Overview</a>
 
