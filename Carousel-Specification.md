@@ -3,8 +3,9 @@
 3. [User Stories](#user-stories)
 4. [Acceptance criteria](#acceptance-criteria)
 5. [Functionality](#functionality)
-7. [API](#api)
-7. [ARIA support](#aria-support)
+6. [API](#api)
+7. [Accessibility](#accessibility)
+7. [Internationalization](#i18n)
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date: 
@@ -15,17 +16,30 @@
 | Version   | User              | Date              | Notes                   |
 | --------: | ----------------- | ----------------- | ----------------------- |
 | 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft           |
-| 0.2       | Stefan Ivanov     | Oct 2, 2019       | Update - in progress    |
+| 0.2       | Stefan Ivanov     | Oct 9, 2019       | Update - in progress    |
 
-A carousel component is used to browse or navigate through a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
+A carousel component is used to browse a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
 
 ## <a name='objectives'>2. Objectives</a>
-`igx-carousel` could be used as standalone component in order to show set of images. It should be highly customizable, providing capabilities like `manipulation images transition`, `hide\show navigation buttons`, `load dynamically images`.
+`igx-carousel` can be used as standalone component in order to show a set of slides. It should be highly customizable, providing capabilities like `slide transitions and animations`, `hide\show navigation buttons`, `dynamically load images`, `i18n and accessibility support`.
 
 ## ## <a name='user-stories'>3. User Stories</a> 
+
+### End user
+
+As end user I would like to:
+* Be able to navigate through a set of slides.
+* Be able to navigate the slides via Next and Previous soft buttons.
+* Be able to navigate the slides via the keyboard arrows.
+* Be able to select and show a particular slide from the collection through pager/thumbs.
+* Be able to interact with the slide so that it would open other relevant content.
+* Have an indication about the current slide in the context of the collection.
+
+
 ### Developer
 
-* As a developer I want to be able to provide the slides to be displayed using ngFor directive. 
+As a developer I want to:
+* Be able to provide the slides to be displayed using ngFor directive. 
 
 ```html
 <igx-carousel [interval]="interval" [pause]="pause" [loop]="loop">
@@ -71,13 +85,6 @@ Through pure markup
 * I want to be disable navigation of the carousel.
 * I want to be able to set active slide.
 
-### End user
-As end user I would like to:
-* Be able to set different images to the component.
-* Be able to navigate through all images with *Next* and *Prev* buttons.
-* Be able to use carousel indicators to navigate through the images.
-* Be able to stop, pause or play the image transition.
-
 ## <a name='acceptance-criteria'>4. Acceptance criteria</a> 
 1. Have carousel that shows image/set of images.
 2. Have carousel that should navigation button and image indicators.
@@ -95,9 +102,9 @@ The end user interface consists of:
  
 1. Navigation buttons
 
-2. Image indicators
+2. Slide indicators
 
-3. Images container
+3. Slides container
 
 ## <a name='api'>6. API</a>
 ### Options
@@ -127,7 +134,9 @@ The end user interface consists of:
 * `get(index: Number)` - Returns the slide with the given index or null.
 * `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `onSlideChanged` event.
 
-## <a name='aria-support'>7. ARIA support</a>
+## <a name='accessibility'>7. Accessibility</a>
+
+### <a name='aria-support'>7.1 ARIA support</a>
 * `Roles`: 
  * role="button" https://www.w3.org/TR/wai-aria/roles#button
  * role="list" https://www.w3.org/TR/wai-aria/roles#list
@@ -136,4 +145,9 @@ The end user interface consists of:
  * aria-label="setAriaLabel(slide)" - slide based
  * aria-selected="slide.active" https://www.w3.org/TR/wai-aria/states_and_properties#aria-selected
 
+### <a name='keyboard'>7.2 Keyboard navigation</a>
 
+
+## <a name='i18n'>8. Internationalization</a>
+
+### <a name='rtl-support'>7.1 RTL support</a>
