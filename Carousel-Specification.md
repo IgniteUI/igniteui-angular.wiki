@@ -71,16 +71,16 @@ As a developer I want to:
   - Pan left/right to peek to the next/previous slide without changing the active slide unless panning beyond a certain threshold and lifting your finger
 * I want to show more than one slide at a time (similar to coverflow on MacOS)
 ![](https://i.stack.imgur.com/4OREd.png)
-•	I want to be disable navigation of the carousel I want to hide dots/thumbnail indicators and navigation buttons
-•	Height ( % ) vertical direction
-•	Width ( % ) horizontal direction
-•	I want to loop the carousel slides (false by default, thus the first slide can only go forward/ last slide can only go backwards)
-•	I want to configure the carousel to auto-play on every 3 seconds default value (auto-play is disabled by default)
-•	On touch devices auto-play can be paused via a long press on the current slide
-•	On desktop devices auto-play is pauses on mouse enter on the carousel and un-pauses on mouse leave after a timeout (default value is 2 seconds)
-•	I want to be able to set active slide shown by default when the page loads.
-•	As a developer I expect to have default animations between slide transitions and be able to configure them
-•	I want to set the active slide programmatically
+* I want to be disable navigation of the carousel which would hide dots/thumbnail indicators and navigation buttons
+* Height ( % ) vertical direction
+* Width ( % ) horizontal direction
+* I want to be able to make the carousel slides loop (false by default allowing the first slide can only go forward/ last slide can only go backwards)
+* I want to configure the carousel to auto-play on every 3 seconds or another arbitrary amount of time (auto-play is disabled by default)
+  - On touch devices auto-play pauses when a long press is performed on the current slide
+  - On desktop devices auto-play pauses on mouse enter on the carousel and un-pauses on mouse leave after a 2 second timeout or another arbitrary amount of time
+* I want to be able to set active slide shown by default when the page loads
+* I want to set the active slide programmatically
+* I expect to have default animations with slide transitions and be able to configure them
 
 ## <a name='acceptance-criteria'>4. Acceptance criteria</a> 
 1. Have carousel that shows image/set of images.
