@@ -143,7 +143,14 @@ The end user interface consists of:
  * aria-selected="slide.active" https://www.w3.org/TR/wai-aria/states_and_properties#aria-selected
 
 ### <a name='keyboard'>7.2 Keyboard navigation</a>
-
+| Key        | Result           |
+| ---------- | ---------------- |
+| Arrow up   | Next slide       |
+| Arrow right| Next slide       |
+| Arrow down | Previous slide   |
+| Arrow left | Previous slide   |
+| Home       | First slide      |
+| End        | Last slide       |
 
 ## <a name='i18n'>8. Internationalization</a>
 
