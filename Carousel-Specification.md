@@ -49,7 +49,7 @@ As a developer I want to:
 </igx-carousel>
 ```
 
-Through pure markup
+* Be able to provide the slides to be displayed through pure markup
 
 ```html
 <igx-carousel [interval]="interval" [pause]="pause" [loop]="loop">
@@ -62,28 +62,25 @@ Through pure markup
 </igx-carousel>
 ```
 
-* I would like to have the ability to hook up on events emitted during certain state changes in the carousel and apply custom logic based on the events. 
-* Navigation with Slide Indicators - As a citizen developer I want to add indicators to the carousel that support navigation, support the current status and progress ((in a bar for mobile devices)): 
- * Dots (Page indicators - iOS) within the carousel at the bottom; if a vertical or on the right/left 
- * Arrows outside the carousel; if a vertical or on the right/left  
- * Text , ex.g., 3 out of 15 (more than 7 dots) within the carousel at the bottom; if a vertical or on the right/left 
- * Progress Bar (more than 7 dots) 
- * Thumbnails
-* Gestures - As a citizen developer I want to define gestures on a carousel/slider level (swipe to the left/right up/down) on touch devices.
-* I want to be able to set a route to which the user will navigate upon tap/click. (href to a new view)
-* I want to show multiple slides at the same time or to show no slide indicators and to define that by adjusting slide’s dimensions: 
- * Height ( % ) vertical direction 
- * Width ( % ) horizontal direction 
-* I want to loop the carousel slides (false by default, not available in multiple slides shown) 
- * The First and the Last slide can go backward and forward 
- * If the loop is false: first slide can only go forward/ last slide can only go backwards 
-* I want to choose if the carousel will be over scrollable or not (disables loop, bouncing animation).
-* I want to choose if the carousel will auto play or not (false by default, not available in multiple slides shown) 
- * Auto-play is disabled on mobile and touch devices (hover doesn’t work) 
- * Pause on user interaction (click, tap on the slide or the indicators), unpause on mouse leave
- * Pause on Hover, unpause on mouse leave in 5seconds (default) 
-* I want to be disable navigation of the carousel.
-* I want to be able to set active slide.
+* I expect to have buttons for moving to the Next/Previous slide.
+* I expect to have templatable indicators that support precise navigation, show the current status/active slide and progress. Such a template can be created for gots (Page indicators - iOS), a small thumb for every slide, or another custom layout.
+* I want to create slide templates that can trigger an action that would take the user to a news article for example
+* The indication area is to be replaced with informative text, e.g. “3 of 6”, when there would be more than 5 slides.
+* I want to utilize touch gestures on the carousel such as:
+  - Flick left or right to change the active slide
+  - Pan left/right to peek to the next/previous slide without changing the active slide unless panning beyond a certain threshold and lifting your finger
+* I want to show more than one slide at a time (similar to coverflow on MacOS)
+![](https://i.stack.imgur.com/4OREd.png)
+•	I want to be disable navigation of the carousel I want to hide dots/thumbnail indicators and navigation buttons
+•	Height ( % ) vertical direction
+•	Width ( % ) horizontal direction
+•	I want to loop the carousel slides (false by default, thus the first slide can only go forward/ last slide can only go backwards)
+•	I want to configure the carousel to auto-play on every 3 seconds default value (auto-play is disabled by default)
+•	On touch devices auto-play can be paused via a long press on the current slide
+•	On desktop devices auto-play is pauses on mouse enter on the carousel and un-pauses on mouse leave after a timeout (default value is 2 seconds)
+•	I want to be able to set active slide shown by default when the page loads.
+•	As a developer I expect to have default animations between slide transitions and be able to configure them
+•	I want to set the active slide programmatically
 
 ## <a name='acceptance-criteria'>4. Acceptance criteria</a> 
 1. Have carousel that shows image/set of images.
@@ -150,4 +147,7 @@ The end user interface consists of:
 
 ## <a name='i18n'>8. Internationalization</a>
 
-### <a name='rtl-support'>7.1 RTL support</a>
+### <a name='rtl-support'>8.1 RTL support</a>
+
+### <a name='rtl-support'>8.2 Localizable strings</a>
+The informative text for the indication area that reads e.g. "3 of 6" should have a localizable string for the "of" text.
