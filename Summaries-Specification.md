@@ -20,7 +20,7 @@
 | 0.5       | Stefan Ivanov     | 09.05.19     | Updating functionality and additional features sections |
 
 - [ ] Simeon Simeonov | Date:
-- [ ] Zdravko Kolev | Date:
+- [ ] Zdravko Kolev | Date: 08/10/2019
 - [ ] Konstantin Dinev | Date:
 - [ ] Slav Karaslavov | Date:
 
@@ -52,21 +52,22 @@
 
 ...
 
-As an user, I want to:
+As a user, I want to:
 
-* to toggle on and off specific summaries of single column, or the entire grid.
+* to toggle on and off specific summaries of a single column, or the entire grid.
 * summaries to be relevant to the type of data per column (numeric, string, data).
-* the summary of the column to be a function of all column values, even if paging is applied.
+* The summary of the column to be a function of all column values, even if paging is applied.
 * a summary result of a column shows a label and a value. And is positioned at the appropriate location below corresponding column data in a summary UI.
 * summaries to be displayed in a table layout.
 * that if a column is moving the summaries move accordingly.
 * that editing a cell will automatically update the total summaries.
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
-* that sorting will not to change the summaries values.
+* that sorting will not change the summaries values.
 * that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 * that a summary row is distinguishable from the following group by row
 ![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
+* **ZK** implement custom summary compound of two or more columns (values)
 
 ...
 
@@ -88,23 +89,26 @@ As an user, I want to:
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 * summaries are switched on per column
+* **ZK** all data records are accessible from each column
 * each summary type has a label (min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
-* all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on type of the data in the corresponding column.
-* when filtering is applied, the summaries are recalculated and show a function of the filtered data only.
+* all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on the type of data in the corresponding column.
+* When filtering is applied, the summaries are recalculated and show a function of the filtered data only.
 * Summary row indentation based on Summary level – Possible improvements? Stefan to provide possible solutions
 * Summaries with paging, open summary on next page – Follow GroupBy example, summaries should be rendered only in the next page.
 * Change summary operands runtime – `For example`: I want to change min and max with sum. We should support this. Summary Operand could be passed to a column. Grid to recalculate with reflow().
-* Grid with Transaction – On Row updating, Deleting or Adding – Summaries should be updated, before commit (Slav – if performance is affected, we will change that)
+* Grid with Transaction – On Row Updating, Deleting or Adding – Summaries should be updated, before commit (Slav – if performance is affected, we will change that)
 * Row Editing – While editing, summaries are not updated; Summaries should be updated on Done button click. 
 * One event before ‘operate’ and one after ‘operate’.
 * The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
+* **ZK** Templated columns don’t have a summary result if enabled on the column.
+* **ZK** When the rows are grouped the summary provides access only to the grouped data, not to the whole data
 
 ![](https://i.ibb.co/N3xbRr2/Summaries-Defined.png)
 
 * The summaries inherit the grid display density
 
-3.1. End User Experience 
+3.1. End-User Experience 
 
 3.2. Developer Experience 
 
@@ -114,7 +118,7 @@ As an user, I want to:
 
 3.4. User Interface
 
-The background colors for per-level summary and global/root summary are different in order to allow the user distinguish between the two, moreover the former scrolls along with the grid cells, while the later is fixed at the bottom of the grid.
+The background colors for per-level summary and global/root summary are different in order to allow the user to distinguish between the two, moreover, the former scrolls along with the grid cells, while the latter is fixed at the bottom of the grid.
 * per-level summary background color **grays 100**
 * global/root summary background color **grays 300**
 
@@ -128,7 +132,7 @@ The background colors for per-level summary and global/root summary are differen
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 
 3.5. Keyboard Navigation
-- Summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
+- The summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
 - From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
 - [TBD] From `summary` cell – `Ctrl + end`, `Ctrl + home`
 
@@ -182,7 +186,7 @@ The background colors for per-level summary and global/root summary are differen
 * Summaries when there are empty values in the cells
 * Disable/Enable summary for only one column which has(Summary row should be hidden/shown)
 * Should be able to change 'hasSummary' property runtime and to recalculate grid sizes correctly
-* Verify summaries are correct when scroll vertical and horizontal
+* Verify summaries are correct when scrolling vertically and horizontally
 
 #### Integration Scenarios
 
@@ -190,28 +194,28 @@ The background colors for per-level summary and global/root summary are differen
 * Filtering
 	* When filter data the summaries will be updated corresponding to the filtered data
 	* When filter with no items found the Summaries should be correct
-* Column Moving: When move a column the summaries should be moved with the column
-* Column Resizing: When resize a column its summary should be resized, too
+* Column Moving: When moving a column the summaries should be moved with the column
+* Column Resizing: When resizing a column its summary should be resized, too
 * Pinning 
 	* When pin/unpin a column is summary should be moved, too
-	* Summaries in the pinned column should stay when scroll horizontal
-* Paging: The summaries for all the data should be previewed in each page
-* MCH: Summaries should be enabled only for column, not for the column group columns
+	* Summaries in the pinned column should stay when scrolling horizontally
+* Paging: The summaries for all the data should be reviewed in each page
+* MCH: Summaries should be enabled only for a column, not for the column group columns
 * Crud without transactions
 	* Cell Editing: When update a cell summary should be updated
 	* Row Editing: Update a row  and Click Done – Summary should be updated
 	* Row Editing: Update a row  and Click Cancel – Summary should not be updated
 	* Update a cell from API. Summaries should be updated
 	* Update a row with API. Summaries should be updated
-	* Row Adding: When add a row all t6he summaries should be updated
+	* Row Adding: When adding a row all t6he summaries should be updated
 	* Row Adding: Add a row in an empty grid. Summaries should be correct
-	* Row Deleting: When delete a row the summaries should be updated
+	* Row Deleting: When deleting a row the summaries should be updated
 	* Row Deleting: Delete all the rows in the grid. Summaries should be correct
 * Crud with transactions
-	* Update a cell: Update a cell Summaries should be updated. Commith the transaction summaries should be correct
+	* Update a cell: Update a cell Summaries should be updated. Commit the transaction summaries should be correct
 	* Update a cell: Undo transactions after a cell is updated the summaries should be refreshed. Redo transaction. Summaries should be updated
 	* Update a row: Update a row and commit the transaction, Summaries should be updated
-	* Update a row and Undo Transaction. Summaires should be updated. Redo transaction. Summaries should be updated
+	* Update a row and Undo Transaction. Summaries should be updated. Redo transaction. Summaries should be updated
 	* Add Row: Summaries should be updated. Undo/Redo summaries should be updated
 	* Delete Row: Summaries should be updated. Commit the transaction. Summaries should be updated
 	* Delete Row: Delete all rows and commit the transaction. The summaries should stay.
