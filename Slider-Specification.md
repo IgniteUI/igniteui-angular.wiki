@@ -237,7 +237,7 @@ Zeplin: https://zpl.io/25JJ1rr
 |:--|:--|:--|:--|
 |id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
 |disabled|Disables or enables UI interaction.|boolean|false|
-|continuous|Marks slider as continuous. By default is considered that the slider is discrete. Discrete slider does not have ticks and does not shows bubble labels for values.|boolean|false|
+|continuous|Marks slider as continuous. By default the slider is considered as discrete. Continuous slider does not have ticks and does not show bubble labels for values.|boolean|false|
 |lowerBound|The lower boundary of the slider value. If not set is the same as min value.|number|0|
 |upperBound|The lower boundary of the slider value. If not set is the same as max value.|number|100|
 |minValue|The minimum value for the slider.|number|0|
