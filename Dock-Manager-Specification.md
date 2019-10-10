@@ -37,28 +37,32 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
-* I want to split my full-screen window in left and right view in order to compare document versions.
-* I want to dock a real-time log view at the bottom of my window.
-* I want to be able to dock a view left, right, top, or bottom to any level of nesting including the global/root one.
-* I want to dock a view with commands and operations to the top of my window similar to the MS Office Ribbon.
-* I expect a visual indication about the available positions to dock views.
-* I expect to be able to have multiple tabbed views for a certain area.
-* I want to stash all the views that I don't need at the moment in a tray. Unpinning a view would send it to the tray, and upon opening the tray one may pin it to bring it to its last position.
+* I want to be able to dock a pane to the left, right, top, or bottom to any level of nesting including the global/root one.
+* I want to split my full-screen window in left and right pane in order to compare document versions.
+* I want to dock a real-time log pane at the bottom of my window.
+* I want to dock a pane with commands and operations to the top of my window similar to the MS Office Ribbon.
+* I expect a visual indication about the available positions to dock panes.
+* I want to be able to minimize/maximize a pane.
+* I expect to be able to have multiple tabbed views for a certain pane.
+* I want to stash all the panes that I don't need at the moment in a tray. 
+* I want to unpin a pane, which would send it to the tray
+* I want to open the tray and pin a certain pane it to bring it to its last position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
-* I expect that if I close a window and open it again, it would show the last layout I have created.
-* I want to move the splitting border between two views to change their relative sizes.
-* I want to take a view and float it on top of all others.
+* I expect that if I close my application and open it again, it would show the last layout I have created.
+* I want to move the splitting border between two panes to change their relative sizes.
+* I want to take a pane and float it on top of all others.
+* I want to dock a pane as a tab of another view without splitting the content area.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
-* I want to define a tree structure that defines the hierarchy of my views.
-* I want to define relative proportions for the area that siblings occupy from a certain view.
-* I want to be able to dock views programmatically by making changes to the tree.
-* I want to be able to persist the organization of the views and load it next time that the dock manager is opened.
-* I want to be able to define one area that has a special content purpose that would be the main area and cannot be unpinned/sent to the tray.
-* I want to be able to unpin and pin views programatically.
-* I want to be able to set a certain view as floatable which will make it appear above all others.
-* I want to load a set of documents each in its own tab for a certain view.
+* I want to define a tree structure that defines the hierarchy of my panes.
+* I want to define relative proportions for the area that siblings occupy from a certain pane.
+* I want to be able to dock panes programmatically by making changes to the tree.
+* I want to be able to persist the organization of panes and load it next time that the dock manager is opened.
+* I want to be able to define a special content pane, which would be the main one and cannot be unpinned/minimized/sent to the tray.
+* I want to be able to unpin and pin panes programatically.
+* I want to be able to set a certain pane as floatable which will make it appear above all others programatically.
+* I want to load a set of documents each in its own tab for a certain pane.
 * I expect to have a tray, which can be opened or closed and it comes out of the box.
 * I expect to have a suggestive layout visualization, which shows all possible docking action and it comes out of the box.
 
