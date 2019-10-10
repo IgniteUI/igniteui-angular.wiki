@@ -90,18 +90,32 @@ As a developer:
        |
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
+
+A
+
 ## <a name='accessibility'>6. Accessibility </a>
+
+A
 
 ### <a name='keyboard'>6.1 Keyboard Navigation </a>
 
+A
+
 ### <a name='aria'>6.2 ARIA Support </a>
+
+A
 
 ## <a name='i18n'>7. Internationalization </a>
 
+A
+
 ### <a name='rtl'>7.1 RTL Support </a>
 
+A
 
 ## <a name='assumptions-and-limitations'>8. Assumptions and Limitations </a>
+
+A
 
 ## <a name='test-scenarios'>9. Test Scenarios </a>
 
