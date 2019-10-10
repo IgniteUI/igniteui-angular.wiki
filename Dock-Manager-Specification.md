@@ -45,6 +45,7 @@ As an end user:
 * I want to stash all the views that I don't need at the moment in a tray. Unpinning a view would send it to the tray, and upon opening the tray one may pin it to bring it to its last position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
 * I expect that if I close a window and open it again, it would show the last layout I have created.
+* I want to move the splitting border between two views to change their relative sizes.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
