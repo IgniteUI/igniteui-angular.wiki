@@ -92,8 +92,6 @@ A
 
 ## <a name='accessibility'>6. Accessibility </a>
 
-A
-
 ### <a name='keyboard'>6.1 Keyboard Navigation </a>
 
 | Key                             | Result                |
