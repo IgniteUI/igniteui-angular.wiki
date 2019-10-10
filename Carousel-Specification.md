@@ -5,7 +5,7 @@
 5. [Functionality](#functionality)
 6. [API](#api)
 7. [Accessibility](#accessibility)
-7. [Internationalization](#i18n)
+8. [Internationalization](#i18n)
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date: 
