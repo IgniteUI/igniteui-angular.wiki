@@ -39,6 +39,7 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 As an end user:
 * I want to split my full-screen window in left and right view in order to compare document versions.
 * I want to dock a real-time log view at the bottom of my window.
+* I want to be able to dock a view left, right, top, or bottom to any level of nesting including the global/root one.
 * I want to dock a view with commands and operations to the top of my window similar to the MS Office Ribbon.
 * I expect a visual indication about the available positions to dock views.
 * I expect to be able to have multiple tabbed views for a certain area.
@@ -49,7 +50,12 @@ As an end user:
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
-* I 
+* I want to define a tree structure that defines the hierarchy of my views.
+* I want to define relative proportions for the area that siblings occupy from a certain view.
+* I want to be able to dock views programmatically by making changes to the tree.
+* I want to be able to persist the organization of the views and load it next time that the dock manager is opened.
+* I want to be able to define one area that has a special content purpose that would be the main area and cannot be unpinned/sent to the tray.
+* I want to be able to unpin and pin views programatically.
 
 ## <a name='functionality'>4. Functionality</a>
 
