@@ -54,11 +54,11 @@ https://golden-layout.com/
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
-* I want to be able to create groups of filters (expression) that are applied on selected grid columns. I want to be able to add interactively group of filters having predefined logical operation (AND, OR).
+* I 
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
-* I want to be able to define the initial state of the Advanced Filter Dialog expressions tree.
+* I 
 
 ## <a name='functionality'>4. Functionality</a>
 
