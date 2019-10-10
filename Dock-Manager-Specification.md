@@ -112,8 +112,6 @@ A
 
 ## <a name='i18n'>7. Internationalization </a>
 
-A
-
 ### <a name='rtl'>7.1 RTL Support </a>
 
 A
