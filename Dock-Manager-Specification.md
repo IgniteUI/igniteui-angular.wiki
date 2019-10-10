@@ -47,6 +47,7 @@ As an end user:
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
 * I expect that if I close a window and open it again, it would show the last layout I have created.
 * I want to move the splitting border between two views to change their relative sizes.
+* I want to take a view and float it on top of all others.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
@@ -56,6 +57,10 @@ As a developer:
 * I want to be able to persist the organization of the views and load it next time that the dock manager is opened.
 * I want to be able to define one area that has a special content purpose that would be the main area and cannot be unpinned/sent to the tray.
 * I want to be able to unpin and pin views programatically.
+* I want to be able to set a certain view as floatable which will make it appear above all others.
+* I want to load a set of documents each in its own tab for a certain view.
+* I expect to have a tray, which can be opened or closed and it comes out of the box.
+* I expect to have a suggestive layout visualization, which shows all possible docking action and it comes out of the box.
 
 ## <a name='functionality'>4. Functionality</a>
 
