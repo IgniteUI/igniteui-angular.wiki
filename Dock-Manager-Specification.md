@@ -31,30 +31,20 @@
 
 
 ## <a name='revision-history'>2. Overview</a>
-The dock manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
+The Dock Manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
 
 ## <a name='user-stories'>3. User Stories</a>
 
-### Notes
-content control
-docked left-right-bottom-top
-each section can be split to provide two or more view in a docked area
-content area that is left out from the docked areas
-docked areas are recursive in the way that they support nested docking
-joystick ui (docking indicator) that allows as you drag to select where to dock
-minimum threshold vertical/horizontal
-it is a tree layout structure
-each content area contains tab items
-unpinning a docked item moves it in a sidebar tray from which you should be able to dock it again somewhere
-tray is fly-out that upon tap expands to show the contents
-there are global docking indicators for the 4 edges of the component
-VS Code / Options -> tabs and windows settings
-layout persistence
-https://golden-layout.com/
-
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
-* I 
+* I want to split my full-screen window in left and right view in order to compare document versions.
+* I want to dock a real-time log view at the bottom of my window.
+* I want to dock a view with commands and operations to the top of my window similar to the MS Office Ribbon.
+* I expect a visual indication about the available positions to dock views.
+* I expect to be able to have multiple tabbed views for a certain area.
+* I want to stash all the views that I don't need at the moment in a tray. Unpinning a view would send it to the tray, and upon opening the tray one may pin it to bring it to its last position.
+* I want to open/close the tray area similar to how a navigation drawer may slide in and out.
+* I expect that if I close a window and open it again, it would show the last layout I have created.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
