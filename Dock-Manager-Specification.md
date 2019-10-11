@@ -72,7 +72,8 @@ As a developer:
 
 **Design Hands-Off:**
 
-1. A
+![](https://i.ibb.co/Bs2Ky0z/Open-Tray.png)
+![](https://i.ibb.co/6nynDwn/Main-Pane.png)
 
 #### Inputs
 
