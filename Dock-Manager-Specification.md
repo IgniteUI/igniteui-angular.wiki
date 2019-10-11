@@ -106,13 +106,13 @@ A
 
 | Key                             | Result                |
 | ------------------------------- | --------------------- |
-| Shift + Arrow up                | Pin to the top        |
+| Shift + Arrow up                | Pin above             |
 | Cmd/Ctrl + Shift + Arrow up     | Pin to global top     |
-| Shift + Arrow down              | Pin to the bottom     |
+| Shift + Arrow down              | Pin below             |
 | Cmd/Ctrl + Shift + Arrow down   | Pin to global bottom  |
-| Shift + Arrow right             | Pin to the right      |
+| Shift + Arrow right             | Pin right             |
 | Cmd/Ctrl + Shift + Arrow right  | Pin to global right   |
-| Shift + Arrow left              | Pin to the left       |
+| Shift + Arrow left              | Pin left              |
 | Cmd/Ctrl + Shift + Arrow left   | Pin to global left    |
 | Space                           | Unpin                 |
 
