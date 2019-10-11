@@ -65,7 +65,8 @@ As a developer I want to:
 * I expect to have buttons for moving to the Next/Previous slide.
 * I expect to have templatable indicators that support precise navigation, show the current status/active slide and progress. Such a template can be created for gots (Page indicators - iOS), a small thumb for every slide, or another custom layout.
 * I want to create slide templates that can trigger an action that would take the user to a news article for example
-* The indication area is to be replaced with informative text, e.g. “3 of 6”, when there would be more than 5 slides.
+* I want to be able a threshold for the number of slides (5 by default) within which navigation indicators are shown e.g. dots 
+* The indication area is to be replaced with informative text, e.g. “3 of 6”, when there would be more than the max number of navigable slides.
 * I want to utilize touch gestures on the carousel such as:
   - Flick left or right to change the active slide
   - Pan left/right to peek to the next/previous slide without changing the active slide unless panning beyond a certain threshold and lifting your finger
