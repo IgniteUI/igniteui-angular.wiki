@@ -65,6 +65,7 @@ As a developer:
 * I want to load a set of documents each in its own tab for a certain pane.
 * I expect to have a tray, which can be opened or closed and it comes out of the box.
 * I expect to have a suggestive layout visualization, which shows all possible docking action and it comes out of the box.
+* I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays
 
 ## <a name='functionality'>4. Functionality</a>
 
