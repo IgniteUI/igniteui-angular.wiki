@@ -185,9 +185,15 @@ As an end user, I can perform selection of more than one group of filters. Then,
 <a href="https://ibb.co/0MRzgKg"><img src="https://i.ibb.co/0MRzgKg/FIlter-Tree-Buttons-overlap.png" alt="FIlter-Tree-Buttons-overlap" border="0"></a>
 
 
-15. Active Advanced Filtering - after creating filtering tree within Advanced Filtering and applying it, Advanced Filtering icon in the toolbar goes to Active state, indicated by changing its color to Primary.500 or Secondary.500
+15. Advanced Filtering Button in the Toolbar - States 
+The button placed in the Grid Toolbar, used for triggering the Advanced Filtering has three states:
+- Idle - when the Advanced Filtering Dialog is not triggered and there are no applied filters
+- Active - when the Advanced Filtering Dialog is triggered
+- Applied Filters - when there applied filters within the Advanced Filtering Dialog
 
-<a href="https://ibb.co/sgHYd1N"><img src="https://i.ibb.co/sgHYd1N/Active-Filter.png" alt="Active-Filter" border="0"></a>
+In terms of styling, the Idle and Active states are visually identical:
+
+<a href="https://ibb.co/D8JyC4Y"><img src="https://i.ibb.co/D8JyC4Y/button-states.jpg" alt="button-states" border="0"></a>
 
 
 16. Dragging the AF dialog - AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
