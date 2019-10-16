@@ -44,14 +44,19 @@ As an end user:
 * I expect a visual indication about the available positions to dock panes.
 * I want to be able to minimize/maximize a pane.
 * I expect to be able to have multiple tabbed views for a certain pane.
+* I expect to be able to iterate through the tabs of a pane by pressing the Tab/Shift+Tab key. Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I want to stash all the panes that I don't need at the moment in a tray. 
 * I want to unpin a pane, which would send it to the tray
 * I want to open the tray and pin a certain pane it to bring it to its last position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
+* I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
 * I expect that if I close my application and open it again, it would show the last layout I have created.
+* I want to be able to save my layout so that I can apply it later and use it again.
 * I want to move the splitting border between two panes to change their relative sizes.
-* I want to take a pane and float it on top of all others.
+* I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
 * I want to dock a pane as a tab of another view without splitting the content area.
+* I expect that if I resize the dock manager window, all panes will resize accordingly until they reach a threshold beyond which they cannot shrink anymore. Decreasing the size of the dock manager further will cause scrollbars to be shown.
+* I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
@@ -65,7 +70,9 @@ As a developer:
 * I want to load a set of documents each in its own tab for a certain pane.
 * I expect to have a tray, which can be opened or closed and it comes out of the box.
 * I expect to have a suggestive layout visualization, which shows all possible docking action and it comes out of the box.
-* I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays
+* I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays.
+* I want to be able to set a minimum width and height values for every pane of the dock manager.
+* I want to be able to configure whether the last tab appears as a standalone tab or as a full-pane document view when the second to last is closed/unpinned/floated.
 
 ## <a name='functionality'>4. Functionality</a>
 
