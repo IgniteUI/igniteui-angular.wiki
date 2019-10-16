@@ -45,7 +45,7 @@ As an end user:
 * I want to split my full-screen window in left and right pane in order to compare document versions.
 * I want to dock a real-time log pane at the bottom of my window.
 * I want to dock a pane with commands and operations to the top of my window similar to the MS Office Ribbon.
-* I expect a visual indication about the available positions to dock panes.
+* I expect a visual indication (joystick) about the available positions to dock panes that is contextual to the pane over which my cursor currently is positioned.
 * I want to be able to minimize/maximize a pane.
 * I expect to be able to have multiple tabbed views for a certain pane.
 * I expect to be able to iterate through the tabs of a pane by pressing the Tab/Shift+Tab key. Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
@@ -81,7 +81,7 @@ As a developer:
 * I want to load a set of documents each in its own tab for a certain pane.
 * I expect that each tab sizes according to the document name it has to display.
 * I expect to have a tray, which can be opened or closed and it comes out of the box.
-* I expect to have a suggestive layout visualization, which shows all possible docking action and it comes out of the box.
+* I expect to have a suggestive layout visualization (joystick), which shows all possible docking action and it comes out of the box.
 * I want to be able to define allowable docking positions for a give pane, by default it can be docked in all directions.
 * I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays.
 * I want to be able to set a minimum width and height values for every pane of the dock manager.
