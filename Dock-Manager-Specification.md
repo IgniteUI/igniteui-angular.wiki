@@ -35,6 +35,9 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 
 ## <a name='user-stories'>3. User Stories</a>
 
+Questions for PO:
+* **Shall we provide context menus on right click? e.g. for pin, remove etc.**
+
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
 * I want to be able to dock a pane to the left, right, top, or bottom to any level of nesting including the global/root one.
@@ -45,6 +48,8 @@ As an end user:
 * I want to be able to minimize/maximize a pane.
 * I expect to be able to have multiple tabbed views for a certain pane.
 * I expect to be able to iterate through the tabs of a pane by pressing the Tab/Shift+Tab key. Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
+* I want to list all the tabs in a pane if their number is more than the available width.![](https://i.ibb.co/gRVWMQ6/More.png)
+
 * I want to stash all the panes that I don't need at the moment in a tray. 
 * I want to unpin a pane, which would send it to the tray
 * I want to open the tray and pin a certain pane it to bring it to its last position.
