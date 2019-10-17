@@ -45,7 +45,7 @@ As an end user:
 * I want to dock a real-time log pane at the bottom of my window.
 * I want to dock a pane with commands and operations to the top of my window similar to the MS Office Ribbon.
 * I expect a visual indication (joystick) about the available positions to dock panes that is contextual to the pane over which my cursor currently is positioned.
-* I want to be able to minimize/maximize a pane.
+* I want to be able to maximize/minimize a pane.
 * I expect to be able to have multiple tabbed views for a certain pane.
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
