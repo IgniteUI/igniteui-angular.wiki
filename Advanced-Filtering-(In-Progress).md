@@ -83,13 +83,13 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 
 1. Advanced Filtering can be triggered from the action icon placed in the grid Toolbar.
 
-<a href="https://ibb.co/GRzmxsW"><img src="https://i.ibb.co/GRzmxsW/1-AF.png" alt="1-AF" border="0"></a>
+<a href="https://ibb.co/2WdkwDP"><img src="https://i.ibb.co/2WdkwDP/1-AF.png" alt="1-AF" border="0"></a>
 
 
 
 2. After triggering, the AF dialog pops up over the grid. The AF AF dialog window is draggable along the whole application area, not resizable and may exceed grid width. If, I, as an end user, click outside of the AF dialog, it will not be closed.
 
-<a href="https://ibb.co/GvC6gDP"><img src="https://i.ibb.co/GvC6gDP/AF.png" alt="AF" border="0"></a>
+<a href="https://ibb.co/4KQW7XF"><img src="https://i.ibb.co/4KQW7XF/AF.png" alt="AF" border="0"></a>
 
 
 
