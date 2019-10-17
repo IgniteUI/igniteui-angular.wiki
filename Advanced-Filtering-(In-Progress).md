@@ -194,7 +194,7 @@ The button placed in the Grid Toolbar, used for triggering the Advanced Filterin
 
 In terms of styling, the Idle and Active states are visually identical:
 
-<a href="https://ibb.co/XLSLVsj"><img src="https://i.ibb.co/XLSLVsj/button-states.jpg" alt="button-states" border="0"></a>
+<a href="https://ibb.co/1m33Lgy"><img src="https://i.ibb.co/1m33Lgy/button-states.jpg" alt="button-states" border="0"></a>
 
 
 16. Dragging the AF dialog - AF dialog can be dragged within the whole application area, it is not restricted only within the grid area. Dragging is performed through on-click on the whole header area of the AF dialog.
