@@ -38,6 +38,7 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 Questions for PO:
 * **Shall we provide context menus on right click? e.g. for pin, close etc.**
 * **Shall we make the tray behave like a fly-in/out upon hover?**
+* **Shall we destinguish between document and tool window types of panes?**
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
