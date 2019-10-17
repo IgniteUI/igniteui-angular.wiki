@@ -51,7 +51,7 @@ As an end user:
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
 * I want to be able to reorder the tabs in a pane.
-* I want to list all the tabs of a pane in a dropdown if their number is more than the available width.![](https://i.ibb.co/gRVWMQ6/More.png)
+* I want to list all the tabs of a pane in a dropdown if their number exceeds width available![](https://i.ibb.co/gRVWMQ6/More.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
 * I want to unpin a pane, which would send it to the tray
@@ -78,7 +78,7 @@ As a developer:
 * I want to be able to exclude certain panes from the organization upon persisting it.
 * I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray.
 * I want to be able to unpin and pin panes programatically.
-* I want to be able to determine whether an action (unpin, close etc.)on a given pane affects all its child panes recursively (default) or moves them up making them siblings to the ex-parent siblings.
+* I want to be able to determine whether an action (unpin, close etc.)on a given pane affects all its child panes recursively (default) or affects just the parent and makes its former children into present siblings.
 * I want to be able to set a certain pane as floatable which will make it appear above all others programmatically.
 * I want to be able to close a certain pane programmatically persisting its state upon closing e.g. pinned/unpinned.
 * I want to load a set of documents each in its own tab for a certain pane.
