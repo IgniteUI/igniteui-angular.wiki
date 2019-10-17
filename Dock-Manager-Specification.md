@@ -51,7 +51,7 @@ As an end user:
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
 * I want to be able to reorder the tabs in a pane.
-* I want to list all the tabs in a pane if their number is more than the available width.![](https://i.ibb.co/gRVWMQ6/More.png)
+* I want to list all the tabs of a pane in a dropdown if their number is more than the available width.![](https://i.ibb.co/gRVWMQ6/More.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
 * I want to unpin a pane, which would send it to the tray
@@ -63,7 +63,9 @@ As an end user:
 * I want to be able to save my layout so that I can apply it later and use it again.
 * I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
 * I want to move the splitting border between two panes to change their relative sizes.
+* I want to move the splitting border between a pane and a window which will cause the window to force the resizing of its children accordingly.
 * I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
+* I want to list all applicable actions for a pane in a dropdown that is shown from an action icon![](https://i.ibb.co/JRq2GWF/Actions.png)
 * I want to dock a pane as a tab of another view without splitting the content area.
 * I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
 
