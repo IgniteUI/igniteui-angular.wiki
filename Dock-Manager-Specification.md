@@ -48,7 +48,8 @@ As an end user:
 * I expect a visual indication (joystick) about the available positions to dock panes that is contextual to the pane over which my cursor currently is positioned.
 * I want to be able to minimize/maximize a pane.
 * I expect to be able to have multiple tabbed views for a certain pane.
-* I expect to be able to iterate through the tabs of a pane by pressing the Tab/Shift+Tab key. Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
+* I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
+* I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
 * I want to be able to reorder the tabs in a pane.
 * I want to list all the tabs in a pane if their number is more than the available width.![](https://i.ibb.co/gRVWMQ6/More.png)
 
@@ -60,10 +61,10 @@ As an end user:
 * I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
 * I expect that if I close my application and open it again, it would show the last layout I have created.
 * I want to be able to save my layout so that I can apply it later and use it again.
+* I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
 * I want to move the splitting border between two panes to change their relative sizes.
 * I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
 * I want to dock a pane as a tab of another view without splitting the content area.
-* I expect that if I resize the dock manager window, all panes will resize accordingly until they reach a threshold beyond which they cannot shrink anymore. Decreasing the size of the dock manager further will cause scrollbars to be shown.
 * I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
 
 ### <a name='developer-stories'>Developer Stories</a>
@@ -85,7 +86,7 @@ As a developer:
 * I want to be able to define allowable docking positions for a give pane, by default it can be docked in all directions.
 * I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays.
 * I want to be able to set a minimum width and height values for every pane of the dock manager.
-* I want to be able to configure whether the last tab appears as a standalone tab or as a full-pane document view when the second to last is closed/unpinned/floated.
+* I want to be able to configure whether an only tab appears as a standalone tab or as a full-pane document view when the second to last is closed/unpinned/floated.
 * I expect to be provided with a template for the tab name that by default displays only text allowing icons or images to be added to it.
 * I expect to be provided with a template for the pane name that by default displays only text allowing icons or images to be added to it.
 
@@ -138,6 +139,10 @@ A
 | Shift + Arrow left              | Dock left              |
 | Cmd/Ctrl + Shift + Arrow left   | Dock to global left    |
 | Space                           | Unpin                  |
+| Cmd/Ctrl + F6                   | Focus tab on the right |
+| Cmd/Ctrl + Shift + F6           | Focus tab on the left  |
+| Alt + F6                        | Focus right window     |
+| Alt + Shift + F6                | Focus left window      |
 
 ### <a name='aria'>6.2 ARIA Support </a>
 
