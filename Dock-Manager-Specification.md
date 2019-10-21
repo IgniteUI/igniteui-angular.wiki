@@ -53,8 +53,8 @@ As an end user:
 * I want to list all the tabs of a pane in a dropdown if their number exceeds width available![](https://i.ibb.co/tsrBszG/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
-* I want to unpin a pane, which would send it to the tray
-* I want to open the tray and pin a certain pane it to bring it to its last position.
+* I want to unpin a docked/floating pane, which would send it to the tray.
+* I want to open the tray and pin a certain pane it to bring it to its last docked position or float it in case it was floating before.
 * I want to open the tray and drag an item to a destination pane pinning it to that position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
 * I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
