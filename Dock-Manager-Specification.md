@@ -49,7 +49,7 @@ As an end user:
 * I expect to be able to have multiple tabbed views for a certain pane.
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
-* I want to be able to reorder the tabs in a pane.
+* I want to be able to reorder the tabs in a pane via drag and drop.
 * I want to list all the tabs of a pane in a dropdown if their number exceeds width available![](https://i.ibb.co/tsrBszG/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
