@@ -36,7 +36,6 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 ## <a name='user-stories'>3. User Stories</a>
 
 Questions to discuss Dido and Andrew:
-* **Shall we distinguish between document and tool window types of panes?**
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
@@ -50,7 +49,8 @@ As an end user:
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing the Tab would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Tab would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
 * I want to be able to reorder the tabs in a pane via drag and drop.
-* I want to list all the tabs of a pane in a dropdown if their number exceeds width available![](https://i.ibb.co/tsrBszG/Many-Tabs.png)
+* I want to list all the tabs of a pane in a dropdown if their number exceeds width available![](
+https://i.ibb.co/kytcCQJ/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
 * I want to unpin a docked/floating pane, which would send it to the tray.
@@ -64,7 +64,7 @@ As an end user:
 * I want to move the splitting border between two panes to change their relative sizes.
 * I want to move the splitting border between a pane and a window which will cause the window to force the resizing of its children accordingly.
 * I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
-* I want to list all applicable actions for a pane in a dropdown that is shown from an action icon![](https://i.ibb.co/gwFL883/Many-Actions.png)
+* I want to list all applicable actions for a pane in a dropdown that is shown from an action icon![](https://i.ibb.co/LhyRdfs/Many-Actions.png)
 * I want to dock a pane as a tab of another view without splitting the content area.
 * I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
 
@@ -75,7 +75,8 @@ As a developer:
 * I want to be able to dock panes programmatically by making changes to the tree.
 * I want to be able to persist the organization of panes and load it next time that the dock manager is opened.
 * I want to be able to exclude certain panes from the organization upon persisting it.
-* I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray.
+* I want to be able to define a special content pane (document content), which would be the main one and cannot be unpinned/minimized/sent to the tray.![](https://i.ibb.co/SQXZRBW/Document-Tab.png)
+
 * I want to be able to unpin and pin panes programatically.
 * I want to be able to determine whether an action (unpin, close etc.)on a given pane affects all its child panes recursively (default) or affects just the parent and makes its former children into present siblings.
 * I want to be able to set a certain pane as floatable which will make it appear above all others programmatically.
@@ -97,8 +98,8 @@ As a developer:
 
 **Design Hands-Off:**
 
-![](https://i.ibb.co/pbScPxd/Main-Pane.png)
-![](https://i.ibb.co/Nns2Jyd/Open-Tray.png)
+![](https://i.ibb.co/vdkMKBy/Main-Pane.png)
+![](https://i.ibb.co/P4DD8LW/Open-Tray.png)
 
 #### Inputs
 
