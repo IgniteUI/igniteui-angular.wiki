@@ -30,6 +30,7 @@
 | 0.6     | Ivaylo Ganchev     | Feb 05, 2019   | Update positioning and keyboard navigation|
 | 0.7     | Ivaylo Ganchev     | Feb 15, 2019   | Cleanup and fixed screenshot reference    |
 | 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story       |
+| 0.9     | Ivaylo Ganchev     | Oct 24, 2019   | Adding select-item text @Input description|
 
 ## <a name='overview'>1. Overview</a>
 
