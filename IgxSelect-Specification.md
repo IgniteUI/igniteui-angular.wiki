@@ -53,6 +53,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
 #### As a developer, I want to:
 * get/set the value that is selected
+* get/set the select-item text to be displayed in the input field upon item selection. 
 * set place holder to show in the input when there is no selected value
 * specify a template with items for the dropdown list
 * be notified, when the value of the input has changed
@@ -130,11 +131,12 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 
    `IgxSelectItemComponent`
 
-   | Name            | Description                                                         | Type           |
-   |-----------------|---------------------------------------------------------------------|----------------|
-   | value           | The item value.                                                     | any            |
-   | selected        | Sets/Gets if the item is the currently selected one in the dropdown | boolean        |
-   | disabled        | Sets/Gets if the given item is disabled                             | boolean        |
+   | Name            | Description                                                                   | Type           |
+   |-----------------|-------------------------------------------------------------------------------|----------------|
+   | value           | The item value.                                                               | any            |
+   | text            | Sets/Gets item's text to be displayed in the input when the item is selected. | string         |
+   | selected        | Sets/Gets if the item is the currently selected one in the dropdown           | boolean        |
+   | disabled        | Sets/Gets if the given item is disabled                                       | boolean        |
 
 ### Methods
 `IgxSelectComponent`
@@ -213,6 +215,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * The input box text is updated when the selected option text is changed
 * The input box is not populated with the text of an item that is focused but not selected
 * No text is appended to the input box when no item is selected and value is not set or does not match any item
+* By default, the select component will use the selected item element innerText to be displayed in the input field when selecting this item. If a select-item text property is set, it will take precedence over the item's element innerText.
 * Selection is cleared when setting the value property to non-existing item value
 * Disabled items are not selectable (both as user interaction AND trough API)
 * Group headers are not selectable
