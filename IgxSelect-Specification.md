@@ -20,17 +20,17 @@
 
 ## Revision History
 
-| Version | User               | Date           | Notes                                     |
-|--------:|--------------------|----------------|-------------------------------------------|
-| 0.1     | Milko Venkov       | Dec 12, 2018   | Initial Draft                             |
-| 0.2     | Milko Venkov       | Jan 07, 2019   | Placeholder and form scenarios added      |
-| 0.3     | Ivaylo Ganchev     | Jan 09, 2019   | Adding initial API                        |
-| 0.4     | Ivaylo Ganchev     | Jan 15, 2019   | Adding Keyboard Navigation section        |
-| 0.5     | Ivaylo Ganchev     | Jan 22, 2019   | Update API section                        |
-| 0.6     | Ivaylo Ganchev     | Feb 05, 2019   | Update positioning and keyboard navigation|
-| 0.7     | Ivaylo Ganchev     | Feb 15, 2019   | Cleanup and fixed screenshot reference    |
-| 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story       |
-| 0.9     | Ivaylo Ganchev     | Oct 24, 2019   | Adding select-item text @Input description|
+| Version | User               | Date           | Notes                                            |
+|--------:|--------------------|----------------|--------------------------------------------------|
+| 0.1     | Milko Venkov       | Dec 12, 2018   | Initial Draft                                    |
+| 0.2     | Milko Venkov       | Jan 07, 2019   | Placeholder and form scenarios added             |
+| 0.3     | Ivaylo Ganchev     | Jan 09, 2019   | Adding initial API                               |
+| 0.4     | Ivaylo Ganchev     | Jan 15, 2019   | Adding Keyboard Navigation section               |
+| 0.5     | Ivaylo Ganchev     | Jan 22, 2019   | Update API section                               |
+| 0.6     | Ivaylo Ganchev     | Feb 05, 2019   | Update positioning and keyboard navigation       |
+| 0.7     | Ivaylo Ganchev     | Feb 15, 2019   | Cleanup and fixed screenshot reference           |
+| 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story              |
+| 0.9     | Ivaylo Ganchev     | Oct 24, 2019   | Adding select-item text @Input description-v8.2.6|
 
 ## <a name='overview'>1. Overview</a>
 
