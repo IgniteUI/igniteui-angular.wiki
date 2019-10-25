@@ -14,12 +14,13 @@
 ## <a name='overview'>1. Overview</a>
 Pinned Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
 
-| Version | User             | Date           | Notes                                     |
-|--------:|------------------|----------------|-------------------------------------------|
-| 0.1     | Stamen Stoychev  | March 6, 2018  | API draft                                 |
-| 0.2     | Stamen Stoychev  | March 7, 2018  | API changes, developer experience notes   |
-| 0.3     | Stanka Bozalieva | March 8, 2018  | Screenshots, stories updates              |
-| 0.4     | Stamen Stoychev  | March 12, 2018 | Removing right pinning, stories fixes     |
+| Version | User             | Date             | Notes                                     |
+|--------:|------------------|------------------|-------------------------------------------|
+| 0.1     | Stamen Stoychev  | March 6, 2018    | API draft                                 |
+| 0.2     | Stamen Stoychev  | March 7, 2018    | API changes, developer experience notes   |
+| 0.3     | Stanka Bozalieva | March 8, 2018    | Screenshots, stories updates              |
+| 0.4     | Stamen Stoychev  | March 12, 2018   | Removing right pinning, stories fixes     |
+| 0.5     | Stamen Stoychev  | October 25, 2019 | Removing pinning limitations              |
 
 ### Objectives
 Allow the developer the programatically pin one or more columns to the left side of the grid.
@@ -162,14 +163,7 @@ Pinning columns modifies their order and in turn requires that navigation takes 
    | pin   | Pin this column   | `bool` - whether the pin is successful or not   |            |
    | unpin | Unpin this column | `bool` - whether the unpin is successful or not |            |
 
-Pinning a column will not succeed if:
-* The new width of the pinned areas exceed the width of the grid
-* The new width of the pinned areas when all pinned columns are unhidden will exceed the width of the grid
-* The grid does not meet the requirements for pinning to be enabled as specified in the [Assumptions and Limitations](#assumptions-and-limitations) section 
-* The column is already pinned on that location (or the default one)
-
-Unpinning a column will not succeed if:
-* The column is already unpinned 
+Pinning and unpinning will be unsuccessful if the columns is already in the desired state.
 
 **Note** - `pin`|`unpin` use the `pinColumn`|`unpinColumn` `igxGridComponent` methods internally
 
@@ -186,7 +180,6 @@ Unpinning a column will not succeed if:
 | Assumptions | Limitation Notes|
 |--|--|
 | Column Pinning is only available in grids with horizontal scrollbars | Pinning only makes sense when the grid can be scrolled horizontally |
-| A grid with pinned columns will always have a minimal width that allows it to display its scroll container | |
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
