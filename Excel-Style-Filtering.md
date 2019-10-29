@@ -39,6 +39,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 As a developer, I want to:
 * load unique column values on demand (remotely).
 * provide custom templates for the column pinning, column hiding, column moving and column sorting inside the dialog.
+* be able to host the Excel style filtering dialog outside of the grid.
 
 As an end user, I want to:
 * filter the data (simple filter - contains).
