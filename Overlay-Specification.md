@@ -36,7 +36,7 @@
 | 1.1     | Milko Venkov       | Apr 12, 2019 | Functionality section updated             |
 | 1.2     | Milko Venkov       | Apr 17, 2019 | Remove cancelable events                  |
 | 1.3     | Milko Venkov       | Sep 13, 2019 | Container position strategy               |
-
+| 1.4     | Alexander Marinov  | Oct 29, 2019 | API update. setOffset method added        |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
@@ -150,6 +150,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |hide             | Remove the provided native element of for the component with provided id        |id          |
    |hideAll          | Remove the all native elements and hides the overlay                            |-           |
    |reposition       | Repositions the native element of the component with provided id                |id          |
+   |setOffset        | Repositions the component in the horizontal and/or vertical directions.         |id, deltaX, deltaY |
 
 
  `IPositionStrategy`
