@@ -73,6 +73,7 @@ Advanced Filter Dialog provides means for creating and editing complex filtering
 * As a developer I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
 * As a developer I want to create custom filtering conditions.
 * As a developer I want to be able to set display density for the Advanced Filtering.
+* As a developer I want to be able to host the advanced filtering dialog outside of the grid.
 
 ## <a name='functionality'>4. Functionality</a>
 
