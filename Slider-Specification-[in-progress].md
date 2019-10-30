@@ -53,6 +53,11 @@ Slider component allows users to make selections from a range of values. They of
 * As an end user I want to be able to view the selected range (track) when using two-thumb slider.
 * As an end user, I want to be able to change the positioning of the **thumbs** through separate data bound fields.
 * As an end user, I want to have boundaries that prevent me to drag the **thumbs** to the max or min values of the slider
+--------
+* As an end user, I want to be able to view slider's primary and/or secondary ticks along the slider track.
+* As an end user, I want to be able to view labels for slider's primary and/or secondary ticks along the slider track.
+* As an end user, I want to be able to be able to move the slider thumb clicking very close to the sliders track (even if not clicked exactly on the slider).
+* As an end user, I want to be view significantly different primary and secondary ticks.
 
 
 
