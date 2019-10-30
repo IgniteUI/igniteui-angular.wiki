@@ -49,27 +49,24 @@ Range Date Picker Specification
 |igniteui-angular||#390|DatePicker - new component - research|
 
 ## <a id='objectives'>Objectives</a>
-Provide an Angular native date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
+Provide an Angular native range date picker widget that extends the igx-datePicker and lets users input or select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
 
-If the input field is editable, the user can type date or select one from the calendar that appears in a dropdown below the input field.
+The user may only select the start and end of the date range from the calendar that appears in a dropdown below the input field.
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
 The date picker widgets supports the following use scenarios: 
 
 - Highlight todays’ date 
 - Allow fast navigating to the date today 
-- Indicate selected date and have it displayed(in text/input) 
+- Indicate selected date range and have it displayed(in text/input) 
 - Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
-- Allow date setting programmatically 
-- Allow only single date selection 
+- Allow date range setting programmatically
 - Multiple months displayed 
 - Vertical display 
 - Calendar could displays leading and trailing days from the previous and the following month
-- Calendar supports first day of the week customization (e.g. Sunday or Monday) 
-- Calendar shows in header the selected day (only for single selection)  
+- Calendar supports first day of the week customization (e.g. Sunday or Monday)
 - Calendar allows navigation to other months/years  
-- Date display format is customizable 
-- Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
+- Date display format is customizable
 - Input Field integration 
 - Allow Hide/Show input label.
 - Allow customization of input label.
