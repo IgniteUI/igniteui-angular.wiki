@@ -17,6 +17,7 @@ Besides the schematics setup, the repo migration has a base `UpdateChanges` clas
 - [Add a new migration](#add-a-new-migration)
 - [Using the `UpdateChanges` class](#using-the-updatechanges-class)
 - [Notes](#notes)
+- [Test and debugging](#test-how-it-works)
 
 ## How it's all tied up
 
