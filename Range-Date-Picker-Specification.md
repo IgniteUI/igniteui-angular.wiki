@@ -78,32 +78,16 @@ The date picker widgets supports the following use scenarios:
 - **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
 - **Story 5**: I want to make possible for the user to select a range of days upon click/tap on dates.
 - **Story 6**: I want to be able to navigate the calendar with the keyboard.
-
-![](https://i.ibb.co/kX0K8L4/15th.png)
-![](https://i.ibb.co/QHcB1Q2/22nd.png)
-![](https://i.ibb.co/xmv7Wpr/23rd.png)
-
-- **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
-
-![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
-
-- **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
-
-![](https://i.ibb.co/kX0K8L4/15th.png)
-
-- **Story 12**: I want to be able to select the current date upon clicking on the TODAY button, which will also close the drop-down.
-
-![](https://i.ibb.co/kX0K8L4/15th.png)
+- **Story 7**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
 
 ### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: I want to be able to implement a date picker in my application. 
-- **Story 2**: I want to specify whether the date picker is editable and shows a dropdown or read-only that prompts a modal dialog.
-- **Story 3**: I want to implement a shortcut for the current day.  
-- **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
-- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
-- **Story 7**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CLOSE button or add a third one
-- **Story 8**: I want to have a mechanism for canceling the closing of the date picker dropdown
+- **Story 1**: I want to be able to implement a range date picker in my application. 
+- **Story 2**: I want to implement a shortcut for the current day.  
+- **Story 3**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
+- **Story 4**: I want to set the starting/first day of the week and the date format based on their locale.
+- **Story 5**: I want to have a min width for the dropdown so that is doesn't get squeezed and distorted if the input is too narrow.
+- **Story 6**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CLOSE button or add a third one.
+- **Story 7**: I want to have a mechanism for canceling the closing of the date picker dropdown.
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
@@ -159,18 +143,16 @@ All user stories must be satisfied.
 -  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
-The develop will be able to specify if the date picker is editable or readonly.
+The range date picker will only be readonly and changing the selected range will be possible only via the dropdown.
 
 ### <a id='end-user-experience'>3.2 End user Experience</a>
-If the date picker is editable, when the user clicks on the input - he will be able to type date. He can select a date from calendar if he clicks on the calendar icon on the right. He can also delete the text input value using clear button.
+The user can select a date range from calendar after opening the dropdown by clicking anywhere on the input.
 
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
 * `Alt + Down Arrow` - Open the drop-down calendar and focus the calendar
 * `Alt + Up Arrow` - Close the drop-down and focus the input field
 * `Esc` - Close the drop-down and focus the input field
-* `Down Arrow` - In edit mode pressing down arrow should decrement the current part of the edited date but only if that part is numeric
-* `Up Arrow` - In edit mode pressing up arrow should increment the current part of the edited date but only if that part is numeric
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
