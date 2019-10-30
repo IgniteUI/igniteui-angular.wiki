@@ -38,13 +38,9 @@ Range Date Picker Specification
 ## <a name='#revision-history'>Revision History</a>
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
-|0.1|St.Dimitrov|23.06.2017|initial draft|
-|0.1|St.Bozalieva|23.06.2017||
-|0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
-|0.2|Stefan Ivanov|22.11.2018||
-|0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
+|0.1|Stefan Ivanov|30.10.2019|initial draft|
 
-- [x] Borislav Kulov | Date: 07.05.2019
+- [ ] Radoslav Mirchev | Date: 
 - [ ] Konstantin Dinev | Date:
 
 ## <a id="overview">1. Overview</a>
