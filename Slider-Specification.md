@@ -100,8 +100,9 @@ _The size of the label has to shrink or enlarge based on the data type and size 
 
 **Tick Types and Orientation**
 
-<a href="https://ibb.co/74v1VZH"><img src="https://i.ibb.co/74v1VZH/Tick-Types.png" alt="Tick-Types" border="0"></a>
-<a href="https://ibb.co/C9cksFH"><img src="https://i.ibb.co/C9cksFH/Tick-Orientation.png" alt="Tick-Orientation" border="0"></a>
+<a href="https://ibb.co/74v1VZH"><img src="https://i.ibb.co/fvMxtyb/Tick-Types.png" alt="Tick-Types" border="0"></a>
+
+<a href="https://ibb.co/C9cksFH"><img src="https://i.ibb.co/t2G7P5J/Tick-Orientation.png" alt="Tick-Orientation" border="0"></a>
 
 
 ## <a name='States'>5. States</a>
