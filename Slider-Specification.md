@@ -16,14 +16,15 @@
 
 ## <a name='revision-history'>Revision History</a>
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Danail Marinov  | Apr 17, 2019      | Initial draft           |
-| 0.2       | Danail Marinov  | Apr 24, 2019      | Update           |
-| 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update         |
+| Version   | User            | Date              | Notes                     |
+| --------: | --------------- | ----------------- | ------------------------- |
+| 0.1       | Danail Marinov  | Apr 17, 2019      | Initial draft             |
+| 0.2       | Danail Marinov  | Apr 24, 2019      | Update                    |
+| 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update             |
+| 1.0       | Zdravko Kolev   | Oct 30, 2019      | Ticks dev stories and API |
 
  
-- [x] Stefan Ivanov | Date:
+- [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
 - [ ] Zdravko Kolev | Date:
 - [ ] Konstantin Dinev | Date:
@@ -193,6 +194,42 @@ Zeplin: https://zpl.io/25JJ1rr
   </ng-template>
 </igx-slider>
 ```
+
+* As a developer I want to be able to enable `tick marks` that will help me easily determine slider scale and tracking of the thumb position, and to be able to set different tick intervals.
+	
+```ts
+<igx-slider [primaryTicks]="6">
+</igx-slider>
+```
+
+* As a developer I want to be able to change the position of the `tick marks` - choose one orientation of `Mirror` | `Top` | `Bottom `
+
+```ts
+<igx-slider [ticksOrientation]="'top'">
+</igx-slider>
+
+```
+* As a developer I want to be able to set two types of ticks - `primary` and `secondary`. Default Primary height is `16px`, secondary is `8px`.
+
+<igx-slider [primaryTicks]="6" [secondaryTicks]="7">
+</igx-slider>
+
+* As a developer I want to be able to show or hide ticks label
+```ts
+<igx-slider [primaryTickLabels]="true" [secondaryTickLabels]="false">
+</igx-slider>
+```
+
+* As a developer I want to be able to change ticks label orientation - `horizontal` or `vertical`
+
+```ts
+<igx-slider [tickLabelsOrientation]="'horizontal'">
+</igx-slider>
+
+```
+
+Note: Thumb label will be visible only when the tick labels are hidden and the orientations is 'top' or 'mirror' 
+
 ## <a name='acceptance-criteria'>7. Acceptance criteria</a>
 1. The developer can create a slider by only giving the **min/max** ranges.
 2. The developer can create sliders consisting of one or two **thumb(s)**.
@@ -208,6 +245,17 @@ Zeplin: https://zpl.io/25JJ1rr
 
 ## <a name='api'>9. API</a>
 ### Enums
+
+export enum TickLabelsOrientation {
+    horizontal,
+    vertical
+}
+
+export enum TicksOrientation {
+    top,
+    bottom,
+    mirror
+}
 
 #### SliderType
 
@@ -248,6 +296,14 @@ Zeplin: https://zpl.io/25JJ1rr
 |type|Sets the [SliderType](#slidertype), which is SLIDER or RANGE.|[SliderType](#slidertype)|SLIDER|
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
 |labels|Enables **lableView**, by accepting a collection of primitive values with more than one element. Each element will be equally spread over the slider and it will serve as a thumb label.|array|empty array|
+
+Tick inputs
+|Name|Description|Type|Default value|
+|:--|:--|:--|:--|
+|primaryTicks       | Count of the primary ticks that will be visualized  |number|0|
+|secondaryTicks     | Count of the secondaryticks that will be visualized |number|0|
+|primaryTickLabels  | Enable primary tick labels                          |boolean|false|
+|secondaryTickLabels| Enable secondarytick labels                         |boolean|false|
 
 ### Getters
 |Name|Description|Type|
@@ -297,3 +353,6 @@ Zeplin: https://zpl.io/25JJ1rr
 - **Dynamically change the type of the slider SLIDE, RANGE, LABEL** - `should be tested`
 - **The aria properties should be successfully applied.** - `should be tested`
 - **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****. - `should be tested`
+
+
+##### [TODO] Ticks scenarious 
