@@ -1,4 +1,4 @@
-# ￼igx-datePicker Specification
+Date Picker Specification
 
 ### Contents
 [Revision History](#revision-history)
