@@ -282,6 +282,8 @@ export enum TicksOrientation {
 
 ### Inputs
 
+#### General
+
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
 |id|Unique identifier of the component. If not provided it will be automatically generated.|string|igx-slider-0|
@@ -297,7 +299,8 @@ export enum TicksOrientation {
 |value|The slider value. If the slider is of type SLIDER the argument is number. By default if no value is set the default value is same as lower upper bound. If the slider type is RANGE then the argument is object containing lower and upper properties for the values.  By default if no value is set the default value is for lower value it is the same as lower bound and if no value is set for the upper value it is the same as the upper bound.|number\|[IRangeSliderValue](#irangeslidervalue)||
 |labels|Enables **lableView**, by accepting a collection of primitive values with more than one element. Each element will be equally spread over the slider and it will serve as a thumb label.|array|empty array|
 
-Tick inputs
+#### Tick inputs
+
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
 |primaryTicks       | Count of the primary ticks that will be visualized  |number|0|
@@ -355,4 +358,4 @@ Tick inputs
 - **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****. - `should be tested`
 
 
-##### [TODO] Ticks scenarious 
+#### [TODO] Ticks scenarious 
