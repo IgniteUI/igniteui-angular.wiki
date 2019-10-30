@@ -131,3 +131,24 @@ Removing a directive will also match and remove its value if bound in the templa
 
 ### Bindings
 Just like directives, bindings will also be removed with their respective value. Additionally, at the moment bindings are only matched with the punctuation syntax (not prefixes) like `(igxOutput)="value()"` and `[igxIntput]="value"`.
+
+## Test how it works
+In adittion to running the autmation test, you may want to manually verify that the migration is working properly. To do this, execute the following steps:
+
+1. Run the igniteui-angular repo with `npm run build:migrations`. This will output the migration code needed in the dist folder, which is otherwise not outputted if building with `npm run build:lib`.
+2. Run `npm link igniteui-angular` for the app that needs to be migrated.
+3. Run `ng g igniteui-angular/migrations/migration-collection.json:migration-12`
+
+## Debugging
+If you need to debug the code that does the migration (the `index.ts` file), do the following:
+1) Add the following object in the `launch.json` file for the `igniteui-angular` repo:
+```typescript
+        {
+            "type": "node",
+            "request": "attach",
+            "name": "Attach by Process ID",
+            "processId": "${command:PickProcess}"
+        },
+```
+2) Run `node --inspect-brk "C:\Users\hanastasov\AppData\Roaming\npm\node_modules\@angular\cli\bin\ng" g igniteui-angular/migrations/migration-collection.json:migration-12`
+3) Choose "Attach by process ID" inside the VIsual Studio code Debug bar, and choose the correct process in the prompt dropdown.
