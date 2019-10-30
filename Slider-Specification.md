@@ -92,9 +92,15 @@ Using keyboard arrows for controlling slider thumb position on:
 
 
 ## <a name='Anatomy'>4. Anatomy</a>
+
 <a href="https://ibb.co/VTx7kp9"><img src="https://i.ibb.co/PgM7Vzj/Anatomy.png" alt="Anatomy" border="0"></a>
 
-The size of the label has to shrink or enlarge based on the data type and size inside the label.
+_The size of the label has to shrink or enlarge based on the data type and size inside the label._
+
+**Tick Types and Orientation**
+<a href="https://ibb.co/tDFnVR9"><img src="https://i.ibb.co/tDFnVR9/Tick-Types.png" alt="Tick-Types" border="0"></a>
+
+<a href="https://ibb.co/x3GZ0Br"><img src="https://i.ibb.co/x3GZ0Br/Tick-Orientation.png" alt="Tick-Orientation" border="0"></a>
 
 
 ## <a name='States'>5. States</a>
