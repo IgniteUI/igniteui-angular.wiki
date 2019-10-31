@@ -68,7 +68,7 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 
 ### <a name='end-user-experience'>4.1. End User Experience</a>
 
-ADD MOCKUP
+![](https://i.ibb.co/6gpmScT/Master-Detail-Group-By.png)
 
 ### <a name='developer-experience'>4.2. Developer Experience</a>
 
