@@ -36,17 +36,25 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 ## **As a developer...**
 
 **1. I expect that Master Detail functionality works along all other grid features**
+
 **2. I expect that an icon indicator is rendered for each row allowing it to be expanded/collapsed**
+
 **3. I expect that I can provide an arbitrary layout within the details template**
+
 **4. I expect that I can expand/collapse certain rows programmatically**
+
 **5. I expect that the expansion state is persisted**
 
 ## **As an end user**
 
 **1. I want to be able to expand a row to show its details layout**
+
 **2. I want to be able to collapse a row to hide its details layout**
+
 **3. I want to be able to select and focus elements from the details layout**
+
 **4. I want to be able to navigate between the elements from the details layout with the keyboard**
+
 **4. I want to be able to see the items I have expanded before, the next time I look at the grid**
 
 
