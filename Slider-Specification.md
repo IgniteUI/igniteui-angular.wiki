@@ -22,6 +22,7 @@
 | 0.2       | Danail Marinov  | Apr 24, 2019      | Update                    |
 | 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update             |
 | 1.0       | Zdravko Kolev   | Oct 30, 2019      | Ticks dev stories and API |
+| 1.0.1     | Danail Marino   | Oct 30, 2019      | More User stories added/Hands-off updated |
 
  
 - [ ] Stefan Ivanov | Date:
@@ -128,7 +129,7 @@ _The size of the label has to shrink or enlarge based on the data type and size 
 
 
 
-Zeplin: https://zpl.io/25JJ1rr
+Hands-off: https://cloud.indigo.design/share/yammcrk22aqn
 
 
 ## <a name='States'>6. Dev stories</a>
