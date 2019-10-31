@@ -33,6 +33,7 @@
 * [Multi-row layouts](https://github.com/IgniteUI/igniteui-angular/wiki/Grid---Multi-Row-Layout)
 * [Row Dragging](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Dragging)
 * [Grid Clipboard Interactions](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-clipboard-interactions)
+* [Grid Master Detail](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Master-Detail)
 ***
 
 #### igxTreeGrid
