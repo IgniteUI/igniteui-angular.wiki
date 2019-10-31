@@ -55,7 +55,7 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 
 **4. I want to be able to navigate between the elements from the details layout with the keyboard**
 
-**4. I want to be able to see the items I have expanded before, the next time I look at the grid**
+**5. I want to be able to see the items I have expanded before, the next time I look at the grid**
 
 
 ### Acceptance criteria 
