@@ -26,11 +26,11 @@
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Stamen Stoychev | Date:
-- [ ] Konstantin Dinev | Date:
+- [x] Konstantin Dinev | Date: 11/01/2019
 
 ## <a name='overview'>2. Overview</a>
 
-Provide functionality in the igxGrid that would allow each of its recordс to act as a master, which upon expanding will show a details template with arbitrary content.
+Provide functionality in the igxGrid that would allow each of its records to act as a master, which upon expansion will show a details template with content contextual to the current record.
 
 ## <a name='user-stories'>3. User Stories</a>
 
@@ -189,7 +189,9 @@ No header expand/collapse indicator is available out of the box.
 |--|--|
 | expandAll() | Expands all master rows.|
 | collapseAll() | Collapse all master rows.|
-| toggleRow(rowID) | Toggles row state (expanded/collapsed) by row ID. 
+| toggleRow(rowID) | Toggles row state (expanded/collapsed) by row ID.|
+| expand(rowID) | Expands a row by row ID. Does nothing on expanded row.|
+| collapse(rowID) | Collapses a row by row ID. Does nothing on collapsed row.|
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
