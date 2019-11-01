@@ -100,7 +100,7 @@ As a developer:
 **Design Hands-Off:**
 
 ![](https://i.ibb.co/3MZn2js/Main-Pane.png)
-![](https://i.ibb.co/2n0vKjx/Open-Tray.png)
+![](https://i.ibb.co/H7vbCFk/Open-Tray.png)
 
 #### Inputs
 
