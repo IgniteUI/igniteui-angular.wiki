@@ -51,16 +51,16 @@ As an end user:
 ![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
-* I want to unpin a docked/floating pane, which would send it to the tray.
-* I want to open the tray and pin a certain pane it to bring it to its last docked position or float it in case it was floating before.
-* I want to open the tray and drag an item to a destination pane pinning it to that position.
+* I want to pin a docked pane, which would send it to the tray for that pane.
+* I want to open the tray and unpin a certain pane to bring it to its last docked position or float it.
+* I want to open the tray and drag an item to a destination pane and dock it to a certain position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
 * I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
 * I expect that if I close my application and open it again, it would show the last layout I have created.
 * I want to be able to save my layout so that I can apply it later and use it again.
 * I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
 * I want to move the splitting border between two panes to change their relative sizes.
-* I want to move the splitting border between a pane and a window which will cause the window to force the resizing of its children accordingly.
+* I want to move the splitting border between a pane and a split-pane which will cause the window to force the resizing of its children accordingly.
 * I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
 * I want to list all applicable actions for a pane in a dropdown that is shown from an action icon
 ![](https://i.ibb.co/w6W3PB4/Many-Actions.png)
