@@ -61,7 +61,8 @@ As an end user:
 * I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
 * I want to move the splitting border between two panes to change their relative sizes.
 * I want to move the splitting border between a pane and a split-pane which will cause the window to force the resizing of its children accordingly.
-* I want to take a pane and float it on top of all others even taking it outside the dock manager/browser window.
+* I want to take a pane and float it on top of all others.
+* I want to take a floating pane and drag it outside the dock manager/browser window.
 * I want to list all applicable actions for a pane in a dropdown that is shown from an action icon
 ![](https://i.ibb.co/w6W3PB4/Many-Actions.png)
 * I want to dock a pane as a tab of another view without splitting the content area.
@@ -89,7 +90,6 @@ As a developer:
 * I want to be able to define allowable docking positions for a give pane, by default it can be docked in all directions.
 * I want to be able to freeze the arrangement of panes so that the user cannot resize or rearrange them but may only flip through the tabs in a certain pane and browse the document that it displays.
 * I want to be able to set a minimum width and height values for every pane of the dock manager.
-* I want to be able to configure whether an only tab appears as a standalone tab or as a full-pane document view when the second to last is closed/unpinned/floated.
 * I expect to be provided with a template for the tab name that by default displays only text allowing icons or images to be added to it.
 * I expect to be provided with a template for the pane name that by default displays only text allowing icons or images to be added to it.
 
