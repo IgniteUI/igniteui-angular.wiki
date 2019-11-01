@@ -35,8 +35,6 @@ The Dock Manager provides a framework for complex layouts splitting the view int
 
 ## <a name='user-stories'>3. User Stories</a>
 
-Questions to discuss Dido and Andrew:
-
 ### <a name='end-user-stories'>End User Stories</a>
 As an end user:
 * I want to be able to dock a pane to the left, right, top, or bottom to any level of nesting including the global/root one.
