@@ -22,6 +22,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stefan Ivanov   | November 01, 2019 | Initial draft           |
+| 0.2       | Maya Kirova| November 01, 2019 | Initial draft for Developer Experience and ApIs |
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Stamen Stoychev | Date:
@@ -62,16 +63,91 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 
 1. The details are template that can render any layout desired
 2. Details are displayed after the master (grid row) is "expanded"
-3. Child grid states are preserved during scrolling
+3. Child view states are preserved during scrolling
 
 ## <a name='functionality'>4. Functionality</a>
 
 ### <a name='end-user-experience'>4.1. End User Experience</a>
 
-![](https://i.ibb.co/Stp5Yk6/Master-Detail-Group-By.png)
+![](https://i.ibb.co/6gpmScT/Master-Detail-Group-By.png)
 
 ### <a name='developer-experience'>4.2. Developer Experience</a>
 
+#### Initialization
+
+A details template is defined by creating a template inside a container marked with the structural directive `igxGridDetail`. 
+
+```html
+    <igx-grid ... >
+         <ng-template igxGridDetail let-dataItem>
+              <!-- Custom detail template content here -->
+        </ng-template>
+    </igx-grid>
+```
+
+Context of the template is the master record data, so that value from the master record can be displayed in the detail template. For example:
+
+```html
+    <igx-grid ... >
+         <ng-template igxGridDetail let-dataItem>
+            <div *ngIf="dataItem.Category">
+                <header>{{dataItem.Category.CategoryName}}</header>
+                <span>{{dataItem.Category.Description}}</span>
+            </div>
+        </ng-template>
+    </igx-grid>
+```
+
+This feature is specific to the `igxGrid` and is **not** inherited in the other grid components - `TreeGrid`, `HierarchicalGrid`.
+
+#### Grid Pipes
+
+There is an additional pipe responsible for adding the child detail views for each expanded master row. The expansion state is applied from the `expansionStates` property. States are stored in key-value pairs [row identifier, expansion state]. The property gets/sets the current expansion states and supports two-way binding:
+
+```html
+       <igx-grid [(expansionStates)]='expansionState' >
+         <ng-template igxGridDetail let-dataItem>
+              <!-- Custom detail template content here -->
+        </ng-template>
+    </igx-grid>
+```
+
+#### Expand/Collapse indicators
+
+All master rows render an expander indicator. Their expand/collapse indicators are rendered as part of the first visible cell, similarly to the `TreeGrid`. Their related icon can be customized via the igxRowExpandedIndicator/igxRowCollapsedIndicator directives:
+
+```html
+    <igx-grid ... >
+         <ng-template igxRowExpandedIndicator>
+            <igx-icon role="button" fontSet="material">remove</igx-icon>
+        </ng-template>
+        <ng-template igxRowCollapsedIndicator>
+            <igx-icon role="button" fontSet="material">add</igx-icon>
+        </ng-template>
+         <ng-template igxGridDetail let-dataItem>
+             <!-- Custom detail template content here -->
+        </ng-template>
+    </igx-grid>
+```
+
+No header expand/collapse indicator is available out of the box.
+
+#### Feature Integration
+
+- Sorting
+- Filtering
+- Paging
+- Multi-column headers
+- Multi-row layouts
+- Hiding
+- Pinning
+- Moving
+- Summaries
+- Updating
+- Selection - works only on data cells.
+- Row selectors
+- GroupBy
+- Search - works only on data cells.
 
 ### <a name='globalization'>4.3. Globalization/Localization</a>
 
@@ -81,9 +157,39 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 
 ### <a name='navigation'>4.5. Navigation</a>
 
+- Arrow keys
+
+    When navigating through or inside master rows navigation works like in normal grid.
+
+    When navigating with up/down arrow keys through a details row, the whole details row is scrolled in view and is focused.
+
+- Tab/Shift+Tab
+
+    When navigating inside master rows navigation works like in normal grid.
+
+    When navigating with `Tab` and the next element is a details row, the whole row will take focus and then will allow tabbing trough the template content (if the template contains focusable elements). When the last focusable element is reached, hitting tab will move focus to the next available cell in the next row.
+
+    When navigating with `Shift` + `Tab` inside master rows navigation works like in normal grid.
+
+    When navigating with `Shift` + `Tab` and the next element is a details row, the last focusable element in the template will take focus (if the template contains focusable elements), if there is no focusable element inside then the details row will take focus. When the last focusable element inside the template is reached, hitting tab will move focus to the details row. After hitting shift again the focus will move to the previous data row.
+
+
 
 ### <a name='api'>4.6. API</a>
 
+#### Inputs
+
+|Name | Description| Type | Default value | Valid values |
+|--|--| --|--|--|
+| expansionStates | Gets/Sets the current expansion state of the master records. Contains key-value pairs [row ID, expansion state, which is true if expanded, false if collapsed] that define the expanded state of the data rows.| Map<any, boolean>  | new Map<any, boolean>()  |  |
+
+#### Methods
+
+|Name | Description|
+|--|--|
+| expandAll() | Expands all master rows.|
+| collapseAll() | Collapse all master rows.|
+| toggleRow(rowID) | Toggles row state (expanded/collapsed) by row ID. 
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
@@ -92,7 +198,7 @@ Provide functionality in the igxGrid that would allow each of its recordс to ac
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
-|  |  |
+| Tab navigation inside the custom detail template is left up to the browser and may not update the master grid scroll position in case the next focused element is outside the visible view port.   |   |
 
 ## <a name='test-scenarios'>7. Test scenarios</a>
 ### Basic:
