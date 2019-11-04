@@ -16,7 +16,7 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | Feb 21, 2019 | Spec and design initial creation |
-| 1         | Zdravko Kolev       | Nov 04, 2019 | API update |
+| 1.0       | Zdravko Kolev       | Nov 04, 2019 | API update |
 
 
 
