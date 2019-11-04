@@ -129,7 +129,7 @@ _The size of the label has to shrink or enlarge based on the data type and size 
 
 
 
-Hands-off: https://cloud.indigo.design/share/yammcrk22aqn
+Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 
 ## <a name='States'>6. Dev stories</a>
