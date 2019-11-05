@@ -71,17 +71,17 @@ Inputs
 
 Methods
 
-|Name|Description|Type|Default value|
+|Name|Description|Return Type|Parameters|
 |:--|:--|:--|:--|
-|expandColumn|Used to expand a column (parent or child group)|void|false|
-|collapseColumn|Used to expand a column (parent or child group)|void|false|
+|expandColumn|Used to expand a column (parent or child group)|void|Column key/Column index|
+|collapseColumn|Used to expand a column (parent or child group)|void|Column key/Column index|
 
 Events
 
-|Name|Description|Type|Default value|
+|Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
-|groupCollapsed|This event is fired when a group is collapsed|void|false|
-|groupExpanded|This event is fired when a group is expanded|void|false|
+|groupCollapsed|This event is fired when a group is collapsed|No|Column (the column object for the current group that is collapsing)|
+|groupExpanded|This event is fired when a group is expanded|No|Column (the column object for the current group that is collapsing)|
 
 ## ARIA support
 
