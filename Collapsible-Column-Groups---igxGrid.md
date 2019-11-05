@@ -67,20 +67,21 @@ Inputs
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain column is collapsible|boolean|false|
 |?expanded|Used to set whether the group is expanded or collapsed. Applied only if the `collapsible` property is set to true|boolean|true|
-|?openOnGroupCollapsed (change to `vissibleOn`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|true|
+|?openOnGroupCollapsed (change to `vissibleOnCollapse`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|true|
 
 Methods
 
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
-|collapsible|Used to identify that certain column is collapsible|boolean|false|
-
+|expandColumn|Used to expand a column (parent or child group)|void|false|
+|collapseColumn|Used to expand a column (parent or child group)|void|false|
 
 Events
 
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
-|collapsible|Used to identify that certain column is collapsible|boolean|false|
+|groupCollapsed|This event is fired when a group is collapsed|void|false|
+|groupExpanded|This event is fired when a group is expanded|void|false|
 
 ## ARIA support
 
