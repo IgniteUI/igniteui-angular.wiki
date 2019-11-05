@@ -6,6 +6,7 @@
     - [Developer](#developer)
 - [API](#api)
 - [ARIA Support](#aria-support)
+- [Assumptions and Limitations](#assumptions-and-limitations)
 - [Test Scenarios](#test-scenarios)
     - [Automation](#automation)
     - [Manual](#manual)
@@ -19,17 +20,23 @@
 | 1.0       | Zdravko Kolev       | Nov 04, 2019 | API update |
 
 
-
 ## Overview
-Collapsible multi-column headers make it possible to collapse all nested headers under the current one and layout the body cells of the underlying columns according to a template provided by the developer. 
+Collapsible multi-column headers make it possible to collapse all nested headers under the current one and layout the body cells of the underlying columns according to a template provided by the developer. A column group usually consists of two or more columns. When a column group is collapsed, a subset of the columns will be shown to the end-user. This subset can be one or more of the previously shown columns or an entirely new set of columns. Each collapsed/expanded column can be bound to the data source of the grid, or it may be unbound, thus calculated.  
 
 ## Objectives
 
 ## User Stories
+There are several use cases in which a user will need collapsible column groups. 
 
 ### As an end user, I want to
 
 * be able to expand and collapse grouped columns through their multicolumn headers to show more relevant or hide less critical information in the grid
+
+* be able to mark one or more columns per group as visible on collapse action, having the overall column count greatly reduced.
+
+* be able to define a `header template` when a group column is collapsed as a summary of the combined `headers`.
+
+* be able to define a `cell template` when a group column is collapsed as a summary of the combined `cells`.
 
 ### User Interface
 
@@ -59,8 +66,22 @@ Inputs
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain column is collapsible|boolean|false|
-|?expanded|used to identify whether the column would be expanded on `collapse` action|boolean|true|
-|?openOnGroupCollapsed|used to identify whether the column would be expanded on `collapse` action|boolean|true|
+|?expanded|Used to set whether the group is expanded or collapsed. Applied only if the `collapsible` property is set to true|boolean|true|
+|?openOnGroupCollapsed (change to `vissibleOn`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|true|
+
+Methods
+
+|Name|Description|Type|Default value|
+|:--|:--|:--|:--|
+|collapsible|Used to identify that certain column is collapsible|boolean|false|
+
+
+Events
+
+|Name|Description|Type|Default value|
+|:--|:--|:--|:--|
+|collapsible|Used to identify that certain column is collapsible|boolean|false|
+
 ## ARIA support
 
 WAI-ARIA Support
@@ -70,6 +91,13 @@ The list below provides details about what changes have been made to the Grid Co
 
 - ? `tabindex` attribute allows access to the elements through the use of TAB and SHIFT + TAB keys.
 - ? `aria-describedby` set attributes with a value set to the id of the corresponding grid and column field that belongs to. Format `gridID_columnField`.
+
+## Assumptions and Limitations
+- At least one column should be shown when you expand/collapse a group - When you define group rules, a check is made whether you would have at least one column shown when the group is expanded or collapsed
+
+- Group options’ hidden takes precedence over column hidden - If you declared your column to be hidden using the property hidden and you have a group defined where the same column should be shown, the column will be shown. 
+
+- ?Column hiding integration? - Collapsible column groups feature is not integrated with column hiding. Using the two features in one grid may result in anomalies. 
 
 ## [In progress] Test Scenarios
 
