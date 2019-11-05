@@ -38,12 +38,16 @@ There are several use cases in which a user will need collapsible column groups.
 
 * be able to define a `cell template` when a group column is collapsed as a summary of the combined `cells`.
 
+* ?be able to change the expand/collapse indicator
+
 ### User Interface
 
 **Expanded State**
+
 ![Expanded state](https://i.ibb.co/TryHpb2/Collapsible-MCH-expanded.png)
 
 **Collapsing Address multi-column header**
+
 ![Collapsing the MCH for the first column group](https://i.ibb.co/LkvzdBK/Collapsible-MCH-partial.png)
 
 ### Developer Stories
@@ -52,36 +56,39 @@ There are several use cases in which a user will need collapsible column groups.
 
 * Be able to set a group column as collapsible
 * Be able to set the initial state of a group column to `expanded` or not.
+* Have `collapsible capabilities` only if there is one child column with `vissibleOnCollapse` set to true. Note: if all child columns are set to `vissibleOnCollapse` false, the collapsible indicator won't be shown.
 * Be able to define a template for the layout that is used when a multi-column header is collapsed
-   * this template should make it possible to combine different types of data
-   * this template may additionally modify the data e.g. 12 Jan 2019 -> 1/12/19
-   * this template may create a template for a single cell or define a layout of cells
-* Have the grid header reduce its height automatically as headers are collapsed when the necessary height to render the headers decreases
+   * This template should make it possible to combine different types of data
+   * This template may additionally modify the data e.g. 12 Jan 2019 -> 1/12/19
+   * This template may create a template for a single cell or define a layout of cells
+* Have the grid header reduce its height automatically as headers are collapsed when the necessary height to render the headers decreases.
+
 ![Collapsing all MCH in the grid](https://i.ibb.co/Nnz3cWG/Collapsible-MCH-full.png)
 
 ## API
 
-Inputs
+#### Inputs
 
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
-|collapsible|Used to identify that certain column is collapsible|boolean|false|
-|?expanded|Used to set whether the group is expanded or collapsed. Applied only if the `collapsible` property is set to true|boolean|true|
-|?openOnGroupCollapsed (change to `vissibleOnCollapse`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|true|
+|collapsible|Used to identify that certain Grouped column is collapsible|boolean|false|
+|expanded|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
+|?openOnGroupCollapsed (change to `vissibleOnCollapse`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined? (visible on parent collapse or expand)/true|
 
-Methods
+#### Methods
 
 |Name|Description|Return Type|Parameters|
 |:--|:--|:--|:--|
-|expandColumn|Used to expand a column (parent or child group)|void|Column key/Column index|
-|collapseColumn|Used to expand a column (parent or child group)|void|Column key/Column index|
+|expandColumn|Used to expand a column (parent or child group)|void|fieldName/header|
+|collapseColumn|Used to expand a column (parent or child group)|void|fieldName/header|
 
-Events
+#### Events
 
 |Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
-|groupCollapsed|This event is fired when a group is collapsed|No|Column (the column object for the current group that is collapsing)|
-|groupExpanded|This event is fired when a group is expanded|No|Column (the column object for the current group that is collapsing)|
+|groupCollapsed|This event is fired when a group is collapsed|No|Column (the column object for the current group that is collapsed)|
+|groupExpanded|This event is fired when a group is expanded|No|Column (the column object for the current group that is expanded)|
+|?collapsibleStateChanged|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
 
 ## ARIA support
 
