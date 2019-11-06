@@ -56,7 +56,7 @@ There are several use cases in which a user will need collapsible column groups.
 #### As a developer, I want to
 
 * Be able to set a group column as collapsible
-* Be able to set the initial state of a group column to `expanded` or not.
+* Be able to set the initial state of a group column to `expand` or not.
 * Have `collapsible capabilities` only if there is one child column with `vissibleOnCollapse` set to true. Note: if all child columns are set to `vissibleOnCollapse` false, the collapsible indicator won't be shown.
 * Be able to define a template for the layout that is used when a multi-column header is collapsed
    * This template should make it possible to combine different types of data
@@ -73,14 +73,14 @@ There are several use cases in which a user will need collapsible column groups.
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain Grouped column is collapsible|boolean|false|
-|expanded|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
+|expand|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
 |`vissibleOnCollapse`|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined/true/false|
 
 #### Events
 
 |Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
-|expandedChange|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
+|expandChange|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
 
 ## ARIA support
 
