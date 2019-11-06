@@ -18,6 +18,7 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | Feb 21, 2019 | Spec and design initial creation |
 | 1.0       | Zdravko Kolev       | Nov 04, 2019 | Overview and API update, Stories and ARIA|
+| 1.1       | Zdravko Kolev       | Nov 06, 2019 | Final changes to ARIA and API|
 
 
 ## Overview
@@ -38,7 +39,7 @@ There are several use cases in which a user will need collapsible column groups.
 
 * be able to define a `cell template` when a group column is collapsed as a summary of the combined `cells`.
 
-* ?be able to change the expand/collapse indicator
+* be able to change the expand/collapse indicator
 
 ### User Interface
 
@@ -73,22 +74,13 @@ There are several use cases in which a user will need collapsible column groups.
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain Grouped column is collapsible|boolean|false|
 |expanded|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
-|?openOnGroupCollapsed (change to `vissibleOnCollapse`)|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined? (visible on parent collapse or expand)/true|
-
-#### Methods
-
-|Name|Description|Return Type|Parameters|
-|:--|:--|:--|:--|
-|expandColumn|Used to expand a column (parent or child group)|void|fieldName/header|
-|collapseColumn|Used to expand a column (parent or child group)|void|fieldName/header|
+|`vissibleOnCollapse`|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined/true/false|
 
 #### Events
 
 |Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
-|groupCollapsed|This event is fired when a group is collapsed|No|Column (the column object for the current group that is collapsed)|
-|groupExpanded|This event is fired when a group is expanded|No|Column (the column object for the current group that is expanded)|
-|?collapsibleStateChanged|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
+|expandedChange|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
 
 ## ARIA support
 
@@ -97,15 +89,15 @@ In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/w
 
 The list below provides details about what changes have been made to the Grid Columns to support WAI-ARIA. Please note that no special settings are needed to leverage these changes, as they are all enabled by default.
 
-- ? `tabindex` attribute allows access to the elements through the use of TAB and SHIFT + TAB keys.
-- ? `aria-describedby` set attributes with a value set to the id of the corresponding grid and column field that belongs to. Format `gridID_columnField`.
+- `tabindex` attribute allows access to the elements through the use of TAB and SHIFT + TAB keys. Note: The `tabindex` attribute should be rendered on every additional navigational element in the header elements.
+- `aria-label` thee igxGrid header elements should carry [aria-label](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_aria-label_attribute) attributes with the column header text, in order for the header text to be read instead of the title attribute value when a title attribute is present
+- `columnheader` each igxGrid header element should be decorated with [columnheader role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Table_Role).
+
 
 ## Assumptions and Limitations
 - At least one column should be shown when you expand/collapse a group - When you define group rules, a check is made whether you would have at least one column shown when the group is expanded or collapsed
 
 - Group options’ hidden takes precedence over column hidden - If you declared your column to be hidden using the property hidden and you have a group defined where the same column should be shown, the column will be shown. 
-
-- ?Column hiding integration? - Collapsible column groups feature is not integrated with column hiding. Using the two features in one grid may result in anomalies. 
 
 ## [In progress] Test Scenarios
 
