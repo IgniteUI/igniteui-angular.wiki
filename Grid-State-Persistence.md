@@ -107,7 +107,7 @@ N/A
 ### Options
 
 |Name|Description|Type|Default value|Valid values|
-|--|--|--|--|
+|--|--|--|--|--|
 | `IgxState` | State directive to be applied on the grid | n/a | n/a | n/a |
 | `options` | Object containing the features which state to be saved/restored | `object` | `IGridStateOptions` |  |
 
