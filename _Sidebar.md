@@ -87,3 +87,5 @@
 **[Date Picker Input Specification](https://github.com/IgniteUI/igniteui-angular/wiki/DatePicker-Input-Specification)**
 
 **[Drag and Drop Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Drag&Drop-Directives-Specification)**
+
+**[Grid State Persistence](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-State-Persistence)**
