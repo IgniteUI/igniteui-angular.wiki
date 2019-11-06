@@ -146,9 +146,7 @@ The end user interface consists of:
 ### <a name='keyboard'>7.2 Keyboard navigation</a>
 | Key        | Result           |
 | ---------- | ---------------- |
-| Arrow up   | Next slide       |
 | Arrow right| Next slide       |
-| Arrow down | Previous slide   |
 | Arrow left | Previous slide   |
 | Home       | First slide      |
 | End        | Last slide       |
@@ -156,6 +154,11 @@ The end user interface consists of:
 ## <a name='i18n'>8. Internationalization</a>
 
 ### <a name='rtl-support'>8.1 RTL support</a>
+
+| Key        | Result           |
+| ---------- | ---------------- |
+| Arrow right| Previous slide   |
+| Arrow left | Next slide       |
 
 ### <a name='rtl-support'>8.2 Localizable strings</a>
 The informative text for the indication area that reads e.g. "3 of 6" should have a localizable string for the "of" text.
