@@ -6,7 +6,7 @@
 6. [API](#api)
 7. [Accessibility](#accessibility)
 8. [Internationalization](#i18n)
-9. [Tes tplan](#test-plan)
+9. [Test plan](#test-plan)
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date: 
