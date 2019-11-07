@@ -201,6 +201,7 @@ No header expand/collapse indicator is available out of the box.
 |Assumptions | Limitation Notes|
 |--|--|
 | Tab navigation inside the custom detail template is left up to the browser and may not update the master grid scroll position in case the next focused element is outside the visible view port.   |   |
+| When templating a grid inside the details view that has a <igx-column> definitions, the parent grid will also render those templated columns.  | Since the igxGrid selects all columns inside the template (including the descendants due to the multi-column header implementation) its column collection will be updated based on the nested child columns as well.  |
 
 ## <a name='test-scenarios'>7. Test scenarios</a>
 ### Basic:
