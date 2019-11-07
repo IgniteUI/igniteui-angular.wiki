@@ -199,4 +199,4 @@ The informative text for the indication area that reads e.g. "3 of 6" should hav
 ### Manual
 
 1. Visually verify that `fadeIn` animation is applied as `enterAnimation` for `fade` CarouselAnimationType
-2. Visually verify that `slideInLeft` animation is applied as `enterAnimation` for `slide` CarouselAnimationType, and `slideInLeft` for `leaveAnimation`
+2. Visually verify that `slide` animation is applied as `enterAnimation` for slide CarouselAnimationType, and `slide` for `leaveAnimation`
