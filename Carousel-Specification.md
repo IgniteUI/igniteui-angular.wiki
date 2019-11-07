@@ -6,6 +6,7 @@
 6. [API](#api)
 7. [Accessibility](#accessibility)
 8. [Internationalization](#i18n)
+9. [Tes tplan](#test-plan)
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date: 
@@ -13,10 +14,12 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User              | Date              | Notes                   |
-| --------: | ----------------- | ----------------- | ----------------------- |
-| 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft           |
-| 0.2       | Stefan Ivanov     | Oct 9, 2019       | Update - in progress    |
+| Version   | User              | Date              | Notes                          |
+| --------: | ----------------- | ----------------- | ------------------------------ |
+| 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft                  |
+| 0.2       | Stefan Ivanov     | Oct 9, 2019       | Update - in progress           |
+| 1.0       | Zdravko Kolev     | Nov 7, 2019       | Add Test plan                  |
+
 
 A carousel component is used to browse a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
 
@@ -162,3 +165,38 @@ The end user interface consists of:
 
 ### <a name='rtl-support'>8.2 Localizable strings</a>
 The informative text for the indication area that reads e.g. "3 of 6" should have a localizable string for the "of" text.
+
+## <a name='test-plan'>9. Test plan</a>
+
+### Automation
+
+#### Base tests
+
+1.	Test first slide active state on initial loading. The slide should be focused on the initial load of the carousel.
+2.	If a slide element is set as [active]=”true”, it should be with the active state on initial load of the carousel
+3.	Test input [navigation]. When it set to false the arrow buttons should be hidden. When [navigation] is set to “true” the arrow buttons should be visible.
+4.	Test input [keyboardSupport]. When it’s set to “false” you cannot change slides with arrow keys.
+5.	Test slides changing with keyboard actions <kbd>arrowLeft</kbd>, <kbd>arrowRight</kbd>, <kbd>home</kbd> and <kbd>end</kbd> keys. Event `onSlideChanged` should be fired.
+6.	Test slides changing with `arrow keys`. Event `onSlideChanged` should be fired.
+7.	Test slides changing with navigation keys. Event `onSlideChanged` should be fired.
+8.	Test input [loop]. Test navigation from the first and last slide.
+9.	Test input [maximumIndicatorsCount]. The indicators should be visible only when the slides count is less than the [maximumIndicatorsCount]. Test showing of indicators labels.
+10.	Test input [indicatorsOrientation]. When it is set to top/bottom the indicators should be previewed on top/bottom location of the slide.
+11.	Test setting of [indicatorTemplate].
+12.	Test that when slides collection is change and a slide is added/removed the Carousel slides collection should be changed and events `onSlideAdded` and `onSlideRemoved` should be fired.
+13.	Test that when all slides are removed the `navigation buttons` and `indicators` won’t be shown.
+14.	Test inputs [interval] and [pause].
+15.	Test setting of [animationType] (no visual testing)
+16.	Test that when [interval] is set and hover carousel the playing should be paused and then started on mouse unhover. Events `onCarouselPaused` and `onCarouselPlaying` should be fired.
+
+#### API
+1.	Test methods `select()`, `next()` and `prev()`
+2.	Test methods `total()`, `get()` and `current()`
+3.	Test methods `add()` and `remove()`. The slides should be added/removed in the carousel.
+4.	Test methods `play()`, `stop()` and `isPlaying()`
+
+
+### Manual
+
+1. Visually verify that `fadeIn` animation is applied as `enterAnimation` for `fade` CarouselAnimationType
+2. Visually verify that `slideInLeft` animation is applied as `enterAnimation` for `slide` CarouselAnimationType, and `slideInLeft` for `leaveAnimation`
