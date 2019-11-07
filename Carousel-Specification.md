@@ -177,8 +177,8 @@ The informative text for the indication area that reads e.g. "3 of 6" should hav
 3.	Test input [navigation]. When it set to false the arrow buttons should be hidden. When [navigation] is set to “true” the arrow buttons should be visible.
 4.	Test input [keyboardSupport]. When it’s set to “false” you cannot change slides with arrow keys.
 5.	Test slides changing with keyboard actions <kbd>arrowLeft</kbd>, <kbd>arrowRight</kbd>, <kbd>home</kbd> and <kbd>end</kbd> keys. Event `onSlideChanged` should be fired.
-6.	Test slides changing with `arrow keys`. Event `onSlideChanged` should be fired.
-7.	Test slides changing with navigation keys. Event `onSlideChanged` should be fired.
+6.	Test slides changing with `indicators`. Event `onSlideChanged` should be fired.
+7.	Test slides changing with navigation keys (ui buttons). Event `onSlideChanged` should be fired.
 8.	Test input [loop]. Test navigation from the first and last slide.
 9.	Test input [maximumIndicatorsCount]. The indicators should be visible only when the slides count is less than the [maximumIndicatorsCount]. Test showing of indicators labels.
 10.	Test input [indicatorsOrientation]. When it is set to top/bottom the indicators should be previewed on top/bottom location of the slide.
