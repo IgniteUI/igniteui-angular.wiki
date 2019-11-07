@@ -131,12 +131,12 @@ Uses Typescript's AST to find only actual `ts.SyntaxKind.Identifier` to avoid re
 Removing a directive will also match and remove its value if bound in the template, e.g. removing `igxRemoveDirective` will remove the entire `[igxRemoveDirective]='value'` string from a template.
 
 ### Bindings
-Just like directives, bindings will also be removed with their respective value. Additionally, at the moment bindings are only matched with the punctuation syntax (not prefixes) like `(igxOutput)="value()"` and `[igxIntput]="value"`.
+Just like directives, bindings will also be removed with their respective values. Additionally, at the moment bindings are only matched with the punctuation syntax (not prefixes) like `(igxOutput)="value()"` and `[igxIntput]="value"`.
 
 ## Test how it works
-In adittion to running the autmation test, you may want to manually verify that the migration is working properly. To do this, execute the following steps:
+In addition to running the automation test, you may want to manually verify that the migration is working properly. To do this, execute the following steps:
 
-1. Run the igniteui-angular repo with `npm run build:migrations`. This will output the migration code needed in the dist folder, which is otherwise not outputted if building with `npm run build:lib`.
+1. Run the igniteui-angular repo with `npm run build:migration`. This will output the migration code needed in the dist folder, which is otherwise not outputted if building with `npm run build:lib`.
 2. Run `npm link igniteui-angular` for the app that needs to be migrated.
 3. Run `ng g igniteui-angular/migrations/migration-collection.json:migration-12`
 
