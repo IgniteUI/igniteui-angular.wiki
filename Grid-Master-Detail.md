@@ -204,21 +204,51 @@ No header expand/collapse indicator is available out of the box.
 | When templating a grid inside the details view that has a `<igx-column>` definitions, the parent grid will also render those templated columns.  | Since the igxGrid selects all columns inside the template (including the descendants due to the multi-column header implementation) its column collection will be updated based on the nested child columns as well.  |
 
 ## <a name='test-scenarios'>7. Test scenarios</a>
+
+### Automation
 ### Basic:
-* 	Should
+ * Should render an expand icon for all rows, even for those that require scrolling to reach.
+ * Should correctly expand a basic detail view, update expansionStates and the context proved should be correct.
+ * Should render a detail view with dynamic elements and they should be interactable.
+ * Should expand the last row and the detail view should visible without the need to scroll.
+ * Should expand and collapse a row in view by using the expand(rowID) and collapse(rowID) methods.
+ * Should expand a row out of view by using the expand() method and update expansionStates.
+ * Should collapse a row out of view by using the collapse() method and update expansionStates.
+ * Should toggle a row expand state by using the toggleRow(rowID) method.
+ * Should expand all rows using the expandAll() method, even those out of view.
+ * Should collapse all rows using the collapseAll() method, even those out of view.
 
-### Virtualization:
-* 	Should 
+### Keyboard Navigation:
+ * Should navigate down through a detail view by focusing the whole row and continuing onto the next.
+ * Should navigate down through a detail view partially out of view by scrolling it so it becomes fully visible.
+ * Should navigate down through a detail view completely out of view by scrolling to it.
+ * Should navigate up through a detail view by focusing the whole row and continuing onto the next.
+ * Should navigate up through a detail view partially out of view by scrolling it so it becomes fully visible.
+ * Should navigate up through a detail view completely out of view by scrolling to it.
+ * Should focus detail row first, then continue to the focusable elements in it and continue onto the next row when using Tab.
+ * Should focus the last focusable element in detail first and go in reverse order of all elements when tabbing through detail view using Shift+Tab.
+ * Should expand and collapse using Alt + Right/Down and Alt + Left/Up without losing focus on current row.
+ * Should expand and collapse using Alt + Right/Down and Alt + Left/Up at the bottom of the grid without losing focus.
 
-### Keyboard navigation:
+### Feature Integration:
+#### Paging:
+ * Should take into account expanded detail views as additional records.
+ * Should move newly expanded detail view to a new page if the current will exceed the max page count.
+#### Hiding:
+ * Should set the expand/collapse icon to the new first visible column when hiding the first column.
+#### Pinning:
+ * Should keep/move the expand/collapse icon to the correct column when pinning the first column or another one.
+ * Should render detail view correctly when expanding a master row and there are pinned columns.
+#### Moving:
+ * Should keep the expand/collapse icon in the first column, even when moving a column in first place.
+ * Should keep the expand/collapse icon in the first column, even when moving a column out of first place.
+#### Selection
+ * Should select multiple cell without including expanded detail view.
+#### Row Selection
+ * Should not render row selection checkbox for detail views.
+ * Should highlight only the master row when selecting it and not the detail row.
 
-#### Automation:
-* 	Should 
-
-#### Manual:
-* Test if 
-
-### Feature Integration
+### Manual
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
