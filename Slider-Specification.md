@@ -12,7 +12,7 @@
 8. [ARIA](#aria-support)
 9. [API](#api)
 10. [Test Scenarios](#test-scenarios)
-10. 1.[Slider ticks](#slider-ticks)
+10. 1. [Slider ticks](#slider-ticks)
 
 
 ## <a name='revision-history'>Revision History</a>
