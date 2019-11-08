@@ -207,33 +207,38 @@ No header expand/collapse indicator is available out of the box.
 
 ### Automation
 ### Basic:
- * Should render an expand icon for all rows, even for those that require scrolling to reach.
+ * Should render an expand icon for all rows.
  * Should correctly expand a basic detail view, update expansionStates and the context proved should be correct.
- * Should render a detail view with dynamic elements and they should be interactable.
- * Should expand the last row and the detail view should visible without the need to scroll.
+ * Should render a detail view with dynamic elements and they should be clickable/focusable.
+ * Should persist state of rendered templates, such as expansion state of expansion panel, checkbox state, etc. after scrolling them in and out of view.
+ * Should persist state of rendered templates, such as expansion state of expansion panel, checkbox state, etc. after expanding and collapsing the parent row.
+ * Should expand the last row and the scrollbar should be updated.
+ * Should update view when setting a new expansionState object.
+ * Should update rendered detail templates after grid data is changed.
  * Should expand and collapse a row in view by using the expand(rowID) and collapse(rowID) methods.
  * Should expand a row out of view by using the expand() method and update expansionStates.
  * Should collapse a row out of view by using the collapse() method and update expansionStates.
  * Should toggle a row expand state by using the toggleRow(rowID) method.
- * Should expand all rows using the expandAll() method, even those out of view.
- * Should collapse all rows using the collapseAll() method, even those out of view.
+ * Should expand all rows using the expandAll() method and the expansion state should be updated.
+ * Should collapse all rows using the collapseAll() method and the expansion state should be updated.
 
 ### Keyboard Navigation:
- * Should navigate down through a detail view by focusing the whole row and continuing onto the next.
+ * Should navigate down through a detail view by focusing the whole row and continuing onto the next with arrow down.
  * Should navigate down through a detail view partially out of view by scrolling it so it becomes fully visible.
  * Should navigate down through a detail view completely out of view by scrolling to it.
- * Should navigate up through a detail view by focusing the whole row and continuing onto the next.
+ * Should navigate up through a detail view by focusing the whole row and continuing onto the next with arrow up.
  * Should navigate up through a detail view partially out of view by scrolling it so it becomes fully visible.
  * Should navigate up through a detail view completely out of view by scrolling to it.
  * Should focus detail row first, then continue to the focusable elements in it and continue onto the next row when using Tab.
  * Should focus the last focusable element in detail first and go in reverse order of all elements when tabbing through detail view using Shift+Tab.
  * Should expand and collapse using Alt + Right/Down and Alt + Left/Up without losing focus on current row.
  * Should expand and collapse using Alt + Right/Down and Alt + Left/Up at the bottom of the grid without losing focus.
+ * Should navigate to the correct row/cell when using the navigateTo method in a grid with expanded detail views.
 
 ### Feature Integration:
 #### Paging:
- * Should take into account expanded detail views as additional records.
- * Should move newly expanded detail view to a new page if the current will exceed the max page count.
+ * Should not take into account expanded detail views as additional records.
+ * Should persist template state after paging to a page with fewer records and paging back.
 #### Hiding:
  * Should set the expand/collapse icon to the new first visible column when hiding the first column.
 #### Pinning:
@@ -243,10 +248,31 @@ No header expand/collapse indicator is available out of the box.
  * Should keep the expand/collapse icon in the first column, even when moving a column in first place.
  * Should keep the expand/collapse icon in the first column, even when moving a column out of first place.
 #### Selection
- * Should select multiple cell without including expanded detail view.
+ * Should exclude expanded detail views when doing range cell selection
 #### Row Selection
  * Should not render row selection checkbox for detail views.
  * Should highlight only the master row when selecting it and not the detail row.
+#### GroupBy Summaries
+ * Should correctly position summary rows when summary row position is top after grouping by and detail views for the group rows are expanded.
+ * Should correctly position summary rows when summary row position is bottom after grouping by and detail views for the group rows are expanded.
+ * Should correctly position summary rows when summary row position is top after grouping by and detail views for the group rows are collapsed.
+ * Should correctly position summary rows when summary row position is bottom after grouping by and detail views for the group rows are collapsed.
+#### Multi Row Layout
+ * Should render expand/collapse icon in the column with visible index 0.
+ * Should expand detail view without breaking multi-row layout.
+ * Should navigate down through a detail view by focusing the whole row and continuing onto the next with arrow down in multi-row layout grid.
+ * Should navigate up through a detail view by focusing the whole row and continuing onto the next with arrow up in multi-row layout grid.
+#### Filtering
+ * Should persist template state after filtering out the whole data and removing the filter.
+#### Sorting
+ * Should rearrange detail views to their correct parents after sorting.
+#### Updating
+ * Should remove expanded detail view after deleting its parent row
+ * Should be able to expand detail view of newly added row
+#### Search
+ * Should scroll to the correct parent rows when searching in a grid with expanded detail views
+ 
+
 
 ### Manual
 
