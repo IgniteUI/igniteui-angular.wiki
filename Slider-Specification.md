@@ -244,8 +244,6 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 ```
 
-Note: Thumb label will be visible only when the tick labels are hidden and the orientations is 'top' or 'mirror' 
-
 ## <a name='acceptance-criteria'>7. Acceptance criteria</a>
 1. The developer can create a slider by only giving the **min/max** ranges.
 2. The developer can create sliders consisting of one or two **thumb(s)**.
