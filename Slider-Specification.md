@@ -107,7 +107,8 @@ _The size of the label has to shrink or enlarge based on the data type and size 
 
 <a href="https://ibb.co/C9cksFH"><img src="https://i.ibb.co/t2G7P5J/Tick-Orientation.png" alt="Tick-Orientation" border="0"></a>
 
-<a href="https://ibb.co/qWHr79h"><img src="https://i.ibb.co/qWHr79h/rotated-labels.png" alt="rotated-labels" border="0"></a>
+<a href="https://ibb.co/qWHr79h"><img src="https://i.ibb.co/7R31jVB/rotated-labels.png" alt="rotated-labels" border="0"></a>
+
 
 ## <a name='States'>5. States</a>
 
