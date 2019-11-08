@@ -12,6 +12,7 @@
 8. [ARIA](#aria-support)
 9. [API](#api)
 10. [Test Scenarios](#test-scenarios)
+10. 1.[Slider ticks](#slider-ticks)
 
 
 ## <a name='revision-history'>Revision History</a>
@@ -372,7 +373,7 @@ export enum TicksOrientation {
 - **The aria properties should be successfully applied.** - `should be tested`
 - **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****. - `should be tested`
 
-##### Slider Ticks scenarios
+#### Slider Ticks 
 Test plan for ticks:
 
 1. Test slider visualization with `primary ticks`. Set 4 primary ticks with `step` equal to 25, and check their existence.
