@@ -66,15 +66,6 @@ There are several use cases in which a user will need collapsible column groups.
 
 ![Collapsing all MCH in the grid](https://i.ibb.co/QK4rpCk/Expanded-Col-Gr1.png)
 
-**Here is a scenario with pinning and how it recursively would pin the contained columns. This is not valid for header action icons that have effect on the data however, like sorting and filtering. It only takes effect on column positioning operations such as pinning and hiding for example. Initially the group is collapsed and there is an icon allowing the user to pin it.**
-![Collapsed](https://i.ibb.co/ccGqRpD/Collapsible-Col-Gr1.png)
-
-**After clicking the icon the group remains collapsed but now the whole group is pinned and this is reflected in the UI with the right border and the changed state of the pin icon**
-![Pin](https://i.ibb.co/gFnMXfX/Collapsible-Col-Gr2.png)
-
-**Upon expanding the group the pin icons of the columns are shown since they have been implicitly and recursively pinned and this makes it unnecessary to also have an icon for the group, so it should be hidden**
-![Expand](https://i.ibb.co/47sQJ1S/Collapsible-Col-Gr3.png)
-
 ## API
 
 #### Inputs
