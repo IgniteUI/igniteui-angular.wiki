@@ -11,7 +11,7 @@
 7. [Acceptance Criteria](#acceptance-criteria)
 8. [ARIA](#aria-support)
 9. [API](#api)
-
+10. [Test Scenarios](#test-scenarios)
 
 
 ## <a name='revision-history'>Revision History</a>
@@ -23,6 +23,7 @@
 | 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update             |
 | 1.0       | Zdravko Kolev   | Oct 30, 2019      | Ticks dev stories and API |
 | 1.0.1     | Danail Marino   | Oct 30, 2019      | More User stories added/Hands-off updated |
+| 1.1       | Zdravko Kolev   | Nov 8, 2019       | Update test plan with slider ticks |
 
  
 - [ ] Stefan Ivanov | Date:
@@ -371,5 +372,67 @@ export enum TicksOrientation {
 - **The aria properties should be successfully applied.** - `should be tested`
 - **When **upper** bound is lower or equal than the **lower** bound it should take the value of the **max****. - `should be tested`
 
+##### Slider Ticks scenarios
+Test plan for ticks:
 
-#### [TODO] Ticks scenarious 
+1. Test slider visualization with `primary ticks`. Set 4 primary ticks with `step` equal to 25, and check their existence.
+
+```html
+<igx-slider [step]="25" [primaryTicks]="4">
+</igx-slider>
+```
+
+2. Test enabling of `primaryTickLabels`. Enable and disable them. Toggle their visibility and verify it.
+3. Check `primaryTicks` length, it should be equal to 16px.
+4. Test slider visualization with `secondaryTicks`. Set 4 secondary ticks with `step` equal to 25, and check their existence.
+
+```html
+<igx-slider [step]="25" [secondaryTicks]="4">
+</igx-slider>
+```
+
+5. Test enabling of `secondaryTickLabels`. Enable and disable them. Toggle their visibility and verify it.
+6. Check `secondaryTicks` length, it should be equal to 8px.
+7. Test slider visualization with both `primary` and `secondary` ticks. Set 4 primary and 4 secondary ticks with `step` equal to 5, and check their existence.
+
+```html
+<igx-slider [step]="5" [primaryTicks]="4" [secondaryTicks]="4">
+</igx-slider>
+```
+8. Test `tickOrientation` with top, bottom and mirror.
+9. Test `tickLabelsOrientation` with `horizontal`, `toptobottom`, `bottomtotop`
+10. Test the scenario when `tickOrientation` is set to `top` or `mirror`, the thumb labels `should be` visible on slide action.
+11. Test ticks primary rendering on dinamic change. Create `labels` array of 7 items. Remove dinamically 2 items from the `labels` array (now the labels array has only 5 items) and verify that the ticks are updated based on the labels. End result 5 `primaryTicks`.
+
+```html
+<igx-slider #slider
+	[labels]="labels"
+    [tickLabelsOrientation]="1"
+    [ticksOrientation]="2">
+</igx-slider>
+```
+
+```ts
+public labels = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+```
+
+12. Test slide action with the following configuration:
+	a. tickLabelOrientation = toptobottom
+	b. ticksOrientation = mirror
+	c. primaryTicks = 10
+	d. secondaryTicks = 1
+	e. Slider type = range
+	f. rangeValue with lower(25) and uppser(75) values
+	g. Step = 5
+Result: On lower thumb slide action the lower value should change to 15 (two steps on the left) and the upper value should change to 90 (three steps on the right), and the lower thumb should be located on the secondaryTick with label 15.00, as for the upper thumb, it should be located on the primaryTick with label 90.00
+
+```html
+<igx-slider #slider [type]="1" [value]="rangeValue" [step]="5" [lowerBound]="0"
+                    [tickLabelsOrientation]="1"
+                    [ticksOrientation]="ticksOrientation"
+                    [primaryTicks]="10"
+                    [secondaryTicks]="1">
+                </igx-slider>
+
+```
+	
