@@ -19,6 +19,7 @@
 | 0.1       | Stefan Ivanov       | Feb 21, 2019 | Spec and design initial creation |
 | 1.0       | Zdravko Kolev       | Nov 04, 2019 | Overview and API update, Stories and ARIA|
 | 1.1       | Zdravko Kolev       | Nov 06, 2019 | Final changes to ARIA and API|
+| 1.2       | Nadia Robakova      | Nov 11, 2019 | Add automation test plan|
 
 
 ## Overview
@@ -101,8 +102,37 @@ The list below provides details about what changes have been made to the Grid Co
 
 - Group options’ hidden takes precedence over column hidden - If you declared your column to be hidden using the property hidden and you have a group defined where the same column should be shown, the column will be shown. 
 
-## [In progress] Test Scenarios
 
-### Automation
+## Automation
+
+### Base tests:
+1.	Verify that collapsible input can be set to a column group. Verify event collapsibleChange is fired.
+2.	Verify that when collapsible is true, but all the column are has same visibleWhenCollapseChange set to true  the group is not collapsible. Test setting one of them to false.
+3.	Verify that when collapsible is true, but all the column are has same visibleWhenCollapseChange set to false  the group is not collapsible. Test setting one of them to true.
+4.	Verify that expand state can be set to a column group.  Verify event expandChange is fired and bound value is changed.
+5.	Verify changing visibleWhenCollapseChange input when column is expanded or collapsed. 
+6.	Verify that when column group does not have children and set expand or collapsable, it is not previewed.
+7.	Test setting visibleWhenCollapse to a column. Test event visibleWhenCollapseChange  is fired.
+8.	Test setting visibleWhenCollapse to a column group, inside other group. Test event visibleWhenCollapseChange  is fired.
+9.	Test setting visibleWhenCollapse to a root column group.
+10.	Test setting of collapseIndicatorTemplate.set by directive
+11.	Test setting of collapseIndicatorTemplate.set by property
+12.	Test that group expand and collapse is correct when dynamically add/remove its groups/columns.
+13.	Verify Arai Support
+
+### Integrations:
+1.	Hiding: Verify that expanded state is preserved when hide column group.
+2.	Hiding: Verify that column can be hidden when the group is expanded 
+3.	Hiding: Verify that column can be shown in collapsed group 
+4.	Hiding: Verify collapse a group when for a column disableHiding is set.
+5.	Hiding: Verify that when a column has set to hidden  to true and visibleWhenCollapseChange to false, it is previewed in expanded group.
+6.	Pinning: Verify that expanded state is preserved when pin column group.
+7.	Editing: Verify edit mode is closed when expand/collapse a group.
+8.	Row Editing: Verify edit mode is closed when expand/collapse a group.
+9.	Moving:  Verify that expanded state is preserved when move column group.
+10.	Moving: Verify moving column inside the group.
+11.	Search: search when a group is collapsed.
+12.	Group By: test when group by a column.
+
 
 ### Manual
