@@ -3,6 +3,8 @@
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Hristo Anastasov | 06.11.2019 | Specification for State Persistence directive and API  |
+| 0.2       | Hristo Anastasov | 06.11.2019 | Specification for State Persistence directive and API  |
+| 0.3       | Hristo Anastasov | 06.11.2019 | Final version of API exposed. |
 
 # Grid State Persistence Specification 
 
@@ -15,38 +17,47 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
 ### Objectives
-> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid`. For example the user navigates back to a page running a grid on it, the user wants to see the filtering and sorting expressions configured during last page visit applied initially.
+> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
 
 ## <a name='user-stories'>2. User Stories</a>
 
 
 Developer:
 
- - Story 1: As a citizen developer, I want to choose which feature is saved/restored by the `IgxGridState` directive.
- - Story 2. As a citizen developer, I want to reset the grid state as if the `IgxGridState` directive was not applied.
- - Story 3. As a citizen developer, I want to get a feature state on API call.
- - Story 4. As a citizen developer, I want to get the columns state on API call.
- - Story 5. As a citizen developer, I want to restore the feature/columns state on API call.
- - Story 6. As a citizen developer, I want to restore the columns state or certain feature state on API call.
+ - Story 1. As a citizen developer, I want to get the grid state on API call.
+ - Story 2. As a citizen developer, I want to pass an options object describing what features state are not needed to be saved.
+ - Story 2. As a citizen developer, I want to get only the columns state or certain feature state on API call.
+ - Story 3. As a citizen developer, I want to restore the state by passing in the state object retrieved by the `getState` method as an argument to the `setState` method.
 
 
 End user:
 
  - Story 1: As an end user, I want to see the same grid state as I left it on my last visit of the page.
- - Story 2: As an end user, I want to select what features to restore their state from last session, when I execure the corresponding (button click).
- - Story 3: As an end user, I want to save different presets for features, i.e. presets for advanced filtering, give those resets names and restore them on action.
 
 ### Acceptance criteria 
 
-1. After applying the `IgxGridState` directive on the grid with default values, the grid restores its:
+1. After applying the `IgxGridState` directive on the grid, calling `getState` method on the directive will return a serialized object implementing the `IGridState`, `ITreeGridState`, `IHierarchicalGridState` interface, containing:
 - sorting expressions
+- groupby expressions
 - filtering expressions
-- columns state (pinned, sortable, filterable, movable, hidden, summary, hasSummary, width, header)
+- columns state (pinned, sortable, filterable, movable, hidden, summary, hasSummary, width, header) implementing the `IColumnState` interface:
+```typescript
+interface IColumnState {
+    field: string;
+    header?: string;
+    width?: string;
+    dataType?: string;
+    pinned?: boolean;
+    sortable?: boolean;
+    filterable?: boolean;
+    movable?: true;
+    hidden?: boolean;
+}
+```
 - selection state
-- group-by state
 - paging state
 
-2. The developer is able to get the current state of the grid thorugh the `gridAPI`, even if the `IgxGridState` directive is not applied.
+2. After applying the `IgxGridState` directive, calling `getState` with a `false` argument will return a non-serialized object implementing the `IGridState`, `ITreeGridState`, `IHierarchicalGridState` interface.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -55,6 +66,8 @@ End user:
 The user experience is the same as user has applied sorting, filtering, etc, through the UI.
 
 3.2. Developer Experience
+The developer is applying the `IgxGridState` directive on the grid, which allows working with the State Persistence API to easily retrieve/set the grid state.
+
 Based on the use case, the developer may choose to apply the `IgxGridState` directive along with an optional `options` object implementing the `IGridStateOptions` interface:
 
 ```typescript
@@ -62,36 +75,49 @@ interface IGridStateOptions {
     selection?: boolean;
     filtering?: boolean;
     advancedFiltering?: boolean;
-    excelStyleFiltering?: boolean;
     paging?: boolean;
     sorting?: boolean;
+    groupby? : boolean;
     columns?: boolean;
 }
 ```
 
-Every key/value pair in the `IGridStateOptions` indicates if a certain feature state will be saved/restored. The directive is handling everything out of the box for the dev, using the `sessionStorage` object.
-
 ```html
-<igx-grid #grid IgxGridState [data]="localData" ></igx-grid>
+<igx-grid #grid [igxGridState]="options" [data]="localData" ></igx-grid>
 ```
 
-If the `IgxGridState` directive is not applied at all, the developer can implement saving/restoring state on his own, choosing a storage object by preferences. The deeloper can retrieve the grid state (containing all features and columns state), or the state per gien feature via an API call:
+```typescript
+@ViewChild(IgxGridStateDirective, { static: true }) public state;
+public options = {
+    selection: false,
+    filtering: true,
+    advancedFiltering: false,
+    paging: true,
+    sorting: true,
+    groupby: false,
+    columns: true
+};
 
-``` typescript
-const sortingState = this.grid.gridAPI.getSortingState();
-// save sortingState
+  public ngOnInit() {
+    this.router.events.pipe(take(1)).subscribe((event: NavigationStart) => {
+        this.saveGridState();
+    });
+
+    this.restoreGridState();
+  }
+
+  public saveGridState() {
+    const state = this.state.getState();
+    // save `state` object to any database, localStorage, etc.
+  }
+
+  public restoreGridState() {
+      // retrieve `state` from the data storage
+      this.state.setState(state);
+  }
 ```
 
-And then restore the state in the `AfterViewInit` lifecycle, or later:
-
-``` typescript
-public ngAfterViewInit() {
-    this.grid.gridAPI.restoreSortingState(sortingState);
-    // this.grid.gridAPI.restoreState(gridState);
-    // this.gridAPI.restoreColumnsState(columnsState);
-    this.grid.cdr.detectChanges();
-}
-```
+Every key/value pair in the `IGridStateOptions` indicates if a certain feature state will be saved/restored.
 
 
 3.3. Globalization/Localization 
@@ -108,26 +134,27 @@ N/A
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| `IgxState` | State directive to be applied on the grid | n/a | n/a | n/a |
-| `options` | Object containing the features which state to be saved/restored | `object` | `IGridStateOptions` |  |
+| `options` | Object containing the features which state to be saved/restored | `object` | `IGridStateOptions` |
+
+```typescript
+private _options: IGridStateOptions = {
+    columns: true,
+    filtering: true,
+    advancedFiltering: true,
+    sorting: true,
+    groupby: true,
+    paging: true,
+    selection: true
+};
+```
 
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `getState(params)` | Returns the current grid state. If `IgxState` directive is applied, this equals the last stored state. | `IGridState` | featureName: `string[]`|
-| `getSortingState()` | Returns the current sorting state. If `IgxState` directive is applied, this equals the last stored state. | `ISortingState` |  |
-| `getSelectionState()` | Returns the current selection state. If `IgxState` directive is applied, this equals the last stored state. | `ISelectionState` |  |
-| `getFilteringState()` | Returns the current filtering state. If `IgxState` directive is applied, this equals the last stored state. | `IFilteringState` |  |
-| `getPagingState()` | Returns the current paging state. If `IgxState` directive is applied, this equals the last stored state. | `IPagingState` |  |
-| `getColumnsState()` | Returns the current columns state. If `IgxState` directive is applied, this equals the last stored state. | `IColumnState` | columnName: `string[]` |
-| `setState(gridState)` | Restores the grid state from an `IGridState` object. | `IGridState` | `IGridState` |
-| `setSortingState(sortingState, false)` | Apply sorting expressions from `ISortingState` object. | `ISortingState` | `ISortingState`, fireEvents: `bool` |
-| `setFilteringState(filteringState, true)` | Apply filtering expressions from `IFilteringState` object. | `IFilteringState` | `IFilteringState`, fireEvents: `bool` |
-| `setPagingState(pagingState, false)` | Enable paging, sets page size and chage page index based on `IPagingState` object | `IPagingState` | `IPagingState`, fireEvents: `bool` |
-| `setSelectionState(selectionState, false)` | Select rows/cells based on `ISelectionState` object | `ISelectionState` | `ISelectionState`, fireEvents: `bool` |
-| `setColumnsState(columnsState, false)` | Set pinned state, hidden state, width, sortable, filterable, movable, hasSummary, summaries and header properties for the columns currently in the grid. | `IColumnState` | `IColumnState`, fireEvents: `bool` |
+| `getState(params)` | Returns the current grid state in a serialized object, when called without arguments. Can be called with parameters to return the state only for a particular feature. Calling with a false `serialize` argument will return a non-serialized object. | `IGridState` | featureName: `string[]`, serialize: `boolean`|
+| `setState(gridState)` | Restores the grid state or a certain feature state from a state object, either serialized or non-serialized. | void | object: `IGridState`, `IColumnState[]`, `IFilteringExpressionsTree`, `ISortingExpression`, `IGroupingExpression`, `IPagingState` | state: `stri` | -- |
 
 ### Events
 N/A
@@ -137,10 +164,7 @@ N/A
 N/A
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-| It makes sense to page the filtered data set(if filtering has bee applied). | When restoring paging, filtering is also restored. Cannot restore paging without resoring filtering. |
-| Not sure if will be able to supress events fired on restoring. | |
+N/A
 
 ## <a name='references'>6. References</a>
 N/A
