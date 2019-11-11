@@ -29,7 +29,7 @@
 * [Advanced Filter Dialog](https://github.com/IgniteUI/igniteui-angular/wiki/Advanced-Filter-Dialog)
 * [Excel Style Filtering](https://github.com/IgniteUI/igniteui-angular/wiki/Excel-Style-Filtering)
 * [Visual Cell Merging](https://github.com/IgniteUI/igniteui-angular/wiki/Visual-Cell-Merging)
-* [Collapsible multi-column headers](https://github.com/IgniteUI/igniteui-angular/wiki/Collapsible-multi-column-headers)
+* [Collapsible multi-column headers](https://github.com/IgniteUI/igniteui-angular/wiki/igxGrid-Collapsible-Column-Groups)
 * [Multi-row layouts](https://github.com/IgniteUI/igniteui-angular/wiki/Grid---Multi-Row-Layout)
 * [Row Dragging](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Dragging)
 * [Grid Clipboard Interactions](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-clipboard-interactions)
