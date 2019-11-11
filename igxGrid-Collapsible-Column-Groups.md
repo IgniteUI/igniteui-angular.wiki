@@ -57,7 +57,7 @@ There are several use cases in which a user will need collapsible column groups.
 
 * Be able to set a group column as collapsible
 * Be able to set the initial state of a group column to `expand` or not.
-* Have `collapsible capabilities` only if there is one child column with `vissibleOnCollapse` set to true. Note: if all child columns are set to `vissibleOnCollapse` false, the collapsible indicator won't be shown.
+* Have `collapsible capabilities` only if there is one child column with `visibleWhenCollapse` set to true. Note: if all child columns are set to `visibleWhenCollapse` false, the collapsible indicator won't be shown.
 * Be able to define a template for the layout that is used when a multi-column header is collapsed
    * This template should make it possible to combine different types of data
    * This template may additionally modify the data e.g. 12 Jan 2019 -> 1/12/19
@@ -74,13 +74,15 @@ There are several use cases in which a user will need collapsible column groups.
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain Grouped column is collapsible|boolean|false|
 |expand|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
-|`vissibleOnCollapse`|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined/true/false|
+|`visibleWhenCollapse`|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined/true/false|
 
 #### Events
 
 |Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
-|expandChange|This event is fired when a group is expanded/collapsed|No|Column (the column object for the current group that is collapsed/expanded)|
+|collapsibleChange|This event is fired when collapsible state for a column group is changed|No|Boolean|
+|expandChange|This event is fired when a group is expanded/collapsed|No|Boolean|
+|visibleWhenCollapseChange|This event is fired when visibleWhenCollapse state for the column is changed|No|Boolean|
 
 ## ARIA support
 
