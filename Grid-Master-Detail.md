@@ -234,6 +234,10 @@ No header expand/collapse indicator is available out of the box.
  * Should expand and collapse using Alt + Right/Down and Alt + Left/Up without losing focus on current row.
  * Should expand and collapse using Alt + Right/Down and Alt + Left/Up at the bottom of the grid without losing focus.
  * Should navigate to the correct row/cell when using the navigateTo method in a grid with expanded detail views.
+ * Should navigate to the last cell in the grid using Ctrl + End.
+ * Should navigate to the first cell in the grid using Ctrl + Home.
+ * Should navigate to the last row using Ctrl + ArrowDown when all rows are expanded.
+ * Should navigate to the first row using Ctrl + ArrowUp when all rows are expanded.
 
 ### Feature Integration:
 #### Paging:
