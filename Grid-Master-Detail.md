@@ -238,6 +238,7 @@ No header expand/collapse indicator is available out of the box.
  * Should navigate to the first cell in the grid using Ctrl + Home.
  * Should navigate to the last row using Ctrl + ArrowDown when all rows are expanded.
  * Should navigate to the first row using Ctrl + ArrowUp when all rows are expanded.
+ * Should navigate to the next row using Ctrl + ArrowDown when focused a template container before.
 
 ### Feature Integration:
 #### Paging:
