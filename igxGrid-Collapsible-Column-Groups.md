@@ -57,7 +57,7 @@ There are several use cases in which a user will need collapsible column groups.
 #### As a developer, I want to
 
 * Be able to set a group column as collapsible
-* Be able to set the initial state of a group column to `expand` or not.
+* Be able to set the initial state of a group column to `expanded` or not.
 * Have `collapsible capabilities` only if there is one child column with `visibleWhenCollapse` set to true. Note: if all child columns are set to `visibleWhenCollapse` false, the collapsible indicator won't be shown.
 * Be able to define a template for the layout that is used when a multi-column header is collapsed
    * This template should make it possible to combine different types of data
@@ -74,7 +74,7 @@ There are several use cases in which a user will need collapsible column groups.
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
 |collapsible|Used to identify that certain Grouped column is collapsible|boolean|false|
-|expand|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
+|expanded|Used to set whether the group is expanded or collapsed initially. Applied only if the `collapsible` property is set to true|boolean|true|
 |`visibleWhenCollapse`|used to identify whether the column would be visible on `collapsed` state of the grouped column|boolean|undefined/true/false|
 
 #### Events
@@ -82,7 +82,7 @@ There are several use cases in which a user will need collapsible column groups.
 |Name|Description|Cancelable|Event arguments|
 |:--|:--|:--|:--|
 |collapsibleChange|This event is fired when collapsible state for a column group is changed|No|Boolean|
-|expandChange|This event is fired when a group is expanded/collapsed|No|Boolean|
+|expandedChange|This event is fired when a group is expanded/collapsed|No|Boolean|
 |visibleWhenCollapseChange|This event is fired when visibleWhenCollapse state for the column is changed|No|Boolean|
 
 ## ARIA support
@@ -109,7 +109,7 @@ The list below provides details about what changes have been made to the Grid Co
 1.	Verify that collapsible input can be set to a column group. Verify event collapsibleChange is fired.
 2.	Verify that when collapsible is true, but all the column are has same visibleWhenCollapseChange set to true  the group is not collapsible. Test setting one of them to false.
 3.	Verify that when collapsible is true, but all the column are has same visibleWhenCollapseChange set to false  the group is not collapsible. Test setting one of them to true.
-4.	Verify that expand state can be set to a column group.  Verify event expandChange is fired and bound value is changed.
+4.	Verify that expanded state can be set to a column group.  Verify event expandedChange is fired and bound value is changed.
 5.	Verify changing visibleWhenCollapseChange input when column is expanded or collapsed. 
 6.	Verify that when column group does not have children and set expand or collapsable, it is not previewed.
 7.	Test setting visibleWhenCollapse to a column. Test event visibleWhenCollapseChange  is fired.
