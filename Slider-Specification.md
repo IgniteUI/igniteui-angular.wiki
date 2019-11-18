@@ -87,7 +87,7 @@ Continuous and discrete sliders are controlled by clicking on the slider thumb, 
 
 **3.4 Tab and arrows**
 
-Continuous and discrete sliders are selected on using TAB key, then thumb's position is controlled by the keyboard arrows.
+Continuous and discrete sliders are selected by using TAB key, then thumb's position is controlled by the keyboard arrows.
 
 **3.5 Using arrows**
 
