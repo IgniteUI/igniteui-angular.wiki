@@ -59,8 +59,10 @@ Slider component allows users to make selections from a range of values. They of
 --------
 * As an end user, I want to be able to view slider's primary and/or secondary ticks along the slider track.
 * As an end user, I want to be able to view labels for slider's primary and/or secondary ticks along the slider track.
-* As an end user, I want to be able to be able to move the slider thumb clicking very close to the sliders track (even if not clicked exactly on the slider).
-* As an end user, I want to view clear difference between primary and secondary ticks.
+* As an end user, I want to be able to move the slider thumb clicking very close to the slider's track (even if not clicked exactly on the slider).
+* As an end user, I want to see clear difference between primary and secondary ticks.
+* As an end user, I want to be able to change the orientation of the positioning of the primery/secondary **ticks**.
+* As and end user, I want to be able to change the rotation of the **tick labels**.
 
 
 
