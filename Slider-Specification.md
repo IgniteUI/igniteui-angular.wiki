@@ -133,8 +133,6 @@ _The size of the label has to shrink or enlarge based on the data type and size 
 
 <a href="https://ibb.co/0K5JY2w"><img src="https://i.ibb.co/zFdfPxk/Light-Discrete.png" alt="Light-Discrete" border="0"></a>
 
-
-
 Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk 
 
 
@@ -269,6 +267,7 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 | :--- | :---------- | :----- |
 | TickLabelsOrientation | Controls the rotation of the tick labels. | `horizontal` `toptobottom` `bottomtotop` |
 | TicksOrientation | Controls the ticks orientation. | `mirror` `top` `bottom` |
+| SliderType | Changes the type of the slider | `SLIDER` `RANGE` |
 
 #### SliderType
 
