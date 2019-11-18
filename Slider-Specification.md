@@ -214,14 +214,14 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 </igx-slider>
 ```
 
-* As a developer I want to be able to enable `tick marks` that will help me easily determine slider scale and tracking of the thumb position, and to be able to set different tick intervals.
+* As a developer I want to be able to enable `tick marks` that will help me easily determine slider scale and track easily the thumb positioning, as well as to set different tick intervals.
 	
 ```ts
 <igx-slider [primaryTicks]="6">
 </igx-slider>
 ```
 
-* As a developer I want to be able to change the position of the `tick marks` - choose one orientation of `Mirror` | `Top` | `Bottom `
+* As a developer I want to be able to change the orientation of the `tick marks` - `Mirror` | `Top` | `Bottom `
 
 ```ts
 <igx-slider [ticksOrientation]="'top'">
