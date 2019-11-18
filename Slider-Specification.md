@@ -91,9 +91,9 @@ Continuous and discrete sliders are selected by using TAB key, then thumb's posi
 
 **3.5 Using arrows**
 
-Using keyboard arrows for controlling slider thumb position on:
-- continuous slider results in continuously increment/decrement.
-- discrete slider results in increment/decrement and the thumb changes its position on predefined steps.
+Using keyboard arrows to control slider thumb position:
+- continuous slider results in continuous increment/decrement operations.
+- discrete slider results in increment/decrement operations by changing thumb position on its predefined steps.
 
 
 ## <a name='Anatomy'>4. Anatomy</a>
