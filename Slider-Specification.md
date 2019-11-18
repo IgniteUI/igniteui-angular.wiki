@@ -265,9 +265,9 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 ### Enums
 | Name | Description | Values |
 | :--- | :---------- | :----- |
-| TickLabelsOrientation | Controls the rotation of the tick labels. | `horizontal`\|`toptobottom`\|`bottomtotop` |
-| TicksOrientation | Controls the ticks orientation. | `mirror`\|`top`\|`bottom` |
-| SliderType | Changes the type of the slider | `SLIDER`\|`RANGE` |
+| TickLabelsOrientation | Controls the rotation of the tick labels. | `horizontal` \| `toptobottom` \| `bottomtotop` |
+| TicksOrientation | Controls the ticks orientation. | `mirror` \| `top` \| `bottom` |
+| SliderType | Changes the type of the slider | `SLIDER` \| `RANGE` |
 
 ### Interfaces
 
