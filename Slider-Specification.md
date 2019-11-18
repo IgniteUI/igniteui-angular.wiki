@@ -269,13 +269,6 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 | TicksOrientation | Controls the ticks orientation. | `mirror` `top` `bottom` |
 | SliderType | Changes the type of the slider | `SLIDER` `RANGE` |
 
-#### SliderType
-
-| Name | Description |
-| :--- | :---------- |
-| SLIDER | Slider with single thumb. |
-| RANGE | Range slider with multiple thumbs, that can mark the range. |
-
 ### Interfaces
 
 #### IRangeSliderValue
@@ -315,10 +308,12 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 
 |Name|Description|Type|Default value|
 |:--|:--|:--|:--|
-|primaryTicks       | Count of the primary ticks that will be visualized  |number|0|
-|secondaryTicks     | Count of the secondaryticks that will be visualized |number|0|
-|primaryTickLabels  | Enable primary tick labels                          |boolean|false|
-|secondaryTickLabels| Enable secondarytick labels                         |boolean|false|
+|primaryTicks          | Sets the number of `primary` ticks        | number  | 0         |
+|secondaryTicks        | Sets the number of `secondary` ticks      | number  | 0         |
+|primaryTickLabels     | show/hide `primary` tick labels           | boolean | true      |
+|secondaryTicksLabels  | show/hide `secondary` tick labels         | boolean | true      |
+|ticksOrientation      | changes the orientation of the `ticks`    | enum    | bottom    |
+|tickLabelsOrientation | changes the rotation of the `tick labels` | enum    | horizontal|
 
 ### Getters
 |Name|Description|Type|
