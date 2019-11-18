@@ -228,7 +228,8 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 </igx-slider>
 
 ```
-* As a developer I want to be able to set two types of ticks - `primary` and `secondary`. Default Primary height is `16px`, secondary is `8px`.
+* As a developer I want to be able to set two different types of ticks - `primary` and `secondary`. 
+By default the height of the primary ticks are `16px`, and for the secondary `8px`.
 
 <igx-slider [primaryTicks]="6" [secondaryTicks]="7">
 </igx-slider>
