@@ -231,8 +231,10 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 * As a developer I want to be able to set two different types of ticks - `primary` and `secondary`. 
 By default the height of the primary ticks are `16px`, and for the secondary `8px`.
 
+```ts
 <igx-slider [primaryTicks]="6" [secondaryTicks]="7">
 </igx-slider>
+```
 
 * As a developer I want to be able to show or hide ticks label
 ```ts
@@ -240,7 +242,7 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 </igx-slider>
 ```
 
-* As a developer I want to be able to change ticks label orientation - `horizontal` or `vertical`
+* As a developer I want to be able to change ticks label orientation - `horizontal` | `toptobottom` | `bottomtotop`
 
 ```ts
 <igx-slider [tickLabelsOrientation]="'horizontal'">
@@ -263,17 +265,10 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 
 ## <a name='api'>9. API</a>
 ### Enums
-
-export enum TickLabelsOrientation {
-    horizontal,
-    vertical
-}
-
-export enum TicksOrientation {
-    top,
-    bottom,
-    mirror
-}
+| Name | Description | Values |
+| :--- | :---------- | :----- |
+| TickLabelsOrientation | Controls the rotation of the tick labels. | `horizontal` `toptobottom` `bottomtotop` |
+| TicksOrientation | Controls the ticks orientation. | `mirror` `top` `bottom` |
 
 #### SliderType
 
