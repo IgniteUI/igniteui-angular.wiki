@@ -139,7 +139,6 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 
 ## <a name='States'>6. Dev stories</a>
-* As a developer I want to be able to set always visible label (not only on hover).
 
 <a href="https://ibb.co/80xZqKp"><img src="https://i.ibb.co/KXsvd0k/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
 
