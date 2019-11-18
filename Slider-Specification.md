@@ -154,7 +154,7 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 * As a developer I want to be able to enable or disable slider.
 * As a developer I want to be able to edit all slider components such as thumb, track etc. and their properties such as color, shape etc.
 * As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
-* As a developer I want to be able to provide an array of primitive values that the slider could spread and visualize as labels of the thumbs.
+* As a developer I want to be able to provide an array of primitive values that the slider could spread and visualize as thumb/tick labels.
 
 ```html
 <igx-slider [labels]="['spring', 'autumn', 'winter', 'summer']">
