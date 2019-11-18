@@ -63,7 +63,7 @@ The date picker widgets supports the following use scenarios:
 - Allow date range setting programmatically
 - Multiple months displayed 
 - Vertical display 
-- Calendar could displays leading and trailing days from the previous and the following month
+- Calendar can display leading and trailing days from the previous and the following month
 - Calendar supports first day of the week customization (e.g. Sunday or Monday)
 - Calendar allows navigation to other months/years  
 - Date display format is customizable
@@ -141,6 +141,22 @@ All user stories must be satisfied.
      -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
 
 -  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
+
+- When `Today` button is clicked, if there is no selection, `igx-date-range` will add today's date to the input, start input if two inputs are enabled.
+
+- When `Today` button is clicked, if there is selection, `igx-date-range` will do a range selection until it reaches today.
+
+- `Today` button will update the start input (with two inputs enabled) if there is no selected start date.
+
+- `Today` button will update the end input (with two inputs enabled) if there is a selected start date.
+
+- If there's an already selected date range, `igx-date-range` will clear the previous selection and let the new date be in the start input (with two inputs enabled).
+
+- `Today` button will update the mask of its single input by setting its value to be `START_VALUE - <empty>` if there is no selected start date.
+
+- `Today` button will update the mask of its single input by setting its value to be `START_VALUE - END_VALUE` if there is a selected start date.
+
+- If there's an already selected date range, `igx-date-range` sill clear the previous selection and let the new date be in the first part of its single input - `NEW_START_VALUE - <empty>`.
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
 The range date picker will only be readonly and changing the selected range will be possible only via the dropdown.
