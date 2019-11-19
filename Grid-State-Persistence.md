@@ -5,6 +5,7 @@
 | 0.1       | Hristo Anastasov | 06.11.2019 | Specification for State Persistence directive and API  |
 | 0.2       | Hristo Anastasov | 06.11.2019 | Specification for State Persistence directive and API  |
 | 0.3       | Hristo Anastasov | 06.11.2019 | Final version of API exposed. |
+| 0.4       | Hristo Anastasov | 19.11.2019 | Refining return type and parameters of public methods.|
 
 # Grid State Persistence Specification 
 
@@ -153,8 +154,8 @@ private _options: IGridStateOptions = {
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| `getState(params)` | Returns the current grid state in a serialized object, when called without arguments. Can be called with parameters to return the state only for a particular feature. Calling with a false `serialize` argument will return a non-serialized object. | `IGridState` | featureName: `string[]`, serialize: `boolean`|
-| `setState(gridState)` | Restores the grid state or a certain feature state from a state object, either serialized or non-serialized. | void | object: `IGridState`, `IColumnState[]`, `IFilteringExpressionsTree`, `ISortingExpression`, `IGroupingExpression`, `IPagingState` | state: `stri` | -- |
+| `getState(params)` | Returns the current grid state in a serialized object, when called without arguments. Can be called with parameters to return the state only for a particular feature. Calling with a false `serialize` argument will return a non-serialized object. | `IGridState`, `string` | feature: `string`, `string[]`, serialize: `boolean`|
+| `setState(gridState)` | Restores the grid state or a certain feature state from a state object, either serialized or non-serialized. | void | object: `IGridState` | state: `string` | -- |
 
 ### Events
 N/A
@@ -164,7 +165,10 @@ N/A
 N/A
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-N/A
+|Assumptions | Limitation Notes|
+|--|--|
+| Filtering depends on knowing the column data types. If Filtering is enabled, columns are enabled too. |  |
+
 
 ## <a name='references'>6. References</a>
 N/A
