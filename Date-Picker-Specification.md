@@ -12,6 +12,7 @@ Date Picker Specification
     [Acceptance criteria](#acceptance-criteria)
 
 3. [Functionality](#functionality)
+
     [3.1. Developer Experience](#developer-experience)   
     [3.2. End User Experience](#end-user-experience)   
     [3.3. Keyboard Navigation](#keyboard-navigation)   
