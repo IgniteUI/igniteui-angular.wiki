@@ -173,7 +173,7 @@ Hierarchical row islands are initialized through a component without a template,
 </igx-row-island>
 ```
 
-Both `IgxHierarchicalGridComponent` and `IgxRowIslandComponent` expand from a single abstract class `IgxHierarchicalGridBaseComponent` that exposes the common API. The difference between the two is that while the `IgxHierarchicalGrid` is bindable and therefore has a `data` property, `IgxRowIsland` does not. Instead it has a `key` property determining the parent property holding the data.
+Both `IgxHierarchicalGridComponent` and `IgxRowIslandComponent` expand from a single abstract class `IgxHierarchicalGridBaseDirective` that exposes the common API. The difference between the two is that while the `IgxHierarchicalGrid` is bindable and therefore has a `data` property, `IgxRowIsland` does not. Instead it has a `key` property determining the parent property holding the data.
 
 Multiple islands per row are supported and are displayed in the order they are specified. Each island should have an unique `key`. The last island from those using duplicate keys is initialized while the rest are ignored.
 
@@ -209,7 +209,7 @@ The hierarchical grid instances are uniquely identified by a complex key that is
         rowIslandKey: string
     }
 
-    export class IgxHierarchicalGridComponent extends IgxHierarchicalGridBaseComponent {
+    export class IgxHierarchicalGridComponent extends IgxHierarchicalGridBaseDirective {
         public id: Array<IPathSegment>;
     }
 ```
@@ -370,19 +370,19 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Inputs
 
-- `IgxHierarchicalGridBaseComponent`
+- `IgxHierarchicalGridBaseDirective`
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
     | hierarchicalState | An array of record identifiers with expand state that differs from the default.                 | `Array<any>` | `[]` | |
 
-- `IgxHierarchicalGrid` extends `IgxHierarchicalGridBaseComponent`
+- `IgxHierarchicalGrid` extends `IgxHierarchicalGridBaseDirective`
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
     | data | The hierarchical grid data source | `Array<any>` | null |  |
 
-- `IgxRowIslandComponent` extends `IgxHierarchicalGridBaseComponent`
+- `IgxRowIslandComponent` extends `IgxHierarchicalGridBaseDirective`
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
@@ -393,7 +393,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Methods
 
-- `IgxHierarchicalGridBaseComponent`
+- `IgxHierarchicalGridBaseDirective`
 
     | Name | Description | Return type | Parameters |
     | ---- | ----------- | ----------- | ---------- |
@@ -426,7 +426,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Properties
 
-- `IgxHierarchicalGridBaseComponent`
+- `IgxHierarchicalGridBaseDirective`
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |

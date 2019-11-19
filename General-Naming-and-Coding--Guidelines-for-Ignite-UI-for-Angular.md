@@ -40,7 +40,7 @@ public toggleRowEditingOverlay(show) { .. }
  * ```html
  * <igx-grid [data]="Data" [autoGenerate]="true"></igx-grid>
  * ```
- * @memberof IgxGridBaseComponent
+ * @memberof IgxGridBaseDirective
  */
 @Input()
 public autoGenerate = false;

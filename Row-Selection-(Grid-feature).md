@@ -124,7 +124,7 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onRowSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<any>`, newSelection: `Array<any>`, row?: IgxRowComponent, event: Event }|
+| onRowSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<any>`, newSelection: `Array<any>`, row?: IgxRowDirective, event: Event }|
 
 *Note:* igx-grid selection API methods will trigger this event
 
