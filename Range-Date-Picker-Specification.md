@@ -61,8 +61,7 @@ The date picker widgets supports the following use scenarios:
 - Indicate selected date range and have it displayed(in text/input) 
 - Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
 - Allow date range setting programmatically
-- Multiple months displayed 
-- Vertical display 
+- Multiple months displayed
 - Calendar can display leading and trailing days from the previous and the following month
 - Calendar supports first day of the week customization (e.g. Sunday or Monday)
 - Calendar allows navigation to other months/years  
