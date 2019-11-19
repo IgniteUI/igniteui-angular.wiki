@@ -6,7 +6,7 @@ Date Picker Specification
 1. [Overview](#overview)
     [Objectives](#objectives)
 
-2. [User Scenarios](#user-scenarios) <br />
+2. [User Scenarios](#user-scenarios)  
     [As an end user](#as-an-end-user)    
     [As a developer](#as-a-developer)
     [Acceptance criteria](#acceptance-criteria)
