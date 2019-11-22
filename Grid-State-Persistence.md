@@ -7,6 +7,9 @@
 | 0.3       | Hristo Anastasov | 06.11.2019 | Final version of API exposed. |
 | 0.4       | Hristo Anastasov | 19.11.2019 | Refining return type and parameters of public methods.|
 
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Konstantin Dinev | Date:
+
 # Grid State Persistence Specification 
 
 ### Contents
