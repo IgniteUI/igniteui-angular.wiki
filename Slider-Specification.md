@@ -140,11 +140,11 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 <a href="https://ibb.co/4gh42LD"><img src="https://i.ibb.co/1JFRMNp/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/Qfvjsfn"><img src="https://i.ibb.co/s29JL2Q/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/S7v7c5j"><img src="https://i.ibb.co/HpgpCBS/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
 
 <a href="https://ibb.co/X8CJqZZ"><img src="https://i.ibb.co/rswyVGG/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/zrcVZv1"><img src="https://i.ibb.co/kxn2XCp/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/6NgYhc5"><img src="https://i.ibb.co/7b2vcxF/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
 
 
 * As a developer I want to be able to choose between discrete and continuous slider.
