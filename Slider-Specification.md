@@ -138,11 +138,11 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 ## <a name='States'>6. Dev stories</a>
 
-<a href="https://ibb.co/4gh42LD"><img src="https://i.ibb.co/1JFRMNp/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/HG3nR9w"><img src="https://i.ibb.co/3SQBVP6/Dark-Continuous-Always-visible-label.png" alt="Dark-Continuous-Always-visible-label" border="0"></a>
 
 <a href="https://ibb.co/S7v7c5j"><img src="https://i.ibb.co/HpgpCBS/Dark-Discrete-Always-visible-label.png" alt="Dark-Discrete-Always-visible-label" border="0"></a>
 
-<a href="https://ibb.co/X8CJqZZ"><img src="https://i.ibb.co/rswyVGG/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
+<a href="https://ibb.co/SV5mLCx"><img src="https://i.ibb.co/kq5DdCy/Light-Continuous-Always-visible-label.png" alt="Light-Continuous-Always-visible-label" border="0"></a>
 
 <a href="https://ibb.co/6NgYhc5"><img src="https://i.ibb.co/7b2vcxF/Light-Discrete-Always-visible-label.png" alt="Light-Discrete-Always-visible-label" border="0"></a>
 
