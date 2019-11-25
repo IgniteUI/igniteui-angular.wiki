@@ -98,7 +98,7 @@ Using keyboard arrows to control slider thumb position:
 
 ## <a name='Anatomy'>4. Anatomy</a>
 
-<a href="https://ibb.co/VTx7kp9"><img src="https://i.ibb.co/PgM7Vzj/Anatomy.png" alt="Anatomy" border="0"></a>
+<a href="https://ibb.co/tQZ8tbQ"><img src="https://i.ibb.co/ckbDHNk/Anatomy.png" alt="Anatomy" border="0"></a>
 
 _The size of the label has to shrink or enlarge based on the data type and size inside the label._
 
