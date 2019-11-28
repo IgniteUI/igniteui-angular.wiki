@@ -31,8 +31,6 @@ Range Date Picker Specification
 
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
-6. [References](#references)
-    
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -147,10 +145,10 @@ All user stories must be satisfied.
 - If there's an already selected date range, `igx-date-range` sill clear the previous selection and let the new date be in the first part of its single input - `NEW_START_VALUE - <empty>`.
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
-The range date picker will only be readonly and changing the selected range will be possible only via the dropdown.
+The range date picker's inputs will be readonly and changing the selected range will be possible only via the calendar.
 
 ### <a id='end-user-experience'>3.2 End user Experience</a>
-The user can select a date range from calendar after opening the dropdown by clicking anywhere on the input.
+The user can select a date range from the calendar after opening the dropdown/dialog by clicking anywhere on either of the inputs.
 
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
@@ -166,6 +164,3 @@ The user can select a date range from calendar after opening the dropdown by cli
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
-
-## <a name='references'>6. References</a>
- - [Angular Material Datepicker](https://material.angular.io/components/datepicker/overview)
