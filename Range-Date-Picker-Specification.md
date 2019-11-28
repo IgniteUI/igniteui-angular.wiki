@@ -1,8 +1,6 @@
 Range Date Picker Specification
 
 ### Contents
-[Revision History](#revision-history)
-
 1. [Overview](#overview)
 
     [Objectives](#objectives)
@@ -35,58 +33,49 @@ Range Date Picker Specification
 
 6. [References](#references)
     
-## <a name='#revision-history'>Revision History</a>
-|Version|User|Date|Notes
-|:---|:---|:---|:---|
-|0.1|Stefan Ivanov|30.10.2019|initial draft|
-
-- [ ] Radoslav Mirchev | Date: 
-- [ ] Konstantin Dinev | Date:
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
 |:---|:---|:---|:---|
-|igniteui-angular||#390|DatePicker - new component - research|
+|igniteui-angular||#390|DateRangePicker - new component - research|
 
 ## <a id='objectives'>Objectives</a>
-Provide an Angular native range date picker widget that extends the igx-datePicker and lets users input or select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
+Provide an Angular native range date picker widget that extends lets select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
 
-The user may only select the start and end of the date range from the calendar that appears in a dropdown below the input field.
+The user may only select the start and end of the date range from the calendar that appears in a dropdown ord dialog below the input field.
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
 The date picker widgets supports the following use scenarios: 
 
 - Highlight todays’ date 
 - Allow fast navigating to the date today 
+- Selecting a range between the currently selected date and todaY
 - Indicate selected date range and have it displayed(in text/input) 
-- Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
+- Allow expand/collapse of the date picker calendar upon events (e.g., range selected) 
 - Allow date range setting programmatically
-- Multiple months displayed
+- Multiple months displayed (default 2)
 - Calendar can display leading and trailing days from the previous and the following month
 - Calendar supports first day of the week customization (e.g. Sunday or Monday)
-- Calendar allows navigation to other months/years  
+- Calendar allows navigation to other months/years
 - Date display format is customizable
-- Input Field integration 
-- Allow Hide/Show input label.
-- Allow customization of input label.
 
 ### <a id='as-an-end-user'>As an end user</a>
 - **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
 - **Story 2**: I want to be able to visually differentiate the selected date range.
 - **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
 - **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to make possible for the user to select a range of days upon click/tap on dates.
+- **Story 5**: I want to make it possible for the user to select a range of days upon click/tap on dates.
 - **Story 6**: I want to be able to navigate the calendar with the keyboard.
-- **Story 7**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a range date picker in my application. 
 - **Story 2**: I want to implement a shortcut for the current day.  
-- **Story 3**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
+- **Story 3**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
 - **Story 4**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 5**: I want to have a min width for the dropdown so that is doesn't get squeezed and distorted if the input is too narrow.
-- **Story 6**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CLOSE button or add a third one.
-- **Story 7**: I want to have a mechanism for canceling the closing of the date picker dropdown.
+- **Story 6**: I want to have a mechanism for canceling the closing of the date picker dropdown.
+- **Story 7**: I want to have a default template which does not require any additional configuration.
+- **Story 8**: I want to be able to bind ngModel to the range date picker.
+- **Story 9**: I want to be able to use the range date picker in Angular forms.
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
