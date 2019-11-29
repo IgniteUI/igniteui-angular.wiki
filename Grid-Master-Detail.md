@@ -22,10 +22,11 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stefan Ivanov   | November 01, 2019 | Initial draft           |
-| 0.2       | Maya Kirova| November 01, 2019 | Initial draft for Developer Experience and ApIs |
+| 0.2       | Maya Kirova     | November 01, 2019 | Initial draft for Developer Experience and ApIs |
+| 0.3       | Stamen Stoychev | November 29, 2019 | Navigation changes      |
 
 - [ ] Radoslav Karaivanov | Date:
-- [ ] Stamen Stoychev | Date:
+- [x] Stamen Stoychev | Date: 11/29/2019
 - [x] Konstantin Dinev | Date: 11/01/2019
 
 ## <a name='overview'>2. Overview</a>
@@ -171,7 +172,7 @@ No header expand/collapse indicator is available out of the box.
 
     When navigating with `Shift` + `Tab` inside master rows navigation works like in normal grid.
 
-    When navigating with `Shift` + `Tab` and the next element is a details row, the last focusable element in the template will take focus (if the template contains focusable elements), if there is no focusable element inside then the details row will take focus. When the last focusable element inside the template is reached, hitting tab will move focus to the details row. After hitting shift again the focus will move to the previous data row.
+    When navigating with `Shift` + `Tab` and the next element is a details row, the whole row will take focus and then one of two things will occur. Another `Shift` + `Tab` will focus the last available cell in the previous row. Alternatively, hitting `Tab` will tab through the template content (if the template contains focusable elements).
 
 
 
