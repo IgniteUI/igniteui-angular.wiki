@@ -6,6 +6,7 @@
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinov  | -       | Initial version of the specification|
 | 0.2       | Danail Marinov  | Apr 3, 2019       | Update concerining Filtering Input|
+| 0.3       | Danail Marinov  | Dec 2, 2019       | Update Responsive Versions|
 
 ## Overview
 The filtering row is UI that exposes an input and default filtering condition, for each column it has been enabled on, to the end user. The filtering row reads and modifies the collection of igxGrid filtering conditions, and reacts to changes in the filtering conditions. Each filter in the filtering row reacts when filtering condition/s has been set externally for its corresponding column. The filtering row exposes to the end user a subset of filtering operations that can be applied to the whole grid. The filtering row should replace the current column filter, but should not limit or reduce its functionality, and should enable us to take back the space taken by the filtering icon in each column header for other usage - e.g. Operations UI. The filtering row is not exclusive to a feature-rich grid query UI (advanced filtering UI) and also such other UI should not be exclusive to the filtering row. 
@@ -100,12 +101,11 @@ As a developer I want to create custom filtering conditions.
 
 
 ### UX Solution
-**User journey**
 The user journey starts from Idle state where no filter are applied on the filter row.
 
 
 
-1. **Idle state (no filters applied)**
+**1. Idle state (no filters applied)**
 
 <a href="https://ibb.co/mFqek0"><img src="https://thumb.ibb.co/mFqek0/1-Idle.png" alt="1-Idle" border="0"></a>
 
