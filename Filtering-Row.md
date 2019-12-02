@@ -229,9 +229,11 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 15. **Responsive design**
 
 Default:
+
 <a href="https://ibb.co/j9tG5B1"><img src="https://i.ibb.co/20JP6mf/default.png" alt="default" border="0"></a>
 
 Narrow (below ******px):
+
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/DgkghxX/short.png" alt="short" border="0"></a>
 
 
