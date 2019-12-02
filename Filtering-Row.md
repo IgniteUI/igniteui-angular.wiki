@@ -105,7 +105,7 @@ The user journey starts from Idle state where no filter are applied on the filte
 
 
 
-**1. Idle state (no filters applied)**
+### **1. Idle state (no filters applied)**
 
 <a href="https://ibb.co/mFqek0"><img src="https://thumb.ibb.co/mFqek0/1-Idle.png" alt="1-Idle" border="0"></a>
 
