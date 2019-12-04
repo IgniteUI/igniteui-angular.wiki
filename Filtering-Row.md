@@ -156,6 +156,7 @@ After confirmation, the focus is moved again to the condition selection at the p
 ### **5.Add second filter - input value** 
 
 <a href="https://ibb.co/CwtqKqK"><img src="https://i.ibb.co/CwtqKqK/10-Add-second-filter-input-value.png" alt="10-Add-second-filter-input-value" border="0"></a>
+
 After confirming by pressing ENTER, the focus moves to the input value of the input. In addition, second chip in EDIT mode and AND selector before it appear.
 
 
@@ -219,6 +220,7 @@ RESET option turns all changes back to idle state.
 ### **12.Focused filter**
 
 <a href="https://ibb.co/g5OHq0"><img src="https://thumb.ibb.co/g5OHq0/Focused-filter.jpg" alt="Focused-filter" border="0"></a>
+
 When moving through the filter row, the added filter chips may take idle (e.g. chips 1 and 3) or focus state (example chip 2). 
 
 
