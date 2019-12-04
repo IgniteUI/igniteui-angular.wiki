@@ -116,13 +116,16 @@ As an end user, before applying any filters, on idle state I can see on which co
 ### **2.Edit condition**
 
 <a href="https://ibb.co/nsm3V0"><img src="https://thumb.ibb.co/nsm3V0/2-Edit-condition-1st-time-selection-preselected-value.jpg" alt="2-Edit-condition-1st-time-selection-preselected-value" border="0"></a>
+
 When the user opens the dropdown menu for first time, there is a preselected condition. As to the input, that is reflected only on the icon, while the placeholder text always informs the user that after selecting condition has to type input value. If the user closes the dropdown using ESC, he can open it again (if the focus is on the condition icon) using SPACE or ENTER.
 
 <a href="https://ibb.co/kzQDCf"><img src="https://thumb.ibb.co/kzQDCf/3.jpg" alt="3" border="0"></a>
+
 Here are shown both selected and focus state, e.g. when the user has selected a condition and then navigates through the dropdown with the keyboard arrows. 
 
 
 <a href="https://ibb.co/mqazJL"><img src="https://thumb.ibb.co/mqazJL/4.jpg" alt="4" border="0"></a>
+
 Here is shown the case when the user has selected a condition, closes the dropdown, then opens it again for re-edit and the dropdown displays initially user's previous selection.
 
 As an end user, I want to apply filter on e.g. Subject column. I can trigger the filter-row edit mode by clicking on the transparent chip with the mouse or by going to the cell that belongs to the filter row and is below the Subject header cell by using the keyboard and pressing ENTER. Triggering the filter row edit mode includes visual change to the Subject column header cell and the whole filter row. These two cells are visually consistent and unified. The filter row extends and overlaps all other cells along the filter row till reaching the both ends of viewport of the grid  (that reflects even if horizontal scrolling is available). Meaningful animation (e.g. https://storage.googleapis.com/spec-host-backup/mio-design%2Fassets%2F1RJ1TKFFa6qwYLHOlmSvCvBguYlHGSUiM%2F01-tweening.mp4) with base point starts from the filter row cell on focus.
@@ -138,12 +141,14 @@ After selecting condition with the keyboard arrows and confirming with ENTER, th
 
 
 <a href="https://ibb.co/igB1iL"><img src="https://thumb.ibb.co/igB1iL/6-Null-condition.jpg" alt="6-Null-condition" border="0"></a>
+
 If the condition is Null which does not let the user type input value, the input value displays as a placeholder only text "Null" and that text cannot be edited by the user. The filter chip also displays both the Null icon and text "Null".
 
 
 ### **4.Add second filter - condition** 
  
 <a href="https://ibb.co/fCPbHf"><img src="https://thumb.ibb.co/fCPbHf/9-Add-second-filter-condition-selection.jpg" alt="9-Add-second-filter-condition-selection" border="0"></a>
+
 After confirmation, the focus is moved again to the condition selection at the prefix of the input. The previously edited chip goes from EDIT mode to IDLE state.
 
 
@@ -159,6 +164,7 @@ After confirming by pressing ENTER, the focus moves to the input value of the in
 ### **6.One filter only added** 
 
 <a href="https://ibb.co/nFRyxf"><img src="https://thumb.ibb.co/nFRyxf/8-One-filter-only-added.jpg" alt="8-One-filter-only-added" border="0"></a>
+
 If as a user, I want to have only one filter, I can close the EDIT mode of the filter.
 
 
@@ -183,6 +189,7 @@ After confirming selection of the condition, again the focus moves first to the 
 ### **9.Add filter to another column**
 
 <a href="https://ibb.co/jbWsOL"><img src="https://thumb.ibb.co/jbWsOL/Add-filter-to-another-column.jpg" alt="Add-filter-to-another-column" border="0"></a>
+
 If I, as an end user, want to add filter to another column, I can just select another column (even while being in EDIT mode for another column). When going into EDIT mode for another column, the changes made so far for the previous column, apply live and stay saved. After closing EDIT mode, all applied so far changes stay saved and active.
 
 
@@ -190,6 +197,7 @@ If I, as an end user, want to add filter to another column, I can just select an
 ### **10.Mutliple filters added**
 
  <a href="https://ibb.co/nakK3L"><img src="https://thumb.ibb.co/nakK3L/Mutliple-filters-added.jpg" alt="Mutliple-filters-added" border="0"></a> 
+
 After closing the EDIT mode of the filter row, it changes to VIEW mode and adopts the colors from the header. There are no visual changes of the style of the applied filters, but there are changes of the AND/OR selector, which significantly smaller in order to save space. If the width of the column is too small and does not let all filters to be visible, we have two cases:
 - in the first case we can place at least one filter fully, after that is placed VIEW MORE icon which indicates that there is hidden filters and/or conditions; clicking on VIEW MORE icon enters EDIT mode for that column and puts focus on the first filter chip. Clicking on the visible full filter chip also enters EDIT mode for that column.
 - in case that there are more than one visible chips in VIEW MODE and, for example, the user selects the second chip, then he enters EDIT mode with focus on the second (the selected) chip.
@@ -203,6 +211,7 @@ If I, as an end user, want to edit some of the chips that has been added, I can 
 ### **11.Reset filters**
 
 <a href="https://ibb.co/hi5K3L"><img src="https://thumb.ibb.co/hi5K3L/Reset-all-filters.jpg" alt="Reset-all-filters" border="0"></a>
+
 RESET option turns all changes back to idle state.
 
 
@@ -217,6 +226,7 @@ When moving through the filter row, the added filter chips may take idle (e.g. c
 ### **13.Focused and selected filter**
 
 <a href="https://ibb.co/mjwFcf"><img src="https://thumb.ibb.co/mjwFcf/Focused-and-selected-filter.jpg" alt="Focused-and-selected-filter" border="0"></a>
+
 If I, as an end user, want to re-edit chip that has already been added (the chip goes to FOCUSED AND SELECTED STATE), I have to select it or navigate with TAB/SHIFT+TAB to reach it and after it is focused, I have to click ENTER. Then, its current settings, such as the condition and the input value, are applied to the input in the left side of the filter row. When I finish editing the filter chip and confirm it with ENTER, the focus is moved on the dropdown for selecting condition for a new chip filter.
 
 
