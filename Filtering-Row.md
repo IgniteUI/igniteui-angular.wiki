@@ -230,9 +230,9 @@ Here are shown the cases when having grid row selection (e.g. GroupBy case) both
 
 Default:
 
-<a href="https://ibb.co/j9tG5B1"><img src="https://i.ibb.co/20JP6mf/default.png" alt="default" border="0"></a>
+<a href="https://ibb.co/h7M6Yjw"><img src="https://i.ibb.co/r7tjdSN/default.png" alt="default" border="0"></a>
 
-Narrow (below ******px):
+Narrow (below 432px):
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/DgkghxX/short.png" alt="short" border="0"></a>
 
