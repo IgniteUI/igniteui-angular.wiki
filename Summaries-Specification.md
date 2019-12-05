@@ -92,7 +92,7 @@ As a user, I want to:
 * **ZK** all data records are accessible from each column
 * each summary type has a label (min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
-* all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting. Summary results are also aligned depending on the type of data in the corresponding column.
+* all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting.
 * When filtering is applied, the summaries are recalculated and show a function of the filtered data only.
 * Summary row indentation based on Summary level – Possible improvements? Stefan to provide possible solutions
 * Summaries with paging, open summary on next page – Follow GroupBy example, summaries should be rendered only in the next page.
