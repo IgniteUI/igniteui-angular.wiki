@@ -4,6 +4,7 @@
 |0.1|Stefan Ivanov|2018|initial draft|
 |0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
+|0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 
 - [x] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
@@ -43,6 +44,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 * have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 * be able to close the drop-down and discard any changes via a CANCEL button or click outside the drop-down (identical behavior to hitting the ESC key)
+* on user interaction with the calendar, the input should always be focused (with modal dialog or dropdown), except in the case of dropdown with outside click, when the component shouldn't do anything. This will allow to click on another focusable element.
 
 ### User Interface
 
