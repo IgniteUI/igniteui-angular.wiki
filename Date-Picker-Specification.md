@@ -170,6 +170,8 @@ The develop will be able to specify if the date picker is editable or readonly.
 ### <a id='end-user-experience'>3.2 End user Experience</a>
 If the date picker is editable, when the user clicks on the input - he will be able to type date. He can select a date from calendar if he clicks on the calendar icon on the right. He can also delete the text input value using clear button.
 
+On user interaction with the calendar, the input should always be focused (with modal dialog or dropdown), except in case of dropdown with outside click, when the component shouldn't do anything. This will allow to click on another focusable element.
+
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
 * `Alt + Down Arrow` - Open the drop-down calendar and focus the calendar
