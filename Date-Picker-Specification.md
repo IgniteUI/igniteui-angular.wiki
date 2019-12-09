@@ -32,6 +32,7 @@ Date Picker Specification
 |0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
 |0.2|Stefan Ivanov|22.11.2018||
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
+|0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 
 - [x] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
