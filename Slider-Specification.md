@@ -324,7 +324,7 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 ### Events
 |Name|Description|Cancelable|Parameters|
 |:--|:--|:--|:--|
-|onValueChange|This event is emitted when user has stopped interacting with the thumb and value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
+|onValueChange| This event is emitted every time the value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
 
 ## <a name='test-scenarios'>6. Test Scenarios</a>
 ### Automation
