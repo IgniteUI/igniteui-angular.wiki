@@ -7,7 +7,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Zdravko Kolev   | June 10, 2019      | Initial version         |
-| 0.2       | Nadia Robakova   | January 1, 2020      | Move tests guidelines to new file     |
+| 0.2       | Nadia Robakova   | January 10, 2020      | Move tests guidelines to new file     |
 
 
 - [ ] Radoslav Karaivanov | Date:
