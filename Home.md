@@ -7,6 +7,7 @@
 * [Ignite UI for Angular versioning](/IgniteUI/igniteui-angular/wiki/Ignite-UI-for-Angular-versioning)
 * [How to log an issue](/IgniteUI/igniteui-angular/wiki/How-to-log-an-Issue-on-Github)
 * [Update Migrations](https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)
+* [Test Implementation Guidelines](https://github.com/IgniteUI/igniteui-angular/wiki/Test-implementation-guidelines-for-Ignite-UI-for-Angular)
 
 ### Components' Specifications
 
