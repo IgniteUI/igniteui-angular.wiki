@@ -77,13 +77,16 @@
 * [Combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-(Component))
 * [Calendar](https://github.com/IgniteUI/igniteui-angular/wiki/igxCalendar-Specification)
 * [Calendar Views](https://github.com/IgniteUI/igniteui-angular/wiki/Calendar-Views-Specification)
+* [Date Editor Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Editor-Specification)*
 * [Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Picker-Specification)
 * [Range Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Range-Date-Picker-Specification)
 * [Dock Manager](https://github.com/IgniteUI/igniteui-angular/wiki/Dock-Manager-Specification)
 
+
 ### Directives' Specifications
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
 * [Mask Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Mask-Directive-Specification)
+* [Date Editor Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Editor-Specification)*
 * [IgxTextSelection Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxTextSelectionDirective-Specification)
 * [igxFocus Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/igxFocusDirective-Specification)
 * [igxTextHighlight Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxTextHighlight-Directive)
