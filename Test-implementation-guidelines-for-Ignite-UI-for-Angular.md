@@ -3,7 +3,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Zdravko Kolev   | June 10, 2019     | Initial version         |
-| 0.2       | Nikolay Alipiev | January 17, 2020  |          |
+| 0.2       | Nikolay Alipiev | January 17, 2020  | Angular component unit testing |
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Konstantin Dinev | Date:
