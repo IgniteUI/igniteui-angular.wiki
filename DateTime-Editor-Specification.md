@@ -120,7 +120,20 @@ All user stories must be satisfied.
 
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
-* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality. Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
+* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality.
+
+| Key combination | Effect |
+|--|--|
+| Left Arrow | Move one character to the left |
+| Right Arrow | Move one character to the left |
+| CTRL/COMMAND + Left Arrow | Move to the beginning |
+| CTRL/COMMAND + Right Arrow | Move to the end |
+| ALT/OPTION + Left Arrow | Move to the beginning of the date/time section to the left of the current one |
+| ALT/OPTION + Right Arrow | Move to the beginning of the date/time section to the right of the current one |
+| Down Arrow | Pressing down arrow on a date/time section should decrement that part of the edited date |
+| Up Arrow | Pressing up arrow on a date/time section should increment that part of the edited date |
+
+ Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
