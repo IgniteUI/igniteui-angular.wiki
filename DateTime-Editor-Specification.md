@@ -120,7 +120,7 @@ All user stories must be satisfied.
 
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
-* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality. Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
+* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality. Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
