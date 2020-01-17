@@ -37,6 +37,8 @@ Date Editor Specification
 |--------:|------------------|----------------|-------------------------------------------|
 | 0.1     | Nikolay Alipiev  | January 14, 2020 | Initial Draft + Keyboard section |
 | 0.2     | Nikolay Alipiev  | January 16, 2020 | Min and Max values |
+| 0.3     | Nikolay Alipiev  | January 16, 2020 | Validation required |
+
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -102,9 +104,9 @@ All user stories must be satisfied.
 
      -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
 
--  Date Validation (min/max check) – min and max day are settable. If manually inputted, the value is reverted to the set min/max. 
+-  Date Validation (min/max check) – min and max day are settable. If manually inputted, the value is reverted to the set min/max. There is already an [issue](https://github.com/IgniteUI/igniteui-angular/issues/6286) about that.
 
-- Min and Max values - there is already an [issue](https://github.com/IgniteUI/igniteui-angular/issues/6286) about that.
+- Date Validation (required) - [issue](https://github.com/IgniteUI/igniteui-angular/issues/6471)
 
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
