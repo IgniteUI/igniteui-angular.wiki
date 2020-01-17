@@ -2,12 +2,20 @@
 
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Zdravko Kolev   | June 10, 2019      | Initial version         |
+| 0.1       | Zdravko Kolev   | June 10, 2019     | Initial version         |
+| 0.2       | Nikolay Alipiev | January 17, 2020  |          |
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Konstantin Dinev | Date:
 
 ## Test implementation guidelines
+Following Angular tutorials for [component unit testing](https://angular.io/guide/testing#component-class-testing), what they suggest is to directly instantiate the component instead of creating a test fixture. Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
+
+```
+select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
+```
+> Note: In addition to all the unit tests, there is a single test that is responsible for testing if the bandings are properly called. Once this is tested, all other related tests can be unit tests using API.
+
 1. Use separate `describes`. When multiple tests are using the same `testBed`, it should be initialized in a `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
 ```typescript
 describe('IgxGrid - Multi Cell selection', () => {
