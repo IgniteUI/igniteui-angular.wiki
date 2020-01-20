@@ -37,6 +37,7 @@
 | 1.2     | Milko Venkov       | Apr 17, 2019 | Remove cancelable events                  |
 | 1.3     | Milko Venkov       | Sep 13, 2019 | Container position strategy               |
 | 1.4     | Alexander Marinov  | Oct 29, 2019 | API update. setOffset method added        |
+| 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. add onPositioned event        |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
@@ -180,13 +181,14 @@ Developers are able to show a Component or ElementRef at desired position.
 
 `IgxOverlayService`
 
-   | Name        | Description                         | Cancelable | Parameters |
-   |-------------|-------------------------------------|------------|------------|
-   |onOpening    | Emitted before overlay shows        | false      |            |
-   |onOpened     | Emitted after overlay shows         | false      |            |
-   |onClosing    | Emitted before overlay hides        | false      |            |
-   |onClosed     | Emitted after overlay hides         | false      |            |
-   |onAnimation  | Emitted before animation is started | false      |            |
+| Name        | Description                                   | Cancelable | Parameters |
+|-------------|-----------------------------------------------|------------|------------|
+|onOpening    | Emitted before overlay shows                  | true       |            |
+|onPositioned | Emitted after overlay's content is positioned | false      |            |
+|onOpened     | Emitted after overlay shows                   | false      |            |
+|onClosing    | Emitted before overlay hides                  | true       |            |
+|onClosed     | Emitted after overlay hides                   | false      |            |
+|onAnimation  | Emitted before animation is started           | false      |            |
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
