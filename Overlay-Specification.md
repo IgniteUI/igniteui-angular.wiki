@@ -37,7 +37,7 @@
 | 1.2     | Milko Venkov       | Apr 17, 2019 | Remove cancelable events                  |
 | 1.3     | Milko Venkov       | Sep 13, 2019 | Container position strategy               |
 | 1.4     | Alexander Marinov  | Oct 29, 2019 | API update. setOffset method added        |
-| 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. add onPositioned event        |
+| 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. Add onPositioned event        |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
