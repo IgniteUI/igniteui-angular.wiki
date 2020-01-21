@@ -80,25 +80,19 @@ The date picker widgets supports the following use scenarios:
 - **Story 2**: I want to be able to visually differentiate the current day.
 - **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
 - **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates. Editable date picker allows only for a single date selection and if the use case requires range selection, two editable date pickers should be used.
-- **Story 6**: I want to edit date in a text input when the date picker is editable.
-- **Story 7**: I want to clear the entered value in the input using clear button when the date picker is editable. 
-- **Story 8**: I want to either type in a date inside the input or select it from the dropdown when the date picker is editable
-- **Story 9**: I want to be able to navigate the calendar with the keyboard
+- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates.
+- **Story 6**: I want to either type in a date inside the input or select it from the dropdown when the date picker
+- **Story 7**: I want to be able to navigate the calendar with the keyboard
 
 ![](https://i.ibb.co/kX0K8L4/15th.png)
 ![](https://i.ibb.co/QHcB1Q2/22nd.png)
 ![](https://i.ibb.co/xmv7Wpr/23rd.png)
 
-- **Story 10**: I want to be able to iterate the date portion inside the input with the up (increase) and down (decrease) arrow keys.
-
-![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
-
-- **Story 11**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
+- **Story 8**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
 
 ![](https://i.ibb.co/kX0K8L4/15th.png)
 
-- **Story 12**: I want to be able to select the current date upon clicking on the TODAY button, which will also close the drop-down.
+- **Story 9**: I want to be able to select the current date upon clicking on the TODAY button, which will also close the drop-down.
 
 ![](https://i.ibb.co/kX0K8L4/15th.png)
 
