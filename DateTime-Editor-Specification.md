@@ -64,8 +64,9 @@ The date editor directive supports the following user scenarios:
 - **Story 3**: I want to edit the date in the input when the date editor is editable.
 - **Story 4**: I want to clear the entered value in the input using clear button.
 - **Story 5**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
-- **Story 6**:
-- **Story 7**:
+- **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
+- **Story 7**: I want to have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
+- **Story 8**: On user interaction with the dialog/dropdown list, I expect that the input should always be focused, except in the case of outside click.
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date editor in my application. 
@@ -74,8 +75,12 @@ The date editor directive supports the following user scenarios:
 - **Story 4**: I want to define a mask specifying the date/time format and separators.
 - **Story 5**: I want to have validation for min and max allowable date/time.
 - **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date
-- **Story 7**:
-- **Story 8**:
+- **Story 7**: I want to be able to set a default date/time value for the editor
+- **Story 8**: I want to be able to enable/disable(default) the spinning when incrementing/decrementing a time portion through a boolean option e.g. limitSpin.
+- **Story 9**: I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03.
+- **Story 10**: I want to specify of incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
+- **Story 11**: I want to have the date/time automatically set to the default value when the user clears it.
+
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
@@ -132,6 +137,7 @@ All user stories must be satisfied.
 - Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
 
 ![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
+![](https://i.ibb.co/jh8KqRL/Iterating.png)
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
 
