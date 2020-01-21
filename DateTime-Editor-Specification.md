@@ -40,7 +40,8 @@ Date Editor Specification
 | 0.3     | Nikolay Alipiev  | January 17, 2020 | Validation required |
 | 0.4     | Nikolay Alipiev  | January 17, 2020 | Validation - preventing invalid input |
 | 0.5     | Stefan Ivanov  | January 21, 2020 | User and Developer Stories |
-| 0.6     |    | January **, 2020 |  |
+| 0.6     | Boris Penkov   | January 21, 2020 | User and Developer Stories |
+| 0.7     |    | January **, 2020 |  |
 
 - [ ] Nikolay Alipiev  | Date:
 - [ ] Konstantin Dinev | Date:
@@ -68,6 +69,11 @@ The date editor directive supports the following user scenarios:
 - **Story 7**: I want to have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 - **Story 8**: On user interaction with the dialog/dropdown list, I expect that the input should always be focused, except in the case of outside click.
 - **Story 9**: I want to be able to select a date/time range via the date/time editor via a respective mask.
+- **Story 10**: If the text within the editor exceeds the editor's width I want it to show as many characters as possible, followed by "...".
+- **Story 11**: I want the editor to have visual buttons which can be used to increment/decrement the editor's currently selected part.
+- **Story 12**: I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. A similar functionality should apply for `HH:mm:ss`.
+- **Story 13**: I want to see a cue that tells me the date/time I've entered is invalid.
+
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date editor in my application. 
@@ -83,6 +89,15 @@ The date editor directive supports the following user scenarios:
 - **Story 11**: I want to have the date/time automatically set to the default value when the user clears it.
 - **Story 12**: I want to be able to bind ngModel to the range date picker.
 - **Story 13**: I want to be able to use the range date picker in Angular forms.
+- **Story 13**: I want to have a default min value for the editor.
+- **Story 14**: I want the editor to unobtrusively correct any invalid inputs that I enter.
+- **Story 15**: I want to be able to specify the step at which the selected date/time part will be incremented/decremented.
+- **Story 16**: I want to be able to toggle the enforcement of min and max properties during form validation.
+- **Story 17**: I want to be informed that the editor has been `blurred`, `focused`.
+- **Story 18**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
+- **Story 19**: I want to be able to programatically blurr and focus the editor.
+
+
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
