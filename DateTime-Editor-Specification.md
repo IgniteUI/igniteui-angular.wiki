@@ -67,6 +67,7 @@ The date editor directive supports the following user scenarios:
 - **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 - **Story 7**: I want to have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 - **Story 8**: On user interaction with the dialog/dropdown list, I expect that the input should always be focused, except in the case of outside click.
+- **Story 9**: I want to be able to select a date/time range via the date/time editor via a respective mask.
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date editor in my application. 
@@ -80,7 +81,8 @@ The date editor directive supports the following user scenarios:
 - **Story 9**: I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03.
 - **Story 10**: I want to specify of incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
 - **Story 11**: I want to have the date/time automatically set to the default value when the user clears it.
-
+- **Story 12**: I want to be able to bind ngModel to the range date picker.
+- **Story 13**: I want to be able to use the range date picker in Angular forms.
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
