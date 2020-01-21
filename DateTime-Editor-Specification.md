@@ -126,10 +126,10 @@ All user stories must be satisfied.
 |--|--|
 | Left Arrow | Move one character to the left |
 | Right Arrow | Move one character to the left |
-| CTRL/COMMAND + Left Arrow | Move to the beginning |
-| CTRL/COMMAND + Right Arrow | Move to the end |
-| ALT/OPTION + Left Arrow | Move to the beginning of the date/time section to the left of the current one |
-| ALT/OPTION + Right Arrow | Move to the beginning of the date/time section to the right of the current one |
+| Home | Move to the beginning |
+| End | Move to the end |
+| CTRL/COMMAND + Left Arrow | Move to the beginning of the date/time section - current one or left one |
+| CTRL/COMMAND + Right Arrow | Move to the end of the date/time section - current on or right one |
 | Down Arrow | Pressing down arrow on a date/time section should decrement that part of the edited date |
 | Up Arrow | Pressing up arrow on a date/time section should increment that part of the edited date |
 
