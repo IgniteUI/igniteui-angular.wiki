@@ -39,6 +39,8 @@ Date Editor Specification
 | 0.2     | Nikolay Alipiev  | January 16, 2020 | Min and Max values |
 | 0.3     | Nikolay Alipiev  | January 17, 2020 | Validation required |
 | 0.4     | Nikolay Alipiev  | January 17, 2020 | Validation - preventing invalid input |
+| 0.5     | Stefan Ivanov  | January 21, 2020 | User and Developer Stories |
+| 0.6     |    | January **, 2020 |  |
 
 
 ## <a id="overview">1. Overview</a>
@@ -54,10 +56,23 @@ The date editor directive supports the following user scenarios:
 
 
 ### <a id='as-an-end-user'>As an end user</a>
-- **Story 1**: 
+- **Story 1**: I want to be able to visually identify what day is selected.
+- **Story 2**: I want to be able to increment/decrement the date/time section where my cursor currently is with the keyboard arrows up/down.
+- **Story 3**: I want to edit the date in the input when the date editor is editable.
+- **Story 4**: I want to clear the entered value in the input using clear button.
+- **Story 5**:
+- **Story 6**:
+- **Story 7**:
 
 ### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: 
+- **Story 1**: I want to be able to implement a date editor in my application. 
+- **Story 2**: I want to be able to configure the editor as editable(default value), readonly and disabled.
+- **Story 3**: I want to implement a shortcut for the current day.
+- **Story 4**:
+- **Story 5**:
+- **Story 6**:
+- **Story 7**:
+- **Story 8**:
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
@@ -111,6 +126,9 @@ All user stories must be satisfied.
 
 - Date Validation (required) - [issue](https://github.com/IgniteUI/igniteui-angular/issues/6471)
 
+- Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
+
+![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
 
@@ -130,8 +148,9 @@ All user stories must be satisfied.
 | End | Move to the end |
 | CTRL/COMMAND + Left Arrow | Move to the beginning of the date/time section - current one or left one |
 | CTRL/COMMAND + Right Arrow | Move to the end of the date/time section - current on or right one |
-| Down Arrow | Pressing down arrow on a date/time section should decrement that part of the edited date |
-| Up Arrow | Pressing up arrow on a date/time section should increment that part of the edited date |
+| Down Arrow | On a date/time section should decrement that part of the edited date |
+| Up Arrow | On a date/time section should increment that part of the edited date |
+| CTRL+; | Sets the current date and time as value of the editor |
 
  Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
