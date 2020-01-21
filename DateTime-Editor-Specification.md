@@ -42,6 +42,9 @@ Date Editor Specification
 | 0.5     | Stefan Ivanov  | January 21, 2020 | User and Developer Stories |
 | 0.6     |    | January **, 2020 |  |
 
+- [ ] Nikolay Alipiev  | Date:
+- [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date:
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -60,17 +63,17 @@ The date editor directive supports the following user scenarios:
 - **Story 2**: I want to be able to increment/decrement the date/time section where my cursor currently is with the keyboard arrows up/down.
 - **Story 3**: I want to edit the date in the input when the date editor is editable.
 - **Story 4**: I want to clear the entered value in the input using clear button.
-- **Story 5**:
+- **Story 5**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
 - **Story 6**:
 - **Story 7**:
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date editor in my application. 
 - **Story 2**: I want to be able to configure the editor as editable(default value), readonly and disabled.
-- **Story 3**: I want to implement a shortcut for the current day.
-- **Story 4**:
-- **Story 5**:
-- **Story 6**:
+- **Story 3**: I expect to have keyboard navigation out of the box.
+- **Story 4**: I want to define a mask specifying the date/time format and separators.
+- **Story 5**: I want to have validation for min and max allowable date/time.
+- **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date
 - **Story 7**:
 - **Story 8**:
 
