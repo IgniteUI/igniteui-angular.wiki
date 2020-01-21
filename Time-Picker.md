@@ -5,8 +5,9 @@
 |0.2|Stefan Ivanov|22.11.2018|adding dropdown stories|
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
 |0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
+|0.5|Stefan Ivanov|21.01.2020|moving stories for the editor in its specification|
 
-- [x] Borislav Kulov | Date: 07.05.2019
+- [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
 - [ ] Slav Karaslavov | Date:
 
