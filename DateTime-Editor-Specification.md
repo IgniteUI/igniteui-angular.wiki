@@ -41,7 +41,8 @@ Date Editor Specification
 | 0.4     | Nikolay Alipiev  | January 17, 2020 | Validation - preventing invalid input |
 | 0.5     | Stefan Ivanov  | January 21, 2020 | User and Developer Stories |
 | 0.6     | Boris Penkov   | January 21, 2020 | User and Developer Stories |
-| 0.7     |    | January **, 2020 |  |
+| 0.7     | Boris Penkov   | January 22, 2020 | User and Developer Stories |
+| 0.8     |    | January **, 2020 |  |
 
 - [ ] Nikolay Alipiev  | Date:
 - [ ] Konstantin Dinev | Date:
@@ -63,21 +64,21 @@ The date editor directive supports the following user scenarios:
 - **Story 1**: I want to be able to visually identify what day is selected.
 - **Story 2**: I want to be able to increment/decrement the date/time section where my cursor currently is with the keyboard arrows up/down.
 - **Story 3**: I want to edit the date in the input when the date editor is editable.
-- **Story 4**: I want to clear the entered value in the input using clear button.
+- **Story 4**: I want to clear the entered value in the input using a `clear` button.
 - **Story 5**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
 - **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
 - **Story 7**: I want to have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
 - **Story 8**: On user interaction with the dialog/dropdown list, I expect that the input should always be focused, except in the case of outside click.
 - **Story 9**: I want to be able to select a date/time range via the date/time editor via a respective mask.
 - **Story 10**: If the text within the editor exceeds the editor's width I want it to show as many characters as possible, followed by "...".
-- **Story 11**: I want the editor to have visual buttons which can be used to increment/decrement the editor's currently selected part.
-- **Story 12**: I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. A similar functionality should apply for `HH:mm:ss`.
+- **Story 11**: I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected part.
+- **Story 12**: I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. Similar functionality should apply for `HH:mm:ss`.
 - **Story 13**: I want to see a cue that tells me the date/time I've entered is invalid.
 
 
 ### <a id='as-a-developer'>As a developer</a>
 - **Story 1**: I want to be able to implement a date editor in my application. 
-- **Story 2**: I want to be able to configure the editor as editable(default value), readonly and disabled.
+- **Story 2**: I want to be able to configure the editor as editable(default value), read-only and disabled.
 - **Story 3**: I expect to have keyboard navigation out of the box.
 - **Story 4**: I want to define a mask specifying the date/time format and separators.
 - **Story 5**: I want to have validation for min and max allowable date/time.
@@ -87,7 +88,7 @@ The date editor directive supports the following user scenarios:
 - **Story 9**: I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03.
 - **Story 10**: I want to specify of incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
 - **Story 11**: I want to have the date/time automatically set to the default value when the user clears it.
-- **Story 12**: I want to be able to bind ngModel to the range date picker.
+- **Story 12**: I want to be able to bind `ngModel` to the range date picker.
 - **Story 13**: I want to be able to use the range date picker in Angular forms.
 - **Story 13**: I want to have a default min value for the editor.
 - **Story 14**: I want the editor to unobtrusively correct any invalid inputs that I enter.
@@ -95,8 +96,9 @@ The date editor directive supports the following user scenarios:
 - **Story 16**: I want to be able to toggle the enforcement of min and max properties during form validation.
 - **Story 17**: I want to be informed that the editor has been `blurred`, `focused`.
 - **Story 18**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
-- **Story 19**: I want to be able to programatically blurr and focus the editor.
-
+- **Story 19**: I want to be able to programmatically blur and focus the editor.
+- **Story 20**: I want to be able to set locale settings in a simple manner - `shortDate, longDate, etc`.
+- **Story 21**: I want to be able to validate the editor's state after a valid date has been entered; partial dates and empty date parts should result in an invalid state. This should apply for the time segment of the editor - since the initial time 00:00:00 is a valid state.
 
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
@@ -176,7 +178,7 @@ All user stories must be satisfied.
 | CTRL/COMMAND + Right Arrow | Move to the end of the date/time section - current on or right one |
 | Down Arrow | On a date/time section should decrement that part of the edited date |
 | Up Arrow | On a date/time section should increment that part of the edited date |
-| CTRL+; | Sets the current date and time as value of the editor |
+| CTRL+; | Sets the current date and time as the value of the editor |
 
  Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
