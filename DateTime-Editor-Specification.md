@@ -188,13 +188,13 @@ All user stories must be satisfied.
 
 # <a name='tests'>4. Test Scenarios
 Format:
- * Input format:
+ Input format:
   * Should correctly display input format during user input.
   * Should correctly format - Pasting/inserting not fully formatted dates.
    * input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
    * input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
 
- * Display format:
+ Display format:
   * Should apply the display format defined
    * Numeric - Y, YY, YYYY, M, MM, D, DD
    * Short month name – MMM / Jan
