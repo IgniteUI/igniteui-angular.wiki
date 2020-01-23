@@ -214,6 +214,7 @@ Keyboard Navigation:
  * Alt+ArrowRight: starting from first period start position(first possible position in the mask) – carret should jump to the end of the same period upon Alt+ArrowRight.
  * Alt+ArrowLeft: starting from the last period’s end position, carret should  jump to the start of the same period upon Alt+ArrowLeft..
  * Alt+ArrowRight OR Alt+ArrowLeft: From any other position than the first or last in the mask – the carret should go to ne next period and be at the same (start OR end) position at all time.
+
  Value:
  * Min/Max Value specified [*1] – workflow1 – directly manage value
  * Should prevent user input if the input is outside min/max values defined.
