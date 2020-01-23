@@ -187,7 +187,7 @@ All user stories must be satisfied.
  Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
 # <a name='tests'>4. Test Scenarios
-Format:
+Format: 
  Input format:
   * Should correctly display input format during user input.
   * Should correctly format - Pasting/inserting not fully formatted dates.
