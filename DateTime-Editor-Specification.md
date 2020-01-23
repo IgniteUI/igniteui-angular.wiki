@@ -188,6 +188,7 @@ All user stories must be satisfied.
 
 # <a name='tests'>4. Test Scenarios
 Format: 
+
  Input format:
   * Should correctly display input format during user input.
   * Should correctly format - Pasting/inserting not fully formatted dates.
