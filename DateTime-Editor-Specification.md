@@ -70,14 +70,9 @@ The date editor directive supports the following user scenarios:
 - **Story 3**: I want to edit the date in the input when the date editor is editable.
 - **Story 4**: I want to clear the entered value in the input using a `clear` button.
 - **Story 5**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
-- **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus through a subtle background coloring
-- **Story 7**: I want to have a visual cue about the portion of the time that is currently hovered by coloring the text accordingly
-- **Story 8**: On user interaction with the dialog/dropdown list, I expect that the input should always be focused, except in the case of outside click.
-- **Story 9**: I want to be able to select a date/time range via the date/time editor via a respective mask.
-- **Story 10**: If the text within the editor exceeds the editor's width I want it to show as many characters as possible, followed by "...".
-- **Story 11**: I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected part.
-- **Story 12**: I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. Similar functionality should apply for `HH:mm:ss`.
-- **Story 13**: I want to see a cue that tells me the date/time I've entered is invalid.
+- **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background / text coloring
+- **Story 7**: (optional)I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected part.
+- **Story 8**: (optional)I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. Similar functionality should apply for `HH:mm:ss`.
 
 
 ### <a id='as-a-developer'>As a developer</a>
@@ -85,7 +80,7 @@ The date editor directive supports the following user scenarios:
 - **Story 2**: I want to be able to configure the editor as editable(default value), read-only and disabled.
 - **Story 3**: I expect to have keyboard navigation out of the box.
 - **Story 4**: I want to define a mask specifying the date/time format and separators.
-- **Story 5**: I want to have validation for min and max allowable date/time.
+- **Story 5**: I want to have validation for min and max allowable date/time and show a visual cue when these limits are exceeded.
 - **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date
 - **Story 7**: I want to be able to set a default date/time value for the editor
 - **Story 8**: I want to be able to enable/disable(default) the spinning when incrementing/decrementing a time portion through a boolean option e.g. limitSpin.
