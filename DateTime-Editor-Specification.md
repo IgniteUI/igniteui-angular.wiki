@@ -81,23 +81,17 @@ The date editor directive supports the following user scenarios:
 - **Story 3**: I expect to have keyboard navigation out of the box.
 - **Story 4**: I want to define a mask specifying the date/time format and separators.
 - **Story 5**: I want to have validation for min and max allowable date/time and show a visual cue when these limits are exceeded.
-- **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date
-- **Story 7**: I want to be able to set a default date/time value for the editor
-- **Story 8**: I want to be able to enable/disable(default) the spinning when incrementing/decrementing a time portion through a boolean option e.g. limitSpin.
+- **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date and it will roll to 22/02/2020
+- **Story 7**: I want to have validation on blur for date/time formats e.g. 30/02/2020 is not a valid date and on blur it will be changed to nearest valid calendar date 29/02/2020
+- **Story 8**: I want to be able to set a default date/time value for the editor
 - **Story 9**: I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03.
 - **Story 10**: I want to specify of incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
-- **Story 11**: I want to have the date/time automatically set to the default value when the user clears it.
-- **Story 12**: I want to be able to bind `ngModel` to the range date picker.
-- **Story 13**: I want to be able to use the range date picker in Angular forms.
-- **Story 13**: I want to have a default min value for the editor.
-- **Story 14**: I want the editor to unobtrusively correct any invalid inputs that I enter.
-- **Story 15**: I want to be able to specify the step at which the selected date/time part will be incremented/decremented.
-- **Story 16**: I want to be able to toggle the enforcement of min and max properties during form validation.
-- **Story 17**: I want to be informed that the editor has been `blurred`, `focused`.
-- **Story 18**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
-- **Story 19**: I want to be able to programmatically blur and focus the editor.
-- **Story 20**: I want to be able to set locale settings in a simple manner - `shortDate, longDate, etc`.
-- **Story 21**: I want to be able to validate the editor's state after a valid date has been entered; partial dates and empty date parts should result in an invalid state. This should apply for the time segment of the editor - since the initial time 00:00:00 is a valid state.
+- **Story 11**: I want to be able to bind `ngModel`.
+- **Story 12**: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented.
+- **Story 13**: (?explore?)I want to be able to toggle the enforcement of min and max properties during form validation.
+- **Story 14**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
+- **Story 15**: I want to be able to set locale settings in a simple manner - `shortDate, longDate, etc`.
+- **Story 16**: I want to be able to validate the editor's state after a valid date has been entered; partial dates and empty date parts should result in an invalid state. This should apply for the time segment of the editor - since the initial time 00:00:00 is a valid state.
 
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
