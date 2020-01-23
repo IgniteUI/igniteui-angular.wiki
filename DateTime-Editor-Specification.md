@@ -188,46 +188,46 @@ All user stories must be satisfied.
 
 # <a name='tests'>4. Test Scenarios
 Format:
- *Input format:
-  *Should correctly display input format during user input.
-  *Should correctly format - Pasting/inserting not fully formatted dates.
-   *input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
-   *input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
+ * Input format:
+  * Should correctly display input format during user input.
+  * Should correctly format - Pasting/inserting not fully formatted dates.
+   * input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
+   * input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
 
- *Display format:
-  *Should apply the display format defined
-   *Numeric - Y, YY, YYYY, M, MM, D, DD
-   *Short month name – MMM / Jan
-   *Full month name – MMMM / January
-   *Short day name – DDD / Mon
-   *Full day name – DDDD / Monday
+ * Display format:
+  * Should apply the display format defined
+   * Numeric - Y, YY, YYYY, M, MM, D, DD
+   * Short month name – MMM / Jan
+   * Full month name – MMMM / January
+   * Short day name – DDD / Mon
+   * Full day name – DDDD / Monday
 
-*Should corectly display input and display formats, when different ones are defined for the component.
- *inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: "M/d/yyyy h:m:s:fff"
+* Should corectly display input and display formats, when different ones are defined for the component.
+ * inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: "M/d/yyyy h:m:s:fff"
 
 Properties/attributes:
- *Should disable the input when disabled property is set.
- *Should set the input as readonly when readonly property is set.
- *Editor should not be editable when readonly or disabled.
+ * Should disable the input when disabled property is set.
+ * Should set the input as readonly when readonly property is set.
+ * Editor should not be editable when readonly or disabled.
 
 Keyboard Navigation:
- *Alt+ArrowRight: starting from first period start position(first possible position in the mask) – carret should jump to the end of the same period upon Alt+ArrowRight.
- *Alt+ArrowLeft: starting from the last period’s end position, carret should  jump to the start of the same period upon Alt+ArrowLeft..
- *Alt+ArrowRight OR Alt+ArrowLeft: From any other position than the first or last in the mask – the carret should go to ne next period and be at the same (start OR end) position at all time.
+ * Alt+ArrowRight: starting from first period start position(first possible position in the mask) – carret should jump to the end of the same period upon Alt+ArrowRight.
+ * Alt+ArrowLeft: starting from the last period’s end position, carret should  jump to the start of the same period upon Alt+ArrowLeft..
+ * Alt+ArrowRight OR Alt+ArrowLeft: From any other position than the first or last in the mask – the carret should go to ne next period and be at the same (start OR end) position at all time.
  Value:
- *Min/Max Value specified [*1] – workflow1 – directly manage value
-  *Should prevent user input if the input is outside min/max values defined.
-  *Should set as input the min or max value instead.  (property managed?)
+ * Min/Max Value specified [*1] – workflow1 – directly manage value
+ * Should prevent user input if the input is outside min/max values defined.
+ * Should set as input the min or max value instead.  (property managed?)
 
  Validation: 
- *Min/Max Value specified [*1]- workflow2 – notify the user / input clipper feature
-  *Should prevent user input if the input is outside min/max values defined.
-  *Should NOT set min/max values defined.
-  *Should notify user if the input is outside min/max values set.  
+ * Min/Max Value specified [*1]- workflow2 – notify the user / input clipper feature
+  * Should prevent user input if the input is outside min/max values defined.
+  * Should NOT set min/max values defined.
+  * Should notify user if the input is outside min/max values set.  
  
  Separator:
- *Should display Default `/` separator if none is set .
- *Should display the Custom separator if such is defined.
+ * Should display Default `/` separator if none is set .
+ * Should display the Custom separator if such is defined.
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
