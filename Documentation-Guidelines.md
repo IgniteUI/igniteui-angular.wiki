@@ -189,9 +189,9 @@ export class IgxAvatarComponent {}
  | Tag             | Description                                                         |
  | --------------- | ------------------------------------------------------------------- |
  | **igxModule**   | Denotes the `NgModule` exporting the decorated class                |
- | **igxParent**   | Denotes the parent component                                        |
+ | **igxParent**   | Denotes the parent component (if any)                               |
  | **igxTheme**    | A list of all the SASS mixins responsible for theming the widget    |
  | **igxKeywords** | A list of tags used as a metadata for searching a specific behavior |
- | **igxGroup**    |                                                                     |
+ | **igxGroup**    | Marketing group name of the component/directive                     |
  | **remarks**     |                                                                     |
  | **example**     |                                                                     |
