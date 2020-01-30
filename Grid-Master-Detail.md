@@ -184,6 +184,12 @@ No header expand/collapse indicator is available out of the box.
 |--|--| --|--|--|
 | expansionStates | Gets/Sets the current expansion state of the master records. Contains key-value pairs [row ID, expansion state, which is true if expanded, false if collapsed] that define the expanded state of the data rows.| Map<any, boolean>  | new Map<any, boolean>()  |  |
 
+#### Outputs
+
+|Name | Description | Type |
+|--|--| --|
+onRowToggle |Emitted when the expanded state of a row is changed.| IRowToggleEventArgs|
+
 #### Methods
 
 |Name | Description|
@@ -191,8 +197,8 @@ No header expand/collapse indicator is available out of the box.
 | expandAll() | Expands all master rows.|
 | collapseAll() | Collapse all master rows.|
 | toggleRow(rowID) | Toggles row state (expanded/collapsed) by row ID.|
-| expand(rowID) | Expands a row by row ID. Does nothing on expanded row.|
-| collapse(rowID) | Collapses a row by row ID. Does nothing on collapsed row.|
+| expandRow(rowID) | Expands a row by row ID. Does nothing on expanded row.|
+| collapseRow(rowID) | Collapses a row by row ID. Does nothing on collapsed row.|
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
