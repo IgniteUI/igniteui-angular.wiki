@@ -222,7 +222,7 @@ There is one specific pipe for hierarchical grids that is responsible for adding
 
 ```typescript
     @Input()
-    public hierarchicalState = Array<any>;
+    public expansionStates = new Map<any, boolean>();
 ```
 
 States are stored per row identifier and represent a state the is opposite to the default one determined by the `childrenExpanded` input.
@@ -374,7 +374,8 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Type | Default value | Valid values |
     | ---- | ----------- | ---- | ------------- | ------------ |
-    | hierarchicalState | An array of record identifiers with expand state that differs from the default.                 | `Array<any>` | `[]` | |
+    |  ~~hierarchicalState~~ |  ~~An array of record identifiers with expand state that differs from the default.~~                 |  ~~`Array<any>`~~ |  ~~`[]`~~ | |
+    | expansionStates | Gets/Sets the current expansion state of the records. Contains key-value pairs [row ID, expansion state, which is true if expanded, false if collapsed] that define the expanded state of the data rows.| Map<any, boolean>  | new Map<any, boolean>()  |  |
 
 - `IgxHierarchicalGrid` extends `IgxHierarchicalGridBaseDirective`
 
@@ -405,6 +406,9 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
     | ---- | ----------- | ----------- | ---------- |
 	| expandAll| Expands all rows of the current hierarchical grid| | |
 	| collapseAll| Collapses all rows of the current hierarchical grid| | |
+	| expandRow(rowID) | Expands the row by its id. ID is either the primaryKey value or the data record instance.| | rowID: any |
+    | collapseRow(rowID) | Collapses the row by its id. ID is either the primaryKey value or the data record instance.| | rowID: any |
+    | toggleRow(rowID)| Toggles the row by its id. ID is either the primaryKey value or the data record instance.| | rowID: any|
 
 - `IgxRowIsland`
 
@@ -417,6 +421,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
     | Name | Description | Cancelable | Parameters |
     | ---- | ----------- | ---------- | ---------- |
+    | onRowToggle | Emitted when the expanded state of a row gets changed. | true |  rowID: `any`, expanded: `boolean`,   event?: `Event`, cancel: `boolean` |
 
 - `IgxRowIsland`
 
@@ -457,7 +462,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * 	Should allow expand/collapse rows through the UI
 * 	Should change expand/collapse indicators when state of the row changes
 * 	Should expand/collapse all rows that belongs to a grid with one interaction
-* 	Should allow applying initial expansions state for certain rows through hierarchicalState option
+* 	Should allow applying initial expansions state for certain rows through expansionStates option
 * 	Should have appropriate indentation the expanded row islands
 * 	Should change all elements related to hierarchical grid(expansion indicators, expand all/collapse all button, "no data to display" text, etc.) when changing display density
 * 	Should be able to define more than one nested row island
