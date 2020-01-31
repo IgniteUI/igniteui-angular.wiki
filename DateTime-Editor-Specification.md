@@ -1,37 +1,28 @@
-Date Editor Specification
+# DateTime Editor Specification
 
-### Contents
+## Contents
 1. [Overview](#overview)
-
-    [Objectives](#objectives)
+    * [Objectives](#objectives)
 
 2. [User Scenarios](#user-scenarios)
-
-    [As an end user](#as-an-end-user)
-    
-    [As a developer](#as-a-developer)
-
-    [Acceptance criteria](#acceptance-criteria)
+    * [As an end user](#as-an-end-user)
+    * [As a developer](#as-a-developer)
+    * [Acceptance criteria](#acceptance-criteria)
 
 3. [Functionality](#functionality)
+    * [3.1 Validation](#validation)
+    * [3.2 Keyboard Navigation](#keyboard-navigation)
 
-    [3.1. Developer Experience](#developer-experience)
-    
-    [3.2. End User Experience](#end-user-experience)
-    
-    [3.3. Keyboard Navigation](#keyboard-navigation)
-    
-    [3.4. API](#api)
-    
-    * [Options](#options-api)
-    * [Methods](#methods-api)
-    * [Events](#events-api)
+4. [API](#api)   
+    * [4.1 Options](#options-api)
+    * [4.2 Methods](#methods-api)
+    * [4.3 Events](#events-api)
 
-4. [Test scenarios](#tests)
+5. [Test scenarios](#tests)
      
-5. [ARIA support](#aria-support)
+6. [ARIA support](#aria-support)
 
-6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [Assumptions and Limitations](#assumptions-and-limitations)
 
 ## Revision History
 
@@ -45,7 +36,8 @@ Date Editor Specification
 | 0.6     | Boris Penkov   | January 21, 2020 | User and Developer Stories |
 | 0.7     | Boris Penkov   | January 22, 2020 | User and Developer Stories |
 | 0.8     | Ivaylo Ganchev | January 23, 2020 | Adding test scenarios  |
-| 0.9     |    | January **, 2020 |  |
+| 0.9     | Boris Penkov   | January 31, 2020 | Arranging stories |
+| 1.0     |    | January **, 2020 |  |
 
 
 - [ ] Nikolay Alipiev  | Date:
@@ -65,40 +57,55 @@ The date editor directive supports the following user scenarios:
 
 
 ### <a id='as-an-end-user'>As an end user</a>
-- **Story 1**: I want to be able to visually identify what day is selected.
-- **Story 2**: I want to be able to increment/decrement the date/time section where my cursor currently is with the keyboard arrows up/down.
-- **Story 3**: I want to edit the date in the input when the date editor is editable.
-- **Story 4**: I want to clear the entered value in the input using a `clear` button.
-- **Story 5**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
-- **Story 6**: I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background / text coloring
-- **Story 7**: (optional)I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected part.
-- **Story 8**: (optional)I want the editor to display a "day/month/year" (ordered depending on the format) if I enter a value that is not in the specified _min/max_ range. It should be based on the current date part that is edited. If the date is `12/12/2012` (_dd/mm/yyyy_) and the min date is `12/10/2012` and we enter `12/09/2012`, the editor should display `12/month/2012`. Similar functionality should apply for `HH:mm:ss`.
-
+#### P0
+- **Story 1**: I want to be able to display date/time values based on a defined input format.
+- **Story 2**: I want to be able to edit the date/time value in the editor.
+- **Story 3**: While editing I want the fields that need to be filled to be clearly indicated with prompt characters.
+- **Story 4**: As an end-user I expect to see a placeholder text when the input is empty that suggests me what to type in.
+- **Story 5**: I want the editor to complete partially entered dates.
+    - `_ _ _ _-12-_ _` > `2000-12-01`
+    - `2012-_ _-_ _` > `2012-01-01`
+    - `0015-_ _-_ _` > `1915-01-01` ? `2015-01-01`
+- **Story 6**: I want the editor to clear any invalid input (on blur).
+- **Story 7**: Typing correction on user input. E.g. Typing 777777 will end in _7/_7/7777.
+#### P1
+- **Story 8**: I want the editor to ignore/adjust any invalid value that I paste. "30/30/3333"
+- **Story 9**: I want the editor to handle entering partial dates or dates in short date format (century threshold).
+- **Story 10**: I want the editor to modify the date that the end user sees based on its UTC value and potentially specified time offset.
+- **Story 11**: I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected portion. (app scenario / input group integration?)
+- **Story 12**: I want to clear the entered value in the input using a `clear` button. (app scenario?)
+- **Story 13**: I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background / text coloring. (input group integration?)
 
 ### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: I want to be able to implement a date editor in my application. 
-- **Story 2**: I want to be able to configure the editor as editable(default value), read-only and disabled.
-- **Story 3**: I expect to have keyboard navigation out of the box.
-- **Story 4**: I want to define a mask specifying the date/time format and separators.
-- **Story 5**: I want to have validation for min and max allowable date/time and show a visual cue when these limits are exceeded.
-- **Story 6**: I want to have validation for date/time formats e.g. 22/22/2020 is not a valid date and it will roll to 22/02/2020
-- **Story 7**: I want to have validation on blur for date/time formats e.g. 30/02/2020 is not a valid date and on blur it will be changed to nearest valid calendar date 29/02/2020
-- **Story 8**: I want to be able to set a default date/time value for the editor
-- **Story 9**: I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. 9:03 or 09:03.
-- **Story 10**: I want to specify of incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
-- **Story 11**: I want to be able to bind `ngModel`.
-- **Story 12**: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented.
-- **Story 13**: (?explore?)I want to be able to toggle the enforcement of min and max properties during form validation.
-- **Story 14**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
-- **Story 15**: I want to be able to set locale settings in a simple manner - `shortDate, longDate, etc`.
-- **Story 16**: I want to be able to validate the editor's state after a valid date has been entered; partial dates and empty date parts should result in an invalid state. This should apply for the time segment of the editor - since the initial time 00:00:00 is a valid state.
-
+#### P0
+- **Story 1**: I want to define a mask specifying the date/time separate input format. `mask` (see `Functionality`, section `Custom date display format`)
+- **Story 2**: I want to define a mask specifying the date/time display format. `format`
+- **Story 3**: I want the editor to use the format as a placeholder when the option is not set.
+- **Story 4**: I want to be able to specify the prompt characters.
+- **Story 5**: I want to be able to set predefined masks in a simple manner - `shortDate, longDate, etc` like in [DatePipe](https://angular.io/api/common/DatePipe#pre-defined-format-options).
+- **Story 6**: Enumeration formats (`shortDate, longDate`) should be taken from locale settings.
+- **Story 7**: I want to be able to configure the editor as editable (default value), read-only and disabled.
+- **Story 8**: I want to be able to bind `ngModel`.
+- **Story 9**: I want to be able to set a default date/time value for the editor.
+- **Story 10**: I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
+#### P1
+- **Story 11**: I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
+- **Story 12** (optional) In addition or alternative to the custom format masks, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03`.
 
 ### <a id='acceptance-criteria'>Acceptance criteria</a>
 All user stories must be satisfied.
 
-## <a id='functionality'>Functionality</a>
-- Date input or selection 
+## <a id='functionality'>3. Functionality</a>
+- Date input or selection
+    - property for input mask & display mask
+- Custom input format
+    - day - `dd` (21)
+    - month - `MM` (02, 12)
+    - year - `yy` (19); `yyyy` (2019)
+    - hours - `hh` (01, 12); `HH` (00, 23)
+    - minutes - `mm` (0, 60)
+    - seconds - `ss` (0, 60)
+    - AM/PM - `tt`
 - Custom date display format 
     - List of date pattern is used: 
     - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
@@ -140,26 +147,37 @@ All user stories must be satisfied.
 
      -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
 
+### <a id='validation'>3.1 Validation</a>
+#### P0
+- **Story 1**: I want the editor accept Min and Max properties which control the validity of the `ngModel`.
+#### P1
+- **Story 2**: I want to have validation on blur for date/time formats e.g. `30/02/2020` is not a valid date and on blur it will be changed to nearest valid calendar date `29/02/2020` or will revert to empty. Or will stay as it as now and form component will be marked as invalid.
+
+##### Logged Issues
 - Date Validation - prevent invalid input [issue](https://github.com/IgniteUI/igniteui-angular/issues/5657)
-
 -  Date Validation (min/max check) – min and max day are settable. If manually inputted, the value is reverted to the set min/max. There is already an [issue](https://github.com/IgniteUI/igniteui-angular/issues/6286) about that.
-
 - Date Validation (required) - [issue](https://github.com/IgniteUI/igniteui-angular/issues/6471)
 
-- Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
+### <a id='keyboard-navigation'>3.2 Keyboard Navigation</a>
+#### P0
+- **Story 1**: I expect to have keyboard navigation between date sections using Ctrl + Arrow Left/Right.
+    - Jumps from current section to the same caret position of the next/previous section.
+    - On start/end sections, first jumps to the other end of the section following the direction of the arrow (RTL?) 
+- **Story 2**: I expect to be able to increment/decrement date portions using Arrow Up/Down.
+- **Story 3**: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it. (isSpinLoop?)
+- **Story 4**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
+#### P1
+- **Story 5**: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented. (one delta, or delta per section?)
+
+##### Note
+* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality.
+
+###### Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
 
 ![](https://i.ibb.co/GcQMHcQ/Iterating-Dates.png)
 ![](https://i.ibb.co/jh8KqRL/Iterating.png)
 
-### <a id='developer-experience'>3.1 Developer Experience</a>
-
-
-### <a id='end-user-experience'>3.2 End user Experience</a>
-
-
-### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
-
-* Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality.
+##### Keyboard Navigation Table
 
 | Key combination | Effect |
 |--|--|
@@ -173,9 +191,34 @@ All user stories must be satisfied.
 | Up Arrow | On a date/time section should increment that part of the edited date |
 | CTRL+; | Sets the current date and time as the value of the editor |
 
- Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
+###### Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
-# <a name='tests'>4. Test Scenarios
+## <a id='api'>4. API </a>
+
+### <a id='options-api'>4.1 Options </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| value | Date | The value of the editor. |
+| mask | string | The display value of the editor. |
+| format | string | The format that the editor will use to display the date/time. |
+| minValue | string / Date | The maximum possible value that the editor will display. |
+| maxValue | string / Date | The minimum possible value that the editor will display. |
+
+### <a id='methods-api'>4.2 Methods </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| clear | void | Clears the input element of user input. |
+| increment | void | Increments the current date/time portion. |
+| decrement | void | Decrements the current date/time portion. |
+
+### <a id='events-api'>4.3 Events </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| valueChanged | custom | Fired when the editor's value has changed. |
+| validationFailed | custom | Fired when the editor is not within a specified range. |
+
+## <a id='tests'>5. Test scenarios </a>
+
 Format: 
 
  Input format:
@@ -192,7 +235,7 @@ Format:
    * Short day name – DDD / Mon
    * Full day name – DDDD / Monday
 
-* Should corectly display input and display formats, when different ones are defined for the component.
+* Should correctly display input and display formats, when different ones are defined for the component.
  * inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: "M/d/yyyy h:m:s:fff"
 
 Properties/attributes:
@@ -201,14 +244,13 @@ Properties/attributes:
  * Editor should not be editable when readonly or disabled.
 
 Keyboard Navigation:
- * Alt+ArrowRight: starting from first period start position(first possible position in the mask) – carret should jump to the end of the same period upon Alt+ArrowRight.
- * Alt+ArrowLeft: starting from the last period’s end position, carret should  jump to the start of the same period upon Alt+ArrowLeft..
- * Alt+ArrowRight OR Alt+ArrowLeft: From any other position than the first or last in the mask – the carret should go to ne next period and be at the same (start OR end) position at all time.
+ * Ctrl+ArrowRight: starting from first period start position (first possible position in the mask) – caret should jump to the end of the same period upon Ctrl+ArrowRight.
+ * Ctrl+ArrowLeft: starting from the last period’s end position, caret should  jump to the start of the same period upon Alt+ArrowLeft..
+ * Ctrl+ArrowRight OR Ctrl+ArrowLeft: From any other position than the first or last in the mask – the caret should go to ne next period and be at the same (start OR end) position at all time.
 
  Value:
  * Min/Max Value specified [*1] – workflow1 – directly manage value
- * Should prevent user input if the input is outside min/max values defined.
- * Should set as input the min or max value instead.  (property managed?)
+ * Should set as input the min or max value instead. (default)
 
  Validation: 
  * Min/Max Value specified [*1]- workflow2 – notify the user / input clipper feature
@@ -220,11 +262,11 @@ Keyboard Navigation:
  * Should display Default `/` separator if none is set .
  * Should display the Custom separator if such is defined.
 
-## <a name='aria-support'>5. ARIA Support</a>
+## <a id='aria-support'>6. ARIA Support</a>
 
 > **Specify only if applicable**
 
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+## <a id='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
