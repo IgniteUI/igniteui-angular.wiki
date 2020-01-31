@@ -1,5 +1,3 @@
-# DateTime Editor Specification
-
 ## Contents
 1. [Overview](#overview)
     * [Objectives](#objectives)
