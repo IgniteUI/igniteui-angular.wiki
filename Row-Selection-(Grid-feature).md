@@ -34,7 +34,13 @@ The `igx-grid` should support selection of one or more rows, through a checkbox 
 #### As an end user, I want to
 * to select/deselect grid rows, using a checkbox
 * to select/deselect checkbox, using space key
-* the checkbox column to be always the first column
+* the checkbox column t
+
+
+
+
+
+o be always the first column
 * the checkbox column to be always visible
 * to have checkbox in header that will select/deselect all visible rows
 * the header checkbox to have indeterminate state, which will be visible, when 1 or more, but but not all the rows are selected
@@ -99,6 +105,12 @@ Row selection should preserve selection, during data operations, like the one ab
 
 As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
 Focusing the checkbox will apply focus state to the checkbox, while the container of the checkbox will not get the style of a selected cell.
+
+  | Key combination  | Description                                       | 
+  |------------------|---------------------------------------------------|
+  | SHIFT + Click    | Extends the selection to where the click was performed by selecting all unselected items between the current selection and the click target |
+  | CTRL/CMD + Click | Adds to the current selection the item on which the user has clicked  |
+
 
 3.5 API
 ### Properties
