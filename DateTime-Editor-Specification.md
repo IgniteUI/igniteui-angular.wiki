@@ -158,12 +158,12 @@ All user stories must be satisfied.
 
 ### <a id='keyboard-navigation'>3.2 Keyboard Navigation</a>
 #### P0
-- **Story 1**: I expect to have keyboard navigation between date sections using Ctrl + Arrow Left/Right.
+- **Story 1**: I expect to have keyboard navigation between date sections using Ctrl/Cmd + Arrow Left/Right.
     - Jumps from current section to the same caret position of the next/previous section.
     - On start/end sections, first jumps to the other end of the section following the direction of the arrow (RTL?) 
 - **Story 2**: I expect to be able to increment/decrement date portions using Arrow Up/Down.
 - **Story 3**: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it. (isSpinLoop?)
-- **Story 4**: I want to set the current day and time in the editor via a shortcut (CTRL+; as it is in Excel).
+- **Story 4**: I want to set the current day and time in the editor via a shortcut (Ctrl/Cmd + ; as it is in Excel).
 #### P1
 - **Story 5**: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented. (one delta, or delta per section?)
 
@@ -187,7 +187,7 @@ All user stories must be satisfied.
 | CTRL/COMMAND + Right Arrow | Move to the end of the date/time section - current on or right one |
 | Down Arrow | On a date/time section should decrement that part of the edited date |
 | Up Arrow | On a date/time section should increment that part of the edited date |
-| CTRL+; | Sets the current date and time as the value of the editor |
+| CTRL/COMMAND + ; | Sets the current date and time as the value of the editor |
 
 ###### Note that in the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
