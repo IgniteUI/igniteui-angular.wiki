@@ -18,9 +18,9 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igx-grid` should support selection of one or more rows.
+The `igx-grid` should support selection of one or more columns.
 
-The `igx-grid` should support selection of one or more rows, through a checkbox that is preceding all other columns in the row. Clicking the checkbox will select/deselect the row, and selection will not happen when clicking any other cell in the row. Checkbox column will be fixed, which will leave it visible, even a horizontal scrollbar is presented.
+The `igx-grid` should support selection of one or more columns, through a checkbox in the header that is preceding the header text. Clicking the checkbox will select/deselect the column, and selection will not happen when clicking any other cell in the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -92,6 +92,15 @@ Row selection should preserve selection, during data operations, like the one ab
 
 As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
 Focusing the checkbox will apply focus state to the checkbox, while the container of the checkbox will not get the style of a selected cell.
+
+As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
+Focusing the checkbox will apply focus state to the checkbox, while the container of the checkbox will not get the style of a selected cell.
+
+  | Key combination  | Description                                       | 
+  |------------------|---------------------------------------------------|
+  | SHIFT + Click    | Extends the selection to the column on whose header the click was performed by selecting all unselected columns between the current selection and the click target |
+  | CTRL/CMD + Click | Adds to the current selection the column on whose header the user has clicked |
+
 
 3.5 API
 ### Properties
