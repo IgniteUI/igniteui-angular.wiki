@@ -18,7 +18,8 @@
 | 0.2     | Milko Venkov       | Sep 04, 2018 | Transaction state                         |
 | 0.3     | Milko Venkov       | Sep 04, 2018 | Update API and functionality              |
 | 0.4     | Milko Venkov       | Oct 18, 2018 | Test scenarios and API update             |
-| 0.5     | Viktor Slavov       | Oct 18, 2018 | Update `getAggregatedState` description             |
+| 0.5     | Viktor Slavov      | Oct 18, 2018 | Update `getAggregatedState` description   |
+| 0.6     | Milko Venkov       | Feb 11, 2020 | Update API                                |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -67,6 +68,8 @@ Here is what will happen with transaction state when new transactions is added:
    | Name                  | Description                                                   |
    |-----------------------|---------------------------------------------------------------|
    |enabled                | Returns whether transaction is enabled for this service       |
+   |canUndo                | Returns if there are any transactions in the Undo stack       |
+   |canRedo                | Returns if there are any transactions in the Redo stack       |
 
 ### Methods
 
@@ -78,13 +81,22 @@ Here is what will happen with transaction state when new transactions is added:
    |getTransactionLog      | Returns an array of all transactions. If id is provided returns last transaction for provided id                                                                                         | id?                       |
    |undo                   | Remove the last transaction if any                            | -                         |
    |redo                   | Applies the last undone transaction if any                    | -                         |
-   |aggregatedState        | Returns aggregated state of all transactions, excluding pending ones| mergeChanges         |
-   |getState               | Returns the state of the record with provided id              | id                        |
+   |getAggregatedChanges   | Returns aggregated changes from all transactions              | mergeChanges              |
+   |getState               | Returns the state of the record with provided id              | id, pending?              |
    |getAggregatedValue     | Returns value of the required id including all uncommitted changes| id, mergeChanges      |
-   |commit                 | Applies all transactions over the provided data               | data                      |
-   |clear                  | Clears all transactions                                       | -                         |
+   |commit                 | Applies all transactions over the provided data               | data, id?                 |
+   |clear                  | Clears all transactions                                       | id?                       |
    |startPending           | Starts pending transactions. All transactions passed after call to startPending will not be added to transaction                                                                       | -                         |
-   |endPending             | Clears all pending transactions and aggregated pending state. If commit is set to true commits pending states as single transaction                                               | -                         |
+   |endPending             | Clears all pending transactions and aggregated pending state. If commit is set to true commits pending states as single transaction                                               | commit                    |
+
+### Events
+
+`TransactionService` 
+
+   | Name                  | Description                                                   |
+   |-----------------------|---------------------------------------------------------------|
+   |onStateUpdate          | Event fired when transaction state has changed - add transaction, commit all transactions, undo and redo|
+
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
