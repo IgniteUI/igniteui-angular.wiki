@@ -13,7 +13,7 @@
 
 | Version | User             | Date           | Notes                                     |
 |--------:|------------------|----------------|-------------------------------------------|
-| 0.1     | Stefan Ivanov  | February 3, 2020 | Initial Draft                             |
+| 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
