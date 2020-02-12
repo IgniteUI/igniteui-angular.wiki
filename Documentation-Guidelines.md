@@ -104,7 +104,7 @@ class Klass {
 
 ### Keep the code samples sections small and succinct
 Don't write a whole application as a code sample in the documentation comment.
-Make sure you mark it with the apporpriate doc tag.
+Make sure you mark it with the appropriate doc tag.
 
 **DO**
 ```typescript
@@ -184,14 +184,50 @@ export class IgxAvatarComponent {}
 ```
 
 
-### Metadata tags
+## Metadata tags
 
- | Tag             | Description                                                         |
- | --------------- | ------------------------------------------------------------------- |
- | **igxModule**   | Denotes the `NgModule` exporting the decorated class                |
- | **igxParent**   | Denotes the parent component (if any)                               |
- | **igxTheme**    | A list of all the SASS mixins responsible for theming the widget    |
- | **igxKeywords** | A list of tags used as a metadata for searching a specific behavior |
- | **igxGroup**    | Marketing group name of the component/directive                     |
- | **remarks**     |                                                                     |
- | **example**     |                                                                     |
+Generally, you can make use of tags supported by TSDoc/TypeDoc
+- https://typedoc.org/guides/doccomments/
+- https://github.com/microsoft/tsdoc/blob/master/tsdoc/src/details/StandardTags.ts
+
+Below is a summary of the most common ones as well as our custom defined `igx-` prefixed tags, broken down by usage.
+
+### General
+
+ | Tag               | Description                                                            |
+ | ----------------- | ---------------------------------------------------------------------- |
+ | **remarks**       | Additional information following the brief "summary" section           |
+ | **example**       | Code section demonstrating the usage of the class/component/API        |
+ | **hidden**        | Hide from generated API output. Often combined with `@internal`        |
+ | **internal**      | Internal API can be stripped from compiled d.ts definitions. **DO NOT** apply to `ngModule`-s.  |
+ | **deprecated**    | Mark class or API as deprecated. Apply alongside deprecation decorator |
+
+
+### Angular decorated classes - Component/Directive/Injectable/Pipe
+This applies to classes exposed as public API and intended for stand-alone use.
+ | Tag                 | Description                                                         |
+ | ------------------- | ------------------------------------------------------------------- |
+ | **igxModule**       | Denotes the `NgModule` [exporting](https://angular.io/api/core/NgModule#exports) the decorated class                |
+ | **igxKeywords**     | A list of tags used as a metadata for searching a specific behavior |
+ | **igxGroup**        | Marketing group name of the component/directive                     |
+
+
+### Component/Directive only
+
+ | Tag                 | Description                                                         |
+ | ------------------- | ------------------------------------------------------------------- |
+ | **igxParent**       | Denotes the parent component (if any)                               |
+ | **igxTheme**        | A list of all the SASS mixins responsible for theming the widget    |
+
+
+### Methods
+ | Tag             | Description                                                             |
+ | --------------- | ----------------------------------------------------------------------- |
+ | **param**       | Per-parameter description - `@param <name> <decr>`                      |
+ | **returns**     | Describe the return result of the method                                |
+
+
+### Properties
+ | Tag                 | Description                                                         |
+ | ------------------- | ------------------------------------------------------------------- |
+ | **igxFriendlyName** | Optional friendly name in case the actual property name is not clear or is too specific/obscure/technical. E.g. `bgColor` -> `Background color`, `src` -> `Image URL`  |
