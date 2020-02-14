@@ -35,7 +35,8 @@
 | 0.7     | Boris Penkov   | January 22, 2020 | User and Developer Stories |
 | 0.8     | Ivaylo Ganchev | January 23, 2020 | Adding test scenarios  |
 | 0.9     | Boris Penkov   | January 31, 2020 | Arranging stories |
-| 1.0     |    | January **, 2020 |  |
+| 1.0     | Boris Penkov   | February 14, 2020 | Update tests |
+| 1.1     |  January **, 2020 | Februrary ** 2020 | |
 
 
 - [ ] Nikolay Alipiev  | Date:
@@ -201,6 +202,7 @@ All user stories must be satisfied.
 | format | string | The format that the editor will use to display the date/time. |
 | minValue | string / Date | The maximum possible value that the editor will display. |
 | maxValue | string / Date | The minimum possible value that the editor will display. |
+| isSpinLoop | boolean | Loop over the currently spun segment. |
 
 ### <a id='methods-api'>4.2 Methods </a>
 | Name | Type | Description |
@@ -220,45 +222,53 @@ All user stories must be satisfied.
 Format: 
 
  Input format:
-  * Should correctly display input format during user input.
-  * Should correctly format - Pasting/inserting not fully formatted dates.
-   * input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
-   * input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
+  * Should correctly display input format during user input
+  * Should correctly display input and display formats, when different ones are defined for the component
+    * inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: `M/d/yyyy h:m:s:fff`
+  * Should correctly format - Pasting/inserting not fully formatted dates
+    * input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
+    * input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
+  * Should display Default "/" separator if none is set
+  * Should preserve the separator on paste/drag with other separator
 
  Display format:
   * Should apply the display format defined
-   * Numeric - Y, YY, YYYY, M, MM, D, DD
-   * Short month name – MMM / Jan
-   * Full month name – MMMM / January
-   * Short day name – DDD / Mon
-   * Full day name – DDDD / Monday
-
-* Should correctly display input and display formats, when different ones are defined for the component.
- * inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: "M/d/yyyy h:m:s:fff"
+    * Numeric - Y, YY, YYYY, M, MM, D, DD
+    * Short month name – MMM / Jan
+    * Full month name – MMMM / January
+    * Short day name – DDD / Mon
+    * Full day name – DDDD / Monday
+  * Should display the Custom separator if such is defined
 
 Properties/attributes:
- * Should disable the input when disabled property is set.
- * Should set the input as readonly when readonly property is set.
- * Editor should not be editable when readonly or disabled.
+ * Should disable the input when disabled property is set
+ * Should set the input as readonly when readonly property is set
+ * __(API?)__ Editor should not be editable when readonly or disabled
+ * if isSpinLoop is true (default), should spin around the date portion
+ * if isSpinLoop is false, should not spin around the date portion
+ * Min/Max should not block the user from entering dates outside of Min/Max range
 
 Keyboard Navigation:
- * Ctrl+ArrowRight: starting from first period start position (first possible position in the mask) – caret should jump to the end of the same period upon Ctrl+ArrowRight.
- * Ctrl+ArrowLeft: starting from the last period’s end position, caret should  jump to the start of the same period upon Alt+ArrowLeft..
- * Ctrl+ArrowRight OR Ctrl+ArrowLeft: From any other position than the first or last in the mask – the caret should go to ne next period and be at the same (start OR end) position at all time.
-
+ * Ctrl+ArrowRight: starting from first period start position (first possible position in the mask) – caret should jump to the end of the same period upon Ctrl+ArrowRight
+ * Ctrl+ArrowLeft: starting from the last period’s end position, caret should  jump to the start of the same period upon Alt+ArrowLeft
+ * Ctrl+ArrowRight OR Ctrl+ArrowLeft: From any other position than the first or last in the mask – the caret should go to ne next period and be at the same (start OR end) position at all time
+ * Should be able to spin UP/DOWN the date portions
+    
  Value:
- * Min/Max Value specified [*1] – workflow1 – directly manage value
- * Should set as input the min or max value instead. (default)
+ * Should spin/evaluate date input if an invalid date is pasted
+ * Should correctly show year based on century threshold
+ * Should autofill missing date/time segments on blur
 
  Validation: 
- * Min/Max Value specified [*1]- workflow2 – notify the user / input clipper feature
-  * Should prevent user input if the input is outside min/max values defined.
-  * Should NOT set min/max values defined.
-  * Should notify user if the input is outside min/max values set.  
- 
+  * Should not allow invalid dates to be entered
+  * Should NOT set min/max values defined
+  * Should notify user if the input is outside min/max values set  
+  * Should enter an invalid state if the input does not satisfy min/max props
+  * Should preserve the date when pasting with different separator
+
  Separator:
- * Should display Default `/` separator if none is set .
- * Should display the Custom separator if such is defined.
+ * Should display Default `/` separator if none is set 
+ * Should display the Custom separator if such is defined
 
 ## <a id='aria-support'>6. ARIA Support</a>
 
