@@ -21,7 +21,7 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | 0.3     | Stanka Bozalieva | March 8, 2018    | Screenshots, stories updates              |
 | 0.4     | Stamen Stoychev  | March 12, 2018   | Removing right pinning, stories fixes     |
 | 0.5     | Stamen Stoychev  | October 25, 2019 | Removing pinning limitations              |
-
+| 0.6     | Petko Bozhinov   | February 17, 2020| Adds information about IPinningConfig     |
 ### Objectives
 Allow the developer the programatically pin one or more columns to the left side of the grid.
 
@@ -111,6 +111,16 @@ public columnPinning(event) {
 Pinning columns modifies their order and in turn requires that navigation takes that into account. A new calculated property `visibleIndex` is introduced for the `IgxGridColumnComponent` that returns the index of the column in the context of the combined collection of pinned and unpinned ones. All navigation routines should use that to determine the next item to the left or right of the current one.
 
 3.6. API
+
+3.7. Initial pinning configuration
+
+The initial pinning configuration uses the `IPinningConfig` interface. That interface allows the developer to choose a predefined pinning configuration, thanks to its properties, which are the following:
+
+ - rows (either Top or Bottom)
+ - columns (either Left or Right)
+ 
+**Note**: The pinning doesn't allow to apply a column pinning to the both opposite sides at a time, i.e. no left and right column pinning can occur at a time, as well as no top and bottom row pinning are allowed simultaneously.
+
 
 ### Options
 
