@@ -40,11 +40,6 @@ The `igx-grid` should support the selection of one or more columns, through an A
 * be notified, when the selection has changed
 * determine which columns can be selected e.g. I may only let users select visible columns
 * persist which columns are selected and save/load the column selection state
-* be able to define a header template with a check icon that upon clicking toggles the selection state of the column
-![Header Template for Column Selection](https://i.ibb.co/B3164M0/Application-Sample-Templated-Header.png)
-
-* be able to implement a toolbar with a dropdown for selected columns, similar to how hidden columns are displayed via a drop-down in the samples
-![Toolbar with Column Selection Dropdown](https://i.ibb.co/47LN8kj/Application-Sample-Toolbar-Dropdown.png)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -100,6 +95,14 @@ Column selection should preserve selection, during data operations, like the one
 *Note:* igx-grid selection API methods will trigger this event
 
 *Note:* cell selection will trigger onSelection and not onRowSelectionChange
+
+3.6 Samples
+
+1. Create a sample with a header template with a check icon that upon clicking toggles the selection state of the column
+![Header Template for Column Selection](https://i.ibb.co/B3164M0/Application-Sample-Templated-Header.png)
+
+2. Create a sample with a toolbar with dropdown for selected columns, similar to how hidden columns are displayed via a drop-down in the samples
+![Toolbar with Column Selection Dropdown](https://i.ibb.co/47LN8kj/Application-Sample-Toolbar-Dropdown.png)
 
 ## <a name='aria-support'>4. ARIA Support</a>
 The following components gets the corresponding aria attributes
