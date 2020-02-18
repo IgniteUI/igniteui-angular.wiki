@@ -48,10 +48,13 @@ The `igx-grid` should support the selection of one or more columns, through an A
 
 Initially, users see an ordinary grid in the normal state even though some columns are selectable.
 ![Initial state](https://i.ibb.co/8YP5r6z/Feature-default-behavior-1.png)
+
 Upon hovering on a selectable column, its background is changed to reflect that it is possible to interact with the header to select the column, similar to MS Excel. This cannot be experienced on touch devices.
 ![Hover on a header](https://i.ibb.co/gVWV70b/Feature-default-behavior-2.png)
+
 Upon clicking on the header the column gets selected and both header and column cell backgrounds get updated accordingly.
 ![Select a column](https://i.ibb.co/yWQdV5V/Feature-default-behavior-3.png)
+
 Below are two more states reflecting hovering and selecting a second column in a similar fashion as above.
 ![Hover on another selectable column](https://i.ibb.co/6NDPfb1/Feature-default-behavior-4.png)
 ![Select a second column](https://i.ibb.co/HFBL7vS/Feature-default-behavior-5.png)
