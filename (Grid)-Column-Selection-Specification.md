@@ -46,9 +46,7 @@ The `igx-grid` should support the selection of one or more columns, through an A
 3.1. End-User Experience
 
 Users are able to select and deselect columns.
-![Header Template for Column Selection](https://i.ibb.co/B3164M0/Application-Sample-Templated-Header.png)
-![Select one column](https://i.ibb.co/h1GFZq7/Application-Sample-Templated-Header-3.png)
-![Select a second column](https://i.ibb.co/h1GFZq7/Application-Sample-Templated-Header-4.png)
+![](a)
 
 3.2. Developer Experience
 
@@ -100,6 +98,7 @@ Column selection should preserve selection, during data operations, like the one
 
 1. Create a sample with a header template with a check icon that upon clicking toggles the selection state of the column
 ![Header Template for Column Selection](https://i.ibb.co/B3164M0/Application-Sample-Templated-Header.png)
+![Header Template with One Selected Column](https://i.ibb.co/h1GFZq7/Application-Sample-Templated-Header-3.png)
 
 2. Create a sample with a toolbar with dropdown for selected columns, similar to how hidden columns are displayed via a drop-down in the samples
 ![Toolbar with Column Selection Dropdown](https://i.ibb.co/47LN8kj/Application-Sample-Toolbar-Dropdown.png)
