@@ -46,7 +46,11 @@ The `igx-grid` should support the selection of one or more columns, through an A
 3.1. End-User Experience
 
 Users are able to select and deselect columns.
-![](a)
+![](https://i.ibb.co/8YP5r6z/Feature-default-behavior-1.png)
+![](https://i.ibb.co/gVWV70b/Feature-default-behavior-2.png)
+![](https://i.ibb.co/yWQdV5V/Feature-default-behavior-3.png)
+![](https://i.ibb.co/6NDPfb1/Feature-default-behavior-4.png)
+![](https://i.ibb.co/HFBL7vS/Feature-default-behavior-5.png)
 
 3.2. Developer Experience
 
@@ -115,7 +119,7 @@ Following the Material Design Guidelines the following setting where omitted, to
 All the below can be achieved, using the row selection API.
 
 * the only mode of selection will be multiple
- - single selection will be achieved using the onSelection event and its arguments that are holding not only the cell, but also the row data.
+ - single selection will be achieved using the onSelection event and its arguments that are holding not only the cell but also the row data.
 * the only way to select a row, will be through the checkbox.
 * checkbox will be always rendered (along with the header one)
 
