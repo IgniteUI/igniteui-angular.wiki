@@ -22,15 +22,16 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | 0.4     | Stamen Stoychev  | March 12, 2018   | Removing right pinning, stories fixes     |
 | 0.5     | Stamen Stoychev  | October 25, 2019 | Removing pinning limitations              |
 | 0.6     | Petko Bozhinov   | February 17, 2020| Adds information about IPinningConfig     |
+| 0.7     | Deyan Kamburov   | February 19, 2020| Add right pinning and update spec         |
 ### Objectives
-Allow the developer the programatically pin one or more columns to the left side of the grid.
+Allow the developer the programmatically pin one or more columns to one of the sides(left or right) of the grid.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 
 Developer:
 
- - Story 1: As a citizen developer, I want to programatically pin/unpin a column, so that I can provide pinned columns for the user.
+ - Story 1: As a citizen developer, I want to programmatically pin/unpin a column, so that I can provide pinned columns for the user.
  - Story 2: As a citizen developer, I want have a sufficient API, so that I can provide a custom UI for the end user.
 
 
@@ -39,13 +40,13 @@ End user:
  - Story 1: As an end user, I want to have one or more columns **pinned**, so that I can see them all the time.
  - Story 2: As an end user, I want to visually identify pinned columns, so that I can differentiate them from the rest of the grid.
  - Story 3: As an end user, I want to have the horizontal scroll next to the pinned columns area, so that I can scroll the corresponding area.
- - Story 4: As an end user, I want a browser scroll to be applied to the entire grid if the viewport is below the min width of the grid, so that I can see the pinned columns pinned.
+ - Story 4: As an end user, I want a browser scroll to be applied to the entire grid if the view-port is below the min width of the grid, so that I can see the pinned columns pinned.
  - Story 5: As an end user, I want a pager to be applied to the entire grid, so that I can see the pinned columns pinned.
  - Story 6: As an end user, I want summaries for pinned columns to be styled as part of the pinned column, so that I can see them as such.
  - Story 7: As an end user, I want summaries/column headers and all appropriate for pinned columns to be styled as part of the pinned column, so that I can see them as such.
- - Story 8: As an end user, I don't want pin a column a part a multicolumn group, so that I can see them as part of a group. I want to pin the entire group.
+ - Story 8: As an end user, I don't want pin a column a part a multi-column group, so that I can see them as part of a group. I want to pin the entire group.
  - Story 9: As an end user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
-- Story 10: As an end user, I want to be able to see all the pinned columns within the grid viewport and at the same time see horizontal scroll, so that I can horizontally scroll the rest of the unpinned columns.
+- Story 10: As an end user, I want to be able to see all the pinned columns within the grid view-port and at the same time see horizontal scroll, so that I can horizontally scroll the rest of the unpinned columns.
 
 
 _TO CONSIDER_
@@ -55,12 +56,10 @@ _TO CONSIDER_
 
 ### Acceptance criteria 
 
-1. Programatically pin columns to the left. Adding more than one pinned columns positions them to the right of the already fixed column.
+1. Programmatically pin columns to the left. Adding more than one pinned columns positions them to the right of the already fixed column.
 2. Have pinned Columns always on top while horizontal scrolling is applied.
 3. Provide API for custom UI.
-4. Set max width of the total pinned columns as a property of the viewport of the grid.%
-5. Set width of the total pinned columns (auto).
-...
+4. Set width of the total pinned columns (auto).
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -69,13 +68,13 @@ _TO CONSIDER_
 
 End users are able to pin and therefore leave columns always visible while scrolling the grid horizontally achieving greater usability of the control. All features that are available for unpinned columns are available for pinned columns as well.
 
-End users should be able to see at unpinned columns as at least 20% of the entire grid width, so that they are able to see the horizontal scroll.
+End users should be able to see at unpinned columns as at least 20% of the entire grid width, so that they are able to see the horizontal scroll. But the pinning feature won't refuse to pin a column even if the unpinned area becomes too small or invisible.
 
-End-users are not able to pin columns through the UI of the grid. Developers should supply their own UI for pinning and unpinning.
+The toolbar provides UI for pinning columns. The columns don't own specific UI to be pinned. Developers should supply their own UI for pinning and unpinning.
 
 3.2. Developer Experience
 
-Developers are able to programatically pin or unpin columns as long as the API requirements are met and none of the [limitations](#assumptions-and-limitations) apply to the application scenario.
+Developers are able to programmatically pin or unpin columns as long as the API requirements are met and none of the [limitations](#assumptions-and-limitations) apply to the application scenario.
 
 Pinning a column is as easy as:
 
@@ -97,7 +96,15 @@ public columnPinning(event) {
     }
 }
 ```
+Change the pinning configuration to pin columns to the end:
+```html
+<igx-grid [pinning]="pinningConfig">
+</igx-grid>
+```
 
+```typescript
+public pinningConfig: IPinningConfig = { columns: ColumnPinningPosition.End };
+```
 3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
@@ -143,6 +150,7 @@ The initial pinning configuration uses the `IPinningConfig` interface. That inte
    | unpinnedColumns | (Get) The collection of unpinned columns.         | `Array<IgxColumnComponent>` |
    | pinnedWidth     | (Get) The total width of all pinned columns.      | number                      |
    | unpinnedWidth   | (Get) The total width of all unpinned columns.    | number                      |
+   | pinning         | The pinning configuration specifying where to pin columns and rows | IPinningConfig |
 
 2. `IgxGridRowComponent`
 
