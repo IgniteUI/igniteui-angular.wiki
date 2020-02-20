@@ -17,6 +17,7 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | Version | User             | Date                 | Notes                                     |
 |--------:|------------------|----------------------|-------------------------------------------|
 | 0.1     | Stamen Stoychev  | February 19, 2020    | API draft                                 |
+| 0.2     | Stamen Stoychev  | February 20, 2020    | Integration scenarios                     |
 
 ### Objectives
 
@@ -58,7 +59,35 @@ export interface IPinningConfig {
 pinning: IPinningConfig;
 ```
 
-Where `RowPinningPosition` is an enumeration with two options - `RowPinningPosition.Top` and `RowPinningPosition.Bottom`.
+Where `RowPinningPosition` is an enumeration with two options - `RowPinningPosition.Top` (default) and `RowPinningPosition.Bottom`.
+
+Rows are pinned and unpinned using the `pinRow` and `unpinRow` methods respectively, exposed in `grid-base.directive` therefore available for all grid variants. Similar to the column counterparts, the row directive has `pin` and `unpin` methods that are used under the hood, as well as `pinned` and `unpinned` get/setters for maximum flexibility to the user. All methods accept an optional `index` parameter. Controlling the index using the other methods of pinning and unpinning is done through the `onRowPinning` output `insertAtIndex` argument.
+
+```typescript
+export interface IPinRowEventArgs extends IBaseEventArgs {
+    row: IgxRowDirective<T>;
+    insertAtIndex: number;
+    isPinned: boolean;
+}
+
+@Output()
+public onRowPinning = new EventEmitter<IPinRowEventArgs>();
+```
+
+### Feature integration
+
+Pinned rows are rendered outside of the `igxForOf` display container instead using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
+
+1. `gridTransaction` - runs separately on both collections
+2. `visibleColumns` - runs on a combined collection
+3. `gridFiltering` - runs separately on both collections
+4. `gridSort` - runs separately on both collections (both pinned and unpinned columns should be sorted based on the expressions)
+5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
+6. `gridPaging` - runs only on the unpinned collection with a modified pageSize - pageSize = pageSize - pinnedRows.length
+7. `gridSummary` - global summaries run on combined collection, group by ones run only on the unpinned rows collection
+8. `gridDetails` - runs separately on both collections - pinned rows ***are expandable*** and this could lead to unusable grid state. It is up to developers to decide if they want row pinning and master-details views at once. The same is true for `igxHierarchicalGrid`.
+
+> **Note:** In `igxTreeGrid` pinning a row essentially pins its whole subtree. This could lead to unusable grid state.
 
 
 3.3. Globalization/Localization
