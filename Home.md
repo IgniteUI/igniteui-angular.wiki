@@ -37,6 +37,7 @@
 * [Row Dragging](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Dragging)
 * [Grid Clipboard Interactions](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-clipboard-interactions)
 * [Grid Master Detail](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Master-Detail)
+* [Row Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Pinning)
 ***
 
 #### igxTreeGrid
