@@ -36,15 +36,29 @@ End user:
 
 ### Acceptance criteria 
 
-1. Programatically pin rows ...
+1. Programmatically pin rows ...
 
 ## <a name='functionality'>3. Functionality</a>
 
-
 3.1. End User Experience
 
+It's up to the developer to decide if the default UI for row pinning is enabled for end users. Otherwise pinning will be exclusive to API calls. By default rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
 3.2. Developer Experience
+
+Nothing specific is required by the developer in order to allow row pinning. The grid exposes API that allows pinning/unpinning a row by its id that always works. Additionally, where the row is pinned is controlled with the `pinning` input with the following signature:
+
+```typescript
+export interface IPinningConfig {
+    columns?: ColumnPinningPosition;
+    rows?: RowPinningPosition;
+}
+
+@Input()
+pinning: IPinningConfig;
+```
+
+Where `RowPinningPosition` is an enumeration with two options - `RowPinningPosition.Top` and `RowPinningPosition.Bottom`.
 
 
 3.3. Globalization/Localization
@@ -59,14 +73,21 @@ End user:
 
 3.6. API
 
+### Inputs
 
-### Options
+| Name    | Type           | Default value                    | Valid values | Description |
+|---------|----------------|----------------------------------|--------------|-------------|
+| pinning | IPinningConfig | { rows: RowPinningPosition.Top } | Top / Bottom | Controls the pinning direction as a configuration object for both rows and columns |
+| ? UI    |                |                                  |              |             |
 
-### Properties
+### Outputs
 
 ### Methods
 
-### Events
+| Name       | Parameters                 | Return type | Description                                                                                                  |
+|------------|----------------------------|-------------|--------------------------------------------------------------------------------------------------------------|
+| pinRow     | rowID: any, index?: number | boolean     | Pins the row specified by PK or ref, at the chosen index (optional) and returns if the operation succeeded   |
+| unpinRow   | rowID: any, index?: number | boolean     | Unpins the row specified by PK or ref, at the chosen index (optional) and returns if the operation succeeded |
 
 
 ## <a name='aria-support'>4. ARIA Support</a>
