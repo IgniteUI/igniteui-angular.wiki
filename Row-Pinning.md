@@ -111,6 +111,10 @@ Pinned rows are rendered outside of the `igxForOf` display container instead usi
 
 ### Outputs
 
+| Name         | Description                                       | Type               |
+|--------------|---------------------------------------------------|--------------------|
+| onRowPinning | Emitted when a column is being pinned or unpinned | IPinRowEventArgs   |
+
 ### Methods
 
 | Name       | Parameters                 | Return type | Description                                                                                                  |
@@ -124,6 +128,8 @@ Pinned rows are rendered outside of the `igxForOf` display container instead usi
 > **Specify only if applicable**
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+
+* Excel does not support frozen rows at the bottom. When `RowPinningPosition.Bottom` is used, all pinned rows will appear as frozen at the top in Excel.
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
