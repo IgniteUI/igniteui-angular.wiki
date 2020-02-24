@@ -80,24 +80,6 @@ Ends users should be able to resize columns according to their needs. The resizi
 
 ## <a name='aria-support'>3. ARIA Support</a>
 
-## <a name='test-pan'>4. Test Plan Overview</a>
-
-- Grid with different sizes and different column sizes (%, px, null)
-- Grid Feature Integration Scenarios
-    - Resizing
-    - Moving
-    - Grouping
-    - Search
-    - Summaries
-    - Hiding
-    - Filtering – Test with UI elements rendered in the header ( like Filter row).
-    - Multi-column headers
-    - Multi-row layout
-    - Master-Detail
-    - Selection (cell selection, row selection, multi-cell selection)
-    - Keyboard navigation
-
-
 
 
 
