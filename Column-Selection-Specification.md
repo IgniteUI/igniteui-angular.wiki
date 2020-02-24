@@ -29,6 +29,7 @@ The `igx-grid` should support the selection of one or more columns, through an A
 * to select/deselect grid columns
 * to have a clear visual indication of the selected columns
 * my selection to be preserved, even the selected rows are scrolled out of sight
+* be able to select a range of columns by clicking on one end of the range and then SHIFT-clicking to specify the other end of the range
 * to select/deselect a particular column via its Excel Style Filter dialog
 ![Excel Style Filter with Column Selection](https://i.ibb.co/QKvd6jP/ESF.png)
 
@@ -61,6 +62,16 @@ If the user was to hover on a header for a column that is not defined as selecta
 Below are two more states reflecting hovering and selecting a second column in a similar fashion as above.
 ![Hover on another selectable header](https://i.ibb.co/6NDPfb1/Feature-default-behavior-4.png)
 ![Select a second column](https://i.ibb.co/HFBL7vS/Feature-default-behavior-5.png)
+
+Here is how selecting a set of columns arranged in a multi-column header organization would look like:
+![]()
+
+Here is how selecting a column that is part of a multi-row layout would look like:
+![]()
+
+Column resizing and moving are not affected by whether a column is selected or not.
+![]()
+
 
 3.2. Developer Experience
 
