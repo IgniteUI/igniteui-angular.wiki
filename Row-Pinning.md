@@ -46,16 +46,29 @@ As a developer:
 
 3.1. End-User Experience
 
-Row pinning is agnostic of the row template including the use of multi-row layouts.
+Initially, two columns are pinned and no rows are pinned or selected.
+![Grid with two pinned columns](https://i.ibb.co/XSVD0G1/Feature-default-behavior-1.png) 
 
-When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area.
+The user selects one row with the intention to pin it. A button in the toolbar shows allowing this action.
+![One row is selected](https://i.ibb.co/GPKjbmw/Feature-default-behavior-2.png) 
 
-When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
+The user selects another row with the intention to pin it. The toolbar button content updates according to the new context.
+![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
+
+The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
+![The two rows are pinned and still selected](https://i.ibb.co/g9fMDtF/Feature-default-behavior-4.png)
+
+
+When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
-Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
+![](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
 
-The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows.
+Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
+![](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
+
+The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
+![](https://i.ibb.co/3W3Jn7X/Application-sample-with-templated-subject-column.png)
 
 It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
