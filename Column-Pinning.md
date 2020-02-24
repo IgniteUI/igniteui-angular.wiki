@@ -201,3 +201,20 @@ Pinning and unpinning will be unsuccessful if the columns is already in the desi
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
+
+## <a name='test-pan'>Test Plan Overview</a>
+
+- Grid with different sizes and different column sizes (%, px, null)
+- Grid Feature Integration Scenarios
+    - Resizing
+    - Moving
+    - Grouping
+    - Search
+    - Summaries
+    - Hiding
+    - Filtering – Test with UI elements rendered in the header ( like Filter row).
+    - Multi-column headers
+    - Multi-row layout
+    - Master-Detail
+    - Selection (cell selection, row selection, multi-cell selection)
+    - Keyboard navigation
