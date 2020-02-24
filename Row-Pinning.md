@@ -12,7 +12,7 @@
 
 ## Revision History
 ## <a name='overview'>1. Overview</a>
-Pinned Column are visible all the time. Horizontal scrolling is applied to the rest of the columns.
+Pinned Rows are visible all the time. Horizontal scrolling is applied to the rest of the columns.
 
 | Version | User             | Date                 | Notes                                     |
 |--------:|------------------|----------------------|-------------------------------------------|
@@ -44,14 +44,20 @@ As a developer:
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. End User Experience
+3.1. End-User Experience
 
-Integration with paging summaries sorting filtering multi-row layouts
- - **Story 4**: I want top-pinned rows to appear below the headers (normal headers or row filter headers) and the scrollable grid section.
- - **Story 5**: I want bottom-pinned rows to appear below the scrollable grid section (and summary rows if any) and the bottom border of the grid (paging UI if any).
- - **Story 6**: I want to pin multi row layout just as I am able to pin simple row layouts.
+Row pinning is agnostic of the row template including the use of multi-row layouts.
 
-It's up to the developer to decide if the default UI for row pinning is enabled for end users. Otherwise pinning will be exclusive to API calls. By default rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
+When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area.
+
+When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
+
+Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
+Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
+
+The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows.
+
+It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
 3.2. Developer Experience
 
@@ -92,10 +98,10 @@ Pinned rows are rendered outside of the `igxForOf` display container instead usi
 4. `gridSort` - runs separately on both collections (both pinned and unpinned columns should be sorted based on the expressions)
 5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
 6. `gridPaging` - runs only on the unpinned collection with a modified pageSize - pageSize = pageSize - pinnedRows.length
-7. `gridSummary` - global summaries run on combined collection, group by ones run only on the unpinned rows collection
+7. `gridSummary` - global summaries run on the combined collection, group by ones run only on the unpinned rows collection
 8. `gridDetails` - runs separately on both collections - pinned rows ***are expandable*** and this could lead to unusable grid state. It is up to developers to decide if they want row pinning and master-details views at once. The same is true for `igxHierarchicalGrid`.
 
-> **Note:** In `igxTreeGrid` pinning a row essentially pins its whole subtree. This could lead to unusable grid state.
+> **Note:** In `igxTreeGrid` pinning a row essentially pins its whole subtree. This could lead to an unusable grid state.
 
 
 3.3. Globalization/Localization
