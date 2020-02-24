@@ -25,15 +25,18 @@ Allows the developer to programmatically pin one or more rows to the top or bott
 
 ## <a name='user-stories'>2. User Stories</a>
 
-Developer:
+As an end-user:
 
- - Story 1: As a citizen developer, ...
+ - **Story 1**: I want to pin one or more rows to the top/bottom of the grid in order to make them visible all the time, even when scrolling.
+ - **Story 2**: I want to have a clear and consistent-with-pinned-columns visual indication in order to differentiate pinned from unpinned rows.
+ - **Story 3**: I want to have a vertical scrollbar only over the scrollable portion of the grid in order to be able to scroll the unpinned rows up and down.
+ - **Story 4**: I want to select a number of rows and pin them all at once e.g. via a grid toolbar button.
 
+As a developer:
 
-End user:
-
- - Story 1: As an end user, ...
-
+ - **Story 1**: I want to programmatically pin/unpin rows by their identifier.
+ - **Story 2**: I want to be able to template the row in order to allow users to pin/unpin rows.
+ - **Story 3**: I want to have an out of the box experience for selecting rows and pinning them as a group via a preset toolbar button.
 
 ### Acceptance criteria 
 
@@ -42,6 +45,11 @@ End user:
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End User Experience
+
+Integration with paging summaries sorting filtering multi-row layouts
+ - **Story 4**: I want top-pinned rows to appear below the headers (normal headers or row filter headers) and the scrollable grid section.
+ - **Story 5**: I want bottom-pinned rows to appear below the scrollable grid section (and summary rows if any) and the bottom border of the grid (paging UI if any).
+ - **Story 6**: I want to pin multi row layout just as I am able to pin simple row layouts.
 
 It's up to the developer to decide if the default UI for row pinning is enabled for end users. Otherwise pinning will be exclusive to API calls. By default rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
