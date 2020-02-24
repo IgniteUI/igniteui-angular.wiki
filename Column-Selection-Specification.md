@@ -64,13 +64,13 @@ Below are two more states reflecting hovering and selecting a second column in a
 ![Select a second column](https://i.ibb.co/HFBL7vS/Feature-default-behavior-5.png)
 
 Here is how selecting a set of columns arranged in a multi-column header organization would look like:
-![]()
+![Column selection and multi-column headers](https://i.ibb.co/8sh9V7F/Multi-Column-Headers.png)
 
 Here is how selecting a column that is part of a multi-row layout would look like:
-![]()
+![Column selection and multi-row layouts](https://i.ibb.co/PCzxbGt/Multi-Row-Layouts.png)
 
 Column resizing and moving are not affected by whether a column is selected or not.
-![]()
+![Column moving of a selected column](https://i.ibb.co/g99wKhg/Column-Moving.png)
 
 
 3.2. Developer Experience
