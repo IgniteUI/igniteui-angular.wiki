@@ -61,13 +61,14 @@ The user pins the two rows via the grid toolbar button. The two rows remain sele
 When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
-![](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
+![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
 
 Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
-![](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
+![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
 
 The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
-![](https://i.ibb.co/3W3Jn7X/Application-sample-with-templated-subject-column.png)
+![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VW196C8/Application-sample-with-templated-subject-column-3.png)
+
 
 It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
