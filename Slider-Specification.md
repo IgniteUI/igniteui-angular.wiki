@@ -11,6 +11,7 @@
 7. [Acceptance Criteria](#acceptance-criteria)
 8. [ARIA](#aria-support)
 9. [API](#api)
+11.[test](#igxGrid-Specification#overview)
 10. [Test Scenarios](#test-scenarios)
     * [Slider ticks](#slider-ticks)
 
