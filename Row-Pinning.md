@@ -56,8 +56,7 @@ The user selects another row with the intention to pin it. The toolbar button co
 ![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
 
 The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
-![The two rows are pinned and still selected](https://i.ibb.co/g9fMDtF/Feature-default-behavior-4.png)
-
+![The two rows are pinned and still selected](https://i.ibb.co/ngySfZQ/Feature-default-behavior-4.png)
 
 When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 
