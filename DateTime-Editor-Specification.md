@@ -278,3 +278,5 @@ Keyboard Navigation:
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
+## <a id='sample-design'>8. Sample Design</a>
+![sample design](https://ibb.co/1K877VX)
