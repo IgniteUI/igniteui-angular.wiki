@@ -56,15 +56,17 @@ Upon hovering on a selectable column, its background is changed to reflect that 
 Upon clicking on the header the column gets selected and both header and column cell backgrounds get updated accordingly.
 ![Select a column](https://i.ibb.co/yWQdV5V/Feature-default-behavior-3.png)
 
-If the row filter is enabled and the user has activated its UI to filter the records of a given column, then column selection should be blocked until the user exits row filter mode.
-![Hover on another header when the row filter UI is activated](https://i.ibb.co/5L99VqH/Row-Filter.png)
-
 If the user was to hover on a header for a column that is not defined as selectable, its background would not change.
 ![Hover on a not-selectable header](https://i.ibb.co/YRgf2vC/Feature-default-behavior-1.png)
 
 Below are two more states reflecting hovering and selecting a second column in a similar fashion as above.
 ![Hover on another selectable header](https://i.ibb.co/6NDPfb1/Feature-default-behavior-4.png)
 ![Select a second column](https://i.ibb.co/HFBL7vS/Feature-default-behavior-5.png)
+
+3.2. Integration with other features
+
+If the row filter is enabled and the user has activated its UI to filter the records of a given column, then column selection should be blocked until the user exits row filter mode.
+![Hover on another header when the row filter UI is activated](https://i.ibb.co/5L99VqH/Row-Filter.png)
 
 Here is how selecting a set of columns arranged in a multi-column header organization would look like:
 ![Column selection and multi-column headers](https://i.ibb.co/8sh9V7F/Multi-Column-Headers.png)
@@ -76,23 +78,23 @@ Column resizing and moving are not affected by whether a column is selected or n
 ![Column moving of a selected column](https://i.ibb.co/g99wKhg/Column-Moving.png)
 
 
-3.2. Developer Experience
+3.3. Developer Experience
 
 Enabling the column selection behavior in the grid is as easy as:
 
 
 
-3.3 Other igxGrid features integration
+3.4. Other igxGrid features integration
    - Filtering
    - Hiding
    - Pinning
 
 Column selection should preserve selection, during data operations, like the ones above. If a selected column is hidden or pinned this should not affect its selected state. Also, column selection should be integrated with the Excel Style Filtering within the template for column operations.
 
-3.4. Keyboard Interaction
+3.5. Keyboard Interaction
 
 
-3.5 API
+3.6 API
 ### Properties
 
 1. `IgxGridComponent`
