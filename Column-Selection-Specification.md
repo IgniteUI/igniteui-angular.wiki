@@ -31,7 +31,7 @@ The `igx-grid` should support the selection of one or more columns, through an A
 * my selection to be preserved, even the selected rows are scrolled out of sight
 * be able to select a range of columns by clicking on one end of the range and then SHIFT-clicking to specify the other end of the range
 * to select/deselect a particular column via its Excel Style Filter dialog
-![Excel Style Filter with Column Selection](https://i.ibb.co/QKvd6jP/ESF.png)
+![Excel Style Filter with Column Selection](https://i.ibb.co/ckSFJ4W/ESF.png)
 
 ### Developer Stories
 
