@@ -56,7 +56,7 @@ The user selects another row with the intention to pin it. The toolbar button co
 ![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
 
 The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
-![The two rows are pinned and still selected](https://i.ibb.co/ngySfZQ/Feature-default-behavior-4.png)
+![The two rows are pinned and still selected](https://i.ibb.co/5x6x5W8/Feature-default-behavior-4.png)
 
 When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 
@@ -67,7 +67,7 @@ Bottom-pinned rows should appear below the scrollable grid body (and summary row
 ![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
 
 The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
-![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VW196C8/Application-sample-with-templated-subject-column-3.png)
+![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VxPyMpH/Application-sample-with-templated-subject-column-3.png)
 
 
 It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
