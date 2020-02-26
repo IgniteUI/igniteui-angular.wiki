@@ -21,21 +21,21 @@ Pinned Rows are visible all the time. Horizontal scrolling is applied to the res
 
 ### Objectives
 
-Allows the developer to programmatically pin one or more rows to the top or bottom of the grid.
+Allows a user to pin one or more rows to the top or bottom of the grid in a similar fashion to how Excel allows freezing the first few rows of a spreadsheet e.g. end-users can pin rows via the UI and developers can configure this through the API.
 
 ## <a name='user-stories'>2. User Stories</a>
 
 As an end-user:
 
- - **Story 1**: I want to pin one or more rows to the top/bottom of the grid in order to make them visible all the time, even when scrolling.
+ - **Story 1**: I want to pin one or more rows to the top/bottom of the grid to make them visible all the time, even when scrolling.
  - **Story 2**: I want to have a clear and consistent-with-pinned-columns visual indication in order to differentiate pinned from unpinned rows.
- - **Story 3**: I want to have a vertical scrollbar only over the scrollable portion of the grid in order to be able to scroll the unpinned rows up and down.
- - **Story 4**: I want to select a number of rows and pin them all at once e.g. via a grid toolbar button.
+ - **Story 3**: I want to have a vertical scrollbar only over the scrollable portion of the grid to be able to scroll the unpinned rows up and down.
+ - **Story 4**: I want to select several rows and pin them all at once e.g. via a grid toolbar button.
 
 As a developer:
 
  - **Story 1**: I want to programmatically pin/unpin rows by their identifier.
- - **Story 2**: I want to be able to template the row in order to allow users to pin/unpin rows.
+ - **Story 2**: I want to be able to template the row to allow users to pin/unpin rows.
  - **Story 3**: I want to have an out of the box experience for selecting rows and pinning them as a group via a preset toolbar button.
 
 ### Acceptance criteria 
@@ -49,16 +49,24 @@ As a developer:
 Initially, two columns are pinned and no rows are pinned or selected.
 ![Grid with two pinned columns](https://i.ibb.co/XSVD0G1/Feature-default-behavior-1.png) 
 
-The user selects one row with the intention to pin it. A button in the toolbar shows allowing this action.
+The user selects one row intending to pin it. A button in the toolbar shows allowing this action.
 ![One row is selected](https://i.ibb.co/GPKjbmw/Feature-default-behavior-2.png) 
 
-The user selects another row with the intention to pin it. The toolbar button content updates according to the new context.
+The user selects another row intending to pin it. The toolbar button content updates according to the new context.
 ![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
 
 The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
 ![The two rows are pinned and still selected](https://i.ibb.co/5x6x5W8/Feature-default-behavior-4.png)
 
-When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. When sorting is applied on a given column, it affects only the unpinned rows. The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. Row pinning is also agnostic of row templates including the use of multi-row layouts. 
+* When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. 
+* When sorting is applied on a given column, it affects only the unpinned rows. 
+* The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
+* Row pinning is also agnostic of row templates including the use of multi-row layouts. 
+* Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area. 
+* It should be possible to drag pinned rows e.g. from a grid to a list in a similar fashion to how the drag directive normally works.
+* A grid with master-detail row behavior should also support pinning rows that upon expanding would expand the height of the pin area accordingly
+* The Treegrid should allow pinning rows, taking the record out of the hierarchy and placing it in the pin area as if it were a normal record (without expanding/collapsing icon and styles)
+* The Hierarchical grid should allow pinning rows, taking the record with its belonging/nested grids and placing it in the pin area
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
 ![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
@@ -66,7 +74,7 @@ Top-pinned rows should appear below the headers (normal headers or row filter he
 Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
 ![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
 
-The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their own templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
+The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
 ![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VxPyMpH/Application-sample-with-templated-subject-column-3.png)
 
 
@@ -74,7 +82,7 @@ It's up to the developer to decide if the default UI for row pinning is enabled 
 
 3.2. Developer Experience
 
-Nothing specific is required by the developer in order to allow row pinning. The grid exposes API that allows pinning/unpinning a row by its id that always works. Additionally, where the row is pinned is controlled with the `pinning` input with the following signature:
+Nothing specific is required by the developer to allow row pinning. The grid exposes API that allows pinning/unpinning a row by its id that always works. Additionally, where the row is pinned is controlled with the `pinning` input with the following signature:
 
 ```typescript
 export interface IPinningConfig {
@@ -103,7 +111,7 @@ public onRowPinning = new EventEmitter<IPinRowEventArgs>();
 
 ### Feature integration
 
-Pinned rows are rendered outside of the `igxForOf` display container instead using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
+Pinned rows are rendered outside of the `igxForOf` display container instead of using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
 
 1. `gridTransaction` - runs separately on both collections
 2. `visibleColumns` - runs on a combined collection
