@@ -21,6 +21,7 @@
 6. [ARIA support](#aria-support)
 
 7. [Assumptions and Limitations](#assumptions-and-limitations)
+8. [Sample design](#sample-design)
 
 ## Revision History
 
