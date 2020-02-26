@@ -279,4 +279,4 @@ Keyboard Navigation:
 |--|--|
 |  |  |
 ## <a id='sample-design'>8. Sample Design</a>
-![sample design](https://ibb.co/1K877VX)
+[sample-design](https://ibb.co/1K877VX)
