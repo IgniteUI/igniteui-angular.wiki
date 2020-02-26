@@ -56,6 +56,9 @@ Upon hovering on a selectable column, its background is changed to reflect that 
 Upon clicking on the header the column gets selected and both header and column cell backgrounds get updated accordingly.
 ![Select a column](https://i.ibb.co/yWQdV5V/Feature-default-behavior-3.png)
 
+If the row filter is enabled and the user has activated its UI to filter the records of a given column, then column selection should be blocked until the user exits row filter mode.
+![Hover on another header when the row filter UI is activated](https://i.ibb.co/5L99VqH/Row-Filter.png)
+
 If the user was to hover on a header for a column that is not defined as selectable, its background would not change.
 ![Hover on a not-selectable header](https://i.ibb.co/YRgf2vC/Feature-default-behavior-1.png)
 
