@@ -58,6 +58,7 @@ The user selects another row intending to pin it. The toolbar button content upd
 The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
 ![The two rows are pinned and still selected](https://i.ibb.co/5x6x5W8/Feature-default-behavior-4.png)
 
+3.2. Integration with other features
 * When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. 
 * When sorting is applied on a given column, it affects only the unpinned rows. 
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
@@ -80,7 +81,7 @@ The toolbar provides UI for pinning rows. The rows don't own specific UI to be p
 
 It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
-3.2. Developer Experience
+3.3. Developer Experience
 
 Nothing specific is required by the developer to allow row pinning. The grid exposes API that allows pinning/unpinning a row by its id that always works. Additionally, where the row is pinned is controlled with the `pinning` input with the following signature:
 
