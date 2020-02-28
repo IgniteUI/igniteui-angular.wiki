@@ -97,7 +97,7 @@ pinning: IPinningConfig;
 
 Where `RowPinningPosition` is an enumeration with two options - `RowPinningPosition.Top` (default) and `RowPinningPosition.Bottom`.
 
-Rows are pinned and unpinned using the `pinRow` and `unpinRow` methods respectively, exposed in `grid-base.directive` therefore available for all grid variants. Similar to the column counterparts, the row directive has `pin` and `unpin` methods that are used under the hood, as well as `pinned` and `unpinned` get/setters for maximum flexibility to the user. All methods accept an optional `index` parameter. Controlling the index using the other methods of pinning and unpinning is done through the `onRowPinning` output `insertAtIndex` argument.
+Rows are pinned and unpinned using the `pinRow` and `unpinRow` methods respectively, exposed in `grid-base.directive` therefore available for all grid variants. Similar to the column counterparts, the row directive has `pin` and `unpin` methods that are used under the hood, as well as `pinned` getter/setter for maximum flexibility to the user. Pin method accept an optional `index` parameter. Controlling the index using the other methods of pinning is done through the `onRowPinning` output `insertAtIndex` argument.
 
 ```typescript
 export interface IPinRowEventArgs extends IBaseEventArgs {
@@ -156,8 +156,9 @@ Pinned rows are rendered outside of the `igxForOf` display container instead of 
 | Name       | Parameters                 | Return type | Description                                                                                                  |
 |------------|----------------------------|-------------|--------------------------------------------------------------------------------------------------------------|
 | pinRow     | rowID: any, index?: number | boolean     | Pins the row specified by PK or ref, at the chosen index (optional) and returns if the operation succeeded   |
-| unpinRow   | rowID: any, index?: number | boolean     | Unpins the row specified by PK or ref, at the chosen index (optional) and returns if the operation succeeded |
+| unpinRow   | rowID: any, ~~index?: number~~ | boolean     | Unpins the row specified by PK or ref, ~~at the chosen index (optional)~~ and returns if the operation succeeded |
 
+> **Note:** unpinRow should not allow defining a custom index to unpin as we do not want to allow the user to change the original order of the data and pollute it. Unpinned row should go in its original location in the data.
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
