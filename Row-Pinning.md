@@ -18,6 +18,7 @@ Pinned Rows are visible all the time. Horizontal scrolling is applied to the res
 |--------:|------------------|----------------------|-------------------------------------------|
 | 0.1     | Stamen Stoychev  | February 19, 2020    | API draft                                 |
 | 0.2     | Stamen Stoychev  | February 20, 2020    | Integration scenarios                     |
+| 0.3     | Stefan Ivanov    | March 2, 2020        | Finalizing user stories and UI            |
 
 ### Objectives
 
@@ -60,7 +61,7 @@ The user pins the two rows via the grid toolbar button. The two rows remain sele
 
 3.2. Integration with other features
 * When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. 
-* When sorting is applied on a given column, it affects only the unpinned rows. 
+* When sorting is applied on a given column, it affects the pinned and the unpinned rows independently as if they are two separate collections of records. 
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
 * Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 * Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area. 
