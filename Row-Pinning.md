@@ -69,13 +69,13 @@ The user pins the two rows via the grid toolbar button. The two rows remain sele
 * A grid with master-detail row behavior should also support pinning rows that upon expanding would expand the height of the pin area accordingly
 * The Tree Grid should allow pinning rows by creating a copy of the record (without expanding/collapsing icon) in the pin area and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse [see interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
 
-![Tree Grid with Row Pinning](https://i.ibb.co/qFn1bmC/Feature-on-Tree-Grid-4.png)
+![Tree Grid with Row Pinning](https://i.ibb.co/02hMTpx/Row-Pin-Tree-Grid.png)
 
 * The Hierarchical Grid should allow pinning rows by:
 - **when the pinned record is expandable:** creating a copy of the record (without expanding/collapsing icon) in the pin area of its parent grid and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse
 - **when the pinned record is not expandable i.e. it is a leaf record without grids belonging to it:** moving the record to the pin area of its parent grid (as if it were a record of a flat grid) without leaving a ghost
 
-![Hierarchical Grid with Row Pinning](https://i.ibb.co/G2CBgW8/Feature-on-Hierarchical-Grid.png)
+![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
 ![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
