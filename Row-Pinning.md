@@ -69,7 +69,7 @@ The user pins the two rows via the grid toolbar button. The two rows remain sele
 * A grid with master-detail row behavior should also support pinning rows that upon expanding would expand the height of the pin area accordingly
 * The Tree Grid should allow pinning rows by creating a copy of the record (without expanding/collapsing icon) in the pin area and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse [see interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
 
-![Tree Grid with Row Pinning](https://https://i.ibb.co/rv5wyfR/Row-Pin-Tree-Grid.png)
+![Tree Grid with Row Pinning](https://i.ibb.co/BVBDCs6/Row-Pin-Tree-Grid.png)
 
 * The Hierarchical Grid should allow pinning rows by:
 - **when the pinned record is expandable:** creating a copy of the record (without expanding/collapsing icon) in the pin area of its parent grid and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse
