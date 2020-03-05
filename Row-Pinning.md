@@ -67,8 +67,15 @@ The user pins the two rows via the grid toolbar button. The two rows remain sele
 * Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area. 
 * It should be possible to drag pinned rows e.g. from a grid to a list in a similar fashion to how the drag directive normally works.
 * A grid with master-detail row behavior should also support pinning rows that upon expanding would expand the height of the pin area accordingly
-* The Treegrid should allow pinning rows, taking the record out of the hierarchy and placing it in the pin area as if it were a normal record (without expanding/collapsing icon and styles)
-* The Hierarchical grid should allow pinning rows, taking the record with its belonging/nested grids and placing it in the pin area
+* The Tree Grid should allow pinning rows by creating a copy of the record (without expanding/collapsing icon) in the pin area and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse [see interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
+
+![Tree Grid with Row Pinning](https://i.ibb.co/qFn1bmC/Feature-on-Tree-Grid-4.png)
+
+* The Hierarchical Grid should allow pinning rows by:
+- **when the pinned record is expandable:** creating a copy of the record (without expanding/collapsing icon) in the pin area of its parent grid and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse
+- **when the pinned record is not expandable i.e. it is a leaf record without grids belonging to it:** moving the record to the pin area of its parent grid (as if it were a record of a flat grid) without leaving a ghost
+
+![Hierarchical Grid with Row Pinning](https://i.ibb.co/G2CBgW8/Feature-on-Hierarchical-Grid.png)
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
 ![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
