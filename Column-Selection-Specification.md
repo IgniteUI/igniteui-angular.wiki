@@ -8,6 +8,7 @@
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
+7. [Test plan](#test-plan)
 
 ## Revision History
 
@@ -15,6 +16,7 @@
 |--------:|----------------|-------------------|-------------------------------------------|
 | 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
 | 0.2     | Stefan Ivanov  | February 18, 2020 | Adding samples and finalizing behavior    |
+| 0.3     | Zdravko Kolev  | March 06, 2020    | Adding test plan                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -151,3 +153,101 @@ All the below can be achieved, using the row selection API.
 
 ## <a name='references'>6. References</a>
 [igxGrid Column Selection Issue](https://github.com/IgniteUI/igniteui-angular/issues/6578)
+
+## <a name='test-plan'>7. Test plan</a>
+
+### Base tests:
+
+1. Should be able to set column properties selected and selectable
+   
+2. Should be able to select a column with mouse click(verify event is fired)
+   
+3. Should not be able to select not selectable column with mouse click
+   
+4. Should be able to select multiple columns with Crtl + mouse click (verify event is fired)
+   
+5. Should be able to select multiple columns with Shift + mouse click (verify event is fired) (verify no errors are returned when there no previous selected columns)
+   
+6. When select a range of columns with Shift + mouse click not selectable columns should not be selected.
+   
+7. When there a selected columns and click on column, which is selected, only this column should stay selected
+   
+8. When there a selected columns and click on column holding Ctrl key, the column should be unselected and the other columns should stay selected
+   
+9. When a column is selected and there are no other selected columns, clicking on it should deselect the column
+
+10. Verify that when hover selectable column hovered class is applied
+    
+11. Verify that when hover not selectable column hovered class is not applied
+    
+12. Verify that when column is selected, its header has aria-selected and  all its cells has aria-selected.
+    
+13. Verify that event onColumnSelectionChange can be canceled when select/deselect a single column
+    
+14. Verify that event onColumnSelectionChange can be canceled when select/deselect columns range
+    
+15. Verify API method getSelectedColumns returns all selected columns
+    
+16. Verify API method selectColumns with array of fields and with array of columns. Verify event is not fired
+    
+17. Verify API method deselectColumns with array of fields and with array of columns. Verify event is not fired
+    
+18. Verify API method deselectAllColumns deselects all columns.
+    
+19. Verify getSelectedColumnsData returns correct data.
+
+#### Column Selection in Excel Style Filter:
+
+1. Verify that when a columns is selectable and open ESF, checkbox for selecting is previewed. (Verify with different densities )
+   
+2. Verify that when columns is not selectable checkbox for selection is not previewed
+   
+3. Verify that clicking the checkbox selects/deselects the column and fires event
+   
+4. Verify that columns selection can be template in ESF
+
+#### Multi column headers:
+
+1. Verify setting selected on columns group, all its children, which are selectable are selected/deselected
+   
+2. Verify setting selectable of a column group.
+   
+3. Verify that when hover group all its children which are selectable are hovered
+   
+4. Verify that when click on column group all its visible and selectable children are selected/deselected
+   
+5. Verify multiple selection with Ctrl and mouse click on column groups
+   
+6. Verify multiple selection with Shift and mouse click on column groups
+   
+7. Verify selecting all visible children of a group selects the group
+   
+8. Verify and when a group is selected and deselects one of its children the group is deselected
+
+### Integration scenarios:
+
+1. Filtering: verify that when a filter row is opened and hover a column its background is not changed and when click on a column it is not selected
+   
+2. Filtering: Verify the column cells stays selected when filter
+   
+3. Sorting: Verify that when click sort indicator of a column the columns is not selected
+   
+4. Pinning: Verify that when pin/unpin the column stays selected
+   
+5. Hiding: Verify that when hide/unhide a column the column stays selected
+   
+6. Moving: Verify that when move a column the drag indicator does not have selected style and the columns stays selected
+   
+7. Resizing: Verify that when resize a column it stays selected
+   
+8. MRL: Verify that columns in the MRL can be selected
+   
+9. Paging: Verify column stays selected when change page
+
+10. Editing: Verify that when edit a cell it stays selected form a column
+    
+11. Cell selection: Verify that cell selection is not changed when select a column
+    
+12. Row selection: verify row selection is not changed when select a column
+    
+13. Summaries: Verify summaries are not selected when select a column
