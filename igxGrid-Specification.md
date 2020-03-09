@@ -41,6 +41,7 @@
 | 0.5       | Zdravko Kolev       | Oct 15, 2018     | Add end user story for blur on wheel scroll |
 | 0.6       | Galina Edinakova    | May 10, 2019     | Hide pager when there are no records to show |
 | 0.6.1     | Martin Pavlov       | Jul 17, 2019     | Adding Known Limitations |
+| 1.0       | Zdravko Kolev       | Mar 06, 2020     | Updating keyboard navigation section |
 
 
 
@@ -698,25 +699,36 @@ Define new defaults for grid width/height:
 
 ### <a name='kb-navigation'>Keyboard navigation scenarios</a>
 
-**Cover the following keyboard interactions:**
+[NEW] Grid always have one active element
+
+#### [NEW] Behavior 
+In order to navigate through each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
+ - `Header container` - with `right arrow key` press the first header will be activated. On header kb navigation we are navigating only through the parent headers and will read the child headers, without going through them with activation.
+ - `tbody container` - navigation will occur with arrow keys, there is no `tab key press` navigation. Tab will go to the next `tab stop` element or to the next focusable element (templated column with input, button and etc.) if any.
+If we have row selectors? Do we skip focusing on them on `tab` key press when the row selectors are enabled?
+When the last row cell is reached with constant `left arrow key` press, the `down arrow key` should be used in order to move to the next row, and then the active element would be the last row cell from the new row.
+ - `footer container` - use the `right arrow key` for navigation within the summary cells.
+If we have paging? Do we skip focusing on the pager focusable elements when paging is enabled?
+
+`Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells and header cells.
+
+#### Common Keyboard interactions
  - `Arrow Key Up` to navigate one cell up (no wrapping).
  - `Arrow Key Down` to navigate one cell down (no wrapping). 
  - `Arrow Key Left` to navigate one cell left (no wrapping between lines) on the current row only.
  - `Arrow Key Right` to navigate one cell right (no wrapping between lines) on the current row only.
  - `Page Up` scroll one page (view port) up.
  - `Page Down` scroll one page (view port) down.
- - `Tab` move the selection to next cell or next row if the last cell is reached (without row selection). 
- - `Shift + tab` move the selection to previous cell or previous row (last row cell) if the first cell is reached. 
+ - [DEPRECATED] `Tab` move the selection to next cell or next row if the last cell is reached (without row selection). 
+ - [DEPRECATED] `Shift + tab` move the selection to previous cell or previous row (last row cell) if the first cell is reached. 
  - `Ctrl + Arrow Key Up` move to top cell in column. 
  - `Ctrl + Arrow Key Down` move to bottom cell in column.
  - `Ctrl + Left Arrow Key` move to leftmost cell in row.
  - `Ctrl + Right Arrow Key` move to rightmost cell in row.
  - `Ctrl + Home` move to top left cell in the grid.
  - `Ctrl + End` move to bottom right cell in the grid.
- - On mouse scroll, focus should be blurred.
 
-
-**Integration Scenarios**
+#### Integration Scenarios
 
  - Grouping
       - Select the **last cell** in the **last grid row** of grouped area. Press `Tab key`, the **grouped row** should be focused. _Press Alt + Left/right arrow keys to expand/collapse grouped row._
@@ -736,3 +748,13 @@ Define new defaults for grid width/height:
 
 - igxDialog
   - igxGrid is rendered correctly when initialized in non visible igxDialog (with different dimensions and features enabled)
+ - ?Summaries
+ - ?Paginator
+ - ?Multi-column headers
+ - ?Sorting
+ - ?Filtering
+
+#### [NEW] Aria compliance
+ - Grid has three `tab stops` - header, tbody and footer.
+ - `aria-describedby` - The aria-describedby attribute is used to indicate the IDs of the elements that describe the Summary object. It is used to establish a relationship between widgets or groups and text that described them. 
+ - `aria-activedescendant` - used to track a "virtual" focus. The aria-activedescendant property identifies the ID of the descendent element that currently has the virtual focus. (Example: `return this.gridAPI.grid.id + '_' + activeElem.row + '_' + activeElem.column`.
