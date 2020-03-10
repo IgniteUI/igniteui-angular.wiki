@@ -48,7 +48,7 @@
 
 
 ## <a name='overview'>2. Overview</a>
-Grid's default styling follows Google's material design guidelines. Current grid version does not have hierarchical and tree grid features.
+Grid's default styling follows Google's material design guidelines. The current grid version does not have hierarchical and tree grid features.
 
 ### Objectives
 Provide Ignite UI for Angular igx-grid component that supports the following features:
@@ -315,6 +315,8 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 ### <a name='keyboard-navigation'>4.4.1 Keyboard Navigation</a>
 
+<TBody context>
+
  - **Arrow Key Up** to navigate one cell up (no wrapping)
 
  - **Arrow Key Down** to navigate one cell down (no wrapping)
@@ -327,9 +329,9 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
  - **Page Down** scroll one page (view port) down
 
- - [Deprecated] **Tab** move the selection to next cell or next row if the last cell is reached
+ - [Removed] **Tab** move the selection to next cell or next row if the last cell is reached
 
- - [Deprecated] **Shift + tab** move the selection to previous cell or previous row (last row cell) if the first cell is reached
+ - [Removed] **Shift + tab** move the selection to previous cell or previous row (last row cell) if the first cell is reached
 
  - **Ctrl + Arrow Key Up** move to top cell in column
 
@@ -345,38 +347,51 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
  - **Enter** and **F2** to enter edit mode
 
-
  - **Esc** to exit edit mode
 
+<Header element context>
+..
 
-#### [In progress] Behavior 
+<Footer element context>
+..
+
+<Summaries element context>
+..
+
+#### Behavior 
 In order to navigate through each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
  - `Header container` - with `right arrow key` press the first header will be activated. On header kb navigation we are navigating only through the parent headers and will read the child headers, without going through them with activation.
- - `tbody container` - navigation will occur with arrow keys, there is no `tab key press` navigation. Tab will go to the next `tab stop` element or to the next focusable element (templated column with input, button and etc.) if any.
-If we have row selectors? Do we skip focusing on them on `tab` key press when the row selectors are enabled?
+ - `Tbody container` - navigation will occur with arrow keys, there is no `tab key press` navigation. Tab will go to the next `tab stop` element or to the next focusable element (templated column with input, button and etc.) if any.
+If we have row selectors? Do we skip focusing on them on `tab key press` when the row selectors are enabled?
 When the last row cell is reached with constant `left arrow key` press, the `down arrow key` should be used in order to move to the next row, and then the active element would be the last row cell from the new row.
- - `footer container` - use the `right arrow key` for navigation within the summary cells.
-If we have paging? Do we skip focusing on the pager focusable elements when paging is enabled?
+ - `Summary container` - The whole container is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
+ - `Footer container` - use the `right arrow key` for navigation within the summary cells. Again, if there is a custom template with `input`, `button` or another tab stop element it will be focused on tab navigation.
+If we have paging, we do not skip focusing on the pager focusable elements.
 
-`Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells and header cells.
+`Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells, and header cells.
 
 #### [In progress] Integration with other features
 
- - ?Grouping
- - ?Pinning
- - ?Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios).
- - ?Scrolling
- - ?Summaries
- - ?Paginator
- - ?Multi-column headers
- - ?Sorting
- - ?Filtering
+ - Grouping - При влизане в грида ще мине първо през групинг чипа -> .. -> и в последствие ще мина през grouped row-a. Когато групинг реда е фоцусиран, не работят стрелки ляво дясно. Expand и Collapse си запазват текущия стейт с Ctrl + arrow down/left expand-ват и arrow up/right collapse-ват.
+ - Pinning. Moving - Актив елемента се променя при пинване/ънпинване на вече активна колона.
+ - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - Enter в едит моуд, esc излиза. Ако едитвам клетка и натисна `tab` ще отидем на следващата editable клетка. 
 
-#### [In progress] Aria compliance
- - Grid has three `tab stops` - header, tbody and footer.
+При край на cell editing (стигнали сме последната едитабъл клетка в tbody-то) какво правим с клетката? Submit-ваме ли или я оставяме отворена?
+ - Summaries - дефинирано по-горе
+ - Paginator - (част е от футъра) дефиниран по-горе
+ - Multi-column headers - не навигираме през child хедърите
+
+#### API
+- GridKeydown to be deprecated - това се пропагира до ниво Грид, и вече може да се хванем на keydown за да си изпълним някаква логика.
+- To add getter `focused` 
+
+#### Events
+- focus and blur are removed 
+
+#### Aria compliance
+ - Grid has four main `tab stops` - header, tbody summary and footer.
  - `aria-describedby` - The aria-describedby attribute is used to indicate the IDs of the elements that describe the Summary object. It is used to establish a relationship between widgets or groups and text that described them. 
  - `aria-activedescendant` - used to track a "virtual" focus. The aria-activedescendant property identifies the ID of the descendent element that currently has the virtual focus. (Example: `return this.gridAPI.grid.id + '_' + activeElem.row + '_' + activeElem.column`.
-
 
 ## <a name='api'>4.5. API</a>
 
