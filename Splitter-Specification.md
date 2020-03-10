@@ -41,10 +41,12 @@ As an end-user I want to:
 * be able to resize the split panes by dragging the splitter element
 * be able to focus the splitter element
 * be able to use the keyboard to resize the split panes
+* be able to scroll the content if it doesn't fit in the pane
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer I want to:
 * define a splitter that lays out panes horizontally, vertically
+* define a splitter pane as not resizable
 * define an arbitrary content that is rendered in a splitter's pane
 * define a splitter that is nested in another splitter's pane
 * define a default width/height per pane
