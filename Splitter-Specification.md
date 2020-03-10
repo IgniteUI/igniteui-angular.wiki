@@ -36,7 +36,7 @@ The Splitter component provides a framework for a simple layout splitting the vi
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end-user I want to:
-* see two content areas side by side e.g. a design surface and its corresponding code view
+* see two or more content areas side by side with a divider between them e.g. a design surface and its corresponding code view
 * resize the panes by dragging the splitter element
 * focus the splitter element via the keyboard
 * use the keyboard to resize the split panes
@@ -47,8 +47,9 @@ As an end-user I want to:
 As a developer I want to:
 * provide arbitrary content that is rendered in a splitter's pane
 * create a splitter that lays out panes horizontally or vertically determined by an orientation property
-* define a default width/height per pane
-* define a min/max width/height per pane
+* have the vertical splitter layout to respect the right-to-left support that certain cultures may require
+* define a default size for each pane
+* define a min and max values for the width and height of a pane
 * specify a pane as not resizable, which would not allow the user to drag its handle/collapse it
 * nest a splitter in another splitter's pane
 * have right-to-left support out of the box
