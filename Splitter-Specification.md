@@ -42,6 +42,7 @@ As an end-user I want to:
 * be able to focus the splitter element
 * be able to use the keyboard to resize the split panes
 * be able to scroll the content if it doesn't fit in the pane
+* be able to collapse panes
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer I want to:
