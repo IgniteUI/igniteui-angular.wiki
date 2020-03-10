@@ -59,6 +59,7 @@ As a developer I want to:
 
 **Design Hands-Off:**
 
+A splitter with a vertical orientation and two panes, where the right one contains scrollable content and shows a scroll bar.
 ![](https://i.ibb.co/7rzKZH0/splitter.png)
 
 #### Inputs
