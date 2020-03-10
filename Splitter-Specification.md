@@ -36,21 +36,22 @@ The Splitter component provides a framework for a simple layout splitting the vi
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end-user I want to:
-* be able to see two content areas side by side e.g. a design surface and its corresponding code view
-* be able to resize the split panes by dragging the splitter element
-* be able to focus the splitter element
-* be able to use the keyboard to resize the split panes
-* be able to scroll the content if it doesn't fit in the pane
-* be able to collapse panes
+* see two content areas side by side e.g. a design surface and its corresponding code view
+* resize the panes by dragging the splitter element
+* focus the splitter element via the keyboard
+* use the keyboard to resize the split panes
+* scroll the content if it doesn't fit in the pane
+* collapse and expand panes
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer I want to:
-* define a splitter that lays out panes horizontally, vertically
-* define a splitter pane as not resizable
-* define an arbitrary content that is rendered in a splitter's pane
-* define a splitter that is nested in another splitter's pane
+* provide arbitrary content that is rendered in a splitter's pane
+* create a splitter that lays out panes horizontally or vertically determined by an orientation property
 * define a default width/height per pane
 * define a min/max width/height per pane
+* specify a pane as not resizable, which would not allow the user to drag its handle/collapse it
+* nest a splitter in another splitter's pane
+* have right-to-left support out of the box
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -90,21 +91,13 @@ A
 ### <a name='keyboard'>6.1 Keyboard Navigation </a>
 
 | Key                             | Result                     |
-| ------------------------------- | -------------------------- |
-| Shift + Arrow up                | Dock above                 |
-| Cmd/Ctrl + Shift + Arrow up     | Dock to global top         |
-| Shift + Arrow down              | Dock below                 |
-| Cmd/Ctrl + Shift + Arrow down   | Dock to global bottom      |
-| Shift + Arrow right             | Dock right                 |
-| Cmd/Ctrl + Shift + Arrow right  | Dock to global right       |
-| Shift + Arrow left              | Dock left                  |
-| Cmd/Ctrl + Shift + Arrow left   | Dock to global left        |
-| Space                           | Unpin                      |
-| Cmd/Ctrl + F6                   | Focus tab on the right     |
-| Cmd/Ctrl + Shift + F6           | Focus tab on the left      |
-| Alt + F6                        | Focus right window         |
-| Alt + Shift + F6                | Focus left window          |
-| Alt + F7                        | Show the window nav dialog |
+| ----------- | ------------------------------- |
+| Arrow up    | Move the splitter element up    |
+| Arrow down  | Move the splitter element down  |
+| Arrow left  | Move the splitter element left  |
+| Arrow right | Move the splitter element right |
+| Space       | Expand/Collapse a pane          |
+
 
 ### <a name='aria'>6.2 ARIA Support </a>
 
