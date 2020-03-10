@@ -21,7 +21,6 @@
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date:
-- [ ] Stefan Ivanov | Date:
 
 ## <a name='revision-history'>1. Revision History</a>
 
@@ -31,13 +30,13 @@
 
 
 ## <a name='revision-history'>2. Overview</a>
-The Dock Manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
+The Splitter component provides a framework for a simple layout splitting the view horizontally or vertically into multiple smaller areas called panes.
 
 ## <a name='user-stories'>3. User Stories</a>
 
 ### <a name='end-user-stories'>End User Stories</a>
 As an end-user I want to:
-* be able to see two alternative views of the same thing side by side e.g. design surface and code view
+* be able to see two content areas side by side e.g. a design surface and its corresponding code view
 * be able to resize the split panes by dragging the splitter element
 * be able to focus the splitter element
 * be able to use the keyboard to resize the split panes
