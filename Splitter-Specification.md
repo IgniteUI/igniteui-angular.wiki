@@ -60,8 +60,9 @@ As a developer I want to:
 
 **Design Hands-Off:**
 
-A splitter with a vertical orientation and two panes, where the right one contains scrollable content and shows a scroll bar.
-![](https://i.ibb.co/7rzKZH0/splitter.png)
+A splitter with a vertical orientation and two panes, where the right one contains scrollable content and shows a scroll bar. On both sides of the drag handle for the splitter separator, there are icons for collapsing the pane to the right/left.
+![Splitter with design to the left and code view to the right](https://i.ibb.co/XL7wRnY/splitter.png)
+![Splitter with the left pane collapsed](https://i.ibb.co/grnm6Gm/collapsed-splitter.png)
 
 #### Inputs
 
