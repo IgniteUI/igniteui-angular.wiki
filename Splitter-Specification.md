@@ -59,7 +59,7 @@ As a developer I want to:
 
 **Design Hands-Off:**
 
-![]()
+![](https://i.ibb.co/7rzKZH0/splitter.png)
 
 #### Inputs
 
