@@ -56,8 +56,7 @@ As a developer I want to:
 
 **Design Hands-Off:**
 
-![](https://i.ibb.co/3MZn2js/Main-Pane.png)
-![](https://i.ibb.co/H7vbCFk/Open-Tray.png)
+![]()
 
 #### Inputs
 
