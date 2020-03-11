@@ -370,19 +370,17 @@ If we have paging, we do not skip focusing on the pager focusable elements.
 
 `Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells, and header cells.
 
-#### [In progress] Integration with other features
+#### Integration with other features
 
- - Grouping - При влизане в грида ще мине първо през групинг чипа -> .. -> и в последствие ще мина през grouped row-a. Когато групинг реда е фоцусиран, не работят стрелки ляво дясно. Expand и Collapse си запазват текущия стейт с Ctrl + arrow down/left expand-ват и arrow up/right collapse-ват.
- - Pinning. Moving - Актив елемента се променя при пинване/ънпинване на вече активна колона.
- - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - Enter в едит моуд, esc излиза. Ако едитвам клетка и натисна `tab` ще отидем на следващата editable клетка. 
-
-При край на cell editing (стигнали сме последната едитабъл клетка в tbody-то) какво правим с клетката? Submit-ваме ли или я оставяме отворена?
- - Summaries - дефинирано по-горе
- - Paginator - (част е от футъра) дефиниран по-горе
- - Multi-column headers - не навигираме през child хедърите
+ - Grouping - On grid context entering we will navigate first through the Grouping chip and later on will reach the grouped row. If the grouping row is focused, both arrows left/right won't work. Expand and Collapse behavior remains the same, with Ctrl + Arrow down/left will expand and Ctrl + Arrow up/right will collapse.
+ - Pinning and Moving - The active element will change if a column is moved or unpinned.
+ - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - `Enter key` will put the cell in edit mode, `Escape key` will escape it. With `Tab` keypress the next editable cell will be put in edit mode. On cell editing (when we reach the last editable cell of the tbody) the cell will be submitted and next `Tab stop` element will be reached.
+ - Summaries - The whole container is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
+ - Paginator - If we have paging, we do not skip focusing on the pager focusable elements.
+ - Multi-column headers - we navigate through the child headers.
 
 #### API
-- GridKeydown to be deprecated - това се пропагира до ниво Грид, и вече може да се хванем на keydown за да си изпълним някаква логика.
+- GridKeydown to be deprecated - now we propagate this on Grid level and the user can handle `keydown` event to perform any custom logic.
 - To add getter `focused` 
 
 #### Events
