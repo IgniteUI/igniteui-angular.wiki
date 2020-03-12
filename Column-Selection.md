@@ -16,7 +16,7 @@
 |--------:|----------------|-------------------|-------------------------------------------|
 | 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
 | 0.2     | Stefan Ivanov  | February 18, 2020 | Adding samples and finalizing behavior    |
-| 0.3     | Zdravko Kolev  | March 06, 2020    | Adding test plan                          |
+| 0.3     | Nadia Robakova | March 06, 2020    | Adding test plan                          |
 
 ## <a name='overview'>1. Overview</a>
 
