@@ -21,7 +21,7 @@ As an end user, I want to see a toast message on top of my application that give
 
 Toast (system messaging):
 * Аppears at bottom, middle or top of the screen
-* Цontains text only (NO icons or buttons)
+* Contains text only (NO icons or buttons)
 * Мay NOT be swiped off - they disappear automatically
 
 ## Functionality
