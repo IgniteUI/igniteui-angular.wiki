@@ -203,7 +203,7 @@ The following components gets the corresponding aria attributes
 
 1. Verify setting selected on columns group, all its children, which are selectable are selected/deselected
    
-2. Verify setting selectable of a column group.
+2. Verify that when all the group child has selectable false, the group is also selectable false.
    
 3. Verify that when hover group all its children which are selectable are hovered
    
