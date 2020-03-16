@@ -40,7 +40,7 @@ As an end-user I want to:
 * resize the panes by dragging the splitter element
 * focus the splitter element via the keyboard
 * use the keyboard to resize the split panes
-* scroll the content if it doesn't fit in the pane
+* scroll the content if it doesn't fit in the pane in horizontal, vertical, or in both directions
 * collapse and expand panes
 
 ### <a name='developer-stories'>Developer Stories</a>
