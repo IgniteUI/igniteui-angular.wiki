@@ -234,11 +234,3 @@ The following components gets the corresponding aria attributes
 8. MRL: Verify that columns in the MRL can be selected
    
 9. Paging: Verify column stays selected when change page
-
-10. Editing: Verify that when edit a cell it stays selected form a column
-    
-11. Cell selection: Verify that cell selection is not changed when select a column
-    
-12. Row selection: verify row selection is not changed when select a column
-    
-13. Summaries: Verify summaries are not selected when select a column
