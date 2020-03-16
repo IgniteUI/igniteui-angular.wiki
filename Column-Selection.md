@@ -17,6 +17,7 @@
 | 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
 | 0.2     | Stefan Ivanov  | February 18, 2020 | Adding samples and finalizing behavior    |
 | 0.3     | Nadia Robakova | March 06, 2020    | Adding test plan                          |
+| 0.4     | Nadia Robakova | March 16, 2020    | Update API                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -99,32 +100,35 @@ Column selection should preserve selection, during data operations, like the one
 3.6 API
 ### Properties
 
-1. `IgxGridComponent`
+1. `IgxColumnComponent`
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   | rowSelectable   | Enable row selection for the grid                 | boolean                     |
+   | Name            | Description                                       | Type                        | Default value |
+   |-----------------|---------------------------------------------------|-----------------------------|---------------|
+   | selectable | Enables the selection of column                 | boolean                     | true |
+   | selected| Selects a column if the column is selectable | boolean | false |
 
+2. `IgxColumnGroupComponent`
+
+   | Name            | Description                                       | Type                        | Default value |
+   |-----------------|---------------------------------------------------|-----------------------------|---------------|
+   | selectable | True if any of its child columns is selectable                 | boolean                     | true |
+   | selected| Selects a column group, if the group is selectable | boolean | false |
 ### Methods
 
 1. `IgxGridComponent`
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | selectedRows | Get current selection state    | `Array<any>`- array with selected rows' ID (primaryKey or rowData)| |
-   | selectRows   | Select specified rows by ID      | `bool`- whether the select was successful or not | `Array<any>`, clearCurrentSelection: `boolean`    |
-   | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<any>` |
-   | selectAllRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
-   | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                        |
+   | selectedColumns| Get current selected columns    | `Array<IgxColumnComponent>`- array with selected columns| |
+   | selectColumns | Select specified columns      |  | `Array<IgxColumnComponent>` - array of columns to select or Array<string>- Array of column fields to select, clearCurrentSelection: `boolean`    |
+   | deselectColumns | Deselect specified columns| | `Array<IgxColumnComponent>` - array of columns to deselect or Array<string>- Array of column fields to deselect |
+   | selectAllColumns| Select all columns|   |                          |
+   | deselectAllColumns| Deselect all columns          ||                        |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onRowSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<any>`, newSelection: `Array<any>`, row?: IgxRowDirective, event: Event }|
-
-*Note:* igx-grid selection API methods will trigger this event
-
-*Note:* cell selection will trigger onSelection and not onRowSelectionChange
+| onColumnsSelectionChange | Emitted when selection is changing, before the selection completes. | true | { oldSelection: `Array<string>`, newSelection: `Array<scring>`, added: `Array<scring>`, removed: `Array<scring>`, cancel: boolean,  event: Event }|
 
 3.6 Samples
 
@@ -137,19 +141,8 @@ Column selection should preserve selection, during data operations, like the one
 
 ## <a name='aria-support'>4. ARIA Support</a>
 The following components gets the corresponding aria attributes
-*  row - aria-selected
-*  header checkbox - aria-checked, aria-label="(De)Select all"/"(De)Select all filtered"
-*  row checkbox - aria-checked, aria-label="(De)Select row with key ${primaryKey}"/"(De)Select row"; when primary key is omitted, then it's not possible to describe row as a string
-
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
-
-Following the Material Design Guidelines the following setting where omitted, to allow easy configuration of the feature.
-All the below can be achieved, using the row selection API.
-
-* the only mode of selection will be multiple
- - single selection will be achieved using the onSelection event and its arguments that are holding not only the cell but also the row data.
-* the only way to select a row, will be through the checkbox.
-* checkbox will be always rendered (along with the header one)
+*  column header and column group header- aria-selected
+*  cells with selected column - aria-selected
 
 ## <a name='references'>6. References</a>
 [igxGrid Column Selection Issue](https://github.com/IgniteUI/igniteui-angular/issues/6578)
