@@ -231,8 +231,6 @@ The following components gets the corresponding aria attributes
    
 6. Moving: Verify that when move a column the drag indicator does not have selected style and the columns stays selected
    
-7. Resizing: Verify that when resize a column it stays selected
-   
 8. MRL: Verify that columns in the MRL can be selected
    
 9. Paging: Verify column stays selected when change page
