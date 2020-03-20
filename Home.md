@@ -83,6 +83,7 @@
 * [Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Picker-Specification)
 * [Range Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Range-Date-Picker-Specification)
 * [Dock Manager](https://github.com/IgniteUI/igniteui-angular/wiki/Dock-Manager-Specification)
+* [Action Strip](https://github.com/IgniteUI/igniteui-angular/wiki/Action-Strip-Component)
 
 
 ### Directives' Specifications
