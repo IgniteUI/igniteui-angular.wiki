@@ -23,7 +23,7 @@
 * [Column Resizing](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Resizing)
 * [General Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Selection---General)
 * [Multi-cell selection](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Multi-cell-selection-Specification)
-* [Column Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Selection-Specification)
+* [Column Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Column-Selection)
 * [Row Selection](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-(Grid-feature))
 * [Row Selection Templating](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Selection-Templating-(Grid-feature))
 * [Grid Search](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Search)
