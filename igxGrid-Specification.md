@@ -370,6 +370,8 @@ If we have paging, we do not skip focusing on the pager focusable elements.
 
 `Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells, and header cells.
 
+#### Header navigation
+
 #### Integration with other features
 
  - Grouping - On grid context entering we will navigate first through the Grouping chip and later on will reach the grouped row. If the grouping row is focused, both arrows left/right won't work. Expand and Collapse behavior remains the same, with Ctrl + Arrow down/left will expand and Ctrl + Arrow up/right will collapse.
