@@ -37,9 +37,78 @@ The `igx-action-strip` provide templatable area for one or more actions.
 
 3.1. End-User Experience
 
+For the end-user, the action strip should be a container, overlaying its parent container, and displaying action buttons with action applicable to the parent component the strip is instantiated or shown for.
+
 3.2. Developer Experience
 
 Creating an action strip component is as easy as:
+
+```html
+<igx-action-strip #actionstrip>
+  <igx-icon (click)="doSomeAction()"></igx-icon>
+</igx-action-strip>
+```
+
+The action strip should be some predefined actions for the major components we anticipate the strip to be used with. Example would be the grid and editing, or pi. This is how the action strip would be defined for a particular cell. In this case the action strip will be always visible.
+
+```html
+<igx-grid *ngFor="let group of groups"
+          #grid1
+          class="group-grid"
+          [cellSelection]="'none'"
+          [data]="group.Participants"
+          showToolbar="true"
+          [toolbarTitle]="group.Name">
+
+  <igx-column #column1 field="Team" header="Отбор" width="20%">
+    <ng-template igxCell let-value>
+      <igx-avatar igxListThumbnail
+                  [src]="value.TeamAvatar"
+                  [initials]="value.TeamName"
+                  roundShape="true">
+      </igx-avatar>
+      <span>{{ value.TeamName }}</span>
+
+      <igx-action-strip #actionstrip>
+        <igx-icon (click)="doSomeAction(column1)"></igx-icon>
+        <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+      </igx-action-strip>
+    </ng-template>
+  </igx-column>
+</igx-grid>
+```
+
+If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular column and row the action strip is active for. In this case the action strip will be shown on hovering a cell in the particular row, and hidden on moving the mouse outside the cell.
+
+```html
+<igx-grid *ngFor="let group of groups"
+          #grid1
+          class="group-grid"
+          [cellSelection]="'none'"
+          [data]="group.Participants"
+          showToolbar="true"
+          [toolbarTitle]="group.Name">
+
+  <igx-column field="Team" header="Отбор" width="20%">
+    <ng-template igxCell let-value let-cell>
+      <div (mouseover)="actionstrip.show(cell)"  (mouseout)="actionstrip.hide()">
+        <igx-avatar igxListThumbnail
+                    [src]="value.TeamAvatar"
+                    [initials]="value.TeamName"
+                    roundShape="true">
+        </igx-avatar>
+        <span>{{ value.TeamName }}</span>
+      </div>
+    </ng-template>
+  </igx-column>
+
+  <igx-action-strip #actionstrip>
+    <igx-icon (click)="doSomeAction()"></igx-icon>
+    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
+    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+  </igx-action-strip>
+</igx-grid>
+```
 
 3.3. Keyboard Interaction
 
