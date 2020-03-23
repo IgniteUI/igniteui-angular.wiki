@@ -37,7 +37,7 @@
 | 0.8     | Ivaylo Ganchev | January 23, 2020 | Adding test scenarios  |
 | 0.9     | Boris Penkov   | January 31, 2020 | Arranging stories |
 | 1.0     | Boris Penkov   | February 14, 2020 | Update tests |
-| 1.1     |  January **, 2020 | Februrary ** 2020 | |
+| 1.1     | Boris Penkov   | March 23, 2020 | API; User and Developer Stories |
 
 
 - [ ] Nikolay Alipiev  | Date:
@@ -51,10 +51,8 @@
 
 ## <a id='objectives'>Objectives</a>
 
-
 ## <a id='user-scenarios'>2. User Scenarios</a>
 The date editor directive supports the following user scenarios: 
-
 
 ### <a id='as-an-end-user'>As an end user</a>
 #### P0
@@ -65,10 +63,11 @@ The date editor directive supports the following user scenarios:
 - **Story 5**: I want the editor to complete partially entered dates.
     - `_ _ _ _-12-_ _` > `2000-12-01`
     - `2012-_ _-_ _` > `2012-01-01`
-    - `0015-_ _-_ _` > `1915-01-01` ? `2015-01-01`
+    - `0015-_ _-_ _` > `2015-01-01`
 - **Story 6**: I want the editor to clear any invalid input (on blur).
-- **Story 7**: Typing correction on user input. E.g. Typing 777777 will end in _7/_7/7777.
+
 #### P1
+- **Story 7**: Typing correction on user input. E.g. Typing 777777 will result in _7/_7/7777.
 - **Story 8**: I want the editor to ignore/adjust any invalid value that I paste. "30/30/3333"
 - **Story 9**: I want the editor to handle entering partial dates or dates in short date format (century threshold).
 - **Story 10**: I want the editor to modify the date that the end user sees based on its UTC value and potentially specified time offset.
@@ -78,8 +77,8 @@ The date editor directive supports the following user scenarios:
 
 ### <a id='as-a-developer'>As a developer</a>
 #### P0
-- **Story 1**: I want to define a mask specifying the date/time separate input format. `mask` (see `Functionality`, section `Custom date display format`)
-- **Story 2**: I want to define a mask specifying the date/time display format. `format`
+- **Story 1**: I want to define a mask specifying the date/time separate input format. `inputFormat` (see `Functionality`, section `Custom date display format`)
+- **Story 2**: I want to define a mask specifying the date/time display format. `displayFormat`
 - **Story 3**: I want the editor to use the format as a placeholder when the option is not set.
 - **Story 4**: I want to be able to specify the prompt characters.
 - **Story 5**: I want to be able to set predefined masks in a simple manner - `shortDate, longDate, etc` like in [DatePipe](https://angular.io/api/common/DatePipe#pre-defined-format-options).
@@ -107,45 +106,7 @@ All user stories must be satisfied.
     - seconds - `ss` (0, 60)
     - AM/PM - `tt`
 - Custom date display format 
-    - List of date pattern is used: 
-    - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
-    - **YY**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
-    - **YYYY**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
-    - **M**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
-    - **MM**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
-    - **MMM**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
-
-    - |Short month name|Full month name|
-      |:---|:---|
-      |Jan|January|
-      |Feb |February |
-      |Mar |March |
-      |Apr |April |
-      |May |May |
-      |Jun |June |
-      |Jul |July |
-      |Aug |August |
-      |Sept |September |
-      |Oct |October |
-      |Nov |November |
-      |Dec |December |
-    
-    - **MMMM**: month field as long month name Sample display value: **August** for 2017-08-21 
-    - **D**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
-    - **DD**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
-    - **DDD**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
-
-    - |Short weekday name |Full weekday name|
-      |:---|:---|
-      |Mon |Monday |
-      |Tue |Tuesday |
-      |Wed |Wednesday |
-      |Thu |Thursday |
-      |Fri |Friday |
-      |Sat |Saturday |
-      |Sun |Sunday |
-
-     -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
+    - The `IgxDateTimeEditor` uses Angular's [DatePipe](https://angular.io/api/common/DatePipe) which allows it to support pre-defined format options, such as `shortDate` and `longDate`. It can also accept a constructed format string using characters supported by `DatePipe`, e.g. `EE/MM/yyyy`.
 
 ### <a id='validation'>3.1 Validation</a>
 #### P0
@@ -164,7 +125,7 @@ All user stories must be satisfied.
     - Jumps from current section to the same caret position of the next/previous section.
     - On start/end sections, first jumps to the other end of the section following the direction of the arrow (RTL?) 
 - **Story 2**: I expect to be able to increment/decrement date portions using Arrow Up/Down.
-- **Story 3**: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it. (isSpinLoop?)
+- **Story 3**: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
 - **Story 4**: I want to set the current day and time in the editor via a shortcut (Ctrl/Cmd + ; as it is in Excel).
 #### P1
 - **Story 5**: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented. (one delta, or delta per section?)
@@ -199,8 +160,8 @@ All user stories must be satisfied.
 | Name | Type | Description |
 |:-----|:----|:------------|
 | value | Date | The value of the editor. |
-| mask | string | The display value of the editor. |
-| format | string | The format that the editor will use to display the date/time. |
+| displayFormat | string | The display value of the editor. |
+| inputFormat | string | The format that the editor will use to display the date/time. |
 | minValue | string / Date | The maximum possible value that the editor will display. |
 | maxValue | string / Date | The minimum possible value that the editor will display. |
 | isSpinLoop | boolean | Loop over the currently spun segment. |
@@ -225,21 +186,18 @@ Format:
  Input format:
   * Should correctly display input format during user input
   * Should correctly display input and display formats, when different ones are defined for the component
-    * inputFormat:   "MM/dd/yyyy hh:mm:ss:fff", displayFormat: `M/d/yyyy h:m:s:fff`
+    * inputFormat:   "MM/dd/yyyy hh:mm:ss tt", displayFormat: `M/d/yyyy h:m:s tt`
   * Should correctly format - Pasting/inserting not fully formatted dates
-    * input -"1/1/220 1:1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1:__1" - display format "1/1/220 1:1:1:100"
-    * input - 10/10/2020 10:10:10:111 - input format/mask - "10/10/2020 10:10:10:111" - display format "10/10/2020 10:10:10:111"
-  * Should display Default "/" separator if none is set
-  * Should preserve the separator on paste/drag with other separator
+    * input -"1/1/220 1:1:1" - input format/mask "_1/_1/_220 _1:_1:_1" - display format "1/1/220 1:1:1"
+    * input - 10/10/2020 10:10:10 - input format/mask - "10/10/2020 10:10:10" - display format "10/10/2020 10:10:10"
 
  Display format:
   * Should apply the display format defined
-    * Numeric - Y, YY, YYYY, M, MM, D, DD
+    * Numeric - Y, YY, YYYY, M, MM, d, dd
     * Short month name – MMM / Jan
     * Full month name – MMMM / January
-    * Short day name – DDD / Mon
-    * Full day name – DDDD / Monday
-  * Should display the Custom separator if such is defined
+    * Short day name – EEE / Mon
+    * Full day name – EEEE / Monday
 
 Properties/attributes:
  * Should disable the input when disabled property is set
@@ -256,24 +214,19 @@ Keyboard Navigation:
  * Should be able to spin UP/DOWN the date portions
     
  Value:
- * Should spin/evaluate date input if an invalid date is pasted
- * Should correctly show year based on century threshold
  * Should autofill missing date/time segments on blur
+ * Should correctly show year based on century threshold (P1)
+ * Should spin/evaluate date input if an invalid date is pasted (P1)
 
  Validation: 
-  * Should not allow invalid dates to be entered
   * Should NOT set min/max values defined
-  * Should notify user if the input is outside min/max values set  
+  * Should notify user if the input is outside min/max values set
   * Should enter an invalid state if the input does not satisfy min/max props
-  * Should preserve the date when pasting with different separator
-
- Separator:
- * Should display Default `/` separator if none is set 
- * Should display the Custom separator if such is defined
+  * Should not allow invalid dates to be entered (P1)
 
 ## <a id='aria-support'>6. ARIA Support</a>
 
-> **Specify only if applicable**
+> **Not applicable**
 
 ## <a id='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
