@@ -370,7 +370,7 @@ If we have paging, we do not skip focusing on the pager focusable elements.
 
 `Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells, and header cells.
 
-#### Header navigation
+#### [TODO] Header navigation
 
 #### Integration with other features
 
