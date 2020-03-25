@@ -375,21 +375,20 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 <Summaries element context>
 
- - **Arrow left** goes to the summary cell on the left
+ - **Arrow left** goes to the summary column on the left
 
- - **Arrow right** goes to the summary cell on the right
+ - **Arrow right** goes to the summary column on the right
 
- - **Arrow up** goes to the summary cell above or body cell on the last row for the respective column
+ - **Arrow up** goes to the body cell on the last row for the respective column
 
- - **Arrow down** goes to the summary cell below or stays on the same summary cell if it is the last summary row
-
+ - **Arrow down** goes to footer if any
 #### Behavior 
 **Tab** moves the activation across the grid elements in the following order:
 
 1. Enters the grid and lands on Toolbar / Group by Area if existing
 2. The first cell in the top header row
 3. The first cell in the top body row
-4. The first cell in the top summary row
+4. The summary of the column
 5. Pager UI
 6. Leaves the grid
 
