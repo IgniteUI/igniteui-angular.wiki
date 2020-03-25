@@ -317,14 +317,6 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 <TBody context>
 
- - **Tab** moves the activation across the grid elements in the following order
-1. Enters the grid and lands on Toolbar / Group by Area if existing
-2. The first cell in the top header row
-3. The first cell in the top body row
-4. The first cell in the top summary row
-5. Pager UI
-6. Leaves the grid
-
  - **Shift + Tab** move the activation in reverse order in relation to the order described above
 
  - **Arrow Key Up** to navigate one cell up (no wrapping)
@@ -335,9 +327,9 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
  - **Arrow Key Right** to navigate one cell right (no wrapping between lines)
 
- - **Page Up** scroll one page (view port) up
+ - **Page Up** scroll one page (viewport) up
 
- - **Page Down** scroll one page (view port) down
+ - **Page Down** scroll one page (viewport) down
 
  - **Ctrl + Arrow Key Up** move to top cell in column
 
@@ -347,13 +339,21 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
  - **Ctrl + Right Arrow Key** or *Ctrl + End Key* move to rightmost cell in row
 
- - **Ctrl + Home** move to top left cell in the grid
+ - **Ctrl + Home** move to top-left cell in the grid
 
- - **Ctrl + End** move to bottom right cell in the grid
+ - **Ctrl + End** move to bottom-right cell in the grid
 
  - **Enter** and **F2** to enter edit mode
 
  - **Esc** to exit edit mode
+
+ - **Alt + Right Arrow Key** expands: parent Treegrid row, or collapsed row of a master-detail grid, or collapsed row of a hierarchical grid
+
+ - **Alt + Down Arrow Key** expands: parent Treegrid row, or collapsed row of a master-detail grid, or collapsed row of a hierarchical grid
+
+ - **Alt + Left Arrow Key** collapses: parent Treegrid row, or expanded row of a master-detail grid, or expanded row of a hierarchical grid
+
+ - **Alt + Up Arrow Key** collapses: parent Treegrid row, or expanded row of a master-detail grid, or expanded  row of a hierarchical grid
 
 <Header element context>
 
@@ -369,8 +369,11 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
  - **Esc** to exit the header cell
 
-<Footer element context>
-..
+<Toolbar and Footer element context>
+
+ - **Arrow left** goes to the actionable element (e.g. icon button) on the left
+
+ - **Arrow right** goes to the actionable element (e.g. icon button) on the right
 
 <Summaries element context>
 
@@ -383,7 +386,17 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
  - **Arrow down** goes to the summary cell below or stays on the same summary cell if it is the last summary row
 
 #### Behavior 
-In order to navigate through each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
+**Tab** moves the activation across the grid elements in the following order:
+
+1. Enters the grid and lands on Toolbar / Group by Area if existing
+2. The first cell in the top header row
+3. The first cell in the top body row
+4. The first cell in the top summary row
+5. Pager UI
+6. Leaves the grid
+
+In order to navigate within each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
+ - `Toolbar container` - with `right arrow key` press an actionable element (e.g. a button) inside the toolbar (incl. group by area as an instance of a toolbar) will be activated.
  - `Header container` - with `right arrow key` press the first header will be activated. On header kb navigation we are navigating only through the parent headers and will read the child headers, without going through them with activation.
  - `Tbody container` - navigation will occur with arrow keys, there is no `tab key press` navigation. Tab will go to the next `tab stop` element or to the next focusable element (templated column with input, button and etc.) if any.
 If we have row selectors? Do we skip focusing on them on `tab key press` when the row selectors are enabled?
