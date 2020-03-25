@@ -317,8 +317,6 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 <TBody context>
 
- - **Shift + Tab** move the activation in reverse order in relation to the order described above
-
  - **Arrow Key Up** to navigate one cell up (no wrapping)
 
  - **Arrow Key Down** to navigate one cell down (no wrapping)
@@ -395,6 +393,8 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 5. Pager UI
 6. Leaves the grid
 
+**Shift + Tab** move the activation in reverse order in relation to the order described above
+
 In order to navigate within each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
  - `Toolbar container` - with `right arrow key` press an actionable element (e.g. a button) inside the toolbar (incl. group by area as an instance of a toolbar) will be activated.
  - `Header container` - with `right arrow key` press the first header will be activated. On header kb navigation we are navigating only through the parent headers and will read the child headers, without going through them with activation.
@@ -403,11 +403,44 @@ If we have row selectors? Do we skip focusing on them on `tab key press` when th
 When the last row cell is reached with constant `left arrow key` press, the `down arrow key` should be used in order to move to the next row, and then the active element would be the last row cell from the new row.
  - `Summary container` - The whole container is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
  - `Footer container` - use the `right arrow key` for navigation within the summary cells. Again, if there is a custom template with `input`, `button` or another tab stop element it will be focused on tab navigation.
-If we have paging, we do not skip focusing on the pager focusable elements.
+If we have paging, we do not skip focusing on the pager's focusable elements.
 
 `Ctrl + arrow key left/right` have the same behavior for tbody cells, summary cells, and header cells.
 
-#### [TODO] Header navigation
+#### Header navigation on an activated header cell
+
+ - **Ctrl + Arrow up** sorts the column in ASC order (if already sorted in ASC order it unsorts the column)
+
+ - **Ctrl + Arrow down** sorts the column in DSC order (if already sorted in DSC order it unsorts the column)
+
+ - **Ctrl + Arrow left** moves the column one time to the left
+
+ - **Ctrl + Arrow right** moves the column one time to the right
+
+ - **Space** toggles the column selection state
+
+ - **Ctrl + L** opens the excel style filter
+
+ - **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)
+
+ - **Alt + I** to pin the row where the activation is in the grid body
+
+ - **Alt + 0** to hide a visible column
+
+ - **Shift + Alt + Arrow right** to group by the active column
+
+ - **Shift + Alt + Arrow left** ungroup the active column (remove it from the group by criteria)
+
+ - **Alt + Arrow right** expands a collapsed multi-column header
+
+ - **Alt + Arrow left** collapses an expanded multi-column header
+
+ - **Alt + Arrow down** expands a collapsed multi-column header
+
+ - **Alt + Arrow up** collapses an expanded multi-column header
+
+ - **Alt+ L** opens the advanced filter dialog
+
 
 #### Integration with other features
 
