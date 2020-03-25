@@ -362,10 +362,7 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
  - **Arrow up** goes to header cell above if any (multiple header rows exist for Multi-Column Headers and Multi-Row Layouts)
 
  - **Arrow down** goes to header cell below (multiple header rows exist for Multi-Column Headers and Multi-Row Layouts) or body cell on the first row for the respective column
- 
- - **Enter** to enter inside the header cell and iterate its elements with right/left arrows
 
- - **Esc** to exit the header cell
 
 <Toolbar and Footer element context>
 
@@ -469,7 +466,7 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - `Enter key` will put the cell in edit mode, `Escape key` will escape it. With `Tab` keypress the next editable cell will be put in edit mode. On cell editing (when we reach the last editable cell of the tbody) the cell will be submitted and next `Tab stop` element will be reached ().
 
- - Filtering [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) - `Enter key` on the filter header will put the column in row filter mode, `Escape key` will escape it. With `Tab` keypress the next element in the filter row will be focused. On the last element in the row filter, it will be confirmed and the next `Tab stop` element will be reached.
+ - Filtering [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) - `Ctrl + Shift + L` on the filter header will put the column in row filter mode, `Escape key` will escape it. With `Tab` keypress the next element in the filter row will be focused. On the last element in the row filter, it will be confirmed and the next `Tab stop` element will be reached.
 
  - **Arrow up** will activate the header above the row filter UI for the column for which the row filter is shown.
 
