@@ -396,7 +396,7 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 **Shift + Tab** move the activation in reverse order in relation to the order described above
 
 In order to navigate within each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
- - `Toolbar container` - with `right arrow key` press an actionable element (e.g. a button) inside the toolbar (incl. group by area as an instance of a toolbar) will be activated.
+ - `Toolbar container` - `tab` moves focus to the next actionable element inside the toolbar.
  - `Header container` - with `right arrow key` press the first header will be activated. On header kb navigation we are navigating only through the parent headers and will read the child headers, without going through them with activation.
  - `Tbody container` - navigation will occur with arrow keys, there is no `tab key press` navigation. Tab will go to the next `tab stop` element or to the next focusable element (templated column with input, button and etc.) if any.
 If we have row selectors? Do we skip focusing on them on `tab key press` when the row selectors are enabled?
