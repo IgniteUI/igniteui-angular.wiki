@@ -413,19 +413,11 @@ If we have paging, we do not skip focusing on the pager's focusable elements.
 
  - **Ctrl + Arrow down** sorts the column in DSC order (if already sorted in DSC order it unsorts the column)
 
- - **Ctrl + Arrow left** moves the column one time to the left
-
- - **Ctrl + Arrow right** moves the column one time to the right
-
  - **Space** toggles the column selection state
 
+ - **Alt+ L** opens the advanced filter dialog
+
  - **Ctrl + Shift + L** opens the excel style filter or the row filter
-
- - **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)
-
- - **Alt + I** to pin the row where the activation is in the grid body
-
- - **Alt + 0** to hide a visible column
 
  - **Shift + Alt + Arrow right** to group by the active column
 
@@ -439,7 +431,18 @@ If we have paging, we do not skip focusing on the pager's focusable elements.
 
  - **Alt + Arrow up** collapses an expanded multi-column header
 
- - **Alt+ L** opens the advanced filter dialog
+**TODO**
+
+ - **Ctrl + Arrow left** moves the column one time to the left
+
+ - **Ctrl + Arrow right** moves the column one time to the right
+
+ - **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)
+
+ - **Alt + I** to pin the row where the activation is in the grid body
+
+ - **Alt + 0** to hide a visible column
+
 
 
 #### Integration with other features
