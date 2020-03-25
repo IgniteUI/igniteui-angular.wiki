@@ -317,6 +317,16 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 <TBody context>
 
+ - **Tab** moves the activation across the grid elements in the following order
+1. Enters the grid and lands on Toolbar / Group by Area if existing
+2. The first cell in the top header row
+3. The first cell in the top body row
+4. The first cell in the top summary row
+5. Pager UI
+6. Leaves the grid
+
+ - **Shift + Tab** move the activation in reverse order in relation to the order described above
+
  - **Arrow Key Up** to navigate one cell up (no wrapping)
 
  - **Arrow Key Down** to navigate one cell down (no wrapping)
@@ -328,10 +338,6 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
  - **Page Up** scroll one page (view port) up
 
  - **Page Down** scroll one page (view port) down
-
- - [Removed] **Tab** move the selection to next cell or next row if the last cell is reached
-
- - [Removed] **Shift + tab** move the selection to previous cell or previous row (last row cell) if the first cell is reached
 
  - **Ctrl + Arrow Key Up** move to top cell in column
 
@@ -350,13 +356,31 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
  - **Esc** to exit edit mode
 
 <Header element context>
-..
+
+ - **Arrow left** goes to header cell on the left
+
+ - **Arrow right** goes to header cell on the right
+
+ - **Arrow up** goes to header cell above if any (multiple header rows exist for Multi-Column Headers and Multi-Row Layouts)
+
+ - **Arrow down** goes to header cell below (multiple header rows exist for Multi-Column Headers and Multi-Row Layouts) or body cell on the first row for the respective column
+ 
+ - **Enter** to enter inside the header cell and iterate its elements with right/left arrows
+
+ - **Esc** to exit the header cell
 
 <Footer element context>
 ..
 
 <Summaries element context>
-..
+
+ - **Arrow left** goes to the summary cell on the left
+
+ - **Arrow right** goes to the summary cell on the right
+
+ - **Arrow up** goes to the summary cell above or body cell on the last row for the respective column
+
+ - **Arrow down** goes to the summary cell below or stays on the same summary cell if it is the last summary row
 
 #### Behavior 
 In order to navigate through each of the `tab stops`, the right arrow key should be used (or `left` key, if RTL is enabled).
