@@ -419,7 +419,7 @@ If we have paging, we do not skip focusing on the pager's focusable elements.
 
  - **Space** toggles the column selection state
 
- - **Ctrl + L** opens the excel style filter
+ - **Ctrl + Shift + L** opens the excel style filter or the row filter
 
  - **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)
 
