@@ -431,17 +431,13 @@ If we have paging, we do not skip focusing on the pager's focusable elements.
 
  - **Alt + Arrow up** collapses an expanded multi-column header
 
-**TODO**
+_**TODO**_
 
- - **Ctrl + Arrow left** moves the column one time to the left
-
- - **Ctrl + Arrow right** moves the column one time to the right
-
- - **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)
-
- - **Alt + I** to pin the row where the activation is in the grid body
-
- - **Alt + 0** to hide a visible column
+ _- **Ctrl + Arrow left** moves the column one time to the left_
+ _- **Ctrl + Arrow right** moves the column one time to the right_
+ _- **Ctrl + I** to pin the column where the activation is (header or body cell doesn't matter)_
+ _- **Alt + I** to pin the row where the activation is in the grid body_
+ _- **Alt + 0** to hide a visible column_
 
 
 
@@ -488,31 +484,7 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - Summaries - The whole container is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
 
- - Paginator - If we have paging, we skip focusing on the pager focusable elements.
-
- - **Arrow down** shows the page size dropdown
-
- - **Arrow up/down** move the focus on the items within the page size dropdown
-
- - **Enter** selects the focused item and closes the page size dropdown
-
- - **Esc** closes the page size dropdown leaving the selected item irrelevant which one was focused
-
- - **Arrow left** to move one page to the left (normally back, with RTL forward)
-
- - **Arrow right** to move one page to the right (normally forward, with RTL back)
-
- - **Page up** move one page forward
-
- - **Page down** move one page back
-
- - **Ctrl + Arrow left** to move to the first page (RTL will move it to the last)
-
- - **Ctrl + Arrow right** to move to the last page (RTL will move it to the first)
-
- - **Ctrl + Home** to move to the first page
-
- - **Ctrl + End** to move to the last page
+ - Paginator - If we have paging, we focus the pager focusable elements via `tab`.
 
  - Multi-column headers - we navigate through the child headers and header cells with the right/left/up/down arrows. 
 
