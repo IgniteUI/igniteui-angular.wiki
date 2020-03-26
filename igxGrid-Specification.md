@@ -44,6 +44,7 @@
 | 0.6       | Galina Edinakova    | May 10, 2019     | Hide pager when there are no records to show |
 | 0.6.1     | Martin Pavlov       | Jul 17, 2019     | Adding Known Limitations |
 | 1.0       | Zdravko Kolev       | Mar 06, 2020     | Updating keyboard navigation section |
+| 1.1       | Stefan Ivanov       | Mar 26, 2020     | Updating keyboard navigation section |
 
 
 
