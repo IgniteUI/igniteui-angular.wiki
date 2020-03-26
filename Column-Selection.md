@@ -69,7 +69,7 @@ Below are two more states reflecting hovering and selecting a second column in a
 3.2. Integration with other features
 
 If the row filter is enabled and the user has activated its UI to filter the records of a given column, then column selection should be blocked until the user exits row filter mode.
-![Hover on another header when the row filter UI is activated](https://i.ibb.co/5L99VqH/Row-Filter.png)
+![States of the column selection when the row filter UI is activated](https://i.ibb.co/vzjd3TB/Artboard-4.png)
 
 Here is how selecting a set of columns arranged in a multi-column header organization would look like:
 ![Column selection and multi-column headers](https://i.ibb.co/8sh9V7F/Multi-Column-Headers.png)
