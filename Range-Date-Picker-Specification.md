@@ -187,11 +187,45 @@ The user can select a date range from the calendar after opening the dropdown/di
 
 ### <a id='api'>3.4 API</a>
 
-remove selectToday()
+#### Inputs
+
+```ts
+mode: InteractionMode;
+monthsViewNumber: number;
+hideOutsideDays: boolean;
+weekStart: number;
+locale: string;
+formatter: (val: Date | DateRange) => string;
+todayButtonText: string;
+doneButtonText: string;
+overlaySettings: OverlaySettings;
+```
+
+#### Outputs
+
+```ts
+rangeSelected: EventEmitter<DateRange>;
+onOpened: EventEmitter<IBaseEventArgs>;
+onClosed: EventEmitter<IBaseEventArgs>;
+```
+
+#### Methods
+
+```ts
+set value(value: DateRange) { }
+
+selectRange(startDate: Date, endDate: Date): void { }
+
+showToday(event?: KeyboardEvent): void {
+
+selectToday() { }
+
+// new
 selectDate(date, 2 weeks upfront)
+
 goToMonth()
-value()
-selectRange()
+
+```
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
