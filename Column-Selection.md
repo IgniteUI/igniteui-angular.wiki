@@ -12,14 +12,13 @@
 
 ## Revision History
 
-| Version | User            | Date              | Notes                                     |
-|--------:|-----------------|-------------------|-------------------------------------------|
-| 0.1     | Stefan Ivanov   | February 11, 2020 | Initial Draft                             |
-| 0.2     | Stefan Ivanov   | February 18, 2020 | Adding samples and finalizing behavior    |
-| 0.3     | Nadia Robakova  | March 06, 2020    | Adding test plan                          |
-| 0.4     | Nadia Robakova  | March 16, 2020    | Update API                                |
-| 0.5     | Zdravko Kolew   | March 30, 2020    | Update API with columnSelection input     |
-| 0.6     | Radoslav Mirchev| March 30, 2020    | Other igxGrid features integration        |
+| Version | User           | Date              | Notes                                     |
+|--------:|----------------|-------------------|-------------------------------------------|
+| 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
+| 0.2     | Stefan Ivanov  | February 18, 2020 | Adding samples and finalizing behavior    |
+| 0.3     | Nadia Robakova | March 06, 2020    | Adding test plan                          |
+| 0.4     | Nadia Robakova | March 16, 2020    | Update API                                |
+| 0.5     | Zdravko Kolew  | March 30, 2020    | Update API with columnSelection input     |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -90,15 +89,9 @@ Enabling the column selection behavior in the grid is as easy as:
 
 
 3.4. Other igxGrid features integration
-   The selection is data based.
-
-* Sorting - When sorting is performed selection **should not be cleared**. It will leave currently selected cells the same while sorting ascending or descending.
-* Paging - On paging selected cells **should not be cleared**. Selection will be persisted across pages.
-* Filtering - When filtering is performed selection **should not be cleared**. `getSelected()` will return only the visible cells on filtering. If filtering is cleared it will return the initially selected cells.
-* Resizing - On column resizing selected cells **should not be cleared**.
-* Hiding - the selected cells **should be cleared**. If column is hidden, the selection on the cells will be cleared.
-* Pinning - Selected cell **should not be cleared**.
-* Group by - On column grouping selected cells **should not be cleared**.
+   - Filtering
+   - Hiding
+   - Pinning
 
 Column selection should preserve selection, during data operations, like the ones above. If a selected column is hidden or pinned this should not affect its selected state. Also, column selection should be integrated with the Excel Style Filtering within the template for column operations.
 
