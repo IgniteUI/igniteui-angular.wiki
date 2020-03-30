@@ -17,7 +17,8 @@
 | 0.1     | Stefan Ivanov  | February 11, 2020 | Initial Draft                             |
 | 0.2     | Stefan Ivanov  | February 18, 2020 | Adding samples and finalizing behavior    |
 | 0.3     | Nadia Robakova | March 06, 2020    | Adding test plan                          |
-| 0.4     | Nadia Robakova | March 16, 2020    | Update API                          |
+| 0.4     | Nadia Robakova | March 16, 2020    | Update API                                |
+| 0.5     | Zdravko Kolew  | March 30, 2020    | Update API with columnSelection input     |
 
 ## <a name='overview'>1. Overview</a>
 
