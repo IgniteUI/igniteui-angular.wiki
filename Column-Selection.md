@@ -115,8 +115,8 @@ Column selection should preserve selection, during data operations, like the one
    | selectable | True if any of its child columns is selectable                 | boolean                     | true |
    | selected| Selects a column group, if the group is selectable | boolean | false |
 
-
-3. `IgxGridComponent` **[NEW]**
+**[NEW]**
+3. `IgxGridComponent`
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
@@ -128,7 +128,7 @@ Columns can still be selected through the API with `none`
 - `single` - clicking on the header will perform single selection. If you select a column and then click on another column, it will deselect the currently selected column and will select the new one.
 - `multiple` - clicking on a header with hold-press of `Ctrl key` will perform multiple selection. If you click on a new column header, it will be added to the current selection. If you click again on an already selected column, it will deselect it.
 
-Example:
+*Example:*
 
 Use `GridSelectionMode` enum or pass a string directly to the `cellSelection` input
 ```
