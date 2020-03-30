@@ -176,7 +176,24 @@ Will clear the current cell selection
 ```typescript
 this.grid.clearCellSelection()
 ```
+** Change cell selection mode**
 
+Use `GridSelectionMode` enum or pass a string directly to the `cellSelection` input
+```
+export enum GridSelectionMode {
+    none = 'none',
+    single = 'single',
+    multiple = 'multiple',
+}
+```
+
+Code example:
+
+```
+<igx-grid #grid1 [data]="data" [cellSelection]="'single'">
+..
+</igx-grid>
+```
 
 ### 3.3. Other igxGrid features integration
 The selection is index based (DOM elements selection).
