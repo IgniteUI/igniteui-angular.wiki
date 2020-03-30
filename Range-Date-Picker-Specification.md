@@ -40,10 +40,66 @@ Range Date Picker Specification
 ## <a id='objectives'>Objectives</a>
 Provide an Angular native range date picker widget that extends lets select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
 
-The user may only select the start and end of the date range from the calendar that appears in a dropdown ord dialog below the input field.
+The user may only select the start and end of the date range from the calendar that appears in a dropdown or dialog below the input field.
+
+
+```ts
+<igx-date-range #defDateRange [mode]="'dropdown'" formControlName="dateRange">
+</igx-date-range>
+```
+`DateRange` is the value and what can be a real world scenario? With Chart - update on OK? This will define RangePicker API, with methods like value(), selectRange(Range) or selectRange(start, end)
+
+Define separate inputs for start and end:
+```
+<igx-date-range [mode]="'dropdown'">
+    <igx-date-start>
+        <input igxInput igxDateTimeEditor type="text">
+    </igx-date-start>
+ 
+    <igx-date-end>
+        <input igxInput igxDateTimeEditor type="text">
+        <igx-suffix>
+            <igx-icon>
+                expand_more
+            </igx-icon>
+        </igx-suffix>
+    </igx-date-end>
+</igx-date-range>
+```
+Change only label:
+
+```ts
+<igx-date-range [mode]="'dropdown'">
+    <label for="email" igxLabel>Email</label>
+</igx-date-range>
+```
+
+Change calendar icon, with a directive, because it is possible to add other suffixes also:
+
+```ts
+<igx-date-range [mode]="'dropdown'">
+    <igx-suffix *replacer>
+        <igx-icon>
+            calendar_view_day
+        </igx-icon>
+    </igx-suffix>
+</igx-date-range>
+```
+
+Single - readonly and move to P1:
+```
+<igx-date-range [mode]="'dropdown'">
+    <igx-date-single>
+        <input igxInput type="text">
+    </igx-date-single>
+</igx-date-range>
+```
+
+
+***
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
-The date picker widgets supports the following use scenarios: 
+The date picker widgets support the following use scenarios: 
 
 - Highlight todays’ date 
 - Allow fast navigating to the date today 
@@ -129,6 +185,14 @@ The user can select a date range from the calendar after opening the dropdown/di
 * `Alt + Up Arrow` - Close the drop-down and focus the input field
 * `Esc` - Close the drop-down and focus the input field
 
+### <a id='api'>3.4 API</a>
+
+remove selectToday()
+selectDate(date, 2 weeks upfront)
+goToMonth()
+value()
+selectRange()
+
 ## <a name='aria-support'>4. ARIA Support</a>
 
 > **Specify only if applicable**
@@ -137,3 +201,9 @@ The user can select a date range from the calendar after opening the dropdown/di
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
+
+## <a name='samples'>6. Samples</a>
+
+https://www.infragistics.com/products/ignite-ui-angular/angular/components/date_picker.html
+https://ibb.co/1K877VX
+
