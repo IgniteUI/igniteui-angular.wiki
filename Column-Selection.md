@@ -92,7 +92,7 @@ Enabling the column selection behavior in the grid is as easy as:
 3.4. Other igxGrid features integration
    The selection is data based.
 
-* Sorting - When sorting is performed selection **should not clear**. It will leave currently selected cells the same while sorting ascending or descending.
+* Sorting - When sorting is performed selection **should not be cleared**. It will leave currently selected cells the same while sorting ascending or descending.
 * Paging - On paging selected cells **should not be cleared**. Selection will be persisted across pages.
 * Filtering - When filtering is performed selection **should not be cleared**. `getSelected()` will return only the visible cells on filtering. If filtering is cleared it will return the initially selected cells.
 * Resizing - On column resizing selected cells **should not be cleared**.
