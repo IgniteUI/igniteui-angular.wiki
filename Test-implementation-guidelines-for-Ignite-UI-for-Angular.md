@@ -82,7 +82,7 @@ describe('Custom ghost template tests', () => {
 ```ts
 select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
 ```
-> Note: for such cases, you will need to mock the everything that you don't need including component features. If there are exceptions, in most of cases this will mean that a part of the component is not being mocked.
+> Note: for such cases, you will need to mock the everything that you don't need including component features. If there are exceptions, in most cases, this will mean that a part of the component is not being mocked. Later move mock methods to util file. The **testBed.get()**, **debugElement.injector()** - instead of mocking, if mocking is complicated - get Directive `input.injector.get(igxDateEditorDirective)`. Use methods, prop, (check row drag), mock methods, but use public properties from object prototype???
 
 ```ts
 const mockInjector = jasmine.createSpyObj('Injector', {
@@ -101,6 +101,13 @@ it('my it block', () => {
    ...
 });
 ```
+
+* Don't use fixWhenStable(), done(), setTimeout if possible. Use **()**, then if needed **fakeAsync()** and at the end **async()**. Where there is async operations try using **fakeAsync()** with **tick()**, or if needed **async()** with **await wait()**. Sync tests should not have tick(), for async try the following order: **tick() -> tick(DebounceTime ) -> await() -> await(DebounceTime)**
+* Where possible call components' API methods instead of making UI interaction.
+* For Virtualization use igxFor scroll methods (_scrollTo()_). You need **async()** for them.
+* Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
+* Events - use **triggerEventHandler()** for the real interaction, instead of **dispatchEvent()**. In that case Angular lifecycle is skipped. Use util.
+* ??? Focus events -> focus() and blur() should not be tested
 
 ### Asserts
 
