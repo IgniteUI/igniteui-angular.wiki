@@ -107,12 +107,46 @@ Column selection should preserve selection, during data operations, like the one
    | selectable | Enables the selection of column                 | boolean                     | true |
    | selected| Selects a column if the column is selectable | boolean | false |
 
+
 2. `IgxColumnGroupComponent`
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
    | selectable | True if any of its child columns is selectable                 | boolean                     | true |
    | selected| Selects a column group, if the group is selectable | boolean | false |
+
+
+3. `IgxGridComponent` **[NEW]**
+
+   | Name            | Description                                       | Type                        | Default value |
+   |-----------------|---------------------------------------------------|-----------------------------|---------------|
+   | columnSelection | Input that is used to set column selection type using the `GridSelectionMode` enum (none, single, multiple) | GridSelectionMode | none |
+
+*Note:*
+- `none` - Default value. Clicking and Hovering on the column header will do nothing - no visual selection style indicator, no clicking action. Sort behavior remains as it was decided, only on clicking on the `sort icon`. 
+Columns can still be selected through the API with `none`
+- `single` - clicking on the header will perform single selection. If you select a column and then click on another column, it will deselect the currently selected column and will select the new one.
+- `multiple` - clicking on a header with hold-press of `Ctrl key` will perform multiple selection. If you click on a new column header, it will be added to the current selection. If you click again on an already selected column, it will deselect it.
+
+Example:
+
+Use `GridSelectionMode` enum or pass a string directly to the `cellSelection` input
+```
+export enum GridSelectionMode {
+    none = 'none',
+    single = 'single',
+    multiple = 'multiple',
+}
+```
+
+Code example:
+
+```
+<igx-grid #grid1 [data]="data" [columnSelection]="'single'">
+..
+</igx-grid>
+```
+
 ### Methods
 
 1. `IgxGridComponent`
