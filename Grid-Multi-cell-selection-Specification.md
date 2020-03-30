@@ -176,7 +176,7 @@ Will clear the current cell selection
 ```typescript
 this.grid.clearCellSelection()
 ```
-** Change cell selection mode**
+**Change cell selection mode**
 
 Use `GridSelectionMode` enum or pass a string directly to the `cellSelection` input
 ```
