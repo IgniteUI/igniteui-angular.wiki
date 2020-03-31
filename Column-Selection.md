@@ -20,6 +20,8 @@
 | 0.4     | Nadia Robakova    | March 16, 2020    | Update API                                |
 | 0.5     | Zdravko Kolew     | March 30, 2020    | Update API with columnSelection input     |
 | 0.6     | Radoslav Mirchev  | March 30, 2020    | Other igxGrid features integration        |
+| 0.6     | Radoslav Mirchev  | March 31, 2020    | Other igxGrid features integration        |
+
 
 ## <a name='overview'>1. Overview</a>
 
@@ -99,6 +101,10 @@ Enabling the column selection behavior in the grid is as easy as:
 * Hiding - The selected cells **should be cleared** . If column is hidden, the selection on the cells will be cleared.
 * Pinning - Selected cell **should not be cleared**. Same as hiding
 * Group by - On column grouping selected cells **should not be cleared**.
+* Multi-column headers:
+   - `none` - selection is not performed
+   - `single` - on click on **parent**, all **child** columns are selected. On click on **child** column it **should be selected** and all others **child** columns **should be cleared**.
+   - `multi` - on click on **parent**, all **child** columns are selected. On click on **child** column it **should be selected** and all others **child** columns **should be cleared**. 
 
 Column selection should preserve selection, during data operations, like the ones above. If a selected column is hidden or pinned this should not affect its selected state. Also, column selection should be integrated with the Excel Style Filtering within the template for column operations.
 
