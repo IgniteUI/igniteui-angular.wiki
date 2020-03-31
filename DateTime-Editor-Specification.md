@@ -38,6 +38,7 @@
 | 0.9     | Boris Penkov   | January 31, 2020 | Arranging stories |
 | 1.0     | Boris Penkov   | February 14, 2020 | Update tests |
 | 1.1     | Boris Penkov   | March 23, 2020 | API; User and Developer Stories |
+| 1.2     | Boris Penkov   | March 30, 2020 | Update API |
 
 
 - [ ] Nikolay Alipiev  | Date:
@@ -162,9 +163,11 @@ All user stories must be satisfied.
 | value | Date | The value of the editor. |
 | displayFormat | string | The display value of the editor. |
 | inputFormat | string | The format that the editor will use to display the date/time. |
-| minValue | string / Date | The maximum possible value that the editor will display. |
-| maxValue | string / Date | The minimum possible value that the editor will display. |
+| minValue | string / Date | Sets the minimum value required for the editor to remain valid. |
+| maxValue | string / Date | Sets the maximum value required for the editor to remain valid. |
 | isSpinLoop | boolean | Loop over the currently spun segment. |
+| promptChar | string | Defines the empty characters in the mask. |
+| locale | string | Locale settings used in displayFormat |  
 
 ### <a id='methods-api'>4.2 Methods </a>
 | Name | Type | Description |
