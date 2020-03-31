@@ -71,13 +71,8 @@ This allows comments from interfaces to show in classes in TypeDoc API documenta
 
 **DO**
 ```typescript
-  /**
-   * @inheritdoc
-   * ...
-   */
-  clone(): IPositionStrategy {
-    return Util.cloneInstance(this);
-  }
+  /** @inheritdoc */
+  public settings: PositionSettings;
 ```
 ---
 
