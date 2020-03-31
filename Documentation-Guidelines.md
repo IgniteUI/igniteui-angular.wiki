@@ -66,6 +66,20 @@ class Klass {
 ```
 
 ---
+#### **Add @inheritdoc to public fields in classes implementing interfaces OR if these are inherited and overridden public fields.**
+This allows comments from interfaces to show in classes in TypeDoc API documentation.
+
+**DO**
+```typescript
+  /**
+   * @inheritdoc
+   * ...
+   */
+  clone(): IPositionStrategy {
+    return Util.cloneInstance(this);
+  }
+```
+---
 
 ### **Skip public members not relevant to the public API**
 Class members which are marked `public` only because they are used in a template but are not public API should be documented and marked with the `@hidden` and `@internal` tags.
