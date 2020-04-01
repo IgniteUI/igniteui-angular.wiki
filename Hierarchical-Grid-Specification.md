@@ -355,9 +355,9 @@ The following features are no supported and not exposed in the API of the Hierar
 
 ### <a name='navigation'>4.5. Navigation</a>
 
-Each row island participates in the same navigation sequence in the order displayed so that pressing <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd> while the focus is on the last cell of an expanded row moves the focus inside its first child and vice versa. The tabbing sequence always prefers going deeper than continuing through the same level.
+Each grid in the hierarchy (parents and children) contain the same tab stops as the base `igxGrid` - header, body and footer.  As such when navigating with <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd>  those elements will be traversed as is their order in the visible DOM.
 
-The same applies to navigating up/down via the arrow keys. Navigation continues inside the deeper levels in the hierarchy.
+Each row island participates in the same navigation sequence for  navigating up/down via the arrow keys. Navigation continues inside the deeper levels in the hierarchy. When navigation enters a child grid focus will move the tbody of the related child grid.
 
 Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid` also supports the following keyboard interactions for expanding and collapsing records.
 
@@ -488,9 +488,7 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 
 #### Automation:
 * 	Should expand/collapse records using keyboard using key combination alt + right/down and alt + left/up
-* 	Should move the focus inside its first child grid when pressing TAB while the focus is on the last cell of an expanded row.
 * 	Should move the focus inside its first child grid when pressing Arrow Down while the focus is on the parent cell of an expanded row.
-*   Should move the focus inside its last child grid when pressing SHIFT +TAB while the focus is on a cell from the next parent row.
 *   Should move the focus inside its last child grid when pressing Arrow Up while the focus is on a cell from the next parent row.
 * When navigating inside child grid should keep the focused/selected cell in view.
 * Should allow navigation between sibling child grids (when having multiple sibling row islands).
@@ -498,7 +496,6 @@ Apart from key combinations "inherited" from the `IgxGrid`, `IgxHierarchicalGrid
 * Should scroll to first/last data row when using CTRL + HOME/ CTRL + END and CTRL + Arrow Down/ CTRL + Arrow Up.
 #### Manual:
 * Test if you can navigate using Up/Down arrow keys without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
-* Test if you can navigate using Tab/Shift+Tab without losing focus from start to end in a grid with expanded nested children and multiple sibling row islands.
 * Test if navigation up/down works as expected when children have large summary rows.
 ### Feature Integration
 #### MCH:
