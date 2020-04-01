@@ -21,6 +21,7 @@
 | 0.5     | Zdravko Kolew     | March 30, 2020    | Update API with columnSelection input     |
 | 0.6     | Radoslav Mirchev  | March 30, 2020    | Other igxGrid features integration        |
 | 0.6     | Radoslav Mirchev  | March 31, 2020    | Other igxGrid features integration        |
+| 0.7     | Nadia Robakova    | April 1, 2020     | Update test plan       |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -204,38 +205,51 @@ The following components gets the corresponding aria attributes
 2. Should be able to select a column with mouse click(verify event is fired)
    
 3. Should not be able to select not selectable column with mouse click
-   
-4. Should be able to select multiple columns with Crtl + mouse click (verify event is fired)
-   
-5. Should be able to select multiple columns with Shift + mouse click (verify event is fired) (verify no errors are returned when there no previous selected columns)
-   
-6. When select a range of columns with Shift + mouse click not selectable columns should not be selected.
-   
-7. When there a selected columns and click on column, which is selected, only this column should stay selected
-   
-8. When there a selected columns and click on column holding Ctrl key, the column should be unselected and the other columns should stay selected
-   
-9. When a column is selected and there are no other selected columns, clicking on it should deselect the column
 
-10. Verify that when hover selectable column hovered class is applied
+4. Verify that when hover not selectable column hovered class is not applied
     
-11. Verify that when hover not selectable column hovered class is not applied
+5. Verify that when column is selected, its header has aria-selected and  all its cells has aria-selected.
+
+6. Verify that when hover selectable column hovered class is applied
+       
+7. Verify that event onColumnSelectionChange can be canceled when select/deselect a single column
     
-12. Verify that when column is selected, its header has aria-selected and  all its cells has aria-selected.
+8. Verify that event onColumnSelectionChange can be canceled when select/deselect columns range
     
-13. Verify that event onColumnSelectionChange can be canceled when select/deselect a single column
+9. Verify API method getSelectedColumns returns all selected columns
     
-14. Verify that event onColumnSelectionChange can be canceled when select/deselect columns range
+10. Verify API method selectColumns with array of fields and with array of columns. Verify event is not fired
     
-15. Verify API method getSelectedColumns returns all selected columns
+11. Verify API method deselectColumns with array of fields and with array of columns. Verify event is not fired
     
-16. Verify API method selectColumns with array of fields and with array of columns. Verify event is not fired
+12. Verify API method deselectAllColumns deselects all columns.
     
-17. Verify API method deselectColumns with array of fields and with array of columns. Verify event is not fired
-    
-18. Verify API method deselectAllColumns deselects all columns.
-    
-19. Verify getSelectedColumnsData returns correct data.
+13. Verify getSelectedColumnsData returns correct data.
+
+14. Verify that columnselection is none, columns cannot be selected and when hover them the hovered class is not applied
+
+### Multiple Selection
+   
+1. Should be able to select multiple columns with Crtl + mouse click (verify event is fired)
+   
+2. Should be able to select multiple columns with Shift + mouse click (verify event is fired) (verify no errors are returned when there no previous selected columns)
+   
+3. When select a range of columns with Shift + mouse click not selectable columns should not be selected.
+   
+4. When there a selected columns and click on column, which is selected, only this column should stay selected
+   
+5. When there a selected columns and click on column holding Ctrl key, the column should be unselected and the other columns should stay selected
+   
+6. When a column is selected and there are no other selected columns, clicking on it should deselect the column
+
+7. Verify that when change columnSelection to none or single the selected columns are cleared.
+
+### Single Selection
+1. Verify that a column can be selected
+2. verify that when click on column with Ctrl or Shift key only this column is selected
+3. Verify that multiple columns can be selected from API
+4. verify that when column is selected and click on it, it is deselected.
+5. verify that when change columnSelection to none or multiple current column selection is cleared
 
 #### Column Selection in Excel Style Filter:
 
@@ -264,6 +278,10 @@ The following components gets the corresponding aria attributes
 7. Verify selecting all visible children of a group selects the group
    
 8. Verify and when a group is selected and deselects one of its children the group is deselected
+
+9. Verify that when columnSelection is single and click on a group, all its children are selected
+
+10. Verify that when columnSelection is single and click on a group with Ctrl or Shift key only this group is selected/
 
 ### Integration scenarios:
 
