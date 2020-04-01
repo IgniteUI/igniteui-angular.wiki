@@ -25,7 +25,7 @@ Without writing any additional code one will get the following default experienc
 One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable, of course, one may also customize prefixes and suffices of the inputs among other things.
 ![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png) 
 
-Here is how the dialog looks like, it will contain a single confirmation button to close the dialog leaving the most recent range specified. If the user clicks outside the dialog, we mimic the same behavior as for clicking the button. Drop-down looks the same without the button and closing is possible via the input calendar icon that also opens the drop-down or via click outside/blur. If only range start is selected, then a range with the same start and end date is set. 
+Here is how the dialog/drop-down look like, they will contain a single confirmation button to close the dialog/drop-down, leaving the most recent range specified as selected. If the user clicks outside the dialog/drop-down, we mimic the same behavior as for clicking the button. Drop-down closing is also possible via the input calendar icon that serves to open the drop-down as well. Selecting a range should update the input group contents in real time. If only range start is selected, then a range with the same start and end date is set. 
 ![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
 
     
