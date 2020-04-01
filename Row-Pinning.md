@@ -118,7 +118,7 @@ export interface IPinRowEventArgs extends IBaseEventArgs {
 public onRowPinning = new EventEmitter<IPinRowEventArgs>();
 ```
 
-### Feature integration
+### Feature integration - `igxGrid`
 
 Pinned rows are rendered outside of the `igxForOf` display container instead of using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
 
@@ -129,9 +129,35 @@ Pinned rows are rendered outside of the `igxForOf` display container instead of 
 5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
 6. `gridPaging` - runs only on the unpinned collection with a modified pageSize - pageSize = pageSize - pinnedRows.length
 7. `gridSummary` - global summaries run on the combined collection, group by ones run only on the unpinned rows collection
-8. `gridDetails` - runs separately on both collections - pinned rows ***are expandable*** and this could lead to unusable grid state. It is up to developers to decide if they want row pinning and master-details views at once. The same is true for `igxHierarchicalGrid`.
+8. `gridDetails` - runs separately on both collections - pinned rows ***are expandable*** and this could lead to unusable grid state. It is up to developers to decide if they want row pinning and master-details views at once.
 
-> **Note:** In `igxTreeGrid` pinning a row essentially pins its whole subtree. This could lead to an unusable grid state.
+### Feature integration - `igxHierarchicalGrid`/`igxTreeGrid`
+
+When a hierarchical row or treegrid row is pinned it is rendered as a flat records in the pinned area (cannot be expanded) and also a disabled copy of the record is preserved in the unpinned area. The copy contains a "Pinned" chip to notify the user that this row is pinned and not interactable. The copy can be expanded/collased to view the child data, but cannot be edited/selected via the UI.
+
+Example:
+![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
+
+As the pinned record is rendered once in the pinned area with no expander, and once in the unpinned area as a disabled row, there are specific integrations scenarios associated with the duplication of the row:
+
+- Updating (with transactions)
+    - The `disabled` copy row is not editable. Only the pinned row can enter edit mode.
+    - Any changes applied via the pinned row should also be reflected to its copy placeholder in the unpinned area (when edited, deleted etc.).
+    - Added rows should allow pinning and should also create a copy.
+- Row Selection
+    - The pin copy is not selectable via the UI. Its checkbox is disabled.
+    - When the actual pinned row is selected, then the copy placeholder row is also marked as selected.
+    - When all rows are selected via the UI all rows in the pinned and unpinned area are marked as selected (including the disabled rows.)
+- Cell Selection
+    - Cells in the disabled copy row are selectable and can be selected via keyboard/drag select etc.
+- Filtering
+    - Both pinned and unpinned rows are filtered based on the condition. The disabled copy rows are displayed in the filtering result if they match the filtering criteria.
+- Search
+    - Search should mark results from both the pinned and unpinned area as separate results and should allow navigating between them (with findNext/findPrev API).
+- Paging
+    - As there are 2 rows associated with the same record, when a row is pinned the total items count should reflect the pinned + unpinnd rows count.
+
+        For example: If page size is 10 and 2 rows are pinned, then there should be rendered 2 pinned and 8 unpinned rows. The pager should reflect the new total items count (+ 2 due to the pinned row) and calculate the page count based on that value.
 
 
 3.3. Globalization/Localization
