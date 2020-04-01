@@ -18,6 +18,16 @@ Range Date Picker Specification
     [3.1. Developer Experience](#developer-experience)
     
     [3.2. End User Experience](#end-user-experience)
+
+Without writing any additional code one will get the following default experience:
+![Date range picker is shown in one input group](https://i.ibb.co/JBXZLsy/Default.png)
+
+One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable, of course, one may also customize prefixes and suffices of the inputs among other things.
+![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png) 
+
+Here is how the dialog looks like, it will contain a single confirmation button to close the dialog leaving the most recent range specified. If the user clicks outside the dialog, we mimic the same behavior as for clicking the button. Drop-down looks the same without the button and closing is possible via the input calendar icon that also opens the drop-down or via click outside/blur. If only range start is selected, then a range with the same start and end date is set. 
+![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
+
     
     [3.3. Keyboard Navigation](#keyboard-navigation)
     
