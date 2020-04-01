@@ -261,6 +261,10 @@ The following components gets the corresponding aria attributes
    
 4. Verify that columns selection can be template in ESF
 
+5. Verify that columnSelection is none the select column is not previewed in ESF
+
+6. Verify that when column selection is single, clicking on select column clears previous selection.
+
 #### Multi column headers:
 
 1. Verify setting selected on columns group, all its children, which are selectable are selected/deselected
