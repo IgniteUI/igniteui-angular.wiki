@@ -45,6 +45,7 @@
 | 0.6.1     | Martin Pavlov       | Jul 17, 2019     | Adding Known Limitations |
 | 1.0       | Zdravko Kolev       | Mar 06, 2020     | Updating keyboard navigation section |
 | 1.1       | Stefan Ivanov       | Mar 26, 2020     | Updating keyboard navigation section |
+| 1.2       | Nadia Robakova      | Apr 01, 2020     | Updating keyboard navigation test plan with header navigation |
 
 
 
@@ -884,6 +885,33 @@ Define new defaults for grid width/height:
  - `Ctrl + Right Arrow Key` move to rightmost cell in row.
  - `Ctrl + Home` move to top left cell in the grid.
  - `Ctrl + End` move to bottom right cell in the grid.
+
+#### Header Keyboard navigation
+##### Base Tests:
+ - Verify when focusing on grid header that the first header cell is selected. When pressing `Tab key` the first grid cell should be selected.
+ - Verify that when pressing `Tab key` from the grid body the first header is selected. Test with scrolls and without scrolls.
+ - Test that headers can be activated (active style) with the `right and left arrow keys`
+ - Test navigating to the first/last header with `Home/End` and `Ctrl + Arrow Left/Right`
+
+##### Integration:
+ - MCH: Verify navigating with arrow keys on grouped rows. Verify that only `grouped header` is active.
+ - MCH: verify selecting children and parent with `Up and Down Arrow keys`
+ - MCH: Verify navigation with arrow keys in the child rows.
+ - MCH: Verify expand and collapse groups with `Alt + arrow keys up/down and left/right`
+ - MCH: Verify navigation with `Home and End keys`
+ - MRL: Verify navigation with `Left and Right Arrow keys` through header cell
+ - MRL: Verify selecting different cells with `Up and Down Arrow keys`.
+ - MRL: Verify navigation with `Home and End keys`
+ - Filtering: Verify opening the excel style filter with keys `Ctrl + Shift + L`
+ - Filtering: Verify opening the filter row with keys `Ctrl + Shift + L`. verify headers navigation when the filtering row is opened
+ - Advanced Filtering: verify opening the Advanced Filter with keys `Alt + L`
+ - Sorting: Verify sorting can be performed with the keys `Ctrl + Arrow up/down`. Test to sort non-sortable column.
+ - Group by: Verify that the column can be grouped with the keys `Shift + Alt + Arrow right`. Test trying to group non-groupable column.
+ - Group by: verify that the column can be ungrouped with the keys `Shift + Alt + Arrow left`. Test when the column is not grouped, when it is g=first grouped column and when it is second grouped column.
+ - Column selection: When column selection is single,  verify selecting a column with space key
+ - Column selection: When column selection is multiple, verify selecting multiple columns with space key. Verify selecting columns and shift+space
+ - Pinning: Verify headers navigation when there are pinned columns. Test also home and end keys. Test Tab from the header to the grid body.
+
 
 #### Integration Scenarios
 
