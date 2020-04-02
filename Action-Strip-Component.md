@@ -26,12 +26,17 @@ The `igx-action-strip` provide templatable area for one or more actions.
 ### End-User Stories
 
 #### As an end-user, I want to:
-* story
+* be able to trigger contextual actions upon hovering and arbitrary element e.g. a list item, a grid row or cell
+* be able to show a menu/drop-down with actions from a "more" action when the number of actions is too large
+* have a clear visual indication about the context that actions are shown for
 
 ### Developer Stories
 
 #### As a developer, I want to
-* story
+* show contextual actions upon user hovering/selecting and arbitrary element
+* define a horizontal or vertical layout of the actions and the strip
+* have my action strip layout respect display densities i.e. for comfortable 24px till action strip border and 12px between actions; for cosy 16px till action strip border and 8px between actions; for compact 12px till action strip border and 4px between actions
+* show a single action that opens a dropdown with all actions defined for the strip
 
 ## <a name='functionality'>3. Functionality</a>
 
