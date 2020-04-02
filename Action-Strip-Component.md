@@ -124,18 +124,20 @@ If we want to instantiate the action strip on a row, then we would have to refer
 #### Grid Cell context
 * Edit cell
 * Pin/Unpin row
-* Delete row
 * Edit row
+* Delete row
 * Pin/Unpin column
 * Show/Hide column
 
 #### Grid Row context
 * Pin/Unpin row
-* Delete row
 * Edit row
+* Delete row
 
 ### List Item context
-
+* Edit item
+* Move item
+* Delete item
 
 3.4. Keyboard Interaction
 
