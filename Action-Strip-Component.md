@@ -12,9 +12,10 @@
 
 ## Revision History
 
-| Version | User           | Date              | Notes                                     |
-|--------:|----------------|-------------------|-------------------------------------------|
-| 0.1     | Stamen Stoychev| March XX, 2020    | Initial Draft                             |
+| Version | User             | Date              | Notes                                     |
+|--------:|------------------|-------------------|-------------------------------------------|
+| 0.1     | Konstantin Dinev | March 23, 2020    | Initial Draft                             |
+| 0.2     | Stefan Ivanov    | April 02, 2020    | Adding stories and design                 |
 
 ## <a name='overview'>1. Overview</a>
 
