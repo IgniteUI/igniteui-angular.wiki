@@ -117,10 +117,30 @@ If we want to instantiate the action strip on a row, then we would have to refer
 </igx-grid>
 ```
 
-3.3. Keyboard Interaction
+3.3. Integration scenarios
+
+### Grid context
+
+#### Grid Cell context
+* Edit cell
+* Pin/Unpin row
+* Delete row
+* Edit row
+* Pin/Unpin column
+* Show/Hide column
+
+#### Grid Row context
+* Pin/Unpin row
+* Delete row
+* Edit row
+
+### List Item context
 
 
-3.4. API
+3.4. Keyboard Interaction
+
+
+3.5. API
 ### Properties
 
 1. `X`
@@ -142,7 +162,7 @@ If we want to instantiate the action strip on a row, then we would have to refer
 |--|--|--|--|
 | | | | |
 
-3.5. Samples
+3.6. Samples
 
 1. Create a sample 
 
