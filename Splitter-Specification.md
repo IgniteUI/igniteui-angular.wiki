@@ -83,8 +83,7 @@ A splitter with a vertical orientation and two panes, where the right one contai
 
 |Name             | Description               | Cancelable                                      | Arguments            |
 |-----------------|---------------------------|-------------------------------------------------|----------------------|
-|                 |                           |                                                 |                      
-       |
+| onPaneToggle | Used on pane toggle, emits after changing the hidden state of the pane   |   True   |     N/A        |
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
 
