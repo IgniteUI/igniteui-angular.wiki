@@ -161,7 +161,7 @@ describe('IgxGrid - Multi Cell selection', () => {
 ```
 
 ## Refactor
-After you are finish just look at your code and clear any duplications, unclear test names, syntax errors, etc.
+In the end always do a self-review, to fix unclear test names, syntax errors, etc.
 
 ## Future improvements
 * Move e2e test outside unit test.
