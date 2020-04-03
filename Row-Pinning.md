@@ -19,6 +19,7 @@ Pinned Rows are visible all the time. Horizontal scrolling is applied to the res
 | 0.1     | Stamen Stoychev  | February 19, 2020    | API draft                                 |
 | 0.2     | Stamen Stoychev  | February 20, 2020    | Integration scenarios                     |
 | 0.3     | Stefan Ivanov    | March 2, 2020        | Finalizing user stories and UI            |
+| 0.4     | Stamen Stoychev  | April 3, 2020        | Ghost rows finalization                   |
 
 ### Objectives
 
@@ -47,43 +48,58 @@ As a developer:
 
 3.1. End-User Experience
 
-Initially, two columns are pinned and no rows are pinned or selected.
-![Grid with two pinned columns](https://i.ibb.co/XSVD0G1/Feature-default-behavior-1.png) 
+>**NOTE** - TODO new screenshots with Action strip
 
-The user selects one row intending to pin it. A button in the toolbar shows allowing this action.
+~~Initially, two columns are pinned and no rows are pinned or selected.~~
+![Grid with two pinned columns](https://i.ibb.co/XSVD0G1/Feature-default-behavior-1.png)
+
+~~The user selects one row intending to pin it. A button in the toolbar shows allowing this action.~~
 ![One row is selected](https://i.ibb.co/GPKjbmw/Feature-default-behavior-2.png) 
 
-The user selects another row intending to pin it. The toolbar button content updates according to the new context.
+~~The user selects another row intending to pin it. The toolbar button content updates according to the new context.~~
 ![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
 
-The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.
+~~The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.~~
 ![The two rows are pinned and still selected](https://i.ibb.co/5x6x5W8/Feature-default-behavior-4.png)
 
+Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
+
+Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
+
+![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
+
+Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
+
+![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
+
+Pinned records are interactive but leave a _disabled_ copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but is otherwise non-interactive to the end-user with the exception of being expand/collapsible in the case of a grid view supporting hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
+
+- `igxTreeGrid` [interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
+    ![Tree Grid with Row Pinning](https://i.ibb.co/BVBDCs6/Row-Pin-Tree-Grid.png)
+
+- `igxHierarchicalGrid`
+    ![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
+
+Pinned rows display contextual UI allowing end-users to find the pinned row's disabled copy in the main table body area.
+
+> **TODO** Add design screenshot
+
 3.2. Integration with other features
+
 * When there is filtering applied, if a row does not match the criteria specified it will not be shown in the pinned rows area. 
 * When sorting is applied on a given column, it affects the pinned and the unpinned rows independently as if they are two separate collections of records. 
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
 * Row pinning is also agnostic of row templates including the use of multi-row layouts. 
-* Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area. 
+* ~~Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area.~~
+* Grouping is not applied on the pinned records collection, however the pinned records ghost rows remain in their appropriate groups.
+* Paging includes pinned record as part of its page size and may therefore create additional pages while the end-user pins records (as the total amount of records to be displayed increases).
+
+> **NOTE:** Pinning records is unsuccessful if the amount of pinned records would become equal or exceed the currently set page size.
+
 * It should be possible to drag pinned rows e.g. from a grid to a list in a similar fashion to how the drag directive normally works.
-* A grid with master-detail row behavior should also support pinning rows that upon expanding would expand the height of the pin area accordingly
-* The Tree Grid should allow pinning rows by creating a copy of the record (without expanding/collapsing icon) in the pin area and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse [see interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
+* Exporting to MS Excel **ignores** pinning and exports the grid as if no rows are pinned
 
-![Tree Grid with Row Pinning](https://i.ibb.co/BVBDCs6/Row-Pin-Tree-Grid.png)
-
-* The Hierarchical Grid should allow pinning rows by:
-- **when the pinned record is expandable:** creating a copy of the record (without expanding/collapsing icon) in the pin area of its parent grid and styling the original record within the hierarchy as a disabled ghost that supports only one type of interaction: expand/collapse
-- **when the pinned record is not expandable i.e. it is a leaf record without grids belonging to it:** moving the record to the pin area of its parent grid (as if it were a record of a flat grid) without leaving a ghost
-
-![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
-
-Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
-![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
-
-Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
-![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
-
-The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.
+~~The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.~~
 ![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VxPyMpH/Application-sample-with-templated-subject-column-3.png)
 
 
@@ -118,7 +134,7 @@ export interface IPinRowEventArgs extends IBaseEventArgs {
 public onRowPinning = new EventEmitter<IPinRowEventArgs>();
 ```
 
-### Feature integration - `igxGrid`
+### Feature integration
 
 Pinned rows are rendered outside of the `igxForOf` display container instead of using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
 
@@ -129,14 +145,9 @@ Pinned rows are rendered outside of the `igxForOf` display container instead of 
 5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
 6. `gridPaging` - runs only on the unpinned collection with a modified pageSize - pageSize = pageSize - pinnedRows.length
 7. `gridSummary` - global summaries run on the combined collection, group by ones run only on the unpinned rows collection
-8. `gridDetails` - runs separately on both collections - pinned rows ***are expandable*** and this could lead to unusable grid state. It is up to developers to decide if they want row pinning and master-details views at once.
+8. `gridDetails` - runs only on the unpinned collection. Master rows that are pinned leave ghost copies which can be expanded/collapsed.
 
-### Feature integration - `igxHierarchicalGrid`/`igxTreeGrid`
-
-When a hierarchical row or treegrid row is pinned it is rendered as a flat records in the pinned area (cannot be expanded) and also a disabled copy of the record is preserved in the unpinned area. The copy contains a "Pinned" chip to notify the user that this row is pinned and not interactable. The copy can be expanded/collased to view the child data, but cannot be edited/selected via the UI.
-
-Example:
-![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
+#### Ghost row specific integration
 
 As the pinned record is rendered once in the pinned area with no expander, and once in the unpinned area as a disabled row, there are specific integrations scenarios associated with the duplication of the row:
 
@@ -157,7 +168,7 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 - Paging
     - As there are 2 rows associated with the same record, when a row is pinned the total items count should reflect the pinned + unpinnd rows count.
 
-        For example: If page size is 10 and 2 rows are pinned, then there should be rendered 2 pinned and 8 unpinned rows. The pager should reflect the new total items count (+ 2 due to the pinned row) and calculate the page count based on that value.
+> **For example:** If page size is 10 and 2 rows are pinned, then there should be rendered 2 pinned and 8 unpinned rows. The pager should reflect the new total items count (+ 2 due to the pinned row) and calculate the page count based on that value.
 
 
 3.3. Globalization/Localization
