@@ -21,7 +21,7 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
 ### Objectives
-> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
+> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, (`IgxTreeGrid` and `IgxHierarchicalGrid` yet to be implemented). Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -40,7 +40,7 @@ End user:
 
 ### Acceptance criteria 
 
-1. After applying the `IgxGridState` directive on the grid, calling `getState` method on the directive will return a serialized object implementing the `IGridState`, `ITreeGridState`, `IHierarchicalGridState` interface, containing:
+1. After applying the `IgxGridState` directive on the grid, calling `getState` method on the directive will return a serialized object implementing the `IGridState`, (`ITreeGridState`, `IHierarchicalGridState` yet to be aded) interface, containing:
 - sorting expressions
 - groupby expressions
 - filtering expressions
@@ -61,7 +61,7 @@ interface IColumnState {
 - selection state
 - paging state
 
-2. After applying the `IgxGridState` directive, calling `getState` with a `false` argument will return a non-serialized object implementing the `IGridState`, `ITreeGridState`, `IHierarchicalGridState` interface.
+2. After applying the `IgxGridState` directive, calling `getState` with a `false` argument will return a non-serialized object implementing the `IGridState`, (`ITreeGridState`, `IHierarchicalGridState` yet to be added) interface.
 
 ## <a name='functionality'>3. Functionality</a>
 
