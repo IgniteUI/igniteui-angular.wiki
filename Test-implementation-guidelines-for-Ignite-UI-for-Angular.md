@@ -28,10 +28,14 @@ const CSS_CLASS_DRAG_ROW = 'igx-grid__tr--drag';
 let grid: IgxGridComponent;
 ```
 
+* The helper functions for the tests are in HelperUtils. Review and reuse them in tests instead of rewriting them.
+
 * For better performance, use `NoopAnimationsModule` to disable animatoions in tests where they are not the subject of tests:
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
+* Implement different tests for each scenario, based on the `Test plan`.
+
 
 ### Describes
 
@@ -94,6 +98,8 @@ const mockInjector = jasmine.createSpyObj('Injector', {
 
 > Note: If there are several unit tests with direct component initialization, then you can specify separate describe for unit tests, but not necessary.
 
+Example: [select.component.spec.ts](https://github.com/IgniteUI/igniteui-angular/pull/6478/files)
+
 * Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
 it('my it block', () => {
@@ -102,26 +108,33 @@ it('my it block', () => {
 });
 ```
 
-* Don't use fixWhenStable(), done(), setTimeout if possible. Use **()**, then if needed **fakeAsync()** and at the end **async()**. Where there is async operations try using **fakeAsync()** with **tick()**, or if needed **async()** with **await wait()**. Sync tests should not have tick(), for async try the following order: **tick() -> tick(DebounceTime ) -> await() -> await(DebounceTime)**
+* Don't use `fix.WhenStable()`, `done()`, `setTimeout()` when possible. if possible. Use **()**, then if needed **fakeAsync()** and at the end **async()**. Where there is async operations try using **fakeAsync()** with **tick()**, or if needed **async()** with **await wait()**. Sync tests should not have tick(), for async try the following order: **tick() -> tick(DebounceTime ) -> await() -> await(DebounceTime)** (TODO examples)
 * Where possible call components' API methods instead of making UI interaction.
 * For Virtualization use igxFor scroll methods (_scrollTo()_). You need **async()** for them.
+* Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
+* When using `await wait` use it with `fixture.detectChanges()`.
+* When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 * Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
 * Events - use **triggerEventHandler()** for the real interaction, instead of **dispatchEvent()**. In that case Angular lifecycle is skipped. Use util.
 * ??? Focus events -> focus() and blur() should not be tested
-
-### Asserts
-
-
+* Use `Spies` to:
+ - check for different calls. Example:
+```typescript
+    it('should not trigger onRemove event when ..', () => {
+        ...
+        const firstChipComp = fix.componentInstance.chips.toArray()[0];
+        spyOn(firstChipComp.onRemove, 'emit');
+```
+ - prevent a certain function from execution. For example:
+```
+    // Spy the saveBlobToFile method so the files are not really created
+    spyOn(ExportUtilities as any, 'saveBlobToFile');
+```
+*  When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, 
 
 ### Testbeds
 
-
-
-***
-
-
-
-1. Use separate `describes`. When multiple tests are using the same `testBed`, it should be initialized in a `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
+* Use separate `describes`. When multiple tests are using the same `testBed`, it should be initialized in a `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
 ```typescript
 describe('IgxGrid - Multi Cell selection', () => {
     configureTestSuite();
@@ -143,37 +156,14 @@ describe('IgxGrid - Multi Cell selection', () => {
 
         it('Should be able to select a range with mouse dragging', () => {
 ...
-```
-2. The helper functions for the tests are in HelperUtils. Review and reuse them in tests instead of rewriting them. For example, `verifyCheckbox()`, `clearOverlay()` etc.
 
-4. 
-5. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
-6. Avoid defining test components in the test files. Define them in a separate file instead (for example, `grid-samples.spec.ts`) so they can be easily reused in other test files.  
-7. Implement different tests for each scenario, based on the `Test plan`.
-8. Common logic should be exposed in separate functions. Example:
-```typescript
-// tests column and column group header rendering
-function testColumnGroupHeaderRendering(column: DebugElement, width: number, height: number,
-title: string, descendentColumnCssClass?: string, descendentColumnCount?: number) {}
+* When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
 ```
-9. When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, `UIInteractions.simulateClickAndSelectCellEvent()`, `UIInteractions. simulateTouchMoveEvent()` etc. New event functions should also be added here.
 
-11. Use `fakeAsync` when there are async operations (animations, rAF, timeouts). Most grid testbeds setups need to be `fakeAsync` (or `async`).
-12. Use `native` async (when `fakeAsync` is not an option) - [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/navigation-drawer/navigation-drawer.component.spec.ts#L507).
-- When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
-- When using `await wait` with `fixture.detectChanges()`.
-13. Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
-14. Avoid using `done()` callback, with `timeout()` and `fixture.whenStable` when possible.
-16. Use `Spies` to:
- - check for different calls. Example:
-```typescript
-    it('should not trigger onRemove event when ..', () => {
-        ...
-        const firstChipComp = fix.componentInstance.chips.toArray()[0];
-        spyOn(firstChipComp.onRemove, 'emit');
-```
- - prevent a certain function from execution. For example:
-```
-    // Spy the saveBlobToFile method so the files are not really created
-    spyOn(ExportUtilities as any, 'saveBlobToFile');
-```
+## Refactor
+After you are finish just look at your code and clear any duplications, unclear test names, syntax errors, etc.
+
+## Future improvements
+* Move e2e test outside unit test.
+* Avoid defining test components in the test files. Define them in a separate file instead (for example, `grid-samples.spec.ts`) so they can be easily reused in other test files.  
+
