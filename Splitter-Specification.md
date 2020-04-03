@@ -93,13 +93,13 @@ A
 
 ### <a name='keyboard'>6.1 Keyboard Navigation </a>
 
-| Key                             | Result                     |
-| ----------- | ------------------------------- |
-| Arrow up    | Move the splitter element up    |
-| Arrow down  | Move the splitter element down  |
-| Arrow left  | Move the splitter element left  |
-| Arrow right | Move the splitter element right |
-| Space       | Expand/Collapse a pane          |
+| Key           | Result                                                                     |
+| ------------- | -------------------------------------------------------------------------- |
+| Arrow up      | Move the splitter element up                                               |
+| Arrow down    | Move the splitter element down                                             |
+| Arrow left    | Move the splitter element left                                             |
+| Arrow right   | Move the splitter element right                                            |
+| Ctrl + Arrow  | Expand/Collapse a pane with regard to the direction indicated by the arrow |
 
 
 ### <a name='aria'>6.2 ARIA Support </a>
