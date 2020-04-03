@@ -15,6 +15,12 @@
 * [Jasmine](https://jasmine.github.io/api/3.5/global)
 * Run tests locally  with `ng test igniteui-angular`
 
+## Examples
+Here are some good examples of how to write new tests and how some of the old ones are refactored using the guide below.
+### New tests
+### Refactored tests
+* [igx-combo](https://github.com/IgniteUI/igniteui-angular/pull/6598/files)
+
 ## Test implementation guidelines
 > Note: those guidelines should be applied only if reasonable
 
