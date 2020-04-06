@@ -58,19 +58,19 @@ Grids pin records in a special pin area at the top or bottom of the table body. 
 
 Top-pinned rows should appear below the headers (normal headers or row filter headers) and above the scrollable grid body.
 
-![Grid with top-pinned rows](https://i.ibb.co/th3CmKS/Top-pinning-position.png)
+![Grid with top-pinned rows](https://i.ibb.co/4fHYbrS/top.png)
 
 Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
 
-![Grid with bottom-pinned rows](https://i.ibb.co/LNQ0bkD/Bottom-pinning-position.png)
+![Grid with bottom-pinned rows](https://i.ibb.co/f2y2pny/bottom.png)
 
 Pinned records are interactive but leave a _disabled_ copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but is otherwise non-interactive to the end-user with the exception of being expand/collapsible in the case of a grid view supporting hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
 
-- `igxTreeGrid` [interactive prototype](https://cloud.indigo.design/share/cu48yhj6mm51)
-    ![Tree Grid with Row Pinning](https://i.ibb.co/BVBDCs6/Row-Pin-Tree-Grid.png)
+- `igxTreeGrid`
+    ![Tree Grid with Row Pinning](https://i.ibb.co/XJdJXVc/treegrid.png)
 
 - `igxHierarchicalGrid`
-    ![Hierarchical Grid with Row Pinning](https://i.ibb.co/5WMt0mS/Row-Pin-Hierarchical-Grid.png)
+    ![Hierarchical Grid with Row Pinning](https://i.ibb.co/92Jz2wH/hgrid.jpg)
 
 Pinned rows display contextual UI allowing end-users to find the pinned row's disabled copy in the main table body area.
 
@@ -91,11 +91,7 @@ Pinned rows display contextual UI allowing end-users to find the pinned row's di
 * It should be possible to drag pinned rows e.g. from a grid to a list in a similar fashion to how the drag directive normally works.
 * Exporting to MS Excel **ignores** pinning and exports the grid as if no rows are pinned
 
-~~The toolbar provides UI for pinning rows. The rows don't own specific UI to be pinned by default. Developers should supply their templates and UI for pinning and unpinning rows. Below is an example of templating the subject column.~~
-![Grid with a template in the first column adding an icon to the left of the text](https://i.ibb.co/VxPyMpH/Application-sample-with-templated-subject-column-3.png)
-
-
-It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
+An action strip provides the default UI for pinning rows because they don't own specific UI to be pinned by default. It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
 3.3. Developer Experience
 
