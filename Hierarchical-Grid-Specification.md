@@ -355,7 +355,7 @@ The following features are no supported and not exposed in the API of the Hierar
 
 ### <a name='navigation'>4.5. Navigation</a>
 
-Each grid in the hierarchy (parents and children) contain the same tab stops as the base `igxGrid` - header, body and footer.  As such when navigating with <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd>  those elements will be traversed as is their order in the visible DOM.
+Each grid in the hierarchy (parents and children) contain the same tab stops as the base `igxGrid` - root element, header, body and footer.  As such when navigating with <kbd>TAB</kbd>/<kbd>SHIFT</kbd>+<kbd>TAB</kbd>  those elements will be traversed as is their order in the visible DOM.
 
 Each row island participates in the same navigation sequence for  navigating up/down via the arrow keys. Navigation continues inside the deeper levels in the hierarchy. When navigation enters a child grid focus will move to the tbody of the related child grid.
 
