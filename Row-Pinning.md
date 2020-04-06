@@ -20,6 +20,7 @@ Pinned Rows are visible all the time. Horizontal scrolling is applied to the res
 | 0.2     | Stamen Stoychev  | February 20, 2020    | Integration scenarios                     |
 | 0.3     | Stefan Ivanov    | March 2, 2020        | Finalizing user stories and UI            |
 | 0.4     | Stamen Stoychev  | April 3, 2020        | Ghost rows finalization                   |
+| 0.5     | Stefan Ivanov    | April 6, 2020        | Updating design with action strip         |
 
 ### Objectives
 
