@@ -118,11 +118,10 @@ it('my it block', () => {
 4. Where possible call components' API methods instead of making UI interaction.
 5. For Virtualization use igxFor scroll methods (_scrollTo()_). You need **async()** for them.
 6. Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
-7. When using `await wait` use it with `fixture.detectChanges()`.
-8. When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
+7. When using `await wait` use it with `fixture.detectChanges()`. When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 9. Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
 10. Events - use **triggerEventHandler()** for the real interaction, instead of **dispatchEvent()**. In that case Angular lifecycle is skipped. Use util.
-11. ??? Focus events -> focus() and blur() should not be tested
+11. Focus events - use `element.triggerEventhendle('focus')` instead of element.nativeElement.focus(). 
 12. Use `Spies` to:
  - check for different calls. Example:
 ```typescript
@@ -163,7 +162,7 @@ describe('IgxGrid - Multi Cell selection', () => {
         it('Should be able to select a range with mouse dragging', () => {
 ...
 
-2. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the test beds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
+2. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the testbeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
 ```
 
 ## Refactor
