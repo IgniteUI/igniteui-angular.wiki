@@ -30,16 +30,15 @@ Allows a user to pin one or more rows to the top or bottom of the grid in a simi
 
 As an end-user:
 
- - **Story 1**: I want to pin one or more rows to the top/bottom of the grid to make them visible all the time, even when scrolling.
- - **Story 2**: I want to have a clear and consistent-with-pinned-columns visual indication in order to differentiate pinned from unpinned rows.
- - **Story 3**: I want to have a vertical scrollbar only over the scrollable portion of the grid to be able to scroll the unpinned rows up and down.
- - **Story 4**: I want to select several rows and pin them all at once e.g. via a grid toolbar button.
+ - **Story 1**: I want to pin a row to the top/bottom of the grid to make it visible all the time, even when scrolling.
+ - **Story 2**: I want to unpin a row to remove it from the area at the top/bottom of the grid and return it in the scrollable grid body.
+ - **Story 3**: I want to have a clear and consistent-with-pinned-columns visual indication in order to differentiate pinned from unpinned rows.
+ - **Story 4**: I want to select several rows and pin them all at once - application scenario achievable via row selection and a grid toolbar button.
 
 As a developer:
 
  - **Story 1**: I want to programmatically pin/unpin rows by their identifier.
- - **Story 2**: I want to be able to template the row to allow users to pin/unpin rows.
- - **Story 3**: I want to have an out of the box experience for selecting rows and pinning them as a group via a preset toolbar button.
+ - **Story 2**: I want to have an out of the box experience for pinning rows via an action strip with predefined row pinning action.
 
 ### Acceptance criteria 
 
@@ -49,10 +48,10 @@ As a developer:
 
 3.1. End-User Experience
 
-Initially, no columns or rows are pinned and the user hovers over any row, which makes an action strip show for the row and lets the user click on the pin action.
+Initially, no columns or rows are pinned and when the user hovers over any row, it shows and action strip for the row and lets the user click on the pin action.
 ![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
-Once a row is pinned in a similar fashion it lets the user unpin rows.
+Once a row is pinned in a similar fashion it is possible to unpin rows via an action strip shown upon hovering over the rows in the pinned area.
 ![A pinned row that shows unpin action likewise](https://i.ibb.co/gWCLdWM/Pinned.png)
 
 Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
@@ -75,7 +74,7 @@ Pinned records are interactive but leave a _disabled_ copy of themselves in the 
 
 Pinned rows display contextual UI allowing end-users to find the pinned row's disabled copy in the main table body area.
 
-> **TODO** Add design screenshot
+![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
 3.2. Integration with other features
 
@@ -84,7 +83,7 @@ Pinned rows display contextual UI allowing end-users to find the pinned row's di
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
 * Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 * ~~Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area.~~
-* Grouping is not applied on the pinned records collection, however the pinned records ghost rows remain in their appropriate groups.
+* Grouping is not applied on the pinned records collection, however, the pinned records ghost rows remain in their appropriate groups.
 * Paging includes pinned record as part of its page size and may therefore create additional pages while the end-user pins records (as the total amount of records to be displayed increases).
 
 > **NOTE:** Pinning records is unsuccessful if the amount of pinned records would become equal or exceed the currently set page size.
