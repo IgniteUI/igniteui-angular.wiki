@@ -48,19 +48,11 @@ As a developer:
 
 3.1. End-User Experience
 
->**NOTE** - TODO new screenshots with Action strip
+Initially, no columns or rows are pinned and the user hovers over any row, which makes an action strip show for the row and lets the user click on the pin action.
+![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
-~~Initially, two columns are pinned and no rows are pinned or selected.~~
-![Grid with two pinned columns](https://i.ibb.co/XSVD0G1/Feature-default-behavior-1.png)
-
-~~The user selects one row intending to pin it. A button in the toolbar shows allowing this action.~~
-![One row is selected](https://i.ibb.co/GPKjbmw/Feature-default-behavior-2.png) 
-
-~~The user selects another row intending to pin it. The toolbar button content updates according to the new context.~~
-![A second row is selected](https://i.ibb.co/wrwjCy5/Feature-default-behavior-3.png) 
-
-~~The user pins the two rows via the grid toolbar button. The two rows remain selected after they become pinned and the button now lets the user unpin them.~~
-![The two rows are pinned and still selected](https://i.ibb.co/5x6x5W8/Feature-default-behavior-4.png)
+Once a row is pinned in a similar fashion it lets the user unpin rows.
+![A pinned row that shows unpin action likewise](https://i.ibb.co/gWCLdWM/Pinned.png)
 
 Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
 
