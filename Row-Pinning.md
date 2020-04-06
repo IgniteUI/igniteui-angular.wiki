@@ -64,7 +64,7 @@ Bottom-pinned rows should appear below the scrollable grid body (and summary row
 
 ![Grid with bottom-pinned rows](https://i.ibb.co/f2y2pny/bottom.png)
 
-Pinned records are interactive but leave a _disabled_ copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but is otherwise non-interactive to the end-user with the exception of being expand/collapsible in the case of a grid view supporting hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
+Pinned records are interactive but leave a _disabled_ copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but are otherwise non-interactive to the end-user with the exception of being expandable/collapsible in the case of a grid view supporting hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
 
 - `igxTreeGrid`
     ![Tree Grid with Row Pinning](https://i.ibb.co/XJdJXVc/treegrid.png)
@@ -82,9 +82,8 @@ Pinned rows display contextual UI allowing end-users to find the pinned row's di
 * When sorting is applied on a given column, it affects the pinned and the unpinned rows independently as if they are two separate collections of records. 
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
 * Row pinning is also agnostic of row templates including the use of multi-row layouts. 
-* ~~Row pinning should work with Group By taking the pinned record out of its group and placing it in the pin area.~~
 * Grouping is not applied on the pinned records collection, however, the pinned records ghost rows remain in their appropriate groups.
-* Paging includes pinned record as part of its page size and may therefore create additional pages while the end-user pins records (as the total amount of records to be displayed increases).
+* Paging includes pinned record as part of its page size and may, therefore, create additional pages while the end-user pins records (as the total amount of records to be displayed increases).
 
 > **NOTE:** Pinning records is unsuccessful if the amount of pinned records would become equal or exceed the currently set page size.
 
