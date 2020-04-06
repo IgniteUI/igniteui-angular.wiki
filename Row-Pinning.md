@@ -52,7 +52,7 @@ Initially, no columns or rows are pinned and when the user hovers over any row, 
 ![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
 Once a row is pinned in a similar fashion it is possible to unpin rows via an action strip shown upon hovering over the rows in the pinned area.
-![A pinned row that shows unpin action likewise](https://i.ibb.co/gWCLdWM/Pinned.png)
+![A pinned row that shows unpin action likewise](https://i.ibb.co/yNkvr5B/pinned.png)
 
 Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
 
