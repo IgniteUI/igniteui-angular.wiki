@@ -122,7 +122,7 @@ const selectionService = new IgxSelectionAPIService();
 combo = new IgxComboComponent({ nativeElement: null }, mockCdr, selectionService, mockComboService, null, mockInjector);
 ```
 However, creating the real component or service might be a rather difficult task sometimes as it may rely on several other dependencies which also have to be created and injected.
-* mock the dependency
+* mock the dependency with fake class
 * use a dummy value
 ```ts
 elementRef = { nativeElement: { value: '20/02/2019 23:15:12' } };
