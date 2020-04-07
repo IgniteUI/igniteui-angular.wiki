@@ -16,6 +16,7 @@
 |--------:|------------------|-------------------|-------------------------------------------|
 | 0.1     | Konstantin Dinev | March 23, 2020    | Initial Draft                             |
 | 0.2     | Stefan Ivanov    | April 02, 2020    | Adding stories and design                 |
+| 0.3     | Deyan Kamburov   | April 07, 2020    | API, ActionStrip as Menu, Grid Action Components |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -173,7 +174,7 @@ The Action Strip has the ability to show its content as menu. This is achieved t
 3.5. API
 ### Properties
 
-1. `IgxActionStripComponent`
+`IgxActionStripComponent`
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
@@ -182,19 +183,42 @@ The Action Strip has the ability to show its content as menu. This is achieved t
    | isMenu | Specifies if the items into the Action Strip to be shown as menu. | boolean | `false` |
    | context | Sets the context of an action strip. The context should be instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
+`IgxGridActionsBaseDirective` ( `IgxGridPinningActionsComponent`, `IgxGridEditingActionsComponent`)
+
+   | Name            | Description                                       | Type                        | Default value |
+   |-----------------|---------------------------------------------------|-----------------------------|---------------|
+   | grid | Set an instance of the grid for which to display the actions. | any | |
+   | context | Sets the context of an action strip. The context is expected to be grid cell or grid row | any | |
+
+
+
+
 ### Methods
 
-1. `IgxActionStripComponent`
+`IgxActionStripComponent`
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
    | show | Showing the Action Strip and appending it the specified context element. | void | context |
    | hide | Hiding the Action Strip and removing it from its current context element. | void | |
 
+`IgxGridPinningActionsComponent`
+   | Name     | Description                | Return type                                       | Parameters           |
+   |----------|----------------------------|---------------------------------------------------|----------------------|
+   | pin | Pin the row according to the context. | void | |
+   | unpin | Unpin the row according to the context. | void | |
+
+`IgxGridPinningActionsComponent`
+   | Name     | Description                | Return type                                       | Parameters           |
+   |----------|----------------------------|---------------------------------------------------|----------------------|
+   | startEdit | Enter row or cell edit mode depending the grid `rowEdibable` option | void | |
+   | deleteRow | Delete a row according to the context | void | |
+
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| | | | |
+| onMenuOpening | Emitted before the menu is opened | true | |
+| onMenuOpened | Emitted after the menu is opened | false | |
 
 3.6. Samples
 
