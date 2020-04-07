@@ -72,7 +72,7 @@ describe('Initialization and rendering tests: ', () => {
     configureTestSuite();
 ```
 
-5. Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed configuration
+5. Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed initialization
 <pre>
 beforeEach(async () => {
         fixture = TestBed.createComponent(IgxComboSampleComponent);
