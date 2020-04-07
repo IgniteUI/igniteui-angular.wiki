@@ -43,7 +43,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 5. Implement different tests for each scenario, based on the `Test plan`.
 
 
-### Describes
+### Describes & TestBeds
 
 1. Describes should be organized according to features/functionalities
 2. Create one TestBed for each describe using beforeAll
@@ -96,8 +96,9 @@ describe('IgxGrid - Multi Cell selection', () => {
         it('Should be able to select a range with mouse dragging', () => {
 ...
 ```
+6. When adding/creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
 
-6. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned when needed rather than repeat their declaration in each test:
+7. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned when needed rather than repeat their declaration in each test:
 <pre>
 describe('Custom ghost template tests', () => {
      <b>let grid: IgxGridComponent;</b>
@@ -159,11 +160,6 @@ it('my it block', () => {
 ```
 13.  When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, 
 
-### Testbeds
-
- 
-
-2. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the testbeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
 
 
 ## Refactor
