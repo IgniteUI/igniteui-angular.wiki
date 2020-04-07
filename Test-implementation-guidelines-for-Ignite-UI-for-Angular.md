@@ -110,25 +110,28 @@ describe('Custom ghost template tests', () => {
 </pre>
 
 ### Tests
-1. Following Angular tutorials for [component unit testing](https://angular.io/guide/testing#component-class-testing), what they suggest is to directly instantiate the component instead of creating a test fixture. Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
+1. One of the techniques for unit testing is to create a component/service/directive and inject its dependencies by hand while calling its constructor as described in [Angular tutorials](https://angular.io/guide/testing#component-class-testing). Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
 
 ```ts
 select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
 ```
-> Note: for such cases, you will need to mock the everything that you don't need including component features. If there are exceptions, in most cases, this will mean that a part of the component is not being mocked. Later move mock methods to util file. The **testBed.get()**, **debugElement.injector()** - instead of mocking, if mocking is complicated - get Directive `input.injector.get(igxDateEditorDirective)`. Use methods, prop, (check row drag), mock methods, but use public properties from object prototype???
-
+2. There are several approaches to create a dependency:
+* create the dependency calling its constructor
 ```ts
-const mockInjector = jasmine.createSpyObj('Injector', {
-	'get': mockNgControl
-});
+const selectionService = new IgxSelectionAPIService();
+combo = new IgxComboComponent({ nativeElement: null }, mockCdr, selectionService, mockComboService, null, mockInjector);
 ```
-
-> Note: In addition to all the unit tests, there is a single test that is responsible for testing if the bandings are properly called. Once this is tested, all other related tests can be unit tests using API.
-
-> Note: If there are several unit tests with direct component initialization, then you can specify separate describe for unit tests, but not necessary.
-
-Example: [select.component.spec.ts](https://github.com/IgniteUI/igniteui-angular/pull/6478/files)
-
+* mock the dependency
+* use a dummy value
+```ts
+const dropdownContainer = { nativeElement: { focus: () => {}}};
+combo['dropdownContainer'] = dropdownContainer;
+```
+* create a spy
+```ts
+const dropdown = jasmine.createSpyObj('IgxComboDropDownComponent', ['open', 'close', 'toggle']);
+combo.dropdown = dropdown;
+```
 2. Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
 it('my it block', () => {
