@@ -116,11 +116,12 @@ describe('Custom ghost template tests', () => {
 select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
 ```
 2. There are several approaches to create a dependency:
-* create the dependency calling its constructor
+* calling its constructor
 ```ts
 const selectionService = new IgxSelectionAPIService();
 combo = new IgxComboComponent({ nativeElement: null }, mockCdr, selectionService, mockComboService, null, mockInjector);
 ```
+However, creating the real dependency might be a rather difficult task as it may depend on several other dependencies which also have to be created and injected.
 * mock the dependency
 * use a dummy value
 ```ts
