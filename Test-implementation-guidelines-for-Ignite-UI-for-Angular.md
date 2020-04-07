@@ -80,7 +80,7 @@ beforeEach(async () => {
     });
 </pre>
 
-6. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned in each test rather than repeat their declaration in each test:
+6. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned when needed rather than repeat their declaration in each test:
 <pre>
 describe('Custom ghost template tests', () => {
      <b>let grid: IgxGridComponent;</b>
