@@ -18,16 +18,6 @@ Range Date Picker Specification
     [3.1. Developer Experience](#developer-experience)
     
     [3.2. End User Experience](#end-user-experience)
-
-Without writing any additional code one will get the following default experience:
-![Date range picker is shown in one input group](https://i.ibb.co/JBXZLsy/Default.png)
-
-One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable, of course, one may also customize prefixes and suffices of the inputs among other things.
-![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png) 
-
-Here is how the dialog/drop-down look like, they will contain a single confirmation button to close the dialog/drop-down, leaving the most recent range specified as selected. If the user clicks outside the dialog/drop-down, we mimic the same behavior as for clicking the button. Drop-down closing is also possible via the input calendar icon that serves to open the drop-down as well. Selecting a range should update the input group contents in real time. If only range start is selected, then a range with the same start and end date is set. 
-![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
-
     
     [3.3. Keyboard Navigation](#keyboard-navigation)
     
@@ -52,60 +42,123 @@ Provide an Angular native range date picker widget that extends lets select a ra
 
 The user may only select the start and end of the date range from the calendar that appears in a dropdown or dialog below the input field.
 
-
 ```ts
-<igx-date-range #defDateRange [mode]="'dropdown'" formControlName="dateRange">
+<igx-date-range [(ngModel)]="Range">
 </igx-date-range>
 ```
-`DateRange` is the value and what can be a real world scenario? With Chart - update on OK? This will define RangePicker API, with methods like value(), selectRange(Range) or selectRange(start, end)
+`DateRange` is the value that contains `startDate` and `endDate`. This configuration will produce the dafulat behavior shown above.
 
-Define separate inputs for start and end:
+Without writing any additional code one will get the following default experience:  
+(??? The case when the value is empty and input is not focused - should the label replace the mask or even when input is empty to have both mask and label)
+
+![Date range picker is shown in one input group](https://i.ibb.co/JBXZLsy/Default.png)
+
+
+Here is how the dialog/drop-down look like, they will contain a single confirmation button to close the dialog/drop-down, leaving the most recent range specified as selected. If the user clicks outside the dialog/drop-down, we mimic the same behavior as for clicking the button. Drop-down closing is also possible via the input calendar icon that serves to open the drop-down as well. Selecting a range should update the input group contents in real-time. If only range start is selected, then end part will not be filled in, until you complete the range.
+
+![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
+
+One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable, of course, one may also customize prefixes and suffices of the inputs among other things.
+
 ```
-<igx-date-range [mode]="'dropdown'">
+<igx-date-range>
     <igx-date-start>
-        <input igxInput igxDateTimeEditor type="text">
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
     </igx-date-start>
  
     <igx-date-end>
-        <input igxInput igxDateTimeEditor type="text">
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="endDate">
+    </igx-date-end>
+</igx-date-range>
+``` 
+![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png)
+
+(??? The calendar will be outside first input.)
+
+
+
+## Features
+
+### Change only label:
+
+```ts
+<igx-date-range [mode]="'dropdown'">
+    <label igxLabel>Emailche</label>
+</igx-date-range>
+```
+
+### Change icon
+
+Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuffixIcon). Defining one will remove dafult icon:
+
+```html
+<igx-date-range #range>
+    <igx-icon *igxDateRangeSuffixIcon>
+        calendar_view_day
+    </igx-icon>
+</igx-date-range>
+```
+
+```html
+<igx-date-range>
+    <igx-icon *igxDateRangeSuffixIcon>
+        calendar_view_day
+    </igx-icon>
+
+    <igx-date-start>
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
+    </igx-date-start>
+ 
+    <igx-date-end>
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="endDate">
+    </igx-date-end>
+</igx-date-range>
+```
+
+### Additional prefixes and suffixes
+
+#### Outside the start and end dates
+
+Add them without adding the igxDateRangePrefixIcon, igxDateRangeSuffixIcon directive and they will align after the default prefix???. If you want to put another prefix before the default you need to override/change the default one.
+
+```html
+<igx-date-range #range>
+    <igx-prefix>
+        <igx-icon>
+           calendar_view_day
+        </igx-icon>
+    </igx-prefix>
+</igx-date-range>
+```
+
+
+
+
+If you want prefixes/suffixes to be inside the inputs you should define them in the corresponding input groups.
+
+```html
+<igx-date-range>
+    <igx-icon *igxDateRangeSuffixIcon></igx-icon> // Remove default icon
+
+    <igx-date-start>
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
         <igx-suffix>
-            <igx-icon>
-                expand_more
+            <igx-icon *igxDateRangeSuffixIcon>
+                calendar_view_day
+            </igx-icon>
+        </igx-suffix>
+    </igx-date-start>
+ 
+    <igx-date-end>
+        <input igxInput igxDateTimeEditor type="text" [(ngModel)]="endDate">
+        <igx-suffix>
+            <igx-icon *igxDateRangeSuffixIcon>
+                calendar_view_day
             </igx-icon>
         </igx-suffix>
     </igx-date-end>
 </igx-date-range>
 ```
-Change only label:
-
-```ts
-<igx-date-range [mode]="'dropdown'">
-    <label for="email" igxLabel>Email</label>
-</igx-date-range>
-```
-
-Change calendar icon, with a directive, because it is possible to add other suffixes also:
-
-```ts
-<igx-date-range [mode]="'dropdown'">
-    <igx-suffix *replacer>
-        <igx-icon>
-            calendar_view_day
-        </igx-icon>
-    </igx-suffix>
-</igx-date-range>
-```
-
-Single - readonly and move to P1:
-```
-<igx-date-range [mode]="'dropdown'">
-    <igx-date-single>
-        <input igxInput type="text">
-    </igx-date-single>
-</igx-date-range>
-```
-
-
 ***
 
 ## <a id='user-scenarios'>2. User Scenarios</a>
