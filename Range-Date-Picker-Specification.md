@@ -40,13 +40,14 @@ Range Date Picker Specification
 ## <a id='objectives'>Objectives</a>
 Provide an Angular native range date picker widget that extends lets select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
 
-The user may only select the start and end of the date range from the calendar that appears in a dropdown or dialog below the input field.
+The user may only select the start and end of the date range from the calendar that appears in a dropdown or dialog below the input field. Here is the basic definition of an igx-date-range:
 
 ```ts
 <igx-date-range [(ngModel)]="Range">
 </igx-date-range>
 ```
-`DateRange` is the value that contains `startDate` and `endDate`. This configuration will produce the dafulat behavior shown above.
+
+`DateRange` is the value that contains `startDate` and `endDate`. This configuration will produce the default behavior shown above.
 
 Without writing any additional code one will get the following default experience:  
 (??? The case when the value is empty and input is not focused - should the label replace the mask or even when input is empty to have both mask and label)
@@ -58,7 +59,7 @@ Here is how the dialog/drop-down look like, they will contain a single confirmat
 
 ![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
 
-One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable, of course, one may also customize prefixes and suffices of the inputs among other things.
+One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable???, of course, one may also customize prefixes and suffixes of the inputs among other things.
 
 ```
 <igx-date-range>
@@ -73,13 +74,17 @@ One can customize the date range picker to show as two separate inputs separated
 ``` 
 ![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png)
 
-(??? The calendar will be outside first input.)
+(??? The calendar will be outside the first input. Is this the final design. If yes we need to update images):
+
+![Final design](https://i.ibb.co/6HFk0Zh/Untitled.png)
+
+
 
 
 
 ## Features
 
-### Change only label:
+### Change label:
 
 ```ts
 <igx-date-range [mode]="'dropdown'">
@@ -87,7 +92,7 @@ One can customize the date range picker to show as two separate inputs separated
 </igx-date-range>
 ```
 
-### Change icon
+### Change default icon
 
 Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuffixIcon). Defining one will remove dafult icon:
 
@@ -250,45 +255,41 @@ The user can select a date range from the calendar after opening the dropdown/di
 
 ### <a id='api'>3.4 API</a>
 
-#### Inputs
+## <a id='api'>4. API </a>
 
-```ts
-mode: InteractionMode;
-monthsViewNumber: number;
-hideOutsideDays: boolean;
-weekStart: number;
-locale: string;
-formatter: (val: Date | DateRange) => string;
-todayButtonText: string;
-doneButtonText: string;
-overlaySettings: OverlaySettings;
-```
+### <a id='options-api'>4.1 Options </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| mode |  InteractionMode | |
+| value | DateRange | The value of the range editor. |
+| displayFormat | string | The display value of the editor. |
+| inputFormat | string | The format that the editor will use to display the date/time. |
+| formatter | (val: DateRange) => string| |
+| monthsViewNumber | number | |
+| hideOutsideDays | boolean| |
+| weekStart| number| |
+| locale | string | Locale settings used in displayFormat | 
+| todayButtonText | string | |
+| doneButtonText | string | |
+| overlaySettings | OverlaySettings | |
 
-#### Outputs
 
-```ts
-rangeSelected: EventEmitter<DateRange>;
-onOpened: EventEmitter<IBaseEventArgs>;
-onClosed: EventEmitter<IBaseEventArgs>;
-```
+### <a id='methods-api'>4.2 Methods </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| selectRange(DateRange) | void | Accepts `DateRange` object and select that range |
+| selectRange(StartDate, DaysFromNow) | void | Accepts `StartDate` and the count for the next  object and select that range |
+| open | void | Opens the calendar |
+| close | void | Closes the calendar |
+| toggle | void | Toggles the calendar |
 
-#### Methods
 
-```ts
-set value(value: DateRange) { }
-
-selectRange(startDate: Date, endDate: Date): void { }
-
-showToday(event?: KeyboardEvent): void {
-
-selectToday() { }
-
-// new
-selectDate(date, 2 weeks upfront)
-
-goToMonth()
-
-```
+### <a id='events-api'>4.3 Events </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| rangeSelected| EventEmitter<DateRange>| Fired шхен range has changed. |
+| onOpened | EventEmitter<IBaseEventArgs> | |
+| onClosed | EventEmitter<IBaseEventArgs> | |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
