@@ -130,8 +130,10 @@ combo['dropdownContainer'] = dropdownContainer;
 ```
 * create a spy
 ```ts
-const dropdown = jasmine.createSpyObj('IgxComboDropDownComponent', ['open', 'close', 'toggle']);
-combo.dropdown = dropdown;
+const mockSelection: {
+            [key: string]: jasmine.Spy
+        } = jasmine.createSpyObj('IgxSelectionAPIService', ['get', 'set', 'add_items', 'select_items']);
+ combo = new IgxComboComponent({ nativeElement: null }, mockCdr, mockSelection as any, mockComboService, null, mockInjector);
 ```
 2. Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
