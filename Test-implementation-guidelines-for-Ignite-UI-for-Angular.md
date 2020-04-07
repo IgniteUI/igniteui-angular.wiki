@@ -115,7 +115,7 @@ describe('Custom ghost template tests', () => {
 ```ts
 select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
 ```
-2. There are several approaches to create a dependency:
+There are several approaches to create a dependency:
 * calling its constructor
 ```ts
 const selectionService = new IgxSelectionAPIService();
@@ -137,17 +137,43 @@ const mockSelection: {
 ```
 2. Tests should be excluded with pending() function; Do not use `x`. Example:
 ```
-it('my it block', () => {
-   pending('my pending comment');
-   ...
-});
+it('should correctly handle ngControl validity', () => {
+            pending('Convert existing form test here');
+        });
 ```
 
-3. Don't use `fix.WhenStable()`, `done()`, `setTimeout()` when possible. if possible. Use **()**, then if needed **fakeAsync()** and at the end **async()**. Where there is async operations try using **fakeAsync()** with **tick()**, or if needed **async()** with **await wait()**. Sync tests should not have tick(), for async try the following order: **tick() -> tick(DebounceTime ) -> await() -> await(DebounceTime)** (TODO examples)
+3. When testing asynchronous code avoid using whenStable, done and setTimeout functions. Try to use fakeAsync and tick instead. The tick() function blocks execution and simulates the passage of time until all pending asynchronous activities complete.
+```ts
+it('should toggle drop down on open/close methods call', fakeAsync(() => {
+                ...
+                dropdown.open();
+                tick();
+                fixture.detectChanges();
+                ...
+));
+```
+If the above approach is not possible use async and await wait
+```ts
+ it('should properly call dropdown navigateNext with virtual items', (async () => {
+                ...
+                combo.toggle();
+                await wait(30);
+                fixture.detectChanges(); 
+                ...
+});
+```
+When testing virtualization you will need to use async since the code runs out of the Angular zone. It is also recommended to use the igxFor scroll methods like scrollTo instead of key interactions
+```ts
+ it('should preserve selection on scrolling', (async () => {
+                ...
+                combo.virtualScrollContainer.scrollTo(16);
+                await wait(30);
+                fixture.detectChanges();
+                ...
+});
+```
 4. Where possible call components' API methods instead of making UI interaction.
-5. For Virtualization use igxFor scroll methods (_scrollTo()_). You need **async()** for them.
 6. Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
-7. When using `await wait` use it with `fixture.detectChanges()`. When there are delays in the execution. For example, when testing `Grid's scrolling` or `Resizing` - this is because the `scrolling` is happening out of the `zone`.
 9. Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
 10. Events - use **triggerEventHandler()** for the real interaction, instead of **dispatchEvent()**. In that case Angular lifecycle is skipped. Use util.
 11. Focus events - use `element.triggerEventhendle('focus')` instead of element.nativeElement.focus(). 
