@@ -21,6 +21,7 @@ Pinned Rows are visible all the time. Vertical scrolling is applied to the rest 
 | 0.3     | Stefan Ivanov    | March 2, 2020        | Finalizing user stories and UI            |
 | 0.4     | Stamen Stoychev  | April 3, 2020        | Ghost rows finalization                   |
 | 0.5     | Stefan Ivanov    | April 6, 2020        | Updating design with action strip         |
+| 0.6     | Stamen Stoychev  | April 7, 2020        | Updating Paging integration and chip      |
 
 ### Objectives
 
@@ -60,7 +61,7 @@ Top-pinned rows should appear below the headers (normal headers or row filter he
 
 ![Grid with top-pinned rows](https://i.ibb.co/4fHYbrS/top.png)
 
-Bottom-pinned rows should appear below the scrollable grid body (and summary rows if there are column summaries defined) and above the bottom border of the grid (or paging UI if pagination is switched on). If the page size is set to e.g. 10 records and we have 2 pinned rows, then the page should be adjusted to show 8 records, if the user pins another row, the page size is adjusted in real-time to 3.
+Bottom-pinned rows should appear below the scrollable grid body and above the summary rows / pager.
 
 ![Grid with bottom-pinned rows](https://i.ibb.co/f2y2pny/bottom.png)
 
@@ -83,14 +84,14 @@ Pinned rows display contextual UI allowing end-users to find the pinned row's di
 * The pinned rows order should come either according to the order of pinning or via manipulating it thought the API. 
 * Row pinning is also agnostic of row templates including the use of multi-row layouts. 
 * Grouping is not applied on the pinned records collection, however, the pinned records ghost rows remain in their appropriate groups.
-* Paging includes pinned record as part of its page size and may, therefore, create additional pages while the end-user pins records (as the total amount of records to be displayed increases).
-
-> **NOTE:** Pinning records is unsuccessful if the amount of pinned records would become equal or exceed the currently set page size.
+* Paging ignores pinned rows. If the `pageSize` is e.g. 5 and there are 2 pinned records the total amount of records visible to the user for that page would be 7, the pager shows a page size of 5 and the total amount of pages is the same as though there were no pinned records (as the records are still displayed as disabled copies in the paged content).
 
 * It should be possible to drag pinned rows e.g. from a grid to a list in a similar fashion to how the drag directive normally works.
 * Exporting to MS Excel **ignores** pinning and exports the grid as if no rows are pinned
 
-An action strip provides the default UI for pinning rows because they don't own specific UI to be pinned by default. It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls. By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
+An action strip provides the default UI for pinning rows because they don't own specific UI to be pinned by default. It's up to the developer to decide if the default UI for row pinning is enabled for end-users. Otherwise pinning will be exclusive to API calls.
+
+By default, rows are always pinned one after the other (the second pinned appears ***under*** the first pinned one) regardless of the pinning position.
 
 3.3. Developer Experience
 
@@ -130,11 +131,19 @@ Pinned rows are rendered outside of the `igxForOf` display container instead of 
 3. `gridFiltering` - runs separately on both collections
 4. `gridSort` - runs separately on both collections (both pinned and unpinned columns should be sorted based on the expressions)
 5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
-6. `gridPaging` - runs only on the unpinned collection with a modified pageSize - pageSize = pageSize - pinnedRows.length
+6. `gridPaging` - runs only on the unpinned collection
 7. `gridSummary` - global summaries run on the combined collection, group by ones run only on the unpinned rows collection
 8. `gridDetails` - runs only on the unpinned collection. Master rows that are pinned leave ghost copies which can be expanded/collapsed.
 
-#### Ghost row specific integration
+#### Ghost row specific integration and remarks
+
+The ghost row is a disabled copy of a pinned one that appears in its original place in the scrollable area of the grid. It may be expanded if it is part of a hierarchical structure but cannot be directly edited or selected. It is decorated with _disabled_ style and a specific template is inserted in its first data cell, regardless of whether it has user-specified template or not (similar to how expanders are added for the expand/collapse tree cells). By default this template contains a chip with the text "Pinned". The template is available for user override through the `IgxPinnedIndicatorTemplateDirective`.
+
+```html
+<ng-template igxPinnedIndicatorTemplate>
+    <igx-icon role="icon" fontSet="material">lock</igx-icon>
+</ng-template>
+```
 
 As the pinned record is rendered once in the pinned area with no expander, and once in the unpinned area as a disabled row, there are specific integrations scenarios associated with the duplication of the row:
 
@@ -148,14 +157,11 @@ As the pinned record is rendered once in the pinned area with no expander, and o
     - When all rows are selected via the UI all rows in the pinned and unpinned area are marked as selected (including the disabled rows.)
 - Cell Selection
     - Cells in the disabled copy row are selectable and can be selected via keyboard/drag select etc.
+    - Cells for both the pinned row and its disabled counterpart participate in the result of the `getSelectedData` method.
 - Filtering
     - Both pinned and unpinned rows are filtered based on the condition. The disabled copy rows are displayed in the filtering result if they match the filtering criteria.
 - Search
     - Search should mark results from both the pinned and unpinned area as separate results and should allow navigating between them (with findNext/findPrev API).
-- Paging
-    - As there are 2 rows associated with the same record, when a row is pinned the total items count should reflect the pinned + unpinnd rows count.
-
-> **For example:** If page size is 10 and 2 rows are pinned, then there should be rendered 2 pinned and 8 unpinned rows. The pager should reflect the new total items count (+ 2 due to the pinned row) and calculate the page count based on that value.
 
 
 3.3. Globalization/Localization
