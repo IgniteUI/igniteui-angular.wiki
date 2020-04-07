@@ -12,7 +12,7 @@
 
 ## Revision History
 ## <a name='overview'>1. Overview</a>
-Pinned Rows are visible all the time. Horizontal scrolling is applied to the rest of the columns.
+Pinned Rows are visible all the time. Vertical scrolling is applied to the rest of the rows.
 
 | Version | User             | Date                 | Notes                                     |
 |--------:|------------------|----------------------|-------------------------------------------|
