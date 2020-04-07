@@ -73,12 +73,29 @@ describe('Initialization and rendering tests: ', () => {
 ```
 
 5. Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed initialization
-<pre>
-beforeEach(async () => {
-        fixture = TestBed.createComponent(IgxComboSampleComponent);
-        component = fixture.componentInstance;
-    });
-</pre>
+[Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
+```typescript
+describe('IgxGrid - Multi Cell selection', () => {
+    configureTestSuite();
+    beforeEach(async(() => {
+        TestBed.configureTestingModule({
+            declarations: [
+                SelectionWithScrollsComponent,
+                SelectionWithTransactionsComponent
+            ],
+            imports: [NoopAnimationsModule, IgxGridModule]
+        }).compileComponents();
+    }));
+    describe('Base', () => {
+        ...
+        beforeEach(fakeAsync(/** height/width setter rAF */() => {
+           fixture = TestBed.createComponent(TestComponentX);
+           ...
+        }));
+
+        it('Should be able to select a range with mouse dragging', () => {
+...
+```
 
 6. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned when needed rather than repeat their declaration in each test:
 <pre>
@@ -144,31 +161,10 @@ it('my it block', () => {
 
 ### Testbeds
 
-1. Use separate `describes`. When multiple tests are using the same `testBed`, it should be initialized in a `beforeEach`. [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
-```typescript
-describe('IgxGrid - Multi Cell selection', () => {
-    configureTestSuite();
-    beforeEach(async(() => {
-        TestBed.configureTestingModule({
-            declarations: [
-                SelectionWithScrollsComponent,
-                SelectionWithTransactionsComponent
-            ],
-            imports: [NoopAnimationsModule, IgxGridModule]
-        }).compileComponents();
-    }));
-    describe('Base', () => {
-        ...
-        beforeEach(fakeAsync(/** height/width setter rAF */() => {
-           fixture = TestBed.createComponent(TestComponentX);
-           ...
-        }));
-
-        it('Should be able to select a range with mouse dragging', () => {
-...
+ 
 
 2. When adding tests for the Grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the testbeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
-```
+
 
 ## Refactor
 In the end always do a self-review, to fix unclear test names, syntax errors, etc.
