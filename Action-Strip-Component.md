@@ -117,6 +117,34 @@ If we want to instantiate the action strip on a row, then we would have to refer
 </igx-grid>
 ```
 
+The Action Strip Component can be appended to specified container using the `context` parameter `show` API method. The `context` should be an instance of a component and should have accessible `element` property.
+Action Strip should be used in relative containers. When applying context, the context element should also be with relative position, because the Action Strip uses absolute positioning.
+The visibility of Action Strip can be controlled with `hidden` property, but in this case `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially hidden.
+```html
+<igx-action-strip [context]="cell" [hidden]="true"></igx-action-strip>
+```
+
+Action strip provides functionality and UI for IgxGrid. All that can be utilized with grid action components:
+* `IgxGridEditingActionsComponent` - allows starting edit mode for cell or row, depending on `rowEditable` option of the grid and deleting rows
+* `IgxGridPinningActionsComponent` - allows pinning rows and navigating from pinned row to the ghost row
+These components inherit `IgxGridActionsBaseDirective` and when creating custom grid action component, this component should also inherit `IgxGridActionsBaseDirective`.
+> **Note** - Grid action components are not rendered if the context of the action strip is not grid row or grid cell.
+```html
+  <igx-action-strip #actionstrip>
+    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
+    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+  </igx-action-strip>
+```
+The Action Strip has the ability to show its content as menu. This is achieved through `isMenu` option and if enabled will render three dot button, which toggles the action strip content in menu look and feel. In order to specify each menu item it should be decorated the directive 
+`IgxActionStripMenuItemDirective`
+```html
+<igx-action-strip #actionStrip1 [isMenu]="true">
+  <igx-grid-pinning-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-pinning-actions>
+  <igx-grid-editing-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-editing-actions>
+</igx-action-strip>
+```
+
+
 3.3. Integration scenarios
 
 ### Grid context
@@ -145,19 +173,23 @@ If we want to instantiate the action strip on a row, then we would have to refer
 3.5. API
 ### Properties
 
-1. `X`
+1. `IgxActionStripComponent`
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
-   | | | | |
+   | id | An @Input property that sets the value of the `id` attribute. | string | `igx-action-strip-${NEXT_ID++}` |
+   | hidden | An @Input property that set the visibility of the Action Strip. | boolean | `false` |
+   | isMenu | Specifies if the items into the Action Strip to be shown as menu. | boolean | `false` |
+   | context | Sets the context of an action strip. The context should be instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
 ### Methods
 
-1. `X`
+1. `IgxActionStripComponent`
 
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | | | | |
+   | show | Showing the Action Strip and appending it the specified context element. | void | context |
+   | hide | Hiding the Action Strip and removing it from its current context element. | void | |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
