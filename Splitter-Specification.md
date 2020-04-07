@@ -65,6 +65,10 @@ A splitter with a vertical orientation and two panes, where the right one contai
 ![Splitter with the left pane collapsed](https://i.ibb.co/vjYgQW2/Dark-Collapsed.png)
 ![Light theme of a collapsed splitter](https://i.ibb.co/RPKWdCH/light.png)
 
+On hover over the splitter, its indicator changes for the dark theme from grays 800 without alpha channel to grays 500 without alpha channel and for light theme from grays 200 without alpha channel to white. If the user hovers above the expand/collapse icons and their extended target area then only the icon fill color will change in a similar fashion, the splitter drag indication will remain in its normal state.
+
+The splitter and its icons will have an extended target area that will make it easier for interacting with them e.g. if the splitter is 4px wide the interactive area will extend 4px to the left and 4 px to the right. The mouse cursor will change accordingly to indicate resize for the whole splitter except for the expand/collapse icons over which a hand cursor will be shown.
+
 #### Inputs
 
 | Name            | Description                                       | Type                        |
