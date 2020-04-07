@@ -45,9 +45,9 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 ### Describes
 
-1. Describes should be organized according to features
-2. Create one testbed for each describe, e.g. `IgxComboSampleComponent`
-3. Testbed component to be also declared for the specific describe
+1. Describes should be organized according to features/functionalities
+2. Create one TestBed for each describe using beforeAll
+3. In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
 <pre>
 describe('Initialization and rendering tests: ', () => {
     configureTestSuite();
@@ -59,22 +59,28 @@ describe('Initialization and rendering tests: ', () => {
             imports: [
                 IgxComboModule,
                 NoopAnimationsModule,
-                IgxToggleModule,
-                ReactiveFormsModule,
-                FormsModule
+                IgxToggleModule
             ]
         }).compileComponents();
     }));
     ...
 </pre>
 
-4. When writing tests for a new control/functionality the method `configureTestSuite()` must be called.
+4. Call the `configureTestSuite()` method before the TestBed setup.
 ```
 describe('Initialization and rendering tests: ', () => {
     configureTestSuite();
 ```
 
-5. Define variables, acting for all tests, in the scope of the describe:
+5. Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed configuration
+<pre>
+beforeEach(async () => {
+        fixture = TestBed.createComponent(IgxComboSampleComponent);
+        component = fixture.componentInstance;
+    });
+</pre>
+
+6. Define typed variables in the scope of the describe rather than declare one and the same variable in each test:
 <pre>
 describe('Custom ghost template tests', () => {
      <b>let grid: IgxGridComponent;</b>
@@ -84,7 +90,6 @@ describe('Custom ghost template tests', () => {
      beforeAll(async(() => {
      ...
 </pre>
-6. Define types for all variables that you define.
 
 ### Tests
 1. Following Angular tutorials for [component unit testing](https://angular.io/guide/testing#component-class-testing), what they suggest is to directly instantiate the component instead of creating a test fixture. Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
