@@ -125,8 +125,8 @@ However, creating the real dependency might be a rather difficult task as it may
 * mock the dependency
 * use a dummy value
 ```ts
-const dropdownContainer = { nativeElement: { focus: () => {}}};
-combo['dropdownContainer'] = dropdownContainer;
+elementRef = { nativeElement: { value: '20/02/2019 23:15:12' } };
+dateTimeEditor = new IgxDateTimeEditorDirective(elementRef, maskParsingService, renderer2, DOCUMENT);
 ```
 * create a spy
 ```ts
