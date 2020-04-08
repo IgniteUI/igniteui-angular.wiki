@@ -9,8 +9,7 @@
     2. [Developer Experience](#developer-experience)
 4. [Functionality](#functionality)
     1. [User Interface](#user-interface)
-    2. [Globalization/Localization](#globalization)
-    3. [Navigation](#navigation)
+    2. [Developer exprerience](#dev)
     4. [API](#api)
 5. [Acceptance criteria](#acceptance)
 6. [Accessibility](#accessibility)
@@ -69,25 +68,90 @@ On hover over the splitter, its indicator changes for the dark theme from grays 
 
 The splitter and its icons will have an extended target area that will make it easier for interacting with them e.g. if the splitter is 4px wide the interactive area will extend 4px to the left and 4 px to the right. The mouse cursor will change accordingly to indicate resize for the whole splitter except for the expand/collapse icons over which a hand cursor will be shown.
 
-#### Inputs
+## <a name='dev'> Developer exprerience </a>
 
-| Name            | Description                                       | Type                        |
-|-----------------|---------------------------------------------------|-----------------------------|
-|                 |                                                   |                             |
+### Initialization
 
+Initializing an `igxSplitter` is done through a tag of its own `igx-splitter`. Inside it multiple panes can be defined via the `igx-splitter-pane` tag. The content of the pane is templatable and will be rendered in its own resizable containers. 
+
+```html
+  <igx-splitter>
+        <igx-splitter-pane>
+            ...
+        </igx-splitter-pane>
+        <igx-splitter-pane>
+            ...
+        </igx-splitter-pane>
+    </igx-splitter>
+```
+More than two splitter panes can be defined under a single igx-splitter.
+
+You can nest splitter components to create a more complex layout inside a splitter pane. For example:
+
+```html
+  <igx-splitter>
+        <igx-splitter-pane>
+            <igx-splitter>
+                 <igx-splitter-pane>
+                    ...
+                </igx-splitter-pane>
+                <igx-splitter-pane>
+                    ...
+                </igx-splitter-pane>
+            </igx-splitter>
+        </igx-splitter-pane>
+        ...
+    </igx-splitter>
+```
+
+The splitter can be vertical or horizontal, which is defined by the `type` Input. The default is `Vertical`.
+
+## <a name='api'> API </a>
+
+### Inputs
+
+- `igxSpliter`
+
+    | Name | Description | Type
+    |----|----|----|
+    | type | The `igxSpliter` type - can be Horizontal or Vertical. | SplitterType |
+
+- `igxSpliterPane`
+
+    | Name | Description | Type
+    |----|----|----|
+    | size | Gets/Sets the size of the pane. | string |
+    | minSize | Gets/Sets the minimum allowed size of the current pane. Resizing beyond it is not allowed. | string |
+    | maxSize | Gets/Sets the maximum allowed size of the current pane. Resizing beyond it is not allowed. | string |
+    | resizable | Sets/Gets if the pane allows resizing. | boolean |
+    | hidden | Sets/Gets if the pane is hidden (for example as a result of collapsing it via the splitter bar) | boolean |
+    | order | Sets/Gets the order of the current of the current pane | number |
 
 ### Methods
 
-| Name        | Description                | Return type                                     | Parameters           |
-|-------------|----------------------------|-------------------------------------------------|----------------------|
-|             |                            |                                                 |                      
-    |
+- `igxSpliter`
+
+    | Name | Description | Return type | Parameters |
+    |----|----|----|----|
+    | togglePane | Toggles pane visibility. | void | IgxSplitterPaneComponent |
+
 
 ### Outputs
 
-|Name             | Description               | Cancelable                                      | Arguments            |
-|-----------------|---------------------------|-------------------------------------------------|----------------------|
-| onPaneToggle | Used on pane toggle, emits after changing the hidden state of the pane   |   True   |     N/A        |
+
+- `igxSpliter`
+
+    | Name | Description | Cancelable | Arguments |
+    |----|----|----|----|
+    | panesChange | Emits when the panes collection is changed. | false | IgxSplitterPaneComponent[] |
+
+- `igxSpliterPane`
+
+    | Name | Description | Cancelable | Arguments |
+    |----|----|----|----|
+    | onPaneToggle | Emits when pane visibility is toggled |   false   |    IgxSplitterPaneComponent |
+
+
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
 
@@ -126,18 +190,31 @@ A
 
 #### Initial view
 
-* S
+* Should allow defining a vertical/horizontal splitter with panes.
+* Should allow defining nested splitters.
+
 
 #### Interaction
 
-* S
+* Should allow resizing the panes using the spliiter bar via drag.
+* Should allow collapsing/expading panes via the splitter bar buttons.
+
 
 #### Keyboard Navigation/Interaction
 
-* S
+While focus is on the splitter bar:
+
+* Should allow moving the splitter bar left/right/up/down via the arrow keys in order to resize the related panes.
+* Should allow expanding/collapsing panes using CTRL+ arrow keys.
+
+
 #### API <-> UI updates
 
-* A
+* Should allow defining minSize/maxSize limit for a pane.
+* Should prevent resize if pane is set to not be resizable.
+* Should allow toggling a pane via the `togglePane` API method.
+* Should emit `onPaneToggle` when pane is toggled.
+
 #### Localization
 
 * S
