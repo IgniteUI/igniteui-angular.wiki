@@ -166,12 +166,6 @@ When testing virtualization you will need to use async since the code runs out o
                 ...
 });
 ```
-### Simulating events
-To trigger an event in a test use the Angular DebugElement instance method - **triggerEventHandler()**, instead of **dispatchEvent()**. 
-```ts
-selectedItem.triggerEventHandler('click', UIInteractions.clickEvent);
-fixture.detectChanges();
-```
 ### Spies
 Use `Spies` to:
  * check for different calls. Example:
@@ -186,14 +180,22 @@ Use `Spies` to:
     // Spy the saveBlobToFile method so the files are not really created
     spyOn(ExportUtilities as any, 'saveBlobToFile');
 ```
-### UI Interactions
-4. Try to call components' API methods instead of making UI interaction
+### UI Interactions & Events
+To simulate an event in a test use the Angular DebugElement instance method **triggerEventHandler()**, instead of **dispatchEvent()**.
+ 
+```ts
+selectedItem.triggerEventHandler('click', UIInteractions.clickEvent);
+fixture.detectChanges();
+```
+The UIInteractions file (ui-interactions.spec) already has lots of functions covering keyboard and mouse events that can be used
+```ts
+`UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, 
+```
+Another option is to directly call the API methods:
 ```ts
 rowDragDirective = dragRows[1].injector.get(IgxRowDragDirective);
 rowDragDirective.onPointerDown(UIInteractions.createPointerEvent('pointerdown', startPoint));
 ```
-13.  When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, 
-
 ### Pending Specs
 Call the `pending` function in the spec's body to mark a test as pending instead of declaring it with `xit`. 
 ```
