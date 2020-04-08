@@ -5,6 +5,7 @@
 | 0.1       | Zdravko Kolev   | June 10, 2019     | Initial version         |
 | 0.2       | Nikolay Alipiev | January 17, 2020  | Angular component unit testing |
 | 0.3       | Nikolay Alipiev / Plamena Miteva | March 30, 2020  | Define new Guidelines |
+| 0.4       | Plamena Miteva  | April 08, 2020    | Editing test guidelines |
 
 - [ ] Radoslav Karaivanov | Date:
 - [ ] Konstantin Dinev | Date:
@@ -39,8 +40,7 @@ let grid: IgxGridComponent;
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
-### Describes & TestBeds
-
+### Test Setup
 * Group tests together by features/functionalities using a describe block 
 * Create one TestBed for each describe using beforeAll
 * In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
