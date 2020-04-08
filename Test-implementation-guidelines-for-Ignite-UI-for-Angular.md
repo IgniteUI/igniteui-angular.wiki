@@ -166,20 +166,6 @@ When testing virtualization you will need to use async since the code runs out o
                 ...
 });
 ```
-### Spies
-Use `Spies` to:
- * check for different calls. Example:
-```typescript
-    it('should not trigger onRemove event when ..', () => {
-        ...
-        const firstChipComp = fix.componentInstance.chips.toArray()[0];
-        spyOn(firstChipComp.onRemove, 'emit');
-```
- * prevent a certain function from execution. For example:
-```
-    // Spy the saveBlobToFile method so the files are not really created
-    spyOn(ExportUtilities as any, 'saveBlobToFile');
-```
 ### UI Interactions & Events
 To simulate an event in a test use the Angular DebugElement instance method **triggerEventHandler()**, instead of **dispatchEvent()**.
  
@@ -195,6 +181,20 @@ Another option is to directly call the API methods:
 ```ts
 rowDragDirective = dragRows[1].injector.get(IgxRowDragDirective);
 rowDragDirective.onPointerDown(UIInteractions.createPointerEvent('pointerdown', startPoint));
+```
+### Spies
+Use Jasmine `spies` to stub any function and track calls to it and all arguments
+```typescript
+    it('should not trigger onRemove event when ..', () => {
+        ...
+        const firstChipComp = fix.componentInstance.chips.toArray()[0];
+        spyOn(firstChipComp.onRemove, 'emit');
+```
+This is especially useful in cases when we do not want the actual method to be called. The spy will replace the
+method with a stub that tracks if the method got called
+```
+    // Spy the saveBlobToFile method so the files are not really created
+    spyOn(ExportUtilities as any, 'saveBlobToFile');
 ```
 ### Pending Specs
 Call the `pending` function in the spec's body to mark a test as pending instead of declaring it with `xit`. 
