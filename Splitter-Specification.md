@@ -68,6 +68,44 @@ On hover over the splitter, its indicator changes for the dark theme from grays 
 
 The splitter and its icons will have an extended target area that will make it easier for interacting with them e.g. if the splitter is 4px wide the interactive area will extend 4px to the left and 4 px to the right. The mouse cursor will change accordingly to indicate resize for the whole splitter except for the expand/collapse icons over which a hand cursor will be shown.
 
+## <a name='dev'> Developer exprerience </a>
+
+### Initialization
+
+Initializing an `igxSplitter` is done through a tag of its own `igx-splitter`. Inside it multiple panes can be defined via the `igx-splitter-pane` tag. The content of the pane is templatable and will be rendered in its own resizable containers. 
+
+```html
+  <igx-splitter>
+        <igx-splitter-pane>
+            ...
+        </igx-splitter-pane>
+        <igx-splitter-pane>
+            ...
+        </igx-splitter-pane>
+    </igx-splitter>
+```
+More than two splitter panes can be defined under a single igx-splitter.
+
+You can nest splitter components to create a more complex layout inside a splitter pane. For example:
+
+```html
+  <igx-splitter>
+        <igx-splitter-pane>
+            <igx-splitter>
+                 <igx-splitter-pane>
+                    ...
+                </igx-splitter-pane>
+                <igx-splitter-pane>
+                    ...
+                </igx-splitter-pane>
+            </igx-splitter>
+        </igx-splitter-pane>
+        ...
+    </igx-splitter>
+```
+
+The splitter can be vertical or horizontal, which is defined by the `type` Input. The default is `Vertical`.
+
 ## <a name='api'> API </a>
 
 ### Inputs
