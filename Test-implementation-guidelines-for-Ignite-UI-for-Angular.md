@@ -25,25 +25,25 @@ Here are some good examples of how to write new tests and how some of the old on
 > Note: those guidelines should be applied only if reasonable
 
 ### Globals
-1. Define constants to hold css selector class names, default values, debounce time etc., at the top of the tests:
+* Define constants to hold css selector class names, default values, debounce time etc., at the top of the tests:
 ```ts
 const CSS_CLASS_DRAG_ROW = 'igx-grid__tr--drag';
 const DEFAULT_ITEM_HEIGHT = 40;
 const DEBOUNCE_TIME = 16;
 ```
-2. Define types for all variables and parameters:
+* Define types for all variables and parameters:
 ```ts
 let grid: IgxGridComponent;
 ```
-3. For better performance, use `NoopAnimationsModule` to disable animations in tests if they are not the subject of testing:
+* For better performance, use `NoopAnimationsModule` to disable animations in tests if they are not the subject of testing:
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
 ### Describes & TestBeds
 
-1. Describes should be organized according to features/functionalities
-2. Create one TestBed for each describe using beforeAll
-3. In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
+* Group tests together y features/functionalities using a describe block 
+* Create one TestBed for each describe using beforeAll
+* In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
 <pre>
 describe('Initialization and rendering tests: ', () => {
     configureTestSuite();
@@ -62,12 +62,12 @@ describe('Initialization and rendering tests: ', () => {
     ...
 </pre>
 
-4. Call the `configureTestSuite()` method before the TestBed setup.
+* Call the `configureTestSuite()` method before the TestBed setup.
 ```
 describe('Initialization and rendering tests: ', () => {
     configureTestSuite();
 ```
-5. Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed initialization
+* Use beforeEach in cases when all the tests use only one TestBed component rather than duplicate the TestBed initialization
 [Example](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/grids/grid/grid-multi-cell-selection.spec.ts#L14):
 ```typescript
 describe('IgxGrid - Multi Cell selection', () => {
@@ -91,8 +91,8 @@ describe('IgxGrid - Multi Cell selection', () => {
         it('Should be able to select a range with mouse dragging', () => {
 ...
 ```
-6. When creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) try to use or extend one of the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts`. If none of them is suitable for your scenario add the new TestBed to one of these files so it can be easily reused later.
-7. Variables used in all/several tests are better to be defined in the scope of the describe and then reassigned rather than repeat their declaration in each test:
+* When creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) try to use or extend one of the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts`. If none of them is suitable for your scenario add the new TestBed to one of these files so it can be easily reused later.
+* Variables used in all/several tests are better to be defined in the scope of the describe and then reassigned rather than repeat their declaration in each test:
 <pre>
 describe('Custom ghost template tests', () => {
      <b>let grid: IgxGridComponent;</b>
