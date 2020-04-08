@@ -190,18 +190,31 @@ A
 
 #### Initial view
 
-* S
+* Should allow defining a vertical/horizontal splitter with panes.
+* Should allow defining nested splitters.
+
 
 #### Interaction
 
-* S
+* Should allow resizing the panes using the spliiter bar via drag.
+* Should allow collapsing/expading panes via the splitter bar buttons.
+
 
 #### Keyboard Navigation/Interaction
 
-* S
+While focus is on the splitter bar:
+
+* Should allow moving the splitter bar left/right/up/down via the arrow keys in order to resize the related panes.
+* Should allow expanding/collapsing panes using CTRL+ arrow keys.
+
+
 #### API <-> UI updates
 
-* A
+* Should allow defining minSize/maxSize limit for a pane.
+* Should prevent resize if pane is set to not be resizable.
+* Should allow toggling a pane via the `togglePane` API method.
+* Should emit `onPaneToggle` when pane is toggled.
+
 #### Localization
 
 * S
