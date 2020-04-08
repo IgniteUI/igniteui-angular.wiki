@@ -36,7 +36,7 @@ let grid: IgxGridComponent;
 
 3. The helper functions for the tests are in HelperUtils. Review and reuse them in tests instead of rewriting them.
 
-4. For better performance, use `NoopAnimationsModule` to disable animatoions in tests where they are not the subject of tests:
+4. For better performance, use `NoopAnimationsModule` to disable animatoions in tests if they are not the subject of testing:
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
@@ -96,7 +96,7 @@ describe('IgxGrid - Multi Cell selection', () => {
         it('Should be able to select a range with mouse dragging', () => {
 ...
 ```
-6. When adding/creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts` should be used or extended /Most probably one of the test components already defined in them would be suitable for your scenario/. When a new test component is necessary, add it to one of these files so it can be easily reused later. 
+6. When creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) try to use or extend one of the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts`. If none of them is suitable for your scenario add the new TestBed to one of these files so it can be easily reused later. 
 
 7. Variables used in all/many tests is better to be defined in the scope of the describe and then reassigned when needed rather than repeat their declaration in each test:
 <pre>
@@ -109,8 +109,8 @@ describe('Custom ghost template tests', () => {
      ...
 </pre>
 
-### Tests
-1. One of the techniques for unit testing is to create a component/service/directive and inject its dependencies by hand while calling its constructor as described in [Angular tutorials](https://angular.io/guide/testing#component-class-testing). Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
+### Unit testing
+One of the techniques for unit testing is to create a component/service/directive and inject its dependencies by hand while calling its constructor as described in [Angular tutorials](https://angular.io/guide/testing#component-class-testing). Here is an [example](https://github.com/IgniteUI/igniteui-angular/pull/6478/files) of such an approach:
 
 ```ts
 select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
@@ -135,14 +135,8 @@ const mockSelection: {
         } = jasmine.createSpyObj('IgxSelectionAPIService', ['get', 'set', 'add_items', 'select_items']);
  combo = new IgxComboComponent({ nativeElement: null }, mockCdr, mockSelection as any, mockComboService, null, mockInjector);
 ```
-2. Tests should be excluded with pending() function; Do not use `x`. Example:
-```
-it('should correctly handle ngControl validity', () => {
-            pending('Convert existing form test here');
-        });
-```
-
-3. When testing asynchronous code avoid using whenStable, done and setTimeout functions. Try to use fakeAsync and tick instead. The tick() function blocks execution and simulates the passage of time until all pending asynchronous activities complete.
+### Testing Asynchronous Code
+When testing asynchronous code avoid using whenStable, done and setTimeout functions. Try to use fakeAsync and tick instead. The tick() function blocks execution and simulates the passage of time until all pending asynchronous activities complete.
 ```ts
 it('should toggle drop down on open/close methods call', fakeAsync(() => {
                 ...
@@ -172,27 +166,42 @@ When testing virtualization you will need to use async since the code runs out o
                 ...
 });
 ```
-4. Where possible call components' API methods instead of making UI interaction.
-6. Consider Jasmine `async` and `callback` when using promises - whenStable, rendering done, etc.
-9. Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
-10. Events - use **triggerEventHandler()** for the real interaction, instead of **dispatchEvent()**. In that case Angular lifecycle is skipped. Use util.
-11. Focus events - use `element.triggerEventhendle('focus')` instead of element.nativeElement.focus(). 
-12. Use `Spies` to:
- - check for different calls. Example:
+### Simulating events
+To trigger an event in a test use the Angular DebugElement instance method - **triggerEventHandler()**, instead of **dispatchEvent()**. 
+```ts
+selectedItem.triggerEventHandler('click', UIInteractions.clickEvent);
+fixture.detectChanges();
+```
+### Spies
+Use `Spies` to:
+ * check for different calls. Example:
 ```typescript
     it('should not trigger onRemove event when ..', () => {
         ...
         const firstChipComp = fix.componentInstance.chips.toArray()[0];
         spyOn(firstChipComp.onRemove, 'emit');
 ```
- - prevent a certain function from execution. For example:
+ * prevent a certain function from execution. For example:
 ```
     // Spy the saveBlobToFile method so the files are not really created
     spyOn(ExportUtilities as any, 'saveBlobToFile');
 ```
+### UI Interactions
+4. Try to call components' API methods instead of making UI interaction
+```ts
+rowDragDirective = dragRows[1].injector.get(IgxRowDragDirective);
+rowDragDirective.onPointerDown(UIInteractions.createPointerEvent('pointerdown', startPoint));
+```
 13.  When keyboard or mouse events are needed, the functions from the UIInteractions (ui-interactions.spec) should be used. For example `UIInteractions.triggerKeyDownEvtUponElem('tab', cell.nativeElement, true)`, 
 
-
+### Pending Specs
+Call the `pending` function in the spec's body to mark a test as pending instead of declaring it with `xit`. 
+```
+it('should correctly handle ngControl validity', () => {
+            pending('Convert existing form test here');
+        });
+```
+9. Create helper functions - remove duplication and eventually move it to util.js (or use logic from there, especially keyboard triggers). There is already a lot of code in util.
 
 ## Refactor
 In the end always do a self-review, to fix unclear test names, syntax errors, etc.
