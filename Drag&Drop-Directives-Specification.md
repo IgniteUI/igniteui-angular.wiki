@@ -77,6 +77,17 @@ Specific data can be stored inside the `igxDrag` for various purposes like ident
 
 By default the dragging will not start immediately in order to provide some room for error as well as not interrupt if the user wants to click the element instead. The tolerance for it is `5px` in any direction and if it is exceeded then the dragging would start. This can be configured using the `dragTolerance` input.
 
+* *Interactable children elements*
+
+When the user wants to have interactable children of the main element that has igxDrag instanced, he can set the igxDragIgnore directive to them in order for them to be ignored by the igxDrag and not perform any dragging action. This will leave these element to be fully interactable and will receive all mouse events.
+
+```html
+<div [igxDrag]="myData">
+    <span>Drag me!</span>
+    <igx-icon igxDragIgnore fontSet="material" (click)="remove()">bin</igx-icon>
+</div>
+```
+
 #### Dragging with ghost element
 
 The `ghost` input is set to `true` by default which means that the base element the `igxDrag` directive is initialized will keep its position and a ghost will be rendered under the user pointer once the dragging starts. While still holding and moving the ghost created will move along the user pointer instead of the base element.
@@ -276,6 +287,7 @@ public onDragAnimationEnd(event) {
     |------|-------------|------|---------------|
     | `data` | Sets information to be stored in the directive. | any | undefined |
     | `dragTolerance` | The amount of pixes the user need to move before the dragging starts and the preview is rendered. | number | 5 |
+    | `dragDirection` | Specifies if the element should be draggable only in one direction. | DragDirection | DragDirection.BOTH |
     | `dragChannel` | Specifies channel or multiple channels to which the element is linked to and can interact with only those `igxDrop` elements in those channels | number \| string \| number[] \| string[] | undefined |
     | `renderGhost` | Sets if the when the dragging of the element start a ghost should be rendered under the pointer and the original element kept where it is positioned or not. | boolean | true |
     | `ghostTemplate` | A custom template for the ghost element that completely replaces the default one. | TempalteRef<any> | undefined |
