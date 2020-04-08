@@ -124,7 +124,7 @@ public onRowPinning = new EventEmitter<IPinRowEventArgs>();
 
 ### Feature integration
 
-Pinned rows are rendered outside of the `igxForOf` display container instead of using `ngFor` for the template structure. This requires that they are removed from the data view being passed through the pipes in certain cases and/or included in a pinned-only pipe collection. The following specifies where they are included and where they are not:
+Pinned rows are rendered outside `igxFor`'s display container and instead use `ngFor` as a structural directive. The collection passed to `ngFor` contains actual record references, while the `igxFor` collection includes special objects that refer to those records but can be recognized as copies for templating and functionality purposes. Not all pipes run for the pinned records collection. The list below details the exact behavior for affected features.
 
 1. `gridTransaction` - runs separately on both collections
 2. `visibleColumns` - runs on a combined collection
