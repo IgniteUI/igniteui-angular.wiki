@@ -38,30 +38,28 @@ Range Date Picker Specification
 |igniteui-angular||#390|DateRangePicker - new component - research|
 
 ## <a id='objectives'>Objectives</a>
-Provide an Angular native range date picker widget that extends lets select a range of date values. The display format could be customized but the date values are always in UTC ISO 8601 format.
+Provides an Angular native range date picker widget that allows a user to select a range of date values. The `IgxDateRange` has a default template that allows a user to select the start and end of a range from the calendar that appears in a dialog or dropdown menu, the input field in this case is readonly. Additionally, start and end input fields can be projected by making use of `IgxDateTimeEditorDirective` which adds editing functionality in the editors.
 
-The user may only select the start and end of the date range from the calendar that appears in a dropdown or dialog below the input field. Here is the basic definition of an igx-date-range:
-
+Here is the basic definition of an igx-date-range:
 ```ts
-<igx-date-range [(ngModel)]="Range">
+<igx-date-range [(ngModel)]="range">
 </igx-date-range>
 ```
 
 `DateRange` is the value that contains `startDate` and `endDate`. This configuration will produce the default behavior shown above.
 
-Without writing any additional code one will get the following default experience:  
-(??? The case when the value is empty and input is not focused - should the label replace the mask or even when input is empty to have both mask and label)
-
+Without writing any additional code, one will get the following default experience:
 ![Date range picker is shown in one input group](https://i.ibb.co/JBXZLsy/Default.png)
 
 
-Here is how the dialog/drop-down look like, they will contain a single confirmation button to close the dialog/drop-down, leaving the most recent range specified as selected. If the user clicks outside the dialog/drop-down, we mimic the same behavior as for clicking the button. Drop-down closing is also possible via the input calendar icon that serves to open the drop-down as well. Selecting a range should update the input group contents in real-time. If only range start is selected, then end part will not be filled in, until you complete the range.
+Here is how the dialog/drop-down looks like, they will contain a single confirmation button to close the dialog/drop-down, leaving the most recent range specified as selected. If the user clicks outside the dialog/drop-down, we mimic the same behavior as for clicking the button. Drop-down closing is also possible via the input calendar icon that serves to open the drop-down as well. Selecting a range should update the input group contents in real-time. Selecting the start of the range will fill in the corresponding input field, without affecting the end field. If start and end are selected, deselecting start will clear the end field as well, while deselecting end will only clear the end field. The inputs will be cleared if there is no selection in the calendar. It is also worth mentioning that the `IgxDateRange` will flip start and end dates in its input(s) to match the corresponding range in the calendar. The aforementioned behaviors apply as soon as the calendar opens.
+
+Additionally, by default, a placeholder text will be present in the empty fields. This placeholder text will be one of two things - the specified by the user input format (if none is specified, it shows the default input format) or if the user provides a label, it uses it as a placeholder.
 
 ![](https://i.ibb.co/s6CXGJR/Horizontal.png) 
 
-One can customize the date range picker to show as two separate inputs separated by a "to" label that is localizable???, of course, one may also customize prefixes and suffixes of the inputs among other things.
-
-```
+One can customize the date range picker to show as two separate inputs separated by a "to" label that is localized, additionally this label is templatable.
+```html
 <igx-date-range>
     <igx-date-start>
         <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
@@ -74,28 +72,19 @@ One can customize the date range picker to show as two separate inputs separated
 ``` 
 ![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png)
 
-(??? The calendar will be outside the first input. Is this the final design. If yes we need to update images):
-
-![Final design](https://i.ibb.co/6HFk0Zh/Untitled.png)
-
-
-
-
-
 ## Features
 
 ### Change label:
 
 ```ts
 <igx-date-range [mode]="'dropdown'">
-    <label igxLabel>Emailche</label>
+    <label igxLabel>Email</label>
 </igx-date-range>
 ```
 
 ### Change default icon
 
-Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuffixIcon). Defining one will remove dafult icon:
-
+Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuffixIcon). Defining either will remove the default icon:
 ```html
 <igx-date-range #range>
     <igx-icon *igxDateRangeSuffixIcon>
@@ -106,11 +95,10 @@ Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuf
 
 ```html
 <igx-date-range>
-    <igx-icon *igxDateRangeSuffixIcon>
-        calendar_view_day
-    </igx-icon>
-
     <igx-date-start>
+        <igx-icon *igxDateRangeSuffixIcon>
+            calendar_view_day
+        </igx-icon>
         <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
     </igx-date-start>
  
@@ -124,8 +112,7 @@ Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuf
 
 #### Outside the start and end dates
 
-Add them without adding the igxDateRangePrefixIcon, igxDateRangeSuffixIcon directive and they will align after the default prefix???. If you want to put another prefix before the default you need to override/change the default one.
-
+You can add multiple instances of `igx-prefix` without `*igxDateRangePrefixIcon` and if you do they will stack after the default prefix. Respectively, you can add multiple instances of `igx-suffix` without `*igxDateRangeSuffixIcon` and they will stack at the end of the input field. With two input fields, they will be applied to the first input by default.
 ```html
 <igx-date-range #range>
     <igx-prefix>
@@ -136,16 +123,11 @@ Add them without adding the igxDateRangePrefixIcon, igxDateRangeSuffixIcon direc
 </igx-date-range>
 ```
 
-
-
-
 If you want prefixes/suffixes to be inside the inputs you should define them in the corresponding input groups.
-
 ```html
 <igx-date-range>
-    <igx-icon *igxDateRangeSuffixIcon></igx-icon> // Remove default icon
-
     <igx-date-start>
+        <igx-icon *igxDateRangeSuffixIcon></igx-icon> <!-- Remove default icon -->
         <input igxInput igxDateTimeEditor type="text" [(ngModel)]="startDate">
         <igx-suffix>
             <igx-icon *igxDateRangeSuffixIcon>
@@ -171,7 +153,7 @@ The date picker widgets support the following use scenarios:
 
 - Highlight todays’ date 
 - Allow fast navigating to the date today 
-- Selecting a range between the currently selected date and todaY
+- Selecting a range between the currently selected date and today
 - Indicate selected date range and have it displayed(in text/input) 
 - Allow expand/collapse of the date picker calendar upon events (e.g., range selected) 
 - Allow date range setting programmatically
@@ -215,30 +197,19 @@ All user stories must be satisfied.
     - Today’s Date Highlight
     - leading/trailing month days (configurable) 
     - First day of the week configuration support 
-
 - Custom date display format 
     - `IgxDateRange` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards. 
     - Custom formatting logic using the `formatter` input can also be applied.
-    
 - Custom date input format
     - Valid masks for the day part are: d and dd, for the month part - M and MM and for the year part - y, yy and yyyy.
-
 -  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
-
 - When `Today` button is clicked, if there is no selection, `igx-date-range` will add today's date to the input, start input if two inputs are enabled.
-
 - When `Today` button is clicked, if there is selection, `igx-date-range` will do a range selection until it reaches today.
-
 - `Today` button will update the start input (with two inputs enabled) if there is no selected start date.
-
 - `Today` button will update the end input (with two inputs enabled) if there is a selected start date.
-
 - If there's an already selected date range, `igx-date-range` will clear the previous selection and let the new date be in the start input (with two inputs enabled).
-
 - `Today` button will update the mask of its single input by setting its value to be `START_VALUE - <empty>` if there is no selected start date.
-
 - `Today` button will update the mask of its single input by setting its value to be `START_VALUE - END_VALUE` if there is a selected start date.
-
 - If there's an already selected date range, `igx-date-range` sill clear the previous selection and let the new date be in the first part of its single input - `NEW_START_VALUE - <empty>`.
 
 ### <a id='developer-experience'>3.1 Developer Experience</a>
