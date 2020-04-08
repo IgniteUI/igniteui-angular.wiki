@@ -41,7 +41,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
 ### Describes & TestBeds
 
-* Group tests together y features/functionalities using a describe block 
+* Group tests together by features/functionalities using a describe block 
 * Create one TestBed for each describe using beforeAll
 * In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
 <pre>
