@@ -32,7 +32,7 @@ Allows a user to pin one or more rows to the top or bottom of the grid in a simi
 As an end-user:
 
  - **Story 1**: I want to pin a row to the top/bottom of the grid to make it visible all the time, even when scrolling.
- - **Story 2**: I want to unpin a row to remove it from the area at the top/bottom of the grid and return it in the scrollable grid body.
+ - **Story 2**: I want to unpin a row to remove it from the area at the top/bottom of the grid, which will enable the record in the scrollable grid body.
  - **Story 3**: I want to have a clear and consistent-with-pinned-columns visual indication in order to differentiate pinned from unpinned rows.
  - **Story 4**: I want to select several rows and pin them all at once - application scenario achievable via row selection and a grid toolbar button.
 
@@ -132,7 +132,7 @@ Pinned rows are rendered outside of the `igxForOf` display container instead of 
 4. `gridSort` - runs separately on both collections (both pinned and unpinned columns should be sorted based on the expressions)
 5. `gridGroupBy` - runs only on the unpinned rows collection (pinned rows should not show group by rows)
 6. `gridPaging` - runs only on the unpinned collection
-7. `gridSummary` - global summaries run on the combined collection, group by ones run only on the unpinned rows collection
+7. `gridSummary` - global summaries run on the original data, group by ones run on the group again with the original collection
 8. `gridDetails` - runs only on the unpinned collection. Master rows that are pinned leave ghost copies which can be expanded/collapsed.
 
 #### Ghost row specific integration and remarks
