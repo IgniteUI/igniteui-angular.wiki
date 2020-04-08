@@ -52,8 +52,8 @@ As a developer:
 Initially, no columns or rows are pinned and when the user hovers over any row, it shows and action strip for the row and lets the user click on the pin action.
 ![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
-Once a row is pinned in a similar fashion it is possible to unpin rows via an action strip shown upon hovering over the rows in the pinned area.
-![A pinned row that shows unpin action likewise](https://i.ibb.co/yNkvr5B/pinned.png)
+Once a row is pinned in a similar fashion it is possible to unpin rows via an action strip shown upon hovering over the rows in the pinned area. It is also possible to jump to the original ghost row in the scrollable area of the grid. When we have top pinning we should use "vertical_align_bottom" like is shown on the image below and when we have bottom pinning we should use "vertical_align_top".
+![A pinned row that shows unpin action likewise](https://i.ibb.co/9WL3NH0/Pinned.png)
 
 Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
 
