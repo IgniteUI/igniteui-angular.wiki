@@ -228,8 +228,8 @@ Validation should also work as expected for the two variants - one readonly inpu
 | value | DateRange | The value of the range editor. |
 | displayFormat | string | The display value of the editor. |
 | inputFormat | string | The format that the editor will use to display the date/time. |
-| formatter | (val: DateRange) => string | Applies a custom formatter function on the selected or passed in date. |
-| monthsViewNumber | number | Sets the number displayed month views. Default is `2`. |
+| formatter | function | Applies a custom formatter function on the selected or passed in date. Accepts a parameter of type `DateRange` and returns a `string` - the formatted values.  |
+| monthsViewNumber | number | Sets the number of displayed month views. Default is `2`. |
 | hideOutsideDays | boolean | Sets whether dates that are not part of the current month will be displayed. Default is `false`.|
 | weekStart| number | Sets the start day of the week. |
 | locale | string | Locale settings used in displayFormat |
