@@ -91,7 +91,7 @@ describe('IgxGrid - Multi Cell selection', () => {
         it('Should be able to select a range with mouse dragging', () => {
 ...
 ```
-* When creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) try to use or extend one of the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts`. If none of them is suitable for your scenario add the new TestBed to one of these files so it can be easily reused later.
+* When creating tests for the grids (`igxGrid`, `igxTreeGrid`, `igxHieraticalGrid`) try to use or extend one of the TestBeds from the files `grid-base-components.spec`, `grid-samples.spec` and `tree-grid-components.spec.ts`. If none of them is suitable for your scenario add the new test component to one of these files so it can be easily reused later.
 * Variables used in all/several tests are better to be defined in the scope of the describe and then reassigned rather than repeat their declaration in each test:
 <pre>
 describe('Custom ghost template tests', () => {
