@@ -76,6 +76,8 @@ Pinned records are interactive but leave a _disabled_ copy of themselves in the 
 - `igxHierarchicalGrid`
     ![Hierarchical Grid with Row Pinning](https://i.ibb.co/92Jz2wH/hgrid.jpg)
 
+The empty space between the Pinning chip component in the ghost row and the cell text is 4px for compact grids,8px for cosy grids, and 12px for comfortable grids i.e. it varies by the grid display density.
+
 Pinned rows display contextual UI allowing end-users to find the pinned row's disabled copy in the main table body area.
 
 ![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
