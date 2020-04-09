@@ -203,7 +203,7 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-> **Specify only if applicable**
+> `ghost row` - all gridcells from the `ghost row` should have the state: "aria-disabled" (state)
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
