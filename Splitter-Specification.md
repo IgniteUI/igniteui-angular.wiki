@@ -20,6 +20,7 @@
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
 
 ## <a name='revision-history'>1. Revision History</a>
 
