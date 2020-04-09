@@ -19,7 +19,7 @@
 10. [References](#references)
 
 - [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date:
+- [x] Radoslav Mirchev | Date: 09-Apr-2020
 - [ ] Stefan Ivanov | Date:
 
 ## <a name='revision-history'>1. Revision History</a>
