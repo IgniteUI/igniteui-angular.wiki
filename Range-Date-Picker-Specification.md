@@ -202,14 +202,14 @@ All user stories must be satisfied.
     
 
 ### <a id='developer-experience'>4.1 Developer Experience</a>
-The range date picker's inputs will be readonly and changing the selected range will be possible only via the calendar.
+The range date picker's default template will contain an input that is readonly and changing the selected range will be possible only via the calendar or API. If a user projects `igx-date-start` and `igx-date-end` they will be editable by default which will allow an end user to change the range selection through them as well.
 
 ### <a id='end-user-experience'>4.2 End user Experience</a>
-The user can select a date range from the calendar after opening the dropdown/dialog by clicking anywhere on either of the inputs.
+The user can select a date range from the calendar after opening the dropdown/dialog by clicking anywhere on input - this applies for the default template. With projected inputs, by default the end user will be limited to the prefix icon on the `igx-date-start` component.
 
 ### <a id='keyboard-navigation'>4.3 Keyboard Navigation</a>
 
-* `Alt + Down Arrow` - Opens the drop-down calendar and focuses the calendar
+* `Alt + Down Arrow` - Opens the drop-down calendar and focuses it
 * `Alt + Up Arrow` - Closes the drop-down and focuses the input field (start input in two inputs mode)
 * `Esc` - Closes the drop-down and focuses the input field (start input in two inputs mode)
 
