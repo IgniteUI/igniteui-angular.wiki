@@ -10,9 +10,9 @@
 6. [References](#references)
 7. [Test plan](#test-plan)
 
-- [ ] Stefan Ivanov | Date:
-- [ ] Simeon Simeonoff | Date:
 - [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
 
 ## Revision History
 
