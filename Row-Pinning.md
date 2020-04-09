@@ -9,6 +9,9 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
 
+- [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
 
 ## Revision History
 ## <a name='overview'>1. Overview</a>
