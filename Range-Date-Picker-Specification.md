@@ -30,10 +30,6 @@ Range Date Picker Specification
 7. [Assumptions and Limitations](#assumptions-and-limitations)
 8. [Samples](#samples)
 
-- [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date:
-- [ ] Stefan Ivanov | Date:
-
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
 |:---|:---|:---|:---|
