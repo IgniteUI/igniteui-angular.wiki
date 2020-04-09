@@ -72,6 +72,10 @@ One can customize the date range picker to show as two separate inputs separated
 ``` 
 ![Date range picker is shown with two input groups connected via a label](https://i.ibb.co/dWjLthR/Two-inputs.png)
 
+Validation should also work as expected for the two variants: one input and two inputs separated by a label.
+![Validation when default scenario is used](https://i.ibb.co/b3F8Vkp/One-Input-Validation.png)
+![Validation for two input groups connected via a label](https://i.ibb.co/NZ3p8hh/Two-Input-Validation.png)
+
 ## Features
 
 ### Change label:
