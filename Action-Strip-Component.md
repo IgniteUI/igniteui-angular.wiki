@@ -126,12 +126,13 @@ If we want to instantiate the action strip on a row, then we would have to refer
 
 The Action Strip can be initialized in any HTML element that can contain elements. This parent element should be with relative position as the action strip is trying to overlay it. Interactions with the parent and its content are available while the action strip is shown.
 
-These are some of the scenarios, when the Action Strip will require setting context:
+The Action Strip can change its parent element using the `context` parameter.
+These are some of the scenarios, when the Action Strip will require setting the `context` parameter:
 * specific Component that does not allow content
 * dynamic components
 * single action strip for more than one component(in this case context can be changed)
 
-The most recommended way to change the context is using the show(context) API method. It will render the Action Strip inside the element of that context.
+It is recommended to change the context is using the `show(context)` API method. It will render the Action Strip inside the element of that context.
 
 
 ### Context
