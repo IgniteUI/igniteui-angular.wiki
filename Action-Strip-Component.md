@@ -124,7 +124,7 @@ If we want to instantiate the action strip on a row, then we would have to refer
 ```
 ### Initialization
 
-The Action Strip can be initialized in any HTML element that can contain elements. This element should be with relative position as the action strip is trying to overlay it. Interactions with the container are active while the action strip is shown.
+The Action Strip can be initialized in any HTML element that can contain elements. This parent element should be with relative position as the action strip is trying to overlay it. Interactions with the parent and its content are available while the action strip is shown.
 
 These are some of the scenarios, when the Action Strip will require setting context:
 * specific Component that does not allow content
