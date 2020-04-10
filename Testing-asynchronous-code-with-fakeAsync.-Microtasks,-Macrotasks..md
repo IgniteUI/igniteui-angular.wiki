@@ -7,7 +7,7 @@ https://www.joshmorony.com/testing-asynchronous-code-with-fakeasync-in-angular/
 
 So, the zone that Angular uses allows it to detect when asynchronous functions complete. `FakeAsync`  is similar in concept, except that it kind of &quot;catches&quot; any asynchronous operations. Any asynchronous code that is triggered is added to an array, but it is never executed… until we tell it do so. Our tests can then wait until those operations have completed before we make our assertions.
 
-
+![](https://i.ibb.co/9ZRgSyw/fake-Async.png)
 
 **When a test is running within a fakeAsync zone** , we can use two functions called  `flushMicrotasks`  and  `tick`. The tick function will advance time by a specified number of milliseconds, so `tick(100)` would execute any asynchronous tasks that would occur within 100ms. The flushMicrotasks function will clear any microtasks that are currently in the queue.
 
