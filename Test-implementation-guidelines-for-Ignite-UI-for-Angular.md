@@ -12,8 +12,9 @@
 
 ## Prerequisites
 
-* [Angular Testing Guide](https://angular.io/guide/testing)
 * [Jasmine](https://jasmine.github.io/api/3.5/global)
+* [Angular Testing Guide](https://angular.io/guide/testing)
+* [Testing asynchronous code with fakeAsync. Microtasks, Macrotasks](https://github.com/IgniteUI/igniteui-angular/wiki/Testing-asynchronous-code-with-fakeAsync.-Microtasks,-Macrotasks.)
 * Run tests locally  with `ng test igniteui-angular`
 
 ## Examples
