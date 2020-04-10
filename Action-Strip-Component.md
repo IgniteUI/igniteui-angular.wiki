@@ -53,6 +53,7 @@ For the end-user, the action strip should be a container, overlaying its parent 
 
 3.2. Developer Experience
 
+In its simplest form the Action Strip is an overlay of any container and shows additional content over that container.
 Creating an action strip component is as easy as:
 
 ```html
@@ -61,7 +62,7 @@ Creating an action strip component is as easy as:
 </igx-action-strip>
 ```
 
-The action strip should be some predefined actions for the major components we anticipate the strip to be used with. Example would be the grid and editing, or pi. This is how the action strip would be defined for a particular cell. In this case the action strip will be always visible.
+The action strip should be some predefined actions for the major components we anticipate the strip to be used with. Example would be the grid and editing, or pinning. This is how the action strip would be defined for a particular cell. In this case the action strip will be always visible.
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -121,7 +122,19 @@ If we want to instantiate the action strip on a row, then we would have to refer
   </igx-action-strip>
 </igx-grid>
 ```
+### Initialization
 
+The Action Strip can be initialized in any HTML element that can contain elements. This element should be with relative position as the action strip is trying to overlay it. Interactions with the container are active while the action strip is shown.
+
+These are some of the scenarios, when the Action Strip will require setting context:
+* specific Component that does not allow content
+* dynamic components
+* single action strip for more than one component(in this case context can be changed)
+
+The most recommended way to change the context is using the show(context) API method. It will render the Action Strip inside the element of that context.
+
+
+### Context
 The Action Strip Component can be appended to specified container using the `context` parameter `show` API method. The `context` should be an instance of a component and should have accessible `element` property.
 Action Strip should be used in relative containers. When applying context, the context element should also be with relative position, because the Action Strip uses absolute positioning.
 The visibility of Action Strip can be controlled with `hidden` property, but in this case `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially hidden.
@@ -129,10 +142,10 @@ The visibility of Action Strip can be controlled with `hidden` property, but in 
 <igx-action-strip [context]="cell" [hidden]="true"></igx-action-strip>
 ```
 
-Action strip provides functionality and UI for IgxGrid. All that can be utilized with grid action components:
-* `IgxGridEditingActionsComponent` - allows starting edit mode for cell or row, depending on `rowEditable` option of the grid and deleting rows
-* `IgxGridPinningActionsComponent` - allows pinning rows and navigating from pinned row to the ghost row
+### Grid Action Components
+Action strip provides functionality and UI for IgxGrid. All that can be utilized with grid action components.
 These components inherit `IgxGridActionsBaseDirective` and when creating custom grid action component, this component should also inherit `IgxGridActionsBaseDirective`.
+
 > **Note** - Grid action components are not rendered if the context of the action strip is not grid row or grid cell.
 ```html
   <igx-action-strip #actionstrip>
@@ -140,6 +153,27 @@ These components inherit `IgxGridActionsBaseDirective` and when creating custom 
     <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
   </igx-action-strip>
 ```
+
+#### `IgxGridEditingActionsComponent`
+This component includes functionality and UI related to grid editing. It allows starting edit mode for cell or row, depending on `rowEditable` option of the grid and deleting rows.
+
+```html
+<igx-action-strip #actionstrip>
+    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
+</igx-action-strip>
+```
+
+#### `IgxGridPinningActionsComponent`
+This component includes functionality and UI related to grid pinning. It allows pinning rows and navigating from pinned row to the disabled row.
+
+```html
+<igx-action-strip #actionstrip>
+    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+</igx-action-strip>
+```
+
+### Action Strip as Menu
+
 The Action Strip has the ability to show its content as menu. This is achieved through `isMenu` option and if enabled will render three dot button, which toggles the action strip content in menu look and feel. In order to specify each menu item it should be decorated the directive 
 `IgxActionStripMenuItemDirective`
 ```html
