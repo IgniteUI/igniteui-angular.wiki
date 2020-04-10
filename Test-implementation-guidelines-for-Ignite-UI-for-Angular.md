@@ -21,6 +21,8 @@
 Here are some good examples of how to write new tests and how some of the old ones are refactored using the guide below.
 ### New tests
 ### Refactored tests
+* [igx-grid keyboard navigation](https://github.com/IgniteUI/igniteui-angular/pull/6586)
+* [igx-grid MRL keyboard navigation](https://github.com/IgniteUI/igniteui-angular/pull/6665)
 * [igx-combo](https://github.com/IgniteUI/igniteui-angular/pull/6598/files)
 
 ## Test implementation guidelines
