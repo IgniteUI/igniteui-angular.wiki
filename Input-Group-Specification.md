@@ -61,7 +61,6 @@ An input is a text field where users enter specific information of different typ
 
 Always include visual mock-up**
 
-
 3.1. End User Experience 
 
 3.2. Developer Experience 
@@ -103,11 +102,6 @@ Always include visual mock-up**
 | isTypeFluentSearch | Returns whether the component type is fluentSearch   | boolean                 | false         |
 | isTypeLine         | Returns whether the component type is line           | boolean                 | true          |
 | isTypeSearch       | Returns whether the component type is search         | boolean                 | false         |
-
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|onDensityChanged|  |  |  |
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
