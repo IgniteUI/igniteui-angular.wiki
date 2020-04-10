@@ -200,8 +200,8 @@ method with a stub that tracks if the method got called
 Call the `pending` function in the spec's body to mark a test as pending instead of declaring it with `xit`. 
 ```
 it('should correctly handle ngControl validity', () => {
-            pending('Convert existing form test here');
-        });
+    pending('Convert existing form test here');
+});
 ```
 ## Refactor
 In the end always do a self-review, to fix unclear test names, syntax errors, etc.
