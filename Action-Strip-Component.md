@@ -196,19 +196,19 @@ The Action Strip can show its content as a menu. This is achieved through `isMen
 * Delete row [use this icon](https://material.io/resources/icons/?search=delete&icon=delete_forever&style=baseline)
 
 _Ideas for further contexts and actions in the foreseeable future_
-_#### Grid Cell context_
-_* Edit cell_
-_* Pin/Unpin row_
-_* Jump to row_
-_* Edit row_
-_* Delete row_
-_* Pin/Unpin column_
-_* Show/Hide column_
+_Grid Cell context_
+_Edit cell_
+_Pin/Unpin row_
+_Jump to row_
+_Edit row_
+_Delete row_
+_Pin/Unpin column_
+_Show/Hide column_
 
-_### List Item context_
-_* Edit item_
-_* Move item_
-_* Delete item_
+_List Item context_
+_Edit item_
+_Move item_
+_Delete item_
 
 3.4. Keyboard Interaction
 
