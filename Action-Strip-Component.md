@@ -192,6 +192,7 @@ The Action Strip has the ability to show its content as menu. This is achieved t
 #### Grid Cell context
 * Edit cell
 * Pin/Unpin row
+* Jump to row
 * Edit row
 * Delete row
 * Pin/Unpin column
@@ -199,6 +200,7 @@ The Action Strip has the ability to show its content as menu. This is achieved t
 
 #### Grid Row context
 * Pin/Unpin row
+* Jump to row
 * Edit row
 * Delete row
 
