@@ -111,13 +111,13 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 
 ### Inputs
 
-- `igxSpliter`
+- `igxSplitter`
 
     | Name | Description | Type
     |----|----|----|
-    | type | The `igxSpliter` type - can be Horizontal or Vertical. | SplitterType |
+    | type | The `igxSplitter` type - can be Horizontal or Vertical. | SplitterType |
 
-- `igxSpliterPane`
+- `igxSplitterPane`
 
     | Name | Description | Type
     |----|----|----|
@@ -130,7 +130,7 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 
 ### Methods
 
-- `igxSpliter`
+- `igxSplitter`
 
     | Name | Description | Return type | Parameters |
     |----|----|----|----|
@@ -140,13 +140,13 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 ### Outputs
 
 
-- `igxSpliter`
+- `igxSplitter`
 
     | Name | Description | Cancelable | Arguments |
     |----|----|----|----|
     | panesChange | Emits when the panes collection is changed. | false | IgxSplitterPaneComponent[] |
 
-- `igxSpliterPane`
+- `igxSplitterPane`
 
     | Name | Description | Cancelable | Arguments |
     |----|----|----|----|
