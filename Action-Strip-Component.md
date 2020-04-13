@@ -25,7 +25,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igx-action-strip` provide templatable area for one or more actions.
+The `igx-action-strip` provides a template area for one or more actions.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -62,7 +62,7 @@ Creating an action strip component is as easy as:
 </igx-action-strip>
 ```
 
-The action strip should be some predefined actions for the major components we anticipate the strip to be used with. Example would be the grid and editing, or pinning. This is how the action strip would be defined for a particular cell. In this case the action strip will be always visible.
+The action strip should be some predefined actions for the major components we anticipate the strip to be used with. An example would be the grid and editing, or pinning. This is how the action strip would be defined for a particular cell. In this case, the action strip will be always visible.
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -91,7 +91,7 @@ The action strip should be some predefined actions for the major components we a
 </igx-grid>
 ```
 
-If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular column and row the action strip is active for. In this case the action strip will be shown on hovering a cell in the particular row, and hidden on moving the mouse outside the cell.
+If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular column and row the action strip is active for. In this case, the action strip will be shown on hovering a cell in the particular row and hidden on moving the mouse outside the cell.
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -124,10 +124,10 @@ If we want to instantiate the action strip on a row, then we would have to refer
 ```
 ### Initialization
 
-The Action Strip can be initialized in any HTML element that can contain elements. This parent element should be with relative position as the action strip is trying to overlay it. Interactions with the parent and its content are available while the action strip is shown.
+The Action Strip can be initialized in any HTML element that can contain elements. This parent element should be with a relative position as the action strip is trying to overlay it. Interactions with the parent and its content are available while the action strip is shown.
 
 The Action Strip can change its parent element using the `context` parameter.
-These are some of the scenarios, when the Action Strip will require setting the `context` parameter:
+These are some of the scenarios when the Action Strip will require setting the `context` parameter:
 * specific Component that does not allow content
 * dynamic components
 * single action strip for more than one component(in this case context can be changed)
@@ -136,16 +136,16 @@ It is recommended to change the context is using the `show(context)` API method.
 
 
 ### Context
-The Action Strip Component can be appended to specified container using the `context` parameter `show` API method. The `context` should be an instance of a component and should have accessible `element` property.
+The Action Strip Component can be appended to the specified container using the `context` parameter `show` API method. The `context` should be an instance of a component and should have an accessible `element` property.
 Action Strip should be used in relative containers. When applying context, the context element should also be with relative position, because the Action Strip uses absolute positioning.
-The visibility of Action Strip can be controlled with `hidden` property, but in this case `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially hidden.
+The visibility of Action Strip can be controlled with `hidden` property, but in this case, `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially hidden.
 ```html
 <igx-action-strip [context]="cell" [hidden]="true"></igx-action-strip>
 ```
 
 ### Grid Action Components
 Action strip provides functionality and UI for IgxGrid. All that can be utilized with grid action components.
-These components inherit `IgxGridActionsBaseDirective` and when creating custom grid action component, this component should also inherit `IgxGridActionsBaseDirective`.
+These components inherit `IgxGridActionsBaseDirective` and when creating a custom grid action component, this component should also inherit `IgxGridActionsBaseDirective`.
 
 > **Note** - Grid action components are not rendered if the context of the action strip is not grid row or grid cell.
 ```html
@@ -165,7 +165,7 @@ This component includes functionality and UI related to grid editing. It allows 
 ```
 
 #### `IgxGridPinningActionsComponent`
-This component includes functionality and UI related to grid pinning. It allows pinning rows and navigating from pinned row to the disabled row.
+This component includes functionality and UI related to grid pinning. It allows pinning rows and navigating from a pinned row to the disabled row.
 
 ```html
 <igx-action-strip #actionstrip>
@@ -175,7 +175,7 @@ This component includes functionality and UI related to grid pinning. It allows 
 
 ### Action Strip as Menu
 
-The Action Strip has the ability to show its content as menu. This is achieved through `isMenu` option and if enabled will render three dot button, which toggles the action strip content in menu look and feel. In order to specify each menu item it should be decorated the directive 
+The Action Strip can show its content as a menu. This is achieved through `isMenu` option and if enabled will render three-dot button, which toggles the action strip content in the menu look and feel. To specify each menu item it should be decorated the directive 
 `IgxActionStripMenuItemDirective`
 ```html
 <igx-action-strip #actionStrip1 [isMenu]="true">
@@ -189,25 +189,26 @@ The Action Strip has the ability to show its content as menu. This is achieved t
 
 ### Grid context
 
-#### Grid Cell context
-* Edit cell
-* Pin/Unpin row
-* Jump to row
-* Edit row
-* Delete row
-* Pin/Unpin column
-* Show/Hide column
-
 #### Grid Row context
-* Pin/Unpin row
-* Jump to row
-* Edit row
-* Delete row
+* Pin/Unpin row (use custom icon)
+* Jump to row (use custom icon)
+* Edit row [use this icon](https://material.io/resources/icons/?search=edit&icon=edit&style=baseline)
+* Delete row [use this icon](https://material.io/resources/icons/?search=delete&icon=delete_forever&style=baseline)
 
-### List Item context
-* Edit item
-* Move item
-* Delete item
+_Ideas for further contexts and actions in the foreseeable future_
+_#### Grid Cell context_
+_* Edit cell_
+_* Pin/Unpin row_
+_* Jump to row_
+_* Edit row_
+_* Delete row_
+_* Pin/Unpin column_
+_* Show/Hide column_
+
+_### List Item context_
+_* Edit item_
+_* Move item_
+_* Delete item_
 
 3.4. Keyboard Interaction
 
@@ -220,9 +221,9 @@ The Action Strip has the ability to show its content as menu. This is achieved t
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
    | id | An @Input property that sets the value of the `id` attribute. | string | `igx-action-strip-${NEXT_ID++}` |
-   | hidden | An @Input property that set the visibility of the Action Strip. | boolean | `false` |
-   | isMenu | Specifies if the items into the Action Strip to be shown as menu. | boolean | `false` |
-   | context | Sets the context of an action strip. The context should be instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
+   | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `false` |
+   | isMenu | Specifies if the items into the Action Strip to be shown as a menu. | boolean | `false` |
+   | context | Sets the context of an action strip. The context should be an instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
 `IgxGridActionsBaseDirective` ( `IgxGridPinningActionsComponent`, `IgxGridEditingActionsComponent`)
 
