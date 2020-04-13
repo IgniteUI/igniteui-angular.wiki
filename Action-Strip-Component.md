@@ -175,10 +175,10 @@ This component includes functionality and UI related to grid pinning. It allows 
 
 ### Action Strip as Menu
 
-The Action Strip can show its content as a menu. This is achieved through `isMenu` option and if enabled will render three-dot button, which toggles the action strip content in the menu look and feel. To specify each menu item it should be decorated the directive 
-`IgxActionStripMenuItemDirective`
+The Action Strip can show items as menu. This is achieved with `igxActionStripMenuItem` directive applied to its content. Action strip will render three-dot button that toggles a drop down. Any item in the content of the Action Strip decorated with the directive `igxActionStripMenuItem` will be in the drop down. If no items are specified with the `igxActionStripMenuItem` directive the three-dot button will not be rendered.
+
 ```html
-<igx-action-strip #actionStrip1 [isMenu]="true">
+<igx-action-strip #actionStrip1>
   <igx-grid-pinning-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-pinning-actions>
   <igx-grid-editing-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-editing-actions>
 </igx-action-strip>
@@ -216,7 +216,6 @@ _Show/Hide column_
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
    | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `false` |
-   | isMenu | Specifies if the items into the Action Strip to be shown as a menu. | boolean | `false` |
    | context | Sets the context of an action strip. The context should be an instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
 `IgxGridActionsBaseDirective` ( `IgxGridPinningActionsComponent`, `IgxGridEditingActionsComponent`)
