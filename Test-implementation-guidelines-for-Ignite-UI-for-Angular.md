@@ -43,7 +43,34 @@ let grid: IgxGridComponent;
 ```typescript
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 ```
-### Test Setup
+### Testing without TestBed
+One of the techniques for unit testing is to create a component/service/directive and inject its dependencies by hand while calling its constructor as described in [Angular tutorials](https://angular.io/guide/testing#component-class-testing).
+
+```ts
+select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
+```
+There are several approaches to create a dependency:
+* calling its constructor
+```ts
+const selectionService = new IgxSelectionAPIService();
+combo = new IgxComboComponent({ nativeElement: null }, mockCdr, selectionService, mockComboService, null, mockInjector);
+```
+However, creating the real component or service might be a rather difficult task sometimes as it may rely on several other dependencies which also have to be created and injected.
+* mock the dependency with fake class
+* use a dummy value
+```ts
+elementRef = { nativeElement: { value: '20/02/2019 23:15:12' } };
+dateTimeEditor = new IgxDateTimeEditorDirective(elementRef, maskParsingService, renderer2, DOCUMENT);
+```
+* create a spy
+```ts
+const mockSelection: {
+            [key: string]: jasmine.Spy
+        } = jasmine.createSpyObj('IgxSelectionAPIService', ['get', 'set', 'add_items', 'select_items']);
+ combo = new IgxComboComponent({ nativeElement: null }, mockCdr, mockSelection as any, mockComboService, null, mockInjector);
+```
+### Testing with TestBed
+### Setup
 * Group tests together by features/functionalities using a describe block 
 * Create one TestBed for each describe using beforeAll
 * In the TestBed declarations put only components which are used in the tests bellow and import necessary dependencies 
@@ -109,32 +136,7 @@ describe('Custom ghost template tests', () => {
 ### Helper utils
 The `test-utils` folder holds a great number of helper functions, data samples etc. that can be reused in tests to prevent code duplication.
 
-### Unit testing
-One of the techniques for unit testing is to create a component/service/directive and inject its dependencies by hand while calling its constructor as described in [Angular tutorials](https://angular.io/guide/testing#component-class-testing).
 
-```ts
-select = new IgxSelectComponent(null, mockCdr, mockSelection, null, mockInjector);
-```
-There are several approaches to create a dependency:
-* calling its constructor
-```ts
-const selectionService = new IgxSelectionAPIService();
-combo = new IgxComboComponent({ nativeElement: null }, mockCdr, selectionService, mockComboService, null, mockInjector);
-```
-However, creating the real component or service might be a rather difficult task sometimes as it may rely on several other dependencies which also have to be created and injected.
-* mock the dependency with fake class
-* use a dummy value
-```ts
-elementRef = { nativeElement: { value: '20/02/2019 23:15:12' } };
-dateTimeEditor = new IgxDateTimeEditorDirective(elementRef, maskParsingService, renderer2, DOCUMENT);
-```
-* create a spy
-```ts
-const mockSelection: {
-            [key: string]: jasmine.Spy
-        } = jasmine.createSpyObj('IgxSelectionAPIService', ['get', 'set', 'add_items', 'select_items']);
- combo = new IgxComboComponent({ nativeElement: null }, mockCdr, mockSelection as any, mockComboService, null, mockInjector);
-```
 ### Testing Asynchronous Code
 When testing asynchronous code avoid using whenStable, done and setTimeout functions. Try to use fakeAsync and tick instead. The tick() function blocks execution and simulates the passage of time until all pending asynchronous activities complete.
 ```ts
