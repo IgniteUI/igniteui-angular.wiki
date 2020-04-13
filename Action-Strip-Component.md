@@ -215,7 +215,6 @@ _Show/Hide column_
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
-   | id | An @Input property that sets the value of the `id` attribute. | string | `igx-action-strip-${NEXT_ID++}` |
    | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `false` |
    | isMenu | Specifies if the items into the Action Strip to be shown as a menu. | boolean | `false` |
    | context | Sets the context of an action strip. The context should be an instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
