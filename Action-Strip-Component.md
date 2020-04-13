@@ -205,11 +205,6 @@ _Delete row_
 _Pin/Unpin column_
 _Show/Hide column_
 
-_List Item context_
-_Edit item_
-_Move item_
-_Delete item_
-
 3.4. Keyboard Interaction
 
 
