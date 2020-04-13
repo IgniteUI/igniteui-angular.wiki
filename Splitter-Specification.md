@@ -27,6 +27,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stefan Ivanov   | Mar 11, 2020      | Initial draft           |
+| 0.2       | Damyan Petev    | Apr 13, 2020      | API revision, ARIA      |
 
 
 ## <a name='revision-history'>2. Overview</a>
@@ -50,7 +51,8 @@ As a developer I want to:
 * have the vertical splitter layout to respect the right-to-left support that certain cultures may require
 * define a default size for each pane
 * define a min and max values for the width and height of a pane
-* specify a pane as not resizable, which would not allow the user to drag its handle/collapse it
+* specify a pane as not resizable, which would not allow the user to drag its handle
+* specify if a pane is not collapsible, which would remove the collapse buttons for the user
 * nest a splitter in another splitter's pane
 * have right-to-left support out of the box
 
@@ -124,9 +126,9 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
     | size | Gets/Sets the size of the pane. | string |
     | minSize | Gets/Sets the minimum allowed size of the current pane. Resizing beyond it is not allowed. | string |
     | maxSize | Gets/Sets the maximum allowed size of the current pane. Resizing beyond it is not allowed. | string |
-    | resizable | Sets/Gets if the pane allows resizing. | boolean |
-    | hidden | Sets/Gets if the pane is hidden (for example as a result of collapsing it via the splitter bar) | boolean |
-    | order | Sets/Gets the order of the current of the current pane | number |
+    | resizable | Sets/Gets if the pane allows resizing. Disabling this will cause the cursor style to no longer change over the  | boolean |
+    | collapsible | Sets/Gets if the pane can be collapsed. If disabled, buttons on the splitter bar are no longer available. | boolean |
+    | collapsed | Sets/Gets if the pane is collapsed | boolean |
 
 ### Methods
 
@@ -165,8 +167,21 @@ A
 
 
 ### <a name='aria'>6.2 ARIA Support </a>
+https://www.w3.org/TR/wai-aria-1.1/#separator
 
-A
+https://www.w3.org/TR/wai-aria-practices-1.1/#windowsplitter
+
+https://github.com/w3c/aria-practices/issues/129
+
+The splitter bar has:
+- role=separator
+- tabindex (focusable) only if resizable/collapsible
+- aria-orientation=horizontal(default)|vertical
+- [?] Potentially `aria-value<now|min|max>` if those are at all feasible
+- [?] May consider giving panes a label to be used as `aria-labelledby` for the bar
+
+> Note:
+> https://www.w3.org/WAI/ARIA/1.0/examples/splitter/splitter appears outdated/broken and the pattern design update per the issue above is not finalized, so will ignore further options for now (e.g. expanded state no longer in newer patter).
 
 ## <a name='i18n'>7. Internationalization </a>
 
