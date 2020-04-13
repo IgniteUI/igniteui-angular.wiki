@@ -25,6 +25,7 @@ Pinned Rows are visible all the time. Vertical scrolling is applied to the rest 
 | 0.4     | Stamen Stoychev  | April 3, 2020        | Ghost rows finalization                   |
 | 0.5     | Stefan Ivanov    | April 6, 2020        | Updating design with action strip         |
 | 0.6     | Stamen Stoychev  | April 7, 2020        | Updating Paging integration and chip      |
+| 0.7     | Stamen Stoychev  | April 13, 2020       | Selection changes                         |
 
 ### Objectives
 
@@ -53,9 +54,11 @@ As a developer:
 3.1. End-User Experience
 
 Initially, no columns or rows are pinned and when the user hovers over any row, it shows and action strip for the row and lets the user click on the pin action.
+
 ![A row that shows pin action in a strip upon hover](https://i.ibb.co/vXkdBm9/Pin.png) 
 
 Once a row is pinned in a similar fashion it is possible to unpin rows via an action strip shown upon hovering over the rows in the pinned area. It is also possible to jump to the original ghost row in the scrollable area of the grid. When we have top pinning we should use "vertical_align_bottom" like is shown on the image below and when we have bottom pinning we should use "vertical_align_top".
+
 ![A pinned row that shows unpin action likewise](https://i.ibb.co/9WL3NH0/Pinned.png)
 
 Grids pin records in a special pin area at the top or bottom of the table body. The pin area cannot be scrolled and remains visible regardless of the scroll position of the main table body.
@@ -68,12 +71,14 @@ Bottom-pinned rows should appear below the scrollable grid body and above the su
 
 ![Grid with bottom-pinned rows](https://i.ibb.co/f2y2pny/bottom.png)
 
-Pinned records are interactive but leave a _disabled_ copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but are otherwise non-interactive to the end-user with the exception of being expandable/collapsible in the case of a grid view supporting hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
+Pinned records are interactive but leave a copy of themselves in the main body area that receives editing updates and selection styles (when its pinned counterpart is interacted with) but cannot be edited themselves by the end-user. Their main purpose is to allow expanding/collapsing when the grid view supports hierarchy (igxHierarchicalGrid, igxTreeGrid, igxGrid with Master-detail visualization). Pinned records **do not** display expand/collapse icons.
 
 - `igxTreeGrid`
+
     ![Tree Grid with Row Pinning](https://i.ibb.co/XJdJXVc/treegrid.png)
 
 - `igxHierarchicalGrid`
+
     ![Hierarchical Grid with Row Pinning](https://i.ibb.co/92Jz2wH/hgrid.jpg)
 
 The empty space between the Pinning chip component in the ghost row and the cell text is 4px for compact grids,8px for cosy grids, and 12px for comfortable grids i.e. it varies by the grid display density.
@@ -106,6 +111,8 @@ Nothing specific is required by the developer to allow row pinning. The grid exp
 export interface IPinningConfig {
     columns?: ColumnPinningPosition;
     rows?: RowPinningPosition;
+    // P2
+    rowsUI: boolean
 }
 
 @Input()
@@ -142,7 +149,7 @@ Pinned rows are rendered outside `igxFor`'s display container and instead use `n
 
 #### Ghost row specific integration and remarks
 
-The ghost row is a disabled copy of a pinned one that appears in its original place in the scrollable area of the grid. It may be expanded if it is part of a hierarchical structure but cannot be directly edited or selected. It is decorated with _disabled_ style and a specific template is inserted in its first data cell, regardless of whether it has user-specified template or not (similar to how expanders are added for the expand/collapse tree cells). By default this template contains a chip with the text "Pinned". The template is available for user override through the `IgxPinnedIndicatorTemplateDirective`.
+The ghost row is a disabled copy of a pinned one that appears in its original place in the scrollable area of the grid. It may be expanded if it is part of a hierarchical structure but cannot be directly edited (it may still be selected or participate in range selection). It is decorated with _disabled_ style and a specific template is inserted in its first data cell, regardless of whether it has user-specified template or not (similar to how expanders are added for the expand/collapse tree cells). By default this template contains a chip with the text "Pinned". The template is available for user override through the `IgxPinnedIndicatorTemplateDirective`.
 
 ```html
 <ng-template igxPinnedIndicatorTemplate>
@@ -155,11 +162,12 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 - Updating (with transactions)
     - The `disabled` copy row is not editable. Only the pinned row can enter edit mode.
     - Any changes applied via the pinned row should also be reflected to its copy placeholder in the unpinned area (when edited, deleted etc.).
+    - Pending transaction styles are applied to both the record and its disabled copy.
     - Added rows should allow pinning and should also create a copy.
 - Row Selection
-    - The pin copy is not selectable via the UI. Its checkbox is disabled.
-    - When the actual pinned row is selected, then the copy placeholder row is also marked as selected.
-    - When all rows are selected via the UI all rows in the pinned and unpinned area are marked as selected (including the disabled rows.)
+    - When the actual pinned row is selected, then the copy placeholder row is also marked as selected and vise versa.
+    - As row selection creates ranges with rowIds selecting a range in the pinned area between two pinned records would select the whole range in the scrollable area between these records.
+    - API functions that return selected records only return one instance of a selected records that is also pinned.
 - Cell Selection
     - Cells in the disabled copy row are selectable and can be selected via keyboard/drag select etc.
     - Cells for both the pinned row and its disabled counterpart participate in the result of the `getSelectedData` method.
@@ -175,9 +183,31 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 
 3.4. User Interface
 
+The UI for row pinning is exposed through the `IgxActionStrip` component that allows for a contextual overlay showing actions for a row or cell. The `IgxGridPinningActions` component is available for usage in the action strip and exposes the most common pinning actions as long as the action strip is initialized in a row context.
+
+```html
+<igx-grid [data]="data" [autoGenerate]="true" #grid1>
+  <igx-action-strip>
+    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+  </igx-action-strip>
+</igx-grid>
+```
+
+The icons for the pinning actions may be shown in a dropdown menu as well. This is done by adding the `IgxActionStripMenuItem` directive to the `IgxGridPinningActions` component. More information is available in the `IgxGridActionStrip` [specification](https://github.com/IgniteUI/igniteui-angular/wiki/Action-Strip-Component).
+
+The default actions are as follows:
+
+- For unpinned rows:
+    - Pin row
+- For pinned rows:
+    - Unpin row
+    - Find in scrollable area
+
+> **NOTE P2 Feature:** the default action strip should be available with pinning actions if the user sets `rowsUI: true` in the `pinning` configuration object.
 
 3.5. Navigation
 
+Navigation with the keyboard works similar to how navigating from and to the pinned area with column selection does, i.e. the pinned area navigation order is based on its position (top/bottom) and once the active element has to jump to the scrollable area it always jumps on an element of the first/last row of that area even if the scrollable's area scroll should change to accommodate this.
 
 3.6. API
 
@@ -186,7 +216,6 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 | Name    | Type           | Default value                    | Valid values | Description |
 |---------|----------------|----------------------------------|--------------|-------------|
 | pinning | IPinningConfig | { rows: RowPinningPosition.Top } | Top / Bottom | Controls the pinning direction as a configuration object for both rows and columns |
-| ? UI    |                |                                  |              |             |
 
 ### Outputs
 
@@ -209,7 +238,7 @@ As the pinned record is rendered once in the pinned area with no expander, and o
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
-* Excel does not support frozen rows at the bottom. When `RowPinningPosition.Bottom` is used, all pinned rows will appear as frozen at the top in Excel.
+* Excel export does not export pinned rows as Excel's frozen rows differ in purpose and behavior from igxGrid's pinned rows.
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
