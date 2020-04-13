@@ -49,10 +49,16 @@ The `igx-action-strip` provides a template area for one or more actions.
 3.1. End-User Experience
 
 For the end-user, the action strip should be a container, overlaying its parent container, and displaying action buttons with action applicable to the parent component the strip is instantiated or shown for.
+
 ![Action strip with icons and display densities](https://i.ibb.co/4ZR3byP/icons-AS.png)
 
 It is also possible to use the action strip to open a contextual menu showing the various options in a drop-down.
+
 ![Action strip with a single icon showing a menu](https://i.ibb.co/GnQDyMV/menu-AS.png)
+
+It should also be possible to configure a combined approach where primary actions will show as an icon for ease of access, while all secondary actions are listed in a drop-down that is shown upon choosing the rightmost icon preset with three dots.
+
+![Action strip action icons and additional actions in a dropdown](https://i.ibb.co/Kb3tDx8/combined-AS.png)
 
 3.2. Developer Experience
 
