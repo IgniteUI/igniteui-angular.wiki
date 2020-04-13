@@ -130,27 +130,20 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 
 ### Methods
 
-- `igxSplitter`
+- `igxSplitterPane`
 
     | Name | Description | Return type | Parameters |
     |----|----|----|----|
-    | togglePane | Toggles pane visibility. | void | IgxSplitterPaneComponent |
+    | toggle | Toggles pane visibility. | void | - |
 
 
 ### Outputs
-
-
-- `igxSplitter`
-
-    | Name | Description | Cancelable | Arguments |
-    |----|----|----|----|
-    | panesChange | Emits when the panes collection is changed. | false | IgxSplitterPaneComponent[] |
 
 - `igxSplitterPane`
 
     | Name | Description | Cancelable | Arguments |
     |----|----|----|----|
-    | onPaneToggle | Emits when pane visibility is toggled |   false   |    IgxSplitterPaneComponent |
+    | onToggle | Emits when pane visibility is toggled |   false   |    IgxSplitterPaneComponent |
 
 
 
