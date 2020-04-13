@@ -49,7 +49,16 @@ The `igx-action-strip` provides a template area for one or more actions.
 3.1. End-User Experience
 
 For the end-user, the action strip should be a container, overlaying its parent container, and displaying action buttons with action applicable to the parent component the strip is instantiated or shown for.
-![Action strip in icons and dropdown mode and display densities](https://i.ibb.co/qDNC5h8/Action-Strip.png)
+
+![Action strip with icons and display densities](https://i.ibb.co/4ZR3byP/icons-AS.png)
+
+It is also possible to use the action strip to open a contextual menu showing the various options in a drop-down.
+
+![Action strip with a single icon showing a menu](https://i.ibb.co/GnQDyMV/menu-AS.png)
+
+It should also be possible to configure a combined approach where primary actions will show as an icon for ease of access, while all secondary actions are listed in a drop-down that is shown upon choosing the rightmost icon preset with three dots.
+
+![Action strip action icons and additional actions in a dropdown](https://i.ibb.co/Kb3tDx8/combined-AS.png)
 
 3.2. Developer Experience
 
@@ -194,6 +203,9 @@ The Action Strip can show items as menu. This is achieved with `igxActionStripMe
 * Jump to row (use custom icon)
 * Edit row [use this icon](https://material.io/resources/icons/?search=edit&icon=edit&style=baseline)
 * Delete row [use this icon](https://material.io/resources/icons/?search=delete&icon=delete_forever&style=baseline)
+
+Here is how these preset actions with the default context for a grid, its row, looks like:
+![Default actions for a grid row](https://i.ibb.co/MSdWjSS/default-AS.png)
 
 _Ideas for further contexts and actions in the foreseeable future_
 _Grid Cell context_
