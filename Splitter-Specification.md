@@ -126,7 +126,7 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
     | size | Gets/Sets the size of the pane. | string |
     | minSize | Gets/Sets the minimum allowed size of the current pane. Resizing beyond it is not allowed. | string |
     | maxSize | Gets/Sets the maximum allowed size of the current pane. Resizing beyond it is not allowed. | string |
-    | resizable | Sets/Gets if the pane allows resizing. Disabling this will cause the cursor style to no longer change on hover | boolean |
+    | resizable | Sets/Gets if the pane allows resizing. Disabling this will cause the cursor style to no longer change on hover (P2) | boolean |
     | collapsible (P2) | Sets/Gets if the pane can be collapsed. If disabled, buttons on the splitter bar are no longer available. | boolean |
     | collapsed | Sets/Gets if the pane is collapsed | boolean |
 
