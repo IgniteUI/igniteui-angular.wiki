@@ -117,7 +117,7 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 
     | Name | Description | Type
     |----|----|----|
-    | type | The `igxSplitter` type - can be Horizontal or Vertical. | SplitterType |
+    | type | The `igxSplitter` type - can be Horizontal (default) or Vertical. | SplitterType |
 
 - `igxSplitterPane`
 
