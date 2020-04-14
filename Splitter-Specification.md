@@ -52,7 +52,7 @@ As a developer I want to:
 * define a default size for each pane
 * define a min and max values for the width and height of a pane
 * specify a pane as not resizable, which would not allow the user to drag its handle
-* specify if a pane is not collapsible, which would remove the collapse buttons for the user
+* specify if a pane is not collapsible, which would remove the collapse buttons for the user (P2)
 * nest a splitter in another splitter's pane
 * have right-to-left support out of the box
 
@@ -126,8 +126,8 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
     | size | Gets/Sets the size of the pane. | string |
     | minSize | Gets/Sets the minimum allowed size of the current pane. Resizing beyond it is not allowed. | string |
     | maxSize | Gets/Sets the maximum allowed size of the current pane. Resizing beyond it is not allowed. | string |
-    | resizable | Sets/Gets if the pane allows resizing. Disabling this will cause the cursor style to no longer change over the  | boolean |
-    | collapsible | Sets/Gets if the pane can be collapsed. If disabled, buttons on the splitter bar are no longer available. | boolean |
+    | resizable | Sets/Gets if the pane allows resizing. Disabling this will cause the cursor style to no longer change on hover | boolean |
+    | collapsible (P2) | Sets/Gets if the pane can be collapsed. If disabled, buttons on the splitter bar are no longer available. | boolean |
     | collapsed | Sets/Gets if the pane is collapsed | boolean |
 
 ### Methods
