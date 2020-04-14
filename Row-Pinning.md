@@ -10,7 +10,7 @@
 6. [References](#references)
 
 - [ ] Konstantin Dinev | Date:
-- [x] Radoslav Mirchev | Date: 09-Apr-2020
+- [x] Radoslav Mirchev | Date: April 14, 2020 
 - [ ] Stefan Ivanov | Date:
 
 ## Revision History
@@ -26,6 +26,7 @@ Pinned Rows are visible all the time. Vertical scrolling is applied to the rest 
 | 0.5     | Stefan Ivanov    | April 6, 2020        | Updating design with action strip         |
 | 0.6     | Stamen Stoychev  | April 7, 2020        | Updating Paging integration and chip      |
 | 0.7     | Stamen Stoychev  | April 13, 2020       | Selection changes                         |
+| 0.8     | Radoslav Mirchev | April 14, 2020       | Sign Off                                  |
 
 ### Objectives
 
