@@ -11,7 +11,7 @@
 7. [Test plan](#test-plan)
 
 - [ ] Konstantin Dinev | Date:
-- [x] Radoslav Mirchev | Date: 14-Apr-2020
+- [x] Radoslav Mirchev | Date: April 14, 2020
 - [ ] Stefan Ivanov | Date:
 
 ## Revision History
@@ -21,6 +21,7 @@
 | 0.1     | Konstantin Dinev | March 23, 2020    | Initial Draft                             |
 | 0.2     | Stefan Ivanov    | April 02, 2020    | Adding stories and design                 |
 | 0.3     | Deyan Kamburov   | April 07, 2020    | API, ActionStrip as Menu, Grid Action Components |
+| 0.4     | Radoslav Mirchev | April 14, 2020    | Sign Off |
 
 ## <a name='overview'>1. Overview</a>
 
