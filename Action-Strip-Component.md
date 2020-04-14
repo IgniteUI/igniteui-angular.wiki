@@ -11,7 +11,7 @@
 7. [Test plan](#test-plan)
 
 - [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date:
+- [x] Radoslav Mirchev | Date:14-Apr-2020
 - [ ] Stefan Ivanov | Date:
 
 ## Revision History
