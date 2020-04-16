@@ -270,7 +270,6 @@ The IgxDateRange is decorated with
 * `aria-expanded` attribute showing if calendar container is visible.
 * `aria-labelledby` attribute to indicate the related label.
 
-> **Specify only if applicable**
 
 ## <a id='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
