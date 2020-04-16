@@ -262,6 +262,14 @@ Validation should also work as expected for the two variants - one readonly inpu
 
 ## <a id='aria-support'>6. ARIA Support</a>
 
+In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The IgxDateRange has been designed so that it follows these guidelines.
+
+The IgxDateRange is decorated with
+* `combobox` role
+* `aria-haspopup="grid"` attribute to indicate that IgxDateRange can popup a calendar container to suggest date values.
+* `aria-expanded` attribute showing if calendar container is visible.
+* `aria-labelledby` attribute to indicate the related label.
+
 > **Specify only if applicable**
 
 ## <a id='assumptions-and-limitations'>6. Assumptions and Limitations</a>
