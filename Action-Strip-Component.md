@@ -259,7 +259,7 @@ _Show/Hide column_
 `IgxGridPinningActionsComponent`
    | Name     | Description                | Return type                                       | Parameters           |
    |----------|----------------------------|---------------------------------------------------|----------------------|
-   | startEdit | Enter row or cell edit mode depending the grid `rowEdibable` option | void | |
+   | startEdit | Enter row or cell edit mode depending the grid `rowEditable` option | void | |
    | deleteRow | Delete a row according to the context | void | |
 
 ### Events
