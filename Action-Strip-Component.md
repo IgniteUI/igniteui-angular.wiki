@@ -231,14 +231,6 @@ _Show/Hide column_
    | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `false` |
    | context | Sets the context of an action strip. The context should be an instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
-`IgxGridActionsBaseDirective` ( `IgxGridPinningActionsComponent`, `IgxGridEditingActionsComponent`)
-
-   | Name            | Description                                       | Type                        | Default value |
-   |-----------------|---------------------------------------------------|-----------------------------|---------------|
-   | grid | Set an instance of the grid for which to display the actions. | any | |
-   | context | Sets the context of an action strip. The context is expected to be grid cell or grid row | any | |
-
-
 
 
 ### Methods
@@ -284,8 +276,25 @@ The component gets the corresponding aria attributes
 
 ### Base tests:
 
-1. Should be able to 
+1. Should be able to properly get/set hidden
+2. Should be able to properly show and hide using API
+3. Should be overlapping its parent container when no context is applied
+4. Should be overlapping context.element when context is applied
+5. Should allow interacting with the content elements
+6. Should not display the action strip when setting it hidden
 
 ### Integration scenarios:
 
-1. Dropdown: 
+1. Menu:
+    1. Should render tree-dot button which toggles the content as menu
+    2. Should emit onMenuOpen/onMenuOpening when toggling the menu
+    3. Should allow combining content outside and inside the menu
+    4. Should close the menu when hiding action strip
+2. IgxGridPinningActionsComponent
+    1. Should allow pinning and unpinning rows in a grid
+    2. Should allow navigating to disabled row in unpinned area
+3. IgxGridEditingActionsComponent
+    1. Should allow editing and deleting row
+
+
+ 
