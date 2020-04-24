@@ -94,7 +94,7 @@ The action strip should be some predefined actions for the major components we a
 
       <igx-action-strip #actionstrip>
         <igx-icon (click)="doSomeAction(column1)"></igx-icon>
-        <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+        <igx-grid-pinning-actions></igx-grid-pinning-actions>
       </igx-action-strip>
     </ng-template>
   </igx-column>
@@ -127,8 +127,8 @@ If we want to instantiate the action strip on a row, then we would have to refer
 
   <igx-action-strip #actionstrip>
     <igx-icon (click)="doSomeAction()"></igx-icon>
-    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
-    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+    <igx-grid-editing-actions></igx-grid-editing-actions>
+    <igx-grid-pinning-actions></igx-grid-pinning-actions>
   </igx-action-strip>
 </igx-grid>
 ```
@@ -157,11 +157,11 @@ The visibility of Action Strip can be controlled with `hidden` property, but in 
 Action strip provides functionality and UI for IgxGrid. All that can be utilized with grid action components.
 These components inherit `IgxGridActionsBaseDirective` and when creating a custom grid action component, this component should also inherit `IgxGridActionsBaseDirective`.
 
-> **Note** - Grid action components are not rendered if the context of the action strip is not grid row or grid cell.
+> **Note** - Grid action components are not rendered if the context of the action strip is not grid row.
 ```html
   <igx-action-strip #actionstrip>
-    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
-    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+    <igx-grid-editing-actions></igx-grid-editing-actions>
+    <igx-grid-pinning-actions></igx-grid-pinning-actions>
   </igx-action-strip>
 ```
 
@@ -170,7 +170,7 @@ This component includes functionality and UI related to grid editing. It allows 
 
 ```html
 <igx-action-strip #actionstrip>
-    <igx-grid-editing-actions [grid]="grid1"></igx-grid-editing-actions>
+    <igx-grid-editing-actions></igx-grid-editing-actions>
 </igx-action-strip>
 ```
 
@@ -179,7 +179,7 @@ This component includes functionality and UI related to grid pinning. It allows 
 
 ```html
 <igx-action-strip #actionstrip>
-    <igx-grid-pinning-actions [grid]="grid1"></igx-grid-pinning-actions>
+    <igx-grid-pinning-actions></igx-grid-pinning-actions>
 </igx-action-strip>
 ```
 
@@ -189,8 +189,8 @@ The Action Strip can show items as menu. This is achieved with `igxActionStripMe
 
 ```html
 <igx-action-strip #actionStrip1>
-  <igx-grid-pinning-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-pinning-actions>
-  <igx-grid-editing-actions *IgxActionStripMenuItem [grid]="grid1"></igx-grid-editing-actions>
+  <igx-grid-pinning-actions *IgxActionStripMenuItem></igx-grid-pinning-actions>
+  <igx-grid-editing-actions *IgxActionStripMenuItem></igx-grid-editing-actions>
 </igx-action-strip>
 ```
 
