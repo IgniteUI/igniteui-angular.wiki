@@ -42,7 +42,7 @@ The `igx-action-strip` provides a template area for one or more actions.
 #### As a developer, I want to
 * show contextual actions upon user hovering/selecting and arbitrary element
 * define a horizontal or vertical layout of the actions and the strip
-* have my action strip layout respect display densities i.e. for comfortable 24px till action strip border and 12px between actions; for cosy 16px till action strip border and 8px between actions; for compact 12px till action strip border and 4px between actions
+* have my action strip layout respect display densities i.e. for comfortable 24px till action strip border; for cosy 16px till action strip border; for compact 12px till action strip border. The spacing between the actions is not affected by the display density and is 4px between actions
 * show a single action that opens a dropdown with all actions defined for the strip
 
 ## <a name='functionality'>3. Functionality</a>
