@@ -101,7 +101,7 @@ The action strip should be some predefined actions for the major components we a
 </igx-grid>
 ```
 
-If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular column and row the action strip is active for. In this case, the action strip will be shown on hovering a cell in the particular row and hidden on moving the mouse outside the cell.
+If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular row the action strip is active for. In this case, the action strip will be shown on hovering a cell in the particular row and hidden on moving the mouse outside the cell.
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -114,7 +114,7 @@ If we want to instantiate the action strip on a row, then we would have to refer
 
   <igx-column field="Team" header="Отбор" width="20%">
     <ng-template igxCell let-value let-cell>
-      <div (mouseover)="actionstrip.show(cell)"  (mouseout)="actionstrip.hide()">
+      <div (mouseover)="actionstrip.show(cell.row)"  (mouseout)="actionstrip.hide()">
         <igx-avatar igxListThumbnail
                     [src]="value.TeamAvatar"
                     [initials]="value.TeamName"
