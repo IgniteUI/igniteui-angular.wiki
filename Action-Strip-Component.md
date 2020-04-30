@@ -94,7 +94,6 @@ The action strip should be some predefined actions for the major components we a
 
       <igx-action-strip #actionstrip>
         <igx-icon (click)="doSomeAction(column1)"></igx-icon>
-        <igx-grid-pinning-actions></igx-grid-pinning-actions>
       </igx-action-strip>
     </ng-template>
   </igx-column>
