@@ -189,6 +189,8 @@ The date picker widgets support the following user scenarios:
 - **Story 10**: I want to be able to provide my own date editors and bind them to `ngModel`.
 - **Story 11**: I want to be able to choose between 1 or 2 editors for `IgxDateRange`.
 - **Story 12**: I want to be able to provide custom formatting functionality.
+- **Story 13**: I want to be able to set a label in the editor/s.
+- **Story 12**: I want to be able to set a placeholder in the editor/s, e.g. Choose your dates.
 
 ### <a id='acceptance-criteria'>3.3 Acceptance criteria</a>
 All user stories must be satisfied.
