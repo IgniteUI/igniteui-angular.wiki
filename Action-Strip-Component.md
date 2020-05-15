@@ -10,7 +10,7 @@
 6. [References](#references)
 7. [Test plan](#test-plan)
 
-- [ ] Konstantin Dinev | Date:
+- [x] Konstantin Dinev | Date: May 15, 2020
 - [x] Radoslav Mirchev | Date: April 14, 2020
 - [ ] Stefan Ivanov | Date:
 
