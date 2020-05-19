@@ -51,8 +51,9 @@ As an end user:
 ![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
-* I want to pin a docked pane, which would send it to the tray for that pane.
-* I want to open the tray and unpin a certain pane to bring it to its last docked position or float it.
+* I want to pin a docked pane, which would send it (including all the tabs it may have) to the tray for that pane.
+* I want to open the tray and unpin a certain pane (with all the tabs it may have) to bring it to its last docked position or float it.
+* I want to close a pane (docked or floating), which would remove it from the dock manager layout, including all the tabs it may have.
 * I want to open the tray and drag an item to a destination pane and dock it to a certain position.
 * I want to open/close the tray area similar to how a navigation drawer may slide in and out.
 * I want to be able to resize the tray by dragging its border towards the panes adjacent to it.
