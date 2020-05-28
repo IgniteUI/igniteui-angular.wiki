@@ -6,6 +6,7 @@
 | 0.2       | Hristo Anastasov | 06.11.2019 | Specification for State Persistence directive and API  |
 | 0.3       | Hristo Anastasov | 06.11.2019 | Final version of API exposed. |
 | 0.4       | Hristo Anastasov | 19.11.2019 | Refining return type and parameters of public methods.|
+| 0.5       | Hristo Anastasov | 28.05.2020 | Add support for igxHierarchicalGrid and igxTreeGrid, support for expansion states|
 
 - [ ] Radoslav Mirchev | Date: 
 - [ ] Konstantin Dinev | Date:
@@ -21,7 +22,7 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
 ### Objectives
-> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, (`IgxTreeGrid` and `IgxHierarchicalGrid` yet to be implemented). Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
+> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -42,7 +43,7 @@ End user:
 
 1. After applying the `IgxGridState` directive on the grid, calling `getState` method on the directive will return a serialized object implementing the `IGridState`, (`ITreeGridState`, `IHierarchicalGridState` yet to be aded) interface, containing:
 - sorting expressions
-- groupby expressions
+- groupby expressions (only available for igxGrid)
 - filtering expressions
 - columns state (pinned, sortable, filterable, movable, hidden, summary, hasSummary, width, header) implementing the `IColumnState` interface:
 ```typescript
@@ -60,6 +61,14 @@ interface IColumnState {
 ```
 - selection state
 - paging state
+- row pinning (only available for igxGrid)
+- expansion states
+- row islands state (only for IgxHierarchicalGrid), implementing the `IGridStateCollection` interface:
+export interface IGridStateCollection {
+    id: string;
+    state: IGridState;
+}
+
 
 2. After applying the `IgxGridState` directive, calling `getState` with a `false` argument will return a non-serialized object implementing the `IGridState`, (`ITreeGridState`, `IHierarchicalGridState` yet to be added) interface.
 
@@ -83,6 +92,9 @@ interface IGridStateOptions {
     sorting?: boolean;
     groupby? : boolean;
     columns?: boolean;
+    rowPinning?: Boolean;
+    expansion? : Boolean;
+    inheritance? : boolean
 }
 ```
 
