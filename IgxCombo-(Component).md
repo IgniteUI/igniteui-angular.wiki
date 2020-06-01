@@ -53,7 +53,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be able to clear any selected options from the dropdown by using my keyboard
 * be able to close the dropdown without selecting anything
 * be able to close the dropdown without selecting anything by using my keyboard
-* to cut the item content and add ... to fit the available width when it is too long to fit (ellipsis).
+* to cut the item content/text and add ... so that it fits the available width when it is too long (ellipsis).
 
 
 ### Developer Stories
