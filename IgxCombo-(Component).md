@@ -24,7 +24,8 @@
 | 1.1     | Viktor Slavov    | Jan 18, 2019   | Add input group templating                |
 | 1.2     | Danail Marinov   | Jun 10, 2019   | Display Density designs added             |
 | 1.3     | Viktor Slavov    | Jun 18, 2019   | Added display density + itemHeight example|
-| 1.4     | Viktor Slavov    | Jul 19, 2019   | Add overlay settings + fix typo          |
+| 1.4     | Viktor Slavov    | Jul 19, 2019   | Add overlay settings + fix typo           |
+| 1.5     | Stefan Ivanov    | June 1, 2020   | Add user story for ellipsis               |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -52,6 +53,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * be able to clear any selected options from the dropdown by using my keyboard
 * be able to close the dropdown without selecting anything
 * be able to close the dropdown without selecting anything by using my keyboard
+* to cut the item content and add ... to fit the available width when it is too long to fit (ellipsis).
 
 
 ### Developer Stories
