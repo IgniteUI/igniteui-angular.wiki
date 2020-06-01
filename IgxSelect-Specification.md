@@ -31,17 +31,18 @@
 | 0.7     | Ivaylo Ganchev     | Feb 15, 2019   | Cleanup and fixed screenshot reference           |
 | 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story              |
 | 0.9     | Ivaylo Ganchev     | Oct 24, 2019   | Adding select-item text @Input description-v8.2.6|
+| 1.0     | Stefan Ivanov      | June 1, 2020   | Adding user story for ellipsis                   |
 
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igxSelect` provides an input with dropdown list allowing selection of a single item.
+The `igxSelect` provides input with a dropdown list allowing the selection of a single item.
 
 ## <a name='user--developer-stories'>2. User and Developer Stories</a>
 
 ### User Stories
 
-#### As an end user, I want to:
+#### As an end-user, I want to:
 * have an input that allows me to select a single item from a dropdown list
 * be able to easily and quickly navigate through the list of items
 * be able to select and confirm one option from the dropdown list by using my keyboard
@@ -49,6 +50,7 @@ The `igxSelect` provides an input with dropdown list allowing selection of a sin
 * be able to type the first few characters of the option to select and confirm it from the dropdown list by using my keyboard
 * be able to close the dropdown list without selecting anything
 * see the currently selected item when opening the dropdown list
+* when the item content/text is too long to cut it and add ... to fit the available width (ellipsis).
 
 ### Developer Stories
 
