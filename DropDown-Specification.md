@@ -26,6 +26,7 @@
 | 1.2     | Milko Venkov       | Feb 15, 2019   | Assumptions and Limitations update - modal |
 | 1.3     | Danail Marinov     | Jun 10, 2019   | Display Density variations                 |
 | 1.4     | Ivaylo Ganchev     | Feb 18, 2020   | Update default `mix-width` and `max-width` |
+| 1.5     | Stefan Ivanov      | June 1, 2020   | Add story for content ellipsis             |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -58,6 +59,7 @@ The `igx-dropdown` should appear above all other in-app UI elements.
 * to have or not animations on dropdown open, so that I have a meaningful interactions.
 * to have dropdown opening positions that are meaningful and dependent on my needs.
 * to have separators in the dropdown list, so that I have the items organized depending on my needs.
+* when the item content/text is too long to cut it and add ... to fit the available width (ellipsis).
 
 ### Developer Stories
 
