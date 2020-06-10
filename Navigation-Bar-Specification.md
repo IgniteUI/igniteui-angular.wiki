@@ -8,6 +8,17 @@
 4. [Test Scenarios](#test)
 5. [Accessibility](#accessibility)
 
+## Revision History
+
+| Version | User             | Date           | Notes                                     |
+|--------:|------------------|----------------|-------------------------------------------|
+| 2.0     | Yoana Ivanova    | January        | Extending the specification with new scenarios |
+
+
+- [ ] Diyan Dimitrov   | Date:
+- [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date:
+
 ## <a name='overview'>1. Overview</a>
 
 A navigation bar is used to facilitate parent-child like navigational patterns within an app. A nav bar is placed above the content in a header/toolbar.  
