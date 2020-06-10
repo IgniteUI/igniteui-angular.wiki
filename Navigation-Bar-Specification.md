@@ -22,6 +22,7 @@
 ## <a name='overview'>1. Overview</a>
 
 A navigation bar is used to facilitate parent-child like navigational patterns within an app. A navbar is placed above the content in a header/toolbar. 
+
 EDIT: In the app approach, the navigation bar is used to facilitate parent-child like navigational patterns. On the other side in the responsive web approach, the navigation bar is used to find content and show a wider variety of features. The navigation bar is placed above the content in a header/toolbar.
 
 ```html
@@ -179,3 +180,7 @@ Cancel disables back button, acts as a Back Button
 
 ## <a name='accessibility'>5. Accessibility/Internationalization </a>
 The IgxNavbar component has the role of **navigation**.
+
+
+## <a id='sample-design'>6. Sample Web Design</a>
+[sample-design](https://user-images.githubusercontent.com/1702064/83734197-582e0d00-a657-11ea-8aae-71aa6ef86cc9.png)
