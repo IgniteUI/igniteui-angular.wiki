@@ -32,7 +32,7 @@ A navigation bar is used to facilitate parent-child like navigational patterns w
 
 Goals: 
 * Minimal API, focused on providing maximum flexibility for common use cases 
-* Mobile only approach 
+* Responsive approach 
 * Hybrid 
 
 ## <a name='user-stories'>2. User Stories</a>
