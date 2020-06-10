@@ -21,7 +21,8 @@
 
 ## <a name='overview'>1. Overview</a>
 
-A navigation bar is used to facilitate parent-child like navigational patterns within an app. A navbar is placed above the content in a header/toolbar.  
+A navigation bar is used to facilitate parent-child like navigational patterns within an app. A navbar is placed above the content in a header/toolbar. 
+EDIT: In the app approach, the navigation bar is used to facilitate parent-child like navigational patterns. On the other side in the responsive web approach, the navigation bar is used to find content and show a wider variety of features. The navigation bar is placed above the content in a header/toolbar.
 
 ```html
 <igx-navbar [title]="currentView" actionButtonIcon="arrow_back" [isActionButtonVisible]="canGoBack()"
@@ -32,7 +33,7 @@ A navigation bar is used to facilitate parent-child like navigational patterns w
 
 Goals: 
 * Minimal API, focused on providing maximum flexibility for common use cases 
-* Responsive web and app approach 
+* App and responsive web approach 
 * Hybrid 
 
 ## <a name='user-stories'>2. User Stories</a>
