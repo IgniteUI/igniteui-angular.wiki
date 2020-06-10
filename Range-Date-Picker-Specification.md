@@ -182,7 +182,7 @@ The date picker widgets support the following user scenarios:
 - **Story 2**: I want to implement a shortcut for the current day.
 - **Story 3**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
 - **Story 4**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 6**: I want to have a mechanism for canceling the closing of the date picker dropdown. ??????
+- **Story 6**: I want to have a mechanism for canceling the closing of the date picker dropdown. 
 - **Story 7**: I want to have a default template which does not require any additional configuration.
 - **Story 8**: I want to be able to bind ngModel to the range date picker.
 - **Story 9**: I want to be able to project `igx-suffix` without any additional setup.
@@ -221,8 +221,8 @@ The user can select a date range from the calendar after opening the dropdown/di
 ### <a id='keyboard-navigation'>4.3 Keyboard Navigation</a>
 
 * `Alt + Down Arrow` - Opens the drop-down calendar and focuses it
-* `Alt + Up Arrow` - Closes the drop-down and focuses the input field (start input in two inputs mode)
-* `Esc` - Closes the drop-down and focuses the input field (start input in two inputs mode)
+* `Alt + Up Arrow` - Closes the drop-down and focuses the last focused input field
+* `Esc` - Closes the drop-down and focuses the last focused input field
 
 ## <a id="validation">4.4 Validation</a>
 Validation should also work as expected for the two variants - one readonly input and two inputs, separated by a label.
