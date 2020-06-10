@@ -12,7 +12,7 @@
 
 | Version | User             | Date           | Notes                                          |
 |--------:|------------------|----------------|------------------------------------------------|
-| 2.0     | Yoanna Ivanova   | June           | Extending the specification with new scenarios |
+| 2.0     | Yoanna Ivanova   | June 10, 2020  | Extending the specification with new scenarios |
 
 
 - [ ] Diyan Dimitrov   | Date:
