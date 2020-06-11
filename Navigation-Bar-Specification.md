@@ -181,4 +181,5 @@ The IgxNavbar component has the role of **navigation**.
 
 
 ## <a id='sample-design'>6. Sample Web Design</a>
-[sample-design](https://user-images.githubusercontent.com/1702064/83734197-582e0d00-a657-11ea-8aae-71aa6ef86cc9.png)
+
+![](https://user-images.githubusercontent.com/1702064/83734197-582e0d00-a657-11ea-8aae-71aa6ef86cc9.png)
