@@ -53,7 +53,7 @@ End user:
 
 
 _TO CONSIDER_
- - Story 10: As an end user, I want to be able to resizing/move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
+ - Story 13: As an end user, I want to be able to resizing/move/groupby/hide/exportable pinned columns, so that I can interact with them as the rest of the columns.? or we can lock them?
 
 
 
@@ -74,6 +74,8 @@ End users are able to pin and therefore leave columns always visible while scrol
 End users should be able to see at unpinned columns as at least 20% of the entire grid width, so that they are able to see the horizontal scroll. But the pinning feature won't refuse to pin a column even if the unpinned area becomes too small or invisible.
 
 The toolbar provides UI for pinning columns. The columns don't own specific UI to be pinned. Developers should supply their own UI for pinning and unpinning.
+
+[Pin/Unpin All Prototype](https://www.sketch.com/s/cc2e4afa-04df-4ac4-bf6b-a37e4849c11d)
 
 3.2. Developer Experience
 
