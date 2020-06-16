@@ -31,8 +31,9 @@ Allow the developer the programmatically pin one or more columns to one of the s
 
 Developer:
 
- - Story 1: As a citizen developer, I want to programmatically pin/unpin a column, so that I can provide pinned columns for the user.
- - Story 2: As a citizen developer, I want have a sufficient API, so that I can provide a custom UI for the end user.
+ - Story 1: As a developer, I want to programmatically pin/unpin a column, so that I can provide pinned columns for the user.
+ - Story 2: As a developer, I want to have a sufficient API, so that I can provide a custom UI for the end-user.
+ - Story 3: As a developer, I expect out of the box UI in the toolbar dropdown for column pinning to pin/unpin all columns at once.
 
 
 End user:
@@ -42,11 +43,13 @@ End user:
  - Story 3: As an end user, I want to have the horizontal scroll next to the pinned columns area, so that I can scroll the corresponding area.
  - Story 4: As an end user, I want a browser scroll to be applied to the entire grid if the view-port is below the min width of the grid, so that I can see the pinned columns pinned.
  - Story 5: As an end user, I want a pager to be applied to the entire grid, so that I can see the pinned columns pinned.
- - Story 6: As an end user, I want summaries for pinned columns to be styled as part of the pinned column, so that I can see them as such.
- - Story 7: As an end user, I want summaries/column headers and all appropriate for pinned columns to be styled as part of the pinned column, so that I can see them as such.
- - Story 8: As an end user, I don't want pin a column a part a multi-column group, so that I can see them as part of a group. I want to pin the entire group.
- - Story 9: As an end user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
-- Story 10: As an end user, I want to be able to see all the pinned columns within the grid view-port and at the same time see horizontal scroll, so that I can horizontally scroll the rest of the unpinned columns.
+ - Story 6: As an end-user, I want summaries for pinned columns to be styled as part of the pinned column, so that I can see them as such.
+ - Story 7: As an end-user, I want summaries/column headers and all appropriate for pinned columns to be styled as part of the pinned column so that I can see them as such.
+ - Story 8: As an end-user, I don't want to pin a column a part a multi-column group, so that I can see them as part of a group. I want to pin the entire group.
+ - Story 9: As an end-user, I want to be able to filter pinned columns, so that I can interact with them as the rest of the columns.
+- Story 10: As an end-user, I want to be able to see all the pinned columns within the grid view-port and at the same time see the horizontal scroll, so that I can horizontally scroll the rest of the unpinned columns.
+- Story 11: As an end-user, I want to pin all columns but two, so I need a pin all button that would "check" all dropdown items and let me uncheck the two I want to leave unpinned.
+- Story 12: As an end-user, I want to unpin all the currently pinned columns so that my grid content is fully scrollable.
 
 
 _TO CONSIDER_
