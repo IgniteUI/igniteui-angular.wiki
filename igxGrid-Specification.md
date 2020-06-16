@@ -621,6 +621,7 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 | sortingExpressions | Set sorting expressions | |
 | columnWidth | Set default column width| string - default value is null.|
 | isLoading | Sets if the grid is waiting for data | bool - default value `false` |
+| showGroupArea | Set/get whether the group area row is rendered | bool - default value `true` |
 
 #### Outputs
 
