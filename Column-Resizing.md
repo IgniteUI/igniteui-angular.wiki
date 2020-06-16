@@ -77,6 +77,9 @@ When the column is auto-sized it will take the size of the longest currently vis
 
 The new size is constrained within the `minWidth` and `maxWidth` setting of the column and cannot go outside their bounds. For example, if the new size exceeds `maxWidth` it will apply the specified `maxWidth` instead.
 
+#### Resizing/Auto-sizing columns with percentage width
+
+After resizing completes the column will have an approximate width in percentage so that the column remains responsive. As the new size will be an approximation it may differ slightly from where the user drops the resize indicator.
 
 ### <a name='devX'>3.2. Developer Experience</a>
 
