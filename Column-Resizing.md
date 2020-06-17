@@ -19,7 +19,7 @@
 
 ##  <a name='overview'>1. Overview</a>
 
-Allows the user to resize a column via clicking and dragging a resize indicator to a new location. Resizing is deferred until the resize indicator is dropped.
+Static grid column sizes do not always allow for content to be fully visible to end users, or leaves too much empty space with columns that have little content. As a result, the `igx-grid` should expose a feature, which allows users to adjust the size of the igx-grid columns through the UI, so they can make them as big, or as small, as their user scenario requires. Allows the user to resize a column via clicking and dragging a resize indicator to a new location.
 
 ### Objectives
 
@@ -44,9 +44,9 @@ Provides deferred column resizing for the igxGrid - a deferred update shows the 
  
 ### <a name='user'>End user</a>
 
-* As an end user, I want to be able to **resize columns**, so that I can adjust the size of the columns.
+* As an end user, I want to be able to **resize columns**, to make the content in them fit better.
 
-* As an end user, I want to have **indication** that the column can be resized, when the mouse is positioned over the header side border.
+* As an end user, I want to have UI **indication** that the column can be resized, when the mouse is positioned over the header side border.
 
 * As an end user, I want to resize the columns by click, then dragging and dropping the visual indicator, so that I can resize interactively. 
 
