@@ -142,6 +142,53 @@ When dropped, the resize indicator disappears and the column takes its new size.
 
 ## <a name='test-plan'>7. Test Plan</a>
 
+### Base Tests
+- Should allow defining a grid with resizable columns.
+- Should allow resizing columns that have width in pixels.
+- Should allow resizing columns that have no width.
+- Should allow resizing columns that have width in percentage. Column size should remain in % after resize completes.
+- Should allow resizing column outside grid view.
+- Should resize column with preset min and max widths in pixels.
+- Should resize column with preset min and max widths in percentage.
+- Should be able to resize column to the minWidth < defaultMinWidth.
+- Should change the defaultMinWidth on density change.
+- Should auto-resize column on double click.
+- Should auto-resize column when it has width in %. Column size should remain in % after resize completes. 
+- Should auto-size column programmatically - via `autoSize` API.
+- Should auto-resize column when minWidth/maxWidth is set.
+- Should auto-resize column when minWidth/maxWidth is set in percentage.
+- Should auto-resize templated column on double click.
+- should auto-size templated column programmatically.
+- Should fire onColumnResized with correct event args.
+- Should update grid after resizing a column to be bigger.
+- Should recalculate grid heights after resizing so the horizontal scrollbar appears.
+- Should size headers correctly when column width is below the allowed minimum.
+- Should size headers correctly when column width is in %.
+### Integration Tests 
+
+- should resize sortable columns.
+- should auto-size filterable/sortable/resizable/movable column programmatically.
+
+#### Pinning
+- Should resize pinned columns.
+- Should resize pinned column with minWidth/maxWidth.
+- Should auto-resize pinned column on double click.
+- Should auto-size pinned column programmatically.
+- Should auto-size last pinned column programmatically.
+
+#### Multi-column headers
+- should auto-size MCHs programmatically.
+- should update parent width when child is resized.
+- should update children widths when parent is resized.
+
+#### Multi-row layouts
+- should auto-size multi-row columns programmatically.
+- should update parent width when child is resized.
+- should update children widths when parent is resized.
+
+
+
+
 
 
 
