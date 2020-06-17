@@ -12,7 +12,7 @@
 
 - [x] Konstantin Dinev | Date: May 15, 2020
 - [x] Radoslav Mirchev | Date: April 14, 2020
-- [ ] Stefan Ivanov | Date:
+- [x] Stefan Ivanov | Date: May 15, 2020
 
 ## Revision History
 
