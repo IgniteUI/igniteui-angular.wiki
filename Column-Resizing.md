@@ -13,6 +13,10 @@
 6. [ARIA support](#aria-support)
 7. [Test Plan](#test-plan)
 
+- [ ] Konstantin Dinev | Date:
+- [ ] Radoslav Mirchev | Date:
+- [x] Stefan Ivanov | Date: June 17, 2020
+
 ##  <a name='overview'>1. Overview</a>
 
 Allows the user to resize a column via clicking and dragging a resize indicator to a new location. Resizing is deferred until the resize indicator is dropped.
