@@ -217,6 +217,7 @@ The range date picker's default template will contain an input that is readonly 
 
 ### <a id='end-user-experience'>4.2 End user Experience</a>
 The user can select a date range from the calendar after opening the dropdown/dialog by clicking anywhere on input - this applies for the default template. With projected inputs, by default the end user will be limited to the prefix icon on the `igx-date-start` component.
+In two-input mode, the user will be able to edit the values within the editors. The calendar will only display a range selection if the two input fields are filled in with valid dates. Additionally, the value of the control will remain unchanged (so will the inputs' values) when opening/closing the calendar or when blurring the inputs.
 
 ### <a id='keyboard-navigation'>4.3 Keyboard Navigation</a>
 
@@ -230,6 +231,8 @@ Validation should also work as expected for the two variants - one readonly inpu
 ![Validation when default scenario is used](https://i.ibb.co/b3F8Vkp/One-Input-Validation.png)  
 
 ![Validation for two input groups connected via a label](https://i.ibb.co/NZ3p8hh/Two-Input-Validation.png)
+
+In two input mode, if `ngModel` is present on the `IgxDateRangePickerComponent` both input fields will be taken into account when determining the control's validity. Placing `ngModel` on the projected inputs instead, will result in them being validated separately.
 
 ## <a id='api'>5. API </a>
 ### <a id='options-api'>5.1 Options </a>
