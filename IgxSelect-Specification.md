@@ -32,6 +32,7 @@
 | 0.8     | Stefan Ivanov      | Oct 07, 2019   | Adding header/footer template story              |
 | 0.9     | Ivaylo Ganchev     | Oct 24, 2019   | Adding select-item text @Input description-v8.2.6|
 | 1.0     | Stefan Ivanov      | June 1, 2020   | Adding user story for ellipsis                   |
+| 1.1     | Ivaylo Ganchev     | Jun 19, 2020   | Add label, hint, prefix, suffix info             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -64,6 +65,7 @@ The `igxSelect` provides input with a dropdown list allowing the selection of a 
 * be notified, when the dropdown list of the input is hidden
 * put igxSelect on a form and validate the input
 * add a header/footer template in the dropdown to precede/follow the list of values with content defined by me
+* be able to project content - set igxLabel, igxHint, igxPrefix OR igxSuffix directives.
 
 ### End User Experience
 #### Scenarios:
@@ -90,6 +92,7 @@ The `igxSelect` provides input with a dropdown list allowing the selection of a 
 * Dropdown list gets displayed when:
     * input field is clicked
     * dropdown button is clicked
+    * inputGroup area is clicked - incl. label, prefix and suffix. (excluding hint)
     * up/down arrow + ALT keys are pressed
     * ENTER key is pressed when select is active
     * SPACE key is pressed when select is active
@@ -97,6 +100,7 @@ The `igxSelect` provides input with a dropdown list allowing the selection of a 
 * When opened the dropdown list can be closed by:
     * click on a selectable item (including already selected) of the dropdown list (excluding disabled, header, group header)
     * dropdown button click
+    * inputGroup area is clicked - incl. label, prefix and suffix. (excluding hint) 
     * pressing up/down arrow + ALT keys
     * pressing ENTER key 
     * pressing SPACE key 
