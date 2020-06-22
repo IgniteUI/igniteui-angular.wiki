@@ -12,7 +12,7 @@
 
 | Version | User             | Date           | Notes                                     |
 |--------:|------------------|----------------|-------------------------------------------|
-| 2.0     | Yoana Ivanova    | January        | Extending the specification with new scenarios |
+|      |      |        |       |
 
 
 - [ ] Diyan Dimitrov   | Date:
