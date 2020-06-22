@@ -132,6 +132,11 @@ image::https://image.ibb.co/bF6Wdx/Multi_Column_Headers.png[design]
 12. Verify custom header templates.<br />
     12.1. On initialization<br />
     12.2. Changing header templates dynamically<br />
+13. Verify a single multi-column header is rendered properly when child column widths are:<br />
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13.1. defined in pixels; <br />
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13.2. defined in percentages; <br />
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;13.3. mixed - in px, % and not defined. <br />
+
 
 ### Manual
 * Grid loads in a timely manner with a big number of multi column headers/nested columns.
