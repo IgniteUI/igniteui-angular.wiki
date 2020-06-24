@@ -36,7 +36,7 @@ Snackbars automatically time out from the screen. For usability reasons, snackba
 There is only ever one snackbar displayed. When a second snackbar is triggered while the first is displayed, the first should start the contraction motion downwards before the second one animates upwards.
 
 ### End User Experience 
-The igx-snackbar is a material styled component
+The `igx-snackbar` is a material styled component
 
 ![Mark as read snackbar](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/1.png)
 
@@ -86,6 +86,14 @@ The Snackbar will be automatically hidden after 4000 milliseconds, this can be c
 ```
 
 You can use *content projection* for displaying various content into the toast component. It also allows users to access toast styles through its host element.
+
+**Snackbar content and message precedence. If all of the below is set simultaneously, this is the priority that will be respected:**
+
+1. Content projection
+2. `show("custom message")`
+3. `<igx-snackbar #snackbar message="My custom message"></igx-snackbar>`
+
+**Note:** *show("custom message")* will override the `message` input.
 
 ### User Interface 
 #### Placement
