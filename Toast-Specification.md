@@ -78,6 +78,7 @@ The toast is a non-interactive component.
  * `actionText`- The text of the IgxToast component action
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
+ * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message". Note: Content projection should take precedence over the *message parameter*;
  * `hide()` - Hides the IgxToast component.
 * Events
  * `onAction`- The event that will be thrown when the action is executed, provides a reference to the IgxToast component as argument.
