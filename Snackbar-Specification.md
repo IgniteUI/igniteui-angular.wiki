@@ -1,3 +1,9 @@
+## <a name='revision-history'>Revision history</a>
+
+| Version   | User                | Date             | Notes         |
+| --------: | ------------------- | ------------     | ------------- |
+| 0.1       | Zdravko Kolev       | June 24, 2020    | Update spec based on new `show` message parameter  |
+
 ## Overview
 `igx-snackbar` is a native Angular component part of the JS Blocks family. It provides feedback about an operation by showing brief message at the bottom of the screen on mobile and lower left on larger devices. igx-Snackbar will appear above all other elements on screen and only one can be displayed at a time.
 
@@ -50,7 +56,7 @@ The igx-snackbar is a material styled component
 ```
 You can be more descriptive and set message `message="This is a simple snackbar!"`.
 
-You can show the snacbar by using `snacbar.show()` method.
+You can show the snackbar by using `snackbar.show()` method.
 
 #### Snackbar with button and action
 ```html
@@ -63,10 +69,10 @@ You can show the snacbar by using `snacbar.show()` method.
 </igx-snackbar>
 ```
 
-You can set the title of the button by setting `actionName="Dissmis"`;
+You can set the title of the button by setting `actionName="Dismiss"`;
 You can hide the Snackbar by using `snackbar.hide()` method.
 
-The Snackbar will be automaticaly hiden after 4000 milliseconds, this can be controller by the displayTime attribute, the automatic hiding can be also controller by using the displayTime attribute.
+The Snackbar will be automatically hidden after 4000 milliseconds, this can be controller by the displayTime attribute, the automatic hiding can be also controller by using the displayTime attribute.
 
 #### Snackbar with custom content
 ```html
@@ -79,7 +85,7 @@ The Snackbar will be automaticaly hiden after 4000 milliseconds, this can be con
 </igx-snackbar>
 ```
 
-You can add custom content by adding child elements to the snackbar.
+You can use *content projection* for displaying various content into the toast component. It also allows users to access toast styles through its host element.
 
 ### User Interface 
 #### Placement
@@ -119,6 +125,7 @@ The toast is a non-interactive component.
  * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
+ * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message". Note: Content projection should take precedence over the *message parameter*;
  * `hide()` - Hides the IgxToast component.
 * Events
  * `onShowing` - Event is thrown prior toast is shown.
