@@ -115,7 +115,6 @@ The toast is a non-interactive component.
  * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
- * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message". Note: Content projection should take precedence over the *message parameter*;
  * `hide()` - Hides the IgxToast component.
 * Events
  * `onShowing` - Event is thrown prior toast is shown.
