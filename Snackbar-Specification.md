@@ -1,9 +1,3 @@
-## <a name='revision-history'>Revision history</a>
-
-| Version   | User                | Date             | Notes         |
-| --------: | ------------------- | ------------     | ------------- |
-| 0.1       | Zdravko Kolev       | June 24, 2020    | Update spec based on new `show` message parameter  |
-
 ## Overview
 `igx-snackbar` is a native Angular component part of the JS Blocks family. It provides feedback about an operation by showing brief message at the bottom of the screen on mobile and lower left on larger devices. igx-Snackbar will appear above all other elements on screen and only one can be displayed at a time.
 
@@ -56,8 +50,6 @@ The `igx-snackbar` is a material styled component
 ```
 You can be more descriptive and set message `message="This is a simple snackbar!"`.
 
-You can show the snackbar by using `snackbar.show()` method, and change the message by passing a string value to the method e.g `show("My custom message")` or by using content projection. You can place your message or any HTML element in the toast content which gives you a more powerful and diverse way of toast content handling.
-
 #### Snackbar with button and action
 ```html
 <button (click)="snackbar.show()">Show snackbar</button>
@@ -84,16 +76,6 @@ The Snackbar will be automatically hidden after 4000 milliseconds, this can be c
     <span>Custom content</span>
 </igx-snackbar>
 ```
-
-You can use *content projection* for displaying various content into the toast component. It also allows users to access toast styles through its host element.
-
-**Snackbar content and message precedence. If all of the below is set simultaneously, this is the priority that will be respected:**
-
-1. Content projection
-2. `show("custom message")`
-3. `<igx-snackbar #snackbar message="My custom message"></igx-snackbar>`
-
-**Note:** *show("custom message")* will override the `message` input.
 
 ### User Interface 
 #### Placement
