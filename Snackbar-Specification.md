@@ -56,7 +56,7 @@ The igx-snackbar is a material styled component
 ```
 You can be more descriptive and set message `message="This is a simple snackbar!"`.
 
-You can show the snackbar by using `snackbar.show()` method.
+You can show the snackbar by using `snackbar.show()` method, and change the message by passing a string value to the method e.g `show("My custom message")` or by using content projection. You can place your message or any HTML element in the toast content which gives you a more powerful and diverse way of toast content handling.
 
 #### Snackbar with button and action
 ```html
@@ -89,7 +89,7 @@ You can use *content projection* for displaying various content into the toast c
 
 ### User Interface 
 #### Placement
-Snackbars appear above most elements on screen, and they are equal in elevation to the floating action button. However, they are lower in elevation than dialogs, bottom sheets, and navigation drawers.
+Snackbars appear above most elements on the screen, and they are equal in elevation to the floating action button. However, they are lower in elevation than dialogs, bottom sheets, and navigation drawers.
 #### Behavior
 Upon entrance, snackbars animate upwards from the bottom edge of the screen. When they appear, they do not block input. 
 They exit by being swiped off-screen or automatically disappear after a timeout or user interaction elsewhere (such as summoning a new surface or activity).
@@ -118,9 +118,9 @@ The toast is a non-interactive component.
 ### API
 
 * `Properties`
- * `autoHide` - Sets if the IgxToast component will be hidden after shown. Default value is true. 
- * `displayTime` - The duration of time span in ms which the IgxToast component will be visible after it is being shown. Default value is 4000.
- * `isVisible` - The IgxToast component visual state state. Default value is false.
+ * `autoHide` - Sets if the IgxToast component will be hidden after shown. The default value is true. 
+ * `displayTime` - The duration of time span in ms in which the IgxToast component will be visible after it is being shown. The default value is 4000.
+ * `isVisible` - The IgxToast component visual state. The default value is false.
  * `message` - The message that will be shown message by the IgxToast component.
  * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
 * Methods
