@@ -1,3 +1,10 @@
+## <a name='revision-history'>Revision history</a>
+
+| Version   | User                | Date             | Notes         |
+| --------: | ------------------- | ------------     | ------------- |
+| 0.1       | Zdravko Kolev       | June 25, 2020    | Update spec based on new `show` message parameter  |
+
+
 ## Overview
 `igx-snackbar` is a native Angular component part of the JS Blocks family. It provides feedback about an operation by showing brief message at the bottom of the screen on mobile and lower left on larger devices. igx-Snackbar will appear above all other elements on screen and only one can be displayed at a time.
 
@@ -39,6 +46,26 @@ The `igx-snackbar` is a material styled component
 ![Snackbar material layout guidelines ](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/snackbar/wiki-images/3.png)
 
 ### Developer Experience
+**Note:** `Message` input will be deprecated.
+
+You can show the Snackbar by using `snackbar.show()` method, and change the message by passing a string value to the method e.g `show("My custom message")` or by using content projection, which gives you the capabilities to place your message or any HTML element in the toast content giving you a more powerful and diverse way of toast content handling.
+
+**Snackbar content and message precedence. If all of the below is set simultaneously:**
+- *Content projection* will be shown along with `show("custom message")`/input message property if there is the following configuration:
+
+```html
+<igx-snackbar #toast>This is very important
+</igx-snackbar>
+```
+..
+
+```ts
+this.snackbar.show("Another message");
+```
+
+**Result:**
+```Another message This is very important```
+
 
 #### Simple Snackbar
 ```html
@@ -115,6 +142,7 @@ The toast is a non-interactive component.
  * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
+ * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message".
  * `hide()` - Hides the IgxToast component.
 * Events
  * `onShowing` - Event is thrown prior toast is shown.
