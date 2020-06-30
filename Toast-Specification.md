@@ -3,6 +3,7 @@
 | Version   | User                | Date             | Notes         |
 | --------: | ------------------- | ------------     | ------------- |
 | 0.1       | Zdravko Kolev       | June 24, 2020    | Update spec based on new `show` message parameter  |
+| 0.2       | Desislava Dincheva  | June 30, 2020    | Update the API that toast provides  |
 
 
 ## Overview
@@ -82,13 +83,18 @@ The toast is a non-interactive component.
  * `displayTime` - The duration of time span in ms which the IgxToast component will be visible after it is being shown. Default value is 4000.
  * `isVisible` - The IgxToast component visual state state. Default value is false.
  * `message` - The message that will be shown message by the IgxToast component.
- * `actionText`- The text of the IgxToast component action
+ * `position` - sets/gets the position of the toast. If not set, the `position` attribute will have value `IgxToastPosition.Bottom`.
+ * `role` - Sets/gets the `role` attribute. Default value is `"alert"`.
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
  * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message".
  * `hide()` - Hides the IgxToast component.
+ * `toggle()` - Toggles the visible state of the toast. 
 * Events
- * `onAction`- The event that will be thrown when the action is executed, provides a reference to the IgxToast component as argument.
+ * `onShowing`- Emits an event prior the toast is shown. Provides reference to the `IgxToastComponent` as event argument.
+ * `onShown`- Emits an event when the toast is already visible. Provides reference to the `IgxToastComponent` as event argument.
+ * `onHiding`- Emits an event prior the toast is hidden. Provides reference to the `IgxToastComponent` as event argument.
+ * `onHidden`- Emits an event when the toast is already not visible. Provides reference to the `IgxToastComponent` as event argument.
 
 ## ARIA support
 * `Roles`: 
