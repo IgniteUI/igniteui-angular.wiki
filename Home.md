@@ -14,6 +14,7 @@
 
 #### igxGrid
 * [Grid](/IgniteUI/igniteui-angular/wiki/igxGrid-Specification)
+* [Grid Column Data Types and Templates](https://github.com/IgniteUI/igniteui-angular/wiki/igxGrid-Column-Data-Types-and-Templates-Specification)
 * [Cell editing](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing)
 * [Excel Exporter Service](/IgniteUI/igniteui-angular/wiki/IgxExcelExporterService-Specification)
 * [Multi-column headers](/IgniteUI/igniteui-angular/wiki/Grid-multi-column-headers)
