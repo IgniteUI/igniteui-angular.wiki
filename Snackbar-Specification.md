@@ -3,6 +3,7 @@
 | Version   | User                | Date             | Notes         |
 | --------: | ------------------- | ------------     | ------------- |
 | 0.1       | Zdravko Kolev       | June 25, 2020    | Update spec based on new `show` message parameter  |
+| 0.2       | Desislava Dincheva  | June 30, 2020    | Update the API specification  |
 
 
 ## Overview
@@ -17,10 +18,10 @@ Provide means for the citizen developers to implement a simple common case snack
 
 ## User Stories 
 ### Developer
-As a citizen developer, I want to be able to implement a material-styled toast component to notify users about occurred action and get input from them.
+As a citizen developer, I want to be able to implement a material-styled snackbar component to notify users about occurred action and get input from them.
 
 ### End user
-As an end user, I want to have a toast pop-up whenever I performed an action that is important or could be ‘undone’.
+As an end user, I want to have a snackbar pop-up whenever I performed an action that is important or could be ‘undone’.
 
 ## Acceptance criteria 
 * Single line
@@ -135,20 +136,19 @@ The toast is a non-interactive component.
 ### API
 
 * `Properties`
- * `autoHide` - Sets if the IgxToast component will be hidden after shown. The default value is true. 
- * `displayTime` - The duration of time span in ms in which the IgxToast component will be visible after it is being shown. The default value is 4000.
- * `isVisible` - The IgxToast component visual state. The default value is false.
- * `message` - The message that will be shown message by the IgxToast component.
- * `position` - Specifies the position of the IgxToast component. Possible options are IgxToastPosition.Top, IgxToastPosition.Middle, IgxToastPosition.Bottom
+ * `autoHide` - Sets/gets if the snackbar will be automatically hidden after the `displayTime` is over.
+ * `displayTime` - The duration of time span in ms in which the IgxSnackbar  component will be visible after it is being shown. The default value is 4000.
+ * `isVisible` - Represent the IgxSnackbar component visual state. The default value is false.
+ * `message` - The message that will be shown message by the IgxSnackbar component.
+ * `actionText` - Sets/gets the `actionText` attribute, which will be displayed in the action button.
 * Methods
  * `show()` - Shows the IgxToast component and hides it after some time span if autoHide is enabled.
  * `show("My custom message")` - Shows the IgxToast component with the passed message parameter - "My custom message".
  * `hide()` - Hides the IgxToast component.
 * Events
- * `onShowing` - Event is thrown prior toast is shown.
- * `onShown` - Event is shown when toast is shown.
- * `onHiding` - Event is thrown prior toast hidden.
- * `onHidden` - Event is thrown when toast hidden
+ * `onAction` - An event that will be emitted when the action is executed. Provides reference to the `IgxSnackbarComponent` as an argument.
+ * `animationStarted` - An event that will be emitted when the snackbar animation starts. Provides reference to the `AnimationEvent` interface as an argument.
+ * `animationDone` - An event that will be emitted when the snackbar animation ends. Provides reference to the `AnimationEvent` interface as an argument.
 
 ## ARIA support
 * `Roles`: 
