@@ -94,7 +94,7 @@ interface IGridStateOptions {
     columns?: boolean;
     rowPinning?: Boolean;
     expansion? : Boolean;
-    inheritance? : boolean
+    rowIslands? : boolean
 }
 ```
 
