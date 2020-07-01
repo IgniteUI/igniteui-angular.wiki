@@ -150,9 +150,11 @@ The user can select a single value or multiple values.
 Values can be cleared.
 
 List items container positioning:
-* The component uses AutoPositionStrategy as a default position strategy and should refer to it for more details. In short:
-  * If there is enough space in the viewport below the combo's input group, the items list container will be positioned below the input group.
-  * If there is not enough space in the viewport below the combo's input group, the items list container will flip above the input group.
+<details><summary>version<span align="right"><strong>(v10.1.0)</strong></span></summary>
+The component uses AutoPositionStrategy as a default position strategy and should refer to it for more details. In short:    
+If there is enough space in the viewport below the combo's input group, the items list container will be positioned below the input group.  
+If there is not enough space in the viewport below the combo's input group, the items list container will flip above the input group.  
+</details>
 
 4.2. Developer Experience
 
