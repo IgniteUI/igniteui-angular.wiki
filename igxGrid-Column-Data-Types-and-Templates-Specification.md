@@ -4,7 +4,7 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [References](#References)
+3. [References](#references)
 
 ## <a name='overview'>1. Overview</a>
 
@@ -24,5 +24,5 @@
 - **Story 3**: I want to be able to change the way boolean columns are visualized by changing the values.
 
 
-## <a name='a-prototype'>3. References</a>
+## <a name='references'>3. References</a>
 - [Prototype of boolean data type](https://cloud.indigo.design/share/je8t1bmq56k3)
