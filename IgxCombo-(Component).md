@@ -26,6 +26,7 @@
 | 1.3     | Viktor Slavov    | Jun 18, 2019   | Added display density + itemHeight example|
 | 1.4     | Viktor Slavov    | Jul 19, 2019   | Add overlay settings + fix typo           |
 | 1.5     | Stefan Ivanov    | June 1, 2020   | Add user story for ellipsis               |
+| 1.6     | Ivaylo Ganchev   | Jul 1, 2020    | Add default position strategy in use      |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -147,6 +148,10 @@ The user can type into the filtering input and the dropdown will display only th
 Depending on the setup of the control, the user can also enter custom values. 
 The user can select a single value or multiple values.
 Values can be cleared.
+List items container positioning:
+* The component uses AutoPositionStrategy as a default position strategy and should refer to it for more details. In short:
+  * If there is enough space in the viewport below the combo's input group, the items list container will be positioned below the input group.
+  * If there is not enough space in the viewport below the combo's input group, the items list container will flip above the input group.
 
 4.2. Developer Experience
 
