@@ -148,6 +148,7 @@ The user can type into the filtering input and the dropdown will display only th
 Depending on the setup of the control, the user can also enter custom values. 
 The user can select a single value or multiple values.
 Values can be cleared.
+
 List items container positioning:
 * The component uses AutoPositionStrategy as a default position strategy and should refer to it for more details. In short:
   * If there is enough space in the viewport below the combo's input group, the items list container will be positioned below the input group.
