@@ -5,7 +5,7 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
+4. [Accessibility](#accessibility)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
 
@@ -97,7 +97,7 @@
 |--|--|--|--|
 |  |  |  |  |
 
-## <a name='aria-support'>4. Accessibility</a>
+## <a name='accessibility'>4. Accessibility</a>
 
 > **ARIA Support**
 > **RTL Support**
