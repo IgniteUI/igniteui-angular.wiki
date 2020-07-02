@@ -25,10 +25,11 @@
 | 0.8     | Stamen Stoychev  | June 11, 2018  | Final updates                             |
 | 1.0     | Stamen Stoychev  | June 22, 2018  | Pipe and implementation amendments        |
 | 1.1     | Stamen Stoychev  | June 27, 2019  | Paging integration changes                |
+| 1.2     | Zdravko Kolev    | July  2, 2020  | Add `showSummaryOnCollapse` option        |
 
 ## <a name='overview'>1. Overview</a>
 
-igxGrid Group By allows developers to enable grouping of records based on equality of specified properties.  
+igxGrid Group By allows developers to enable grouping of records based on the equality of specified properties.  
 
 ### Objectives
 
@@ -429,6 +430,7 @@ Keyboard controls include the following:
     * Resizing a column does not break group rows layout.
 * Summaries
     * Summaries take into account only the data records. Group rows are disregarded.
+    * There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
 * Hiding
     * Hiding/Showing a column does not break group rows layout.
 * Pinning
