@@ -41,31 +41,44 @@ End user:
 
 ## <a name='functionality'>3. Functionality</a>
 
+### 3.1. End User Experience
 
-3.1. End User Experience
+### 3.2. Developer Experience
 
-[Pin/Unpin All Prototype](https://www.sketch.com/s/cc2e4afa-04df-4ac4-bf6b-a37e4849c11d)
+Developers that need to display the igxColumnActionsComponent may do it with the following template:
 
-3.2. Developer Experience
+```html
+<igx-column-actions IgxColumnActionsBase></igx-column-actions>
+```
 
-
-3.3. Globalization/Localization
+### 3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. User Interface
+### 3.4. User Interface
 
-![screenshot-2018-3-7 the best fastest angular data grid in the world](https://user-images.githubusercontent.com/23053821/37152315-9c5ae2b0-22e1-11e8-80d5-4f4b237e91e4.png)
+The component has the following UI:
 
-3.5. Navigation
+![](https://i.ibb.co/Jx2NP4q/sample1.png)
 
-3.6. API
+> **Note:** The button is part of the default igxTooolbar component template
 
-### Inputs
+It includes:
+
+1. Title - may be hidden
+2. An input used to filter the column list 
+3. The column list with checkbox the state of which indicates the state of the column related to the action
+4. Check all/Uncheck all buttons with labels corresponding to the action
+
+### 3.5. Navigation
+
+### 3.6. API
+
+#### Inputs
 
 1. `IgxGridColumnComponent`
 
-### Properties
+#### Properties
 
 1. `IgxGridComponent`
 
@@ -73,7 +86,7 @@ End user:
    |-----------------|---------------------------------------------------|-----------------------------|
    | pinnedColumns   | (Get) The collection of *visible* pinned columns. | `Array<IgxColumnComponent>` |
 
-### Methods
+#### Methods
 
 1. `IgxGridComponent`
 
@@ -82,7 +95,7 @@ End user:
    | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   | columnName: `string` |
 
 
-### Outputs
+#### Outputs
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
