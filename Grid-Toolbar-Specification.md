@@ -19,18 +19,21 @@ The IgxGrid's toolbar is used to provide a centralized location for grid-related
 
 As a developer, I want to:
 
-- enable the igxGridToolbar and have it positioned above the grid column/multicolumn headers, so that the user would know that the interactions apply to all below the toolbar.
+- enable the igxGridToolbar and have it positioned above the grid column/multicolumn headers so that the user would know that the interactions apply to all below the toolbar.
 - have the width of the toolbar equal to the width of the grid(+scrolls)
 - have the toolbar not scrollable
-- have right aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
-- be able to specify a title which will be left aligned
+- have right-aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...)
+- be able to specify a title which will be left-aligned
 - be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them
+- have a threshold of ...ms that delays any visuals for expected long operations in case they finish almost instantaneously
 
-### End user
+### End-user
 
-As an end user, I want to:
+As an end-user, I want to:
 
 - interact with the UI in the toolbar area and control/configure the associated grid features. 
+- be able to interact with the grid even if some actions are taking longer than others e.g. exporting a large set of data
+- have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running [see prototype](www.example.com)
 
 ## Acceptance criteria 
 
