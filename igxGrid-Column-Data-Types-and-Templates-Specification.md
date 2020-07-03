@@ -4,7 +4,7 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [References](#references)
+3. [Functionality](#functionality)
 
 ### Owned by
 **Team Name - Team Leader Name**
