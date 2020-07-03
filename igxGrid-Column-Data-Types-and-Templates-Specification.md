@@ -50,9 +50,9 @@
 
 **End-user stories:**
 
-- Story 1: I want to be able to visually identify what is the current boolean value of the column.
-- Story 2: I want to be able to change the current boolean value of the column.
-- Story 3: I want to have the boolean value display with center alignment.
+- Story 1: I want to be able to visually identify what is the current value of a boolean column.
+- Story 2: I want to be able to edit the current value of a boolean column.
+- Story 3: I expect that the boolean column has a central horizontal alignment.
 
 ## <a name='functionality'>3. Functionality</a>
 
