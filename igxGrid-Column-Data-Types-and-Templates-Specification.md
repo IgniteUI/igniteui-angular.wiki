@@ -44,9 +44,9 @@
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the boolean value display as check or X material icons instead of true or false by default.
+- Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default.
 - Story 2: As a developer, I want to change the boolean value for the column through the API.
-- Story 3: As a developer, I want to be able to change the way boolean columns are visualized by changing the values.
+- Story 3: As a developer, I want to be able to change the default way boolean columns are visualized by providing a template.
 
 **End-user stories:**
 
