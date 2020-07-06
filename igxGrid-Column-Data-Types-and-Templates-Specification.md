@@ -36,6 +36,10 @@
 
 ![String column](https://i.ibb.co/jJf22j8/String-column-type.png)
 
+**Date column type**
+
+![Date column](https://i.ibb.co/HH7F00N/Date-column-type.jpg)
+
 **Boolean column type**
 
 ![Boolean column](https://i.ibb.co/njv7RyJ/Boolean-column-type.jpg)
@@ -50,7 +54,48 @@
 
 ## <a name='user-stories'>2. User Stories</a>
 
-### <a id='as-an-end-user'>Boolean column</a>
+### <a id='as-an-end-user'>Number data type</a>
+
+**Developer stories:**
+
+- Story 1: As a developer, I want to be able to change the number value to a positive or negative number.
+- Story 2: As a developer, I want to be able to change the number value to an integer or non-integer number.
+
+**End-user stories:**
+
+- Story 1: I want to be able to enter any type of number I want to.
+- Story 2: I want to be able to enter any length of a number I want to.
+- Story 3: I expect that the number column has a right horizontal alignment.
+
+### <a id='as-an-end-user'>String data type</a>
+
+**Developer stories:**
+
+- Story 1: As a developer, I want to be able to include a set of varied characters.
+- Story 2: As a developer, I want to be able to set a different number of characters.
+
+**End-user stories:**
+
+- Story 1: I want to be able to enter a combination of text, spaces, punctuation, numbers.
+- Story 2: I want to be able to enter lowercase and uppercase letters.
+- Story 3: I want to be able to enter a length by my choice.
+- Story 4: I expect that the string column has a left horizontal alignment.
+
+### <a id='as-an-end-user'>Date data type</a>
+
+**Developer stories:**
+
+- Story 1: As a developer, I want to be able to adjust the date and time format according to my preferences (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
+- Story 2: As a developer, I want to be able to select a preferred date through the date picker and save the selection state.
+
+**End-user stories:**
+
+- Story 1: I want to be able to set the day, the month, and the year.
+- Story 2: I expect that the date column has a left horizontal alignment.
+- Story 3: I want to be able to add time if I want.
+
+
+### <a id='as-an-end-user'>Boolean data type</a>
 
 **Developer stories:**
 
