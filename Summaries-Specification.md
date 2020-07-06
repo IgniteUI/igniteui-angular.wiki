@@ -7,7 +7,7 @@
 3. [Functionality](#functionality)
 
 3.4. [User interface](#user-interface)
-
+3.5. [Feature integration(#feature-integration)
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
@@ -146,13 +146,19 @@ The background colors for per-level summary and global/root summary are differen
 
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 
-3.5. Keyboard Navigation
+
+
+## <a name='feature-integration'>3.5 Feature integration</a>
+
+- GroupBy - There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
+
+3.6. Keyboard Navigation
 - The summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
 - From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
 - [TBD] From `summary` cell – `Ctrl + end`, `Ctrl + home`
 
 
-3.6. API
+3.7. API
 
 ### Options
 
