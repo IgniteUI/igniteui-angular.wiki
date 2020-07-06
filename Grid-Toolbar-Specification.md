@@ -33,7 +33,7 @@ As an end-user, I want to:
 
 - interact with the UI in the toolbar area and control/configure the associated grid features. 
 - be able to interact with the grid even if some actions are taking longer than others e.g. exporting a large set of data
-- have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running [see prototype](www.example.com)
+- have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running ![](https://i.ibb.co/Njk4vPz/Export-Progress.gif)
 
 ## Acceptance criteria 
 
