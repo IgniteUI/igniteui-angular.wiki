@@ -5,6 +5,7 @@
 | 0.1       | -               | -                 | Initial Draft           |
 | 0.2       | Danail Marinov  | Jun 12, 2019      | User Interface Update   |
 | 0.3       | Danail Marinov  | Jun 13, 2019      | Update Dev stories and Display Density |
+| 2.0       | Stefan Ivanov   | Jul 6, 2020       | Adding improved stories and UI for exporting |
 
 
 
