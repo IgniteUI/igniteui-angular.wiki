@@ -123,7 +123,7 @@ As a user, I want to:
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-## <a name='user-interface'>3.4 User Interface</a>
+####  <a name='user-interface'>3.4 User Interface</a>
 
 The background colors for per-level summary and global/root summary are different in order to allow the user to distinguish between the two, moreover, the former scrolls along with the grid cells, while the latter is fixed at the bottom of the grid.
 * per-level summary background color **grays 100**
@@ -150,17 +150,17 @@ The background colors for per-level summary and global/root summary are differen
 
 
 
-## <a name='feature-integration'>3.5 Feature integration</a>
+#### <a name='feature-integration'>3.5 Feature integration</a>
 
 - GroupBy - There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
 
-3.6. Keyboard Navigation
+#### 3.6. Keyboard Navigation
 - The summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
 - From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
 - [TBD] From `summary` cell – `Ctrl + end`, `Ctrl + home`
 
 
-3.7. API
+#### 3.7. API
 
 ### Options
 
