@@ -101,10 +101,10 @@ Note there is an icon in the header that collapses/expands groups
 ### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering.
 ![06-grouping_toolbar](https://user-images.githubusercontent.com/13866657/40421479-beaac85a-5e94-11e8-9b37-c1669758c063.png)
 
-### Expanded grouped flat grid** with `showSummaryOnCollapse`
+### Expanded grouped flat grid with `showSummaryOnCollapse`
 ![](https://i.ibb.co/nDB8mMY/show-Summary-On-Collapse1.jpg)
 
-**Collapsed grouped flat grid** with `showSummaryOnCollapse`
+### Collapsed grouped flat grid with `showSummaryOnCollapse`
 
 ![](https://i.ibb.co/ngj64Xy/show-Summary-On-Collapse2.jpg)
 
