@@ -76,15 +76,20 @@ It includes:
 
 #### Inputs
 
-1. `IgxGridColumnComponent`
+1. `IgxColumnActionsComponent`
+   | Name                | Description                                       | Type                        |
+   |---------------------|---------------------------------------------------|-----------------------------|
+   | columns             | A list of grid columns to provide an action for   | `Array<IgxColumnComponent>` |
+   | title               | The title of the column actions component         | `string`                    |
+   | filterColumnsPrompt | The prompt that is displayed in the filter input  | `string`                    |
+   | 
+
 
 #### Properties
 
 1. `IgxGridComponent`
 
-   | Name            | Description                                       | Type                        |
-   |-----------------|---------------------------------------------------|-----------------------------|
-   | pinnedColumns   | (Get) The collection of *visible* pinned columns. | `Array<IgxColumnComponent>` |
+
 
 #### Methods
 
