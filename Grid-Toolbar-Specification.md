@@ -33,7 +33,7 @@ As an end-user, I want to:
 
 - interact with the UI in the toolbar area and control/configure the associated grid features. 
 - be able to interact with the grid even if some actions are taking longer than others e.g. exporting a large set of data
-- have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running ![](https://i.ibb.co/Njk4vPz/Export-Progress.gif)
+- have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running 
 
 ## Acceptance criteria 
 
@@ -94,6 +94,9 @@ https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/
 <a href="https://ibb.co/t4tcrT7"><img src="https://i.ibb.co/CzZvG3k/V3-Hands-off.png" alt="V3-Hands-off" border="0"></a>
 
 <a href="https://ibb.co/WVPZ0DT"><img src="https://i.ibb.co/7kRPQg9/V3-Sample.png" alt="V3-Sample" border="0"></a>
+
+When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom always matches that of the toolbar.
+![](https://i.ibb.co/Njk4vPz/Export-Progress.gif)
 
 
 Sample:
