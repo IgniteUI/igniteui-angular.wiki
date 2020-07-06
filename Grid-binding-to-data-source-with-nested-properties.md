@@ -13,10 +13,12 @@
   - [6. ARIA Support](#6-aria-support)
 
 
+
 ## Revision History
-| Version | User                | Date          | Notes         |
-| ------: | ------------------- | ------------- | ------------- |
-|     0.1 | Radoslav Karaivanov | June 25, 2020 | Initial Draft |
+| Version | User                | Date          | Notes                             |
+| ------: | ------------------- | ------------- | --------------------------------- |
+|     0.1 | Radoslav Karaivanov | June 25, 2020 | Initial Draft                     |
+|     0.2 | Radoslav Karaivanov | July 6, 2020  | Update ARIA spec and user stories |
 
 ## 1. Overview
 
@@ -35,6 +37,8 @@ Expose a way for users to render and manipulate complex/nested data which is bou
     ```
   - be able to use the default grid data operation features (sorting, filtering, groupby) to operate on the bound data out of the box.
   - CRUD operations should support working with bound nested data out of the box.
+  - copy/paste functionality should work with columns bound to complex data.
+  - summaries functionality should work with columns bound to complex data.
 
 
 ## 3. Implementation
@@ -54,3 +58,5 @@ At the time of writing this document, no apparent/known limitations exist betwee
 No new methods/properties are exposed.
 
 ## 6. ARIA Support
+The feature follows the current ARIA implementation for the cells in the grid: that is a combination of the grid's id with the column field. Currently we are replacing the `.` character in the column field path but that may not be necessary
+as per the [updated HTML spec](https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute)
