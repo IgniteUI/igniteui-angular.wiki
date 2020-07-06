@@ -642,6 +642,7 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 | onColumnPinning | Used when column is pinned or unpinned through grid API, emits when cell has been pinned or unpinned from the grid API. |
 | onRowSelectionChange | Used when row selection has changed, emits when the row selection has been changed. |
 | onCellClick | Used on cell clicking, emits when cell has been clicked from the grid. |
+| onScroll | Emitted when grid is scrolled vertically or horizontally. |
 
 
 ### IgxGridRowComponent
