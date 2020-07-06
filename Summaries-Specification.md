@@ -7,7 +7,9 @@
 3. [Functionality](#functionality)
 
 3.4. [User interface](#user-interface)
-3.5. [Feature integration(#feature-integration)
+
+3.5. [Feature integration](#feature-integration)
+
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
