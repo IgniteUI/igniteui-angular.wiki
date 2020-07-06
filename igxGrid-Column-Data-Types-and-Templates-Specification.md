@@ -86,7 +86,7 @@
 **Developer stories:**
 
 - Story 1: As a developer, I want to be able to adjust the date and time format according to my preferences (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
-- Story 2: As a developer, I want to be able to select a preferred date through the date picker and save the selection state.
+- Story 2: As a developer, I want to be able to select a preferred date through the date picker.
 
 **End-user stories:**
 
