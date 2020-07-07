@@ -33,11 +33,19 @@
 
 The IgxGrid's toolbar is located at the top of the IgxGrid matching its width and contains controls that trigger grid-related functionality.
 
-## Objectives
+### Objectives
 > **The IgxGrid's toolbar is used to provide a centralized location for grid-related UI controls.**
 > **[End-to-end user experience]()**
 
-## User Stories
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
+
+1.
+2.
+3.
+...
+
+## <a name='user-stories'>2. User Stories</a>
 
 ### Developer
 
