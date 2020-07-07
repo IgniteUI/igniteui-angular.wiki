@@ -1,18 +1,41 @@
-## <a name='revision-history'>1. Revision History</a>
+# Grid Toolbar Specification
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Accessibility](#accessibility)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
+
+### Owned by
+**CodeX - Diyan Dimitrov**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Stefan Ivanov | Date: 
+
+### Signed off by
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Platform Architect Name | Date: 
+
+## Revision History
 
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | -               | -                 | Initial Draft           |
 | 0.2       | Danail Marinov  | Jun 12, 2019      | User Interface Update   |
 | 0.3       | Danail Marinov  | Jun 13, 2019      | Update Dev stories and Display Density |
-| 2.0       | Stefan Ivanov   | Jul 6, 2020       | Adding improved stories and UI for exporting |
+| 2.0       | Stefan Ivanov   | Jul 6, 2020       | Adding improved stories and UI for exporting & updating spec template |
 
+## <a name='overview'>1. Overview</a>
 
-
-The IgxGrid's toolbar is located at the top of the IgxGrid matching its size and contains other grid-related controls.
+The IgxGrid's toolbar is located at the top of the IgxGrid matching its width and contains controls that trigger grid-related functionality.
 
 ## Objectives
-The IgxGrid's toolbar is used to provide a centralized location for grid-related UI controls.
+> **The IgxGrid's toolbar is used to provide a centralized location for grid-related UI controls.**
+> **[End-to-end user experience]()**
 
 ## User Stories
 
