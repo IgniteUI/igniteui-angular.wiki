@@ -51,6 +51,19 @@ Developers that need to display the igxColumnActionsComponent may do it with the
 <igx-column-actions IgxColumnActionsBase></igx-column-actions>
 ```
 
+#### Migration from igxColumnHidingComponent and igxColumnPinningComponent to igxColumnActionsComponent
+
+| Current Name         | Future Name              |
+|----------------------|--------------------------|
+| `disableShowAll`     | `uncheckAllDisabled`     |
+| `disableHideAll`     | `checkAllDisabled`       |
+| `disableFilter`      | `hideFilter`             |
+| `showAllText`        | `uncheckAllText`         |
+| `hideAllText`        | `checkAllText`           |
+| `showAllColumns`     | `uncheckAllColumns`      |
+| `hideAllColumns`     | `checkAllColumns`        |
+
+
 ### 3.3. Globalization/Localization
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
@@ -70,6 +83,8 @@ It includes:
 3. The column list with checkbox the state of which indicates the state of the column related to the action
 4. Check all/Uncheck all buttons with labels corresponding to the action
 
+> **Note:** Columns that have the associated action disabled ***do*** not appear in the list.
+
 ### 3.5. Navigation
 
 ### 3.6. API
@@ -77,13 +92,20 @@ It includes:
 #### Inputs
 
 1. `IgxColumnActionsComponent`
-   | Name                | Description                                       | Type                        |
-   |---------------------|---------------------------------------------------|-----------------------------|
-   | columns             | A list of grid columns to provide an action for   | `Array<IgxColumnComponent>` |
-   | title               | The title of the column actions component         | `string`                    |
-   | filterColumnsPrompt | The prompt that is displayed in the filter input  | `string`                    |
-   | 
 
+   | Name                 | Description                                       | Type                        | Default value   |
+   |----------------------|---------------------------------------------------|-----------------------------|-----------------|
+   | columns              | A list of grid columns to provide an action for   | `Array<IgxColumnComponent>` | `[]`            |
+   | title                | The title of the column actions component         | `string`                    | `''`            |
+   | filterColumnsPrompt  | The prompt that is displayed in the filter input  | `string`                    | `''`            |
+   | hideFilter           | Shows/hides the filter input                      | `bool`                      | `false`         |
+   | filterCriteria       | The criteria to filter the column list by         | `string`                    | `''`            |
+   | columnDisplayOrder   | The display order of the columns in the list      | `ColumnDisplayOrder`*       | `DisplayOrder`  |
+   | columnsAreaMaxHeight | The max height of the columns area                | `string`                    | `'100%'`        |
+   | uncheckAllText       | The text of the button that unchecks all columns  | `string`                    | `'Uncheck All'` |
+   | checkAllText         | The text of the button that checks all columns    | `string`                    | `'Check All'`   |
+
+> **Note:** Where `ColumnDisplayOrder` is an enumeration with two possible values - `Alphabetical` and `DisplayOrder`.
 
 #### Properties
 
@@ -95,12 +117,14 @@ It includes:
 
 1. `IgxGridComponent`
 
-   | Name        | Description                | Return type                                     | Parameters           |
-   |-------------|----------------------------|-------------------------------------------------|----------------------|
-   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   | columnName: `string` |
+   | Name                | Description                                             | Return type   | Parameters    |
+   |---------------------|---------------------------------------------------------|---------------|---------------|
+   | uncheckAllColumns   | Unchecks all columns and performs the associated action | `undefined`   |               |
+   | checkAllColumns     | Checks all columns and performs the associated action   | `undefined`   |               |
 
 
 #### Outputs
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 | onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
