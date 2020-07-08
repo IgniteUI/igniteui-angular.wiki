@@ -5,6 +5,7 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
 4. [Accessibility](#accessibility)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
@@ -56,7 +57,7 @@
  - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
  - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
 
-## <a name='functionality'>3. Functionality</a>
+## Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
@@ -97,15 +98,22 @@
 |--|--|--|--|
 |  |  |  |  |
 
-## <a name='accessibility'>4. Accessibility</a>
+## <a name='test-scenarios'>4. Test Scenarios</a>
+
+**Automation**
+* Scenario 1:
+* scenario 2:
+
+## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+
 > **RTL Support**
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
-## <a name='references'>6. References</a>
+## <a name='references'>7. References</a>
 > **Specify all referenced external sources**

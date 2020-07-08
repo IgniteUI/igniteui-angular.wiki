@@ -5,6 +5,11 @@
 1. [Revision history](#revision-history)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
+
+3.4. [User interface](#user-interface)
+
+3.5. [Feature integration](#feature-integration)
+
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [References](#references)
@@ -15,9 +20,11 @@
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       | 29.08.18     | Grid summaries |
 | 0.2       | Stefan Ivanov       | 21.11.18     | Grid summaries, Tree-grid summaries, Hierarchical summaries |
-| 0.3       | Nadia Robakova     | 29.11.18     | Grid summaries add automation test plan |
-| 0.4       | Zdravko Kolev     | 29.11.18     | Updating functionality and additional features sections |
-| 0.5       | Stefan Ivanov     | 09.05.19     | Updating functionality and additional features sections |
+| 0.3       | Nadia Robakova      | 29.11.18     | Grid summaries add automation test plan |
+| 0.4       | Zdravko Kolev       | 29.11.18     | Updating functionality and additional features sections |
+| 0.5       | Stefan Ivanov       | 09.05.19     | Updating functionality and additional features sections |
+| 0.6       | Zdravko Kolev       | 06.07.20     | Add `showSummaryOnCollapse` images |
+
 
 - [ ] Simeon Simeonov | Date:
 - [ ] Zdravko Kolev | Date: 08/10/2019
@@ -116,28 +123,44 @@ As a user, I want to:
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. User Interface
+####  <a name='user-interface'>3.4 User Interface</a>
 
 The background colors for per-level summary and global/root summary are different in order to allow the user to distinguish between the two, moreover, the former scrolls along with the grid cells, while the latter is fixed at the bottom of the grid.
 * per-level summary background color **grays 100**
 * global/root summary background color **grays 300**
 
 **flat grid**
+
 ![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
-**grouped flat grid**
+
+**Grouped flat grid**
+
 ![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 
+**Expanded grouped flat grid** with `showSummaryOnCollapse`
+![](https://i.ibb.co/nDB8mMY/show-Summary-On-Collapse1.jpg)
+
+**Collapsed grouped flat grid** with `showSummaryOnCollapse`
+
+![](https://i.ibb.co/ngj64Xy/show-Summary-On-Collapse2.jpg)
 
 **tree grid**
+
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
 
-3.5. Keyboard Navigation
+
+
+#### <a name='feature-integration'>3.5 Feature integration</a>
+
+- GroupBy - There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
+
+#### 3.6. Keyboard Navigation
 - The summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
 - From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
 - [TBD] From `summary` cell – `Ctrl + end`, `Ctrl + home`
 
 
-3.6. API
+#### 3.7. API
 
 ### Options
 
