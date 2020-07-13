@@ -15,10 +15,11 @@
 
 
 ## Revision History
-| Version | User                | Date          | Notes                             |
-| ------: | ------------------- | ------------- | --------------------------------- |
-|     0.1 | Radoslav Karaivanov | June 25, 2020 | Initial Draft                     |
-|     0.2 | Radoslav Karaivanov | July 6, 2020  | Update ARIA spec and user stories |
+| Version | User                | Date          | Notes                                 |
+| ------: | ------------------- | ------------- | ------------------------------------- |
+|     0.1 | Radoslav Karaivanov | June 25, 2020 | Initial Draft                         |
+|     0.2 | Radoslav Karaivanov | July 6, 2020  | Update ARIA spec and user stories     |
+|     0.3 | Radoslav Karaivanov | July 13, 2020 | Add exporters feature to user stories |
 
 ## 1. Overview
 
@@ -39,6 +40,7 @@ Expose a way for users to render and manipulate complex/nested data which is bou
   - CRUD operations should support working with bound nested data out of the box.
   - copy/paste functionality should work with columns bound to complex data.
   - summaries functionality should work with columns bound to complex data.
+  - Excel/CSV exporting functionality should work with columns bound to complex data.
 
 
 ## 3. Implementation
