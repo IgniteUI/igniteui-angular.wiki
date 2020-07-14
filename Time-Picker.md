@@ -107,6 +107,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * While dropdown is open click on input to check if dropdown closes.
 * Should be able to change the dropdown mode at runtime.
 * Selecting invalid time and clicking outside of the dropdown should trigger a onValidationFailed event.
+* All time parts which are outside the range of the min and max values will be grayed out by applying a disabled theme.
 
 
 ##### API
@@ -119,7 +120,6 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Should be able to set for itemsDelta any number between 1 - 24 for the hours and any number between 1 - 60 for the minutes.
 * Changing the time after midnight should not change the date.
 * Setting invalid time should trigger a onValidationFailed event.
-* All time parts which are outside the range of the min and max values will be grayed out by applying a disabled theme.
 
 **Manual**
 * Should allow using TimePicker on touch only environment.
