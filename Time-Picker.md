@@ -94,6 +94,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * Space Bar or Alt + arrow down should open the dropdown.
 * Disabled state should change css and not allow any interaction.
 * Setting invalid time should trigger a onValidationFailed event.
+* All time parts which are outside the range of the min and max values will be grayed out. 
 
 ##### DropDown
 * Select Hour, Minutes, AMPM using mouse click.
