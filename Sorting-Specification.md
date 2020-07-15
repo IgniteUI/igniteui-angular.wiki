@@ -1,48 +1,65 @@
 # Sorting Specification
 
 ### Contents
-1. [Revision history](#revision-history)
-2. [Overview](#overview)
-3. [User Stories](#user-stories)
-4. [Functionality](#functionality)
-
-    [4.1. End User Experience](#end-user-experience)
-
-    [4.2. User Interface](#user-interface)
-
-    [4.3. Navigation](#navigation)
-
-    [4.4. API](#api)
-
-5. [ARIA support](#aria-support)
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [Test Scenarios](#test-scenarios)
+7. [References](#references)
 
-## <a name='revision-history'>1. Revision history</a>
+### Owned by
+**Zdravko Kolev - Phoenix**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Stefan Ivanov | Date: 
+
+### Signed off by
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Radoslav Karatoaivanov | Date: 
+
+## Revision history
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Stefan Ivanov       | 28.11.18     | Created Spec  |
 | 0.2       | Danail Marinov      | 16.01.19     | Updated Spec  |
 | 0.3       | Danail Marinov      | 17.01.19     | Updated Spec  |
+| 2         | Stefan Ivanov       | 15.07.20     | Adding sort order indication  |
 
 
-## <a name='overview'>2. Overview</a>
+## <a name='overview'>1. Overview</a>
 
-## <a name='user-stories'>3. User Stories</a>
-**As a developer, I want to:**
-* have a clear sorting indication displayed out of the box for columns on which sorting can be applied (up arrow on hover over the column name label)
-* have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted 
+### Objectives
+The sorting functionality of the grid allows the user to define the order of records in the grid by sorting a column in ascending/descending order by clicking an icon in the grid header. It is also possible to sort the grid by more than one column when a numeric indication on the icon is used to show the order in which columns have been sorted [prototype](https://cloud.indigo.design/share/8x0dhf358uwn)
 
-**As an end user, I want to:**
-* know on which columns I can apply sorting 
-* know which columns are currently sorted/unsorted
-* whether ascending or descending sorting is applied
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
 
-## <a name='functionality'>4. Functionality</a>
+1.
+2.
+3.
+...
 
-## <a name='end-user-experience'>4.1. End User Experience</a>
-## <a name='user-interface'>4.2. User Interface</a>
+## <a name='user-stories'>2. User Stories</a>
+
+**Developer Stories**
+* Story 1: As a developer, I want to have a clear sorting indication displayed out of the box so that the columns on which sorting is/can be applied are obvious.
+* Story 2: As a developer, I want to have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted so that the sort icon is clearly visible.
+
+**End-user stories**
+* Story 1: As an end-user, I want to know on which columns I can apply sorting so that I can distinguish them from the rest.
+* Story 2: As an end-user, I want to be able to distinguish whether ascending or descending order of the sorting is applied so that I have a clear understanding of the order defined by a particular column.
+* Story 3: As an end-user, I want to know which columns are currently sorted/unsorted so that I can have a clear understanding of the current state of the grid.
+* Story 4: As an end-user, I want to know the order in which columns are sorted so that I can have a clear understanding of the current state of the grid.
+
+
+## <a name='functionality'>3. Functionality</a>
+
+## <a name='end-user-experience'>3.1. End User Experience</a>
+## <a name='user-interface'>3.2. User Interface</a>
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
 - on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. 
@@ -92,11 +109,13 @@ If the width of the column is not enough to display the full column label and th
 - when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
 
 
-## <a name='navigation'>4.3. Navigation</a>
-## <a name='api'>4.4. API</a>
+## <a name='navigation'>3.3. Navigation</a>
+## <a name='api'>3.4. API</a>
 
-## <a name='aria-support'>5. ARIA support</a>
+## <a name='test-scenarios'>4. Test Scenarios</a>
+
+## <a name='accessibility'>5. Accessibility</a>
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 
-## <a name='test-scenarios'>7. Test Scenarios</a>
+## <a name='references'>7. References</a>
