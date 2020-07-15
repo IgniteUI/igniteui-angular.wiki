@@ -58,7 +58,7 @@ The sorting functionality of the grid allows the user to define the order of rec
 
 ## <a name='functionality'>3. Functionality</a>
 
-### 3.1. End-User Experience
+3.1. End-User Experience
 
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
@@ -108,13 +108,43 @@ If the width of the column is not enough to display the full column label and th
 ![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
 - when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
 
+If Excel Style Filtering is also enabled for a sortable column, triggering the sorting from the ESF dialog will cause the sorting icon to reflect that and the indicator to show the sequence number accordingly [prototype](https://cloud.indigo.design/share/wz318rh7u41u)
 
+[](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png)
+[](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
+[](https://i.ibb.co/0ZfFC36/Screenshot-2020-07-15-at-19-49-41.png)
 
-### 3.2. Developer Experience
+3.2. Developer Experience 
 
-### 3.3. Keyboard Navigation
+3.3. Globalization/Localization 
 
-### <a name='api'>3.4. API</a>
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+
+3.4. Keyboard Navigation
+
+|Name|Description|
+|----|-----------|
+| Ctrl + Arrow up | sorts the column in ASC order (if already sorted in ASC order it unsorts the column) |
+| Ctrl + Arrow down | sorts the column in DSC order (if already sorted in ASC order it unsorts the column) |
+
+3.5. API
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
