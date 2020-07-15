@@ -8,7 +8,7 @@
     - [Objectives](#objectives)
   - [2. User Stories](#2-user-stories)
   - [3. Implementation](#3-implementation)
-  - [4. Integration](#4-integration)
+  - [4. Limitations](#4-limitations)
   - [5. API](#5-api)
   - [6. ARIA Support](#6-aria-support)
 
@@ -20,6 +20,7 @@
 |     0.1 | Radoslav Karaivanov | June 25, 2020 | Initial Draft                         |
 |     0.2 | Radoslav Karaivanov | July 6, 2020  | Update ARIA spec and user stories     |
 |     0.3 | Radoslav Karaivanov | July 13, 2020 | Add exporters feature to user stories |
+|     0.4 | Radoslav Karaivanov | July 15, 2020 | Add limitation section                |
 
 ## 1. Overview
 
@@ -52,8 +53,8 @@ Initially, exposing the inner value mapper function may not be needed. The idea 
 
 If needed the filtering/sorting operations can be customized/extended by overwriting their respective default strategies.
 
-## 4. Integration
-At the time of writing this document, no apparent/known limitations exist between support for nested data properties and the features of the grid.
+## 4. Limitations
+The grids __do not support__ nested binding for `primary key | child key | foreign key`.
 
 
 ## 5. API
