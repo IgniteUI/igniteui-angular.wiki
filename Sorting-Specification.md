@@ -109,8 +109,12 @@ If the width of the column is not enough to display the full column label and th
 - when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
 
 
-## <a name='navigation'>3.3. Navigation</a>
-## <a name='api'>3.4. API</a>
+
+### 3.2. Developer Experience
+
+### 3.3. Keyboard Navigation
+
+### <a name='api'>3.4. API</a>
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
