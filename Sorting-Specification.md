@@ -110,9 +110,13 @@ If the width of the column is not enough to display the full column label and th
 
 If Excel Style Filtering is also enabled for a sortable column, triggering the sorting from the ESF dialog will cause the sorting icon to reflect that and the indicator to show the sequence number accordingly [prototype](https://cloud.indigo.design/share/wz318rh7u41u)
 
-![](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png)
-![](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
+The display density does not affect the sorting indication, it respects the paddings defined otherwise in the header cell for the icons that appear.
 ![](https://i.ibb.co/0ZfFC36/Screenshot-2020-07-15-at-19-49-41.png)
+
+In rare cases when a grid has many columns and sorting is applied on an arbitrary number of them, the indicator may need to be a two-digit number. Then, the background color of the numeral will result in part of the icon being cut off like below.
+![](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
+
+The following [handoff](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png) defines the relationship and styling characteristics of the sorting indicator with respect to the sort icon and the grid header cell.
 
 3.2. Developer Experience 
 
