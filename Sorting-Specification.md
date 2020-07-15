@@ -110,9 +110,9 @@ If the width of the column is not enough to display the full column label and th
 
 If Excel Style Filtering is also enabled for a sortable column, triggering the sorting from the ESF dialog will cause the sorting icon to reflect that and the indicator to show the sequence number accordingly [prototype](https://cloud.indigo.design/share/wz318rh7u41u)
 
-[](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png)
-[](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
-[](https://i.ibb.co/0ZfFC36/Screenshot-2020-07-15-at-19-49-41.png)
+![](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png)
+![](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
+![](https://i.ibb.co/0ZfFC36/Screenshot-2020-07-15-at-19-49-41.png)
 
 3.2. Developer Experience 
 
