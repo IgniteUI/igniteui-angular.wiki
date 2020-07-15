@@ -58,8 +58,8 @@ The sorting functionality of the grid allows the user to define the order of rec
 
 ## <a name='functionality'>3. Functionality</a>
 
-## <a name='end-user-experience'>3.1. End User Experience</a>
-## <a name='user-interface'>3.2. User Interface</a>
+### 3.1. End-User Experience
+
 If the column width is enough to display both full label and sorting arrow on hover/active, then:
 ![](https://user-images.githubusercontent.com/13866657/42693560-3351dff4-86b8-11e8-9fb9-da68d8adb188.gif)
 - on hover is displayed an up arrow (indicating that the column is sortable) at gray.600 and the column label changes to gray.900. If we have filtering row inactive, the sorting action is triggered on click on the whole column header cell. 
@@ -72,7 +72,7 @@ _Filtering row is inactive, sorting is on hover._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/mvW8nRX/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
 
-On inactive filter row, on hover the up/down arrow is at gray.600 and label is at gray.900
+On inactive filter row, on hover, the up/down arrow is at gray.600 and label is at gray.900
 
 _Filtering row is inactive, sorting is applied._
 
