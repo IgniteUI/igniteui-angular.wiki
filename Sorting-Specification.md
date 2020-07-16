@@ -63,6 +63,8 @@ The sorting functionality of the grid allows the user to define the order of rec
 
 Unfiltered headers display an up arrow (indicating that the column is sortable) at grays,600 and when filtering is applied the arrow is colorized with secondary,500 and its direction indicates the current sort order i.e. pointing up for ascending and down for descending sort order.
 
+![](https://i.ibb.co/JkP3RQy/Screenshot-2020-07-16-at-14-38-59.png)
+
 _Filtering row is inactive, sorting is idle._
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/mvW8nRX/Sorting-inactive-row-sorting-hover.png" alt="Sorting-inactive-row-sorting-hover" border="0"></a>
@@ -88,8 +90,7 @@ _Filtering row is active, sorting is applied._
 On active filter row, on applied sorting the up/down arrow is at secondary,500
 
 If the width of the column is not enough to display the full column label and the sorting arrow, then:
-![](https://user-images.githubusercontent.com/13866657/42697542-0e2992ba-86c4-11e8-8f96-992521d428f7.gif)
-- when sorting can be performed but is not applied, **on hover state** is displayed the column label partially plus a sorting up arrow (indicating that sorting can be applied); column label is at gray.900, up arrow is at gray.600
+![](https://i.ibb.co/TTthKpg/Screenshot-2020-07-16-at-14-39-11.png)
 
 If Excel Style Filtering is also enabled for a sortable column, triggering the sorting from the ESF dialog will cause the sorting icon to reflect that and the indicator to show the sequence number accordingly [prototype](https://cloud.indigo.design/share/wz318rh7u41u)
 
