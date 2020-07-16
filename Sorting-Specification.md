@@ -33,7 +33,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The sorting functionality of the grid allows the user to define the order of records in the grid by sorting a column in ascending/descending order by clicking an icon in the grid header. It is also possible to sort the grid by more than one column when a numeric indication on the icon is used to show the order in which columns have been sorted [prototype](https://cloud.indigo.design/share/8x0dhf358uwn)
+The sorting functionality of the grid allows the user to define the order of records in the grid by sorting a column in ascending/descending order via a sort icon in the grid header. It is also possible to sort the grid by more than one column, where a numeric indication on the icon is used to show the order in which columns have been sorted [prototype](https://cloud.indigo.design/share/8x0dhf358uwn)
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
