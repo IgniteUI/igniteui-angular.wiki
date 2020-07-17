@@ -6,6 +6,7 @@
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
 |0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 |0.5|Stefan Ivanov|21.01.2020|moving stories for the editor in its specification|
+|0.6|Viktor Aladzhov|14.07.2020|adding information about the styling of disabled time parts|
 
 - [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
@@ -107,6 +108,8 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * While dropdown is open click on input to check if dropdown closes.
 * Should be able to change the dropdown mode at runtime.
 * Selecting invalid time and clicking outside of the dropdown should trigger a onValidationFailed event.
+* All time parts which are outside the range of the min and max values will be grayed out by applying a disabled theme.
+
 
 ##### API
 * Set a specific time using Date object.

@@ -38,6 +38,7 @@
 | 1.3     | Milko Venkov       | Sep 13, 2019 | Container position strategy               |
 | 1.4     | Alexander Marinov  | Oct 29, 2019 | API update. setOffset method added        |
 | 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. Add onPositioned event        |
+| 1.6     | Milko Venkov       | Jul 17, 2020 | CloseOnEscpe added                        |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
@@ -71,6 +72,7 @@ In order to show any content in `igx-overlay` developer should provide `igx-over
 
 The way content will be shown in the overlay depends on the provided `OverlaySettings`. Here is how each setting affects the overlay:
 - `closeOnOutsideClick` - this is a boolean property with default value `true`. When set to `true` if user clicks outside of the content shown in the overlay, the overlay will close itself. When set to `false` outside clicks will have no effect.
+- `closeOnEscape` - this is a boolean property with the default value of `false`. When it is set to `true`, if the user presses the `Esc` key, the last opened overlay will attempt to close and if the `onClosing` event is not canceled, it will close. This behavior remains the same no matter if the overlay is `modal` or not. Note: only the last open overlay will close. If several overlays were open pressing of `Esc` key will not close the other overlay until close animation of the first overlay is over.
 - `modal` - this is boolean property with default value `true`. When set to `true` `igx-overlay` will draw dimmed layer over the entire screen and behind the shown content. `igx-overlay` will also prevent all possible interaction with all the elements on the screen, but content shown in the overlay. Note: when set to `true` and `closeOnOutsideClick` is set to `false` developer should provide a way to the end user to close the overlay via interaction with shown content. When set to `false` the page content will remain interactable.
 - `outlet` - this is a property of `IgxOverlayOutletDirective` or `ElementRef` type. By default `outlet` is `undefined`. When overlay is shown it attaches its main element as last child of the document's body. If `outlet` is provided `igx-overlay` will attach the overlay as last child of provided `outlet`'s `nativeElement`.
 - `positionStrategy` - this is property of `IPositionStrategy` type. By default `positionStrategy` is set to `GlobalPositionStrategy`. Position strategy determines how shown in overlay content will be positioned on the screen. There are five positioning strategies:
@@ -123,6 +125,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |scrollStrategy      | Scroll strategy to use with this settings           | IScrollStrategy                     |
    |modal               | Set if the overlay should be in modal mode          | boolean                             |
    |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
+   |closeOnEscape       | Set if the overlay should closed on Esc key press   | boolean                             |
    | outlet             | IgxOverlayOutletDirective or ElementRef             | Set the outlet container to attach the overlay to|
 
 
@@ -283,15 +286,15 @@ Test with several different fixed window sizes.
 **III. Interaction**
 
 1) **Modal**
-* When igx-overlay is set as modal, the igx-overlay applies a greyed out mask layer and interaction is allowed only for the shown component (dialog window only). This includes mouse and keyboard interactions (Tab allows changing focus only through the component shown inside igx-overlay and it’s children. Esc key closes the dialog. PageUp/PageDown/Home/End keys do nothing. -->  behavior [example](https://www.w3.org/TR/2017/NOTE-wai-aria-practices-1.1-20171214/examples/dialog-modal/dialog.html).
+* When igx-overlay is set as modal, the igx-overlay applies a greyed out mask layer and interaction is allowed only for the shown component (dialog window only). This includes mouse and keyboard interactions (Tab allows changing focus only through the component shown inside igx-overlay and it’s children. PageUp/PageDown/Home/End keys do nothing. -->  behavior [example](https://www.w3.org/TR/2017/NOTE-wai-aria-practices-1.1-20171214/examples/dialog-modal/dialog.html).
 * When reaching the last focusable element start from the first one again (looping).
 * When igx-overlay is set as not a modal, the igx-overlay do not apply a greyed out mask layer and interactions via mouse and keyboard for the window are allowed. Tab allows changing focus to other components/elements on the window which are not shown via the igx-overlay (For example, set focus on existing links).
-* Clicking outside the component may or may not close the overlay depending on closeOnOutSide click settings.
+* Clicking outside the component may or may not close the overlay depending on `closeOnOutSideclick` settings.
+* Pressing `Esc` key may or may not close the overlay depending on `closeOnEscape` click settings.
 
 
 **IV. Keyboard interaction:**
 
-1) Escape - closes overlay if it is in modal mode and does nothing when in no modal mode (DropDown, DIalog, etc.).
 
 **V. General:**
 
