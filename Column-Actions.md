@@ -63,10 +63,43 @@ Developers that need to display the igxColumnActionsComponent may do it with the
 | `showAllColumns`     | `uncheckAllColumns`      |
 | `hideAllColumns`     | `checkAllColumns`        |
 
+Breaking changes
+
+ - columnItems - from the list of checked columns to a list of shown columns
+
 
 ### 3.3. Globalization/Localization
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+`igxGrid` exposes a few inputs that specify texts for each of the two predefined column action implementations (Hiding, Pinning) . These are currently not localized as they default to empty strings.
+
+| Input               | Description                                                        | Default            |
+|---------------------|--------------------------------------------------------------------|--------------------|
+| hiddenColumnsText   | Text to append at the end of the Toolbar Hiding button             | empty              |
+| pinnedColumnsText   | Text to append at the end of the Toolbar Pinning button            | empty              |
+| columnHidingTitle   | Text to apply as the title input for the hiding actions component  | empty              |
+| columnPinningTitle  | Text to apply as the title input for the pinning actions component | empty              |
+
+`igxGridToolbar` exposes a an additional input affecting the defaults of the column actions components. This defaults to a localizable string.
+
+| Input               | Description                               | Default                                |
+|---------------------|-------------------------------------------|----------------------------------------|
+| filterColumnsPrompt | Text to show as the filter input prompt   | igx_grid_toolbar_actions_filter_prompt |
+
+Finally the two buttons in the column actions has localized labels that are populated by the directives.
+
+- IgxColumnHidingDirective
+
+   | Input             | Description                                | Default                           |
+   |-------------------|--------------------------------------------|-----------------------------------|
+   | uncheckAllLabel   | Label of the uncheck all button for hiding | igx_grid_hiding_uncheck_all_label |
+   | checkAllLabel     | Label of the check all button for hiding   | igx_grid_hiding_check_all_label   |
+
+- IgxColumnPinningDirective
+
+   | Input             | Description                                 | Default                            |
+   |-------------------|---------------------------------------------|------------------------------------|
+   | uncheckAllLabel   | Label of the uncheck all button for pinning | igx_grid_pinning_uncheck_all_label |
+   | checkAllLabel     | Label of the check all button for pinning   | igx_grid_pinning_check_all_label   |
 
 ### 3.4. User Interface
 
@@ -83,7 +116,7 @@ It includes:
 3. The column list with checkbox the state of which indicates the state of the column related to the action
 4. Check all/Uncheck all buttons with labels corresponding to the action
 
-> **Note:** Columns that have the associated action disabled ***do*** not appear in the list.
+> **Note:** Columns that have the associated action disabled ***do not***  appear in the list.
 
 ### 3.5. Navigation
 
@@ -93,24 +126,28 @@ It includes:
 
 1. `IgxColumnActionsComponent`
 
-   | Name                 | Description                                       | Type                        | Default value   |
-   |----------------------|---------------------------------------------------|-----------------------------|-----------------|
-   | columns              | A list of grid columns to provide an action for   | `Array<IgxColumnComponent>` | `[]`            |
-   | title                | The title of the column actions component         | `string`                    | `''`            |
-   | filterColumnsPrompt  | The prompt that is displayed in the filter input  | `string`                    | `''`            |
-   | hideFilter           | Shows/hides the filter input                      | `bool`                      | `false`         |
-   | filterCriteria       | The criteria to filter the column list by         | `string`                    | `''`            |
-   | columnDisplayOrder   | The display order of the columns in the list      | `ColumnDisplayOrder`*       | `DisplayOrder`  |
-   | columnsAreaMaxHeight | The max height of the columns area                | `string`                    | `'100%'`        |
-   | uncheckAllText       | The text of the button that unchecks all columns  | `string`                    | `'Uncheck All'` |
-   | checkAllText         | The text of the button that checks all columns    | `string`                    | `'Check All'`   |
+   | Name                 | Description                                                                  | Type                        | Default value   |
+   |----------------------|------------------------------------------------------------------------------|-----------------------------|-----------------|
+   | columns              | A list of grid columns to provide an action for                              | `Array<IgxColumnComponent>` | `[]`            |
+   | title                | The title of the column actions component                                    | `string`                    | `''`            |
+   | filterColumnsPrompt  | The prompt that is displayed in the filter input                             | `string`                    | `''`            |
+   | hideFilter           | Shows/hides the filter input                                                 | `bool`                      | `false`         |
+   | filterCriteria       | The criteria to filter the column list by                                    | `string`                    | `''`            |
+   | columnDisplayOrder   | The display order of the columns in the list                                 | `ColumnDisplayOrder`*       | `DisplayOrder`  |
+   | columnsAreaMaxHeight | The max height of the columns area                                           | `string`                    | `'100%'`        |
+   | uncheckAllText       | The text of the button that unchecks all columns                             | `string`                    | `'Uncheck All'` |
+   | checkAllText         | The text of the button that checks all columns                               | `string`                    | `'Check All'`   |
+   | indentation          | The indentation of columns in the column list based on their hierarchy level | `number`                    | `30`            |
 
 > **Note:** Where `ColumnDisplayOrder` is an enumeration with two possible values - `Alphabetical` and `DisplayOrder`.
 
 #### Properties
 
-1. `IgxGridComponent`
+1. `IgxColumnActionsComponent`
 
+   | Name                 | Description                                                                  | Type                          | Get/Set?        |
+   |----------------------|------------------------------------------------------------------------------|-------------------------------|-----------------|
+   | columnItems          | A list of grid columns present in the dropdown as an array of checkboxes     | `Array<IgxCheckboxComponent>` | get             |
 
 
 #### Methods
