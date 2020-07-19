@@ -27,6 +27,7 @@
 | 1.4     | Viktor Slavov    | Jul 19, 2019   | Add overlay settings + fix typo           |
 | 1.5     | Stefan Ivanov    | June 1, 2020   | Add user story for ellipsis               |
 | 1.6     | Ivaylo Ganchev   | Jul 1, 2020    | Add default position strategy in use      |
+| 1.7     | Plamena Miteva   | Jul 19, 2020   | Add case sensitive search feature         |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -144,7 +145,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 Users are provided with an input field that has a dropdown with possible values. 
 The user can open the dropdown using the keyboard or by clicking the dropdown button or the textbox itself.
 The user can choose a value from the dropdown (using either mouse or keyboard).
-The user can type into the filtering input and the dropdown will display only the appropriate matching values. 
+The user can type into the filtering input and the dropdown will display only the appropriate matching values.
+The user can change the search case-sensitivity.
 Depending on the setup of the control, the user can also enter custom values. 
 The user can select a single value or multiple values.
 Values can be cleared.
@@ -200,6 +202,7 @@ Adding a combo-box:
 |  `value`                 | combo value                                       | string                      |
 |  `allowCustomValue`      | enables/disables combo custom value                | boolean                     |
 |  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
+|  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - enabled by default                  | boolean |
 |  `valueKey`              | combo value data source property                  | string                      |
 |  `displayKey`            | combo dispaly data source property                | string                      |
 |  `groupKey`              | combo item group                                  | string                      |
@@ -236,7 +239,7 @@ Adding a combo-box:
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
 | `onSelectionChange` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event } |
-| `onSearchInput`     | Emitted when an the search input's input event is triggered             | false        | { searchValue: `string` }               |
+| `onSearchInput`     | Emitted when an the search input's input event is triggered             | true         | { searchValue: `string` }               |
 | `onAddition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>` }|
 | `onDataPreLoad`     | Emitted when new chunk of data is loaded from the virtualization        | false        | { event: Event }                        |
 | `onOpening`   | Emitted before the dropdown is opened                                   | false        | { event: Event }                        |
