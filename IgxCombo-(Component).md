@@ -49,6 +49,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * have my browser quickly load lots of list items
 * be able to easily and quickly navigate through the list of items
 * be able to start typing in the input and have the suggested options filtered accordingly
+* be able to change the search case sensitivity
 * be able to have the suggestions dropdown pop up by using my keyboard
 * be able to select and confirm one option from the dropdown by using my keyboard
 * be able to select and confirm multiple options from the dropdown by using my keyboard
