@@ -123,14 +123,8 @@ Upon double click on the cell, the users enter edit mode.
 
 ![Edit](https://i.ibb.co/Vp1nZ6K/Feature-default-behavior-02.jpg)
 
-Upon clicking on the box, a checkbox appears.
+[Edit boolean type - a prototype](https://cloud.indigo.design/share/c7jvap8jh4hk)
 
-![Checkbox](https://i.ibb.co/3YhkjX8/Feature-default-behavior-03.png)
+![](https://i.ibb.co/jLTpkP4/01.jpg)
 
-After the user selected "Done", the boolean value display is with a "check" icon.
-
-![Check value](https://i.ibb.co/7gQsqtQ/Feature-default-behavior-04.jpg)
-
-[Prototype](https://cloud.indigo.design/share/c7jvap8jh4hk)
-
-![](https://i.ibb.co/GHg1g3X/01.jpg)
+* Sizes according to display density (cosy, comfortable, compact) - remain the same.
