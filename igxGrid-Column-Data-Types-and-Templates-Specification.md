@@ -127,4 +127,4 @@ Upon double click on the cell, the users enter edit mode.
 
 ![](https://i.ibb.co/jLTpkP4/01.jpg)
 
-* Sizes according to display density (cosy, comfortable, compact) - remain the same.
+* Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
