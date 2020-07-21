@@ -643,6 +643,7 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 | onRowSelectionChange | Used when row selection has changed, emits when the row selection has been changed. |
 | onCellClick | Used on cell clicking, emits when cell has been clicked from the grid. |
 | onScroll | Emitted when grid is scrolled vertically or horizontally. |
+| activeNodeChange | Emitted when the active node of the grid is changed. |
 
 
 ### IgxGridRowComponent
