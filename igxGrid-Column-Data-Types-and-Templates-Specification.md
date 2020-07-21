@@ -65,10 +65,10 @@
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter any type of number I want to, so that I can cover different column conditions.
-- Story 2: I want to be able to enter any length of a number I want to, so that I can write one-digit numbers and multi-digit numbers.
-- Story 3: I expect that the number column has a right horizontal alignment, so that it can be distinguished from the string value.
-- Story 4: I expect that the number column has RTL support, so that it can cover other number formats.
+- Story 1: I want to be able to enter any type of number I want to so that I can cover different column conditions.
+- Story 2: I want to be able to enter any length of a number I want to so that I can write one-digit numbers and multi-digit numbers.
+- Story 3: I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
+- Story 4: I expect that the number column has RTL support so that it can cover other language formats.
 
 ### <a id='as-an-end-user'>String data type</a>
 
@@ -79,7 +79,7 @@
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter a text, spaces, punctuation, numbers, so that I can write a combination of characters.
+- Story 1: I want to be able to enter a text, spaces, punctuation, numbers so that I can write a combination of characters.
 - Story 2: I want to be able to enter lowercase and uppercase letters, so that I can write names of people, cities, etc.
 - Story 3: I want to be able to enter a length by my choice, so that I can write addresses, names, etc.
 - Story 4: I expect that the string column has a left horizontal alignment for left-to-right writing.
@@ -90,13 +90,13 @@
 **Developer stories:**
 
 - Story 1: As a developer, I want to be able to set the day, the month, and the year, so that I can visualize the exact date.
-- Story 2: As a developer, I want to be able to change the date and time value, so that I can adjust them according locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
+- Story 2: As a developer, I want to be able to change the date and time value, so that I can adjust them according to locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
 
 **End-user stories:**
 
-- Story 1: I want to be able to select a preferred date through the date picker, so that it can be visualized as the locale date format.
+- Story 1: I want to be able to select a preferred date through the date picker so that it can be visualized as the locale date format.
 - Story 2: I expect that the date column has a left horizontal alignment.
-- Story 3: I want to be able to add time if I want, so that I know the initial or final deadline.
+- Story 3: I want to be able to add time if I want, so that I know the exact initial or final deadline.
 
 
 ### <a id='as-an-end-user'>Boolean data type</a>
@@ -109,9 +109,9 @@
 
 **End-user stories:**
 
-- Story 1: I want to be able to visually identify what is the current value of a boolean column, so that I can distinguish the values quickly.
-- Story 2: I want to be able to edit the current value of a boolean column, so that I can visualize different state.
-- Story 3: I expect that the boolean column has a central horizontal alignment, so that the icons are more readable and visually clear.
+- Story 1: I want to be able to visually identify what is the current value of a boolean column so that I can distinguish the values quickly.
+- Story 2: I want to be able to edit the current value of a boolean column so that I can visualize different states.
+- Story 3: I expect that the boolean column has a central horizontal alignment so that the icons are more readable and visually clear.
 
 ## <a name='functionality'>3. Functionality</a>
 
