@@ -58,60 +58,94 @@
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to change the number value to a positive or negative number.
-- Story 2: As a developer, I want to be able to change the number value to an integer or non-integer number.
+- Story 1: As a developer, I want to be able to change the number value to a positive or negative number, so that I can visualize the range of numbers less and greater than zero.
+- Story 2: As a developer, I want to be able to change the number value in a way, so that I can cover integer and non-integer numbers.
+- Story 3: As a developer, I want to be able to enter an integer number to the second decimal point, to enter separator for million, etc, so that I can distinguish them more precisely.
+- Story 4: As a developer, I want to be able to format number value in a way, so that it is based on locale settings.
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter any type of number I want to.
-- Story 2: I want to be able to enter any length of a number I want to.
-- Story 3: I expect that the number column has a right horizontal alignment.
+- Story 1: I want to be able to enter any type of number I want to, so that I can cover different column conditions.
+- Story 2: I want to be able to enter any length of a number I want to, so that I can write one-digit numbers and multi-digit numbers.
+- Story 3: I expect that the number column has a right horizontal alignment, so that it can be distinguished from the string value.
+- Story 4: I expect that the number column has RTL support, so that it can cover other number formats.
 
 ### <a id='as-an-end-user'>String data type</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to include a set of varied characters.
-- Story 2: As a developer, I want to be able to set a different number of characters.
+- Story 1: As a developer, I want to be able to include a set of varied characters, so that I can combine them.
+- Story 2: As a developer, I want to be able to set a different number of characters, so that I can fit a different length.
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter a combination of text, spaces, punctuation, numbers.
-- Story 2: I want to be able to enter lowercase and uppercase letters.
-- Story 3: I want to be able to enter a length by my choice.
-- Story 4: I expect that the string column has a left horizontal alignment.
+- Story 1: I want to be able to enter a text, spaces, punctuation, numbers, so that I can write a combination of characters.
+- Story 2: I want to be able to enter lowercase and uppercase letters, so that I can write names of people, cities, etc.
+- Story 3: I want to be able to enter a length by my choice, so that I can write addresses, names, etc.
+- Story 4: I expect that the string column has a left horizontal alignment for left-to-right writing.
+- Story 5: I expect that the string column has RTL support, in addition to left-to-right writing, so that I can write in different languages.
 
 ### <a id='as-an-end-user'>Date data type</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to adjust the date and time format according to my preferences (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
-- Story 2: As a developer, I want to be able to select a preferred date through the date picker.
+- Story 1: As a developer, I want to be able to set the day, the month, and the year, so that I can visualize the exact date.
+- Story 2: As a developer, I want to be able to change the date and time value, so that I can adjust them according locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
 
 **End-user stories:**
 
-- Story 1: I want to be able to set the day, the month, and the year.
+- Story 1: I want to be able to select a preferred date through the date picker, so that it can be visualized as the locale date format.
 - Story 2: I expect that the date column has a left horizontal alignment.
-- Story 3: I want to be able to add time if I want.
+- Story 3: I want to be able to add time if I want, so that I know the initial or final deadline.
 
 
 ### <a id='as-an-end-user'>Boolean data type</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default.
+- Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default, so that it is easier for the end-user to distinguish them.
 - Story 2: As a developer, I want to change the boolean value for the column through the API.
 - Story 3: As a developer, I want to be able to change the default way boolean columns are visualized by providing a template.
 
 **End-user stories:**
 
-- Story 1: I want to be able to visually identify what is the current value of a boolean column.
-- Story 2: I want to be able to edit the current value of a boolean column.
-- Story 3: I expect that the boolean column has a central horizontal alignment.
+- Story 1: I want to be able to visually identify what is the current value of a boolean column, so that I can distinguish the values quickly.
+- Story 2: I want to be able to edit the current value of a boolean column, so that I can visualize different state.
+- Story 3: I expect that the boolean column has a central horizontal alignment, so that the icons are more readable and visually clear.
 
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
+
+**Number column**
+
+Initially, users see the number value display.
+
+![Initial state](https://i.ibb.co/NY8c0rt/Number-default-behavior-01.jpg)
+
+Upon double click on the cell, the users enter edit mode.
+
+![Edit](https://i.ibb.co/mqnyTqp/Number-default-behavior-02.jpg)
+
+**String column**
+
+Initially, users see the string value display.
+
+![Initial state](https://i.ibb.co/yqRXjpf/string.png)
+
+Upon double click on the cell, the users enter edit mode.
+
+![Edit](https://i.ibb.co/BNsJY6b/string-edit.png)
+
+**Date column**
+
+Initially, users see the date value display.
+
+![Initial state](https://i.ibb.co/vsfNfn3/date.png)
+
+Upon double click on the cell, the users enter edit mode.
+
+![Edit](https://i.ibb.co/w7WdxTB/date-edit.png)
 
 **Boolean column**
 
@@ -128,3 +162,15 @@ Upon double click on the cell, the users enter edit mode.
 ![](https://i.ibb.co/jLTpkP4/01.jpg)
 
 * Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
+
+* Comfortable display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
+
+![Comfortable](https://i.ibb.co/TqqH57W/comfortable.png)
+
+* Cosy display density - the middle intense density with 40px row height. Left and Right paddings are 16px; Minimal column width is 32px.
+
+![Cosy](https://i.ibb.co/QY619f6/cosy.png)
+
+* Compact display density - the density with highest intense and 32px row height. Left and Right paddings are 12px; Minimal column width is 24px.
+
+![Compact](https://i.ibb.co/qpzfqQ3/compact.png)
