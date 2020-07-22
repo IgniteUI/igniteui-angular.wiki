@@ -100,7 +100,7 @@ The display density does not affect the sorting indication, it respects the padd
 In rare cases when a grid has many columns and sorting is applied on an arbitrary number of them, the indicator may need to be a two-digit number. Then, the background color of the numeral will result in part of the icon being cut off like below.
 ![](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
 
-The following [handoff](https://i.ibb.co/MBPdy9p/Screenshot-2020-07-15-at-19-49-29.png) defines the relationship and styling characteristics of the sorting indicator with respect to the sort icon and the grid header cell.
+The following [handoff](https://i.ibb.co/4PZwrtb/Screenshot-2020-07-22-at-16-02-14.png) defines the relationship and styling characteristics of the sorting indicator with respect to the sort icon and the grid header cell.
 
 3.2. Developer Experience 
 
