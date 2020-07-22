@@ -163,16 +163,16 @@ Upon double click on the cell, the users enter edit mode.
 
 * Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
 
-* There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
-
-* Comfortable display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
+* **Comfortable** display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
 
 ![Comfortable](https://i.ibb.co/TqqH57W/comfortable.png)
 
-* Cosy display density - the middle intense density with 40px row height. Left and Right paddings are 16px; Minimal column width is 32px.
+* **Cosy** display density - the middle intense density with 40px row height. Left and Right paddings are 16px; Minimal column width is 32px.
 
 ![Cosy](https://i.ibb.co/QY619f6/cosy.png)
 
-* Compact display density - the density with highest intense and 32px row height. Left and Right paddings are 12px; Minimal column width is 24px.
+* **Compact** display density - the density with highest intense and 32px row height. Left and Right paddings are 12px; Minimal column width is 24px.
 
 ![Compact](https://i.ibb.co/qpzfqQ3/compact.png)
+
+* There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
