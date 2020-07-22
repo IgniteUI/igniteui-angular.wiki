@@ -203,7 +203,7 @@ Adding a combo-box:
 |  `value`                 | combo value                                       | string                      |
 |  `allowCustomValue`      | enables/disables combo custom value                | boolean                     |
 |  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
-|  `showCaseIcon`          | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
+|  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
 |  `valueKey`              | combo value data source property                  | string                      |
 |  `displayKey`            | combo dispaly data source property                | string                      |
 |  `groupKey`              | combo item group                                  | string                      |
