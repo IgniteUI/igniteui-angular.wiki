@@ -59,9 +59,9 @@
 **Developer stories:**
 
 - Story 1: As a developer, I want to be able to change the number value to a positive or negative number, so that I can visualize the range of numbers less and greater than zero.
-- Story 2: As a developer, I want to be able to change the number value in a way, so that I can cover integer and non-integer numbers.
+- Story 2: As a developer, I want to be able to change the number value as an integer and non-integer numbers, so that I can cover a range for currency, etc.
 - Story 3: As a developer, I want to be able to enter an integer number to the second decimal point, to enter separator for million, etc, so that I can distinguish them more precisely.
-- Story 4: As a developer, I want to be able to format number value in a way, so that it is based on locale settings.
+- Story 4: As a developer, I want to be able to format number value that is based on locale settings, so that I can change it based on the display formats for information that the end-user use.
 
 **End-user stories:**
 
@@ -82,7 +82,7 @@
 - Story 1: I want to be able to enter a text, spaces, punctuation, numbers so that I can write a combination of characters.
 - Story 2: I want to be able to enter lowercase and uppercase letters, so that I can write names of people, cities, etc.
 - Story 3: I want to be able to enter a length by my choice, so that I can write addresses, names, etc.
-- Story 4: I expect that the string column has a left horizontal alignment for left-to-right writing.
+- Story 4: I expect that the string column has a left horizontal alignment for left-to-right writing, so it looks like the usual view in Excel for the string type.
 - Story 5: I expect that the string column has RTL support, in addition to left-to-right writing, so that I can write in different languages.
 
 ### <a id='as-an-end-user'>Date data type</a>
@@ -95,8 +95,8 @@
 **End-user stories:**
 
 - Story 1: I want to be able to select a preferred date through the date picker so that it can be visualized as the locale date format.
-- Story 2: I expect that the date column has a left horizontal alignment.
-- Story 3: I want to be able to add time if I want, so that I know the exact initial or final deadline.
+- Story 2: I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
+- Story 3: I want to be able to add time if I want so that I know the exact initial time or final deadline.
 
 
 ### <a id='as-an-end-user'>Boolean data type</a>
@@ -104,8 +104,8 @@
 **Developer stories:**
 
 - Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default, so that it is easier for the end-user to distinguish them.
-- Story 2: As a developer, I want to change the boolean value for the column through the API.
-- Story 3: As a developer, I want to be able to change the default way boolean columns are visualized by providing a template.
+- Story 2: As a developer, I want to change the boolean value for the column through the API, so I have direct control over them.
+- Story 3: As a developer, I want to be able to change the default way boolean columns are visualized by providing a template, so I have control over the visualization.
 
 **End-user stories:**
 
@@ -162,6 +162,8 @@ Upon double click on the cell, the users enter edit mode.
 ![](https://i.ibb.co/jLTpkP4/01.jpg)
 
 * Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
+
+* There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
 
 * Comfortable display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
 
