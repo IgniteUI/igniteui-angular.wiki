@@ -20,7 +20,7 @@
 | 0.4     | Milko Venkov       | Oct 18, 2018 | Test scenarios and API update             |
 | 0.5     | Viktor Slavov      | Oct 18, 2018 | Update `getAggregatedState` description   |
 | 0.6     | Milko Venkov       | Feb 11, 2020 | Update API                                |
-| 0.7     | Viktor Aladzhov    | Jul, 23, 2020| Updated the arguments of commit           |
+| 0.7     | Viktor Aladzhov    | Jul, 23, 2020| HierarchicalTransactionService commit method           |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -89,6 +89,12 @@ Here is what will happen with transaction state when new transactions is added:
    |clear                  | Clears all transactions                                       | id?                       |
    |startPending           | Starts pending transactions. All transactions passed after call to startPending will not be added to transaction                                                                       | -                         |
    |endPending             | Clears all pending transactions and aggregated pending state. If commit is set to true commits pending states as single transaction                                               | commit                    |
+
+`HierarchicalTransactionService`
+
+   | Name                  | Description                                                   | Parameters                |
+   |-----------------------|---------------------------------------------------------------|---------------------------|
+   |commit                 | Applies all transactions over the provided data               | data, primaryKey, childDataKey, id?                 |
 
 ### Events
 
