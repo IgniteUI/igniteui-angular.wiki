@@ -26,7 +26,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-> **Define the high-level goals**
+The different default templates for various types of data shown in different columns of the grid are crucial for ease of comprehension and distinguishing between the different meanings that columns have in large amounts of data shown in tabular form.
 
 **Number column type**
 
