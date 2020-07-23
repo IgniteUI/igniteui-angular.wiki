@@ -109,9 +109,9 @@ The different default templates for various types of data shown in different col
 
 **End-user stories:**
 
-- Story 1: I want to be able to visually identify what is the current value of a boolean column so that I can distinguish the values quickly.
-- Story 2: I want to be able to edit the current value of a boolean column so that I can visualize different states.
-- Story 3: I expect that the boolean column has a central horizontal alignment so that the icons are more readable and visually clear.
+- Story 1: Аs an end-user, I want to be able to visually identify what is the current value of a boolean column so that I can distinguish the values quickly.
+- Story 2: Аs an end-user, I want to be able to edit the current value of a boolean column so that I can visualize different states.
+- Story 3: Аs an end-user, I expect that the boolean column has a central horizontal alignment so that the icons are more readable and visually clear.
 
 ## <a name='functionality'>3. Functionality</a>
 
