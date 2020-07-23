@@ -92,6 +92,7 @@ Here is what will happen with transaction state when new transactions is added:
 
 `HierarchicalTransactionService`
 
+The HierarchicalTransactionService inherits all the methods of the TransactionService and adds and overload for the commit method.
    | Name                  | Description                                                   | Parameters                |
    |-----------------------|---------------------------------------------------------------|---------------------------|
    |commit                 | Applies all transactions over the provided data               | data, primaryKey, childDataKey, id?                 |
