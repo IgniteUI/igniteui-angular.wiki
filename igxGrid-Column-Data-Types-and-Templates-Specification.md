@@ -121,35 +121,35 @@ The different default templates for various types of data shown in different col
 
 Initially, users see the number value display.
 
-![Initial state](https://i.ibb.co/NY8c0rt/Number-default-behavior-01.jpg)
+![Initial state](https://i.ibb.co/Z2MdZnY/Number-default-behavior-01.jpg)
 
 Upon double click on the cell, the users enter edit mode.
 
-![Edit](https://i.ibb.co/mqnyTqp/Number-default-behavior-02.jpg)
+![Edit](https://i.ibb.co/CHBtS8S/Number-default-behavior-02.jpg)
 
 **String column**
 
 Initially, users see the string value display.
 
-![Initial state](https://i.ibb.co/yqRXjpf/string.png)
+![Initial state](https://i.ibb.co/9Ybvf97/string.jpg)
 
 Upon double click on the cell, the users enter edit mode.
 
-![Edit](https://i.ibb.co/BNsJY6b/string-edit.png)
+![Edit](https://i.ibb.co/7G971k3/string-edit.jpg)
 
 **Date column**
 
 Initially, users see the date value display.
 
-![Initial state](https://i.ibb.co/vsfNfn3/date.png)
+![Initial state](https://i.ibb.co/GJhcccw/date.jpg)
 
 Upon double click on the cell, the users enter edit mode.
 
-![Edit](https://i.ibb.co/w7WdxTB/date-edit.png)
+![Edit](https://i.ibb.co/fqRrbPr/date-edit.jpg)
 
 **Boolean column**
 
-Initially, users see the boolean value display with a "clear" icon.
+Users see a "clear" icon for false values and a "check" icon for true values.
 
 ![Initial state](https://i.ibb.co/5ncbtDQ/Feature-default-behavior-01.jpg)
 
@@ -159,20 +159,20 @@ Upon double click on the cell, the users enter edit mode.
 
 [Edit boolean type - a prototype](https://cloud.indigo.design/share/c7jvap8jh4hk)
 
-![](https://i.ibb.co/jLTpkP4/01.jpg)
+![Dimensions](https://i.ibb.co/2P5ysnD/dimensions.jpg)
 
 * Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
 
 * **Comfortable** display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
 
-![Comfortable](https://i.ibb.co/TqqH57W/comfortable.png)
+![Comfortable](https://i.ibb.co/d2VnyYC/comfortable.jpg)
 
 * **Cosy** display density - the middle intense density with 40px row height. Left and Right paddings are 16px; Minimal column width is 32px.
 
-![Cosy](https://i.ibb.co/QY619f6/cosy.png)
+![Cosy](https://i.ibb.co/mykhjsJ/cosy.jpg)
 
 * **Compact** display density - the density with highest intense and 32px row height. Left and Right paddings are 12px; Minimal column width is 24px.
 
-![Compact](https://i.ibb.co/qpzfqQ3/compact.png)
+![Compact](https://i.ibb.co/zm2NysM/compact.jpg)
 
 * There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
