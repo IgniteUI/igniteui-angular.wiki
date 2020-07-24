@@ -57,7 +57,7 @@
  - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
  - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
 
-## Functionality</a>
+## <a name='functionality'>3. Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
