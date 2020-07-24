@@ -11,7 +11,9 @@
 6. [References](#references)
 
 ### Owned by
-**Team Name - Team Leader Name**
+**Team Name**
+**Developer Name**
+**Designer Name**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
