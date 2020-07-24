@@ -136,8 +136,20 @@ The following [handoff](https://i.ibb.co/4PZwrtb/Screenshot-2020-07-22-at-16-02-
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
+**Automation**
+* Scenario 1:
+* scenario 2:
+
 ## <a name='accessibility'>5. Accessibility</a>
 
+> **ARIA Support**
+
+> **RTL Support**
+
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
 
 ## <a name='references'>7. References</a>
+> **Specify all referenced external sources**
