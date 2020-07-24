@@ -58,45 +58,47 @@ The different default templates for various types of data shown in different col
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to change the number value to a positive or negative number, so that I can visualize the range of numbers less and greater than zero.
-- Story 2: As a developer, I want to be able to change the number value as an integer and non-integer numbers, so that I can cover a range for currency, etc.
-- Story 3: As a developer, I want to be able to enter an integer number to the second decimal point, to enter separator for million, etc, so that I can distinguish them more precisely.
-- Story 4: As a developer, I want to be able to format number value that is based on locale settings, so that I can change it based on the display formats for information that the end-user use.
+- Story 1: As a developer, I want to be able to change the value programmatically through the API, so that I have control over the data.
+- Story 2: As a developer, I want to be able to specify the format of negative numbers e.g. -23 or (23), so that I have control over how they are displayed.
+- Story 3: As a developer, I want to be able to change the format of number value as an integer or non-integer number, so that I can cover different types of numbers.
+- Story 4: As a developer, I want to be able to enter specify the number of digits after the decimal point, so that I have control over the number format.
+- Story 5: As a developer, I want to be able to enter a thousand separator e.g. 1 000 000 or 1,000,000 so that end users can distinguish large numbers more precisely.
+- Story 6: As a developer, I want to be able to format the number value based on locale settings, so that it is shown based on the display formats that the end-user use.
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter any type of number I want to so that I can cover different column conditions.
-- Story 2: I want to be able to enter any length of a number I want to so that I can write one-digit numbers and multi-digit numbers.
-- Story 3: I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
-- Story 4: I expect that the number column has RTL support so that it can cover other language formats.
+- Story 1: As an end-user, I want to be able to enter different types of numbers e.g. integer, currency, percent, so that I can cover different conditions.
+- Story 2: As an end-user, I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
+- Story 3: As an end-user, I expect that the number column has RTL support so that it can cover other language formats.
 
 ### <a id='as-an-end-user'>String data type</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to include a set of varied characters, so that I can combine them.
-- Story 2: As a developer, I want to be able to set a different number of characters, so that I can fit a different length.
+- Story 1: As a developer, I want to be able to change the value programmatically through the API, so that I have control over the data.
+- Story 2: As a developer, I expect that very long strings are automatically trimmed and ellipsis is added, so that they can fit the available column width.
+- Story 3: As a developer, I want to be able to format strings e.g. display them only as upper case, so that I have control over the display.
 
 **End-user stories:**
 
-- Story 1: I want to be able to enter a text, spaces, punctuation, numbers so that I can write a combination of characters.
-- Story 2: I want to be able to enter lowercase and uppercase letters, so that I can write names of people, cities, etc.
-- Story 3: I want to be able to enter a length by my choice, so that I can write addresses, names, etc.
-- Story 4: I expect that the string column has a left horizontal alignment for left-to-right writing, so it looks like the usual view in Excel for the string type.
-- Story 5: I expect that the string column has RTL support, in addition to left-to-right writing, so that I can write in different languages.
+- Story 1: As an end-user, I want to be able to enter characters e.g. letters, spaces, punctuation, digits, emojis, so that I can write various combinations of characters.
+- Story 2: As an end-user, I want to be able to enter lowercase and uppercase letters, so that I can write names of people, cities, etc.
+- Story 3: As an end-user, I expect that the string column has a left horizontal alignment, so it looks like Excel.
+- Story 4: As an end-user, I expect that the string column has RTL support so that it supports different languages.
 
 ### <a id='as-an-end-user'>Date data type</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to set the day, the month, and the year, so that I can visualize the exact date.
-- Story 2: As a developer, I want to be able to change the date and time value, so that I can adjust them according to locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
+- Story 1: As a developer, I want to be able to change the date portions e.g. day, month, year, programmatically through the API, so that I have control over the data.
+- Story 2: As a developer, I want to be able to format the date and time value, so that I can adjust them according to locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
+- Story 3: As a developer, I want to be able to show only the time portion of the date, so that I hide the rest of the date when it is not needed.
 
 **End-user stories:**
 
-- Story 1: I want to be able to select a preferred date through the date picker so that it can be visualized as the locale date format.
-- Story 2: I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
-- Story 3: I want to be able to add time if I want so that I know the exact initial time or final deadline.
+- Story 1: As an end-user, I want to be able to select a preferred date through a date picker, so that I can change its display value in the table.
+- Story 2: As an end-user, I want to be able to edit the date as text, so that I can change its display value in the table.
+- Story 3: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
 
 
 ### <a id='as-an-end-user'>Boolean data type</a>
