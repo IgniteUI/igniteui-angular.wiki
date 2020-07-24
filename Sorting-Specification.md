@@ -10,7 +10,11 @@
 7. [References](#references)
 
 ### Owned by
-**Zdravko Kolev - Phoenix**
+**Phoenix**
+
+**Developer Name**
+
+**Designer Name**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
