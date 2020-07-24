@@ -14,11 +14,11 @@
 
 **Developer Name**
 
-**Designer Name**
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 24 Jul 2020
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
