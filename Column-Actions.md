@@ -169,6 +169,7 @@ It includes:
 ## <a name='aria-support'>4. ARIA Support</a>
 Filter Input element has:
 - `aria-describedBy`, which points to the column actions title element.
+>  When used inside the grid toolbar for hiding/pinning then the `columnHidingTitle`/`columnPinningTitle` need to be set on the grid for the title elements to have content. If the column actions component is used independently, then its `title` property should be set.
 
 Checkboxes have:
 -	`aria-checked` if checked.
