@@ -63,7 +63,8 @@ Back icon and the title of the previous page or just "Back".
 <img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/4.png" alt="Choose services image" width="300">
 
 ### Important developer stories
-- **Title:** As a citizen developer I want to add a Title to a Navigational bar. 
+- **Title:** As a citizen developer I want to add a Title to a Navigational bar and be able to show a custom content as a Title.
+
 
 *Android*
 
@@ -133,7 +134,7 @@ Cancel disables back button, acts like a Back Button
 | id | string | An input property that sets the value of the `id` attribute. If not provided it will be automatically generated. |
 | isActionButtonVisible | boolean | Specify whether the `IgxNavbarComponent` default action button should be visible. |
 | actionButtonIcon | string | An input property that sets the default icon of the `IgxNavbarComponent`. |
-| title | string | An input property that sets the title of the `IgxNavbarComponent`. |
+| title | string | An input property that sets the title of the `IgxNavbarComponent`. If IgxNavbarTitle or igx-navbar-title is provided, the default Title would be overridden |
 | titleId | string | An input property that sets the titleId of the `IgxNavbarComponent`. If not set it will be automatically generated. |
 
 ### IgxNavbarComponent Events
