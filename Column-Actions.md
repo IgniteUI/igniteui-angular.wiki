@@ -167,8 +167,13 @@ It includes:
 | onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
 
 ## <a name='aria-support'>4. ARIA Support</a>
+Filter Input element has:
+- `aria-describedBy`, which points to the column actions title element.
 
-> **Specify only if applicable**
+Checkboxes have:
+-	`aria-checked` if checked.
+-	 `aria-labelledby`, which point to the label holding the header text or field name of the related column.
+
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes|
