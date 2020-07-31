@@ -13,18 +13,19 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Danail Marinov  | Jan 10, 2019      | Initial draft           |
-| 0.2       | Danail Marinov  | Jan 18, 2019      | Update                  |
-| 0.3       | Danail Marinov  | Jan 22, 2019      | Update                  |
-| 0.4       | Danail Marinov  | Jan 25, 2019      | Update - Column moving  |
-| 0.5       | Danail Marinov  | Jan 30, 2019      | Keyboard interaction    |
-| 0.6       | Danail Marinov  | Mar 20, 2019      | Display density, Design and UX changes         |
-| 0.7       | Danail Marinov  | Mar 26, 2019      | Display density, Design and UX changes-update        |
-| 0.8       | Danail Marinov  | Apr 24, 2019      | No items found screen        |
-| 0.9       | Danail Marinov  | July 24, 2019     | Move Column and Pinning Behavior within ESF dialog   |
-| 1.0       | Tacho Zhelev    | August 6, 2019    | Developer user stories   |
+| Version   | User             | Date              | Notes                   |
+| --------: | ---------------- | ----------------- | ----------------------- |
+| 0.1       | Danail Marinov   | Jan 10, 2019      | Initial draft           |
+| 0.2       | Danail Marinov   | Jan 18, 2019      | Update                  |
+| 0.3       | Danail Marinov   | Jan 22, 2019      | Update                  |
+| 0.4       | Danail Marinov   | Jan 25, 2019      | Update - Column moving  |
+| 0.5       | Danail Marinov   | Jan 30, 2019      | Keyboard interaction    |
+| 0.6       | Danail Marinov   | Mar 20, 2019      | Display density, Design and UX changes         |
+| 0.7       | Danail Marinov   | Mar 26, 2019      | Display density, Design and UX changes-update        |
+| 0.8       | Danail Marinov   | Apr 24, 2019      | No items found screen        |
+| 0.9       | Danail Marinov   | July 24, 2019     | Move Column and Pinning Behavior within ESF dialog   |
+| 1.0       | Tacho Zhelev     | August 6, 2019    | Developer user stories   |
+| 1.1       | Dimitar Dimitrov | July 31, 2020     | Developer user stories   |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -38,7 +39,7 @@ The Excel Style Filtering allow users to execute filtering based on the experien
 ## <a name='user-stories'>3. User Stories</a>
 As a developer, I want to:
 * load unique column values on demand (remotely).
-* provide custom templates for the column pinning, column hiding, column moving and column sorting inside the dialog.
+* provide custom templates for column operations and filter operations inside the dialog and include some or all of the ESF UI components
 * be able to host the Excel style filtering dialog outside of the grid.
 
 As an end user, I want to:
