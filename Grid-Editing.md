@@ -205,10 +205,12 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should close the row editing overlay on column hiding.
   * Should show the updated value when showing the column again.
 * Events:
-  * Should properly emit 'onRowEditDone' event - Button Click.
-  * Should properly emit 'onRowEditCancel' event - Button Click.
-  * Should properly emit 'onRowEditDone' event - Filtering.
-  * Should properly emit 'onRowEditDone' event - Sorting.
+  * Should properly emit 'onRowEdit' event - Button Click.
+  * Should properly emit 'onRowEditCancel' event - Cancel Button Click.
+  * Should properly emit 'onRowEditCancel' event - Sorting.
+  * Should properly emit 'onRowEdit' event - Filtering.
+  * Should properly emit 'rowEditDone' event if there is a change made - Button Click.
+
 * Column editable property:
   * Default column editable value is true, when row editing is enabled.
 * Row Editing Overlay:
