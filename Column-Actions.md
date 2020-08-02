@@ -17,6 +17,7 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | Version | User             | Date             | Notes                                     |
 |--------:|------------------|------------------|-------------------------------------------|
 | 0.1     | Stamen Stoychev  | July 1, 2020     | Initial draft                             |
+| 0.2     | Stamen Stoychev  | August 2, 2020   | Finalizing spec                              |
 
 ### Objectives
 Allow users to create a simple dropdown component containing a list of grid columns with checkboxes controlling one of their boolean properties.
@@ -45,13 +46,27 @@ End user:
 
 ### 3.2. Developer Experience
 
-Developers that need to display the igxColumnActionsComponent may do it with the following template:
+Developers that need to display the igxColumnActions component may do it with the following template:
 
 ```html
 <igx-column-actions IgxColumnActionsBase></igx-column-actions>
 ```
 
+Here the `IgxColumnActionsBase` represents one of its derivative directives - `IgxColumnPinning`, `IgxColumnHiding` or a custom one. The directives inject the component and assign their instance to the public property `actionsDirective` so that they may be accessed through an interface determined by the `IgxColumnActionsBase` by the IgxColumnActions component.
+
+The directives expose functions/properties that determine:
+
+- Which columns have the specified action allowed
+- What should check and uncheck do
+- What should check all/uncheck all do
+- The button strings
+- Some specifics such as pinning showing only top level columns in multi-column header scenario
+
+Users should be able to implement an IgxColumnActionsBase derivative that controls other column properties (selection, groupby, etc) by simply implementing all abstract methods inherited.
+
 #### Migration from igxColumnHidingComponent and igxColumnPinningComponent to igxColumnActionsComponent
+
+If users need to migrate from the old components to the new one, they have to be aware of the following API name changes and some breaking ones.
 
 | Current Name         | Future Name              |
 |----------------------|--------------------------|
@@ -66,7 +81,7 @@ Developers that need to display the igxColumnActionsComponent may do it with the
 Breaking changes
 
  - columnItems - from the list of checked columns to a list of shown columns
-
+- onColumnVisibilityChanged event - removed
 
 ### 3.3. Globalization/Localization
 
@@ -79,7 +94,7 @@ Breaking changes
 | columnHidingTitle   | Text to apply as the title input for the hiding actions component  | empty              |
 | columnPinningTitle  | Text to apply as the title input for the pinning actions component | empty              |
 
-`igxGridToolbar` exposes a an additional input affecting the defaults of the column actions components. This defaults to a localizable string.
+`igxGridToolbar` exposes an additional input affecting the defaults of the column actions components. This defaults to a localizable string.
 
 | Input               | Description                               | Default                                |
 |---------------------|-------------------------------------------|----------------------------------------|
@@ -119,6 +134,14 @@ It includes:
 > **Note:** Columns that have the associated action disabled ***do not***  appear in the list.
 
 ### 3.5. Navigation
+
+Navigation is achieved by <kbd>TAB</kbd> and <kbd>SHIFT</kbd> + <kbd>TAB</kbd>. The tab sequence is:
+- Filter field
+- Each of the checkboxes representing columns
+- The check all button
+- The uncheck all button
+
+Toggle is achieved with <kbd>ENTER</kbd>.
 
 ### 3.6. API
 
@@ -162,9 +185,7 @@ It includes:
 
 #### Outputs
 
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| onColumnPinning | Emitted when pinning is requested, before the execution completes. Users may edit the arguments.insertAtIndex property to change the position of the column in the pinned area. | | column: `IgxGridColumnComponent`, insertAtIndex: `number` |
+N/A
 
 ## <a name='aria-support'>4. ARIA Support</a>
 Filter Input element has:
@@ -179,7 +200,7 @@ Checkboxes have:
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes|
 |--|--|
-| Column Pinning is only available in grids with horizontal scrollbars | Pinning only makes sense when the grid can be scrolled horizontally |
+
 
 ## <a name='references'>6. References</a>
 > **Specify all referenced external sources, incl. competitors’ links. Remove before publishing outside Infragistics**
