@@ -89,6 +89,8 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 `onRowEditCancel` - emitted when row edit is exited and the changes **are not** committed.
 
+`rowEditDone` - emitted after a row has been edited and new row's value **has been** committed.
+
 ### Directives:
 * [igxRowEditText] - reference template for row editing ovelray text
 * [igxRowEditActions] - reference template that holds buttons 
