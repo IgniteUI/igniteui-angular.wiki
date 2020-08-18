@@ -159,10 +159,10 @@ A
 
 | Key           | Result                                                                     |
 | ------------- | -------------------------------------------------------------------------- |
-| Arrow up      | Move the splitter element up                                               |
-| Arrow down    | Move the splitter element down                                             |
-| Arrow left    | Move the splitter element left                                             |
-| Arrow right   | Move the splitter element right                                            |
+| Arrow up      | Move the splitter element 10 px up                                         |
+| Arrow down    | Move the splitter element 10 px down                                       |
+| Arrow left    | Move the splitter element 10 px left                                       |
+| Arrow right   | Move the splitter element 10 px right                                      |
 | Ctrl + Arrow  | Expand/Collapse a pane with regard to the direction indicated by the arrow |
 
 
