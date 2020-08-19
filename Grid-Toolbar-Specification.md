@@ -64,7 +64,8 @@ The IgxGrid's toolbar is located at the top of the IgxGrid matching its width an
 
 - Story 1: As an end-user, I want to interact with the UI in the toolbar area and trigger the associated grid features, so that I can display the grid in the way I need.
 - Story 2: As an end-user, I want to be able to interact with the grid even if some actions triggered by the toolbar are taking longer than others e.g. exporting a large set of data so that I am not stuck waiting for them to complete.
-- Story 3: As an end-user, I want to have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running, so that I know something is in progress and can note once it is finished 
+- Story 3: As an end-user, I want to have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running, so that I know something is in progress and can note once it is finished
+
 ![](https://i.ibb.co/5MQ5HwC/export.png)
 
 ## <a name='functionality'>3. Functionality</a>
