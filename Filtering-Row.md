@@ -248,6 +248,12 @@ Narrow (below 432px):
 
 <a href="https://imgbb.com/"><img src="https://i.ibb.co/DgkghxX/short.png" alt="short" border="0"></a>
 
+### **16.Display density**
+
+The row filtering should respect the grid display density out of the box, adjusting its row height to match the grid row height accordingly and tweaking components that reside in it e.g. inputs, buttons, and chips when necessary (see compact variant).
+
+![](https://i.ibb.co/rM2XGFd/Row-Filter-Display-Density.png)
+
 
 ### Test Scenarios
 **Automation**
