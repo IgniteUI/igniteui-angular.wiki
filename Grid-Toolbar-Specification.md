@@ -66,7 +66,7 @@ The IgxGrid's toolbar is located at the top of the IgxGrid matching its width an
 - Story 2: As an end-user, I want to be able to interact with the grid even if some actions triggered by the toolbar are taking longer than others e.g. exporting a large set of data so that I am not stuck waiting for them to complete.
 - Story 3: As an end-user, I want to have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running, so that I know something is in progress and can note once it is finished
 
-![](https://i.ibb.co/5MQ5HwC/export.png)
+![](https://i.ibb.co/Cpy7ChX/export.png)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -87,7 +87,7 @@ https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/
 <a href="https://ibb.co/WVPZ0DT"><img src="https://i.ibb.co/7kRPQg9/V3-Sample.png" alt="V3-Sample" border="0"></a>
 
 When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom always matches that of the toolbar. The progress bar uses (secondary,500) without stripes.
-![](https://i.ibb.co/WGQgjZ2/ezgif-com-video-to-gif.gif)
+![](https://i.ibb.co/S6wtbYz/export-animated.gif)
 
 3.2. Developer Experience 
 
