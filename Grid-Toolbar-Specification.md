@@ -86,7 +86,7 @@ https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/
 
 <a href="https://ibb.co/WVPZ0DT"><img src="https://i.ibb.co/7kRPQg9/V3-Sample.png" alt="V3-Sample" border="0"></a>
 
-When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom is always 1px below that of the toolbar so that it appears on top of the border normally present. The progress bar is 2px high in every theme and uses the toolbar background color for its base and secondary,500 without stripes for the track.
+When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom is always 1px below that of the toolbar so that it appears on top of the border normally present. The progress bar is 2px high and without border radius in every theme and uses the toolbar background color for its base and secondary,500 without stripes for the track.
 ![](https://i.ibb.co/S6wtbYz/export-animated.gif)
 
 3.2. Developer Experience 
