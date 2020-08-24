@@ -59,14 +59,31 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to add rows of data in a grid, so that I can create new data records  [prototype](www.example.com)
- - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so  [prototype](www.example.com)
- - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  [prototype](www.example.com)
- - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  [prototype](www.example.com)
- - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  [prototype](www.example.com)
- - Story 6: As an end-user, I want to have a visual indication where a row will be added so that I have correct expectations  [prototype](www.example.com)
- - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added  [prototype](www.example.com)
- - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to add rows of data in a grid, so that I can create new data records  
+
+ - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so  
+
+![](https://i.ibb.co/Jvp0t6p/Row-Add-Action-Strip.png)
+
+ - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  
+
+![](https://i.ibb.co/7zgFBhs/Add-Row-UI.png)
+
+ - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  
+
+ - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  
+
+ - Story 6: As an end-user, I want to have a visual indication where a row will be added so that I have correct expectations  
+
+![](https://i.ibb.co/xLJLXBg/Add-Row-Indicator.png)
+
+ - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added 
+
+![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
+
+ - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  
+
+![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -74,7 +91,13 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
+> ** When used in a TreeGrid the Add Row feature provides options to either insert the new row as a sibling at the same level for which the action strip is shown or as a child of it. In both cases, it is added as the last element at the bottom of the data island. [prototype](https://cloud.indigo.design/share/7r5y33t0bkrq)
+
+> ** When used in a Hierarchical Grid the feature can be enabled for each grid in the hierarchy individually. 
+
+> ** Once a row is added any data operations over the grid such as sorting, filtering, and group by are carried over the new row as well. The Add Row UI respects the grid display density and always takes twice the height of a grid row.
+
+> ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
 
 > ** End-to-end user experience[prototype](https://cloud.indigo.design/share/bzex7152n4rf)
 
