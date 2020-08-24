@@ -15,7 +15,7 @@
 
 **Developer Name**
 
-Stefan Ivanov
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
@@ -32,7 +32,7 @@ Stefan Ivanov
 | 1       | Stefan Ivanov                      | 22.08.2020        | Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
-
+The Add Row functionality of the Grid provides the interface for inserting a new row of data that is input by the end-user field after field at the time of creation.
 
 ### Objectives
 > **Define the high-level goals**
