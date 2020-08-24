@@ -78,9 +78,6 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 ![](https://i.ibb.co/xLJLXBg/Add-Row-Indicator.png)
 
  - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added 
-
-![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
-
  - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  
 
 ![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
@@ -99,9 +96,9 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 > ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
 
-> ** End-to-end user experience[prototype](https://cloud.indigo.design/share/bzex7152n4rf)
+> ** End-to-end user experience. [prototype](https://cloud.indigo.design/share/bzex7152n4rf)
 
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://i.ibb.co/FX3ZxhF/Handoff.png)
 
 3.2. Developer Experience 
 
