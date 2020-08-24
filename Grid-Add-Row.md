@@ -53,15 +53,20 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to allow the addition of data rows via a property, so that I can let users insert records like in excel
  - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
  - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to add rows of data in a grid, so that I can create new data records  [prototype](www.example.com)
+ - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so  [prototype](www.example.com)
+ - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  [prototype](www.example.com)
+ - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  [prototype](www.example.com)
+ - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  [prototype](www.example.com)
+ - Story 6: As an end-user, I want to have a visual indication where a row will be added so that I have correct expectations  [prototype](www.example.com)
+ - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added  [prototype](www.example.com)
+ - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  [prototype](www.example.com)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -70,7 +75,9 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 3.1. End-User Experience 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
+
 > ** End-to-end user experience[prototype](www.example.com)
+
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
 3.2. Developer Experience 
