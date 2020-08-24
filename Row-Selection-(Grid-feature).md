@@ -25,27 +25,21 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `igx-grid` should support selection of one or more rows.
+The `igx-grid` should support the selection of one or more rows.
 
-The `igx-grid` should support selection of one or more rows, through a checkbox that is preceding all other columns in the row. Clicking the checkbox will select/deselect the row, and selection will not happen when clicking any other cell in the row. Checkbox column will be fixed, which will leave it visible, even a horizontal scrollbar is presented.
+The `igx-grid` should support the selection of one or more rows, through a checkbox that is preceding all other columns in the row. Clicking the checkbox will select/deselect the row, and selection will not happen when clicking any other cell in the row. The checkbox column will be fixed, which will leave it visible, even a horizontal scrollbar is presented.
 
 ## <a name='user-stories'>2. User Stories</a>
 
-#### As an end user, I want to
+#### As an end-user, I want to
 * to select/deselect grid rows, using a checkbox
-* to select/deselect checkbox, using space key
-* the checkbox column t
-
-
-
-
-
-o be always the first column
+* to select/deselect the checkbox, using the space key
+* the checkbox column to be always the first column
 * the checkbox column to be always visible
-* to have checkbox in header that will select/deselect all visible rows
-* the header checkbox to have indeterminate state, which will be visible, when 1 or more, but but not all the rows are selected
+* to have checkbox in the header that will select/deselect all visible rows
+* the header checkbox to have indeterminate state, which will be visible, when 1 or more, but not all the rows are selected
 * preserve selection, even the selected rows are out of visual scope
-* filter grid data, then use the header checkbox to select all visible rows. When filter is cleared, then only the previously filtered items are selected
+* filter grid data, then use the header checkbox to select all visible rows. When the filter is cleared, then only the previously filtered items are selected
 * if filtering is applied then header checkbox will show state only for the filtered items, and clicking the header checkbox will select all filtered items, and will make the header checkbox selected (not indeterminate state, because it will not be related to all the items)
 * if paging is enabled in the grid then selecting header checkbox will select all the rows on all the pages
 * if hiding is enabled and all columns are hidden, then header and row selections are hidden too.
@@ -55,12 +49,12 @@ o be always the first column
 #### As a developer, I want to
 * get/set selected rows using their identifiers (primaryKey or rowData)
 * select/deselect all rows
-* be notified, when selection has changed
+* be notified, when the selection has changed
 * select/deselect single rowComponent
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. End User Experience
+3.1. End-User Experience
 
 Users are able to select and deselect row, using a checkbox, that is pinned at the start of the row.
 
@@ -72,7 +66,7 @@ Enabling the row selection behavior in the grid is as easy as:
 <igx-grid #grid [data]="localData" [rowSelectable]="true"></igx-grid>
 ```
 
-Developers are able to programmatically select/deselect rows. The identification of the rows, happen according the the grid primaryKey.
+Developers are able to programmatically select/deselect rows. The identification of the rows happens according to the grid primaryKey.
 
 Selection of rows is as easy as:
 
@@ -93,13 +87,14 @@ public rowSelection(args) {
 }
 ```
 
-3.3 Other igxGrid features integration
+3.3 Other igxGrid features integration:
    - Filtering
    - Sorting
    - Paging
    - Pinning
+   - [Group By](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification)
 
-Row selection should preserve selection, during data operations, like the one above. When a grid data is filtered and then header checkbox is selected, only the visible items should be added to the selection. The same is not valid for paging - when header checkbox is clicked then all the items on all the pages are selected.
+Row selection should preserve selection, during data operations, like the one above. When a grid data is filtered and then the header checkbox is selected, only the visible items should be added to the selection. The same is not valid for paging - when the header checkbox is clicked then all the items on all the pages are selected.
 
 3.4. Keyboard Interaction
 
@@ -143,10 +138,10 @@ Focusing the checkbox will apply focus state to the checkbox, while the containe
 *Note:* cell selection will trigger onSelection and not onRowSelectionChange
 
 ## <a name='aria-support'>4. ARIA Support</a>
-The following components gets the corresponding aria attributes
+The following components get the corresponding aria attributes
 *  row - aria-selected
 *  header checkbox - aria-checked, aria-label="(De)Select all"/"(De)Select all filtered"
-*  row checkbox - aria-checked, aria-label="(De)Select row with key ${primaryKey}"/"(De)Select row"; when primary key is omitted, then it's not possible to describe row as a string
+*  row checkbox - aria-checked, aria-label="(De)Select row with key ${primaryKey}"/"(De)Select row"; when the primary key is omitted, then it's not possible to describe row as a string
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
@@ -154,8 +149,8 @@ Following the Material Design Guidelines the following setting where omitted, to
 All the below can be achieved, using the row selection API.
 
 * the only mode of selection will be multiple
- - single selection will be achieved using the onSelection event and its arguments that are holding not only cell, but also row data.
-* the only way to select row, will be through the checkbox.
+ - single selection will be achieved using the onSelection event and its arguments that are holding not only the cell, but also row data.
+* the only way to select a row, will be through the checkbox.
 * checkbox will be always rendered (along with the header one)
 
 ## <a name='references'>6. References</a>
