@@ -5,11 +5,25 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test Scenarios](#testing)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
 
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+**Designer Name**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Design Manager Name | Date: 
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date: 
 
 ## Revision History
 
@@ -33,7 +47,7 @@ igxGrid Group By allows developers to enable grouping of records based on the eq
 
 ### Objectives
 
-The feature includes the following :
+The feature includes the following:
 
 - Integration with sorting as grouping requires sorting to be performed on grouped columns
 - UI for choosing the property (column) to group by
@@ -44,34 +58,34 @@ The feature includes the following :
 - Templating for the group records
 - Per-group summaries
 
+
 ## <a name='user-stories'>2. User Stories</a>
 
 
-Developer:
+**Developer stories:**
 
- - Should be able to configure the columns that can be grouped and their sort direction
- - Should be able to initially group columns
- - Should be able to group or ungroup columns at run-time
- - Should be able to configure the group rows initial expand/collapse state
- - Should be able to expand/collapse group rows at run-time
+ - Story 1: As a developer, I want to configure the columns that can be grouped and their sort direction.
+ - Story 2: As a developer, I want to initially group columns.
+ - Story 3: As a developer, I want to group or ungroup columns at run-time.
+ - Story 4: As a developer, I want to configure the group rows initial expand/collapse state.
+ - Story 5: As a developer, I want to expand/collapse group rows at run-time.
 
-End user:
+**End-user stories:**
 
- - Should be able to group columns in order to see similar data
- - Should be able to ungroup columns 
- - Should be able to collapse grouped data that I'm not interested in
- - Should be able to expand grouped data that I'm interested in
- - Should be able to see summary information of the grouped data
- - Should be able to sort the grouped data
- - Should be able to navigate through the data using Paging functionality
- - Should be able to modify the grouped data
- - Should be able to re-order the grouped columns
+ - Story 1: As an end-user, I want to group columns, so that I can see similar data.
+ - Story 2: As an end-user, I want to ungroup columns.
+ - Story 3: As an end-user, I want to collapse grouped data that I'm not interested in.
+ - Story 4: As an end-user, I want to expand grouped data that I'm interested in.
+ - Story 5: As an end-user, I want to see summary information of the grouped data.
+ - Story 6: As an end-user, I want to sort the grouped data.
+ - Story 7: As an end-user, I want to navigate through the data using Paging functionality.
+ - Story 8: As an end-user, I want to modify the grouped data.
+ - Story 9: As an end-user, I want to re-order the grouped columns.
 
-### Acceptance criteria 
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. End User Experience
+3.1. End-User Experience
 
 ### Default view of the Group By Bar
 ![00-grouping_default](https://user-images.githubusercontent.com/13866657/40421472-bdcbca92-5e94-11e8-86ed-8d135d92ae41.png)
@@ -82,7 +96,7 @@ End user:
 ### When all groups are minimized
 ![02-grouping_allgroupsminimized](https://user-images.githubusercontent.com/13866657/40421475-be293542-5e94-11e8-8e12-b882f4b47bb2.png)
 
-### When the groups are expanded. 
+### When the groups are expanded 
 Note there is an icon in the header that collapses/expands groups
 ![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40421474-be0b6792-5e94-11e8-8992-244d857f7a1c.png)
 
@@ -98,7 +112,7 @@ Note there is an icon in the header that collapses/expands groups
 ### Pinning Included
 ![05-grouping_withpinning](https://user-images.githubusercontent.com/13866657/40421478-be8833f8-5e94-11e8-8726-e57124640f30.png)
 
-### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering.
+### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering
 ![06-grouping_toolbar](https://user-images.githubusercontent.com/13866657/40421479-beaac85a-5e94-11e8-9b37-c1669758c063.png)
 
 ### Expanded grouped flat grid with `showSummaryOnCollapse`
@@ -107,6 +121,11 @@ Note there is an icon in the header that collapses/expands groups
 ### Collapsed grouped flat grid with `showSummaryOnCollapse`
 
 ![](https://i.ibb.co/ngj64Xy/show-Summary-On-Collapse2.jpg)
+
+### Unselected row in a group
+
+![](https://i.ibb.co/0hxXKqq/01-Unselected-row-in-a-group.jpg)
+
 
 ## VD Specification
 
@@ -303,9 +322,7 @@ When clicking the button the groups are going to be collapse or expand depending
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. User Interface
-
-3.5. Navigation
+3.4. Keyboard Navigation
 
 Elements from the grouping UI participate in the document's tab sequence. Both column chips in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and chips in the toolbar follow the toolbar's one.
 
@@ -322,7 +339,7 @@ Keyboard controls include the following:
    - <kbd>DELETE</kbd> - ungroups the field
    - The seperate elements of the chip are also focusable and can be interacted with using the <kbd>ENTER</kbd> key.
 
-3.6. API
+3.5. API
 
 ### Options
 
@@ -342,12 +359,6 @@ Keyboard controls include the following:
    | Name         | Description                                          | Type          | Default value | Valid values    |
    |--------------|------------------------------------------------------|---------------| --------------|-----------------|
    | groupable    | Controls if the column may be grouped through the UI | `boolean`     | `false`       |                 |
-
-
-### Properties
-
-| Name            | Description                                       | Type                        |
-|-----------------|---------------------------------------------------|-----------------------------|
 
 ### Methods
 
@@ -369,104 +380,109 @@ Keyboard controls include the following:
 |----------------|--------------------------------------------------|------------|----------------------|
 | onGroupingDone | Fires after a new column is grouped or ungrouped | no         | `ISortingExpression` |
 
-## <a name='aria-support'>4. ARIA Support</a>
+## <a name='test-scenarios'>4. Test Scenarios</a>
+
+**Automation**
+
+#### Basic
+
+* Scenario 1: GroupBy allows grouping by columns with different data types:  Number, String, Date and Boolean.
+* Scenario 2: GroupBy allows grouping by multiple columns.
+* Scenario 3: GroupBy allows expanding/collapsing groups.
+* Scenario 4: GroupBy allows changing the order of the groupBy columns.
+* Scenario 5: GroupBy allows setting initially expanded/collapsed state for group rows.
+* Scenario 6: onGroupingDone event fires after a column is grouped/ungrouped and event args contains correct sorting expressions.
+* Scenario 7: GroupBy allows setting a custom template for the group row content.
+* Scenario 8: ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby.
+* Scenario 9: Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
+* Scenario 10: Group area is rendered when groupBy API method is invoked
+* Scenario 11: Group area is rendered when there is a groupable column
+* Scenario 12: GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
+* Scenario 13: roupBy should allow dragging headers and dropping them to group area and transforming them to chips
+* Scenario 14: GroupBy allows reordering chips and reflect their state to the groups state accordingly
+* Scenario 15: GroupBy should allow changing the grouping direction of the groups from the chips
+* Scenario 16: GroupBy should render disabled non-interactable chip for column that does not allow grouping.
+* Scenario 17: Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API
+
+#### Integration
+
+* Sorting
+    * Scenario 1: When sorting is applied on a non-grouped field the data in the existing groups is sorted.
+    * Scenario 2: When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None via the API the grouping for that field is removed.
+    * Scenario 3: When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
+    * Scenario 4: When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
+* Paging 
+    * Scenario 1: When paging is applied the data is split based on flat records + group records view. Page count and page size include both item types.
+    * Scenario 2: Expanding/Collapsing groups affect the page count/page size.
+    * Scenario 3: Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
+    * Scenario 4: If a group spans multiple pages, its group header is rendered only on the first one;
+* Virtualization
+    * Scenario 1: Group rows are virtualized.
+    * Scenario 2: Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
+    * Scenario 3: Group row expansion state is persisted when moving between different virtualization frames.
+    * Scenario 4: Group rows remain static when scrolling horizontally so that their content is always visible.
+* Filtering
+    * Scenario 1: Filtering filters by the data records and renders their related groups. Group expand state is kept intact i.e. if a group row is collapsed and there are data rows that match the filter the group row will still be collapsed after the filtering.
+* Selection
+    * Scenario 1: Group rows cannot be selected, only focused, when clicked or navigated into.
+    * Scenario 2: Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
+    * Scenario 3: When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
+    * Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
+* Row Selectors
+    * Scenario 1: No row selector is rendered for the group rows.
+    * Scenario 2: Group rows are not selected when all data records are selected via the header checkbox.
+* Resizing
+    * Scenario 1: Resizing a column does not break group rows layout.
+* Summaries
+    * Scenario 1: Summaries take into account only the data records. Group rows are disregarded.
+    * Scenario 2: There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
+* Hiding
+    * Scenario 1: Hiding/Showing a column does not break group rows layout.
+* Pinning
+    * Scenario 1: Pinning/Unpinning a column does not break group rows layout.
+* Updating
+    * Scenario 1: After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
+    * Scenario 2: Deleting via the API all items from  a group should remove the group row as well.
+    * Scenario 3: Adding new records via the API should include them in the correct group.
+    * Scenario 4: Updating records via the API should move them to the correct group.
+
+
+**Manual**
+
+#### Basic
+
+* Scenario 1: Test with `displayDensity`: `compact`, `cosy`, `comfortable`.
+* Scenario 2: Test grouping of columns using touch gestures (column can be dragged and dropped in the grouping area using touch).
+* Scenario 3: Test expand/collapse of group rows using touch.
+* Scenario 4: Test initially grouped columns correctly displayed inside the group area
+* Scenario 5: Test changing sorting direction of the grouped columns using the group area on desktop and touch.
+* Scenario 6: Test changing grouping order by dragging chips around inside the group area on desktop and touch.
+* Scenario 7: Test group chips spanning on a new row when there are too many chips to fit in the group area on desktop and touch.
+* Scenario 8: Test grouping by dragging a column when chips are spanned on multiple rows on desktop and touch.
+* Scenario 9: Test changing grouping order by dragging chips around inside the group area when chips are spanned on multiple rows on desktop and touch.
+* Scenario 10: Test keyboard navigation inside the group area.
+
+#### Integration
+
+* Column Moving
+    * Scenario 1: Test drag and drop a column inside the group area that is not groupable should not group that column.
+    * Scenario 2: Test drag and drop a chip from the group area over a column header should not display Column Moving drop icon and should not move columns.
+
+
+## <a name='accessibility'>5. Accessibility</a>
+
+> **ARIA Support**
 
 1. `aria-expanded` (`true`|`false`) for each group row
 2. `aria-describedby` (grid id and column name) for each group row
 3. `aria-selected` for selectable elements
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes |
 |-------------|------------------|
 | The predefined `igxGrid` styles allow for up to 10 (ten) levels of grouping | |
 | Horizontal touch scrolling works only on data rows, because the group rows are fixed in the view area | |
 
 
-## <a name='testing'>6. Test Scenarios</a>
-
-### Automation
-
-#### Basic
-
-* GroupBy allows grouping by columns with different data types:  Number, String, Date and Boolean.
-* GroupBy allows grouping by multiple columns.
-* GroupBy allows expanding/collapsing groups.
-* GroupBy allows changing the order of the groupBy columns.
-* GroupBy allows setting initially expanded/collapsed state for group rows.
-* onGroupingDone event fires after a column is grouped/ungrouped and event args contains correct sorting expressions.
-* GroupBy allows setting a custom template for the group row content.
-* ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby.
-* Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
-* Group area is rendered when groupBy API method is invoked
-* Group area is rendered when there is a groupable column
-* GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
-* GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
-* GroupBy allows reordering chips and reflect their state to the groups state accordingly
-* GroupBy should allow changing the grouping direction of the groups from the chips
-* GroupBy should render disabled non-interactable chip for column that does not allow grouping.
-* Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API
-
-#### Integration
-
-* Sorting
-    * When sorting is applied on a non-grouped field the data in the existing groups is sorted.
-    * When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None via the API the grouping for that field is removed.
-    * When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
-   * When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
-* Paging 
-    * When paging is applied the data is split based on flat records + group records view. Page count and page size include both item types.
-    * Expanding/Collapsing groups affect the page count/page size.
-    * Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
-    * If a group spans multiple pages, its group header is rendered only on the first one;
-* Virtualization
-    * Group rows are virtualized.
-    * Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
-    * Group row expansion state is persisted when moving between different virtualization frames.
-    * Group rows remain static when scrolling horizontally so that their content is always visible.
-* Filtering
-    * Filtering filters by the data records and renders their related groups. Group expand state is kept intact i.e. if a group row is collapsed and there are data rows that match the filter the group row will still be collapsed after the filtering.
-* Selection
-    * Group rows cannot be selected, only focused, when clicked or navigated into.
-    * Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
-    * When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
-    * When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
-* Row Selectors
-    * No row selector is rendered for the group rows.
-    * Group rows are not selected when all data records are selected via the header checkbox.
-* Resizing
-    * Resizing a column does not break group rows layout.
-* Summaries
-    * Summaries take into account only the data records. Group rows are disregarded.
-    * There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
-* Hiding
-    * Hiding/Showing a column does not break group rows layout.
-* Pinning
-    * Pinning/Unpinning a column does not break group rows layout.
-* Updating
-    * After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
-    * Deleting via the API all items from  a group should remove the group row as well.
-    * Adding new records via the API should include them in the correct group.
-    * Updating records via the API should move them to the correct group.
-
-### Manual
-
-#### Basic
-* Test with `displayDensity`: `compact`, `cosy`, `comfortable`.
-* Test grouping of columns using touch gestures (column can be dragged and dropped in the grouping area using touch).
-* Test expand/collapse of group rows using touch.
-* Test initially grouped columns correctly displayed inside the group area
-* Test changing sorting direction of the grouped columns using the group area on desktop and touch.
-* Test changing grouping order by dragging chips around inside the group area on desktop and touch.
-* Test group chips spanning on a new row when there are too many chips to fit in the group area on desktop and touch.
-* Test grouping by dragging a column when chips are spanned on multiple rows on desktop and touch.
-* Test changing grouping order by dragging chips around inside the group area when chips are spanned on multiple rows on desktop and touch.
-* Test keyboard navigation inside the group area.
-
-#### Integration
-
-* Column Moving
-    * Test drag and drop a column inside the group area that is not groupable should not group that column.
-    * Test drag and drop a chip from the group area over a column header should not display Column Moving drop icon and should not move columns.
-
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources.**
+> **Specify all referenced external sources**
