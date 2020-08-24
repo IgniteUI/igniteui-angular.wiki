@@ -35,7 +35,8 @@
 The Add Row functionality of the Grid provides the interface for inserting a new row of data that is input by the end-user field after field at the time of creation.
 
 ### Objectives
-> **Define the high-level goals**
+> **Inserting additional rows of data should be an easy and intuitive experience that feels like belonging to the grid. Added rows should appear after the last row in the current context and there should be a clear indication that sets the correct expectation about this position. While the user puts in data, the record is not subjected to filtering, sorting and similar data operations, this happens once the row addition completes with a confirming action, when also a Snackbar notification is shown confirming the addition.**
+
 > **End-to-end user experience [prototype](www.example.com)**
 
 ### Acceptance criteria 
