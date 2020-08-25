@@ -38,6 +38,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 - select multiple days in more than one month
 - pick a range of dates
 - pick a range of dates spanning more than one month
+- display week numbers
 - provide localization capabilities
 - provide date formatting capabilities
 - format views 
@@ -64,7 +65,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 > Story 6: As a citizen developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
 
 
-> Story 7: As a citizen developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year and day with the keyboard.
+> Story 7: As a citizen developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
 
 
 > Story 8: As a citizen developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
@@ -74,6 +75,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 
 > Story 10: As a citizen developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
+
+
+> Story 11: As a developer, I want to provide week numbers and the property will be visible or nonvisible so that I give users the option to see the week number when they pick any date.
 
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
@@ -112,6 +116,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 
 > Story 8: As an end user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
+
+
+> Story 9: As an end-user, I want to see the week numbers, so that I know the date I picked to which week it belongs to.
 
 
 ### Integration scenarios
