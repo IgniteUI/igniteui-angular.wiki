@@ -28,7 +28,7 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stefan Ivanov   | Oct 11, 2019      | Initial draft           |
-| 0.2       | Stefan Ivanov   | Aug 25, 2019      | API spec                |
+| 0.2       | Diyan Dimitrov  | Aug 25, 2019      | API spec                |
 
 
 ## <a name='revision-history'>2. Overview</a>
