@@ -119,7 +119,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 > Story 8: As an end user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
 
 
-> Story 9: As an end-user, I want to see the week numbers, so that I know the date I picked to which week it belongs to.
+> Story 9: As an end-user, I want to see the week numbers, so that I know for the date I picked to which week it belongs.
 
 
 ### Integration scenarios
