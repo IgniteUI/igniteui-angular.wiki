@@ -69,7 +69,7 @@ The feature includes the following:
  - Story 3: As a developer, I want to group or ungroup columns at run-time.
  - Story 4: As a developer, I want to configure the group rows' initial expand/collapse state.
  - Story 5: As a developer, I want to expand/collapse group rows at run-time.
- - Story 6: As a developer, I expect group rows to be selected/deselected via rowSelection property.
+ - Story 6: As a developer, I expect that group rows can trigger selection/deselection of all elements in the group out of the box with row selection.
 
 **End-user stories:**
 
