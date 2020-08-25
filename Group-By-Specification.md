@@ -361,7 +361,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 |<kbd>SPACE</kbd>| Changes the sorting direction|
 |<kbd>DELETE</kbd>| Ungroups the field|
 |<kbd>ENTER</kbd>| Focus on the separate elements of the chip|
-
+|<kbd>SPACE</kbd>| Selects the group row|
 
 
 3.5. API
