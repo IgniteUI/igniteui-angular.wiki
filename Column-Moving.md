@@ -1,3 +1,10 @@
+## Revision history
+
+| Version   | User                | Date         | Notes         |
+| --------: | ------------------- | ------------ | ------------- |
+| 0.9       | Stefana Andreeva | 25.06.2018 | Column Moving Specification  |
+| 1.0       | Hristo Anastasov | 25.08.2020 | Add API method to move column  |
+
 # Column Moving Specification 
 
 ### Contents
@@ -9,7 +16,7 @@
 
 ### Objectives
 
-Column moving provides means for reordering columns interactively via a standard drag/drop mouse gesture. 
+Column moving provides means for reordering columns interactively via a standard drag/drop mouse gestures or to move column to a specified index in the collection.
 
 ## <a name='user-stories'>1. User Stories</a>
 
@@ -35,16 +42,23 @@ Column moving provides means for reordering columns interactively via a standard
 
 * As an end user, I want to be able to move columns interactively on a touch device.
 
+* As an end user, I want to be able to move/set the visible index of a column.
+
 
 ## <a name='functionality'>2. Functionality</a>
 
 ### 2.1. End User Experience 
+
+#### 2.1.1 Drag and drop
 
 End users should be able to move/reorder columns according to their needs. Moving a column is performed via dragging the header cell. Only deferred column moving is supported, there is no immediate preview of the potential column position while dragging it to the new location. A copy of the header appears under the mouse as soon as the end user starts dragging the header. A drop indicator appears between two columns to notify the end user that the column can be dropped and therefore moved to that new location. The dragged header copy (ghost image) contains additional indication of what action can be performed - reordering, pinning, scrolling, block.
 
 Canceling the drag operation is performed by either hitting the ESCAPE key, or dropping the header on a non-interactive area, i.e. outside the grid header area. 
 
 End users should be able to move a column to a location that is outside the view port. Dragging and holding the header over the right or left edge of the view port, will cause the grid to automatically scroll the columns that are not currently in view.
+
+#### 2.1.2 API
+End users should be able to move/set the visible index of a column. The 'move' method is exposed by the `IgxColumnComponent` and `moveColumn` is exposed by the `IgxGridBaseDirective`.
 
 **Multi-column headers** - only columns from the same level can be reordered.
 
@@ -57,16 +71,15 @@ End users should be able to move a column to a location that is outside the view
 **Cell editing** - edit mode should be exited when column moving starts, the value being entered is ignored.
 
 
-
 ### 2.2. Developer Experience 
 Column moving is enabled via setting the `movable` input of the `igx-column`:
 ```html
 <igx-column [field]="'ID'" width="100px" [movable]="true"></igx-column>
 ```
 
-Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` events of the `igx-grid`:
+Developers can subscribe to `onColumnMovingStart` and `onColumnMovingEnd` events of the `igx-grid`:
 ```html
-<igx-grid (onColumnMovingStarted)="moveStarted($event)" (onColumnMovingEnded)="moveEnded($event)">
+<igx-grid (onColumnMovingStart)="moveStart($event)" (onColumnMovingEnd)="moveEnd($event)">
     <igx-column [field]="'ID'" [movable]="true"></igx-column>
     <igx-column [field]="'Name'" [movable]="true"></igx-column>
 </igx-grid>
@@ -91,7 +104,19 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 
    | Name        | Description                | Return type                                     | Parameters           |
    |-------------|----------------------------|-------------------------------------------------|----------------------|
-   |             |                            |                                                 |                      |
+   | moveColumn | Moves a column next to the specified target column. Third parameter defines whether the column moved should be moved after or before the target column.| void | column: IgxColumnComponent, dropTarget: IgxColumnComponent, pos: DropPosition enum |
+   | move| Sets the visible index of the column.| void | index: number |
+
+Examples:
+
+```typescript
+const grid = this.grid1;
+const idColumn = grid.getColumnByName('ID');
+const nameColumn = grid.getColumnByName('ID');
+idColumn.move(2);
+
+grid.moveColumn(idColumn, nameColumn, DropPosition.AfterDropTarget);
+```
 
 ### Outputs
 
@@ -99,13 +124,18 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
 
 |Name             | Description               | Cancelable                                      | Arguments            |
 |-----------------|---------------------------|-------------------------------------------------|----------------------|
-|                 |                           |                                                 |                      |
+| onColumnMovingStart | Emitted when column moving starts. | false | IColumnMovingStartEventArgs |
+| onColumnMoving | Emitted during the column moving operation. | true | IColumnMovingEventArgs |
+| onColumnMovingEnd | Emitted after column moving ended. | false | IColumnMovingEndEventArgs |
+
+
 
 ## <a name='test-scenarios'>3. Test Scenarios</a>
 
 ### Basic Feature Scenarios
 * Columns can be reordered programmatically. All column collections (pinnedColumn, unpinnedColumn, columnList) are reset 
   accordingly.
+* If there are 3 pinned columns and an unpinned column is moved programatically to index 2, column will be moved and will not be pinned.
 * Only movable columns' headers are draggable. All other headers are valid drop targets. All other parts of the grid are 
   not valid drop targets (including row selector header: it's neither draggable nor a valid drop target).
 * Drop indicators (between headers) are shown/hidden correctly on drag enter and drag leave.
@@ -153,7 +183,7 @@ Developers can subscribe to `onColumnMovingStarted` and `onColumnMovingEnded` ev
   - pinned column is unpinned if dragging/dropping it inside unpinned columns area;
   - pinning via drag/drop is forbidden if pinned area will exceed the max allowed width (hidden columns widths are 
   included);
-  - pinning both, programatically and interactively via drag/drop, work fine together;
+  - pinning both, programmatically and interactively via drag/drop, work fine together;
 * **Column moving and multi column headers** - reordering only columns on the same level.
 * **Column moving and column hiding** - hidden columns preserve their places when reordering column.
 * **Column moving and group-by** - column moving is still possible after grouping a column. group-by + column moving + 
