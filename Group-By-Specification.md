@@ -15,11 +15,11 @@
 
 **Developer Name**
 
-**Designer Name**
+**Yoanna Ivanova**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Stefan Ivanov | Date: 
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
@@ -70,6 +70,7 @@ The feature includes the following:
  - Story 4: As a developer, I want to configure the group rows' initial expand/collapse state.
  - Story 5: As a developer, I want to expand/collapse group rows at run-time.
  - Story 6: As a developer, I want to select/deselect group rows.
+ - Story 6: As a developer, I expect group rows to be selected/deselected via rowSelection property.
 
 **End-user stories:**
 
@@ -347,18 +348,21 @@ When clicking the button the groups are going to be collapse or expand depending
 
 Elements from the grouping UI participate in the document's tab sequence. Both column chips in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and chips in the toolbar follow the toolbar's one.
 
-Keyboard controls include the following:
 
 - For group rows (focus should be on the row)
-   - <kbd>Alt</kbd> + &darr; / &rarr; - expands the group
-   - <kbd>Alt</kbd> + &uarr; / &larr; - collapse the group
-
 - For group `igxChip` components in the group by area (focus should be on the chip)
-   - <kbd>SHIFT</kbd> + <kbd>LEFT</kbd> - moves the focused chip left, changing the grouping order, if possible
-   - <kbd>SHIFT</kbd> + <kbd>RIGHT</kbd> - moves the focused chip right, changing the grouping order, if possible
-   - <kbd>SPACE</kbd> - changes the sorting direction
-   - <kbd>DELETE</kbd> - ungroups the field
-   - The seperate elements of the chip are also focusable and can be interacted with using the <kbd>ENTER</kbd> key.
+
+|Name|Description|
+|----|-----------|
+|<kbd>Alt</kbd> + &darr; / &rarr;| Expands the group|
+|<kbd>Alt</kbd> + &uarr; / &larr; / &rarr;| Collapse the group|
+|<kbd>SHIFT</kbd> + <kbd>LEFT</kbd> / &larr; / &rarr;| Moves the focused chip left, changing the grouping order, if possible|
+|<kbd>SHIFT</kbd> + <kbd>RIGHT</kbd>| Moves the focused chip right, changing the grouping order, if possible|
+|<kbd>SPACE</kbd>| Changes the sorting direction|
+|<kbd>DELETE</kbd>| Ungroups the field|
+|<kbd>ENTER</kbd>| Focus on the separate elements of the chip|
+
+
 
 3.5. API
 
