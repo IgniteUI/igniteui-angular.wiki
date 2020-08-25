@@ -48,37 +48,37 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 ## User Stories
 
 ### Developer Stories
-> Story 1: As a citizen developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
+> Story 1: As a developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
 
 
-> Story 2: As a citizen developer, I want to implement multiple date selection capability.
+> Story 2: As a developer, I want to implement multiple date selection capability.
 
 
-> Story 3: As a citizen developer, I want to implement a range date selection capability.
+> Story 3: As a developer, I want to implement a range date selection capability.
 
 
-> Story 4: As a citizen developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
+> Story 4: As a developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
 
 
-> Story 5: As a citizen developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
+> Story 5: As a developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
 
 
-> Story 6: As a citizen developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
+> Story 6: As a developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
 
 
-> Story 7: As a citizen developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
+> Story 7: As a developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
 
 
-> Story 8: As a citizen developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
+> Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
 
 
-> Story 9: As a citizen developer, I want to configure the step used to shift to next/previous months displayed.
+> Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
 
 
-> Story 10: As a citizen developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
+> Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
 
 
-> Story 11: As a developer, I want to show week numbers via boolean property so that I have visibility control for the week numbers.
+> Story 11: As a developer, I want to show week numbers via a boolean property so that I have control over the visibility of week numbers.
 
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
