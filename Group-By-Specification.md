@@ -67,20 +67,22 @@ The feature includes the following:
  - Story 1: As a developer, I want to configure the columns that can be grouped and their sort direction.
  - Story 2: As a developer, I want to initially group columns.
  - Story 3: As a developer, I want to group or ungroup columns at run-time.
- - Story 4: As a developer, I want to configure the group rows initial expand/collapse state.
+ - Story 4: As a developer, I want to configure the group rows' initial expand/collapse state.
  - Story 5: As a developer, I want to expand/collapse group rows at run-time.
+ - Story 5: As a developer, I want to select/deselect group rows.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to group columns, so that I can see similar data.
  - Story 2: As an end-user, I want to ungroup columns.
- - Story 3: As an end-user, I want to collapse grouped data that I'm not interested in.
- - Story 4: As an end-user, I want to expand grouped data that I'm interested in.
+ - Story 3: As an end-user, I want to collapse grouped data, so that I can hide the data that I'm not interested in.
+ - Story 4: As an end-user, I want to expand the grouped data, so that I can see the data that I'm interested in.
  - Story 5: As an end-user, I want to see summary information of the grouped data.
  - Story 6: As an end-user, I want to sort the grouped data.
  - Story 7: As an end-user, I want to navigate through the data using Paging functionality.
  - Story 8: As an end-user, I want to modify the grouped data.
  - Story 9: As an end-user, I want to re-order the grouped columns.
+ - Story 10: As an end-user, I want to select/deselect all the rows in a group at once, so that I don't waste time selecting them one by one.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -126,6 +128,25 @@ Note there is an icon in the header that collapses/expands groups
 
 ![](https://i.ibb.co/0hxXKqq/01-Unselected-row-in-a-group.jpg)
 
+### One selected row in a group
+
+![](https://i.ibb.co/pz82D9m/02-One-selected-row-in-a-group.jpg)
+
+### All rows selected
+
+![](https://i.ibb.co/rwLJ3L7/03-All-rows-selected.jpg)
+
+### None selection mode + row on focus
+
+![](https://i.ibb.co/cNPkDWY/04-None-selection-mode-row-on-focus.jpg)
+
+### Single selection mode + row on focus (disabled indeterminate state of the checkboxes in the headers)
+
+![](https://i.ibb.co/2d0pDnb/05-Single-selection-mode-row-on-focus.jpg)
+
+### Multiple selection mode + group header on focus
+
+![](https://i.ibb.co/3s6L0mL/06-Multiple-selection-mode-group-header-on-focus.jpg)
 
 ## VD Specification
 
@@ -151,11 +172,11 @@ The ability to group a column from the UI is enabled by setting its `groupable` 
 
 Columns that are not set as `groupable` may still have grouping applied through the API, however, their group area pins are disabled for interaction and the end-user is only allowed to expand/collapse their group rows.
 
-Both the current grouping applied and the groups expansion states are controllable through the grid's API.
+Both the current grouping applied and the groups' expansion states are controllable through the grid's API.
 
-There is a group area rendered, when any of the columns is `groupable` or there are `groupingExpressions` defined. It can also be rendered run-time, if the developer pushes a grouping expression.
+There is a group area rendered when any of the columns is `groupable` or there are `groupingExpressions` defined. It can also be rendered run-time if the developer pushes a grouping expression.
 
-The grouping expressions collection is of type `Array<ISortingExpressions>` (as grouping is the same as sorting on data level).
+The grouping expressions collection is of type `Array<ISortingExpressions>` (as the grouping is the same as sorting on data level).
 
 ```typescript
 export enum SortingDirection {
@@ -177,7 +198,7 @@ The input property `groupingExpressions` gets the current state and may be set t
 grid.groupBy(expression: ISortingExpression | Array<ISortingExpression>);
 ```
 
-Grouping can be cleared via the `clearGrouping` API method.The method can be called with no parameter, in which case all grouping in the grid will be cleared, or the name of the field for which to clear grouping.
+Grouping can be cleared via the `clearGrouping` API method. The method can be called with no parameter, in which case all grouping in the grid will be cleared, or the name of the field for which to clear grouping.
 
 To clear all grouping in the grid: 
 
@@ -191,13 +212,13 @@ To clear grouping from a particular column by its field name:
 grid.clearGrouping(fieldName);
 ```
 
-`groupsRecords` is a property that users may get a collection of groups created for the current data view from. It has the following signature:
+`groupsRecords` is a property that users may get a collection of groups created for the current data view. It has the following signature:
 
 ```typescript
 public groupsRecords: IGroupByRecord[]
 ```
 
-Using the `IGroupRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggle it through the API.
+Using the `IGroupRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggles it through the API.
 
 ```typescript
 grid.toggleGroup(grid.groupsRecords[0]);
@@ -212,9 +233,9 @@ grid.toggleAllGroupRows();
 
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
 
-- The grouping expression collection contains all grouping expression in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The sorting expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
+- The grouping expression collection contains all grouping expressions in the order in which they were grouped. They are also added in the sorting expressions collection after which the sorting collection is re-arranged so that group expressions are always first. The sorting expression pipe sorts the data in the order of the sorting expressions so that it will always sort first by the sort expressions added as a result of grouping and then by the additional sort expressions.
 
-- When grouping by a new expressions collection each related field will be added to the grouping expression collection. If it is already available in the sorting expressions collection then the order of the sorting expressions will be re-arranged so that the sort expressions added as a result of grouping are first and are therefore applied first.
+- When grouping by a new expression collection each related field will be added to the grouping expression collection. If it is already available in the sorting expressions collection then the order of the sorting expressions will be re-arranged so that the sort expressions added as a result of grouping are first and are therefore applied first.
 
 - When sorting a new expressions collection each field from it available in the grouping expressions collection will just change its sort order and/or ignore case flag based on the new expression. If the sort order is set to None then grouping is removed.
 
@@ -229,7 +250,7 @@ export class IgxGridGroupingPipe implements PipeTransform {
 }
 ```
 
-It serves the purpose of processing the sorted data and creating the tree grouping structure based on the values equality. The values are compared with the `SortingStrategy`'s comparer which can be overridden by the user. Afterwards, the tree is flattened based on the groups' expansion state producing a view that can be rendered with a structural directive (such as `igxForOf`).
+It serves the purpose of processing the sorted data and creating the tree grouping structure based on the values of equality. The values are compared with the `SortingStrategy`'s comparer which can be overridden by the user. Afterward, the tree is flattened based on the groups' expansion state producing a view that can be rendered with a structural directive (such as `igxForOf`).
 
 This result of the grouping pipe is then sent to the paging one so that all group records participate in the paging process and are part of the total page size for each page. This can be observed in the following sample with a page size of 5:
 
@@ -270,7 +291,7 @@ export interface IGroupingState {
 }
 ```
 
-As already mentioned the main grouping implementation is part of the sorting strategy further enforcing their connection. Users that implement custom sorting strategies can easily modify their groupby to work in tandem.
+As already mentioned the main grouping implementation is part of the sorting strategy further enforcing their connection. Users that implement custom sorting strategies can easily modify their groupBy to work in tandem.
 
 ```typescript
 export interface ISortingStrategy {
@@ -307,14 +328,14 @@ export interface IGroupByRecord {
 }
 ```
 
-Default or initial expand or collapse state of the groups is defined by the `groupsExpanded` (default is `true`). This means that when the end user groups a column the resulting groups will be expanded or collapsed depending of the value of this option.
+Default or initial expand or collapse state of the groups is defined by the `groupsExpanded` (default is `true`). This means that when the end-user groups a column, the resulting groups will be expanded or collapsed depending on the value of this option.
 
 Each row current expand/collapse state is kept in `groupingExpansionState` option.
 
 Grouping persists through all grid operations and is reapplied through pipe triggers. The expansion states persist in the same way. Clearing expansions states is done automatically when ungrouping a field, for each grouping level under it in the grouping hierarchy or when changing the grouping order, for each level under the highest in the hierarchy that had its position changed.
 
 When grouping is applied, there is a button in the header area for collapsing and expanding all groups.
-What this button does under the hood is to clear the `groupingExpansionState` and changes the value of `groupsExpanded`.
+What this button does under the hood is to clear the `groupingExpansionState` and change the value of `groupsExpanded`.
 When clicking the button the groups are going to be collapse or expand depending on the current `groupsExpanded` value. Also note that the default expand state for the groups is changed, which means that if another grouping is applied, the expand state of the groups will be retained.
 
 
@@ -371,7 +392,7 @@ Keyboard controls include the following:
 | clearGrouping   | Removes grouping for a single or all field                                          | `void`           | name?: `string`               |
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
 | getGroup      | Gets a group record by its composite key                                          | `IGroupByRecord` | field: `string`, value: `any` |
-| toggleAllGroupRows      | Toggles the expansion state of a all groups recursively                 | `void` | `void` |
+| toggleAllGroupRows      | Toggles the expansion state of all groups recursively                 | `void` | `void` |
 
 
 ### Events
@@ -386,7 +407,7 @@ Keyboard controls include the following:
 
 #### Basic
 
-* Scenario 1: GroupBy allows grouping by columns with different data types:  Number, String, Date and Boolean.
+* Scenario 1: GroupBy allows grouping by columns with different data types:  Number, String, Date, and Boolean.
 * Scenario 2: GroupBy allows grouping by multiple columns.
 * Scenario 3: GroupBy allows expanding/collapsing groups.
 * Scenario 4: GroupBy allows changing the order of the groupBy columns.
@@ -398,17 +419,17 @@ Keyboard controls include the following:
 * Scenario 10: Group area is rendered when groupBy API method is invoked
 * Scenario 11: Group area is rendered when there is a groupable column
 * Scenario 12: GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
-* Scenario 13: roupBy should allow dragging headers and dropping them to group area and transforming them to chips
+* Scenario 13: GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
 * Scenario 14: GroupBy allows reordering chips and reflect their state to the groups state accordingly
 * Scenario 15: GroupBy should allow changing the grouping direction of the groups from the chips
-* Scenario 16: GroupBy should render disabled non-interactable chip for column that does not allow grouping.
+* Scenario 16: GroupBy should render disabled non-interactable chip for a column that does not allow grouping.
 * Scenario 17: Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API
 
 #### Integration
 
 * Sorting
-    * Scenario 1: When sorting is applied on a non-grouped field the data in the existing groups is sorted.
-    * Scenario 2: When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case sort order is set to None via the API the grouping for that field is removed.
+    * Scenario 1: When sorting is applied to a non-grouped field the data in the existing groups are sorted.
+    * Scenario 2: When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case of sort order is set to None via the API the grouping for that field is removed.
     * Scenario 3: When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
     * Scenario 4: When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
 * Paging 
@@ -437,12 +458,12 @@ Keyboard controls include the following:
     * Scenario 1: Summaries take into account only the data records. Group rows are disregarded.
     * Scenario 2: There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
 * Hiding
-    * Scenario 1: Hiding/Showing a column does not break group rows layout.
+    * Scenario 1: Hiding/Showing a column does not break the group rows layout.
 * Pinning
     * Scenario 1: Pinning/Unpinning a column does not break group rows layout.
 * Updating
     * Scenario 1: After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
-    * Scenario 2: Deleting via the API all items from  a group should remove the group row as well.
+    * Scenario 2: Deleting via the API all items from a group should remove the group row as well.
     * Scenario 3: Adding new records via the API should include them in the correct group.
     * Scenario 4: Updating records via the API should move them to the correct group.
 
@@ -481,7 +502,7 @@ Keyboard controls include the following:
 | Assumptions | Limitation Notes |
 |-------------|------------------|
 | The predefined `igxGrid` styles allow for up to 10 (ten) levels of grouping | |
-| Horizontal touch scrolling works only on data rows, because the group rows are fixed in the view area | |
+| Horizontal touch scrolling works only on data rows because the group rows are fixed in the view area | |
 
 
 ## <a name='references'>7. References</a>
