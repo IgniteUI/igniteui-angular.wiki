@@ -131,10 +131,12 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 ### End-User Experience
 
 ### View week numbers in Calendar
-- Font color: Disabled Style
+- Font color: grays.500
 - Background color: grays.200
+- Background roundness: 4px
+- Background width: 41px
 
-![](https://i.ibb.co/WgGwjGq/Week-numbers-view.jpg)
+![](https://i.ibb.co/bmZq3jX/Calendar-week-numbers.jpg)
 
 ## API
 
