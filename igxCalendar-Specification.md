@@ -4,6 +4,7 @@
     - [Objectives](#objectives)
 - [User Stories](#user-stories)
     - [Developer](#developer)
+- [Functionality](#functionality)
 - [API](#api)
     - [Keyboard navigation](#keyboard-navigation)
 - [Test Scenarios](#test-scenarios)
@@ -77,7 +78,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 > Story 10: As a citizen developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
 
 
-> Story 11: As a developer, I want to provide week numbers and the property will be visible or nonvisible so that I give users the option to see the week number when they pick any date.
+> Story 11: As a developer, I want to show week numbers via boolean property so that I have visibility control for the week numbers.
 
 ### End-user Stories
 > Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
@@ -122,6 +123,18 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 
 ### Integration scenarios
+
+
+
+## Functionality
+
+### End-User Experience
+
+### View week numbers in Calendar
+- Font color: Disabled Style
+- Background color: grays.200
+
+![](https://i.ibb.co/WgGwjGq/Week-numbers-view.jpg)
 
 ## API
 
