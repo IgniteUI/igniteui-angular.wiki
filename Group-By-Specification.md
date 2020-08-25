@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 25 Aug 2020
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
