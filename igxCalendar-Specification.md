@@ -1,20 +1,33 @@
-## TOC
-- [Revision history](#revision-history)
-- [Overview](#overview)
-    - [Objectives](#objectives)
-- [User Stories](#user-stories)
-    - [Developer](#developer)
-- [Functionality](#functionality)
-- [API](#api)
-    - [Keyboard navigation](#keyboard-navigation)
-- [Test Scenarios](#test-scenarios)
-    - [Automation](#automation)
-    - [Manual](#manual)
+# Calendar Specification
 
+### Contents
 
-## Revision history
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+4. [Accessibility](#accessibility)
+5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [References](#references)
 
-| Version   | User                | Date         | Notes         |
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+**Designer Name**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Design Manager Name | Date: 
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date:
+
+## Revision History
+
+| Version   | Users               | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
 | 0.1       | Zdravko Kolev       |              | Initial implementation of test scenarios  |
 | 0.2       | Zdravko Kolev       | 08/07/2018   | Adding disabled dates test scenarios      |
@@ -27,12 +40,14 @@
 | 0.9       | Hristo Anastasov      | 17/09/2019   | Update test plan with concrete tests to be implemented  |
 | 1.1       | Hristo Anastasov      | 07/07/2020   | Emit events for viewDate and activeView changes, make activeView an input.. |
 
-## Overview
+## <a name='overview'>1. Overview</a>
 
 igxCalendar component - Angular native calendar that lets users to select a date value in variety of different ways. Users can select a single date, multiple dates or pick a range of dates.
 
-## Objectives
+### Objectives
+
 Provide Ignite UI for Angular igx-calendar component that supports the following features:
+
 - display date information
 - select a single date
 - select multiple dates
@@ -45,54 +60,32 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 - format views 
 - provide keyboard navigation
 
-## User Stories
 
-### Developer Stories
-> Story 1: As a developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
+## <a name='user-stories'>2. User Stories</a>
 
+**Developer stories:**
 
-> Story 2: As a developer, I want to implement multiple date selection capability.
+ - Story 1: As a developer, I want to implement a single selection capability, so that I give users the option to select a date for certain action.
+ - Story 2: As a developer, I want to implement multiple date selection capability.
+ - Story 3: As a developer, I want to implement a range date selection capability.
+ - Story 4: As a developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
+ - Story 5: As a developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
+ - Story 6: As a developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
+ - Story 7: As a developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
+ - Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
+ - Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
+ - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
+ - Story 11: As a developer, I want to show week numbers via a boolean property so that I have control over the visibility of week numbers.
 
+**End-user stories:**
 
-> Story 3: As a developer, I want to implement a range date selection capability.
-
-
-> Story 4: As a developer, I want to implement a localization and formatting capability. Those will be controlled and customized through the following properties - locale, formatOptions, formatViews.
-
-
-> Story 5: As a developer, I want to implement a capability to add customized dates display that also will change the locale representation based on the user location.
-
-
-> Story 6: As a developer, I want to implement "disabled" dates capability, so that I give users the option to set the calendar to display all past dates or future dates as disabled. Create two inputs `disabledDates` and `specialDates` that will receive array of DateRangeDescriptors.
-
-
-> Story 7: As a developer, I want to implement keyboard navigation, so that I give users the ability to navigate to next and previous month, year, and day with the keyboard.
-
-
-> Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
-
-
-> Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
-
-
-> Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
-
-
-> Story 11: As a developer, I want to show week numbers via a boolean property so that I have control over the visibility of week numbers.
-
-### End-user Stories
-> Story 1: As an end user, I want the calendar to be responsive, so that I can get calendar layout on:
-- desktop environment
-- tablet-size touch environment
-- phone-size touch environment
-
-> Story 2: As an end user, I want the calendar to be touch-friendly so that I can select and navigate to different dates and months on touch-only environment.
-
-
-> Story 3: As an end user, I want the capability to select range of dates in order to define a multi-day selection.
-
-
-> Story 4: As an end user, I want the calendar to have templating capabilities.
+ - Story 1: As an end-user, I want the calendar to be responsive, so that I can get calendar layout on:
+   - desktop environment
+   - tablet-size touch environment
+   - phone-size touch environment
+ - Story 2: As an end-user, I want the calendar to be touch-friendly so that I can select and navigate to different dates and months on touch-only environment.
+ - Story 3: As an end-user, I want the capability to select range of dates in order to define a multi-day selection.
+ - Story 4: As an end-user, I want the calendar to have templating capabilities.
 
 <!-- app.component.html-->
 <igx-calendar>
@@ -106,38 +99,50 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
     </ng-template>
 </igx-calendar>
 
-
-> Story 5: As an end user, I want the calendar to control the locale used for formatting and displaying the dates in the calendar.
-
-
-> Story 6: As an end user, I want the calendar to controls the date-time components in formatted output.
-
-
-> Story 7: As an end user, I want the calendar to have different calendar views.
+ - Story 5: As an end-user, I want the calendar to control the locale used for formatting and displaying the dates in the calendar.
+ - Story 6: As an end-user, I want the calendar to controls the date-time components in formatted output.
+ - Story 7: As an end-user, I want the calendar to have different calendar views.
+ - Story 8: As an end-user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
+ - Story 9: As an end-user, I want to see the week numbers, so that I know for the date I picked to which week it belongs.
 
 
-> Story 8: As an end user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
+## <a name='functionality'>3. Functionality</a>
 
-
-> Story 9: As an end-user, I want to see the week numbers, so that I know for the date I picked to which week it belongs.
-
-
-### Integration scenarios
-
-
-
-## Functionality
-
-### End-User Experience
+3.1. End-User Experience 
 
 ### View week numbers in Calendar
 - Font color: grays.500
 - Background color: grays.200
 - Background roundness: 4px
+- Background width: 41px
 
 ![](https://i.ibb.co/bmZq3jX/Calendar-week-numbers.jpg)
 
-## API
+3.2. Developer Experience
+
+3.3. Globalization/Localization 
+
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+
+3.4. Keyboard Navigation
+
+When the igxCalendar component is focused:
+ - PageUp will move to the previous month.
+ - PageDown will move to the next month.
+ - Shift + PageUp will move to the previous year.
+ - Shift + PageDown will move to the next year.
+ - Home will focus the first day of the current month that is in view (or earliest month when more than one month view is displayed)
+ - End will focus the last day of the current month that is in view. (or latest month when more than one month view is displayed)
+
+When a day inside the current month is focused:
+ - Arrow keys will navigate through the days in the month.
+ - Enter will select the currently focused day. 
+ - When more than one month view is displayed, navigating with the arrow keys should move to next/previous month after navigating from first/last day in current month.
+- Navigating next (arrow right or arrow down) from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.
+- Navigating back (arrow left or arrow up) from the first month will shift the months in the view by one, and focus will stay in the first view.
+ - BREAKING CHANGE: When next date to be focused is in previous/next month, and the date is visible both in current month and in previous/next month, it will always focus the date in the corresponding prev/next month. All dates that are not part of the current month will not be focusable.
+
+3.5. API
 
 ### Inputs
 
@@ -156,6 +161,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | activeView| CalendarView enum | Sets the active view (CalendarView enum value (DEFAULT, YEAR, DECADE) |
 
 ### Outputs
+
 | Name | Arguments Type | Description |
 |:---|:--|:--|
 | onSelection| Date or Date[] | Fired when selection is made in the calendar. The event contains the selected value(s) based on the type of selection the component is set to |
@@ -163,11 +169,13 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | onActiveViewChanged| CalendarView| Fired after the view is changed, emits an CalendarView enum value (DEFAULT, YEAR, DECADE ) |
 
 ### Methods
+
 | Name | Arguments | Return Type | Description |
 |:---|:--|:--|:--|
 | selectDate| date: Date or Date[] | void | Change the calendar selection. Calling this method will emit the onSelection event. |
 
 ### Template Context
+
 | Name | Type | Description |
 |:---|:--|:--|
 | date | Date | The date object in the context of the template. |
@@ -180,38 +188,25 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 | day | object | The day date component (if applicable) formatted to the supplied locale. |
 | weekday | object | The weekday date component (if applicable) formatted to the supplied locale. |
 
-### Keyboard navigation
-When the igxCalendar component is focused:
- - PageUp will move to the previous month.
- - PageDown will move to the next month.
- - Shift + PageUp will move to the previous year.
- - Shift + PageDown will move to the next year.
- - Home will focus the first day of the current month that is in view (or earliest month when more than one month view is displayed)
- - End will focus the last day of the current month that is in view. (or latest month when more than one month view is displayed)
 
-When a day inside the current month is focused:
- - Arrow keys will navigate through the days in the month.
- - Enter will select the currently focused day. 
- - When more than one month view is displayed, navigating with the arrow keys should move to next/previous month after navigating from first/last day in current month.
-- Navigating next (arrow right or arrow down) from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.
-- Navigating back (arrow left or arrow up) from the first month will shift the months in the view by one, and focus will stay in the first view.
- - BREAKING CHANGE: When next date to be focused is in previous/next month, and the date is visible both in current month and in previous/next month, it will always focus the date in the corresponding prev/next month. All dates that are not part of the current month will not be focusable.
+## <a name='test-scenarios'>4. Test Scenarios</a>
 
+**Automation**
 
-## Test Scenarios
-
-### Automation
 #### 1. Verify a proper calendar model:
 - 2017 June with first day set to Sunday
 - 2017 June with first day set to Sunday and extra week
 - 2017 June with first day set to Friday
 - Leap year tests
+
 #### 2. Verify correct using of utility functions - leap year, monthRange, calendar timedelta, year timedelta, quarter timedelta, month timedelta, week timedelta, day timedelta, day timedelta, hour timedelta, minute timedelta, seconds timedelta;
+
 #### 3. Verify proper rendering of the calendar:
 - Initialize a calendar component
 - Initialize a calendar component with `id` property
 - Properly set @Input properties and setters, formatOptions and formatViews
 - Properly render calendar DOM structure, year view, month view, day view
+
 #### 4. Verify Calendar select and deselect interactions
 - Single selection
   - With event
@@ -255,8 +250,11 @@ When a day inside the current month is focused:
 - PageUp/PageDown
 - Home/End/Enter
 - Using of Arrow keys
+
 #### 6. Should persist the focus when select date in the (next/prev) month.
+
 #### 7. Should change the focus when select date in the (next/prev) month, when multiple month views are displayed.
+
 #### 8. Disabled dates
  - Verify dates are disabled for each `DateRangeType` - Before, After, Between, Specfic, Weekdays, Weekends.
  - Verify date is disabled when `Between` DateRangeType is used with the same date items. Example [new Date(2018, 3, 1), new Date(2018, 3, 1)]
@@ -270,6 +268,7 @@ When a day inside the current month is focused:
  - Verify difference between `special` day style and regular non-working days.
  - Verify style and behavior on disabling selected date. (same for `today`).
  - Verify disabled dates are not selected on Range Date selection.
+
 #### 9. Multi View Calendar
   - Base Tests
     - Component Should render properly when using monthsViewNumber property
