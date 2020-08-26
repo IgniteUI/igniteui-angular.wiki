@@ -351,7 +351,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 - For group rows (focus should be on the row)
 - For group `igxChip` components in the group by area (focus should be on the chip)
 
-|Name|Description|
+|Keys|Description|
 |----|-----------|
 |<kbd>Alt</kbd> + &darr; / &rarr;| Expands the group|
 |<kbd>Alt</kbd> + &uarr; / &larr; / &rarr;| Collapse the group|
