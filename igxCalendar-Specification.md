@@ -200,62 +200,62 @@ When a day inside the current month is focused:
 **Automation**
 
 #### 1. Verify a proper calendar model:
-- 2017 June with first day set to Sunday
-- 2017 June with first day set to Sunday and extra week
-- 2017 June with first day set to Friday
-- Leap year tests
+* Scenario 1: 2017 June with first day set to Sunday
+* Scenario 2: 2017 June with first day set to Sunday and extra week
+* Scenario 3: 2017 June with first day set to Friday
+* Scenario 4: Leap year tests
 
 #### 2. Verify correct using of utility functions - leap year, monthRange, calendar timedelta, year timedelta, quarter timedelta, month timedelta, week timedelta, day timedelta, day timedelta, hour timedelta, minute timedelta, seconds timedelta;
 
 #### 3. Verify proper rendering of the calendar:
-- Initialize a calendar component
-- Initialize a calendar component with `id` property
-- Properly set @Input properties and setters, formatOptions and formatViews
-- Properly render calendar DOM structure, year view, month view, day view
+* Scenario 1: Initialize a calendar component
+* Scenario 2: Initialize a calendar component with `id` property
+* Scenario 3: Properly set @Input properties and setters, formatOptions and formatViews
+* Scenario 4: Properly render calendar DOM structure, year view, month view, day view
 
 #### 4. Verify Calendar select and deselect interactions
 - Single selection
-  - With event
-  - Outside of current month - 1, -2 etc
-  - Through API
+  * Scenario 1: With event
+  * Scenario 2: Outside of current month - 1, -2 etc
+  * Scenario 3: Through API
 - Multiple selection
-  - With event
-  - Multiple through API
+  * Scenario 1: With event
+  * Scenario 2: Multiple through API
 - Range selection
-  - With event
-  - Through API
+  * Scenario 1: With event
+  * Scenario 2: Through API
 - Deselect scenarios
   - Single selection
-    - Deselect with invalid date, should not be doing anything
-    - Deselect with array of one date (or two dates) should throws an error
-    - Select datetime.now and deselect datetime.now
-    - Select datetime.now and deselect another date
+    * Scenario 1: Deselect with invalid date, should not be doing anything
+    * Scenario 2: Deselect with array of one date (or two dates) should throws an error
+    * Scenario 3: Select datetime.now and deselect datetime.now
+    * Scenario 4: Select datetime.now and deselect another date
   - Range selection/deselection - Current Selection should be overriden on new range selection execution. The whole Range Selection should be deselected on `Deselect` action with dates, part of the selected dates array.
-	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect with bigger range that includes it (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-30')]);). Selection should be cleared.
-	- Select a range and deselect with a range which is not in the selection. Selection should not be cleared.
-	- Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect a range which includes beginning or end of the selection (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-27')]);). Selection should be cleared.
-	- Select a range (this.calendar1.selectDate([new Date('2018-09-20'), new Date('2018-09-28')]) and deselect a range in the middle of the selection (this.calendar1.deselectDate([new Date('2018-09-22'), new Date('2018-09-24')]);). Selection should be cleared.
-	- When range type is used, if only one date is passed, there is an error.
-	- Select a range with array of only one date  (this.calendar1.selectDate([new Date('2018-09-20')]). This date should be selected, and the previous selection should be overriden.
-        - Deselect a range with array of only one date (this.calendar1.selectDate([new Date('2018-09-20')]) that is part of the Selection range. Selection should be cleared.
-	- Select 5 days this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-22'), new Date('2018-09-10')]); A range between the lowest and the bigger dates should be selected.
-	- Deselect with array with dates this.calendar1.deselectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-21'),]); The whole Selection should be cleared.
-    - Deselect/Select range with invalid date. Error should be thrown
-	- Select/deselect a range with invalid date and valid dates. A range with the valid dates should be selected/deselected.
+	* Scenario 1: Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect with bigger range that includes it (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-30')]);). Selection should be cleared.
+	* Scenario 2: Select a range and deselect with a range which is not in the selection. Selection should not be cleared.
+	* Scenario 3: Select a range (this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28')]) and deselect a range which includes beginning or end of the selection (this.calendar1.deselectDate([new Date('2018-09-20'), new Date('2018-09-27')]);). Selection should be cleared.
+	* Scenario 4: Select a range (this.calendar1.selectDate([new Date('2018-09-20'), new Date('2018-09-28')]) and deselect a range in the middle of the selection (this.calendar1.deselectDate([new Date('2018-09-22'), new Date('2018-09-24')]);). Selection should be cleared.
+	* Scenario 5: When range type is used, if only one date is passed, there is an error.
+	* Scenario 6: Select a range with array of only one date  (this.calendar1.selectDate([new Date('2018-09-20')]). This date should be selected, and the previous selection should be overriden.
+        * Scenario 7: Deselect a range with array of only one date (this.calendar1.selectDate([new Date('2018-09-20')]) that is part of the Selection range. Selection should be cleared.
+	* Scenario 8: Select 5 days this.calendar1.selectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-22'), new Date('2018-09-10')]); A range between the lowest and the bigger dates should be selected.
+	* Scenario 9: Deselect with array with dates this.calendar1.deselectDate([new Date('2018-09-26'), new Date('2018-09-28'), new Date('2018-09-21'),]); The whole Selection should be cleared.
+        * Scenario 10: Deselect/Select range with invalid date. Error should be thrown
+	* Scenario 11: Select/deselect a range with invalid date and valid dates. A range with the valid dates should be selected/deselected.
   - Multi selection/deselection
-     - Select array of 5 days and deselect all 5 days
-     - Select array of 5 days and deselect array of one days
-     - select array of 5 days and deselect array of 3 dates
-     - Select array of 5 days and deselect array of one days that is not part of the array
-     - select array of 5 days and deselect array of 3 dates that are not part of the array
-     - select array of 5 days and deselect one day (not array) Error? Should there be error
-     - select array of 5 days and deselect one day (array) working without errors
-     - select array of 1 day and deselect one day (not array)
+     * Scenario 1: Select array of 5 days and deselect all 5 days
+     * Scenario 2: Select array of 5 days and deselect array of one days
+     * Scenario 3: select array of 5 days and deselect array of 3 dates
+     * Scenario 4: Select array of 5 days and deselect array of one days that is not part of the array
+     * Scenario 5: select array of 5 days and deselect array of 3 dates that are not part of the array
+     * Scenario 6: select array of 5 days and deselect one day (not array) Error? Should there be error
+     * Scenario 7: select array of 5 days and deselect one day (array) working without errors
+     * Scenario 8: select array of 1 day and deselect one day (not array)
 
 #### 5. Verify Keyboard navigation interactions
-- PageUp/PageDown
-- Home/End/Enter
-- Using of Arrow keys
+* Scenario 1: <kbd>PageUp</kbd> / <kbd>PageDown</kbd>
+* Scenario 2: <kbd>Home</kbd> / <kbd>End</kbd> / <kbd>ENTER</kbd>
+* Scenario 3: &uarr; / &darr; / &larr; / &rarr;
 
 #### 6. Should persist the focus when select date in the (next/prev) month.
 
@@ -267,51 +267,51 @@ When a day inside the current month is focused:
  - Verify date range is disabled when `Between` DateRangeType is used with dates in switched order. Example [new Date(2018, 3, 1), new Date(2018, 2, 20)];
  - Verify overlapping ranges; Overlapping ranges should be merged.
  - Verify disabling recurring patterns, e.g. each 1 day of month;
- - Verify edge scenarios:
-   - `Between` with [new Date()] and [new Date()]
-   - Disable/enabe whole year, month and week
-   - Disabling/enabling ranges across two years.
+ - Verify edge:
+   * Scenario 1: `Between` with [new Date()] and [new Date()]
+   * Scenario 2: Disable/enabe whole year, month and week
+   * Scenario 3: Disabling/enabling ranges across two years.
  - Verify difference between `special` day style and regular non-working days.
  - Verify style and behavior on disabling selected date. (same for `today`).
  - Verify disabled dates are not selected on Range Date selection.
 
 #### 9. Multi View Calendar
   - Base Tests
-    - Component Should render properly when using monthsViewNumber property
-    - Component Should render properly when using hideOutside days property
-    - Should be able to change hideOutsideDays and monthsViewNumber runtime
+    * Scenario 1: Component Should render properly when using monthsViewNumber property
+    * Scenario 2: Component Should render properly when using hideOutside days property
+    * Scenario 3: Should be able to change hideOutsideDays and monthsViewNumber runtime
     - Verify setting of headerTemplate and subheaderTemplate 
     - Verify calendar can be vertical when monthsViewNumber  is set
     - Verify setting of weekStart
     - Verify event onSelection is fired when select a date
   - Multi View Calendar KB Navigation
-    - Should open years view, navigate through and select an year via KB, new month Should come at correct position
-    - Should open months view, navigate through and select a month via KB, new month Should come at correct position
-    - Should navigate to the first enabled date from the previous visible month when using `Arrow Key Up` 
-    - Should navigate to the first enabled date from the previous visible month when using `Arrow Key Left` 
-    - Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Up` 
-    - Should navigate to the first enabled date from the previous invisibile month when using `Arrow Key Left` 
-    - Should navigate to the first enabled date from the next visible month when using `Arrow Key Down`
-    - Should navigate to the first enabled date from the next invisiblee month when using `Arrow Key Down`
-    - Should navigate to the first enabled date from the next visible month when using `Arrow Key Right`
-    - Should navigate to the first enabled date from the next invisible month when using `Arrow Key Right`
-    - Should preserve the active date on (shift) `Page Up` and `Page Down`.
-    - Should increment/decrement months continuously on mousedown.
-    - Should increment/decrement months continuously on enter keydwon.
-    - When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
-    - When clicking on year/month in the picker, new month should come at the corresponding position, not first
+    * Scenario 1: Should open years view, navigate through and select an year via KB, new month Should come at correct position
+    * Scenario 2: Should open months view, navigate through and select a month via KB, new month Should come at correct position
+    * Scenario 3: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Up` 
+    * Scenario 4: Should navigate to the first enabled date from the previous visible month when using `Arrow Key Left` 
+    * Scenario 5: Should navigate to the first enabled date from the previous invisible month when using `Arrow Key Up` 
+    * Scenario 6: Should navigate to the first enabled date from the previous invisibile month when using `Arrow Key Left` 
+    * Scenario 7: Should navigate to the first enabled date from the next visible month when using `Arrow Key Down`
+    * Scenario 8: Should navigate to the first enabled date from the next invisiblee month when using `Arrow Key Down`
+    * Scenario 9: Should navigate to the first enabled date from the next visible month when using `Arrow Key Right`
+    * Scenario 10: Should navigate to the first enabled date from the next invisible month when using `Arrow Key Right`
+    * Scenario 11: Should preserve the active date on (shift) `Page Up` and `Page Down`.
+    * Scenario 12: Should increment/decrement months continuously on mousedown.
+    * Scenario 13: Should increment/decrement months continuously on enter keydwon.
+    * Scenario 14: When navigating to a new month that is coming in view, sand the new month has a selected date, selected date Should not steal the focus
+    * Scenario 15: When clicking on year/month in the picker, new month should come at the corresponding position, not first
 `Shift + Tab` goes to arrow next element after last visible day
-    - `Page Up`+ `Page Up`/`Page Down`+ `Page Down`changes the view twice, does not lose focus after first change
-    - Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
+    * Scenario 16: `Page Up`+ `Page Up`/`Page Down`+ `Page Down`changes the view twice, does not lose focus after first change
+    * Scenario 17: Edge cases like: last two, first two dates  are disabled, and navigating to/from them to next visible/invisible months
   - Multi View Calendar Selection
-    - When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
-    - When selection is range, outside days which are part of the range should not be highlighted as selected
+    * Scenario 1: When selection is multi/single, days should be applied igx-calendar-date--selected class in all month views, when hideInactiveDays is false
+    * Scenario 2: When selection is range, outside days which are part of the range should not be highlighted as selected
 Should correctly change views using the arrow keys
-    - Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
-    - When selection is multi and selecting dates should not create a range
-    - Should not apply igx-calendar-date--range to any day class when selection is not range
+    * Scenario 3: Selecting/Deselecting a date from a month view in multi selection should also select/deselect the date in another view that displays this date
+    * Scenario 4: When selection is multi and selecting dates should not create a range
+    * Scenario 5: Should not apply igx-calendar-date--range to any day class when selection is not range
 Outside days should be applied igx-calendar-date--hidden when hideInactiveDays is set to true
-    - Should change days view when selecting an outside day
+    * Scenario 6: Should change days view when selecting an outside day
     - Verify that disabled dates cannot be selected when selection is single, range or multi
     - Verify API methods selectDate and deselectDate when selection is single
     - Verify API methods selectDate and deselectDate when selection is multi
