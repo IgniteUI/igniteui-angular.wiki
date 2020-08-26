@@ -79,7 +79,7 @@
 
 3.4. Keyboard Navigation
 
-|Name|Description|
+|Keys|Description|
 |----|-----------|
 |    |           |
 
