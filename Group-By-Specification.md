@@ -501,6 +501,8 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 2. `aria-describedby` (grid id and column name) for each group row
 3. `aria-selected` for selectable elements
 
+> **RTL Support**
+
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 | Assumptions | Limitation Notes |
 |-------------|------------------|
