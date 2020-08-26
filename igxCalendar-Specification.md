@@ -134,7 +134,6 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 - Font color: grays.500
 - Background color: grays.200
 - Background roundness: 4px
-- Background width: 41px
 
 ![](https://i.ibb.co/bmZq3jX/Calendar-week-numbers.jpg)
 
