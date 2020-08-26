@@ -15,11 +15,11 @@
 
 **Developer Name**
 
-**Designer Name**
+**Yoanna Ivanova**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [x] Stefan Ivanov | Date: 26 Aug 2020
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
@@ -39,6 +39,7 @@
 | 0.8       | Hristo Anastasov      | 09/08/2019   | Update User Stories and API Inputs regarding multi view calendar  |
 | 0.9       | Hristo Anastasov      | 17/09/2019   | Update test plan with concrete tests to be implemented  |
 | 1.1       | Hristo Anastasov      | 07/07/2020   | Emit events for viewDate and activeView changes, make activeView an input.. |
+| 2.0       | Yoanna Ivanova        | 26/08/2020   | Add stories and design for week number support |
 
 ## <a name='overview'>1. Overview</a>
 
