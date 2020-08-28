@@ -4,15 +4,16 @@
 - [User Stories](#user-stories)
         - [Developer](#developer)
         - [End user](#end-user)
+- [Cell editing](#cell-editing)
+    - [Enter edit mode](#enter-edit-mode)
+    - [Exit edit mode](#exit-edit-mode)
+    - [Scrolling](#scrolling)
 - [Row editing](#row-editing)
     - [Transactions](#transactions)
     - [Navigation](#navigation)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
-- [Cell editing](#cell-editing)
-    - [Enter edit mode](#enter-edit-mode)
-    - [Exit edit mode](#exit-edit-mode)
-    - [Scrolling](#scrolling)
+- [Event arguments and sequence](#event-arguments-and-sequence)
 
 
 # Revision history
@@ -76,6 +77,49 @@ with the default editing templates provided by the grid and/or the ones supplied
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
 
+
+# Cell Editing
+
+Enabled if the column is set to be `editable`.
+ 
+### Enter edit mode
+
+  * On double click
+  * On single click - Single click will enter edit mode only if the previously selected cell was in edit mode and currently selected cell is editable. If the previously selected cell was not in edit mode, single click will select the cell without entering edit mode;
+  * On key press `Enter`
+  * On key press `F2`
+  
+### Exit edit mode
+
+  * Without commiting the changes
+    * On key press `Escape`
+    * When you perform sorting, filtering, searching and hiding operations;
+  * With changes commit
+    * On key press `Enter`
+    * On key press `F2`
+    * On key press `Tab`
+    * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
+    * Operations like paging, resize, pin, move, will exit edit mode and changes will be submitted.
+	
+### Scrolling
+The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
+
+### Inputs:
+`editable` on each `igx-column` component.
+
+### Outputs:
+On the `igx-grid` component:
+`cellEditEnter` - emitted when an editable cell enters in edit mode.
+
+`cellEdit` - emitted when cell edit changes **are** committed.
+
+`cellEditDone` - emitted after cell edit's new value **has been** committed.
+
+`cellEditExit` - emitted when the cell has exited edit mode.
+
+See [Event arguments and sequence](#event-arguments-and-sequence) for more details on order and arguments.
+
+
 # Row Editing
 ![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
 
@@ -83,13 +127,15 @@ with the default editing templates provided by the grid and/or the ones supplied
 `rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
 
 ### Outputs:
-`onRowEdit` - emitted when row edit is exited and the changes **are** committed.
+`rowEditEnter` - emitted when an editable row enters in edit mode.
 
-`onRowEditEnter` - emitted when an editable row enters in edit mode.
-
-`onRowEditCancel` - emitted when row edit is exited and the changes **are not** committed.
+`rowEdit` - emitted when row edit is exited and the changes **are** committed.
 
 `rowEditDone` - emitted after a row has been edited and new row's value **has been** committed.
+
+`rowEditExit` - emitted when the row has exited edit mode.
+
+See [Event arguments and sequence](#event-arguments-and-sequence) for more details on order and arguments.
 
 ### Directives:
 * [igxRowEditText] - reference template for row editing ovelray text
@@ -230,29 +276,18 @@ with the default editing templates provided by the grid and/or the ones supplied
   * Should not delete deleted row from grid's data in grid with transactions.
   * Should not update updated cell in grid's data in grid with transactions.
 
-# Cell Editing
+# Event arguments and sequence
 
-Enabled if the column is set to be `editable`.
- 
-### Enter edit mode
+| Event | Description | Arguments | Cancellable |
+|-------|-------------|-----------|-------------|
+| `rowEditEnter` | If `[rowEditing]` is enabled, fires when a row **enters edit mode** | `IGridEditEventArgs` | `true` |
+| `cellEditEnter` | Fires when a cell **enters edit mode** | `IGridEditEventArgs` | `true` |
+| `cellEdit` | If value is changed, fires just **before** a cell's value is **committed** (e.g. by pressing `Enter`) | `IGridEditEventArgs` | `true` |
+| `cellEditDone` | If value is changed, fires **after** a cell has been edited and cell's value is **committed** | `IGridEditDoneEventArgs` | `false` |
+| `cellEditExit` | Fires when a cell **exits edit mode** | `IGridEditEventArgs` | `true` |
+| `rowEdit` | If `[rowEditing]` is enabled, fires just **before** a row in edit mode's value is **committed** (e.g. by clicking the `Done` button on the Row Editing Overlay) | `IGridEditEventArgs` | `true` |
+| `rowEditDone` | If `[rowEditing]` is enabled, fires **after** a row has been edited and new row's value has been **committed**. | `IGridEditDoneEventArgs` | `false` |
+| `rowEditCancel` | If `[rowEditing]` is enabled, fires when a row **exits edit mode** | `IGridEditEventArgs` | `true` |
 
-  * On double click
-  * On single click - Single click will enter edit mode only if the previously selected cell was in edit mode and currently selected cell is editable. If the previously selected cell was not in edit mode, single click will select the cell without entering edit mode;
-  * On key press `Enter`
-  * On key press `F2`
-  
-### Exit edit mode
-
-  * Without commiting the changes
-    * On key press `Escape`
-    * When you perform sorting, filtering, searching and hiding operations;
-  * With changes commit
-    * On key press `Enter`
-    * On key press `F2`
-    * On key press `Tab`
-    * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
-    * Operations like paging, resize, pin, move, will exit edit mode and changes will be submitted.
-	
-### Scrolling
-The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
-
+> Note:
+> In a row editing scenario cell edit events fire normally, so after the initial `rowEditEnter` multiple cell edit event sequences may fire depending on the user interaction, until a finalize action is taken (Enter, Done button) which finishes current cell edit (if any) and goes through the row's edit->done->exit sequence.
