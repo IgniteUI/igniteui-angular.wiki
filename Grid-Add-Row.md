@@ -98,6 +98,8 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants -> the add row UI leverages on existing styles and functionality defined for [row editing](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#row-editing) with the only difference that the add row UI does not show a banner message.
 
+![](https://i.ibb.co/nLfyM3S/add-row.gif)
+
 3.2. Developer Experience 
 
 3.3. Globalization/Localization 
