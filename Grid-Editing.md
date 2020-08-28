@@ -31,6 +31,7 @@
 | 1.0       | Zdravko Kolev       | Dec 10, 2018 | Updating the cell editing section         |
 | 1.1       | Zdravko Kolev       | Mar 13, 2019 | Updating Exit edit mode section           |
 | 1.2       | Nadia Robakova      | Mar 23, 2019 | Updating Exit edit mode section           |
+| 1.3       | Damyan Petev        | Aug 28, 2020 | Events and sequence updates               |
 # Overview
 
 The grid provides default cell templates for editable columns which are
@@ -288,7 +289,7 @@ See [Event arguments and sequence](#event-arguments-and-sequence) for more detai
 | `cellEditExit` | Fires when a cell **exits edit mode** | `IGridEditEventArgs` | `true` |
 | `rowEdit` | If `[rowEditing]` is enabled, fires just **before** a row in edit mode's value is **committed** (e.g. by clicking the `Done` button on the Row Editing Overlay) | `IGridEditEventArgs` | `true` |
 | `rowEditDone` | If `[rowEditing]` is enabled, fires **after** a row has been edited and new row's value has been **committed**. | `IGridEditDoneEventArgs` | `false` |
-| `rowEditCancel` | If `[rowEditing]` is enabled, fires when a row **exits edit mode** | `IGridEditEventArgs` | `true` |
+| `rowEditExit` | If `[rowEditing]` is enabled, fires when a row **exits edit mode** | `IGridEditEventArgs` | `true` |
 
 > Note:
 > In a row editing scenario cell edit events fire normally, so after the initial `rowEditEnter` multiple cell edit event sequences may fire depending on the user interaction, until a finalize action is taken (Enter, Done button) which finishes current cell edit (if any) and goes through the row's edit->done->exit sequence.
