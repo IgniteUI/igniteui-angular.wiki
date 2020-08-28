@@ -61,24 +61,23 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so  
 
-![](https://i.ibb.co/Jvp0t6p/Row-Add-Action-Strip.png)
+![](https://i.ibb.co/3SNbbCw/Artboard-Action-Strip-1.png)
 
  - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  
 
-![](https://i.ibb.co/7zgFBhs/Add-Row-UI.png)
+![](https://i.ibb.co/mCfXssG/Artboard-Action-Strip-3.png)
 
  - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  
 
+![](https://i.ibb.co/N96RSXK/Artboard-Action-Strip-Treegrid-1.png)
+
  - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  
 
- - Story 6: As an end-user, I want to have a visual indication where a row will be added so that I have correct expectations  
-
-![](https://i.ibb.co/xLJLXBg/Add-Row-Indicator.png)
-
  - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added 
- - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  
 
 ![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
+
+ - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -86,17 +85,18 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 
 3.1. End-User Experience 
+> ** The Add Row UI appears below the row from which it was triggered and behaves like a normal row with respect to vertical and horizontal scrolling, including scenarios where some column may be pinned. Once a row is committed with a confirming action, any data operations over the grid such as sorting, filtering, and group by are carried over the new row as well. The Add Row UI respects the grid display density and always takes twice the height of a grid row.
+
+> ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
+
+
 > ** When used in a TreeGrid the Add Row feature provides options to either insert the new row as a sibling at the same level for which the action strip is shown or as a child of it. In both cases, it is added as the last element at the bottom of the data island. [prototype](https://cloud.indigo.design/share/7r5y33t0bkrq)
 
 > ** When used in a Hierarchical Grid the feature can be enabled for each grid in the hierarchy individually. 
 
-> ** Once a row is added any data operations over the grid such as sorting, filtering, and group by are carried over the new row as well. The Add Row UI respects the grid display density and always takes twice the height of a grid row.
-
-> ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
-
 > ** End-to-end user experience. [prototype](https://cloud.indigo.design/share/bzex7152n4rf)
 
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://i.ibb.co/FX3ZxhF/Handoff.png)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants -> the add row UI leverages on existing styles and functionality defined for [row editing](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#row-editing) with the only difference that the add row UI does not show a banner message.
 
 3.2. Developer Experience 
 
