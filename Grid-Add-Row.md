@@ -69,7 +69,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  
 
-![](https://i.ibb.co/N96RSXK/Artboard-Action-Strip-Treegrid-1.png)
+![](https://i.ibb.co/9ZT5m26/Artboard-Action-Strip-Treegrid-1.png)
 
  - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  
 
