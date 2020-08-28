@@ -65,7 +65,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  
 
-![](https://i.ibb.co/mCfXssG/Artboard-Action-Strip-3.png)
+![](https://i.ibb.co/rtPzg5b/Artboard-Action-Strip-3.png)
 
  - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  
 
