@@ -54,8 +54,6 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 **Developer stories:**
 
  - Story 1: As a developer, I want to allow the addition of data rows via a property, so that I can let users insert records like in excel
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
 
 **End-user stories:**
 
