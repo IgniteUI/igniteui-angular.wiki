@@ -76,7 +76,8 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
  - Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
  - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
- - Story 11: As a developer, I want to show/hide week numbers via a boolean property type.
+ - Story 11: As a developer, I want to be able to show/hide week numbers via boolean property type.
+
 **End-user stories:**
 
  - Story 1: As an end-user, I want the calendar to be responsive, so that I can get calendar layout on:
