@@ -20,6 +20,7 @@
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
 - [x] Stefan Ivanov | Date: 26 Aug 2020
+- [x] Aleksandar Kamenov | Date: 31 Aug 2020
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
@@ -104,7 +105,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 6: As an end-user, I want the calendar to controls the date-time components in formatted output.
  - Story 7: As an end-user, I want the calendar to have different calendar views.
  - Story 8: As an end-user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
- - Story 9: As an end-user, I want to be able to keep track the number of the week, visualized as a first column in the days-view display.
+ - Story 9: As an end-user, I want to be able to keep track of the number of the weeks, visualized as a first column in the days-view display.
 
 
 ## <a name='functionality'>3. Functionality</a>
