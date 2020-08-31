@@ -166,7 +166,7 @@ When a day inside the current month is focused:
 | monthViewsNumber | number | Controls the number of month views displayed. |
 | hideOutsideDays| boolean | Controls the visibility of the dates that do not belong to the current month. |
 | activeView| CalendarView enum | Sets the active view (CalendarView enum value (DEFAULT, YEAR, DECADE) |
-| showWeekNumber | boolean | Show/hide week numbers in the days-view display |
+| showWeekNumber | boolean | Show/hide the week numbers in the days-view display |
 
 ### Outputs
 
