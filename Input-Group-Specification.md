@@ -32,7 +32,9 @@ Developer:
 * As a developer, I want to be able to make the prefix and suffix **actionable**, so that the user can further interact with it.
 * As a developer, I want to implement a **multi-line** input(textarea), so that the user can enter multiple lines of text.
 * As a developer, I want to be able to add more properties and **customize** the input in terms of: max-min (length) values, read-only, add patterns so that I can adjust it to my needs.
-
+* As a developer, I want to be able to set the Input Group type globally using an InputGroupToken, so that components that use it internally use the globally set one.
+* As a developer, I want to be able to override a globally set Input Group type value on a component level, setting the type input property in the component explicitly.
+ 
 End user:
 * As an end user, I want enter characters in field, so that I can have custom values in the application.
 * As an end user, I want to have visual indicator such as **bottom-line, box outline, or border outline**, so that I will know where I can enter the characters.

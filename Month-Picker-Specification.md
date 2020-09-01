@@ -39,6 +39,7 @@
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
 |0.1|Stefan Ivanov|17.01.2019||
+|0.2|Zdravko Kolev|01.09.2020|onSelection update|
 
 ## <a id="overview">1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -63,8 +64,8 @@ The month picker supports the following use scenarios:
 ![](https://i.ibb.co/bRm9H25/Year.png)
 
 ### <a id='as-an-end-user'>As an end user</a> 
-- **Story 1**: I want to be able to select a month and an year 
-- **Story 2**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
+- **Story 1**: I want to be able to select a month and a year 
+- **Story 2**: I want to be able to navigate to the upcoming and past months and years in different ways (scroll, swipe, arrows, keyboard) 
 - **Story 3**: I want to be able to navigate the calendar with the keyboard
 
 
@@ -114,7 +115,16 @@ The user should be able to select month and year from the calendar interface tha
 
 ### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
-Replicate the interactions from the [Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/igx-datePicker-Specification) calendar interface for the year header and month/year navigation
+Replicate the interactions from the [Date Picker](https://github.com/IgniteUI/igniteui-angular/wiki/igx-datePicker-Specification) calendar interface for the year header and month/year navigation.
+
+Right/Left arrows can be used for keyboard navigation through the **months**. In order to navigate through the **years** use `PageUp` and `PageDown` keys.
+
+### <a id='api'>3.4 API</a>
+#### <a id='events-api'>Events <a/>
+`OnSelection` - Emits an event when a date is selected from the month view. The event **will NOT** be emitted on
+- Year change through mouse click interaction (by using the navigation buttons)
+- Year change through *dacade view* interaction
+- Year change with **PageUp** и **PageDn** keys
 
 ## <a name='aria-support'>4. ARIA Support</a>
 

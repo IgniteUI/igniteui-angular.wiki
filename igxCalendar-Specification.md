@@ -20,9 +20,10 @@
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
 - [x] Stefan Ivanov | Date: 26 Aug 2020
+- [x] Aleksandar Kamenov | Date: 31 Aug 2020
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [x] Product Owner: Radoslav Mirchev | Date: 31 Aug 2020
 - [ ] Platform Architect Name | Date:
 
 ## Revision History
@@ -40,6 +41,7 @@
 | 0.9       | Hristo Anastasov      | 17/09/2019   | Update test plan with concrete tests to be implemented  |
 | 1.1       | Hristo Anastasov      | 07/07/2020   | Emit events for viewDate and activeView changes, make activeView an input.. |
 | 2.0       | Yoanna Ivanova        | 26/08/2020   | Add stories and design for week number support |
+| 2.1       | Aleksandar Kamenov    | 31/08/2020   | Update Developer Stories and API Inputs regarding week numbers feature. |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -76,7 +78,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 8: As a developer, I want to configure the number of month views displayed, so that I give users the ability to select multiple or range dates in a single screen/operation.
  - Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
  - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
- - Story 11: As a developer, I want to show week numbers via a boolean property so that I have control over the visibility of week numbers.
+ - Story 11: As a developer, I want to be able to show/hide week numbers via boolean property type.
 
 **End-user stories:**
 
@@ -104,7 +106,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 6: As an end-user, I want the calendar to controls the date-time components in formatted output.
  - Story 7: As an end-user, I want the calendar to have different calendar views.
  - Story 8: As an end-user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
- - Story 9: As an end-user, I want to see the week numbers, so that I know for the date I picked to which week it belongs.
+ - Story 9: As an end-user, I want to be able to keep track of the number of the weeks, visualized as a first column in the days-view display.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -166,6 +168,7 @@ When a day inside the current month is focused:
 | monthViewsNumber | number | Controls the number of month views displayed. |
 | hideOutsideDays| boolean | Controls the visibility of the dates that do not belong to the current month. |
 | activeView| CalendarView enum | Sets the active view (CalendarView enum value (DEFAULT, YEAR, DECADE) |
+| showWeekNumber | boolean | Show/hide the week numbers in the days-view display |
 
 ### Outputs
 

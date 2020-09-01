@@ -7,6 +7,7 @@
 |0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 |0.5|Stefan Ivanov|21.01.2020|moving stories for the editor in its specification|
 |0.6|Viktor Aladzhov|14.07.2020|adding information about the styling of disabled time parts|
+|0.7|Viktor Aladzhov|31.08.2020|adding information about the custom label|
 
 - [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
@@ -69,6 +70,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have the dropdown with a min width that does not allow the time picker to be squeezed too much and be distorted
 * be able to customize the buttons in the time picker dropdown e.g. remove the CANCEL button or add a third one
 * have a mechanism to cancel the closing of the date picker dropdown
+* be able to set a custom label which overwrites the default one
 
 
 ### API
