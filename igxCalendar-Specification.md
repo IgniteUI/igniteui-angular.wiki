@@ -41,6 +41,7 @@
 | 0.9       | Hristo Anastasov      | 17/09/2019   | Update test plan with concrete tests to be implemented  |
 | 1.1       | Hristo Anastasov      | 07/07/2020   | Emit events for viewDate and activeView changes, make activeView an input.. |
 | 2.0       | Yoanna Ivanova        | 26/08/2020   | Add stories and design for week number support |
+| 2.1       | Aleksandar Kamenov    | 31/08/2020   | Update Developer Stories and API Inputs regarding week numbers feature. |
 
 ## <a name='overview'>1. Overview</a>
 
