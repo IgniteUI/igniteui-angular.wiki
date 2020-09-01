@@ -1,4 +1,4 @@
-# Add Row Specification 
+# Add Row Specification
 
 ### Contents
 
@@ -18,18 +18,19 @@
 **Stefan Ivanov**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [ ] Peer Developer Name | Date:
+- [ ] Stefan Ivanov | Date:
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
-- [ ] Radoslav Karaivanov | Date: 
+- [ ] Radoslav Mirchev | Date:
+- [ ] Radoslav Karaivanov | Date:
 
 ## Revision History
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | 22.08.2020        | Initial Draft                             |
+| 2       | Stamen Stoychev                    | 01.09.2020        | Adding developer experience                      |
 
 ## <a name='overview'>1. Overview</a>
 The Add Row functionality of the Grid provides the interface for inserting a new row of data that is input by the end-user field after field at the time of creation.
@@ -39,7 +40,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 > **End-to-end user experience [prototype](https://cloud.indigo.design/share/bzex7152n4rf)**
 
-### Acceptance criteria 
+### Acceptance criteria
 > **Must-have before we can consider the feature a sprint candidate**
 
 1.
@@ -57,34 +58,34 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to add rows of data in a grid, so that I can create new data records  
+ - Story 1: As an end-user, I want to add rows of data in a grid, so that I can create new data records
 
- - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so  
+ - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so
 
 ![](https://i.ibb.co/3SNbbCw/Artboard-Action-Strip-1.png)
 
- - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns  
+ - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns
 
 ![](https://i.ibb.co/rtPzg5b/Artboard-Action-Strip-3.png)
 
- - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted  
+ - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted
 
 ![](https://i.ibb.co/9ZT5m26/Artboard-Action-Strip-Treegrid-1.png)
 
- - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far  
+ - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far
 
- - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added 
+ - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added
 
 ![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
 
- - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information  
+ - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information
 
 ## <a name='functionality'>3. Functionality</a>
 
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 
-3.1. End-User Experience 
+3.1. End-User Experience
 > ** The Add Row UI appears below the row from which it was triggered and behaves like a normal row with respect to vertical and horizontal scrolling, including scenarios where some column may be pinned. Once a row is committed with a confirming action, any data operations over the grid such as sorting, filtering, and group by are carried over the new row as well. The Add Row UI respects the grid display density and always takes twice the height of a grid row.
 
 > ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
@@ -92,7 +93,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 > ** When used in a TreeGrid the Add Row feature provides options to either insert the new row as a sibling at the same level for which the action strip is shown or as a child of it. In both cases, it is added as the last element at the bottom of the data island. [prototype](https://cloud.indigo.design/share/7r5y33t0bkrq)
 
-> ** When used in a Hierarchical Grid the feature can be enabled for each grid in the hierarchy individually. 
+> ** When used in a Hierarchical Grid the feature can be enabled for each grid in the hierarchy individually.
 
 > ** End-to-end user experience. [prototype](https://cloud.indigo.design/share/bzex7152n4rf)
 
@@ -100,46 +101,123 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 ![](https://i.ibb.co/nLfyM3S/add-row.gif)
 
-3.2. Developer Experience 
+3.2. Developer Experience
 
-3.3. Globalization/Localization 
+- Enabling the UI
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+    To enable the behavior for adding a row/child the user has to enable that through an input of igxGrid
+
+    ```html
+    <igx-grid enableAddRow="true">
+    </igx-grid>
+    ```
+    > **Note:** For igxTreeGrid the option enables both adding a row and adding a child of a row.
+
+    Just setting the option enables the key combination for adding a row and a child (for igxTreeGrid). The built-in button that triggers the UI is part of the igxActionStrip igxGridEditingActions component.
+
+    ```html
+    <igx-grid enableAddRow="true">
+        <igx-action-strip>
+            <igx-grid-editing-actions></igx-grid-editing-actions>
+        </igx-action-strip>
+    </igx-grid>
+    ```
+
+    > **Note:** Decorating the component with the `*IgxActionStripMenuItem` directive will render the buttons in a dropdown instead of inline.
+
+    An API method is available to start the add row UI if the built-in button doesn't fit the application requirements.
+
+- Providing a PK
+
+    A grid with CRUD enabled requires a primary key field to be defined. While adding a row the developer must step in and ensure that a unique value is provided for the PK field of the new record being added by the end-user. In most cases this PK assignment happens on the *create* server response. The grid does not assign PKs to new rows. What's more, if the PK column is editable there is no mechanism to disallow the user to fill in a value for it (even if the value is non-unique).
+
+    When editing for adding a row ends with confirmation from the end-user, one of two things happen:
+
+    - If the grid uses transactions, a new row transaction is added. The grid ensures that such rows are identified by object references and may be further edited until a commit is called.
+    - If the grid does not use transactions, the new row is directly added to its data source. Unless this operation is intercepted by subscribing to an appropriate for your application **rowEdit** event and a PK is assigned for the row, the correct behavior of that row is no longer ensured.
+
+
+3.3. Globalization/Localization
+
+- **Done**, **Cancel** buttons
+
+If the action strip menu is rendered as menu these additional strings appear and are also localized:
+
+- **Add Row**, **Add Child**
 
 3.4. Keyboard Navigation
 
+Keyboard navigation while in edit mode for adding a row or child repeats the behavior of row editing as it uses the same template. The following additions are available to the grid body key combinations for adding a row and a child:
+
 |Name|Description|
 |----|-----------|
-|    |           |
+| ?  | Enters edit mode for adding a row |
+| ?  | Enters edit mode for adding a child (*igxTreeGrid only*) |
+
+> **Note:** Both key combinations function only when row adding is enabled through the grid options.
 
 3.5. API
 
 ### Options
 
+In `igxGrid`:
+
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| enableAddRow | Enables the built-in action strip UI for triggering the add row/child UI | boolean | false | true, false |
+
+Additional inputs are available in the `igxGridEditingActions` component as well:
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| addChildEnabled | Enables/disables the add child button based on context expression | boolean | true | true, false |
+| addRowEnabled | Enables/disables the add row button based on context expression | boolean | true | true, false |
+
+These are mostly used to disable the strip buttons based on the row context the strip is shown for. They can be used like this:
+
+```html
+<igx-tree-grid enableAddRow="true">
+    <igx-action-strip #actionStrip>
+        <igx-grid-editing-actions [addChildEnabled]="actionStrip.context.level < 3">
+        </igx-grid-editing-actions>
+    </igx-action-strip>
+</igx-tree-grid>
+```
+
+Which makes the add child button only usable for rows that are under level 3 in the hierarchy.
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| beginAddRow    | Starts the adding row UI   | void | `rowId`: object?  |
+| beginAddChild* | Starts the adding child UI | void | `rowId`: object  |
+
+\* only available for `igxTreeGrid`
+
+Both methods accept a `rowId` parameter. For adding a row this specifies the row the UI should spawn under. If unspecified, the grid spawns the UI under the first visible row in the view.
+
+For adding a child, the `rowId` parameter is mandatory as it specifies the parent of the new row.
 
 ### Events
+
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
+> **Note:** The editing UI fires all appropriate events that row editing would. However, the event arguments include an additional **addRow** boolean parameter indicating the purpose the UI spawned for.
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
 * Scenario 1:
-* scenario 2:
+* Scenario 2:
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+
+Currently the action strip is not ARIA compatible. The editing UI has all the ARIA attributes row editing specifies.
 
 > **RTL Support**
 
