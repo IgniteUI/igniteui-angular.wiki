@@ -22,7 +22,7 @@
 - [x] Stefan Ivanov | Date: 25 Aug 2020
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [x] Product Owner: Radoslav Mirchev | Date: 08 Sep 2020
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
