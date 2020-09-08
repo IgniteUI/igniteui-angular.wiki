@@ -250,9 +250,9 @@ Narrow (below 432px):
 
 ### **16.Display density**
 
-The row filtering should respect the grid display density out of the box, adjusting its row height to match the grid row height accordingly and tweaking components that reside in it e.g. inputs, buttons, and chips when necessary (see compact variant).
+The row filtering should respect the grid display density out of the box, adjusting its row height to match the grid row height accordingly and tweaking components that reside in it e.g. buttons, and chips when necessary. This should affect both the rest state with chips in the header and the active state with an editable filter row on top of it. Only the input does not behave well and we may need to scale it down to 46, 36 and 28 px high for the respective densities.
 
-![](https://i.ibb.co/rM2XGFd/Row-Filter-Display-Density.png)
+![](https://i.ibb.co/6rVgwhH/row-dd.png)
 
 
 ### Test Scenarios
