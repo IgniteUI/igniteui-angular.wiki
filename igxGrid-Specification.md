@@ -506,9 +506,9 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - Add new row
 
- - **ALT + plus key** to add a row
+ - **Alt + plus key** to add a row
 
- - **ALT + SHIFT + plus key** to add a child row
+ - **Alt + Shift + plus key** to add a child row
 
 
 #### API
