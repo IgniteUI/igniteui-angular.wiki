@@ -30,7 +30,8 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Stefan Ivanov                      | 22.08.2020        | Initial Draft                             |
-| 2       | Stamen Stoychev                    | 01.09.2020        | Adding developer experience                      |
+| 2       | Stamen Stoychev                    | 01.09.2020        | Adding developer experience               |
+| 3       | Stamen Stoychev                    | 04.09.2020        | Applying discussion feedback              |
 
 ## <a name='overview'>1. Overview</a>
 The Add Row functionality of the Grid provides the interface for inserting a new row of data that is input by the end-user field after field at the time of creation.
@@ -105,27 +106,42 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 - Enabling the UI
 
-    To enable the behavior for adding a row/child the user has to enable that through an input of igxGrid
+    Two options control the presence of the row adding UI that separately enable the action strip buttons for rows and children.
 
     ```html
-    <igx-grid enableAddRow="true">
-    </igx-grid>
-    ```
-    > **Note:** For igxTreeGrid the option enables both adding a row and adding a child of a row.
-
-    Just setting the option enables the key combination for adding a row and a child (for igxTreeGrid). The built-in button that triggers the UI is part of the igxActionStrip igxGridEditingActions component.
-
-    ```html
-    <igx-grid enableAddRow="true">
+    <igx-grid>
         <igx-action-strip>
-            <igx-grid-editing-actions></igx-grid-editing-actions>
+            <igx-grid-editing-actions [addRow]="true"></igx-grid-editing-actions>
         </igx-action-strip>
     </igx-grid>
     ```
 
-    > **Note:** Decorating the component with the `*IgxActionStripMenuItem` directive will render the buttons in a dropdown instead of inline.
+    ```html
+    <igx-tree-grid>
+        <igx-action-strip>
+            <igx-grid-editing-actions [addRow]="true" [addChild]="true"></igx-grid-editing-actions>
+        </igx-action-strip>
+    </igx-tree-grid>
+    ```
 
-    An API method is available to start the add row UI if the built-in button doesn't fit the application requirements.
+    > **Note:** Decorating the component with the `*IgxActionStripMenuItem` directive will render the buttons in a dropdown instead of inline.
+    > **Note:** Enabling add child for non-tree grid scenarios has no effect.
+
+    An API method is available to start the add row UI if the built-in buttons don't fit the application requirements.
+
+    Regardless of the presence of these options the key combinations for spawning the add row UI as listed below are active for grids that have `rowEditing` enabled. This prerequisite comes from the requirement to allow new, uncommitted rows to be further editable before commit.
+
+    Users may prevent spawning the new row UI by subscribing to the `rowEditEnter` output and set its `cancelled` argument when the `addRow` flag is active.
+
+    ```typescript
+    function onRowEditEnter($args) {
+        if ($args.newRow) {
+            $args.cancel = true
+        }
+    }
+    ```
+
+    > **Note:** A compatible grid is one that has PK defined.
 
 - Providing a PK
 
@@ -160,25 +176,19 @@ Keyboard navigation while in edit mode for adding a row or child repeats the beh
 
 ### Options
 
-In `igxGrid`:
+In `igxGridEditingActions` component:
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| enableAddRow | Enables the built-in action strip UI for triggering the add row/child UI | boolean | false | true, false |
+| addChild | Shows/hides the add child button based on context expression | boolean | true | true, false |
+| addRow   | Shows/hides the add row button based on context expression   | boolean | true | true, false |
 
-Additional inputs are available in the `igxGridEditingActions` component as well:
-
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| addChildEnabled | Enables/disables the add child button based on context expression | boolean | true | true, false |
-| addRowEnabled | Enables/disables the add row button based on context expression | boolean | true | true, false |
-
-These are mostly used to disable the strip buttons based on the row context the strip is shown for. They can be used like this:
+Could be just set to 'true' to show the buttons for spawning the adding UI but also to disable the behavior for certain conditions:
 
 ```html
-<igx-tree-grid enableAddRow="true">
+<igx-tree-grid [rowEditing]="true">
     <igx-action-strip #actionStrip>
-        <igx-grid-editing-actions [addChildEnabled]="actionStrip.context.level < 3">
+        <igx-grid-editing-actions [addRow]="true" [addChild]="actionStrip.context.level < 3">
         </igx-grid-editing-actions>
     </igx-action-strip>
 </igx-tree-grid>
