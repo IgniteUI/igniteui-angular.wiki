@@ -167,8 +167,8 @@ Keyboard navigation while in edit mode for adding a row or child repeats the beh
 
 |Name|Description|
 |----|-----------|
-| ?  | Enters edit mode for adding a row |
-| ?  | Enters edit mode for adding a child (*igxTreeGrid only*) |
+| Alt + plus key  | Enters edit mode for adding a row |
+| Alt + Shift + plus key  | Enters edit mode for adding a child (*igxTreeGrid only*) |
 
 > **Note:** Both key combinations function only when row adding is enabled through the grid options.
 

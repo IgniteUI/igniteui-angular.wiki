@@ -504,6 +504,12 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - **Arrow down** on active details makes cell from the master row below active
 
+ - Add new row
+
+ - **Alt + plus key** to add a row
+
+ - **Alt + Shift + plus key** to add a child row
+
 
 #### API
 - GridKeydown to be deprecated - now we propagate this on Grid level and the user can handle `keydown` event to perform any custom logic.

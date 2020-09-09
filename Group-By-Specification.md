@@ -22,7 +22,7 @@
 - [x] Stefan Ivanov | Date: 25 Aug 2020
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [x] Product Owner: Radoslav Mirchev | Date: 08 Sep 2020
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
@@ -40,6 +40,7 @@
 | 1.0     | Stamen Stoychev  | June 22, 2018  | Pipe and implementation amendments        |
 | 1.1     | Stamen Stoychev  | June 27, 2019  | Paging integration changes                |
 | 1.2     | Zdravko Kolev    | July  2, 2020  | Add `showSummaryOnCollapse` option        |
+| 1.3     | Radoslav Mirchev    | September  8, 2020  | "Igx-grid: Select all rows in a group #7344" - spec is updated and signed off. Changes are only in the design of the feature.       |
 
 ## <a name='overview'>1. Overview</a>
 
