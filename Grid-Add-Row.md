@@ -125,6 +125,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
     ```
 
     > **Note:** Decorating the component with the `*IgxActionStripMenuItem` directive will render the buttons in a dropdown instead of inline.
+
     > **Note:** Enabling add child for non-tree grid scenarios has no effect.
 
     An API method is available to start the add row UI if the built-in buttons don't fit the application requirements.
@@ -183,7 +184,7 @@ In `igxGridEditingActions` component:
 | addChild | Shows/hides the add child button based on context expression | boolean | true | true, false |
 | addRow   | Shows/hides the add row button based on context expression   | boolean | true | true, false |
 
-Could be just set to 'true' to show the buttons for spawning the adding UI but also to disable the behavior for certain conditions:
+Could be just set to `true` to show the buttons for spawning the adding UI but may also contain an expression to conditionally hide them for certain conditions. As an example the following will hide the add child button for tree rows that have hierarchy level 3 or more:
 
 ```html
 <igx-tree-grid [rowEditing]="true">
@@ -193,8 +194,6 @@ Could be just set to 'true' to show the buttons for spawning the adding UI but a
     </igx-action-strip>
 </igx-tree-grid>
 ```
-
-Which makes the add child button only usable for rows that are under level 3 in the hierarchy.
 
 ### Methods
 
