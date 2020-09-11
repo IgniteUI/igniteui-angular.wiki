@@ -143,7 +143,7 @@ Note there is an icon in the header that collapses/expands groups
 
 ### Single selection mode + row on focus (disabled indeterminate state of the checkboxes in the headers)
 
-![](https://i.ibb.co/2d0pDnb/05-Single-selection-mode-row-on-focus.jpg)
+![](https://i.ibb.co/HTP4X9D/68747470733a2f2f692e6962622e636f2f32643070446e622f30352d53696e676c652d73656c656374696f6e2d6d6f64652d.jpg)
 
 ### Multiple selection mode + group header on focus
 
