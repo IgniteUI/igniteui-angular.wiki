@@ -127,15 +127,15 @@ Note there is an icon in the header that collapses/expands groups
 
 ### Unselected row in a group
 
-![](https://i.ibb.co/0hxXKqq/01-Unselected-row-in-a-group.jpg)
+![](https://i.ibb.co/hZ3Fj9g/01-Unselected-row-in-a-group.jpg)
 
 ### One selected row in a group
 
-![](https://i.ibb.co/pz82D9m/02-One-selected-row-in-a-group.jpg)
+![](https://i.ibb.co/qsxF0qd/02-One-selected-row-in-a-group.jpg)
 
 ### All rows selected
 
-![](https://i.ibb.co/rwLJ3L7/03-All-rows-selected.jpg)
+![](https://i.ibb.co/xJcVVDS/03-All-rows-selected.jpg)
 
 ### None selection mode + row on focus
 
@@ -143,11 +143,11 @@ Note there is an icon in the header that collapses/expands groups
 
 ### Single selection mode + row on focus (disabled indeterminate state of the checkboxes in the headers)
 
-![](https://i.ibb.co/HTP4X9D/68747470733a2f2f692e6962622e636f2f32643070446e622f30352d53696e676c652d73656c656374696f6e2d6d6f64652d.jpg)
+![](https://i.ibb.co/Gpxnc5P/05-Single-selection-mode-row-on-focus.jpg)
 
 ### Multiple selection mode + group header on focus
 
-![](https://i.ibb.co/3s6L0mL/06-Multiple-selection-mode-group-header-on-focus.jpg)
+![](https://i.ibb.co/xDCRbVb/06-Multiple-selection-mode-group-header-on-focus.jpg)
 
 ## VD Specification
 
