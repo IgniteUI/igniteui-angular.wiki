@@ -141,7 +141,7 @@ Note there is an icon in the header that collapses/expands groups
 
 ![](https://i.ibb.co/cNPkDWY/04-None-selection-mode-row-on-focus.jpg)
 
-### Single selection mode + row on focus (disabled state of the checkboxes in the headers)
+### Single selection mode + row on focus (disabled state of the checkboxes in the group by rows)
 
 ![](https://i.ibb.co/nr9BTR2/05-Single-selection-mode-row-on-focus.jpg)
 
