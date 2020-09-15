@@ -145,6 +145,10 @@ Note there is an icon in the header that collapses/expands groups
 
 ![](https://i.ibb.co/nr9BTR2/05-Single-selection-mode-row-on-focus.jpg)
 
+### Single selection mode with one child data row on focus
+
+![](https://i.ibb.co/XJCSJbB/07-Single-selection-mode-with-one-child-data-row-on-focus.jpg)
+
 ### Multiple selection mode + group header on focus
 
 ![](https://i.ibb.co/xDCRbVb/06-Multiple-selection-mode-group-header-on-focus.jpg)
