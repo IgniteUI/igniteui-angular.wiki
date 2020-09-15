@@ -147,7 +147,7 @@ Note there is an icon in the header that collapses/expands groups
 
 ### Single selection mode with one child data row selected makes the immediate group by row selected and disabled (group by row state is determined by the state of data record/records in the group)
 
-![](https://i.ibb.co/XJCSJbB/07-Single-selection-mode-with-one-child-data-row-on-focus.jpg)
+![](https://i.ibb.co/3N6sKm7/07-Single-selection-mode-with-one-child-data-row-on-focus.jpg)
 
 ### Multiple selection mode + group header on focus
 
