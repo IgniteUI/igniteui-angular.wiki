@@ -141,11 +141,11 @@ Note there is an icon in the header that collapses/expands groups
 
 ![](https://i.ibb.co/cNPkDWY/04-None-selection-mode-row-on-focus.jpg)
 
-### Single selection mode + row on focus (disabled indeterminate state of the checkboxes in the headers)
+### Single selection mode + row on focus (disabled state of the checkboxes in the headers)
 
 ![](https://i.ibb.co/nr9BTR2/05-Single-selection-mode-row-on-focus.jpg)
 
-### Single selection mode with one child data row on focus
+### Single selection mode with one child data row selected makes the immediate group by row selected and disabled (group by row state is determined by the state of data record/records in the group)
 
 ![](https://i.ibb.co/XJCSJbB/07-Single-selection-mode-with-one-child-data-row-on-focus.jpg)
 
