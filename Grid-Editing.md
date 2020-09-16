@@ -13,6 +13,7 @@
     - [Navigation](#navigation)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
+- [Common behaviours](#common-behaviours)
 - [Event arguments and sequence](#event-arguments-and-sequence)
 
 
