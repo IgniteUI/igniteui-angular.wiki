@@ -132,7 +132,7 @@ The toolbar should:
 
 ### End-user experience
 
-The toolbar height is adjusted to fit the content whether it is default or custom defined one. The UI components nested in the toolbar should inherit the Grid's Display Density. 
+The toolbar height is adjusted to fit the content whether it is default or custom defined one. The UI components nested in the toolbar should inherit the Grid's Display Density. The toolbar has a minimum height defined by the content it contains by default, which can be seen below:
 
 ![](https://i.ibb.co/CzZvG3k/V3-Hands-off.png)
 ![](https://i.ibb.co/7kRPQg9/V3-Sample.png)
