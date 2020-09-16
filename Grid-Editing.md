@@ -4,6 +4,7 @@
 - [User Stories](#user-stories)
         - [Developer](#developer)
         - [End user](#end-user)
+- [Common behaviors](#common-behaviors)
 - [Cell editing](#cell-editing)
     - [Enter edit mode](#enter-edit-mode)
     - [Exit edit mode](#exit-edit-mode)
@@ -13,7 +14,6 @@
     - [Navigation](#navigation)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
-- [Common behaviours](#common-behaviours)
 - [Event arguments and sequence](#event-arguments-and-sequence)
 
 
@@ -79,6 +79,15 @@ with the default editing templates provided by the grid and/or the ones supplied
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
 
+#Common behaviors
+### Exit edit mode
+  * Without commiting the changes
+    * On key press `Escape`
+    * When you perform **sorting**, **filtering**, **searching** and **hiding operations**
+  * Commiting the changes
+    * On key press `Enter`
+    * On key press `F2`
+    * When perform **paging**, **resizing**, **pinning** and **moving** operations.
 
 # Cell Editing
 
@@ -92,16 +101,9 @@ Enabled if the column is set to be `editable`.
   * On key press `F2`
   
 ### Exit edit mode
-
-  * Without commiting the changes
-    * On key press `Escape`
-    * When you perform sorting, filtering, searching and hiding operations;
   * With changes commit
-    * On key press `Enter`
-    * On key press `F2`
     * On key press `Tab`
     * On single click to another cell - when you click on another cell in the grid, your changes will be submitted.
-    * Operations like paging, resize, pin, move, will exit edit mode and changes will be submitted.
 	
 ### Scrolling
 The cell remains in edit mode when you scroll vertically or horizontally or click outside the grid.
