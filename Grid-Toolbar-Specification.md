@@ -36,7 +36,7 @@
 
 ### Requires approval from
 - [ ] Diyan Dimitrov | Date:
-- [ ] Stefan Ivanov | Date:
+- [x] Stefan Ivanov | Date: 16 Sep 2020
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date:
