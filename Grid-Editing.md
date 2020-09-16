@@ -79,7 +79,7 @@ with the default editing templates provided by the grid and/or the ones supplied
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
 
-#Common behaviors
+# Common behaviors
 ### Exit edit mode
   * Without commiting the changes
     * On key press `Escape`
