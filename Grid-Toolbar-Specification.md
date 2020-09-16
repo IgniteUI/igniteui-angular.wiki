@@ -1,189 +1,252 @@
 # Grid Toolbar Specification
 
-### Contents
-
-1. [Overview](#overview)
-2. [User Stories](#user-stories)
-3. [Functionality](#functionality)
-4. [Test Scenarios](#test-scenarios)
-5. [Accessibility](#accessibility)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+- [Grid Toolbar Specification](#grid-toolbar-specification)
+    - [Owned by](#owned-by)
+    - [Requires approval from](#requires-approval-from)
+    - [Signed off by](#signed-off-by)
+  - [Overview](#overview)
+    - [Objectives](#objectives)
+    - [Acceptance criteria](#acceptance-criteria)
+    - [Developer Stories](#developer-stories)
+    - [End-user stories](#end-user-stories)
+  - [Functionality](#functionality)
+    - [End-user experience](#end-user-experience)
+    - [Developer experience](#developer-experience)
+    - [Localization](#localization)
+    - [Keyboard navigation](#keyboard-navigation)
+    - [Sample design](#sample-design)
+  - [API](#api)
+    - [IgxGridToolbarComponent](#igxgridtoolbarcomponent)
+      - [Input properties](#input-properties)
+    - [IgxGridToolbarPinningComponent](#igxgridtoolbarpinningcomponent)
+      - [Input properties](#input-properties-1)
+    - [IgxGridToolbarHidingComponent](#igxgridtoolbarhidingcomponent)
+      - [Input properties](#input-properties-2)
+    - [IgxGridToolbarExporterComponent](#igxgridtoolbarexportercomponent)
+      - [Input properties](#input-properties-3)
+  - [Test scenarios](#test-scenarios)
+  - [Accessibility](#accessibility)
+    - [ARIA support](#aria-support)
+    - [RTL support](#rtl-support)
+  - [Assumptions and Limitations](#assumptions-and-limitations)
+  - [References](#references)
 
 ### Owned by
 **CodeX - Diyan Dimitrov**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [ ] Diyan Dimitrov | Date:
+- [ ] Stefan Ivanov | Date:
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Mirchev | Date:
+- [ ] Damyan Petev | Date:
 
-## Revision History
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | -               | -                 | Initial Draft           |
-| 0.2       | Danail Marinov  | Jun 12, 2019      | User Interface Update   |
-| 0.3       | Danail Marinov  | Jun 13, 2019      | Update Dev stories and Display Density |
-| 2.0       | Stefan Ivanov   | Jul 6, 2020       | Adding improved stories and UI for exporting & updating spec template |
+| Version | User                | Date          | Notes                                                                 |
+| ------: | ------------------- | ------------- | --------------------------------------------------------------------- |
+|     0.1 | -                   | -             | Initial Draft                                                         |
+|     0.2 | Danail Marinov      | Jun 12, 2019  | User Interface Update                                                 |
+|     0.3 | Danail Marinov      | Jun 13, 2019  | Update Dev stories and Display Density                                |
+|     2.0 | Stefan Ivanov       | Jul 6, 2020   | Adding improved stories and UI for exporting & updating spec template |
+|     3.0 | Radoslav Karaivanov | Sept 16, 2020 | Toolbar refactoring                                                   |
 
-## <a name='overview'>1. Overview</a>
-
-The IgxGrid's toolbar is located at the top of the IgxGrid matching its width and contains controls that trigger grid-related functionality.
+## Overview
+The toolbar provides a container component located at the top of the Grid and containing default grid related interactions
+(such as hiding, pinning, etc). It also provides the ability to template additional UI/interactions through content
+projection.
 
 ### Objectives
-> **The IgxGrid's toolbar is used to provide a centralized location for grid-related UI controls.**
-> **[End-to-end user experience]()**
+Provide a way for users to centralize grid related UI and interactions.
 
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
+### Acceptance criteria
 
-1.
-2.
-3.
-...
+1. Fast and easy way to initialize a default toolbar in the grid.
+```html
+<igx-grid>
+    <igx-grid-toolbar></igx-grid-toolbar>
+</igx-grid>
+```
 
-## <a name='user-stories'>2. User Stories</a>
+2. Ability to template each area of the toolbar component
+    - Title
+    ```html
+    <igx-grid>
+        <igx-grid-toolbar>
+            <igx-grid-toolbar-title>
+                ...
+            </igx-grid-toolbar-title>
+        </igx-grid-toolbar>
+    </igx-grid>
+    ```
+    - Toolbar actions
+    ```html
+    <igx-grid>
+        <igx-grid-toolbar>
+            <igx-grid-toolbar-actions>
+                ...
+            </igx-grid-toolbar-actions>
+        </igx-grid-toolbar>
+    </igx-grid>
+    ```
+    - Custom content provided by the user
+    ```html
+    <igx-grid>
+        <igx-grid-toolbar>
+            ...
+        </igx-grid-toolbar>
+    </igx-grid>
+    ```
 
-> **The toolbar has to provide flexible and templatable toolbar area where developers can layout components for various functionalities, while at the same time give the end-user a consistent, meaningful and predictable experience while interacting with it and the rest of the grid**
+3. Ability to template the default grid interactions
+```html
+    <igx-grid-toolbar-exporter>
+        <excel-text>Text for the excel exporter entry</excel-text>
+    </igx-grid-toolbar-exporter>
+```
+4. Ability to reorder the zones of the toolbar (additional support for RTL)
+5. The toolbar is static in relation to the virtualized grid body. That is if a horizontal scroll
+is present, it won't scroll the toolbar itself.
 
-**Developer Stories**
+### Developer Stories
+* As a developer, I want the toolbar not to be scrollable even when the grid has horizontal scrollbars so that all functionalities it contains are always visible.
+* As a developer, I want to have a default template with right-aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...) so that if I instantiate a toolbar it is not showing empty.
+* As a developer, I want to be able to specify a title that will be left-aligned, so that I can use it for naming the grid e.g. "Produce Orders".
+* As a developer, I want to be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them, so that I can support multiple languages.
+* As a developer, I want to have a threshold with which to delay any visuals and animations for operations expected to take a while, so that if finish almost instantaneously there are no observable, visual glitches.
 
-- Story 1: As a developer, I want to enable the igxGridToolbar and have it positioned above the grid column/multicolumn headers so that the user would know that the interactions apply to all below the toolbar.
-- Story 2: As a developer, I want to have the width of the toolbar equal to the width of the grid(+scrolls) so that the two behave consistently when resized.
-- Story 3: As a developer, I want the toolbar not to be scrollable even when the grid has horizontal scrollbars so that all functionalities it contains are always visible.
-- Story 4: As a developer, I want to have a default template with right-aligned buttons according to the features enabled on the grid (column hiding, advanced filtering, exporting to excel, exporting to CSV...) so that if I instantiate a toolbar it is not showing empty.
-- Story 5: As a developer, I want to be able to specify a title that will be left-aligned, so that I can use it for naming the grid e.g. "Produce Orders".
-- Story 6: As a developer, I want to be able to access all textual content of the toolbar's controls(buttons) and be able to change(localize) them, so that I can support multiple languages.
-- Story 7: As a developer, I want to have a threshold with which to delay any visuals and animations for operations expected to take a while, so that if finish almost instantaneously there are no observable, visual glitches.
-
-**End-user Stories**
-
-- Story 1: As an end-user, I want to interact with the UI in the toolbar area and trigger the associated grid features, so that I can display the grid in the way I need.
-- Story 2: As an end-user, I want to be able to interact with the grid even if some actions triggered by the toolbar are taking longer than others e.g. exporting a large set of data so that I am not stuck waiting for them to complete.
-- Story 3: As an end-user, I want to have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running, so that I know something is in progress and can note once it is finished
+### End-user stories
+* As an end-user, I want to interact with the UI in the toolbar area and trigger the associated grid features, so that I can display the grid in the way I need.
+* As an end-user, I want to be able to interact with the grid even if some actions triggered by the toolbar are taking longer than others e.g. exporting a large set of data so that I am not stuck waiting for them to complete.
+* As an end-user, I want to have a clear visual indication if actions are not instantaneous e.g. exporting a large grid should show an indeterminate progress bar for as long as the exporting is running, so that I know something is in progress and can note once it is finished
 
 ![](https://i.ibb.co/Cpy7ChX/export.png)
 
-## <a name='functionality'>3. Functionality</a>
-
+## Functionality
 The toolbar should:
-- have a toolbar title
-- have a column hiding button showing how many columns a currently hidden
-- be able to access the column hiding feature popup after clicking on the column hiding button
-- have an export button to access the exporting feature
-- be able to access the exporting popup with exporting options after pressing the export button
 
-3.1. End-User Experience 
+* provide a way to set/customize a title
+* provide a default collection of widgets mapping to common grid interactions/features (hiding/pinning/exporting, etc.)
+* provide a way to customize (replace/customize) the default widgets for grid interactions
+* provide a way to inform the end-user that an action is taking place in the grid, through a visual cue
 
-The UI of the toolbar contains UI controls used to configure the IgxGrid's features. The toolbar has fixed-height Display Density variations. The UI components nested in the toolbar may not inherit Grid's Display Density. For example, Grid and Toolbar in Comfortable Display Density would have Search input in Cosy. If the user needs to have Comfortable Search Input, it is recommended to be put outside of the grid, as it is shown in this sample:
+### End-user experience
+> R.K.: I suppose this section has to be changed now we decided to not bind the height of the toolbar
+> to the display density property.
+
+The toolbar has fixed-height Display Density variations. The UI components nested in the toolbar may not inherit Grid's Display Density. For example, Grid and Toolbar in Comfortable Display Density would have Search input in Cosy. If the user needs to have Comfortable Search Input, it is recommended to be put outside of the grid, as it is shown in this sample:
 https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/search.html
 
-<a href="https://ibb.co/t4tcrT7"><img src="https://i.ibb.co/CzZvG3k/V3-Hands-off.png" alt="V3-Hands-off" border="0"></a>
-
-<a href="https://ibb.co/WVPZ0DT"><img src="https://i.ibb.co/7kRPQg9/V3-Sample.png" alt="V3-Sample" border="0"></a>
+![](https://i.ibb.co/CzZvG3k/V3-Hands-off.png)
+![](https://i.ibb.co/7kRPQg9/V3-Sample.png)
 
 When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom is always 1px below that of the toolbar so that it appears on top of the border normally present. The progress bar is 2px high and without border radius in every theme and uses the toolbar background color for its base and secondary,500 without stripes for the track.
 ![](https://i.ibb.co/S6wtbYz/export-animated.gif)
 
-3.2. Developer Experience 
-
-- enabling the toolbar and setting a title
+### Developer experience
+* enabling the toolbar with default widgets and setting a title
 ```html
-<igxGrid [showToolbar]="true" toolbarTitle="Some title">
-</igxGrid>
+<igx-grid>
+    <igx-grid-toolbar>
+        <igx-grid-toolbar-title>{{ title }}</igx-grid-toolbar-title>
+    </igx-grid-toolbar>
+</igx-grid>
 ```
 
-- configuring column hiding feature
+* modifying the interaction widgets of the toolbar
 ```html
-<igxGrid
-  [showToolbar]="true"
-  [columnHiding]="true"
-  hiddenColumnsText="Hidden"
-  columnHidingTitle="Column Hiding"
->
-</igxGrid>
+<igx-grid>
+    <igx-grid-toolbar>
+        <igx-grid-toolbar-actions>
+            <!-- Show only the pinning widget for the grid -->
+            <igx-grid-toolbar-pinning></igx-grid-toolbar-pinning>
+        </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+</igx-grid>
 ```
 
-- configuring exporting feature
+* enabling exporting to a csv/excel file
 ```html
-<igxGrid
-  [showToolbar]="true"
-  [exportExcel]="true"
-  [exportCsv]="true"
-  exportText="Export"
-  exportExcelText="Export to Excel"
-  exportCsvText="Export to CSV"
->
-</igxGrid>
+<igx-grid>
+    <igx-grid-toolbar>
+        <igx-grid-toolbar-actions>
+            <igx-grid-toolbar-exporter [exportCSV]="false">
+                <span excelText>Download as Excel file</span>
+            </igx-grid-toolbar-exporter>
+        </igx-grid-toolbar-actions>
+    </igx-grid-toolbar>
+</igx-grid>
 ```
 
-3.3. Globalization/Localization 
+* enabling the progress bar indicator
+```html
+<igx-grid>
+    <igx-grid-toolbar [showProgress]="operationInProgress">
+        ...
+    </igx-grid-toolbar>
+</igx-grid>
+```
 
-The components used in the toolbar does not have any predefined text labels. There are properties for configuring all textual content of the toolbar.
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+### Localization
+Given that all of the components of the toolbar now can be templated, developers can use
+the default Angular mechanism for localization/globalization.
 
-3.4. Keyboard Navigation
+### Keyboard navigation
+While there is a [great reference point](https://www.w3.org/TR/wai-aria-practices/examples/toolbar/toolbar.html) for an accessible toolbar,
+in our case the keyboard navigation flow follows the default DOM structure as provided by the end-user until it hits the virtualized
+parts of the grid.
 
-3.5. API
+### Sample design
+![](https://camo.githubusercontent.com/bef7a022dcabbb2f4e0557d4f6190a9e58e879e7/68747470733a2f2f692e6962622e636f2f5236474d4e33342f56332d53616d706c652d322e706e67)
 
-### Options
+## API
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+### IgxGridToolbarComponent
+#### Input properties
+| Name         | Description                                        | Type    | Default value |
+| ------------ | -------------------------------------------------- | ------- | ------------- |
+| showProgress | When enabled, shows the indeterminate progress bar | boolean | false         |
 
-### Methods
+### IgxGridToolbarPinningComponent
+#### Input properties
+| Name             | Description                                        | Type   | Default value     |
+| ---------------- | -------------------------------------------------- | ------ | ----------------- |
+| title            | Title text for the column action component         | string | Pinned columns    |
+| prompt           | The placeholder text for the search input          | string | Search columns... |
+| columnListHeight | Sets the height of the column list in the dropdown | string | 100%              |
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+### IgxGridToolbarHidingComponent
+#### Input properties
+| Name             | Description                                        | Type   | Default value     |
+| ---------------- | -------------------------------------------------- | ------ | ----------------- |
+| title            | Title text for the column action component         | string | Pinned columns    |
+| prompt           | The placeholder text for the search input          | string | Search columns... |
+| columnListHeight | Sets the height of the column list in the dropdown | string | 100%              |
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+### IgxGridToolbarExporterComponent
+#### Input properties
+| Name        | Description                    | Type    | Default value |
+| ----------- | ------------------------------ | ------- | ------------- |
+| exportCSV   | Show entry for CSV export      | boolean | true          |
+| exportExcel | Show entry for Excel export    | boolean | true          |
+| filename    | The name for the exported file | string  | ExportedData  |
 
-3.6. Sample Design
+## Test scenarios
+TODO
 
-<a href="https://ibb.co/t2wNzqP"><img src="https://i.ibb.co/R6GMN34/V3-Sample-2.png" alt="V3-Sample-2" border="0"></a>
 
-## <a name='test-scenarios'>4. Test Scenarios</a>
+## Accessibility
+### ARIA support
+While there is a good reference point for toolbar in the context of a web page
+[[example1](https://www.w3.org/TR/2017/REC-wai-aria-1.1-20171214/#toolbar), [example2](https://www.w3.org/TR/wai-aria-practices/examples/toolbar/toolbar.html)],
+this toolbar component has a slightly different role than the one suggested by the W3C and should generally omit some of the given guidelines in the specification.
 
-**Automation**
-* The toolbar should be visible only when it is enabled using the `showToolbar` property
-* The toolbar's title should be visible only if a value is set on the `toolbarTitle` property
-* The toolbar's column hiding button is visible only with the `enableColumnHiding` property is set.
-  - Clicking on the toolbar's column hiding button opens the column hiding popup
-  - Continuous clicking on the toolbar's column hiding button toggles the column hiding popup visibility
-  - The number of hidden columns in the column hiding button's text should match the hidden columns in the igxGrid
-* The toolbar's export button should be visible only if one of the exporting buttons are enabled
-  - The toolbar export button's drop-down should be visible when clicking on the export button
-  - Continuous clicking on the toolbar export button toggles the export drop-down visibility
-* The CSV export button should be visible only if the `toolbarExportCsvButton` is set
-* The Excel export button should be visible only if the `toolbarExportExcelButton` is set
-* Clicking on the CSV export button emits an event
-  - If this event is not canceled an export operation with default parameters is initiated
-  - If this event is canceled the export operation is not initiated
-* Clicking on the Excel export button emits an event
-  - If this event is not canceled an export operation with default parameters is initiated
-  - If this event is canceled the export operation is not initiated
-* The custom content container should not be present if there is no content specified
-* The custom content container should be present when custom content is specified and should contain the content in question.
+### RTL support
+The toolbar should follow the direction set by the theme engine.
 
-## <a name='accessibility'>5. Accessibility</a>
+## Assumptions and Limitations
+As of the current version of this document, there are not major limitations which should be
+listed in this section.
 
-> **ARIA Support**
-
-> **RTL Support**
-
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
-
-## <a name='references'>7. References</a>
-> https://material.io/guidelines/components/data-tables.html#data-tables-specs
+## References
+[https://material.io/guidelines/components/data-tables.html#data-tables-specs](https://material.io/guidelines/components/data-tables.html#data-tables-specs)
