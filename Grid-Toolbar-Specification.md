@@ -131,11 +131,8 @@ The toolbar should:
 * provide a way to inform the end-user that an action is taking place in the grid, through a visual cue
 
 ### End-user experience
-> R.K.: I suppose this section has to be changed now we decided to not bind the height of the toolbar
-> to the display density property.
 
-The toolbar has fixed-height Display Density variations. The UI components nested in the toolbar may not inherit Grid's Display Density. For example, Grid and Toolbar in Comfortable Display Density would have Search input in Cosy. If the user needs to have Comfortable Search Input, it is recommended to be put outside of the grid, as it is shown in this sample:
-https://www.infragistics.com/products/ignite-ui-angular/angular/components/grid/search.html
+The toolbar height is adjusted to fit the content whether it is default or custom defined one. The UI components nested in the toolbar should inherit the Grid's Display Density. 
 
 ![](https://i.ibb.co/CzZvG3k/V3-Hands-off.png)
 ![](https://i.ibb.co/7kRPQg9/V3-Sample.png)
