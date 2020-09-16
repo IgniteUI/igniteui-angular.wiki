@@ -265,9 +265,12 @@ The IgxSelect is decorated with
 * `aria-haspopup="listbox"` attribute to indicate that IgxSelect can popup a container to suggest values.
 * `aria-owns` attribute referring the element holding the listbox items.
 * `aria-expanded` attribute showing if items container is visible.
+* `aria-labelledby`- in case there is a label tag with igxLabel directive specified.
+* `aria-activedescendant` - specifies the currently active list item.
 
 The items list container of IgxSelect is decorated with:
 * `listbox` role
+* `aria-labelledby`- in case there is a label tag with igxLabel directive specified.
 
 Each item in the dropdown list of IgxSelect is decorated with:
 * `option` role
