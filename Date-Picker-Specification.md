@@ -178,7 +178,7 @@ On user interaction with the calendar, the input should always be focused (with 
 
 ## <a name='aria-support'>4. ARIA Support</a>
 
-> **Specify only if applicable**
+* `aria-labelledby` property for the input field. This will ensure the users of assistive technologies will also know what component is used for, upon input focus.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
