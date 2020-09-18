@@ -33,6 +33,8 @@
 | 1.1       | Zdravko Kolev       | Mar 13, 2019 | Updating Exit edit mode section           |
 | 1.2       | Nadia Robakova      | Mar 23, 2019 | Updating Exit edit mode section           |
 | 1.3       | Damyan Petev        | Aug 28, 2020 | Events and sequence updates               |
+| 1.3       | Alex Kamenov        | Sep 18, 2020 | Tests: Events and sequence updates        |
+
 # Overview
 
 The grid provides default cell templates for editable columns which are
@@ -210,6 +212,64 @@ See [Event arguments and sequence](#event-arguments-and-sequence) for more detai
   * Should display the banner above the edited row if it is the last one.
   * Should add correct class to the edited row.
   * Should preserve updated value inside the cell when it enters edit mode again.
+Grid editing events (execution sequence and cancelation process) 
+
+ * Grid editing events (execution sequence and cancelation process) 
+  **Execution sequence**: RowEditEnter -> cellEditEnter -> cellEdit -> cellEditDone -> cellEditExit -> rowEdit -> rowEditDone -> rowEditExit 
+
+  ** **rowEditEnter**: 
+
+  - When canceled and press enter and double click over a cell not cell nor row should be in edit mode 
+  - If rowEditEnter is canceled cellEditEnter shouldn't be emitted. 
+
+  ** **cellEditEnter**:
+
+  - When cellEditEnter is canceled cell edit should never enter edit mode. Once the cancelation Is released cell should be able to enter edit freely. 
+
+  - When rowEdit is enabled and cellEditEnter is canceled and approach editing, only the row should remain in edit mode. 
+
+  - When rowEdit is enabled and cellEditEnter is canceled and in edit mode, you should be able to navigate through rows by mouse click, while row editing remains open till you cancel it or hit done button. 
+
+  - When rowEdit is enabled and cellEditEnter is canceled and in edit mode, tabulation and arrow keys should navigate only within the context of the opened row edit. 
+
+  ** **cellEdit**: 
+
+  - When cellEdit is canceled and in edit mode, the cell should never be committed by pressing enter and cell should remain in edit mode. 
+
+  - When cellEdit is canceled and in edit mode, pressing esc should exit the edit mode. 
+
+  - When cellEdit is canceled and in edit mode with rowEdit enabled, cell should never be commited by pressing enter but should close cell and row edit. 
+
+  - When cellEdit is canceled and in edit mode with rowEdit enabled, pressing done or cancel should not commit any value and should close cell and row edit. 
+
+  - When cellEdit is canceled and in edit mode with rowEdit enabled, pressing tab with new values within the cell should never be stored or saved. 
+
+  ** **cellEditExit**: 
+
+  - When cellEditExit is canceled cell should never leave edit mode no matter what you are pressing (enter, mouse click, etc.) 
+
+  - When cellEditExit is canceled and sorting or filtering is trigger cell should leave edit mode. 
+
+  - When cellEditExit is canceled and rowEdit is enabled and in edit mode, not clicking outside nor tabulation or cancel/done button press should close cell/row editing. 
+
+  - When cellEditExit is canceled and enter edit mode and change the value, pressing enter should commit. 
+
+  ** **rowEdit**: 
+
+  - When rowEdit is canceled, clicking done button should do nothing 
+
+  - When rowEdit is canceled, you should be able to set new values in cells but not committing them 
+
+  - When rowEdit is canceled, tabulating between cells in the context should be allowed 
+
+  ** **rowEditExit**: 
+
+  - When rowEditExit is canceled tabulation and edit mode of the cells should be allowed 
+
+  - When rowEditExit is canceled, cancel and done button should not close or commit row editing 
+
+  - When rowEditExit is canceled, editing cell and committing it's value by hitting enter should reflect on the summaries calculations but should not close row editing mode. 
+
 * Navigation - Keyboard:
   * Should jump from first editable columns to overlay buttons.
   * Should jump from last editable columns to overlay buttons.
