@@ -7,7 +7,7 @@
 |0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 |0.5|Stefan Ivanov|21.01.2020|moving stories for the editor in its specification|
 |0.6|Viktor Aladzhov|14.07.2020|adding information about the styling of disabled time parts|
-|0.7|Viktor Aladzhov|31.08.2020|adding information about the custom label|
+|0.7|Viktor Aladzhov|21.09.2020|adding information about the custom label|
 
 - [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
