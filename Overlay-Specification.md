@@ -39,6 +39,7 @@
 | 1.4     | Alexander Marinov  | Oct 29, 2019 | API update. setOffset method added        |
 | 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. Add onPositioned event        |
 | 1.6     | Milko Venkov       | Jul 17, 2020 | CloseOnEscpe added                        |
+| 1.7     | Plamena Miteva     | Sep 21, 2020 | Move target to overlay settings           |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
@@ -121,6 +122,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
+   |target              | Attaching target for the component to show          | Point | HTMLElement                 |
    |positionStrategy    | Position strategy to use with this settings         | IPositionStrategy                   |
    |scrollStrategy      | Scroll strategy to use with this settings           | IScrollStrategy                     |
    |modal               | Set if the overlay should be in modal mode          | boolean                             |
@@ -133,7 +135,6 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name               | Description                                         | Type                                |
    |--------------------|-----------------------------------------------------|-------------------------------------|
-   |target              | Attaching target for the component to show          | Point | HTMLElement                 |
    |horizontalDirection | Direction in which the component should show        | HorizontalAlignment                 |
    |verticalDirection   | Direction in which the component should show        | VerticalAlignment                   |
    |horizontalStartPoint| Target's starting point                             | HorizontalAlignment                 |
