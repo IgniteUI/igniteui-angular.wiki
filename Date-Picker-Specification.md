@@ -68,6 +68,7 @@ The date picker widgets supports the following use scenarios:
 - Input Field integration 
 - Allow Hide/Show input label.
 - Allow customization of input label.
+- Change the default label by placing an igxlabel inside a <label> tag nested in the component.
 
 **View shown as a drop down from a date picker input**
 ![](https://i.ibb.co/kX0K8L4/15th.png)
