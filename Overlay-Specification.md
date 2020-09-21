@@ -162,7 +162,7 @@ Developers are able to show a Component or ElementRef at desired position.
 
    | Name            | Description                                                                     | Parameters |
    |-----------------|---------------------------------------------------------------------------------|------------|
-   |position         | Positions provided element                                                      |element, size?, document?, initialCall? |
+   |position         | Positions provided element                                                      |element, size?, document?, initialCall? target? |
 
 
  `IScrollStrategy`
