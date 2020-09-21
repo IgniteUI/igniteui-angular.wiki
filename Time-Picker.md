@@ -70,7 +70,7 @@ The `Time Picker` is the editor for selecting the time portion of a date.
 * have the dropdown with a min width that does not allow the time picker to be squeezed too much and be distorted
 * be able to customize the buttons in the time picker dropdown e.g. remove the CANCEL button or add a third one
 * have a mechanism to cancel the closing of the date picker dropdown
-* be able to set a custom label which overwrites the default one
+* change the default label by placing an `igxlabel` inside a `<label>` tag nested in the component
 
 
 ### API
