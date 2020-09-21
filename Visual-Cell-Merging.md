@@ -29,7 +29,7 @@
 
 | Version   | User                | Date         | Notes         |
 | --------: | ------------------- | ------------ | ------------- |
-| 0.1       | Stefan Ivanov       | Feb 21, 2019 | Spec and design initial creation |
+| 0.1       | Stefan Ivanov       | Sep 21, 2020 | Spec and design initial creation |
 
 ## <a name='overview'>1. Overview</a>
 Visually merging cells is a visual enhancement over the grid data, where a different style can be applied on consecutive cells within the same column with matching values. This reduces the cognitive perception of the grid and reduces the perceived visual complexity of the component, especially when large amounts of data are presented.
