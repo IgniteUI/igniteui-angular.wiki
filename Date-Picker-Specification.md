@@ -34,6 +34,7 @@ Date Picker Specification
 |0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
 |0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
 |0.5|Stefan Ivanov|21.01.2020|moving stories for the editor to its specification|
+|0.6|Viktor Aladzhov|21.09.2020|adding information about the projected label|
 
 - [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
