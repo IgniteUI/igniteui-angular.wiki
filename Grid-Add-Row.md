@@ -146,12 +146,31 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
 - Providing a PK
 
-    A grid with CRUD enabled requires a primary key field to be defined. While adding a row the developer must step in and ensure that a unique value is provided for the PK field of the new record being added by the end-user. In most cases this PK assignment happens on the *create* server response. The grid does not assign PKs to new rows. What's more, if the PK column is editable there is no mechanism to disallow the user to fill in a value for it (even if the value is non-unique).
+    A grid with CRUD enabled requires a primary key field to be defined.
 
-    When editing for adding a row ends with confirmation from the end-user, one of two things happen:
+    If the added record has no PK field value, one will be generated based on the related column dataType (if set) or on the field data type. 
+    
+    The generated unique id will be:
+    -  GUID if the field is of type `string`.
+    -  Negative number if the field is of type `number`.
 
-    - If the grid uses transactions, a new row transaction is added. The grid ensures that such rows are identified by object references and may be further edited until a commit is called.
-    - If the grid does not use transactions, the new row is directly added to its data source. Unless this operation is intercepted by subscribing to an appropriate for your application **rowEdit** event and a PK is assigned for the row, the correct behavior of that row is no longer ensured.
+    In case the data type is not set and cannot be inferred then the type will default to `string`.
+
+    The developer may provide a primary key value of his own via the **editRow** events in case he wants to use a different primary key generation logic or if he wants to prevent the users from setting a duplicate primary key value (in case the column is editable). 
+
+    **Remote scenarios** 
+    
+    In most remote data scenarios the PK assignment happens on the *create* server response. In this case the added records on the client will not have the final primary key value until saved on the server in a data base. In that case the recommended way to handle this update in the grid is as follows:
+
+    1. If the grid does not use transactions.
+
+        Once the *create* request is successfully completed and returns the added record data, the developer can replace that record's id in his local data record instance.
+
+    2. If the grid uses transactions.
+
+        Once the *create* request or batch update request is successfully completed and returns the added record instances (with their db generated ids), the related *ADD* transactions should be cleared from the transaction log using the [clear](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/transactionservice.html#clear) API method. This is necessary because the local transaction will have a generated id field, which may differ than the one created in the DB, so they should be cleared. The developer can then add the records passed in the response to his local data instance.
+
+    This will ensure that the remotely generated ids are always reflected in the local data, and subsequent update/delete operations target the correct record ids.
 
 
 3.3. Globalization/Localization
