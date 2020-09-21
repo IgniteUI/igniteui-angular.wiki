@@ -68,9 +68,17 @@ Visually merging cells is a visual enhancement over the grid data, where a diffe
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with Multi-Column headers shows the bottom borders when there is a cell layout below, rather than a matching cell ![](https://i.ibb.co/p0nXVzD/VCM-with-MCH.png)
-> ** End-to-end user experience includes hiding the bottom borders between adjacent cells belonging to a visually merged collection of cells ![](https://i.ibb.co/gTh4h4Z/VCM.png)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants ![](https://i.ibb.co/kh8zsG3/VCM-handoff.png)
+> ** Integration scenarios or functionality with Multi-Column headers shows the bottom borders when there is a cell layout below, rather than a matching cell 
+
+![](https://i.ibb.co/p0nXVzD/VCM-with-MCH.png)
+
+> ** End-to-end user experience includes hiding the bottom borders between adjacent cells belonging to a visually merged collection of cells 
+
+![](https://i.ibb.co/gTh4h4Z/VCM.png)
+
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants 
+
+![](https://i.ibb.co/kh8zsG3/VCM-handoff.png)
 
 3.2. Developer Experience 
 
