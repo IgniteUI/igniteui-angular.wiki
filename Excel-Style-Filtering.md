@@ -80,9 +80,13 @@ Focusing on Text Filter option (the filter type depends on the data type) and th
 
 **Note: From that ESF dropdown can be applied column hiding, but obviously unhiding can be performed only from the combobox in the toolbar.**
 
-If using keyboard in the Search field, the focus will be placed first on the condition type (in the design below is shown condition Contains). Selecting with ENTER will trigger dropdown (similar to Filtering row UX) with all possible conditions. After selecting one of them and confirming with ENTER, the focus will be moved to the value input. Of course, as an end user, I can skip selection of condition and typing value manually and can select from list with the column unique values.
+If using keyboard in the ESF, the search field will immediately take focus where if nothing is typed, the selection will include all records and if the value is not empty all matching list items will appear as selected. Upon confirming with enter the ESF dialog will close and filter condition applied. 
 
-<a href="https://ibb.co/HKywt6g"><img src="https://i.ibb.co/HKywt6g/3.png" alt="3" border="0"></a>
+![](https://i.ibb.co/QJdTnRs/Screenshot-2020-09-21-at-15-19-11.png)
+
+If there is already a filter condition through selected items from the list and a filter criterion is typed in the Search field, then an additional option appears to add the existing selection to the currently filtered items.
+
+![](https://i.ibb.co/F6V9pj6/Screenshot-2020-09-21-at-15-19-16.png)
 
 
 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added, but minimum one filter will remain available (otherwise is pointless to have Custom auto-filter dialogue). The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
