@@ -116,13 +116,13 @@ The cell remains in edit mode when you scroll vertically or horizontally or clic
 ### Outputs:
 On the `igx-grid` component:
 
-`cellEditEnter` - emitted when an editable cell enters in edit mode.
+`cellEditEnter` - emits when an editable cell enters in edit mode.
 
-`cellEdit` - emitted when cell edit changes **are** committed.
+`cellEdit` - emits before committing the new cell value.
 
-`cellEditDone` - emitted after cell edit's new value **has been** committed.
+`cellEditDone` - emits after cell edit's new value **has been** committed.
 
-`cellEditExit` - emitted when the cell has exited edit mode.
+`cellEditExit` - emits when the cell has exited edit mode.
 
 See [Event arguments and sequence](#event-arguments-and-sequence) for more details on order and arguments.
 
