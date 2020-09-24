@@ -238,8 +238,54 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* Scenario 2:
+
+**General tests:**
+* Should be able to enter add row mode on action strip click.
+* Should be able to enter add row mode through the exposed API method (w/ and w/o rowID).
+* Should be able to enter add child row mode through the exposed API method (rowID is needed).
+* Should be able to enter add row mode through the key combination Alt + plus key.
+* Should be able to enter add child row mode through the key combination Alt + Shift + plus key.
+* Should display the banner above the row if there is no room underneath it.
+* Should not be able to enter add row mode when rowEditing is disabled.
+* Should emit all grid editing events as per row editing specification.
+* Should generate correct row id based on the primary column type.
+
+**Action strip tests:**
+* Should be able to spawn the row adding UI for rows and children.
+* Should be able to spawn the adding UI depending on an expression.
+
+**Exit add row mode tests:**
+* Should exit add row mode and commit on clicking DONE button in the overlay.
+* Should exit add row mode and discard on clicking CANCEL button in the overlay.
+* Should exit add row mode and discard on ESC KEYDOWN.
+* Should exit add row mode and commit on ENTER KEYDOWN.
+
+**Feature Integration:**
+
+***Paging:***
+* Should preserve the changes after page navigation.
+* Should save changes when changing page while adding row.
+
+***Filtering:***
+* Should exit add row mode on filter applied.
+* Filtering should consider newly added rows.
+
+***Sorting:***
+* Should exit add row mode and discard on sorting.
+* Sorting should consider newly added rows.
+
+***Summaries:***
+* Should update summaries after adding new row.
+
+***Column manipulations:***
+* Should exit add row mode when moving a column.
+* Should exit add row mode when pinning/unpinning a column.
+* Should exit add row mode when resizing a column.
+* Should exit add row mode when hiding a column.
+
+***Add row transactions:***
+* Should create ADD transaction when adding a new row.
+* All updates on uncommitted add row should be merged into one ADD transaction.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
