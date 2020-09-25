@@ -242,11 +242,11 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 **General tests:**
 * Should be able to enter add row mode on action strip click.
 * Should be able to enter add row mode through the exposed API method (w/ and w/o rowID).
-* Should be able to enter add child row mode through the exposed API method (rowID is needed).
-* Should be able to enter add row mode through the key combination Alt + plus key.
-* Should be able to enter add child row mode through the key combination Alt + Shift + plus key.
 * Should display the banner above the row if there is no room underneath it.
 * Should not be able to enter add row mode when rowEditing is disabled.
+* Should be able to enter add row mode through the key combination Alt + plus key.
+* Should be able to enter add child row mode through the exposed API method (rowID is needed).
+* Should be able to enter add child row mode through the key combination Alt + Shift + plus key.
 * Should emit all grid editing events as per row editing specification.
 * Should generate correct row id based on the primary column type.
 
