@@ -63,7 +63,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 2: As an end-user, I want to trigger row addition from wherever I am in the grid so that I don't have to scroll to a particular place or look for a specific button to do so
 
-![](https://i.ibb.co/3SNbbCw/Artboard-Action-Strip-1.png)
+![](https://i.ibb.co/bWqt7JL/Artboard-Action-Strip-1.png)
 
  - Story 3: As an end-user, I want to input values cell after cell for every column similarly to how I edit a row so that I can fill all columns
 
@@ -71,7 +71,7 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 4: As an end-user, I want to add rows as siblings or children when data is organized hierarchically so that I have control over where records are inserted
 
-![](https://i.ibb.co/9ZT5m26/Artboard-Action-Strip-Treegrid-1.png)
+![](https://i.ibb.co/XFpKt23/Artboard-Action-Strip-Treegrid-1.png)
 
  - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far
 
