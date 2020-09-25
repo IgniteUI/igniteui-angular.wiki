@@ -61,6 +61,9 @@ It should also be possible to configure a combined approach where primary action
 
 ![Action strip action icons and additional actions in a dropdown](https://i.ibb.co/Kb3tDx8/combined-AS.png)
 
+When actions are shown in a dropdown they respect the display density of the dropdown and its items
+![Action strip action icons and additional actions in a dropdown](https://i.ibb.co/DgRCRFd/DropDown.png)
+
 3.2. Developer Experience
 
 In its simplest form the Action Strip is an overlay of any container and shows additional content over that container.
