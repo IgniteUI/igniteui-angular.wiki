@@ -55,7 +55,7 @@ For the end-user, the action strip should be a container, overlaying its parent 
 
 It is also possible to use the action strip to open a contextual menu showing the various options in a drop-down.
 
-![Action strip with a single icon showing a menu](https://i.ibb.co/GnQDyMV/menu-AS.png)
+![Action strip with a single icon showing a menu](https://i.ibb.co/PZf8KxR/menu-AS.png)
 
 It should also be possible to configure a combined approach where primary actions will show as an icon for ease of access, while all secondary actions are listed in a drop-down that is shown upon choosing the rightmost icon preset with three dots.
 
