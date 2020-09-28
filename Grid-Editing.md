@@ -15,6 +15,7 @@
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
 - [Event arguments and sequence](#event-arguments-and-sequence)
+- [Event cancelation](#event-cancelation)
 
 
 # Revision history
@@ -356,3 +357,14 @@ Grid editing events (execution sequence and cancelation process)
 
 > Note:
 > In a row editing scenario cell edit events fire normally, so after the initial `rowEditEnter` multiple cell edit event sequences may fire depending on the user interaction, until a finalize action is taken (Enter, Done button) which finishes current cell edit (if any) and goes through the row's edit->done->exit sequence.
+
+# Event cancelation
+If the following event is canceled:
+- **RowEditEnter** - Neither Row nor Cell will enter edit mode.
+- **CellEditEnter** - Row will be put on edit mode, although neither of the cells would be editable.
+- **CellEdit** - Cell will be put on *edit mode*, and on *Done button* click or *enter press* the value won't be committed (transaction won't be submitted). Cell editing and Row editing won't be closed as well.
+- **CellEditExit** - Cell will be put on *edit mode*, and on *Done button* click or *enter press* the value will be committed (transaction will be submitted). Cell editing and Row editing won't be closed.
+- **RowEdit** - Cell edit and value commit are possible, but row commit is not. The row will stay in edit mode and the row transaction will be considered 
+*open*. *Done* and *Cancel* button won't close the row.
+- **RowEditExit** - Cell edit and row edit is possible, on the *Done* button the row transaction will be committed but the row won't be closed 
+
