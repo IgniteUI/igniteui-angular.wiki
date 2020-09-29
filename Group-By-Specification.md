@@ -358,14 +358,14 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 
 |Keys|Description|
 |----|-----------|
-|<kbd>Alt</kbd> + &darr; / &rarr;| Expands the group|
-|<kbd>Alt</kbd> + &uarr; / &larr; / &rarr;| Collapse the group|
-|<kbd>SHIFT</kbd> + <kbd>LEFT</kbd> / &larr; / &rarr;| Moves the focused chip left, changing the grouping order, if possible|
-|<kbd>SHIFT</kbd> + <kbd>RIGHT</kbd>| Moves the focused chip right, changing the grouping order, if possible|
-|<kbd>SPACE</kbd>| Changes the sorting direction|
-|<kbd>DELETE</kbd>| Ungroups the field|
-|<kbd>ENTER</kbd>| Focus on the separate elements of the chip|
-|<kbd>SPACE</kbd>| Selects the group row|
+|Alt + Down/Right Arrow | Expands the group|
+|Alt + Up/Left Arrow | Collapse the group|
+|SHIF + Left Arrow| Moves the focused chip left, changing the grouping order, if possible|
+|SHIFT + Right Arrow| Moves the focused chip right, changing the grouping order, if possible|
+|SPACE (on chip in group by area)| Changes the sorting direction|
+|DELETE| Ungroups the field|
+|ENTER| Focus on the separate elements of the chip|
+|SPACE (on group by row in the body)| Selects the group row and all rows in the group|
 
 
 3.5. API
