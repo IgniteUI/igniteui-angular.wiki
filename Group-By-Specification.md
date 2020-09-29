@@ -401,7 +401,8 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
 | getGroup      | Gets a group record by its composite key                                          | `IGroupByRecord` | field: `string`, value: `any` |
 | toggleAllGroupRows      | Toggles the expansion state of all groups recursively                 | `void` | `void` |
-
+| selectAllRowsInGroup | Select all rows within a group.                                          | `void` | group: `IGroupByRecord`, clearPrevSelection: `boolean` |
+| deselectAllRowsInGroup | Deselect all rows within a group.                                          | `void` | group: `IGroupByRecord` |
 
 ### Events
 
