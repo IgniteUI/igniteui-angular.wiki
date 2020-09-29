@@ -361,10 +361,9 @@ Grid editing events (execution sequence and cancelation process)
 # Event cancelation
 If the following event is canceled:
 - **RowEditEnter** - Neither Row nor Cell will enter edit mode.
-- **CellEditEnter** - Row will be put on edit mode, although neither of the cells would be editable.
-- **CellEdit** - Cell will be put on *edit mode*, and on *Done button* click or *enter press* the value won't be committed (transaction won't be submitted). Cell editing and Row editing won't be closed as well.
-- **CellEditExit** - Cell will be put on *edit mode*, and on *Done button* click or *enter press* the value will be committed (transaction will be submitted). Cell editing and Row editing won't be closed.
-- **RowEdit** - Cell edit and value commit are possible, but row commit is not. The row will stay in edit mode and the row transaction will be considered 
+- **CellEditEnter** - Row edit allowed, although neither of the cells in the row context will be editable.
+- **CellEdit** - Allowed Cell/Row edit, hitting Done button or enter won't commit the value or row transaction. Cell editing and Row editing won't be closed until you hit cancel button.
+- **CellEditExit** - Once in cell edit any interaction is forbidden except committing the new value by hitting enter or done button if row edit enabled.
+- **RowEdit** - Committing cell is possible, but not the whole row. The row will stay in edit mode and the row transaction will be considered open. Hitting Done does not commit or close the row. Close button closes the editing process and the transaction without committing the changes.
 *open*. *Done* and *Cancel* button won't close the row.
-- **RowEditExit** - Cell edit and row edit is possible, on the *Done* button the row transaction will be committed but the row won't be closed 
-
+- **RowEditExit** - Cell and row edit are possible, hitting Done button commits the transaction but does not end the editing process by leaving the row open. Cancel button ends the transaction without committing the changes and leaves the row editing open. 
