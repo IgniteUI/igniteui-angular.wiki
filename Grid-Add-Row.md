@@ -89,6 +89,8 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 3.1. End-User Experience
 > ** The Add Row UI appears below the row from which it was triggered and behaves like a normal row with respect to vertical and horizontal scrolling, including scenarios where some column may be pinned. Once a row is committed with a confirming action, any data operations over the grid such as sorting, filtering, and group by are carried over the new row as well. The Add Row UI respects the grid display density and always takes twice the height of a grid row.
 
+> ** When adding a new row is triggered by a Pinned row, the newly inserted row will inherit this context and appear as the last pinned row in the pinned collection.
+
 > ** When multirow layouts are defined they affect the layout of the add row UI accordingly.![](https://i.ibb.co/2tpmJDt/Add-Row-MRL.png)
 
 
