@@ -360,12 +360,12 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 |----|-----------|
 |Alt + Down/Right Arrow | Expands the group|
 |Alt + Up/Left Arrow | Collapse the group|
-|SHIF + Left Arrow| Moves the focused chip left, changing the grouping order, if possible|
-|SHIFT + Right Arrow| Moves the focused chip right, changing the grouping order, if possible|
-|SPACE (on chip in group by area)| Changes the sorting direction|
-|DELETE| Ungroups the field|
-|ENTER| Focus on the separate elements of the chip|
-|SPACE (on group by row in the body)| Selects the group row and all rows in the group|
+|Shift + Left Arrow| Moves the focused chip left, changing the grouping order, if possible|
+|Shift + Right Arrow| Moves the focused chip right, changing the grouping order, if possible|
+|Space (on chip in group by area)| Changes the sorting direction|
+|Delete| Ungroups the field|
+|Enter| Focus on the separate elements of the chip|
+|Space (on group by row in the body)| Selects the group row and all rows in the group|
 
 
 3.5. API
