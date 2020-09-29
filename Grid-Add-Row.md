@@ -239,6 +239,9 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
+
+### Grid 
+
 **Automation**
 
 **General tests:**
@@ -267,14 +270,32 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 ***Paging:***
 * Should preserve the changes after page navigation.
 * Should save changes when changing page while adding row.
+* Should go to correct page via the the action strip "Show" button when row is added.
 
 ***Filtering:***
 * Should exit add row mode on filter applied.
 * Filtering should consider newly added rows.
+* Should not show the action strip "Show" button if added row is filtered out.
 
 ***Sorting:***
 * Should exit add row mode and discard on sorting.
 * Sorting should consider newly added rows.
+* Should go to correct row via the the action strip "Show" button when row is added in sorted grid.
+
+***Master-Detail:***
+* Should show adding row above expanded row so that it does not break the hierarchy.
+
+***Multi-row layout***
+* Should render adding row with correct mrl layout.
+
+***Row Pinning***
+* Should allow adding row from pinned row - both the disabled one in the scrollable area and from the pinned area.
+* Should add row as pinned if it was added from a pinned row.
+* Should add row as unpinned if added from the pinned(disabled) row in the scrollable area.
+
+
+**Group by**
+* Should show the action strip "Show" button if added row is in collapsed group and on click should expand the group and scroll to the correct added row.
 
 ***Summaries:***
 * Should update summaries after adding new row.
@@ -288,6 +309,16 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 ***Add row transactions:***
 * Should create ADD transaction when adding a new row.
 * All updates on uncommitted add row should be merged into one ADD transaction.
+
+### TreeGrid
+
+**General tests:**
+* Should show action strip "add row" button only for root level rows.
+* Should show action strip "add child" button for all rows.
+* Should be able to enter add row mode through the exposed API method - `beginAddChild`
+* Should allow adding child to row via the UI.
+* Should show the action strip "Show" button if added row is child of collapsed tree row and on click should expand it and scroll to the correct added row.
+
 
 ## <a name='accessibility'>5. Accessibility</a>
 
