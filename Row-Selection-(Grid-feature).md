@@ -98,13 +98,11 @@ Row selection should preserve selection, during data operations, like the one ab
 
 3.4. Keyboard Interaction
 
-As far as the default way to select a row is using, the checkbox, then focusing the checkbox and using the Space, will toggle the selection.
-Focusing the checkbox will apply focus state to the checkbox, while the container of the checkbox will not get the style of a selected cell.
-
   | Key combination  | Description                                       | 
   |------------------|---------------------------------------------------|
-  | SHIFT + Click    | Extends the selection to where the click was performed by selecting all unselected items between the current selection and the click target |
-  | CTRL/CMD + Click | Adds to the current selection the item on which the user has clicked  |
+  | Space (on a data row)| Toggles the selection state of an individual row in the body |
+  | Shift + Click    | Extends the selection to where the click was performed by selecting all unselected items between the current selection and the click target |
+  | Ctrl/Cmd + Click | Adds to the current selection the item on which the user has clicked |
 
 
 3.5 API
