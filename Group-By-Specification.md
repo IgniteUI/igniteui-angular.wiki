@@ -223,7 +223,7 @@ grid.clearGrouping(fieldName);
 public groupsRecords: IGroupByRecord[]
 ```
 
-Using the `IGroupRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggles it through the API.
+Using the `IGroupByRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggles it through the API.
 
 ```typescript
 grid.toggleGroup(grid.groupsRecords[0]);
@@ -401,8 +401,6 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
 | getGroup      | Gets a group record by its composite key                                          | `IGroupByRecord` | field: `string`, value: `any` |
 | toggleAllGroupRows      | Toggles the expansion state of all groups recursively                 | `void` | `void` |
-| selectAllRowsInGroup | Select all rows within a group.                                          | `void` | group: `IGroupByRecord`, clearPrevSelection: `boolean` |
-| deselectAllRowsInGroup | Deselect all rows within a group.                                          | `void` | group: `IGroupByRecord` |
 
 ### Events
 
