@@ -457,8 +457,19 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
     * Scenario 3: When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
     * Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
 * Row Selectors
-    * Scenario 1: No row selector is rendered for the group rows.
-    * Scenario 2: Group rows are not selected when all data records are selected via the header checkbox.
+    * Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple
+    * Scenario 2:  Group rows are selected when all data records are selected via the header checkbox.
+    * Scenario 3: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked
+    * Scenario 4: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked
+    * Scenario 5:  If all records in a group are selected the group row selector state should be checked
+    * Scenario 6: If some of the records in a group but not all are selected the group row selector should be in indeterminate state.
+    * Scenario 7: If selectionMode is single, the group row selectors should be disabled
+    * Scenario 8: If selectionMode is multiple and none or at least not all records within a group are selected and the groupRow is focused pressing space should select all the records for this group.
+    * Scenario 9: If selectionMode is multiple and all records within a group are selected and the groupRow is focused pressing space should deselect all the records for this group
+    * Scenario 10: Filter, select all rows in group. Remove filter and check whether the previously filtered out rows appear as not selected and the group row checkbox is in the correct state.
+    * Scenario 11: Select/deselect all rows in group from API
+    * Scenario 12: Add new row with value of a currently grouped field where all records are selected. Since it is added as non-selected check whether the state of the group row checkbox is changed to indeterminate
+
 * Resizing
     * Scenario 1: Resizing a column does not break group rows layout.
 * Summaries
