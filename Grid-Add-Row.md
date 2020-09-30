@@ -254,6 +254,7 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 * Should be able to enter add child row mode through the key combination Alt + Shift + plus key.
 * Should emit all grid editing events as per row editing specification.
 * Should generate correct row id based on the primary column type.
+* Should correctly add new row as last row.
 
 **Action strip tests:**
 * Should be able to spawn the row adding UI for rows and children.
