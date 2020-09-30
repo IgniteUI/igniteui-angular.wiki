@@ -223,7 +223,7 @@ grid.clearGrouping(fieldName);
 public groupsRecords: IGroupByRecord[]
 ```
 
-Using the `IGroupByRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggles it through the API.
+Using the `IGroupRecord`'s `records` property yields the records part of this group while the `groups` property holds the child group records. This makes it easy to find the group row that is required and, e.g. toggles it through the API.
 
 ```typescript
 grid.toggleGroup(grid.groupsRecords[0]);
@@ -231,20 +231,9 @@ grid.toggleGroup(grid.groupsRecords[0]);
 
 Group rows can be toggled all at once recursively via the grid's `toggleAllGroupRows` API method.
 
+
 ```typescript
 grid.toggleAllGroupRows();
-```
-
-Group records can be selected all at once via the grid's `selectAllRowsInGroup` API method.
-
-```typescript
-grid.selectAllRowsInGroup(grid.groupsRecords[0], false);
-```
-
-Group records can be deselected all at once via the grid's `deselectAllRowsInGroup` API method.
-
-```typescript
-grid.deselectAllRowsInGroup(grid.groupsRecords[0]);
 ```
 
 Group by works in conjunction with sorting. Grouping expressions are essentially sorting ones and are processed by the sorting pipe. The grouping and sorting API ensure that passed expressions are synced between the two collections so that the following behavior is achieved:
@@ -412,7 +401,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 | toggleGroup     | Toggles the expansion state of a group                                              | `void`           | group: `IGroupByRecord`       |
 | getGroup      | Gets a group record by its composite key                                          | `IGroupByRecord` | field: `string`, value: `any` |
 | toggleAllGroupRows      | Toggles the expansion state of all groups recursively                 | `void` | `void` |
-| selectAllRowsInGroup | Select all rows within a group.                                          | `void` | group: `IGroupByRecord`, clearPrevSelection?: `boolean` |
+| selectAllRowsInGroup | Select all rows within a group.                                          | `void` | group: `IGroupByRecord`, clearPrevSelection: `boolean` |
 | deselectAllRowsInGroup | Deselect all rows within a group.                                          | `void` | group: `IGroupByRecord` |
 
 ### Events
