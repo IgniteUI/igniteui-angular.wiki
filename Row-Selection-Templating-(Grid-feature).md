@@ -11,13 +11,14 @@
 A user should be able to template the default selector elements in the `igx-grid`.
 
 ### Objectives
-The `igx-grid` should provide API for templating any element as an entity that handles row-selection both in the grid's row elements and in the grid's header.
+The `igx-grid` should provide API for templating any element as an entity that handles row-selection both in the grid's row elements and in the grid's header. If grouping is enabled an API for templating the grid’s groupByRow checkbox selectors should be provided as well.
 
 ```html
-<igx-grid #grid [data]="gridData" [primaryKey]="'ProductID'" [rowSelection]="'multiple'">
-    <igx-column [field]="'ProductID'"></igx-column>
-    <igx-column [field]="'ProductName'"></igx-column>
-    <igx-column [field]="'UnitsInStock'"></igx-column>
+<igx-grid #grid [data]="gridData" [primaryKey]="'CompanyID'" [rowSelection]="'multiple'">
+    <igx-column [field]="'CompanyID'"></igx-column>
+    <igx-column [field]="'CompanyName'"></igx-column>
+    <igx-column [field]="'Country'" [groupable]="true"></igx-column>
+    <igx-column [field]="'City'" [groupable]="true"></igx-column>
     <ng-template igxHeadSelector let-headContext>
         <igx-checkbox
             [checked]="isChecked(headContext)"
@@ -28,6 +29,12 @@ The `igx-grid` should provide API for templating any element as an entity that h
         <igx-switch
             [checked]="rowContext.selected">
         </igx-switch>
+    </ng-template>
+    <ng-template igxGroupRowSelector let-context>
+        <igx-checkbox
+            [checked]="context.selectedCount > 0 && context.selectedCount === context.totalCount"
+            [indeterminate]="context.selectedCount > 0 && context.selectedCount < context.totalCount">
+        </igx-checkbox>
     </ng-template>
 </igx-grid>
 ```
@@ -40,16 +47,20 @@ The `igx-grid` should provide API for templating any element as an entity that h
 - be able to deselect a row using the grid's row-selection element
 - be able to select all rows using the grid's header selection element
 - be able to deselect all rows using the grid's header selection element
+- be able to select all rows in a group using the grid's groupBy-row-selection element
+- be able to deselect all rows in a group using the grid's groupBy-row-selection element
 
 ### Developer Stories
 #### As a developer, I want to:
 - be able to template the grid's row selection element
 - be able to template the grid's header selection element
+- be able to template the grid's groupBy-row selection element
 - be able to handle the states of the grid's row selection element
 - be able to handle the states of the grid's header selection element
+- be able to handle the states of the grid's groupBy-row selection element
 
 ## <a name='functionality'>3. Functionality</a>
-With the grid's row-selection, you can bind to the rows' and headers' contexts and use the members that they expose.
+With the grid's row-selection, you can bind to the rows', headers' and groupBy-rows' contexts and use the members that they expose.
 
 ### igxRowSelector
 With the `igxRowSelector` directive you can bind to the grid's row context and access the following members:
@@ -180,6 +191,52 @@ Similar to the `selectAll` method, the `deselectAll` method is available only in
 </ng-template>
 ```
 Here we use the `igxHeadSelector` directive to template the grid's head selector to be an `igx-checkbox` element. In the `headContext` we have the `selectedCount` and the `totalCount` properties which can be used to determine the state of the head selector.
+
+### igxGroupByRowSelector
+With the `igxGroupByRowSelector` directive you can bind to the grid's groupBy row context and access the following members:
+
+| Name          | Type     |
+|:--------------|:---------|
+| selectedCount | property |
+| totalCount    | property |
+| groupRow      | property |
+
+#### selectedCount
+The `selectedCount` property shows how many of the group records are currently selected.
+```html
+<ng-template igxGroupByRowSelector let-groupByRowContext>
+    {{ groupByRowContext.selectedCount }}
+</ng-template>
+```
+
+#### totalCount
+The `totalCount` property shows how many records belong to the group.
+```html
+<ng-template igxGroupByRowSelector let-groupByRowContext>
+    {{ groupByRowContext.totalCount }}
+</ng-template>
+```
+
+#### groupRow
+The `groupRow` property returns a reference to the group row.
+```html
+<ng-template igxGroupByRowSelector let-groupByRowContext>
+    <div (click)="handleGroupByRowSelectorClick($event, groupByRowContext.groupRow)">Handle groupRow</div>
+</ng-template>
+```
+
+#### example
+
+```html
+<ng-template igxGroupByRowSelector let-groupByRowContext>
+    <igx-checkbox
+        [checked]="groupByRowContext.selectedCount > 0 && groupByRowContext.selectedCount === groupByRowContext.totalCount"
+        [indeterminate]="groupByRowContext.selectedCount > 0 && groupByRowContext.selectedCount < groupByRowContext.totalCount"
+        (click)="handleGroupByRowSelectorClick($event, groupByRowContext)">
+    </igx-checkbox>
+</ng-template>
+```
+Here we use the `igxGroupByRowSelector` directive to template the grid's groupBy row selector to be an `igx-checkbox` element. In the `groupByRowContext` we have the `selectedCount` and the `totalCount` properties. They can be used to determine the state of the group row selector. The `groupRow` property returns a reference to the current group row.
 
 ## <a name='assumptions-and-limitations'>4. Assumptions and Limitations</a>
 
