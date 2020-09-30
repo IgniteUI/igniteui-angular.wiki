@@ -350,10 +350,10 @@ Grid editing events (execution sequence and cancelation process)
 | `cellEditEnter` | Fires when a cell **enters edit mode** | `IGridEditEventArgs` | `true` |
 | `cellEdit` | If value is changed, fires just **before** a cell's value is **committed** (e.g. by pressing `Enter`) | `IGridEditEventArgs` | `true` |
 | `cellEditDone` | If value is changed, fires **after** a cell has been edited and cell's value is **committed** | `IGridEditDoneEventArgs` | `false` |
-| `cellEditExit` | Fires when a cell **exits edit mode** | `IGridEditEventArgs` | `true` |
+| `cellEditExit` | Fires when a cell **exits edit mode** | `IGridEditEventArgs` | `false` |
 | `rowEdit` | If `[rowEditing]` is enabled, fires just **before** a row in edit mode's value is **committed** (e.g. by clicking the `Done` button on the Row Editing Overlay) | `IGridEditEventArgs` | `true` |
 | `rowEditDone` | If `[rowEditing]` is enabled, fires **after** a row has been edited and new row's value has been **committed**. | `IGridEditDoneEventArgs` | `false` |
-| `rowEditExit` | If `[rowEditing]` is enabled, fires when a row **exits edit mode** | `IGridEditEventArgs` | `true` |
+| `rowEditExit` | If `[rowEditing]` is enabled, fires when a row **exits edit mode** | `IGridEditEventArgs` | `false` |
 
 > Note:
 > In a row editing scenario cell edit events fire normally, so after the initial `rowEditEnter` multiple cell edit event sequences may fire depending on the user interaction, until a finalize action is taken (Enter, Done button) which finishes current cell edit (if any) and goes through the row's edit->done->exit sequence.
@@ -363,6 +363,4 @@ If the following event is canceled:
 - **RowEditEnter** - Neither Row nor Cell will enter edit mode.
 - **CellEditEnter** - Row edit allowed, although neither of the cells in the row context will be editable.
 - **CellEdit** - Allowed Cell/Row edit, hitting `Done` button or `Enter` won't commit the value or row transaction. Cell editing and Row editing won't be closed until `Cancel` button is hit.
-- **CellEditExit** - Once in cell edit any interaction is forbidden except committing the new value by hitting `Enter` or `Done` button if row edit enabled.
 - **RowEdit** - Committing cell is possible, but not the whole row. The row will stay in edit mode and the row transaction will be considered open. Hitting `Done` does not commit or close the row. `Cancel` button closes the editing process and the transaction without committing the changes.
-- **RowEditExit** - Cell and row edit are possible, hitting `Done` button commits the transaction but does not end the editing process by leaving the row open. `Cancel` button ends the transaction without committing the changes and leaves the row editing open. 
