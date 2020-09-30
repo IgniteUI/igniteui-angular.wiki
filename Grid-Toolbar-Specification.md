@@ -140,7 +140,9 @@ The toolbar height is adjusted to fit the content whether it is default or custo
 ![](https://i.ibb.co/CzZvG3k/V3-Hands-off.png)
 ![](https://i.ibb.co/7kRPQg9/V3-Sample.png)
 
-The toolbar width always matches the width of the grid and when the grid is narrower or wider the toolbar UI behaves in a responsive way to fit the available space e.g. [prototype](https://xd.adobe.com/view/0640b4a9-e051-46d6-ad55-9717847140e8-5313/)
+The toolbar width always matches the width of the grid and when the grid is narrower or wider the toolbar UI behaves in a responsive way to fit the available space e.g. [prototype](https://xd.adobe.com/view/0640b4a9-e051-46d6-ad55-9717847140e8-5313/) When the width available for the actions becomes less than the combined width for them, their padding and margins, the actions appear in a dropdown shown from a button with three horizontal dots as can be seen on the right below.
+
+![](https://i.ibb.co/RYYGQvf/Screenshot-2020-09-29-at-12-36-26.png)
 
 When triggering an export of the grid via the toolbar, the export button should become disabled and an indeterminate, linear progress bar without value label should appear at the bottom of the Toolbar and run for as long as the export is taking before re-enabling the button. The button and linear progress respect the display density of the grid i.e. progress bar is 100% of the toolbar width and its bottom is always 1px below that of the toolbar so that it appears on top of the border normally present. The progress bar is 2px high and without border radius in every theme and uses the toolbar background color for its base and secondary,500 without stripes for the track.
 ![](https://i.ibb.co/S6wtbYz/export-animated.gif)
