@@ -458,7 +458,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
     * Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
 * Row Selectors
     * Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple.
-    * Scenario 2:  Group rows are selected when all data records are selected via the header checkbox.
+    * Scenario 2: Group row checkboxes should be checked when selectAll API is called or when the header checkbox is clicked.
     * Scenario 3: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked.
     * Scenario 4: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked.
     * Scenario 5:  If all records in a group are selected the group row selector state should be checked.
