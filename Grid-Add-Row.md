@@ -32,6 +32,8 @@
 | 1       | Stefan Ivanov                      | 22.08.2020        | Initial Draft                             |
 | 2       | Stamen Stoychev                    | 01.09.2020        | Adding developer experience               |
 | 3       | Stamen Stoychev                    | 04.09.2020        | Applying discussion feedback              |
+| 4       | Stefan Ivanov                      | 28.09.2020        | Adding row pinning integration            |
+| 5       | Stamen Stoychev                    | 01.10.2020        | Changing API                              |
 
 ## <a name='overview'>1. Overview</a>
 The Add Row functionality of the Grid provides the interface for inserting a new row of data that is input by the end-user field after field at the time of creation.
@@ -150,18 +152,18 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
     A grid with CRUD enabled requires a primary key field to be defined.
 
-    If the added record has no PK field value, one will be generated based on the related column dataType (if set) or on the field data type. 
-    
+    If the added record has no PK field value, one will be generated based on the related column dataType (if set) or on the field data type.
+
     The generated unique id will be:
     -  GUID if the field is of type `string`.
     -  Negative number if the field is of type `number`.
 
     In case the data type is not set and cannot be inferred then the type will default to `string`.
 
-    The developer may provide a primary key value of his own via the **editRow** events in case he wants to use a different primary key generation logic or if he wants to prevent the users from setting a duplicate primary key value (in case the column is editable). 
+    The developer may provide a primary key value of his own via the **editRow** events in case he wants to use a different primary key generation logic or if he wants to prevent the users from setting a duplicate primary key value (in case the column is editable).
 
-    **Remote scenarios** 
-    
+    **Remote scenarios**
+
     In most remote data scenarios the PK assignment happens on the *create* server response. In this case the added records on the client will not have the final primary key value until saved on the server in a data base. In that case the recommended way to handle this update in the grid is as follows:
 
     1. If the grid does not use transactions.
@@ -189,8 +191,8 @@ Keyboard navigation while in edit mode for adding a row or child repeats the beh
 
 |Name|Description|
 |----|-----------|
-| Alt + plus key  | Enters edit mode for adding a row |
-| Alt + Shift + plus key  | Enters edit mode for adding a child (*igxTreeGrid only*) |
+| <kbd>ALT</kbd> + <kbd>+</kbd> | Enters edit mode for adding a row |
+| <kbd>ALT</kbd> + <kbd>SHIFT</kbd> + <kbd>+</kbd>  | Enters edit mode for adding a child (*igxTreeGrid only*) |
 
 > **Note:** Both key combinations function only when row adding is enabled through the grid options.
 
@@ -220,14 +222,12 @@ Could be just set to `true` to show the buttons for spawning the adding UI but m
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| beginAddRow    | Starts the adding row UI   | void | `rowId`: object?  |
-| beginAddChild* | Starts the adding child UI | void | `rowId`: object  |
+| beginAddRow    | Starts the adding row UI   | void | |
+| beginAddChild* | Starts the adding child UI | void | |
 
-\* only available for `igxTreeGrid`
+\* only available for `igxTreeGridRow`
 
-Both methods accept a `rowId` parameter. For adding a row this specifies the row the UI should spawn under. If unspecified, the grid spawns the UI under the first visible row in the view.
-
-For adding a child, the `rowId` parameter is mandatory as it specifies the parent of the new row.
+Both methods are available for and use the context of the row components of their respective grids.
 
 ### Events
 
@@ -240,7 +240,7 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 
-### Grid 
+### Grid
 
 **Automation**
 
@@ -311,7 +311,7 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 * Should create ADD transaction when adding a new row.
 * All updates on uncommitted add row should be merged into one ADD transaction.
 
-### TreeGrid
+### Tree Grid
 
 **General tests:**
 * Should show action strip "add row" button only for root level rows.
@@ -320,6 +320,10 @@ For adding a child, the `rowId` parameter is mandatory as it specifies the paren
 * Should allow adding child to row via the UI.
 * Should show the action strip "Show" button if added row is child of collapsed tree row and on click should expand it and scroll to the correct added row.
 
+### Hierarchical Grid
+**General tests:**
+* Should allow the expansion of a newly added (committed) record
+* Should collapse an expanded record when beginAddRow is called for it
 
 ## <a name='accessibility'>5. Accessibility</a>
 
