@@ -24,6 +24,7 @@
 | 0.4       | Zdravko Kolev       | 29.11.18     | Updating functionality and additional features sections |
 | 0.5       | Stefan Ivanov       | 09.05.19     | Updating functionality and additional features sections |
 | 0.6       | Zdravko Kolev       | 06.07.20     | Add `showSummaryOnCollapse` images |
+| 0.7       | Hristo Anastasov    | 02.10.20     | Update expectations on summary result localization |
 
 
 - [ ] Simeon Simeonov | Date:
@@ -75,7 +76,8 @@ As a user, I want to:
 * that a summary row is distinguishable from the following group by row
 ![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 * **ZK** implement custom summary compound of two or more columns (values)
-
+* have the option to get the summary result data localized as per the grid locale, or in a custom locale.
+* summaries to be displayed localized, in the grid locale by default.
 ...
 
 ### Acceptance criteria 
@@ -172,7 +174,7 @@ The background colors for per-level summary and global/root summary are differen
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+|`operate`|Returns a IgxSumamryResult[] object, which contains the default summaries for the column|`IgxSumamryResult[]`|`columnData`, `allData`, `fieldName`, `locale`|  |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
