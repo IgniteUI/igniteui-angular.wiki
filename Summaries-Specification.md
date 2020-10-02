@@ -76,7 +76,6 @@ As a user, I want to:
 * that a summary row is distinguishable from the following group by row
 ![](https://i.ibb.co/5jzyFSp/Grid-with-Group-By-and-Summaries.png)
 * **ZK** implement custom summary compound of two or more columns (values)
-* have the option to get the summary result data localized as per the grid locale, or in a custom locale.
 * summaries to be displayed localized, in the grid locale by default.
 ...
 
@@ -124,6 +123,7 @@ As a user, I want to:
 3.3. Globalization/Localization 
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
+Use the `locale` parameter in the operate method to get the summary result data localized as per the grid locale, or in a custom locale.
 
 ####  <a name='user-interface'>3.4 User Interface</a>
 
