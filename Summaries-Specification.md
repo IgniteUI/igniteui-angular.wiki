@@ -122,7 +122,6 @@ As a user, I want to:
 
 3.3. Globalization/Localization 
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
 Use the `locale` parameter in the operate method to get the summary result data localized as per the grid locale, or in a custom locale.
 
 ####  <a name='user-interface'>3.4 User Interface</a>
