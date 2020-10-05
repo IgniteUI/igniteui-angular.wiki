@@ -67,7 +67,7 @@ It is providing API for the most common use cases when it comes to perform side 
 | `pinThreshold` | number | Minimum device width required for automatic pin to be toggled. Deafult is 1024, can be set to falsy value to ignore. |
 | `width` | string| Width of the drawer in its open state. Defaults to 300px based on the `.ig-nav-drawer` style. Can be used to override or dynamically modify the width.|
 | `miniWidth` | string | Width of the drawer in its mini state. Defaults to 60px based on the `.ig-nav-drawer.mini` style. Can be used to override or dynamically modify the width. |
-| `disableAnimation` | boolean | Enables and disables the animation for the  opening and the closing of the drawer. Set to `false` by default.
+| `disableAnimation` | boolean | Enables/disables the animation for the  opening and the closing of the drawer. Set to `false` by default.
 
 ### Internal properties
 | Name      | Type|  Description |
