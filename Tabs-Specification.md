@@ -127,7 +127,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 | `label` | Set the label of a tab. | string |  |  
 | `isDisabled` | Set if the tab is enabled/disabled. | boolean |  | 
 | `tabsType` | Set the tab item sizing mode. By default, the sizing type is `fixed` and all tabs have equal size to fit the view port. When `contentfit` is set, the tab item width is sized to its content in the range of min/max width. | TabsType | fixed |
-| `disableAnimation` | Controls the animation for transition of the contents of the tabs. Set to `false` by default. | boolean | `false` |
+| `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | boolean | `false` |
 
 **Methods**
 
