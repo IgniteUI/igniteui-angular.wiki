@@ -284,7 +284,7 @@ Both methods are available for and use the context of the row components of thei
 * Should go to correct row via the the action strip "Show" button when row is added in sorted grid.
 
 ***Master-Detail:***
-* Should show adding row above expanded row so that it does not break the hierarchy.
+* Should collapse expanded detail view before spawning add row UI.
 
 ***Multi-row layout***
 * Should render adding row with correct mrl layout.
