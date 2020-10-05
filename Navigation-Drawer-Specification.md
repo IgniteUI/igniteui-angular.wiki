@@ -15,7 +15,8 @@ It is providing API for the most common use cases when it comes to perform side 
     [enableGestures]='gestures'
     [isOpen]="open"
     [width]="drawerWidth"
-    [miniWidth]="drawerMiniWidth">
+    [miniWidth]="drawerMiniWidth"
+    [disableAnimation]="false">
         <div class="ig-drawer-content">
             <h3>Drawer Title</h3>
             <div *ngFor="let navItem of navItems"><img src="http://www.infragistics.com/assets/images/favicon.ico" width='16' /> <a routerLink="{{navItem.link}}"> {{navItem.text}} </a></div>
