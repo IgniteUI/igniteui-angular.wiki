@@ -40,6 +40,7 @@ As a citizen developer, I want to:
  - be able to choose between 2 types of tabs using `type`:
    * fixed size. All tabs are equal size and fit the width of the tabs group.
    * content fit. The size of the tab depends on the tab-item content (label, icon, both) and all tabs have equal padding.
+- have the option to disable and enable the animation of the transition of the tabs' contents.
 
  - to have two options when the tabs overflow of their container:
    * have scrollable tabs.
@@ -125,7 +126,8 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 | `icon` | Set an icon of a tab. | string |  | 
 | `label` | Set the label of a tab. | string |  |  
 | `isDisabled` | Set if the tab is enabled/disabled. | boolean |  | 
-| `tabsType` | Set the tab item sizing mode. By default, the sizing type is `fixed` and all tabs have equal size to fit the view port. When `contentfit` is set, the tab item width is sized to its content in the range of min/max width. | TabsType | fixed |  
+| `tabsType` | Set the tab item sizing mode. By default, the sizing type is `fixed` and all tabs have equal size to fit the view port. When `contentfit` is set, the tab item width is sized to its content in the range of min/max width. | TabsType | fixed |
+| `disableAnimation` | Controls the animation for transition of the contents of the tabs. Set to `false` by default. | boolean | `false` |
 
 **Methods**
 
