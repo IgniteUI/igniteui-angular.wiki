@@ -14,16 +14,16 @@
 
 Tabs are ordered in a single row above their associated content. 
 
-	<igx-tabs>
-		<igx-tabs-group label="Tab 1">
-    		<h1>Tab 1 Content</h1>
-    		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    	</igx-tabs-group>
-    	<igx-tabs-group label="Tab 2">
-	    	<h1>Tab 2 Content</h1>
-	    	<p>Lorem ipsum dolor sit amet...</p>
-    	</igx-tabs-group>
-	</igx-tabs>
+<igx-tabs>
+  <igx-tabs-group label="Tab 1">
+    <h1>Tab 1 Content</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </igx-tabs-group>
+  <igx-tabs-group label="Tab 2">
+    <h1>Tab 2 Content</h1>
+    <p>Lorem ipsum dolor sit amet...</p>
+  </igx-tabs-group>
+</igx-tabs>
 
 ### Objectives
 
