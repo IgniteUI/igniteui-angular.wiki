@@ -30,7 +30,9 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 
  - Templates
 
- - Row and Cell Selection (select all included)
+ - Row and Cell Selection (select all included). Unlike the igx-grid, the tree grid supports two modes for row selection:
+    - single - when selecting/deselecting a parent row only it is selected/deselected. This is the default mode.
+    - cascade - when selecting/deselecting a parent row all of its child rows are selected/deselected. When a parent has some selected and some deselected children, its checkbox is in indeterminate state. This mode works only if multiple rows selection is enabled.
 
  - Column hiding
 
@@ -63,6 +65,8 @@ Additionally the hierarchical nature of the data affords modifications to the fo
 > Story 6: As a developer, I want to specify which columns are allowed to be placed to the left of the grid and serve as the one to represent visually the tree hierarchy. For some columns it makes a lot of sense to do so while for others it does not make any (e.g. imagine a company organization: names, positions and departments make sense to act as tree columns while salary, starting date and type of contract do not).
 
 > Story 7: As a developer, I want to be able to offer aggregated information for a given level in the hierarchy of the grid. This can be achieved through a special row that can be either on top of the group of entries as a header or just below it as a footer.
+
+> Story 8: As a developer, I want to be able to configure whether the selection is cascading or not. By default the selection is **not** cascading.
 
 
 ### End user
