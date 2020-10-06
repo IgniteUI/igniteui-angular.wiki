@@ -112,8 +112,9 @@ To create configurations:
     | outputs.json   | ../../common/schema/binding.schema.json  | Event Emitters  |
     | inputs.json    | ../../common/schema/binding.schema.json  | Property bindings |
     | theme-props.json | ../../common/schema/theme-props.schema.json | Sass theme function parameters |
+    | members.json | ../../common/schema/members-changes.schema.json | Member replacing/renaming in TS files |
 
-    Open and empty object in the file and assign it's `$schema` to the respective value from above. This will enable auto-completion (<kbd>ctrl/cmd</kbd> + <kbd>space</kbd>) and validation for the file.
+    Open and empty object in the file and assign its `$schema` to the respective value from above. This will enable auto-completion (<kbd>ctrl/cmd</kbd> + <kbd>space</kbd>) and validation for the file.
 
 3. Add to the `changes` array. Following the API (<kbd>ctrl/cmd</kbd> + <kbd>space</kbd>) is probably the best approach, but in general all change objects describe in a similar manner - with a `name` or `selector` property to find the element in question and either a `replaceWith` value or `remove` flag to specify the change action.
 
@@ -153,3 +154,55 @@ If you need to debug the code that does the migration (the `index.ts` file), do 
 ```
 2) Run `node --inspect-brk "C:\Users\hanastasov\AppData\Roaming\npm\node_modules\@angular\cli\bin\ng" g igniteui-angular/migrations/migration-collection.json:migration-12`
 3) Choose "Attach by process ID" inside the VIsual Studio code Debug bar, and choose the correct process in the prompt dropdown.
+
+
+## Language Services
+`UpdateChanges` now exposes the `getDefaultLanguageService` method which gives access to `Angular`'s and `TypeScript`'s language services. Please note, however, that the `Angular`'s language service extends the TS language service but it only implements a few of its methods. Once you call `getDefaultLanguageService` you will see a lot of members that can be used but only some of them will work for template files.
+
+The following methods are used by the `Angular`'s language service and will work for template and `ts` files alike:
+
+| Name | Info |
+|-----|-------|
+| [getQuickInfoAtPosition](https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.typescript.typescriptworker.html#getquickinfoatposition)  | Generates information about an identifier at a given index in a TS or HTML file. Used by IDEs on mouse hover to fill in the tooltip that is shown. |
+| [getCompletionsAtPosition](https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.typescript.typescriptworker.html#getcompletionsatposition) | Returns autocomplete suggestions at a given index in a TS or HTML file. |
+| [getDefinitionAndBoundSpan](https://github.com/microsoft/TypeScript/pull/19175) | Shows the definition locations for a specific identifier at a given index in a TS or HTML file. Used by IDEs for text highlighting. |
+| [getSemanticDiagnostics](https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.typescript.typescriptworker.html#getsemanticdiagnostics) | Runs a diagnostic check for a TS or HTML file and returns any errors or warnings. Used by IDEs to generate messages for errors/warnings at compile time. |
+| [getReferencesAtPosition](https://microsoft.github.io/monaco-editor/api/interfaces/monaco.languages.typescript.typescriptworker.html#getreferencesatposition) | Shows all references of an identifier at a given index in a TS or HTML file. VSCode's <kbd>Shift</kbd> + <kbd>F12</kbd>. |
+
+Additional docs - [link](http://definitelytyped.org/docs/typescript-services--typescriptServices/classes/typescript.services.languageservice.html#getsemanticdiagnostics)
+
+### ProjectService
+The `ProjectService` is a singleton which manages all projects in its instance. It can be configured with multiple plug-ins to modify or enhance its support for file types. By default, there is a `TypeScript` language service governing every file with a `.ts` extension. We modify that in the `ProjectService` by attaching a global plug-in, which is the `Angular`'s language service. It extends the TS language service and overrides the methods shown in the above table. It is the plug-in's responsibility to manage how these methods behave and if they should have a fall back logic, which they do. The NG lang service will handle external and internal templates while the TS lang service will be responsible for handling `TypeScript` logic in `.ts` files.
+
+If you need to get a specific project from the `ProjectService`, you can do it like this:
+1. Create a `ScriptInfo` object which holds information about the file that you're interested in:
+```typescript  
+const scriptInfo = this.update.projectService.getOrCreateScriptInfoForNormalizedPath(ts.server.asNormalizedPath(entryPath), false);
+```
+- Where `entryPath` is the relative path to the file.
+- The second parameter in this call states that this file is accessed through API and not a client.
+- Every `ScriptInfo` knows which projects it's assigned to, by default it's not assigned to any project.
+2. Open the file:
+```typescript
+this.projectService.openClientFile(scriptInfo.fileName);
+```
+- By trying to open the file, the `ts server` will resolve all projects in the working directory and will assign that specific file to a project (unless it is an external template). This is the most expensive operation but it will impact performance only on its first call.
+- `scriptInfo.fileName` is the path to the file, relative or absolute.
+- The projects are resolved by the `ts server` from the directory of the file up to the first `tsconfig.json` that holds configuration which accepts this type of files. If there are no config files that this `ScriptInfo` can be assigned to, the `ts server` creates an `InferredProject` and assigns the file to it.
+3. Find the project that this `ScriptInfo` is associated with:
+```typescript
+const project = this.projectService.findProject(scriptInfo.containingProjects[0].projectName);
+```
+- `scriptInfo.containingProjects` is an array of projects that will hold all projects that this `ScriptInfo` is associated with. At this point it should be assigned to a single project at most.
+- Each `ScriptInfo` must know what projects are associated with it and each project must know what `ScriptInfo`-s it contains.
+- To explicitly add a `ScriptInfo` to a project you can call:
+```typescript
+project.addMissingFileRoot(scriptInfo.fileName);
+```
+This is useful if you're dealing with external templates (`.html` files) since they will not be loaded by the `ts server`.
+
+All of these steps are needed since we do not know what files will be loaded and we don't know their content. Thus, we cannot assume what imports they might have and we do not know what modules need to be loaded. Normally, a language service can be cheated into working quite easily ([link](https://blog.scottlogic.com/2015/01/20/typescript-compiler-api.html)). If it's generated like this, it will have some useful features, such as diagnostics and translation to JS, but it wil not be able to resolve modules and for our needs, we need the whole thing up and running.
+
+
+#### ServerHost
+In our case the `ServerHost` is where the `ProjectService` meets `Angular`'s schematics. This is because the `ServerHost` is an interface which must be implemented by a class and it is responsible for navigating a directory tree. For example it could be like the file system which is the case in its implementation by `ts.sys` or `Angular`'s virtual tree, which is the case in our implementation.
