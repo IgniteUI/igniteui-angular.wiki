@@ -30,6 +30,8 @@ Provide a base component that can later be used for implementation of igx-accord
 
 > Story 6: As a developer, I expect that the component can be used as an element of a collection i.e. composition of an accordion as a list of instances of this component is easily doable.
 
+> Story 7: As a developer, I want to be able to cancel the default header interaction behavior, depending on certain conditions
+
 ### End user
 
 > Story 1: As an end user, I want to be able to expand an area in order to reveal more detailed content.
@@ -86,8 +88,8 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 ##### Outputs
 |Name |Emits | Description |
 |:--|:--|:--|
-| `onCollapsed` | `{event?: Event, panel: IgxExpansionPanelComponent }` | Emitted when `collapse()` finishes |
-| `onExpanded` | `{event?: Event, panel: IgxExpansionPanelComponent }` | Emitted when `expanded()` finishes |
+| `onCollapsed` | `IExpansionPanelEventArgs` | Emitted when `collapse()` finishes |
+| `onExpanded` | `IExpansionPanelEventArgs` | Emitted when `expanded()` finishes |
 
 ##### Methods
 |Name |Signature | Description |
@@ -108,6 +110,8 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 | `id` | `string` | The unique id of the control | `igx-expansion-panel-0` |
 | `panel` | `IgxExpansionPanelComponent` | The control the header belongs to | `null` |
 | `title` | `IgxExpansionPanelTitleDirective` | The title element of the header | `null` |
+| `iconRef` | `ElementRef` | Gets the reference to the element being used as expand/collapse indicator. If `iconPosition` is `NONE` - return `null` |
+
 
 ##### Inputs
 |Name |Type | Description | Default |
@@ -118,7 +122,7 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 ##### Outputs
 |Name |Emits | Description |
 |:--|:--|:--|
-| `onInteraction` | `{ event: Event, panel: IgxExpansionPanelComponent }` | Emitted on user interaction with the component header |
+| `onInteraction` | `IExpansionPanelCancelableEventArgs` | Emitted on user interaction with the component header |
 
 #### Directives
 | Name | Selector | Description |
