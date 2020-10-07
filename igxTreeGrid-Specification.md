@@ -9,6 +9,14 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 6. [Test Scenarios](#test-scenarios)
     
+### Requires approval from
+- [ ] Peer Developer Name | Date:
+- [ ] Stefan Ivanov | Date:
+
+### Signed off by
+- [ ] Radoslav Mirchev | Date:
+- [ ] Radoslav Karaivanov | Date:
+
 ## <a name='overview'>1. Overview</a>
 The igxTreeGrid control is intended to visualize hierarchical data with consistent data schema in the tabular fashion of the igxGrid. Tree Grid's default styling follows Google's material design guidelines and is consistent with the igxGrid.
 ![](https://image.ibb.co/dekcte/TreeGrid.png)
