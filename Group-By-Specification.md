@@ -365,7 +365,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 |Space (on chip in group by area)| Changes the sorting direction|
 |Delete| Ungroups the field|
 |Enter| Focus on the separate elements of the chip|
-|Space (on group by row in the body)| Selects the group row and all rows in the group|
+|Space (on group by row in the body)| Selects all rows in the group|
 
 
 3.5. API
