@@ -259,11 +259,18 @@ In two input mode, if `ngModel` is present on the `IgxDateRangePickerComponent` 
 | toggle | void | Toggles the calendar |
 
 ### <a id='events-api'>5.3 Events </a>
-| Name | Type | Description |
+| Name | Emitted with | Description |
 |:-----|:----|:------------|
-| rangeSelected| EventEmitter<DateRange>| Fired when the range value has changed. |
-| onOpened | EventEmitter<IBaseEventArgs> | Fired after the calendar has opened. |
-| onClosed | EventEmitter<IBaseEventArgs> | Fired after the calendar has closed. |
+| rangeSelected | DateRange | Fired when the range value has changed. |
+| onOpening | CancelableBrowserEventArgs & IBaseEventArgs | Fired when the calendar has started opening. |
+| onOpened | IBaseEventArgs | Fired after the calendar has opened. |
+| onClosing | CancelableBrowserEventArgs & IBaseEventArgs | Fired when the calendar has started closing. |
+| onClosed | IBaseEventArgs | Fired after the calendar has closed. |
+
+#### API Reference:
+ - [`DateRange`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/daterange.html)
+ - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
+ - [`CancelableBrowserEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/cancelablebrowsereventargs.html)
 
 ## <a id='aria-support'>6. ARIA Support</a>
 
