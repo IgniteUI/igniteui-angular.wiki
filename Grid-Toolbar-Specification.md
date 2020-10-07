@@ -140,7 +140,7 @@ The toolbar height is adjusted to fit the content whether it is default or custo
 ![](https://i.ibb.co/CzZvG3k/V3-Hands-off.png)
 ![](https://i.ibb.co/7kRPQg9/V3-Sample.png)
 
-The toolbar width always matches the width of the grid and when the grid is narrower or wider the toolbar UI behaves in a responsive way to fit the available space e.g. [prototype](https://xd.adobe.com/view/0640b4a9-e051-46d6-ad55-9717847140e8-5313/) When the width available for the actions becomes less than the combined width for them, their padding and margins, the actions appear in a dropdown shown from a button with three horizontal dots as can be seen on the right below.
+The toolbar width always matches the width of the grid and when the grid is narrower or wider the toolbar UI behaves in a responsive way to fit the available space e.g. [prototype](https://xd.adobe.com/view/0640b4a9-e051-46d6-ad55-9717847140e8-5313/). The title has a maximum width of 40 characters defined and when that is not sufficient for the title it is cut with an ellipsis. When the width available for the actions becomes less than the combined width for them, their padding and margins, the actions appear in a dropdown shown from a button with three horizontal dots as can be seen on the right below.
 
 ![](https://i.ibb.co/RYYGQvf/Screenshot-2020-09-29-at-12-36-26.png)
 
