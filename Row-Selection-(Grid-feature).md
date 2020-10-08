@@ -125,8 +125,8 @@ Row selection should preserve selection, during data operations, like the one ab
    | deselectRows | Deselect specified rows    | `bool`- whether the deselect is successful or not| `Array<any>` |
    | selectAllRows| Select all rows            | `bool`- whether the select is successful or not  |                          |
    | deselectAllRows| Select all rows          | `bool`- whether the deselect is successful or not|                        |
-   | selectAllRowsInGroup | Select all rows within a group.                                       | `void` | group: `IGroupByRecord`, clearPrevSelection?: `boolean` |
-   | deselectAllRowsInGroup | Deselect all rows within a group.                                   | `void` | group: `IGroupByRecord` |
+   | selectRowsInGroup | Select all rows within a group.                                       | `void` | group: `IGroupByRecord`, clearPrevSelection?: `boolean` |
+   | deselectRowsInGroup | Deselect all rows within a group.                                   | `void` | group: `IGroupByRecord` |
 
 
 ### Events
