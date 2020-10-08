@@ -457,21 +457,31 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
     * Scenario 3: When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
     * Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
 * Row Selectors
-    * Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple.
-    * Scenario 2: Group row checkboxes should be checked when selectAll API is called or when the header checkbox is clicked.
-    * Scenario 3: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked.
-    * Scenario 4: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked.
-    * Scenario 5:  If all records in a group are selected the group row selector state should be checked.
-    * Scenario 6: If some of the records in a group but not all are selected the group row selector should be in indeterminate state.
-    * Scenario 7: If selectionMode is single, the group row selectors should be disabled.
-    * Scenario 8: If selectionMode is multiple and none or at least not all records within a group are selected and the groupRow is focused pressing space should select all the records for this group.
-    * Scenario 9: If selectionMode is multiple and all records within a group are selected and the groupRow is focused pressing space should deselect all the records for this group.
-    * Scenario 10: Filter, select all rows in group. Remove filter and check whether the previously filtered out rows appear as not selected and the group row checkbox is in the correct state.
-    * Scenario 11: Select/deselect all rows in group from API.
-    * Scenario 12: Add new row with value of a currently grouped field where all records are selected. Since it is added as non-selected check whether the state of the group row checkbox is changed to indeterminate.
-    * Scenario 13: Should have the correct properties in the custom groupByRow selector template.
-    * Scenario 14: ARIA support should give information regarding the current groupRow field name and its value.
-
+    * Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple and should be properly aligned.
+    * Scenario 2: Row selectors should not be rendered for the group rows when the selection mode is none.
+    * Scenario 3: Check whether the checkboxes in the group row get hidden when setting the hideRowSelectors to true.  
+    * Scenario 4: Group row checkboxes should be checked when selectAll API is called or when the header checkbox is clicked.
+    * Scenario 5: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked.
+    * Scenario 6: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked.
+    * Scenario 7:  If all records in a group are selected the group row selector state should be checked.
+    * Scenario 8: If some of the records in a group but not all are selected the group row selector should be in indeterminate state.
+    * Scenario 9: If selectionMode is single, the group row selectors should be disabled.
+    * Scenario 10: If selectionMode is single and the groupRow is focused pressing space should not affect current row selection.
+    * Scenario 11: If selectionMode is multiple and none or at least not all records within a group are selected and the groupRow is focused pressing space should select all the records for this group.
+    * Scenario 12: If selectionMode is multiple and all records within a group are selected and the groupRow is focused pressing space should deselect all the records for this group.
+    * Scenario 13: Filter, select all rows in group. Remove filter and check whether the previously filtered out rows appear as not selected and the group row checkbox is in the correct state.
+    * Scenario 14: Select/deselect all rows in group from API either when igxGrid primaryKey is provided or not.
+    * Scenario 15: Add new row with value of a currently grouped field where all records are selected. Since it is added as non-selected check whether the state of the group row checkbox is changed to indeterminate.
+    * Scenario 16: Should have the correct properties in the custom groupByRow selector template.
+    * Scenario 17: ARIA support should give information regarding the current groupRow field name and its value.
+    * Scenario 18: Edit selected row so it goes to another group where all rows are selected as well. Check, whether the group row checkbox of the new group that the record becomes part of, is checked. 
+    * Scenario 19: Edit selected row so it goes to another group where all rows are not selected. Check, whether the group row checkbox of the new group that the record becomes part of, is indeterminate. 
+    * Scenario 20: Edit non-selected row so it goes to another group where all rows are selected. Check, whether the checkbox of the new group that the record belongs to is indeterminate. 
+    * Scenario 21: Edit the only non-selected row in a group so that it moves to another group and check whether the current group row checkbox becomes checked.
+    * Scenario 22: Edit the only selected row in a group so that it moves to another group and check whether the current group row checkbox becomes unchecked.
+    * Scenario 23: Delete the only selected row from a certain group and check whether the group checkbox state is unchecked. 
+    * Scenario 24: Delete row in group with all rows selected and check whether the group row checkbox state stays checked. 
+    * Scenario 25: Delete the only-non selected row in a group and check whether the group row checkbox becomes checked.
 * Resizing
     * Scenario 1: Resizing a column does not break group rows layout.
 * Summaries
