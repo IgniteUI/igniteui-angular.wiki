@@ -6,9 +6,10 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
-4. [Accessibility](#accessibility)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+5. [Keyboard navigation](#keyboard-navigation)
+6. [Accessibility](#accessibility)
+7. [Assumptions and Limitations](#assumptions-and-limitations)
+8. [References](#references)
 
 ### Owned by
 **Team Name**
@@ -320,12 +321,39 @@ Outside days should be applied igx-calendar-date--hidden when hideInactiveDays i
     - Verify API methods selectDate and deselectDate when selection is single
     - Verify API methods selectDate and deselectDate when selection is multi
     - Verify API methods selectDate and deselectDate when selection is range
-  - Multi View Calendar Integration
-    - Verify opening Multi View Calendar from datepicker
+  - Multi-View Calendar Integration
+    - Verify opening Multi-View Calendar from datepicker
     - Verify setting hideOutsideDays and monthsViewNumber from datepicker
 
+## <a name='keyboard-navigation'>5. Keyboard navigation</a>
+We follow the `Active element navigation` established for the igxGrid kb navigation. This pattern reduces the number of tab stops within the interface designed for the igxGrid to a minimum of **five stops**:
+- Previous month button
+- Month selection button
+- Year selection button
+- Next month button
+- Selected date/Current date
 
-## <a name='accessibility'>5. Accessibility</a>
+> Note: Keep in mind that based on the enabled features and calendar views (Multi-view calendar), the tab stops will be increased.
+
+### Behaviors
+#### Tab press behavior:
+- The tabbable elements are the `Navigation buttons*`, and based on the Calendar configuration the Selected date or Current date. The `selected date` takes precedence over the `current date`.
+- If Multi-view is set, the navigation will go through all available `Navigation buttons*` for each calendar view.
+- If multiple dates are selected, the kb navigation will go only through the first selected date.
+- If range selection is selected, the kb navigation will go only though the first date part of the range selection.
+- Disabled dates and special dates are not part of the tab execution sequence.
+- If no selected/current date is present in the Calendar view the first month of the first visible month will be focused on `Tab key` press.
+#### Arrow keys behavior:
+Only the Calendar body is navigable with the arrow keys, as well as the Month and Year view. Use enter to perform day, month, and year selection.
+- If disabled dates are present in the calendar body, these dates will be skipped or arrow keys navigation.
+- Week numbers and weekday labels are not navigable with the arrow keys.
+- Arrow keys navigation is used for the `Month view` and `Year view` component. Use `Enter key` to select a month/year.
+
+
+*List:
+- Navigation buttons - the buttons part of the top calendar view - Previous month button, Month selection button, Year selection button, Next month button
+
+## <a name='accessibility'>6. Accessibility</a>
 
 > **ARIA Support**
 
