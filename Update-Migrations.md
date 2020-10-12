@@ -145,7 +145,17 @@ npm run build:migration
 ```
 This will output the schematic and migration code needed in the dist folder, which is otherwise not outputted if building only with `npm run build:lib`.
 
-2. Run `npm link igniteui-angular` for the app that needs to be migrated.
+2. Run `npm link` in `dist/igniteui-angular` folder of the repo.
+
+Then, navigate to the app in which you want to run the migration.
+
+Link to your local repo build:
+```
+npm link igniteui-angular
+```
+In the consuming project's `angular.json`, add `projects[app-name].architect.build.options.preserveSymlinks` to `true`.
+
+**Alternatively**, you can copy the content of `igniteui-angular/dist/igniteui-angular` and paste it under `[consuming-project]/node_modules/igniteui-angular`!
 
 3. Run `ng g igniteui-angular/migrations/migration-collection.json:migration-12`
 
