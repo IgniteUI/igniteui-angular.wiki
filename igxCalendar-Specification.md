@@ -43,6 +43,7 @@
 | 1.1       | Hristo Anastasov      | 07/07/2020   | Emit events for viewDate and activeView changes, make activeView an input.. |
 | 2.0       | Yoanna Ivanova        | 26/08/2020   | Add stories and design for week number support |
 | 2.1       | Aleksandar Kamenov    | 31/08/2020   | Update Developer Stories and API Inputs regarding week numbers feature. |
+| 3.0       | Zdravko Kolev    | 10/12/2020   | Keyboard navigation section update. |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -127,32 +128,7 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. Keyboard Navigation
-
-When the igxCalendar component is focused:
-
-|Keys|Description|
-|----|-----------|
-|<kbd>PageUp</kbd>| Moves to the previous month|
-|<kbd>PageDown</kbd>| Moves to the next month|
-|<kbd>SHIFT</kbd> + <kbd>PageUp</kbd>| Moves to the previous year|
-|<kbd>SHIFT</kbd> + <kbd>PageDown</kbd>| Moves to the next year|
-|<kbd>Home</kbd>| Focuses the first day of the current month that is in view (or earliest month when more than one month view is displayed)|
-|<kbd>End</kbd>| Focuses the last day of the current month that is in view. (or latest month when more than one month view is displayed)
-
-When a day inside the current month is focused:
-
-|Keys|Description|
-|----|-----------|
-|&uarr; / &darr; / &larr; / &rarr;| Navigates through the days in the month|
-|<kbd>ENTER</kbd>| Selects the currently focused day|
-|&uarr; / &darr; / &larr; / &rarr;| Moves to next/previous month after navigating from first/last day in current month when more than one month view is displayed|
-|&rarr; / &darr;| Navigating next from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.|
-|&larr; / &uarr;| Navigating back from the first month will shift the months in the view by one, and focus will stay in the first view.|
-
- - BREAKING CHANGE: When next date to be focused is in previous/next month, and the date is visible both in current month and in previous/next month, it will always focus the date in the corresponding prev/next month. All dates that are not part of the current month will not be focusable.
-
-3.5. API
+3.4. API
 
 ### Inputs
 
@@ -326,6 +302,7 @@ Outside days should be applied igx-calendar-date--hidden when hideInactiveDays i
     - Verify setting hideOutsideDays and monthsViewNumber from datepicker
 
 ## <a name='keyboard-navigation'>5. Keyboard navigation</a>
+
 We follow the `Active element navigation` established for the igxGrid kb navigation. This pattern reduces the number of tab stops within the interface designed for the igxGrid to a minimum of **five stops**:
 - Previous month button
 - Month selection button
@@ -349,9 +326,30 @@ Only the Calendar body is navigable with the arrow keys, as well as the Month an
 - Week numbers and weekday labels are not navigable with the arrow keys.
 - Arrow keys navigation is used for the `Month view` and `Year view` component. Use `Enter key` to select a month/year.
 
-
 *List:
 - Navigation buttons - the buttons part of the top calendar view - Previous month button, Month selection button, Year selection button, Next month button
+
+
+#### When the igxCalendar component is focused:
+|Keys|Description|
+|----|-----------|
+|<kbd>PageUp</kbd>| Moves to the previous month/s view|
+|<kbd>PageDown</kbd>| Moves to the next month/s view|
+|<kbd>SHIFT</kbd> + <kbd>PageUp</kbd>| Moves to the previous year|
+|<kbd>SHIFT</kbd> + <kbd>PageDown</kbd>| Moves to the next year|
+|<kbd>Home</kbd>| Focuses the first day of the current month that is in view (or earliest month when more than one month view is displayed)|
+|<kbd>End</kbd>| Focuses the last day of the current month that is in view. (or latest month when more than one month view is displayed)
+
+#### When a day inside the current month is focused:
+
+|Keys|Description|
+|----|-----------|
+|&uarr; / &darr; / &larr; / &rarr;| Navigates through the days in the month|
+|<kbd>ENTER</kbd>| Selects the currently focused day|
+|&uarr; / &darr; / &larr; / &rarr;| Moves to next/previous month after navigating from first/last day in current month when more than one month view is displayed|
+|&rarr; / &darr;| Navigating next from the last month will shift the months in the view by the number of month views displayed, and focus will move to first month in the view.|
+|&larr; / &uarr;| Navigating back from the first month will shift the months in the view by one, and focus will stay in the first view.|
+
 
 ## <a name='accessibility'>6. Accessibility</a>
 
