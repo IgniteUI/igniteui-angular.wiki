@@ -303,7 +303,7 @@ Outside days should be applied igx-calendar-date--hidden when hideInactiveDays i
 
 ## <a name='keyboard-navigation'>5. Keyboard navigation</a>
 
-We follow the `Active element navigation` established for the igxGrid kb navigation. This pattern reduces the number of tab stops within the interface designed for the igxGrid to a minimum of **five stops**:
+We follow the `Active element navigation` methodology, established for the igxGrid kb navigation as well. This pattern reduces the number of tab stops within the interface designed for the igxGrid to a minimum of **five stops**:
 - Previous month button
 - Month selection button
 - Year selection button
