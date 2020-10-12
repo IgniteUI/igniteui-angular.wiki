@@ -137,8 +137,16 @@ Just like directives, bindings will also be removed with their respective values
 ## Test how it works
 In addition to running the automation test, you may want to manually verify that the migration is working properly. To do this, execute the following steps:
 
-1. Run the igniteui-angular repo with `npm run build:migration`. This will output the migration code needed in the dist folder, which is otherwise not outputted if building with `npm run build:lib`.
+1. Build the igniteui-angular library, schematics and migration by running:
+```
+npm run build:lib
+npm run build:schematics
+npm run build:migration
+```
+This will output the schematic and migration code needed in the dist folder, which is otherwise not outputted if building only with `npm run build:lib`.
+
 2. Run `npm link igniteui-angular` for the app that needs to be migrated.
+
 3. Run `ng g igniteui-angular/migrations/migration-collection.json:migration-12`
 
 ## Debugging
