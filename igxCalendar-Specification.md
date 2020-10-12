@@ -308,7 +308,7 @@ We follow the `Active element navigation` methodology, established for the igxGr
 - Month selection button
 - Year selection button
 - Next month button
-- Selected date/Current date
+- Selected date/Current date/First date of the month view (not disabled)
 
 > Note: Keep in mind that based on the enabled features and calendar views (Multi-view calendar), the tab stops will be increased.
 
@@ -319,7 +319,8 @@ We follow the `Active element navigation` methodology, established for the igxGr
 - If multiple dates are selected, the kb navigation will go only through the first selected date.
 - If range selection is selected, the kb navigation will go only though the first date part of the range selection.
 - Disabled dates and special dates are not part of the tab execution sequence.
-- If no selected/current date is present in the Calendar view the first month of the first visible month will be focused on `Tab key` press.
+- If no selected/current date is present in the Calendar view the first month of the first (not disabled) visible date of the month view will be focused on `Tab key` press.
+
 #### Arrow keys behavior:
 Only the Calendar body is navigable with the arrow keys, as well as the Month and Year view. Use enter to perform day, month, and year selection.
 - If disabled dates are present in the calendar body, these dates will be skipped or arrow keys navigation.
