@@ -217,9 +217,9 @@ DropDown can be configured for Comfortable, Cosy and Compact Display Density wit
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
    | onSelection |Emitted when item selection is changing, before the selection completes  | false      | {ISelectionEventArgs} |
-   | onOpening   | Emitted before the dropdown is opened                                   | false      |            |
+   | onOpening   | Emitted before the dropdown is opened                                   | true       | IBaseCancelableBrowserEventArgs |
    | onOpened    | Emitted after the dropdown is opened                                    | false      |            |
-   | onClosing   | Emitted before the dropdown is closed                                   | false      |            |
+   | onClosing   | Emitted before the dropdown is closed                                   | true | IBaseCancelableBrowserEventArgs |
    | onClosed    | Emitted after the dropdown is closed                                    | false      |            |
 
    **Note**: igx-dropdown API `setSelectedItem` method will trigger the `onSelection` event
