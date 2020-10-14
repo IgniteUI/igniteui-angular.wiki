@@ -262,9 +262,9 @@ In two input mode, if `ngModel` is present on the `IgxDateRangePickerComponent` 
 | Name | Emitted with | Description |
 |:-----|:----|:------------|
 | rangeSelected | DateRange | Fired when the range value has changed. |
-| onOpening | CancelableBrowserEventArgs & IBaseEventArgs | Fired when the calendar has started opening. |
+| onOpening | IBaseCancelableBrowserEventArgs | Fired when the calendar has started opening. |
 | onOpened | IBaseEventArgs | Fired after the calendar has opened. |
-| onClosing | CancelableBrowserEventArgs & IBaseEventArgs | Fired when the calendar has started closing. |
+| onClosing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing. |
 | onClosed | IBaseEventArgs | Fired after the calendar has closed. |
 
 #### API Reference:
