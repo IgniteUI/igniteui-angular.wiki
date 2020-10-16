@@ -75,7 +75,9 @@ Creating an action strip component is as easy as:
 </igx-action-strip>
 ```
 
-The action strip should be some predefined actions for the major components we anticipate the strip to be used with. An example would be the grid and editing, or pinning. This is how the action strip would be defined for a particular cell. In this case, the action strip will be always visible.
+The action strip should have some predefined actions for the major components we anticipate the strip to be used with. An example would be the grid and editing, or pinning.
+
+When the action strip is defined inside the grid it will automatically show on mouse over and hide on mouse leave for the grid rows. Hence for the following example:
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -86,45 +88,7 @@ The action strip should be some predefined actions for the major components we a
           showToolbar="true"
           [toolbarTitle]="group.Name">
 
-  <igx-column #column1 field="Team" header="Отбор" width="20%">
-    <ng-template igxCell let-value>
-      <igx-avatar igxListThumbnail
-                  [src]="value.TeamAvatar"
-                  [initials]="value.TeamName"
-                  roundShape="true">
-      </igx-avatar>
-      <span>{{ value.TeamName }}</span>
-
-      <igx-action-strip #actionstrip>
-        <igx-icon (click)="doSomeAction(column1)"></igx-icon>
-      </igx-action-strip>
-    </ng-template>
-  </igx-column>
-</igx-grid>
-```
-
-If we want to instantiate the action strip on a row, then we would have to reference it in the column template. We need to define what events it would be shown and hidden on, and also need to pass the context of the particular row the action strip is active for. In this case, the action strip will be shown on hovering a cell in the particular row and hidden on moving the mouse outside the cell.
-
-```html
-<igx-grid *ngFor="let group of groups"
-          #grid1
-          class="group-grid"
-          [cellSelection]="'none'"
-          [data]="group.Participants"
-          showToolbar="true"
-          [toolbarTitle]="group.Name">
-
-  <igx-column field="Team" header="Отбор" width="20%">
-    <ng-template igxCell let-value let-cell>
-      <div (mouseover)="actionstrip.show(cell.row)"  (mouseout)="actionstrip.hide()">
-        <igx-avatar igxListThumbnail
-                    [src]="value.TeamAvatar"
-                    [initials]="value.TeamName"
-                    roundShape="true">
-        </igx-avatar>
-        <span>{{ value.TeamName }}</span>
-      </div>
-    </ng-template>
+  <igx-column field="Team" header="Team" width="20%">
   </igx-column>
 
   <igx-action-strip #actionstrip>
@@ -134,6 +98,37 @@ If we want to instantiate the action strip on a row, then we would have to refer
   </igx-action-strip>
 </igx-grid>
 ```
+
+The action strip will automatically show/hide in the context of the grid rows. Hence you can use the default grid actions and they will work out of the box.
+
+For more custom scenarios, where you may want to show the strip in another context (for example for cells, headers or other parts of the grid) or on another action (for example on click, tap etc.) you can define the strip outside of the grid. For example:
+
+```html
+<igx-grid *ngFor="let group of groups"
+          #grid1
+          class="group-grid"
+          [cellSelection]="'none'"
+          [data]="group.Participants"
+          showToolbar="true"
+          [toolbarTitle]="group.Name">
+
+  <igx-column #column1 field="Team" header="Team" width="20%">
+    <ng-template igxCell let-value>
+      <igx-avatar igxListThumbnail
+                  [src]="value.TeamAvatar"
+                  [initials]="value.TeamName"
+                  roundShape="true">
+      </igx-avatar>
+      <span>{{ value.TeamName }}</span>
+    </ng-template>
+  </igx-column>
+</igx-grid>
+<igx-action-strip #actionstrip>
+    <igx-icon (click)="doSomeAction(column1)"></igx-icon>
+</igx-action-strip>
+```
+And manually handle the showing and hiding via the related show/hide API methods.
+
 ### Initialization
 
 The Action Strip can be initialized in any HTML element that can contain elements. This parent element should be with a relative position as the action strip is trying to overlay it. Interactions with the parent and its content are available while the action strip is shown.
