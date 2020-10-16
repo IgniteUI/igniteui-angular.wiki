@@ -194,7 +194,7 @@ The UI for row pinning is exposed through the `IgxActionStrip` component that al
 </igx-grid>
 ```
 
-The icons for the pinning actions may be shown in a dropdown menu as well. This is done by adding the `IgxActionStripMenuItem` directive to the `IgxGridPinningActions` component. More information is available in the `IgxGridActionStrip` [specification](https://github.com/IgniteUI/igniteui-angular/wiki/Action-Strip-Component).
+The pinning actions UI may be shown in a dropdown menu as well. This is done by setting the `asMenuItems` property of the `IgxGridPinningActions` component. More information is available in the `IgxGridActionStrip` [specification](https://github.com/IgniteUI/igniteui-angular/wiki/Action-Strip-Component).
 
 The default actions are as follows:
 
