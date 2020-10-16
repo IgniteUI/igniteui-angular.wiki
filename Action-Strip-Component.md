@@ -184,10 +184,13 @@ This component includes functionality and UI related to grid pinning. It allows 
 
 The Action Strip can show items as menu. This is achieved with `igxActionStripMenuItem` directive applied to its content. Action strip will render three-dot button that toggles a drop down. Any item in the content of the Action Strip decorated with the directive `igxActionStripMenuItem` will be in the drop down. If no items are specified with the `igxActionStripMenuItem` directive the three-dot button will not be rendered.
 
+For the default grid actions that render multiple items, an additional option is exposed - `asMenuItems`, which allows each individual action to be rendered as a separate menu item.
+
 ```html
 <igx-action-strip #actionStrip1>
-  <igx-grid-pinning-actions *IgxActionStripMenuItem></igx-grid-pinning-actions>
-  <igx-grid-editing-actions *IgxActionStripMenuItem></igx-grid-editing-actions>
+  <igx-icon *igxActionStripMenuItem (click)="doSomeAction()">alarm</igx-icon> 
+  <igx-grid-pinning-actions [asMenuItems]='true'></igx-grid-pinning-actions>
+  <igx-grid-editing-actions [asMenuItems]='true'></igx-grid-editing-actions>
 </igx-action-strip>
 ```
 
