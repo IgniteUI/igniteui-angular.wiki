@@ -26,6 +26,7 @@
 | 0.9       | Danail Marinov   | July 24, 2019     | Move Column and Pinning Behavior within ESF dialog   |
 | 1.0       | Tacho Zhelev     | August 6, 2019    | Developer user stories   |
 | 1.1       | Dimitar Dimitrov | July 31, 2020     | Developer user stories   |
+| 1.2       | Hristo Anastasov | October 26, 2020  | Developer user stories   |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -170,6 +171,9 @@ If I, as an end user, reach the maximum width of the Pinned area, I cannot pin m
 <a href="https://ibb.co/5hX5pCb"><img src="https://i.ibb.co/5hX5pCb/Move-left-pinning-disabled.png" alt="Move-left-pinning-disabled" border="0"></a>
 
 In order to be able to Move a column to the left or Pin it, I, as an end user, first have to Unpin some of the pinned column to reduce the Pinned area width.
+
+#### Values formatting
+Values in the ESF list should be formatted in the same way as values in the column itself, according to the grid `locale` property and column `pipeArgs` property values, or according to the column `formatter`. If `formatter` is available, it takes precedence. If the `formatter` formats the blank values too, the label for blank values in the ESF should be formatted accordingly.
 
 ### Acceptance criteria 
 
