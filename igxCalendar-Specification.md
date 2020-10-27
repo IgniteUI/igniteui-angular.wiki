@@ -124,6 +124,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 3.2. Developer Experience
 
+### Week numbers in Calendar
+The first week is determined according to the [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date#First_week)
+
 3.3. Globalization/Localization 
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
