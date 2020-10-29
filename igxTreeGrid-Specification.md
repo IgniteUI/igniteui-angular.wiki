@@ -5,9 +5,17 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [Test Scenarios](#test-scenarios)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
+
+### Owned by
+**CodeX**
+
+**Diyan Dimitrov**
+
+**Stefan Ivanov**
     
 ### Requires approval from
 - [ ] Peer Developer Name | Date:
@@ -17,46 +25,42 @@
 - [ ] Radoslav Mirchev | Date:
 - [ ] Radoslav Karaivanov | Date:
 
+## Revision History
+
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+| 1       | Diyan Dimitrov, Stefan Ivanov      | 29 Oct 2020       | Updating spec format                      |
+
+
 ## <a name='overview'>1. Overview</a>
 The igxTreeGrid control is intended to visualize hierarchical data with consistent data schema in the tabular fashion of the igxGrid. Tree Grid's default styling follows Google's material design guidelines and is consistent with the igxGrid.
 ![](https://image.ibb.co/dekcte/TreeGrid.png)
 
 ### Objectives
 Provide Ignite UI for Angular igx-treegrid component that supports the existing igx-gird features:
-- Sorting
-
+ 
+ - Sorting
  - Filtering
-![](https://image.ibb.co/mzkcte/Filtered_Tree_Grid.png)
-
  - Editing
-
  - Paging
-
  - Virtualization - Row and column
-
  - Multi-column headers
-
  - Templates
-
- - Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but they work differently given the hierarchical nature of the data in the Tree Grid:
-    - none - row selection is disabled
-    - single - when selecting/deselecting a parent row only it is selected/deselected, its children remain unaffected and so does the parent (checkbox remains unchecked). This is the default mode.
-    - multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. When a parent has some selected and some deselected children, its checkbox is in an indeterminate state. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid. When set to true the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with a user interaction.
-
+ - Row and Cell Selection
+ - Column Summaries 
  - Column hiding
-
  - Column pinning
-
  - Column moving 
-
  - Data-binding
+ - Export to Excel
 
- - Export to excel
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
 
-Additionally, the hierarchical nature of the data affords modifications to the following Grid features:
-
- - Column Summaries - for the Tree Grid summaries are also defined for the current context / level
-![](https://image.ibb.co/gE1Hte/Tree_Grid_with_Summaries.png) 
+1.
+2.
+3.
+...
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -114,38 +118,73 @@ _> ??? Story 11: As an end user, I expect that records can be moved in the hiera
 
 > Story 14: As an end user, I want to have a special row that serves to aggregate information for a set of entries in the grid. This special row can be either on top of the group of entries as a header or just below it as a footer. Such header/footer is usually employed to summarize the data for a certain level of the hierarchy.
 
-### Acceptance criteria
-The grid has the following achieved objectives:
-
-
 ## <a name='functionality'>3. Functionality</a>
 
-### Keyboard navigation
+The tree grid shows hierarchical data giving context about records that have children by showing an expand indicator at the beginning of the row and indenting it according to the level it has in the hierarchy. The expand/collapse indicator also serves as a means for navigating the data.
+
+![](https://image.ibb.co/dekcte/TreeGrid.png)
+
+3.1. End-User Experience 
+
+Filtering in the tree grid returns all matching records, where for records deeper in the hierarchy it also shows a trace of the direct parent hierarchy up to root level applying a grayed-out style on the parents that are not matching the filtering conditions.
+
+![](https://image.ibb.co/mzkcte/Filtered_Tree_Grid.png)
+
+Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but they work differently given the hierarchical nature of the data in the Tree Grid:
+    - none - row selection is disabled
+    - single - when selecting/deselecting a parent row only it is selected/deselected, its children remain unaffected and so does the parent (checkbox remains unchecked). This is the default mode.
+    - multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. When a parent has some selected and some deselected children, its checkbox is in an indeterminate state. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid. 
+
+![](https://i.ibb.co/xqr3dgc/cascading-False.png)
+
+When set to true the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with user interaction.
+
+![](https://i.ibb.co/4ShjDJy/cascading-True.png)
+
+Column Summaries are defined on the grid level akin to the flat grid and for any given hierarchical context or level akin to the flat grid with Group-By applied.
+
+![](https://image.ibb.co/gE1Hte/Tree_Grid_with_Summaries.png) 
+
+3.2. Developer Experience 
+
+3.3. Globalization/Localization 
+
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+
+3.4. Keyboard Navigation
+
 Aside from the key combinations "inherited" from the igx-Grid, the Tree Grid should also support the following keyboard interactions, accountable for the expansion and collapsing of parent records:
 
-Feature | Key combination
---|--
-Expand record (cell) |	Alt + → / Alt + &darr;
-Collapse record (cell) |  Alt + ← / Alt + &uarr;
-Move right from leftmost cell | → or Tab
+|Keys|Description|
+|----------------------------------------|-------------------------------|
+| Alt + Arrow right / Alt + Arrow down   | Expand record                 |
+| Alt + Arrow left / Alt + Arrow up      | Collapse record               |
+| Arrow right / Tab                      | Move right from leftmost cell |
 
+3.5. API
 
+### Options
 
-## <a name='aria-support'>4. ARIA Support</a>
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
 
-WAI-ARIA Support
-In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The TreeGrid has been designed so that it follows these guidelines.
+### Methods
 
-The list below provides details about what changes have been made to the TreeGrid to support WAI-ARIA. Please note that no special settings are needed to leverage these changes, as they are all enabled by default.
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
 
+## <a name='test-scenarios'>4. Test Scenarios</a>
 
-## <a name='test-scenarios'>6. Test Scenarios</a>
+**Automation**
 
-### Automation
-
-#### Basic
+**Basic**
 
 * Should have the tree-cell as a first cell on every row
 * Should have correct indentation for every record of each level
@@ -279,3 +318,20 @@ The list below provides details about what changes have been made to the TreeGri
 ### Manual Testing
 * igxTreeGrid is rendered correctly when initialized in igxTabs
 * igxTreeGrid is rendered correctly when initialized in igxDialog
+
+## <a name='accessibility'>5. Accessibility</a>
+
+WAI-ARIA Support
+In 2014 the W3C finalized their [WAI-ARIA specification](https://www.w3.org/TR/wai-aria/) which defined how to design Web content and Web applications to be more accessible to users with disabilities. The TreeGrid has been designed so that it follows these guidelines.
+
+The list below provides details about what changes have been made to the TreeGrid to support WAI-ARIA. Please note that no special settings are needed to leverage these changes, as they are all enabled by default.
+
+> **RTL Support**
+
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>7. References</a>
+> **Specify all referenced external sources**
