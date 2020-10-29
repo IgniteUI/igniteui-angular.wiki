@@ -134,11 +134,11 @@ Row and Cell Selection (select all included). Akin to the igx-grid, the tree gri
 
  * none - row selection is disabled
  * single - when selecting/deselecting a parent row only it is selected/deselected, its children remain unaffected and so does the parent (checkbox remains unchecked). This is the default mode.
- * multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. When a parent has some selected and some deselected children, its checkbox is in an indeterminate state. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
+ * multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
 
-![](https://i.ibb.co/xqr3dgc/cascading-False.png)
+![](https://i.ibb.co/zHcNjtY/cascading-False.png)
 
-When set to true the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with user interaction (before selection on the left and after it on the right).
+When set to true the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with user interaction. In this mode when a parent has some selected and some deselected children, its checkbox is in an indeterminate state. (before selection on the left and after it on the right).
 
 ![](https://i.ibb.co/4ShjDJy/cascading-True.png)
 
