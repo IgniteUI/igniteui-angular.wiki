@@ -194,7 +194,7 @@ Keyboard navigation while in edit mode for adding a row or child repeats the beh
 | <kbd>ALT</kbd> + <kbd>+</kbd> | Enters edit mode for adding a row |
 | MacOS<kbd>option</kbd> + <kbd>=</kbd> | Enters edit mode for adding a row |
 | <kbd>ALT</kbd> + <kbd>SHIFT</kbd> + <kbd>+</kbd>  | Enters edit mode for adding a child (*igxTreeGrid only*) |
-| MacOS<kbd>control</kbd> + <kbd>shift</kbd> + <kbd>=</kbd>  | Enters edit mode for adding a child (*igxTreeGrid only*) |
+| MacOS<kbd>option</kbd> + <kbd>shift</kbd> + <kbd>=</kbd>  | Enters edit mode for adding a child (*igxTreeGrid only*) |
 
 > **Note:** Both key combinations function only when row adding is enabled through the grid options.
 
