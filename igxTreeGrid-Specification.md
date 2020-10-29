@@ -41,7 +41,7 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
  - Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but they work differently given the hierarchical nature of the data in the Tree Grid:
     - none - row selection is disabled
     - single - when selecting/deselecting a parent row only it is selected/deselected, its children remain unaffected and so does the parent (checkbox remains unchecked). This is the default mode.
-    - multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. When a parent has some selected and some deselected children, its checkbox is in an indeterminate state.
+    - multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. When a parent has some selected and some deselected children, its checkbox is in an indeterminate state. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid. When set to true the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with a user interaction.
 
  - Column hiding
 
@@ -53,7 +53,7 @@ Provide Ignite UI for Angular igx-treegrid component that supports the existing 
 
  - Export to excel
 
-Additionally the hierarchical nature of the data affords modifications to the following Grid features:
+Additionally, the hierarchical nature of the data affords modifications to the following Grid features:
 
  - Column Summaries - for the Tree Grid summaries are also defined for the current context / level
 ![](https://image.ibb.co/gE1Hte/Tree_Grid_with_Summaries.png) 
@@ -76,6 +76,8 @@ Additionally the hierarchical nature of the data affords modifications to the fo
 > Story 7: As a developer, I want to be able to offer aggregated information for a given level in the hierarchy of the grid. This can be achieved through a special row that can be either on top of the group of entries as a header or just below it as a footer.
 
 > Story 8: As a developer, I want to be able to configure whether the selection is single or multiple. By default, row selection is disabled.
+
+> Story 9: As a developer, I want to be able to enable a multiple selection mode in a cascading fashion. By default the multiple selection mode allows the end-user to select records one by one like in a flat grid.
 
 
 ### End user
