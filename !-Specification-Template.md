@@ -6,9 +6,9 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
-4. [Accessibility](#accessibility)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 ### Owned by
 **Team Name**
