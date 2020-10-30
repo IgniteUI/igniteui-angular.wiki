@@ -28,7 +28,8 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Stefan Ivanov   | Oct 11, 2019      | Initial draft           |
-| 0.2       | Diyan Dimitrov  | Aug 25, 2019      | API spec                |
+| 0.2       | Diyan Dimitrov  | Aug 25, 2020      | API spec                |
+| 0.3       | Diyan Dimitrov  | Oct 30, 2020      | Update API spec         |
 
 
 ## <a name='revision-history'>2. Overview</a>
@@ -110,58 +111,62 @@ As a developer:
 
 ##### Properties
 
-| Name            | Description                                                           | Type                         |
-|-----------------|-----------------------------------------------------------------------|------------------------------|
-| layout          | Gets/sets the layout configuration of the Dock Manager.               | IgcDockManagerLayout         |
-| draggedPane     | Gets/sets the currently dragged pane.                                 | IgcSplitPane |IgcContentPane |
-| dropPosition    | Gets/sets the current drop position when performing custom drag/drop. | IgcDockManagerPoint          |
+| Name            | Description                                                                    | Type                         |
+|-----------------|--------------------------------------------------------------------------------|------------------------------|
+| allowMaximize   | Specifies whether the end user is allowed to maximize panes. Defaults to true. | `boolean`                      |
+| draggedPane     | Gets/sets the currently dragged pane.                                          | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
+| dropPosition    | Gets/sets the current drop position when performing custom drag/drop.          | `IgcDockManagerPoint`          |
+| layout          | Gets/sets the layout configuration of the Dock Manager.                        | `IgcDockManagerLayout`         |
+| maximizedPane   | Gets/sets the maximized pane.                                                  | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
 
 
 ##### Methods
 
 | Name       | Description                | Return type                                     | Parameters           |
 |------------|----------------------------|-------------------------------------------------|----------------------|
-| dropPane   | Performs drop of the draggedPane into the specified dropPosition. Returns true if the pane has been docked otherwise returns false. | `Promise<boolean>` | |
-| removePane | Removes a pane from the layout. | `Promise<void>` | pane: IgcDockManagerPane |
+| dropPane   | Performs drop of the `draggedPane` into the specified `dropPosition`. Returns true if the pane has been docked otherwise returns false. | `Promise<boolean>` | |
+| removePane | Removes a pane from the layout. | `Promise<void>` | pane: `IgcDockManagerPane` |
 
 ##### Events
 
 |Name                    | Description                                            | Cancelable | Type                              |
 |------------------------|--------------------------------------------------------|------------|-----------------------------------|
-| splitterResizeStart    | Raised when a splitter resizing starts                 | false      | CustomEvent                       |
-| splitterResizeEnd      | Raised when a splitter resizing ends                   | false      | CustomEvent                       |
-| paneHeaderConnected    | Raised when a pane header element is connected         | false      | CustomEvent<IgcPaneHeaderElement> |
-| paneHeaderDisconnected | Raised when a pane header element is disconnected      | false      | CustomEvent<IgcPaneHeaderElement> |
-| _paneClose*_           | Raised when a pane is about to close                   | true       | CustomEvent<?>                    |
-| _paneDragStart*_       | Raised when a pane drag is about to start              | true       | CustomEvent<?>                    |
-| _paneDragOver*_        | Raised when a pane is dragged over a docking indicator | false      | CustomEvent<?>                    |
-| _paneDragEnd*_         | Raised when a pane drag ends                           | false      | CustomEvent<?>                    |
-| _panePinnedChange*_    | Raised when a pane is pinned or unpinned               | true       | CustomEvent<?>                    |
+| splitterResizeStart    | Raised when a splitter resizing starts                 | false      | `CustomEvent`                     |
+| splitterResizeEnd      | Raised when a splitter resizing ends                   | false      | `CustomEvent`                     |
+| paneHeaderConnected    | Raised when a pane header element is connected         | false      | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
+| paneHeaderDisconnected | Raised when a pane header element is disconnected      | false      | `CustomEvent<IgcPaneHeaderConnectionEventArgs>` |
+| tabHeaderConnected     | Raised when a tab header element is connected          | false      | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
+| tabHeaderDisconnected  | Raised when a tab header element is disconnected       | false      | `CustomEvent<IgcTabHeaderConnectionEventArgs>` |
+| paneClose              | Raised when panes are about to close                   | true       | `CustomEvent<IgcPaneCloseEventArgs>` |
+| paneDragStart          | Raised when a pane drag starts                         | true       | `CustomEvent<IgcPaneDragStartEventArgs>` |
+| paneDragOver           | Raised when a pane is dragged over                     | true       | `CustomEvent<IgcPaneDragOverEventArgs>` |
+| paneDragEnd            | Raised when a pane drag ends                           | false      | `CustomEvent<IgcPaneDragEndEventArgs>` |
+| panePinnedToggle       | Raised when panes are about to get pinned/unpinned     | true       | `CustomEvent<IgcPanePinnedEventArgs>` |
 
 #### IgcDockManagerLayout
 
 | Name          | Description                        | Required | Type           |
 |---------------|------------------------------------|----------|----------------|
-| rootPane      | The root split pane of the layout. | true     | IgcSplitPane   |
-| floatingPanes | The floating panes of the layout.  | false    | IgcSplitPane[] |
+| rootPane      | The root split pane of the layout. | true     | `IgcSplitPane` |
+| floatingPanes | The floating panes of the layout.  | false    | `IgcSplitPane[]` |
 
 #### IgcContentPane
 
 | Name             | Description                        | Required | Type           |
 |------------------|------------------------------------|----------|----------------|
-| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | string |
-| type             | The type of the pane. | true| IgcDockManagerPaneType.contentPane |
-| contentId        | The slot attribute's value of the content element. | true | string |
-| header           | The text header of the content pane. | false | string |
-| headerId         | The slot attribute's value of the header element. If headerId is set, the header will be disregarded. | false | string |
-| size             | The relative size of the pane. Defaults to 100. | false | number |
-| unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | number |
-| isPinned         | Describes whether a content pane is pinned or not. Defaults to true. | false | boolean |
-| unpinnedLocation | If not set the Dock Manager automatically calculates it based on the location of the pane relatively to the document host. If more than one document host is presented, the closest one in the pane hierarchy will be used for the calculation. If there is no document host, the default location is left. | false | IgcUnpinnedLocation |
-| allowClose       | Specifies whether the end user is allowed to close the pane. Defaults to true. | false | boolean |
-| _allowPinning*_  | Specifies whether the end user is allowed to pin/unpin the pane. Defaults to true. | false | boolean |
-| _allowDocking*_  | Specifies whether the end user is allowed to dock the pane. Defaults to true. | false | boolean |
-| _allowFloating*_ | Specifies whether the end user is allowed to make the pane floating. Defaults to true. | false | boolean |
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.contentPane` |
+| contentId        | The slot attribute's value of the content element. | true | `string` |
+| header           | The text header of the content pane. | false | `string` |
+| headerId         | The slot attribute's value of the header element. If headerId is set, the header will be disregarded. | false | `string` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+| unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | `number` |
+| isPinned         | Describes whether a content pane is pinned or not. Defaults to true. | false | `boolean` |
+| unpinnedLocation | If not set the Dock Manager automatically calculates it based on the location of the pane relatively to the document host. If more than one document host is presented, the closest one in the pane hierarchy will be used for the calculation. If there is no document host, the default location is left. | false | `IgcUnpinnedLocation` |
+| allowClose       | Specifies whether the end user is allowed to close the pane. Defaults to true. | false | `boolean` |
+| allowPinning  | Specifies whether the end user is allowed to pin/unpin the pane. Defaults to true. | false | `boolean` |
+| allowDocking  | Specifies whether the end user is allowed to dock the pane. Defaults to true. | false | `boolean` |
+| allowFloating | Specifies whether the end user is allowed to make the pane floating. Defaults to true. | false | `boolean` |
 
 \* - Marked API members are still not implemented.
 
@@ -169,40 +174,39 @@ As a developer:
 
 | Name             | Description                        | Required | Type           |
 |------------------|------------------------------------|----------|----------------|
-| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | string |
-| type             | The type of the pane. | true| IgcDockManagerPaneType.splitPane |
-| orientation      | The slot attribute's value of the content element. | true | IgcSplitPaneOrientation |
-| panes            | The child panes of the split pane. | true | IgcDockManagerPane[] |
-| size             | The relative size of the pane. Defaults to 100. | false | number |
-| floatingLocation | The absolute location point of the pane. Applies only for floating panes. | false | IgcDockManagerPoint |
-| floatingWidth    | The absolute width of the pane. Applies only for floating panes. Defaults to 100. | false | number |
-| floatingHeight   | The absolute height of the pane. Applies only for floating panes. Defaults to 100. | false | number |
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.splitPane` |
+| orientation      | The slot attribute's value of the content element. | true | `IgcSplitPaneOrientation` |
+| panes            | The child panes of the split pane. | true | `IgcDockManagerPane[]` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+| floatingLocation | The absolute location point of the pane. Applies only for floating panes. | false | `IgcDockManagerPoint` |
+| floatingWidth    | The absolute width of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
+| floatingHeight   | The absolute height of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
 
 #### IgcTabGroupPane
 
 | Name             | Description                        | Required | Type           |
 |------------------|------------------------------------|----------|----------------|
-| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | string |
-| type             | The type of the pane. | true| IgcDockManagerPaneType.tabGroupPane |
-| panes            | The child content panes of the tab group. | true | IgcDockManagerPane[] |
-| size             | The relative size of the pane. Defaults to 100. | false | number |
-| selectedIndex    | The index of the selected tab. | false | number |
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.tabGroupPane` |
+| panes            | The child content panes of the tab group. | true | `IgcDockManagerPane[]` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
+| selectedIndex    | The index of the selected tab. | false | `number` |
 
 #### IgcDocumentHost
 
 | Name             | Description                        | Required | Type           |
 |------------------|------------------------------------|----------|----------------|
-| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | string |
-| type             | The type of the pane. | true| IgcDockManagerPaneType.documentHost |
-| rootPane         | The root split pane of the document host. | true | IgcSplitPane |
-| size             | The relative size of the pane. Defaults to 100. | false | number |
+| id               | The id of the pane. If not set the Dock Manager generates it automatically. | false | `string` |
+| type             | The type of the pane. | true| `IgcDockManagerPaneType.documentHost` |
+| rootPane         | The root split pane of the document host. | true | `IgcSplitPane` |
+| size             | The relative size of the pane. Defaults to 100. | false | `number` |
 
-#### IgcPaneHeaderElement
+#### IgcPaneHeaderElement/IgcTabHeaderElement
 
-| Name             | Description                        | Type           |
-|------------------|----------------------------------- |----------------|
-| dragService      | Gets/sets the drag service. | IgcDragService|
-| pane             | Gets the pane associated with the header element. | IgcContentPane |
+| Name             | Description                        | Type             |
+|------------------|----------------------------------- |------------------|
+| dragService      | Gets/sets the drag service.        | `IgcDragService` |
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
 
