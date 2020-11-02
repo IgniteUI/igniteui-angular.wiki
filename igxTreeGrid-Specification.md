@@ -132,9 +132,9 @@ Filtering in the tree grid returns all matching records, where for records deepe
 
 Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but they work differently given the hierarchical nature of the data in the Tree Grid:
 
- * none - row selection is disabled
- * single - when selecting/deselecting a parent row only it is selected/deselected, its children remain unaffected and so does the parent (checkbox remains unchecked). This is the default mode.
- * multiple - when selecting/deselecting a parent row all of its child rows are selected/deselected in a cascading fashion. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
+ * none - row selection is disabled. This is the default mode.
+ * single - selection of only one row within the tree grid would be available.
+ * multiple - multi-row selection would be available by using the row selectors, with a key combination like ctrl + click, or by pressing the space key once a cell is focused. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
 
 ![](https://i.ibb.co/zHcNjtY/cascading-False.png)
 
