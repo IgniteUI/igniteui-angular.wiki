@@ -70,6 +70,8 @@ As an end user:
 ![](https://i.ibb.co/w6W3PB4/Many-Actions.png)
 * I want to dock a pane as a tab of another view without splitting the content area.
 * I expect a dialog that would list all the panes in the dock manager and let me navigate between them choosing which on to move my focus to in the end.
+* I want to double click a pane header in order to maximize it or restore it to its original size once maximized.
+* I want to double click a pane header while holding a modifier key CTRL/CMD in order to float it or dock it to its original place once floated.
 
 ### <a name='developer-stories'>Developer Stories</a>
 As a developer:
@@ -218,15 +220,15 @@ A
 
 | Key                             | Result                     |
 | ------------------------------- | -------------------------- |
-| Shift + Arrow up                | Dock above                 |
+| Shift + Arrow up                | With multiple tabs/documents in a pane splits the view and docks the focused tab/document above |
 | Cmd/Ctrl + Shift + Arrow up     | Dock to global top         |
-| Shift + Arrow down              | Dock below                 |
+| Shift + Arrow down              | With multiple tabs/documents in a pane splits the view and docks the focused tab/document below |
 | Cmd/Ctrl + Shift + Arrow down   | Dock to global bottom      |
-| Shift + Arrow right             | Dock right                 |
+| Shift + Arrow right             | With multiple tabs/documents in a pane splits the view and docks the focused tab/document right |
 | Cmd/Ctrl + Shift + Arrow right  | Dock to global right       |
-| Shift + Arrow left              | Dock left                  |
+| Shift + Arrow left              | With multiple tabs/documents in a pane splits the view and docks the focused tab/document left  |
 | Cmd/Ctrl + Shift + Arrow left   | Dock to global left        |
-| Space                           | Unpin                      |
+| Shift + Esc                     | Closes document/tab        |
 | Cmd/Ctrl + F6                   | Focus tab on the right     |
 | Cmd/Ctrl + Shift + F6           | Focus tab on the left      |
 | Alt + F6                        | Focus right window         |
