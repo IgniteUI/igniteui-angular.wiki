@@ -90,11 +90,11 @@ Provide Ignite UI for Angular igxTreeGrid component that supports the existing i
  - Story 10: As an end-user, I expect that tree grids with a lot of records are split into pages with a certain number of items per page, and indentation is properly carried over from the current page to the next one.
  - Story 11: As an end-user, I expect that records can be moved in the hierarchy, which would affect the internal structure of the data shown in the tree grid.
  - Story 12: As an end-user, I want to navigate the hierarchy with the keyboard using:
-* <kbd>&uarr;</kbd> – go the row above
-* <kbd>&darr;</kbd> – go the row below
-* <kbd>&rarr;</kbd> – expand the node if it has children
-* <kbd>&larr;</kbd> – collapse the node
-* and more... TODO
+   * <kbd>&uarr;</kbd> – go the row above
+   * <kbd>&darr;</kbd> – go the row below
+   * <kbd>&rarr;</kbd> – expand the node if it has children
+   * <kbd>&larr;</kbd> – collapse the node
+ and more... TODO
  - Story 13: As an end-user, I want to have a visualization of the hierarchical belonging of my currently selected item in a toolbar and be able to easily perceive how it is related to the root level of the hierarchy (e.g. an indication similar to the path to a file on the file system).
  - Story 14: As an end-user, I want to have a special row that serves to aggregate information for a set of entries in the grid. This special row can be either on top of the group of entries as a header or just below it as a footer. Such header/footer is usually employed to summarize the data for a certain level of the hierarchy.
 
