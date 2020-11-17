@@ -94,7 +94,7 @@ Provide Ignite UI for Angular igxTreeGrid component that supports the existing i
    * <kbd>&darr;</kbd> – go the row below
    * <kbd>&rarr;</kbd> – expand the node if it has children
    * <kbd>&larr;</kbd> – collapse the node
- and more... TODO
+   * and more... TODO
  - Story 13: As an end-user, I want to have a visualization of the hierarchical belonging of my currently selected item in a toolbar and be able to easily perceive how it is related to the root level of the hierarchy (e.g. an indication similar to the path to a file on the file system).
  - Story 14: As an end-user, I want to have a special row that serves to aggregate information for a set of entries in the grid. This special row can be either on top of the group of entries as a header or just below it as a footer. Such header/footer is usually employed to summarize the data for a certain level of the hierarchy.
 
