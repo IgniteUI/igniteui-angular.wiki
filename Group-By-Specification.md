@@ -149,15 +149,19 @@ The feature includes the following:
 
 ![](https://i.ibb.co/xDCRbVb/06-Multiple-selection-mode-group-header-on-focus.jpg)
 
-## VD Specification
 
-### One Group
+## Handoff
+
+One Group
+
 ![02-grouping_allgroupsexpanded](https://i.ibb.co/HHbGP4Q/Group-By-Expanded-Groups-Spec.png)
 
-### Two Groups
+Two Groups
+
 ![04-grouping_twogroups_expanded](https://i.ibb.co/tmMGSXR/Group-By-Expanded-Two-Groups-Spec.png)
 
-### Two Groups with Row Selection
+Two Groups with Row Selection
+
 ![06-grouping_rowselect](https://i.ibb.co/DVdVtpP/Group-By-Two-Groups-with-Row-Selection.png)
 
 3.2. Developer Experience
