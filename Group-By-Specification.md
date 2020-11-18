@@ -90,62 +90,62 @@ The feature includes the following:
 
 3.1. End-User Experience
 
-### Default view of the Group By Bar
+Default view of the Group By Bar
 ![00-grouping_default](https://i.ibb.co/MBjQwFs/Group-By-Default.png)
 
-### Dragging a header changes the look of the group by bar
+Dragging a header changes the look of the group by bar
 ![01-grouping_draggingacolumn](https://i.ibb.co/FH9Z2Fx/Group-By-Dragging-Header.png)
 
-### When all groups are minimized
+When all groups are minimized
 ![02-grouping_allgroupsminimized](https://i.ibb.co/F8DDBTQ/Group-By-All-Groups-Minimized.png)
 
-### When the groups are expanded (Note there is an icon in the header that collapses/expands groups)
+When the groups are expanded (Note there is an icon in the header that collapses/expands groups)
 ![02-grouping_allgroupsexpanded](https://i.ibb.co/djxpVXK/Group-By-Expanded-Groups.png)
 
-### While a second column is dragged
+While a second column is dragged
 ![03-grouping_dragasecondcolumn](https://i.ibb.co/PDvZkMy/Group-By-Drag-Second-Column.png)
 
-### Two groups
+Two groups
 ![04-grouping_twogroups](https://i.ibb.co/252K7rB/Group-By-Two-Groups.png)
 
-### Two groups expanded
+Two groups expanded
 ![04-grouping_twogroups_expanded](https://i.ibb.co/09x9R9J/Group-By-Two-Groups-Expanded.png)
 
-### Pinning Included
+Pinning Included
 ![05-grouping_withpinning](https://i.ibb.co/J22vk84/Group-By-Pinning.png)
 
-### Expanded grouped flat grid with `showSummaryOnCollapse`
+Expanded grouped flat grid with `showSummaryOnCollapse`
 ![](https://i.ibb.co/5RxM9D8/Show-Summary-On-Collapse-01.png)
 
-### Collapsed grouped flat grid with `showSummaryOnCollapse`
+Collapsed grouped flat grid with `showSummaryOnCollapse`
 
 ![](https://i.ibb.co/6t6Qxm6/Show-Summary-On-Collapse-02.png)
 
-### Unselected row in a group
+Unselected row in a group
 
 ![](https://i.ibb.co/hZ3Fj9g/01-Unselected-row-in-a-group.jpg)
 
-### One selected row in a group
+One selected row in a group
 
 ![](https://i.ibb.co/qsxF0qd/02-One-selected-row-in-a-group.jpg)
 
-### All rows selected
+All rows selected
 
 ![](https://i.ibb.co/xJcVVDS/03-All-rows-selected.jpg)
 
-### None selection mode + row on focus
+None selection mode + row on focus
 
 ![](https://i.ibb.co/cNPkDWY/04-None-selection-mode-row-on-focus.jpg)
 
-### Single selection mode + row on focus (disabled state of the checkboxes in the group by rows)
+Single selection mode + row on focus (disabled state of the checkboxes in the group by rows)
 
 ![](https://i.ibb.co/nr9BTR2/05-Single-selection-mode-row-on-focus.jpg)
 
-### Single selection mode with one child data row selected makes the immediate group by row selected and disabled (group by row state is determined by the state of data record/records in the group)
+Single selection mode with one child data row selected makes the immediate group by row selected and disabled (group by row state is determined by the state of data record/records in the group)
 
 ![](https://i.ibb.co/p0DYfS7/07-Single-selection-mode-with-one-child-data-row-on-focus.jpg)
 
-### Multiple selection mode + group header on focus
+Multiple selection mode + group header on focus
 
 ![](https://i.ibb.co/xDCRbVb/06-Multiple-selection-mode-group-header-on-focus.jpg)
 
