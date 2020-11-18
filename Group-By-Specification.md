@@ -258,15 +258,15 @@ It serves the purpose of processing the sorted data and creating the tree groupi
 
 This result of the grouping pipe is then sent to the paging one so that all group records participate in the paging process and are part of the total page size for each page. This can be observed in the following sample with a page size of 5:
 
-![1](https://user-images.githubusercontent.com/2188411/60179516-7e7fe180-9826-11e9-8c20-89e1cbde2d48.JPG)
+![1](https://i.ibb.co/HDsTQRZ/01.png)
 
 Groups that span multiple pages are split between them. The group summary information is consistent for the whole group but the header itself is not created for each page:
 
-![2](https://user-images.githubusercontent.com/2188411/60179761-0c5bcc80-9827-11e9-988e-3e2a23e1842c.JPG)
+![2](https://i.ibb.co/HTPY1dq/02.png)
 
 Expanding and collapsing groups would change the paging state as it alters the total amount of items participating in paging:
 
-![3](https://user-images.githubusercontent.com/2188411/60179855-4e850e00-9827-11e9-8b85-07c1e47dd0c1.JPG)
+![3](https://i.ibb.co/HVbjBJL/03.png)
 
 The expand state has the following structure:
 
