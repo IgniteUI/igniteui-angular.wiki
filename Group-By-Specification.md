@@ -91,39 +91,38 @@ The feature includes the following:
 3.1. End-User Experience
 
 ### Default view of the Group By Bar
-![00-grouping_default](https://user-images.githubusercontent.com/13866657/40421472-bdcbca92-5e94-11e8-86ed-8d135d92ae41.png)
+![00-grouping_default](https://i.ibb.co/MBjQwFs/Group-By-Default.png)
 
 ### Dragging a header changes the look of the group by bar
-![01-grouping_draggingacolumn](https://user-images.githubusercontent.com/13866657/40421473-bdec3566-5e94-11e8-80c5-47e272078964.png)
+![01-grouping_draggingacolumn](https://i.ibb.co/FH9Z2Fx/Group-By-Dragging-Header.png)
 
 ### When all groups are minimized
-![02-grouping_allgroupsminimized](https://user-images.githubusercontent.com/13866657/40421475-be293542-5e94-11e8-8e12-b882f4b47bb2.png)
+![02-grouping_allgroupsminimized](https://i.ibb.co/F8DDBTQ/Group-By-All-Groups-Minimized.png)
 
-### When the groups are expanded 
-Note there is an icon in the header that collapses/expands groups
-![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40421474-be0b6792-5e94-11e8-8992-244d857f7a1c.png)
+### When the groups are expanded (Note there is an icon in the header that collapses/expands groups)
+![02-grouping_allgroupsexpanded](https://i.ibb.co/djxpVXK/Group-By-Expanded-Groups.png)
 
 ### While a second column is dragged
-![03-grouping_dragasecondcolumn](https://user-images.githubusercontent.com/13866657/40421476-be471058-5e94-11e8-9c64-44d41cf80686.png)
+![03-grouping_dragasecondcolumn](https://i.ibb.co/PDvZkMy/Group-By-Drag-Second-Column.png)
 
 ### Two groups
-![04-grouping_twogroups](https://user-images.githubusercontent.com/13866657/40421477-be69b644-5e94-11e8-858e-e63b49eb6a71.png)
+![04-grouping_twogroups](https://i.ibb.co/252K7rB/Group-By-Two-Groups.png)
 
 ### Two groups expanded
-![04-grouping_twogroups_expanded](https://user-images.githubusercontent.com/13866657/40421795-c124cd5a-5e95-11e8-90f5-f850aadb7411.png)
+![04-grouping_twogroups_expanded](https://i.ibb.co/09x9R9J/Group-By-Two-Groups-Expanded.png)
 
 ### Pinning Included
-![05-grouping_withpinning](https://user-images.githubusercontent.com/13866657/40421478-be8833f8-5e94-11e8-8726-e57124640f30.png)
+![05-grouping_withpinning](https://i.ibb.co/J22vk84/Group-By-Pinning.png)
 
 ### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering
 ![06-grouping_toolbar](https://user-images.githubusercontent.com/13866657/40421479-beaac85a-5e94-11e8-9b37-c1669758c063.png)
 
 ### Expanded grouped flat grid with `showSummaryOnCollapse`
-![](https://i.ibb.co/nDB8mMY/show-Summary-On-Collapse1.jpg)
+![](https://i.ibb.co/5RxM9D8/Show-Summary-On-Collapse-01.png)
 
 ### Collapsed grouped flat grid with `showSummaryOnCollapse`
 
-![](https://i.ibb.co/ngj64Xy/show-Summary-On-Collapse2.jpg)
+![](https://i.ibb.co/6t6Qxm6/Show-Summary-On-Collapse-02.png)
 
 ### Unselected row in a group
 
@@ -156,13 +155,13 @@ Note there is an icon in the header that collapses/expands groups
 ## VD Specification
 
 ### One Group
-![02-grouping_allgroupsexpanded](https://user-images.githubusercontent.com/13866657/40716643-55414a3c-6412-11e8-8d4f-7162fafeb034.png)
-
-### Two Groups with Row Selection
-![06-grouping_rowselect](https://user-images.githubusercontent.com/13866657/40716907-2cc12d88-6413-11e8-9e75-f8ae3534b309.png)
+![02-grouping_allgroupsexpanded](https://i.ibb.co/HHbGP4Q/Group-By-Expanded-Groups-Spec.png)
 
 ### Two Groups
-![04-grouping_twogroups_expanded](https://user-images.githubusercontent.com/13866657/40716645-557f58d6-6412-11e8-8a28-025a15e142ff.png)
+![04-grouping_twogroups_expanded](https://i.ibb.co/tmMGSXR/Group-By-Expanded-Two-Groups-Spec.png)
+
+### Two Groups with Row Selection
+![06-grouping_rowselect](https://i.ibb.co/DVdVtpP/Group-By-Two-Groups-with-Row-Selection.png)
 
 3.2. Developer Experience
 
@@ -357,15 +356,15 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 - For group `igxChip` components in the group by area (focus should be on the chip)
 
 |Keys|Description|
-|----|-----------|
-|Alt + Down/Right Arrow | Expands the group|
-|Alt + Up/Left Arrow | Collapse the group|
-|Shift + Left Arrow| Moves the focused chip left, changing the grouping order, if possible|
-|Shift + Right Arrow| Moves the focused chip right, changing the grouping order, if possible|
-|Space (on chip in group by area)| Changes the sorting direction|
-|Delete| Ungroups the field|
-|Enter| Focus on the separate elements of the chip|
-|Space (on group by row in the body)| Selects all rows in the group|
+|-------------------------------------------------------|-----------|
+|<kbd>Alt</kbd> + <kbd>&darr;</kbd> / <kbd>&rarr;</kbd> | Expands the group|
+|<kbd>Alt</kbd> + <kbd>&uarr;</kbd> / <kbd>&larr;</kbd> | Collapse the group|
+|<kbd>Shift</kbd> + <kbd>&larr;</kbd> | Moves the focused chip left, changing the grouping order, if possible|
+|<kbd>Shift</kbd> + <kbd>&rarr;</kbd> | Moves the focused chip right, changing the grouping order, if possible|
+|<kbd>Space</kbd> (on chip in group by area) | Changes the sorting direction|
+|<kbd>Delete</kbd> | Ungroups the field|
+|<kbd>Enter</kbd> | Focus on the separate elements of the chip|
+|<kbd>Space</kbd> (on group by row in the body) | Selects all rows in the group|
 
 
 3.5. API
@@ -412,7 +411,7 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 
 **Automation**
 
-#### Basic
+**Basic**
 
 * Scenario 1: GroupBy allows grouping by columns with different data types:  Number, String, Date, and Boolean.
 * Scenario 2: GroupBy allows grouping by multiple columns.
@@ -423,84 +422,104 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 * Scenario 7: GroupBy allows setting a custom template for the group row content.
 * Scenario 8: ARIA attributes are properly applied to the group row elements - aria-expanded, aria-describedby.
 * Scenario 9: Expand/Collapse icons should be focusable (tabbable) and should allow toggling via Enter/Space key.
-* Scenario 10: Group area is rendered when groupBy API method is invoked
-* Scenario 11: Group area is rendered when there is a groupable column
-* Scenario 12: GroupBy should apply the chips correctly when there are grouping expressions applied and reordered
-* Scenario 13: GroupBy should allow dragging headers and dropping them to group area and transforming them to chips
-* Scenario 14: GroupBy allows reordering chips and reflect their state to the groups state accordingly
-* Scenario 15: GroupBy should allow changing the grouping direction of the groups from the chips
+* Scenario 10: Group area is rendered when groupBy API method is invoked.
+* Scenario 11: Group area is rendered when there is a groupable column.
+* Scenario 12: GroupBy should apply the chips correctly when there are grouping expressions applied and reordered.
+* Scenario 13: GroupBy should allow dragging headers and dropping them to group area and transforming them to chips.
+* Scenario 14: GroupBy allows reordering chips and reflect their state to the groups state accordingly.
+* Scenario 15: GroupBy should allow changing the grouping direction of the groups from the chips.
 * Scenario 16: GroupBy should render disabled non-interactable chip for a column that does not allow grouping.
-* Scenario 17: Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API
+* Scenario 17: Grid should be able to collapse or expand all group rows via `toggleAllGroupRows` API.
 
-#### Integration
+**Integration**
 
-* Sorting
-    * Scenario 1: When sorting is applied to a non-grouped field the data in the existing groups are sorted.
-    * Scenario 2: When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case of sort order is set to None via the API the grouping for that field is removed.
-    * Scenario 3: When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
-    * Scenario 4: When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
-* Paging 
-    * Scenario 1: When paging is applied the data is split based on flat records + group records view. Page count and page size include both item types.
-    * Scenario 2: Expanding/Collapsing groups affect the page count/page size.
-    * Scenario 3: Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
-    * Scenario 4: If a group spans multiple pages, its group header is rendered only on the first one;
-* Virtualization
-    * Scenario 1: Group rows are virtualized.
-    * Scenario 2: Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
-    * Scenario 3: Group row expansion state is persisted when moving between different virtualization frames.
-    * Scenario 4: Group rows remain static when scrolling horizontally so that their content is always visible.
-* Filtering
-    * Scenario 1: Filtering filters by the data records and renders their related groups. Group expand state is kept intact i.e. if a group row is collapsed and there are data rows that match the filter the group row will still be collapsed after the filtering.
-* Selection
-    * Scenario 1: Group rows cannot be selected, only focused, when clicked or navigated into.
-    * Scenario 2: Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
-    * Scenario 3: When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
-    * Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
-* Row Selectors
-    * Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple and should be properly aligned.
-    * Scenario 2: Row selectors should not be rendered for the group rows when the selection mode is none.
-    * Scenario 3: Check whether the checkboxes in the group row get hidden when setting the hideRowSelectors to true.  
-    * Scenario 4: Group row checkboxes should be checked when selectAll API is called or when the header checkbox is clicked.
-    * Scenario 5: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked.
-    * Scenario 6: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked.
-    * Scenario 7:  If all records in a group are selected the group row selector state should be checked.
-    * Scenario 8: If some of the records in a group but not all are selected the group row selector should be in indeterminate state.
-    * Scenario 9: If selectionMode is single, the group row selectors should be disabled.
-    * Scenario 10: If selectionMode is single and the groupRow is focused pressing space should not affect current row selection.
-    * Scenario 11: If selectionMode is multiple and none or at least not all records within a group are selected and the groupRow is focused pressing space should select all the records for this group.
-    * Scenario 12: If selectionMode is multiple and all records within a group are selected and the groupRow is focused pressing space should deselect all the records for this group.
-    * Scenario 13: Filter, select all rows in group. Remove filter and check whether the previously filtered out rows appear as not selected and the group row checkbox is in the correct state.
-    * Scenario 14: Select/deselect all rows in group from API either when igxGrid primaryKey is provided or not.
-    * Scenario 15: Add new row with value of a currently grouped field where all records are selected. Since it is added as non-selected check whether the state of the group row checkbox is changed to indeterminate.
-    * Scenario 16: Should have the correct properties in the custom groupByRow selector template.
-    * Scenario 17: ARIA support should give information regarding the current groupRow field name and its value.
-    * Scenario 18: Edit selected row so it goes to another group where all rows are selected as well. Check, whether the group row checkbox of the new group that the record becomes part of, is checked. 
-    * Scenario 19: Edit selected row so it goes to another group where all rows are not selected. Check, whether the group row checkbox of the new group that the record becomes part of, is indeterminate. 
-    * Scenario 20: Edit non-selected row so it goes to another group where all rows are selected. Check, whether the checkbox of the new group that the record belongs to is indeterminate. 
-    * Scenario 21: Edit the only non-selected row in a group so that it moves to another group and check whether the current group row checkbox becomes checked.
-    * Scenario 22: Edit the only selected row in a group so that it moves to another group and check whether the current group row checkbox becomes unchecked.
-    * Scenario 23: Delete the only selected row from a certain group and check whether the group checkbox state is unchecked. 
-    * Scenario 24: Delete row in group with all rows selected and check whether the group row checkbox state stays checked. 
-    * Scenario 25: Delete the only-non selected row in a group and check whether the group row checkbox becomes checked.
-* Resizing
-    * Scenario 1: Resizing a column does not break group rows layout.
-* Summaries
-    * Scenario 1: Summaries take into account only the data records. Group rows are disregarded.
-    * Scenario 2: There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
-* Hiding
-    * Scenario 1: Hiding/Showing a column does not break the group rows layout.
-* Pinning
-    * Scenario 1: Pinning/Unpinning a column does not break group rows layout.
-* Updating
-    * Scenario 1: After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
-    * Scenario 2: Deleting via the API all items from a group should remove the group row as well.
-    * Scenario 3: Adding new records via the API should include them in the correct group.
-    * Scenario 4: Updating records via the API should move them to the correct group.
+**Sorting**
+
+* Scenario 1: When sorting is applied to a non-grouped field the data in the existing groups are sorted.
+* Scenario 2: When sorting is applied on an already grouped field the new sort order and/or ignore case is applied to the group. In case of sort order is set to None via the API the grouping for that field is removed.
+* Scenario 3: When grouping is applied on an already sorted field grouping is applied with the specified sort order and ignore case.
+* Scenario 4: When changing sort order for grouped column via the sorting UI (clicking the column header) only two states should be applied - ascending and descending. State "None" should be skipped.
+
+**Paging**
+
+* Scenario 1: When paging is applied the data is split based on flat records + group records view. Page count and page size include both item types.
+* Scenario 2: Expanding/Collapsing groups affect the page count/page size.
+* Scenario 3: Group row's summary should be calculated based on all data records that belong to the group, even if they don't belong to the current page.
+* Scenario 4: If a group spans multiple pages, its group header is rendered only on the first one.
+
+**Virtualization**
+
+* Scenario 1: Group rows are virtualized.
+* Scenario 2: Expanding/Collapsing rows recalculates the visible chunk data and scrollbar size so that there are no empty spaces.
+* Scenario 3: Group row expansion state is persisted when moving between different virtualization frames.
+* Scenario 4: Group rows remain static when scrolling horizontally so that their content is always visible.
+
+**Filtering**
+
+* Scenario 1: Filtering filters by the data records and renders their related groups. Group expand state is kept intact i.e. if a group row is collapsed and there are data rows that match the filter the group row will still be collapsed after the filtering.
+
+**Selection**
+
+* Scenario 1: Group rows cannot be selected, only focused, when clicked or navigated into.
+* Scenario 2: Keyboard navigation via arrow keys should focus the group rows and allow navigating to the next data cell.
+* Scenario 3: When navigating from a data cell to a group row via the arrow keys, the data cell should be deselected.
+* Scenario 4: When navigating vertically in a column between data and group cells, navigation should always continue in the same column.
+
+**Row Selectors**
+
+* Scenario 1: Row selectors should be rendered for the group rows when the selection mode is single or multiple and should be properly aligned.
+* Scenario 2: Row selectors should not be rendered for the group rows when the selection mode is none.
+* Scenario 3: Check whether the checkboxes in the group row get hidden when setting the hideRowSelectors to true.  
+* Scenario 4: Group row checkboxes should be checked when selectAll API is called or when the header checkbox is clicked.
+* Scenario 5: Row selectors for all rows in certain group should be checked if the checkbox for this group row is checked.
+* Scenario 6: Row selectors for all rows in certain group should be unchecked if the checkbox for this group row is unchecked.
+* Scenario 7:  If all records in a group are selected the group row selector state should be checked.
+* Scenario 8: If some of the records in a group but not all are selected the group row selector should be in indeterminate state.
+* Scenario 9: If selectionMode is single, the group row selectors should be disabled.
+* Scenario 10: If selectionMode is single and the groupRow is focused pressing space should not affect current row selection.
+* Scenario 11: If selectionMode is multiple and none or at least not all records within a group are selected and the groupRow is focused pressing space should select all the records for this group.
+* Scenario 12: If selectionMode is multiple and all records within a group are selected and the groupRow is focused pressing space should deselect all the records for this group.
+* Scenario 13: Filter, select all rows in group. Remove filter and check whether the previously filtered out rows appear as not selected and the group row checkbox is in the correct state.
+* Scenario 14: Select/deselect all rows in group from API either when igxGrid primaryKey is provided or not.
+* Scenario 15: Add new row with value of a currently grouped field where all records are selected. Since it is added as non-selected check whether the state of the group row checkbox is changed to indeterminate.
+* Scenario 16: Should have the correct properties in the custom groupByRow selector template.
+* Scenario 17: ARIA support should give information regarding the current groupRow field name and its value.
+* Scenario 18: Edit selected row so it goes to another group where all rows are selected as well. Check, whether the group row checkbox of the new group that the record becomes part of, is checked. 
+* Scenario 19: Edit selected row so it goes to another group where all rows are not selected. Check, whether the group row checkbox of the new group that the record becomes part of, is indeterminate. 
+* Scenario 20: Edit non-selected row so it goes to another group where all rows are selected. Check, whether the checkbox of the new group that the record belongs to is indeterminate. 
+* Scenario 21: Edit the only non-selected row in a group so that it moves to another group and check whether the current group row checkbox becomes checked.
+* Scenario 22: Edit the only selected row in a group so that it moves to another group and check whether the current group row checkbox becomes unchecked.
+* Scenario 23: Delete the only selected row from a certain group and check whether the group checkbox state is unchecked. 
+* Scenario 24: Delete row in group with all rows selected and check whether the group row checkbox state stays checked. 
+* Scenario 25: Delete the only-non selected row in a group and check whether the group row checkbox becomes checked.
+
+**Resizing**
+
+* Scenario 1: Resizing a column does not break group rows layout.
+
+**Summaries**
+* Scenario 1: Summaries take into account only the data records. Group rows are disregarded.
+* Scenario 2: There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
+
+**Hiding**
+
+* Scenario 1: Hiding/Showing a column does not break the group rows layout.
+
+**Pinning**
+
+* Scenario 1: Pinning/Unpinning a column does not break group rows layout.
+
+**Updating**
+
+* Scenario 1: After updating a cell for a column that is grouped through the UI, its record should be relocated in the correct group.
+* Scenario 2: Deleting via the API all items from a group should remove the group row as well.
+* Scenario 3: Adding new records via the API should include them in the correct group.
+* Scenario 4: Updating records via the API should move them to the correct group.
 
 
 **Manual**
 
-#### Basic
+**Basic**
 
 * Scenario 1: Test with `displayDensity`: `compact`, `cosy`, `comfortable`.
 * Scenario 2: Test grouping of columns using touch gestures (column can be dragged and dropped in the grouping area using touch).
@@ -513,11 +532,12 @@ Elements from the grouping UI participate in the document's tab sequence. Both c
 * Scenario 9: Test changing grouping order by dragging chips around inside the group area when chips are spanned on multiple rows on desktop and touch.
 * Scenario 10: Test keyboard navigation inside the group area.
 
-#### Integration
+**Integration**
 
-* Column Moving
-    * Scenario 1: Test drag and drop a column inside the group area that is not groupable should not group that column.
-    * Scenario 2: Test drag and drop a chip from the group area over a column header should not display Column Moving drop icon and should not move columns.
+**Column Moving**
+
+* Scenario 1: Test drag and drop a column inside the group area that is not groupable should not group that column.
+* Scenario 2: Test drag and drop a chip from the group area over a column header should not display Column Moving drop icon and should not move columns.
 
 
 ## <a name='accessibility'>5. Accessibility</a>
