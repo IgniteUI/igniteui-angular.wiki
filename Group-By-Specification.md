@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 18 Nov 2020
+- [x] Stefan Ivanov | Date: 18 Nov 2020
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 08 Sep 2020
