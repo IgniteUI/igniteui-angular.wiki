@@ -114,9 +114,6 @@ The feature includes the following:
 ### Pinning Included
 ![05-grouping_withpinning](https://i.ibb.co/J22vk84/Group-By-Pinning.png)
 
-### Proposed behavior of the toolbar -- it allows for grouping and ungrouping of columns, but not ordering
-![06-grouping_toolbar](https://user-images.githubusercontent.com/13866657/40421479-beaac85a-5e94-11e8-9b37-c1669758c063.png)
-
 ### Expanded grouped flat grid with `showSummaryOnCollapse`
 ![](https://i.ibb.co/5RxM9D8/Show-Summary-On-Collapse-01.png)
 
