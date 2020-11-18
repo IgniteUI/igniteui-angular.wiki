@@ -91,30 +91,39 @@ The feature includes the following:
 3.1. End-User Experience
 
 Default view of the Group By Bar
+
 ![00-grouping_default](https://i.ibb.co/MBjQwFs/Group-By-Default.png)
 
 Dragging a header changes the look of the group by bar
+
 ![01-grouping_draggingacolumn](https://i.ibb.co/FH9Z2Fx/Group-By-Dragging-Header.png)
 
 When all groups are minimized
+
 ![02-grouping_allgroupsminimized](https://i.ibb.co/F8DDBTQ/Group-By-All-Groups-Minimized.png)
 
 When the groups are expanded (Note there is an icon in the header that collapses/expands groups)
+
 ![02-grouping_allgroupsexpanded](https://i.ibb.co/djxpVXK/Group-By-Expanded-Groups.png)
 
 While a second column is dragged
+
 ![03-grouping_dragasecondcolumn](https://i.ibb.co/PDvZkMy/Group-By-Drag-Second-Column.png)
 
 Two groups
+
 ![04-grouping_twogroups](https://i.ibb.co/252K7rB/Group-By-Two-Groups.png)
 
 Two groups expanded
+
 ![04-grouping_twogroups_expanded](https://i.ibb.co/09x9R9J/Group-By-Two-Groups-Expanded.png)
 
 Pinning Included
+
 ![05-grouping_withpinning](https://i.ibb.co/J22vk84/Group-By-Pinning.png)
 
 Expanded grouped flat grid with `showSummaryOnCollapse`
+
 ![](https://i.ibb.co/5RxM9D8/Show-Summary-On-Collapse-01.png)
 
 Collapsed grouped flat grid with `showSummaryOnCollapse`
