@@ -25,11 +25,12 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Stefan Ivanov   | Oct 11, 2019      | Initial draft           |
-| 0.2       | Diyan Dimitrov  | Aug 25, 2020      | API spec                |
-| 0.3       | Diyan Dimitrov  | Oct 30, 2020      | Update API spec         |
+| Version   | User             | Date              | Notes                   |
+| --------: | ---------------- | ----------------- | ----------------------- |
+| 0.1       | Stefan Ivanov    | Oct 11, 2019      | Initial draft           |
+| 0.2       | Diyan Dimitrov   | Aug 25, 2020      | API spec                |
+| 0.3       | Diyan Dimitrov   | Oct 30, 2020      | Update API spec         |
+| 0.4       | Dimitar Dimitrov | Nov 24, 2020      | Localization            |
 
 
 ## <a name='revision-history'>2. Overview</a>
@@ -97,6 +98,7 @@ As a developer:
 * I want to be able to set a minimum width and height values for every pane of the dock manager.
 * I expect to be provided with a template for the tab name that by default displays only text allowing icons or images to be added to it.
 * I expect to be provided with a template for the pane name that by default displays only text allowing icons or images to be added to it.
+* I want to be able to change the language of all strings shown in context menus, tooltips, etc. and/or provide custom strings for each of them
 
 ## <a name='functionality'>4. Functionality</a>
 
@@ -106,6 +108,12 @@ As a developer:
 
 ![](https://i.ibb.co/3MZn2js/Main-Pane.png)
 ![](https://i.ibb.co/H7vbCFk/Open-Tray.png)
+
+### <a name='globalization'>Globalization/Localization</a>
+
+The language of all the strings shown in context menus, tooltips, etc. can be set by setting the `lang` attribute on any of the html elements in the page. By default there are localized resource strings for two languages - English (lang="en") and Japanese (lang="jp") and if it is not explicitly specified the default language used is English.
+
+In order to provide custom resource strings use the `addResourceStrings(key, resourceStrings)` method where `key` is the custom string that has to be set to the `lang` attribute and `resourceStrings` is an implementation of `IgcDockManagerResourceStrings` containing all custom resource strings.
 
 ### <a name='api'>API</a>
 
@@ -209,6 +217,23 @@ As a developer:
 | Name             | Description                        | Type             |
 |------------------|----------------------------------- |------------------|
 | dragService      | Gets/sets the drag service.        | `IgcDragService` |
+
+#### IgcDockManagerResourceStrings
+
+| Name             | Required | Type           |
+|------------------|----------|----------------|
+| close            | false    | `string`       |
+| pin              | false    | `string`       |
+| unpin            | false    | `string`       |
+| maximize         | false    | `string`       |
+| minimize         | false    | `string`       |
+| moreOptions      | false    | `string`       |
+
+#### Other
+
+| Name               | Description                   | Return type    | Parameters                                                     |
+|--------------------|-------------------------------|----------------|----------------------------------------------------------------|
+| addResourceStrings | Adds custom resource strings. |                | key: `string`, resourceStrings: `IgcDockManagerResourceStrings` |
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
 
