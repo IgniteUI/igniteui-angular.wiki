@@ -111,9 +111,9 @@ As a developer:
 
 ### <a name='globalization'>Globalization/Localization</a>
 
-The language of all the strings shown in context menus, tooltips, etc. can be set by setting the `lang` attribute on any of the html elements in the page. By default there are localized resource strings for two languages - English (lang="en") and Japanese (lang="jp") and if it is not explicitly specified the default language used is English.
+The Dock Manager component supports localizing the strings shown in the context menus, tooltips and aria attributes. By default the Dock Manager detects the language of the page by searching for a `lang` attribute on any of its parents. If the `lang` attribute is not set or is set to a value which the Dock Manager does not support, the default language used is English(`en`). The Dock Manager exposes `resourceStrings` property which allows the user to modify the strings. If the `resourceStrings` property is set by the user, the Dock Manager will use it no matter what `lang` attribute is set.
 
-In order to provide custom resource strings use the `addResourceStrings(key, resourceStrings)` method where `key` is the custom string that has to be set to the `lang` attribute and `resourceStrings` is an implementation of `IgcDockManagerResourceStrings` containing all custom resource strings.
+The Dock Manager provides built-in localized strings for the following languages: English(`en`), Japanese(`jp`), Korean(`ko`) and Spanish(`es`). In order to provide resource strings for another language use the `addResourceStrings(language, resourceStrings)` method where `language` is the custom string that has to be set to the `lang` attribute and `resourceStrings` is an implementation of `IgcDockManagerResourceStrings` containing all custom resource strings.
 
 ### <a name='api'>API</a>
 
@@ -128,6 +128,7 @@ In order to provide custom resource strings use the `addResourceStrings(key, res
 | dropPosition    | Gets/sets the current drop position when performing custom drag/drop.          | `IgcDockManagerPoint`          |
 | layout          | Gets/sets the layout configuration of the Dock Manager.                        | `IgcDockManagerLayout`         |
 | maximizedPane   | Gets/sets the maximized pane.                                                  | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
+| resourceStrings | Gets/sets the resource strings.                                                | `IgcDockManagerResourceStrings` |
 
 
 ##### Methods
