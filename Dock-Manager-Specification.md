@@ -234,7 +234,7 @@ The Dock Manager provides built-in localized strings for the following languages
 
 | Name               | Description                   | Return type    | Parameters                                                     |
 |--------------------|-------------------------------|----------------|----------------------------------------------------------------|
-| addResourceStrings | Adds custom resource strings. |                | key: `string`, resourceStrings: `IgcDockManagerResourceStrings` |
+| addResourceStrings | Adds custom resource strings. |                | language: `string`, resourceStrings: `IgcDockManagerResourceStrings` |
 
 ## <a name='acceptance'>5. Acceptance criteria </a>
 
