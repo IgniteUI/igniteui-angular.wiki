@@ -50,7 +50,7 @@ As an end user:
 * I expect to be able to iterate through the tabs of a pane by pressing the Ctrl+F6/Shift+Ctrl+F6 key (Cmd to replace Ctrl on a Mac). Upon reaching the last tab of a pane pressing Ctrl+F6 would take me to the next pane. Upon reaching the first tab of a pane pressing the Shift+Ctrl+F6 would take me to the previous pane.
 * I expect to be able to iterate through the dock manager windows by pressing the Alt+F6/Alt+Ctrl+F6 key.
 * I want to be able to reorder the tabs in a pane via drag and drop.
-* I want to list all the tabs of a pane in a dropdown if their number exceeds width available
+* I want to list all tabs of a pane that are not visible in a dropdown when the total amount of tabs cannot be fit in the width available
 ![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
 
 * I want to stash all the panes that I don't need at the moment in a tray. 
