@@ -66,7 +66,7 @@ As an end user:
 * I expect that if I have a layout and load another one the panes in my current layout will be taken and docked accordingly to the newly loaded one respecting the tree structure depicting the organization of panes.
 * I want to move the splitting border between two panes to change their relative sizes. 
 * I want to move the splitting border between a pane and a split-pane which will cause the window to force the resizing of its children accordingly.
-* When moving the splitting border causes a pane to not be able to fit its visible tabs anymore, I expect the active tab to move to the first position so that it is always visible and the pane that is now last to be hidden and shown in a dropdown.
+* When moving the splitting border causes a pane to not be able to fit its visible tabs anymore, I expect the active tab to move to the first position so that it is always visible and the tab that comes last to be removed as a tab and appear in a dropdown. On the contrary, if moving the splitting border makes more space in a pane for a tab, the last tab that got moved to the dropdown will be moved back in as a tab.
 
 ![](https://i.ibb.co/wwzSHR1/Many-Tabs.png)
 
