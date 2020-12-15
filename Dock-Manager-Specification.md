@@ -262,10 +262,10 @@ A
 | Shift + Arrow left              | With multiple tabs/documents in a pane splits the view and docks the focused tab/document left  |
 | Cmd/Ctrl + Shift + Arrow left   | Dock to global left        |
 | Shift + Esc                     | Closes document/tab        |
-| Cmd/Ctrl + F6                   | Focus tab on the right     |
-| Cmd/Ctrl + Shift + F6           | Focus tab on the left      |
-| Alt + F6                        | Focus right window         |
-| Alt + Shift + F6                | Focus left window          |
+| Cmd/Ctrl + F6                   | Focus tab in document host on the right     |
+| Cmd/Ctrl + Shift + F6           | Focus tab in document host on the left      |
+| Alt + F6                        | Focus right content pane         |
+| Alt + Shift + F6                | Focus left content pane          |
 | Alt + F7                        | Show the window nav dialog |
 
 ### <a name='aria'>6.2 ARIA Support </a>
