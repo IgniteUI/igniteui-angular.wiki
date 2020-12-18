@@ -357,7 +357,7 @@ When clicking the button the groups are going to be collapse or expand depending
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. Keyboard Navigation
+#### 3.4. Keyboard Navigation
 
 Elements from the grouping UI participate in the document's tab sequence. Both column chips in the grid's toolbar and group rows inside the grid's body are focusable and controllable with the keyboard. Elements in the body follow the natural tab sequence of body elements and chips in the toolbar follow the toolbar's one.
 
