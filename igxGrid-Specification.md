@@ -446,7 +446,7 @@ _**TODO**_
 
 #### Integration with other features
 
-##### Grouping - On grid context entering we will navigate first through the Grouping chips via Arrow left/right. 
+##### GroupBy [(see specification)](https://github.com/IgniteUI/igniteui-angular/wiki/Group-By-Specification#34-keyboard-navigation) - On grid context entering we will navigate first through the Grouping chips via Arrow left/right. 
 
  - **Ctrl + Arrow left** moves the chip in the group by area one item left as long as it is not the first chip - then nothing will happen
 
