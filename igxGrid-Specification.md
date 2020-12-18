@@ -46,7 +46,7 @@
 | 1.0       | Zdravko Kolev       | Mar 06, 2020     | Updating keyboard navigation section |
 | 1.1       | Stefan Ivanov       | Mar 26, 2020     | Updating keyboard navigation section |
 | 1.2       | Nadia Robakova      | Apr 01, 2020     | Updating keyboard navigation test plan with header navigation |
-
+| 1.3       | Zdravko Kolev       | Dec 18, 2020     | Update wiki based on new active node changes    |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -386,7 +386,7 @@ The grid is scrollable on both axes using the igx-scroll functionalities. It sup
 
 1. Enters the grid and lands on Toolbar / Group by Area if existing
 2. The first cell in the top header row
-3. The first cell in the top body row
+3. The first cell in the top body row/ grouped row
 4. The summary of the column
 5. Pager UI
 6. Leaves the grid
@@ -438,10 +438,15 @@ _**TODO**_
  _- **Alt + 0** to hide a visible column_
 
 
+#### Common grid scenarios
+
+ - Select a cell from row view and scroll down in order to hide it from the visible view -> press **shift + tab**, will put active state to the header of the column of which we've selected the grid cell -> press **tab** again, it won't scroll into the view where we started from, rather will put in active state the first cell of the current column.
+
+ - *Continuous arrows press* scrolls the grid view container.
 
 #### Integration with other features
 
- - Grouping - On grid context entering we will navigate first through the Grouping chips via Arrow left/right. 
+##### Grouping - On grid context entering we will navigate first through the Grouping chips via Arrow left/right. 
 
  - **Ctrl + Arrow left** moves the chip in the group by area one item left as long as it is not the first chip - then nothing will happen
 
@@ -463,12 +468,15 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - **Alt + Arrow up** collapses an expanded group row
 
+**Notes: **
+ - When navigating with tab key press, the active style will go from the column header to the first fully visible element - group row or cell. If multiple grouped rows are present, the active state will be set to the first group row.
+ - **Shift + tab** will put back the active style to the header. 
 
- - Pinning and Moving - The active element will change if a column is moved or pinned/unpinned.
+##### Pinning and Moving - The active element will change if a column is moved or pinned/unpinned.
 
- - Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - `Enter key` will put the cell in edit mode, `Escape key` will escape it. With `Tab` keypress the next editable cell will be put in edit mode. On cell editing (when we reach the last editable cell of the tbody) the cell will be submitted and next `Tab stop` element will be reached ().
+##### Editing [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing#additional-keyboard-navigation-scenarios) - `Enter key` will put the cell in edit mode, `Escape key` will escape it. With `Tab` keypress the next editable cell will be put in edit mode. On cell editing (when we reach the last editable cell of the tbody) the cell will be submitted and next `Tab stop` element will be reached ().
 
- - Filtering [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) - `Ctrl + Shift + L` on the filter header will put the column in row filter mode, `Escape key` will escape it. With `Tab` keypress the next element in the filter row will be focused. On the last element in the row filter, it will be confirmed and the next `Tab stop` element will be reached.
+##### Filtering [Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Filtering-Row) - `Ctrl + Shift + L` on the filter header will put the column in row filter mode, `Escape key` will escape it. With `Tab` keypress the next element in the filter row will be focused. On the last element in the row filter, it will be confirmed and the next `Tab stop` element will be reached.
 
  - **Arrow up** will activate the header above the row filter UI for the column for which the row filter is shown.
 
@@ -480,17 +488,22 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - **Arrow down** on an active header cell activates the row filter and focuses the input.
 
- - Summaries - The whole container is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
+##### Summaries - The first summary cell is focused on. With shift + tab you go back to `tbody`. Arrow keys for active element navigation. Home and end are working as expected.
 
- - Paginator - If we have paging, we focus the pager focusable elements via `tab`.
+If the first summary cell is active, on **shift + tab** the active state would be set to the first fully visible cell (row, if there is row grouping) and not the last active cell from which the summary was entered.
 
- - Multi-column headers - we navigate through the child headers and header cells with the right/left/up/down arrows. 
+##### Paginator - If we have paging, we focus the pager focusable elements via `tab`.
+
+##### Multi-column headers - we navigate through the child headers and header cells with the right/left/up/down arrows. 
 
  - **Tab** moves active state to the first body cell in the top row
 
  - **Arrow down** moves active state to the cell in the first row of the same column
 
- - Master-detail grid - we expand/collapse rows like for all other expandable items and treat the details section as one activate-able element similar to a group row.
+**Note:**
+If parent group header is active, the tab key press will navigate to the first cell part of the first real column.
+
+##### Master-detail grid - we expand/collapse rows like for all other expandable items and treat the details section as one activate-able element similar to a group row.
 
  - **Alt + Arrow right** expands a collapsed group row no matter which cell of the master is active
 
@@ -504,12 +517,24 @@ If the grouping row is focused, Arrow left/right won't work. Expand and Collapse
 
  - **Arrow down** on active details makes cell from the master row below active
 
- - Add new row
+##### Add new row
 
  - **Alt + plus key** to add a row
 
  - **Alt + Shift + plus key** to add a child row
 
+**Note:** When having the action strip bar - tab sequence will go through all the action buttons part of the action strip as well.
+
+##### Row Editing
+The tab navigation will cycle though the row editable cells and action (cancel and done) buttons till the row editing is submitted or canceled.
+
+##### Cell Editing
+Cell in edit mode, the tab navigation will go through all editable cells, till the last editable cell is reached. Then it will go to the next tab stop (summaries area, paging area etc.)
+
+##### Multi-row layout
+ - Tabbing into the Grid row view will set in active state the first fully visible cell (MRL cell, fully visible)
+
+ - If the active cell is  grid-row-start: 2; grid-column-start: 1, tab press will set active the cell that corresponds to row-start:2 and column:start:1.
 
 #### API
 - GridKeydown to be deprecated - now we propagate this on Grid level and the user can handle `keydown` event to perform any custom logic.
