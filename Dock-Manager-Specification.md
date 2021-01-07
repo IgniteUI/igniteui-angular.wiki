@@ -253,19 +253,19 @@ A
 
 | Key                             | Result                     |
 | ------------------------------- | -------------------------- |
-| Shift + Arrow up                | With multiple tabs/documents in a pane splits the view and docks the focused tab/document above |
+| Shift + Arrow up                | With multiple tabs in a tab group splits the view and docks the focused tab above |
 | Cmd/Ctrl + Shift + Arrow up     | Dock to global top         |
-| Shift + Arrow down              | With multiple tabs/documents in a pane splits the view and docks the focused tab/document below |
+| Shift + Arrow down              | With multiple tabs in a tab group splits the view and docks the focused tab below |
 | Cmd/Ctrl + Shift + Arrow down   | Dock to global bottom      |
-| Shift + Arrow right             | With multiple tabs/documents in a pane splits the view and docks the focused tab/document right |
+| Shift + Arrow right             | With multiple tabs in a tab group splits the view and docks the focused tab right |
 | Cmd/Ctrl + Shift + Arrow right  | Dock to global right       |
-| Shift + Arrow left              | With multiple tabs/documents in a pane splits the view and docks the focused tab/document left  |
+| Shift + Arrow left              | With multiple tabs in a tab group splits the view and docks the focused tab left  |
 | Cmd/Ctrl + Shift + Arrow left   | Dock to global left        |
 | Shift + Esc                     | Closes document/tab        |
-| Cmd/Ctrl + F6                   | Focus tab in document host on the right     |
-| Cmd/Ctrl + Shift + F6           | Focus tab in document host on the left      |
-| Alt + F6                        | Focus right content pane         |
-| Alt + Shift + F6                | Focus left content pane          |
+| Cmd/Ctrl + F6                   | Focus next tab in document host     |
+| Cmd/Ctrl + Shift + F6           | Focus previous tab in document host |
+| Alt + F6                        | Focus next content pane             |
+| Alt + Shift + F6                | Focus previous content pane         |
 | Alt + F7                        | Show the window nav dialog |
 
 ### <a name='aria'>6.2 ARIA Support </a>
