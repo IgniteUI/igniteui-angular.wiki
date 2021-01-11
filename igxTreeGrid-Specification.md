@@ -110,17 +110,21 @@ Filtering in the tree grid returns all matching records, where for records deepe
 
 ![](https://i.ibb.co/tQGLtHV/Filtered-Tree-Grid.png)
 
-Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but they work differently given the hierarchical nature of the data in the Tree Grid:
+Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but given the hierarchical nature of the data in the Tree Grid it also supports multipleCascade mode:
 
  * none - row selection is disabled. This is the default mode.
  * single - selection of only one row within the tree grid would be available.
- * multiple - multiple row selection would be available by using the row selectors, with a key combination like `ctrl + click`, or by pressing the `space key` once a cell is focused. With multiple selection enabled it is also possible to additionally specify its behavior via the **cascadeSelection** boolean property which is **false** by default allowing you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
+ * multiple - multiple row selection would be available by using the row selectors, with a key combination like `ctrl + click`, or by pressing the `space key` once a cell is focused. This mode allows you to select records one by one as in a flat grid (before selection on the left and after it on the right). 
 
 ![](https://i.ibb.co/mSy0SL7/cascading-False.png)
 
-When set to **true** the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with user interaction. In this mode when a parent has some selected and some deselected children, its checkbox is in an indeterminate state. (before selection on the left and after it on the right).
+ * multipleCascade - the selection is cascading, resulting in the selection of all children in the tree below the record that the user selects with user interaction. In this mode when a parent has some selected and some deselected children, its checkbox is in an indeterminate state. (before selection on the left and after it on the right).
 
 ![](https://i.ibb.co/rkCHghy/cascading-True.png)
+
+If there is a filtering applied, only the filtered in child records are selected when a parent is selected. The parent checkbox state is determined only by its filtered in children. If a parent doesn't have any children after filtering and the user selects it and then the filtering is removed and the child records appear, the parent will be deselected in order to reflect the selection state of its children (which are not selected).
+
+When selecting a range of records using the `Shift` key, the selection of parent record will select all of its children even if they are not in the selected range.
 
 Column Summaries are defined on the grid level akin to the flat grid and for any given hierarchical context or level akin to the flat grid with Group By applied.
 
