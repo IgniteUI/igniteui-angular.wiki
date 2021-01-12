@@ -266,8 +266,10 @@ A
 | Cmd/Ctrl + Shift + F6           | Focus previous tab in document host |
 | Alt + F6                        | Focus next content pane             |
 | Alt + Shift + F6                | Focus previous content pane         |
-| Cmd/Ctrl + F7                   | Show the navigator and iterate panes and documents starting from the first document |
-| Alt + F7                        | Show the navigator and iterate panes and documents starting from the first pane |
+| Cmd/Ctrl + F7                   | Show the navigator and iterate panes and documents starting from the first document forward |
+| Alt + F7                        | Show the navigator and iterate panes and documents starting from the first pane forward |
+| Cmd/Ctrl + Shift + F7           | Show the navigator and iterate panes and documents starting from the last document backwards |
+| Alt + Shift + F7                | Show the navigator and iterate panes and documents starting from the last pane backwards |
 
 ### <a name='aria'>6.2 ARIA Support </a>
 
