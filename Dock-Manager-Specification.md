@@ -114,7 +114,8 @@ As a developer:
 **Design Hands-Off:**
 
 ![](https://i.ibb.co/3MZn2js/Main-Pane.png)
-![](https://i.ibb.co/H7vbCFk/Open-Tray.png)
+![](https://i.ibb.co/kcxvPW3/Screenshot-2021-01-12-at-18-08-09.png)
+[Handoff for Navigator](https://app.zeplin.io/project/5e1dc49b8d4208bda9a22acf/screen/5ffdc9bd264aa8161d0a20fe)
 
 ### <a name='globalization'>Globalization/Localization</a>
 
