@@ -266,7 +266,8 @@ A
 | Cmd/Ctrl + Shift + F6           | Focus previous tab in document host |
 | Alt + F6                        | Focus next content pane             |
 | Alt + Shift + F6                | Focus previous content pane         |
-| Alt + F7                        | Show the window nav dialog |
+| Cmd/Ctrl + F7                   | Show the navigator and iterate panes and documents starting from the first document |
+| Alt + F7                        | Show the navigator and iterate panes and documents starting from the first pane |
 
 ### <a name='aria'>6.2 ARIA Support </a>
 
