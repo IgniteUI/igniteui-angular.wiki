@@ -148,22 +148,26 @@ Aside from the key combinations "inherited" from the igxGrid, the Tree Grid shou
 
 3.5. API
 
-### Options
+### IgxTreeGridComponent - Extends IgxGridBaseDirective and adds:
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|  |  |  |  |  |
+#### Inputs
 
-### Methods
+|Name|Description|Type|
+|--|--|--|
+| childDataKey | Set the child data key | string |
+| foreignKey | Set the foreign key | string |
+| hasChildrenKey | Set the key indicating whether a row has children | string |
+| cascadeOnDelete | Indicates whether child records should be deleted when their parent gets deleted | boolean |
+| expansionDepth | Sets the count of levels to be expanded | number |
+| rowLoadingIndicatorTemplate | Provides a template for the row loading indicator when load on demand is enabled | TemplateRef |
+| loadChildrenOnDemand | Provides a callback for loading child rows on demand | callback |
 
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+#### Methods
 
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-|  |  |  |  |
+|Name|Description|
+|--|--|
+| expandAll | Expands all rows |
+| collapseAll | Collapses all rows |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
