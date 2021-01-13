@@ -45,12 +45,12 @@ Range Date Picker Specification
 |igniteui-angular||#390|DateRangePicker - new component - research|
 
 ## <a id='objectives'>Objectives</a>
-Provides an Angular native range date picker widget that allows a user to select a range of date values. The `IgxDateRange` has a default template that allows a user to select the start and end of a range from the calendar that appears in a dialog or dropdown menu, the input field in this case is readonly. Additionally, start and end input fields can be projected by making use of `IgxDateTimeEditorDirective` which adds editing functionality in the editors.
+Provide an Angular native range date picker widget that allows a user to select a range of date values. The `IgxDateRange` has a default template that allows a user to select the start and end of a range from the calendar that appears in a dialog or dropdown menu, the input field in this case is readonly. Additionally, start and end input fields can be projected by making use of `IgxDateTimeEditorDirective` which adds editing functionality in the editors.
 
-Here is the basic definition of an igx-date-range:
+Here is the basic definition of an `igx-date-range-picker`:
 ```html
-<igx-date-range [(ngModel)]="range">
-</igx-date-range>
+<igx-date-range-picker [(ngModel)]="range">
+</igx-date-range-picker>
 ```
 
 `DateRange` is the value that contains `startDate` and `endDate`. This configuration will produce the default behavior shown above.  
@@ -84,16 +84,16 @@ One can customize the date range picker to show as two separate inputs separated
 
 ```html
 <igx-date-range [mode]="'dropdown'">
-    <label igxLabel>Email</label>
+    <label igxLabel>Date</label>
 </igx-date-range>
 ```
 
 ### <a id='change-def-icon'>2.2 Change default icon</a>
 
-Change calendar icon, with 2 directives (igxDateRangePrefixIcon, igxDateRangeSuffixIcon). Defining either will remove the default icon:
+Change calendar icon, with 2 directives (igxDateRangePrefix, igxDateRangeSuffix). Defining either will remove the default icon:
 ```html
 <igx-date-range #range>
-    <igx-icon *igxDateRangeSuffixIcon>
+    <igx-icon *igxDateRangeSuffix>
         calendar_view_day
     </igx-icon>
 </igx-date-range>
@@ -154,10 +154,10 @@ If you want prefixes/suffixes to be inside the inputs you should define them in 
 ```
 
 ## <a id='user-scenarios'>3. User Scenarios</a>
-The date picker widgets support the following user scenarios: 
+The date range picker widgets support the following user scenarios: 
 - Highlight today's date
 - Indicate selected date range and have it displayed (in text/input) 
-- Allow expand/collapse of the date picker calendar upon events (e.g., range selected) 
+- Allow expand/collapse of the picker's calendar upon events (e.g. range selected) 
 - Allow date range to be set programmatically
 - Multiple months displayed (default 2)
 - Calendar can display leading and trailing days from the previous and the following month
@@ -179,17 +179,17 @@ The date picker widgets support the following user scenarios:
 
 ### <a id='as-a-developer'>3.2 As a developer</a>
 #### P0
-- **Story 2**: I want to implement a shortcut for the current day.
-- **Story 3**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
-- **Story 4**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 6**: I want to have a mechanism for canceling the closing of the date picker dropdown. 
-- **Story 7**: I want to have a default template which does not require any additional configuration.
-- **Story 8**: I want to be able to bind ngModel to the range date picker.
-- **Story 9**: I want to be able to project `igx-suffix` without any additional setup.
-- **Story 10**: I want to be able to provide my own date editors and bind them to `ngModel`.
-- **Story 11**: I want to be able to choose between 1 or 2 editors for `IgxDateRange`.
-- **Story 12**: I want to be able to provide custom formatting functionality.
-- **Story 13**: I want to be able to set a label in the editor/s.
+- **Story 1**: I want to implement a shortcut for the current day.
+- **Story 2**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
+- **Story 3**: I want to set the starting/first day of the week and the date format based on their locale.
+- **Story 4**: I want to have a mechanism for canceling the closing of the date range picker dropdown/dialog. 
+- **Story 5**: I want to have a default template which does not require any additional configuration.
+- **Story 6**: I want to be able to bind `ngModel` to the date range picker.
+- **Story 7**: I want to be able to project `igx-suffix` without any additional setup.
+- **Story 8**: I want to be able to provide my own date editors and bind them to `ngModel`.
+- **Story 9**: I want to be able to choose between 1 or 2 editors for `IgxDateRange`.
+- **Story 10**: I want to be able to provide custom formatting functionality.
+- **Story 11**: I want to be able to set a label in the editor/s.
 - **Story 12**: I want to be able to set a placeholder in the editor/s, e.g. Choose your dates.
 
 ### <a id='acceptance-criteria'>3.3 Acceptance criteria</a>
