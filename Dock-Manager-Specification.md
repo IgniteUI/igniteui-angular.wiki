@@ -262,7 +262,7 @@ A
 | Cmd/Ctrl + Shift + Arrow right  | Dock to global right       |
 | Shift + Arrow left              | With multiple tabs in a tab group splits the view and docks the focused tab left  |
 | Cmd/Ctrl + Shift + Arrow left   | Dock to global left        |
-| Shift + Esc                     | Closes document/tab        |
+| Alt + F3.                       | Closes document/tab        |
 | Cmd/Ctrl + F6                   | Focus next tab in document host     |
 | Cmd/Ctrl + Shift + F6           | Focus previous tab in document host |
 | Alt + F6                        | Focus next content pane             |
