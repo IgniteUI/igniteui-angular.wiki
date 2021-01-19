@@ -1,5 +1,3 @@
-# Date Picker Specification
-
 ### Contents
 1. [Overview](#overview)
     * [1.1 Objectives](#objectives)
