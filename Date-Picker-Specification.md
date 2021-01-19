@@ -1,191 +1,209 @@
-Date Picker Specification
+# Date Picker Specification
 
 ### Contents
-[Revision History](#revision-history)
-
 1. [Overview](#overview)
-    [Objectives](#objectives)
+    * [1.1 Objectives](#objectives)
 
-2. [User Scenarios](#user-scenarios)\
-    [2.1. As an end user](#as-an-end-user)    
-    [2.2. As a developer](#as-a-developer)  
-    [2.3. Acceptance criteria](#acceptance-criteria)
+2. [Features](#features)
+    * [2.1 Changing the label](#change-label)
+    * [2.2 Changing the default icon](#change-def-icon)
 
-3. [Functionality](#functionality)\
-    [3.1. Developer Experience](#developer-experience)   
-    [3.2. End User Experience](#end-user-experience)   
-    [3.3. Keyboard Navigation](#keyboard-navigation)   
-    [3.4. API](#api)   
-    >[a. Options](#options-api)\
-    >[b. Methods](#methods-api)\
-    >[c. Events](#events-api)
+3. [User Scenarios](#user-scenarios)
+    * [3.1 As an end user](#as-an-end-user)
+    * [3.2 As a developer](#as-a-developer)
+    * [3.3 Acceptance criteria](#acceptance-criteria)
 
-4. [ARIA support](#aria-support)
-5. [Assumptions and Limitations](#assumptions-and-limitations)
-6. [References](#references)
-    
+4. [Functionality](#functionality)
+    * [4.1 Developer Experience](#developer-experience)
+    * [4.2 End User Experience](#end-user-experience)
+    * [4.3 Keyboard Navigation](#keyboard-navigation)
+    * [4.4 Validation](#validation)
+
+5. [API](#api)
+    * [5.1 Options](#options-api)
+    * [5.2 Methods](#methods-api)
+    * [5.3 Events](#events-api)
+
+6. [ARIA support](#aria-support)
+
+7. [Assumptions and Limitations](#assumptions-and-limitations)
+8. [Samples](#samples)
+
 ## <a name='#revision-history'>Revision History</a>
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
-|0.1|St.Dimitrov|23.06.2017|initial draft|
-|0.1|St.Bozalieva|23.06.2017||
-|0.2|Svetla Boykova|13.11.2018|editing and dropdown support|
-|0.2|Stefan Ivanov|22.11.2018||
-|0.3|Stefan Ivanov|07.05.2019|adding dropdown buttons|
-|0.4|Ivaylo Ganchev|09.12.2019|adding input focus details|
-|0.5|Stefan Ivanov|21.01.2020|moving stories for the editor to its specification|
-|0.6|Viktor Aladzhov|21.09.2020|adding information about the projected label|
+| | | | |
 
-- [ ] Borislav Kulov | Date: 07.05.2019
 - [ ] Konstantin Dinev | Date:
-
-## <a id="overview">1. Overview</a>
-|GitHub|Milestone|Issue#|Name
-|:---|:---|:---|:---|
-|igniteui-angular||#390|DatePicker - new component - research|
+- [ ] Radoslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
 
 ## <a id='objectives'>Objectives</a>
-Provide an Angular native date picker widget that extends the igx-calendar and lets users input or select a date value. The display format could be customized but the date value is always in UTC ISO 8601 format.
+Provide an Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display format should be customizable but the date value is always in `UTC ISO 8601` format.
 
-If the input field is editable, the user can type date or select one from the calendar that appears in a dropdown below the input field.
+If the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field.
 
-## <a id='user-scenarios'>2. User Scenarios</a>
-The date picker widgets supports the following use scenarios: 
+Here is the basic definition of an `igx-date-picker`:
+```html
+<igx-date-picker [(ngModel)]="date">
+</igx-date-picker>
+```
 
-- Highlight todays’ date 
-- Allow fast navigating to the date today 
-- Indicate selected date and have it displayed(in text/input) 
-- Allow expand/collapse of the date picker calendar upon events (e.g., date pick) 
-- Allow date setting programmatically 
-- Allow only single date selection 
-- Multiple months displayed 
-- Vertical display 
-- Calendar could displays leading and trailing days from the previous and the following month
-- Calendar supports first day of the week customization (e.g. Sunday or Monday) 
-- Calendar shows in header the selected day (only for single selection)  
-- Calendar allows navigation to other months/years  
-- Date display format is customizable 
-- Display date is spin-able by a delta of 1. Upon selection of a day, month or year keys UP/DOWN and PageUP/PageDown allow incrementing/decrementing the selected date element 
-- Input Field integration 
-- Allow Hide/Show input label.
-- Allow customization of input label.
-- Change the default label by placing an igxlabel inside a <label> tag nested in the component.
+The default user experience includes a readonly input that holds a single date in the following format - `MM/dd/yyyy`. Clicking on the input will result in a dialog pop-up that will hold a calendar from which an end user may select a value.
 
-**View shown as a drop down from a date picker input**
-![](https://i.ibb.co/kX0K8L4/15th.png)
+## <a id='features'>2. Features</a>
 
-**Views with header for placing in the page content**
-![](https://image.ibb.co/geC2aV/Horizontal.png)
-![](https://image.ibb.co/dpfYhA/Vertical.png)
+### <a id='change-label'>2.1 Changing the label</a>
 
-### <a id='as-an-end-user'>As an end user</a>
-- **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month. 
-- **Story 2**: I want to be able to visually differentiate the current day.
-- **Story 3**: I want to be able to visually differentiate business, weekend and disabled days. 
-- **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways.(scroll, swipe, arrows, keyboard) 
-- **Story 5**: I want to make possible for the user to select a single, multiple days or range of days upon click/tap on dates.
-- **Story 6**: I want to either type in a date inside the input or select it from the dropdown when the date picker
-- **Story 7**: I want to be able to navigate the calendar with the keyboard
+```html
+<igx-date-picker>
+    <label igxLabel>Custom Label</label>
+</igx-date-picker>
+```
 
-![](https://i.ibb.co/kX0K8L4/15th.png)
-![](https://i.ibb.co/QHcB1Q2/22nd.png)
-![](https://i.ibb.co/xmv7Wpr/23rd.png)
+### <a id='change-def-icon'>2.2 Changing the default icon</a>
 
-- **Story 8**: I want to be able to close the date picker dropdown by discarding my current state upon clicking on the CLOSE button or outside of the drop-down (behavior is identical to hitting the ESC key).
+The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated icon will be placed.
 
-![](https://i.ibb.co/kX0K8L4/15th.png)
+```html
+<igx-date-picker #picker>
+    <igx-icon igxPrefix (click)="picker.open()">
+        calendar_view_day
+    </igx-icon>
+</igx-date-picker>
+```
 
-- **Story 9**: I want to be able to select the current date upon clicking on the TODAY button, which will also close the drop-down.
+You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example these could be used to provide the end user with the ability to spin a date portion with two buttons.
 
-![](https://i.ibb.co/kX0K8L4/15th.png)
+```html
+<igx-date-picker #picker>
+    <igx-icon (click)="picker.increment(DatePart.Days, 2)" igxSuffix>expand_more</igx-icon>
+    <igx-icon (click)="picker.decrement(DatePart.Days, 2)" igxSuffix>expand_less</igx-icon>
+</igx-date-picker>
+```
 
-### <a id='as-a-developer'>As a developer</a>
-- **Story 1**: I want to be able to implement a date picker in my application. 
-- **Story 2**: I want to specify whether the date picker is editable and shows a dropdown or read-only that prompts a modal dialog.
-- **Story 3**: I want to implement a shortcut for the current day.  
-- **Story 4**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such. 
-- **Story 5**: I want to set the starting/first day of the week and the date format based on their locale.
-- **Story 6**: I want to have a min width for the dropdown when the date picker is editable so that is doesn't get squeezed and distorted if the input is too narrow
-- **Story 7**: I want to be able to customize the buttons in the date picker drop-down e.g. remove the CLOSE button or add a third one
-- **Story 8**: I want to have a mechanism for canceling the closing of the date picker dropdown
+## <a id='user-scenarios'>3. User Scenarios</a>
+The date picker widgets support the following user scenarios: 
 
-### <a id='acceptance-criteria'>Acceptance criteria</a>
+- Highlight today's date.
+- Indicate the selected date and have it displayed in the picker's input.
+- Allow expanding/collapsing of the picker's calendar upon events
+- Allow a date value to be set programmatically
+- Allow the picker to display multiple months (default 1)
+- The calendar should be able to display leading and trailing days from the previous and the following month
+- Allow the customization of first day of the week
+- Support navigation to other months/years
+- Date display format (when the input is not focused) should be customizable
+- The input format (when the input is focused) should be customizable
+
+### <a id='as-an-end-user'>3.1 As an end user</a>
+#### P0
+- **Story 1**: I want to be able to visually identify what day it is today – day of the week, date of the month.
+- **Story 2**: I want to be able to visually differentiate the selected date.
+- **Story 3**: I want to be able to visually differentiate business, weekend and disabled days.
+- **Story 4**: I want to be able to navigate to upcoming and past months and years in different ways. (scroll, swipe, arrows, keyboard)
+- **Story 5**: I want to be able to navigate the calendar with the keyboard.
+- **Story 6**: I want to be able to edit dates in the editor (dropdown mode).
+- **Story 7**: I want to be informed if the dates I've entered are valid and within range (if such is specified). 
+
+### <a id='as-a-developer'>3.2 As a developer</a>
+#### P0
+- **Story 1**: I want to be able to implement a shortcut for the current day.
+- **Story 2**: I want be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
+- **Story 3**: I want to be able to set the starting/first day of the week and the date format based on their locale.
+- **Story 4**: I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
+- **Story 5**: I want to have a default template which does not require any additional configuration.
+- **Story 6**: I want to be able to bind `ngModel` to the date picker.
+- **Story 8**: I want to be able to provide my own date editors and bind them to `ngModel`.
+- **Story 9**: I want to be able to provide custom formatting functionality.
+- **Story 10**: I want to be able to set a label in the editor.
+- **Story 12**: I want to be able to set a placeholder in the editor.
+
+### <a id='acceptance-criteria'>3.3 Acceptance criteria</a>
 All user stories must be satisfied.
 
-## <a id='functionality'>Functionality</a>
-- Date input or selection 
-- Calendar 
+## <a id='functionality'>4. Functionality</a>
+- Date input or selection
+    - If the picker is in a dropdown mode, selecting a date from its calendar will automatically fill in the input field with the corresponding value after which the dropdown is collapsed. If the picker is in a dialog mode, the user will have to press confirmation button (by default `OK`) which will then fill in the value in the editor. Pressing the `CANCEL` (by default) button will revert any selection made. Both of these buttons will result in the dialog hiding when pressed.
+- Calendar
     - Year/Month/Day navigation 
     - Today’s Date Highlight
     - leading/trailing month days (configurable) 
     - First day of the week configuration support 
-- Custom date display format 
-    - List of date pattern is used: 
-    - **Y**: year field without century and without leading zero Sample display value: **9** for 2009-06-21 
-    - **YY**: year field without century and with leading zero Sample display value: **09** for 2009-06-21 
-    - **YYYY**: year field with leading zeros Sample display value: **2009** for 2009-06-21 
-    - **M**: month field as digit without leading zero Sample display value: **7** for 2009-07-21 
-    - **MM**: month field as digit with leading zero Sample display value: **07** for 2009-07-21 
-    - **MMM**: month field as short month name (up to 4 letters) Sample display value: **Aug** for 2017-08-21 
+- Custom date display format
+    - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
+    - Custom formatting can be applied using the `inputFormat` property.
+- Date Validation (min/max check) 
+    - Min and max values can be set which can additionally configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date which is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
-    - |Short month name|Full month name|
-      |:---|:---|
-      |Jan|January|
-      |Feb |February |
-      |Mar |March |
-      |Apr |April |
-      |May |May |
-      |Jun |June |
-      |Jul |July |
-      |Aug |August |
-      |Sept |September |
-      |Oct |October |
-      |Nov |November |
-      |Dec |December |
-    
-    - **MMMM**: month field as long month name Sample display value: **August** for 2017-08-21 
-    - **D**: day of month field without leading zero Sample display value: **5** for 2017-08-05 
-    - **DD**: day of month field with leading zero Sample display value: **05** for 2017-08-05 
-    - **DDD**: day of the week as short name Sample display value: **Thu** for 2017-06-22 
+### <a id='developer-experience'>4.1 Developer Experience</a>
+By default the date picker will be in a dialog state with a readonly input. Templating of icons and placeholders is achieved through content projection.
 
-    - |Short weekday name |Full weekday name|
-      |:---|:---|
-      |Mon |Monday |
-      |Tue |Tuesday |
-      |Wed |Wednesday |
-      |Thu |Thursday |
-      |Fri |Friday |
-      |Sat |Saturday |
-      |Sun |Sunday |
+### <a id='end-user-experience'>4.2 End user Experience</a>
+A user can select a date from the calendar, be it in dropdown or dialog mode. In dialog mode the input will always be readonly and clicking anywhere on it will open the dialog. In dropdown mode a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown menu is achieved through a key combination or by clicking on the toggle icon.
 
-     -  **DDDD**: day of the week as long name Sample display value: **Friday** for 2017-06-23 
+### <a id='keyboard-navigation'>4.3 Keyboard Navigation</a>
+* `Alt + Down Arrow` - Opens the drop-down calendar and focuses it
+* `Alt + Up Arrow` - Closes the drop-down and focuses the last focused input field
+* `Esc` - Closes the drop-down and focuses the last focused input field
+* For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 
--  Date Validation (min/max check) – min and max day are settable. Days before the min and after he max value could not be selected in the calendar. If manually inputted, the value is reverted to the set min/max. 
+## <a id="validation">4.4 Validation</a>
+Validation should work as expected in both scenarios - dropdown mode with an editable input and dialog mode with a readonly input.
 
-### <a id='developer-experience'>3.1 Developer Experience</a>
-The develop will be able to specify if the date picker is editable or readonly.
+## <a id='api'>5. API </a>
 
-### <a id='end-user-experience'>3.2 End user Experience</a>
-If the date picker is editable, when the user clicks on the input - he will be able to type date. He can select a date from calendar if he clicks on the calendar icon on the right. He can also delete the text input value using clear button.
+### <a id='options-api'>5.1 Options </a>
 
-On user interaction with the calendar, the input should always be focused (with modal dialog or dropdown), except in case of dropdown with outside click, when the component shouldn't do anything. This will allow to click on another focusable element.
+| Name | Type | Description |
+|:-----|:----|:------------|
+| mode |  InteractionMode | Sets whether `IgxDatePickerComponent` is in dialog or dropdown mode. |
+| value | DateRange | The value of the editor. |
+| displayFormat | string | The display value of the editor. |
+| inputFormat | string | The format that the editor will use to display the date/time. |
+| displayMonthsCount | number | Sets the number of displayed month views. Default is `2`. |
+| hideOutsideDays | boolean | Sets whether dates that are not part of the current month will be displayed. Default is `false`.|
+| weekStart| number | Sets the start day of the week. |
+| locale | string | Locale settings used in displayFormat |
+| overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDateRangeComponent`. |
+| placeholder | string | Sets the placeholder text for an empty input.
+| disabled | boolean | Disables or enables the picker.
+| outlet | IgxOverlayOutletDirective | ElementRef | The container used for the pop up element.
+| type | IgxInputGroupType | Determines how the picker will be styled.
 
-### <a id='keyboard-navigation'>3.3 Keyboard Navigation</a>
 
-* `Alt + Down Arrow` - Open the drop-down calendar and focus the calendar
-* `Alt + Up Arrow` - Close the drop-down and focus the input field
-* `Esc` - Close the drop-down and focus the input field
-* `Down Arrow` - In edit mode pressing down arrow should decrement the current part of the edited date but only if that part is numeric
-* `Up Arrow` - In edit mode pressing up arrow should increment the current part of the edited date but only if that part is numeric
+### <a id='methods-api'>5.2 Methods </a>
+| Name | Type | Description |
+|:-----|:----|:------------|
+| selectDate | void | Accepts a Date object and selects the corresponding date from the calendar. |
+| open | void | Opens the calendar. |
+| close | void | Closes the calendar. |
+| toggle | void | Toggles the calendar between opened and closed state. |
+| increment | void | Increments a given `DatePart` by a given threshold. |
+| decrement | void | Decrements a given `DatePart` by a given threshold.
 
-## <a name='aria-support'>4. ARIA Support</a>
 
-* `aria-labelledby` property for the input field. This will ensure the users of assistive technologies will also know what component is used for, upon input focus.
+### <a id='events-api'>5.3 Events </a>
+| Name | Emitted with | Description |
+|:-----|:----|:------------|
+| dateSelected | Date | Fired when the selected date value has changed. |
+| onOpening | IBaseCancelableBrowserEventArgs | Fired when the calendar has started opening. |
+| onOpened | IBaseEventArgs | Fired after the calendar has opened. |
+| onClosing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing. |
+| onClosed | IBaseEventArgs | Fired after the calendar has closed. |
 
-## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
+#### API Reference:
+ - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
+ - [`CancelableBrowserEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/cancelablebrowsereventargs.html)
+ - [`DatePart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/datepart.html)
+
+## <a id='aria-support'>6. ARIA Support</a>
+### TODO
+
+## <a id='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
-## <a name='references'>6. References</a>
- - [Angular Material Datepicker](https://material.angular.io/components/datepicker/overview)
+## <a id='samples'>8. Samples</a>
+### TODO
