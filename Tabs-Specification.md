@@ -14,6 +14,7 @@
 
 Tabs are ordered in a single row above their associated content. 
 
+```html
 <igx-tabs>
   <igx-tabs-group label="Tab 1">
     <h1>Tab 1 Content</h1>
@@ -24,6 +25,7 @@ Tabs are ordered in a single row above their associated content.
     <p>Lorem ipsum dolor sit amet...</p>
   </igx-tabs-group>
 </igx-tabs>
+```
 
 ### Objectives
 
