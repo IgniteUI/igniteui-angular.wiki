@@ -11,21 +11,24 @@
     * [3.2 As a developer](#as-a-developer)
     * [3.3 Acceptance criteria](#acceptance-criteria)
 
-4. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+    * [4.1 General Tests](#general-tests)
+    * [4.2 Rendering Tests](#rendering-tests)
+5. [Functionality](#functionality)
     * [4.1 Developer Experience](#developer-experience)
     * [4.2 End User Experience](#end-user-experience)
     * [4.3 Keyboard Navigation](#keyboard-navigation)
     * [4.4 Validation](#validation)
 
-5. [API](#api)
+6. [API](#api)
     * [5.1 Options](#options-api)
     * [5.2 Methods](#methods-api)
     * [5.3 Events](#events-api)
 
-6. [ARIA support](#aria-support)
+7. [ARIA support](#aria-support)
 
-7. [Assumptions and Limitations](#assumptions-and-limitations)
-8. [Samples](#samples)
+8. [Assumptions and Limitations](#assumptions-and-limitations)
+9. [Samples](#samples)
 
 ## <a name='#revision-history'>Revision History</a>
 |Version|User|Date|Notes
@@ -36,7 +39,7 @@
 - [ ] Radoslav Mirchev | Date:
 - [ ] Stefan Ivanov | Date:
 
-## <a id='objectives'>Objectives</a>
+## <a id='objectives'>1. Objectives</a>
 Provide an Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display format should be customizable but the date value is always in `UTC ISO 8601` format.
 
 If the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field.
@@ -50,6 +53,19 @@ Here is the basic definition of an `igx-date-picker`:
 The default user experience includes a readonly input that holds a single date in the following format - `MM/dd/yyyy`. Clicking on the input will result in a dialog pop-up that will hold a calendar from which an end user may select a value.
 
 ## <a id='features'>2. Features</a>
+
+- Selecting a date from the calendar.
+- Dropdown and dialog modes for the calendar.
+- Typing, pasting, dragging and dropping a date string (in a pre-defined format) into the editor with an immediate effect in the calendar.
+- Support for min and max dates.
+- Model binding and custom validation.
+- Customizable formats for the mask in and outside of edit mode.
+- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode).
+- Keyboard navigation in the calendar.
+- Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, week numbers.
+- Customizable positioning and open/close animation of the calendar.
+- Expanding/collapsing of the picker's calendar upon events.
+- ARIA support
 
 ### <a id='change-label'>2.1 Changing the label</a>
 
@@ -80,19 +96,16 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 </igx-date-picker>
 ```
 
-## <a id='user-scenarios'>3. User Scenarios</a>
-The date picker widgets support the following user scenarios: 
+Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element. This adds a default click handler to it. It should also be mentioned that this acts as an override to the default toggle icon and as such it can not be stacked.
+```html
+<igx-date-picker>
+    <igx-picker-toggle igxPrefix>
+       <igx-icon>calendar_view_day</igx-icon>
+    </igx-picker-toggle>
+</igx-date-picker>
+```
 
-- Highlight today's date.
-- Indicate the selected date and have it displayed in the picker's input.
-- Allow expanding/collapsing of the picker's calendar upon events
-- Allow a date value to be set programmatically
-- Allow the picker to display multiple months (default 1)
-- The calendar should be able to display leading and trailing days from the previous and the following month
-- Allow the customization of first day of the week
-- Support navigation to other months/years
-- Date display format (when the input is not focused) should be customizable
-- The input format (when the input is focused) should be customizable
+## <a id='user-scenarios'>3. User Scenarios</a>
 
 ### <a id='as-an-end-user'>3.1 As an end user</a>
 #### P0
@@ -137,15 +150,13 @@ All user stories must be satisfied.
 * onOpened/onClosed event is fired on the picker's calendar expanding/collapsing
 * onSelection and valueChange events are emitted on date selection
 * deselectDate() method clears the component's value and emits valueChange event
+
 ### <a id='rendering-tests'>4.2 Rendering tests</a>
 * Today's date is highlighted
 * When disabled the 'disabled' class is applied to the input
 * When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing 
 * When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing 
 * When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
-
-
-
 
 ## <a id='functionality'>5. Functionality</a>
 - Date input or selection
