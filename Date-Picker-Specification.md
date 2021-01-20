@@ -81,13 +81,13 @@ The `igxPrefix` and `igxSuffix` directives may be used to determine where the te
 
 ```html
 <igx-date-picker #picker>
-    <igx-icon igxPrefix (click)="picker.open()">
+    <igx-icon igxSuffix (click)="picker.open()">
         calendar_view_day
     </igx-icon>
 </igx-date-picker>
 ```
 
-You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example these could be used to provide the end user with the ability to spin a date portion with two buttons.
+You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example these could be used to provide the end user with the ability to spin a date portion with two buttons. Also, having projected icons like this will not affect the default toggle icon.
 
 ```html
 <igx-date-picker #picker>
