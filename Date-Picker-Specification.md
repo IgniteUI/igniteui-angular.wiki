@@ -28,7 +28,6 @@
 7. [ARIA support](#aria-support)
 
 8. [Assumptions and Limitations](#assumptions-and-limitations)
-9. [Samples](#samples)
 
 ## <a name='#revision-history'>Revision History</a>
 |Version|User|Date|Notes
@@ -40,7 +39,7 @@
 - [ ] Stefan Ivanov | Date:
 
 ## <a id='objectives'>1. Objectives</a>
-Provide an Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display format should be customizable but the date value is always in `UTC ISO 8601` format.
+Provide an Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display and input formats are  customizable.
 
 If the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field.
 
@@ -211,7 +210,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 ### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
 |:-----|:----|:------------|
-| selectDate | void | Accepts a Date object and selects the corresponding date from the calendar. |
+| select | void | Accepts a Date object and selects the corresponding date from the calendar. |
 | open | void | Opens the calendar. |
 | close | void | Closes the calendar. |
 | toggle | void | Toggles the calendar between opened and closed state. |
@@ -222,11 +221,12 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 ### <a id='events-api'>6.3 Events </a>
 | Name | Emitted with | Description |
 |:-----|:----|:------------|
-| dateSelected | Date | Fired when the selected date value has changed. |
-| onOpening | IBaseCancelableBrowserEventArgs | Fired when the calendar has started opening. |
-| onOpened | IBaseEventArgs | Fired after the calendar has opened. |
-| onClosing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing. |
-| onClosed | IBaseEventArgs | Fired after the calendar has closed. |
+| selecting | IBaseCancelableBrowserEventArgs | Fired before the picker finishes a selection, cancelable. |
+| selected | Date | Fired when the selected date value has changed. |
+| opening | IBaseCancelableBrowserEventArgs | Fired when the calendar has started opening, cancelable. |
+| opened | IBaseEventArgs | Fired after the calendar has opened. |
+| closing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing, cancelable. |
+| closed | IBaseEventArgs | Fired after the calendar has closed. |
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
@@ -234,12 +234,18 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
  - [`DatePart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/datepart.html)
 
 ## <a id='aria-support'>7. ARIA Support</a>
-### TODO
+The `IgxDatePickerComponent` is decorated with the following properties:
+
+- `role` is `dialog` (when in `dialog` mode) and `combobox` (when in `dropdown` mode)
+- `aria-haspopup` is `grid`
+- `aria-expanded` - which shows if the calendar container is visible
+- `aria-labelledby` - which relates to a specified label
+- `autocomplete` is `off` to prevent the browser from remembering previous inputs
+- the default toggle icon has two variants for `aria-label`:
+	- in `dialog` mode it has a prompt text such as `Choose Date` if there is no selected date; selecting any date from the calendar will change that to `Change Date` as well as the currently chosen date which is in the picker's specified format
+	- in `dropdown` mode it holds the `Choose Date` prompt and after selecting a date from the calendar will change to `Change Date`; it should also be excluded from the `TAB` sequence
 
 ## <a id='assumptions-and-limitations'>8. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
-
-## <a id='samples'>9. Samples</a>
-### TODO
