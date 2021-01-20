@@ -120,7 +120,34 @@ The date picker widgets support the following user scenarios:
 ### <a id='acceptance-criteria'>3.3 Acceptance criteria</a>
 All user stories must be satisfied.
 
-## <a id='functionality'>4. Functionality</a>
+## <a id='test-scenarios'>4. Test Scenarios</a>
+### <a id='general-tests'>4.1 General tests</a>
+* User can change component's id
+* User can toggle the label visibility
+* User can change the default label
+* User can change the input tab index
+* User can get input edit element
+* User can change display format's locale
+* User is able to set custom formatting
+* User can change the calendar's start day of the week
+* Changing a date part should not affect hours, minutes, seconds and milliseconds of the selected date
+* Year can be changed from the calendar
+* Month can be changed from the calendar
+* An overlay is shown on date picker opening and hidden on component's closing
+* onOpened/onClosed event is fired on the picker's calendar expanding/collapsing
+* onSelection and valueChange events are emitted on date selection
+* deselectDate() method clears the component's value and emits valueChange event
+### <a id='rendering-tests'>4.2 Rendering tests</a>
+* Today's date is highlighted
+* When disabled the 'disabled' class is applied to the input
+* When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing 
+* When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing 
+* When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
+
+
+
+
+## <a id='functionality'>5. Functionality</a>
 - Date input or selection
     - If the picker is in a dropdown mode, selecting a date from its calendar will automatically fill in the input field with the corresponding value after which the dropdown is collapsed. If the picker is in a dialog mode, the user will have to press confirmation button (by default `OK`) which will then fill in the value in the editor. Pressing the `CANCEL` (by default) button will revert any selection made. Both of these buttons will result in the dialog hiding when pressed.
 - Calendar
@@ -134,24 +161,24 @@ All user stories must be satisfied.
 - Date Validation (min/max check) 
     - Min and max values can be set which can additionally configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date which is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
-### <a id='developer-experience'>4.1 Developer Experience</a>
+### <a id='developer-experience'>5.1 Developer Experience</a>
 By default the date picker will be in a dialog state with a readonly input. Templating of icons and placeholders is achieved through content projection.
 
-### <a id='end-user-experience'>4.2 End user Experience</a>
+### <a id='end-user-experience'>5.2 End user Experience</a>
 A user can select a date from the calendar, be it in dropdown or dialog mode. In dialog mode the input will always be readonly and clicking anywhere on it will open the dialog. In dropdown mode a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown menu is achieved through a key combination or by clicking on the toggle icon.
 
-### <a id='keyboard-navigation'>4.3 Keyboard Navigation</a>
+### <a id='keyboard-navigation'>5.3 Keyboard Navigation</a>
 * `Alt + Down Arrow` - Opens the drop-down calendar and focuses it
 * `Alt + Up Arrow` - Closes the drop-down and focuses the last focused input field
 * `Esc` - Closes the drop-down and focuses the last focused input field
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 
-## <a id="validation">4.4 Validation</a>
+## <a id="validation">5.4 Validation</a>
 Validation should work as expected in both scenarios - dropdown mode with an editable input and dialog mode with a readonly input.
 
-## <a id='api'>5. API </a>
+## <a id='api'>6. API </a>
 
-### <a id='options-api'>5.1 Options </a>
+### <a id='options-api'>6.1 Options </a>
 
 | Name | Type | Description |
 |:-----|:----|:------------|
@@ -170,7 +197,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | type | IgxInputGroupType | Determines how the picker will be styled.
 
 
-### <a id='methods-api'>5.2 Methods </a>
+### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
 |:-----|:----|:------------|
 | selectDate | void | Accepts a Date object and selects the corresponding date from the calendar. |
@@ -181,7 +208,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | decrement | void | Decrements a given `DatePart` by a given threshold.
 
 
-### <a id='events-api'>5.3 Events </a>
+### <a id='events-api'>6.3 Events </a>
 | Name | Emitted with | Description |
 |:-----|:----|:------------|
 | dateSelected | Date | Fired when the selected date value has changed. |
@@ -195,13 +222,13 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
  - [`CancelableBrowserEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/cancelablebrowsereventargs.html)
  - [`DatePart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/datepart.html)
 
-## <a id='aria-support'>6. ARIA Support</a>
+## <a id='aria-support'>7. ARIA Support</a>
 ### TODO
 
-## <a id='assumptions-and-limitations'>7. Assumptions and Limitations</a>
+## <a id='assumptions-and-limitations'>8. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
-## <a id='samples'>8. Samples</a>
+## <a id='samples'>9. Samples</a>
 ### TODO
