@@ -150,11 +150,14 @@ All user stories must be satisfied.
 * deselectDate() method clears the component's value and emits valueChange event
 
 ### <a id='rendering-tests'>4.2 Rendering tests</a>
+* All input properties are initialized with their default values
+* Should be able to change the mode at runtime.
 * Today's date is highlighted
 * When disabled the 'disabled' class is applied to the input
-* When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing 
-* When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing 
+* When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing
+* When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing
 * When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
+* All aria attributes should be applied correctly
 
 ## <a id='functionality'>5. Functionality</a>
 - Date input or selection
