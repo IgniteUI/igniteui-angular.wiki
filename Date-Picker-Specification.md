@@ -12,8 +12,10 @@
     * [3.3 Acceptance criteria](#acceptance-criteria)
 
 4. [Test Scenarios](#test-scenarios)
-    * [4.1 General Tests](#general-tests)
+    * [4.1 Interaction Tests](#interaction-tests)
     * [4.2 Rendering Tests](#rendering-tests)
+    * [4.3 API Tests](#general-tests)
+
 5. [Functionality](#functionality)
     * [4.1 Developer Experience](#developer-experience)
     * [4.2 End User Experience](#end-user-experience)
@@ -158,6 +160,18 @@ All user stories must be satisfied.
 * When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing
 * When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
 * All aria attributes should be applied correctly
+
+
+### <a id='api-tests'>4.3 API tests</a>
+* All ControlValueAccessor interface methods are correctly implemented
+* The open() method opens the dropdown and triggers opening and opened events
+* The close() method closes the dropdown and triggers closing and closed events
+* The toggle() method togglels the calendar and triggers opening and closing events
+* increment() and decrement methods should change date parts correctly
+* The select() method selects a dete fromthe calendar and fires selecting and selected events
+* Selecting an invalid date does not trigger selection events
+* Selecting event is cancelable
+* Opening and closing events are cancelable
 
 ## <a id='functionality'>5. Functionality</a>
 - Date input or selection
