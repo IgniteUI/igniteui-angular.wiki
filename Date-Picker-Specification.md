@@ -134,22 +134,20 @@ Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a pro
 All user stories must be satisfied.
 
 ## <a id='test-scenarios'>4. Test Scenarios</a>
-### <a id='general-tests'>4.1 General tests</a>
-* User can change component's id
-* User can toggle the label visibility
-* User can change the default label
-* User can change the input tab index
-* User can get input edit element
-* User can change display format's locale
-* User is able to set custom formatting
-* User can change the calendar's start day of the week
-* Changing a date part should not affect hours, minutes, seconds and milliseconds of the selected date
-* Year can be changed from the calendar
-* Month can be changed from the calendar
-* An overlay is shown on date picker opening and hidden on component's closing
-* onOpened/onClosed event is fired on the picker's calendar expanding/collapsing
-* onSelection and valueChange events are emitted on date selection
-* deselectDate() method clears the component's value and emits valueChange event
+
+### <a id='interaction-tests'>4.1 Interaction tests</a>
+* Toggle icon should open/close the dropdown and keep current selection.
+* `Alt` + `ArrowDown`/`ArrowUp` keys should open/close the dropdown.
+* `Space` key opens the dropdown; `Enter` key closes it and the input accepts current selection.
+* `Escape` key closes the dropdown discarding the selected date in the calendar.
+* Selecting a date from the dropdown closes the calendar and the input accepts current selection.
+* Clear button should reset the date value.
+* User is able to navigate through date parts using the arrow keys
+* User is able to navigate through date parts using the mouse wheel
+should stop spinning on max/min when isSpinLoop is set to false
+* Setting isSpinLoop to false should stop looping the drop down over the min/max date value.
+* Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set.
+* Changing a date part should not affect hours, minutes, seconds and milliseconds of the selected date.
 
 ### <a id='rendering-tests'>4.2 Rendering tests</a>
 * All input properties are initialized with their default values
@@ -160,7 +158,7 @@ All user stories must be satisfied.
 * When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing
 * When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
 * All aria attributes should be applied correctly
-
+* Months are rendered correctly when displayMonthsCount is set
 
 ### <a id='api-tests'>4.3 API tests</a>
 * All ControlValueAccessor interface methods are correctly implemented
