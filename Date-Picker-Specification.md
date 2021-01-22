@@ -192,14 +192,14 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | Name | Type | Description |
 |:-----|:----|:------------|
 | mode |  InteractionMode | Sets whether `IgxDatePickerComponent` is in dialog or dropdown mode. |
-| value | DateRange | The value of the editor. |
+| value | Date | The value of the editor. |
 | displayFormat | string | The display value of the editor. |
 | inputFormat | string | The format that the editor will use to display the date/time. |
 | displayMonthsCount | number | Sets the number of displayed month views. Default is `2`. |
 | hideOutsideDays | boolean | Sets whether dates that are not part of the current month will be displayed. Default is `false`.|
 | weekStart| number | Sets the start day of the week. |
 | locale | string | Locale settings used in displayFormat |
-| overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDateRangeComponent`. |
+| overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | disabled | boolean | Disables or enables the picker.
 | outlet | IgxOverlayOutletDirective | ElementRef | The container used for the pop up element.
