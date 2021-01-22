@@ -180,7 +180,7 @@ A user can select a date from the calendar, be it in dropdown or dialog mode. In
 * `Alt + Down Arrow` - Opens the drop-down calendar and focuses it
 * `Alt + Up Arrow` - Closes the drop-down and focuses the last focused input field
 * `Esc` - Closes the drop-down and focuses the last focused input field
-* For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
+* For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification#keyboard-navigation)
 
 ## <a id="validation">5.4 Validation</a>
 Validation should work as expected in both scenarios - dropdown mode with an editable input and dialog mode with a readonly input.
@@ -202,7 +202,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | disabled | boolean | Disables or enables the picker.
-| outlet | IgxOverlayOutletDirective | ElementRef | The container used for the pop up element.
+| outlet | IgxOverlayOutletDirective or ElementRef | The container used for the pop up element.
 | type | IgxInputGroupType | Determines how the picker will be styled.
 
 
