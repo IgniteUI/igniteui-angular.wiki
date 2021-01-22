@@ -249,14 +249,15 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 ## <a id='aria-support'>7. ARIA Support</a>
 The `IgxDatePickerComponent` is decorated with the following properties:
 
-- `role` is `dialog` (when in `dialog` mode) and `combobox` (when in `dropdown` mode)
-- `aria-haspopup` is `grid`
+- `role` is `combobox`
+- `aria-haspopup` is `dialog`
 - `aria-expanded` - which shows if the calendar container is visible
 - `aria-labelledby` - which relates to a specified label
-- `autocomplete` is `off` to prevent the browser from remembering previous inputs
+- `aria-autocomplete` is `off` to prevent the browser from remembering previous inputs (when editable)
 - the default toggle icon has two variants for `aria-label`:
 	- in `dialog` mode it has a prompt text such as `Choose Date` if there is no selected date; selecting any date from the calendar will change that to `Change Date` as well as the currently chosen date which is in the picker's specified format
 	- in `dropdown` mode it holds the `Choose Date` prompt and after selecting a date from the calendar will change to `Change Date`; it should also be excluded from the `TAB` sequence
+- `aria-required` is `true` if the picker has been marked as required
 
 ## <a id='assumptions-and-limitations'>8. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
