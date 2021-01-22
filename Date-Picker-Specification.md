@@ -163,9 +163,9 @@ All user stories must be satisfied.
 * All ControlValueAccessor interface methods are correctly implemented
 * The open() method opens the dropdown and triggers opening and opened events
 * The close() method closes the dropdown and triggers closing and closed events
-* The toggle() method togglels the calendar and triggers opening and closing events
-* increment() and decrement methods should change date parts correctly
-* The select() method selects a dete fromthe calendar and fires selecting and selected events
+* The toggle() method toggles the calendar and triggers opening and closing events
+* increment() and decrement() methods should change date parts correctly
+* The select() method selects a date from the calendar and fires selecting and selected events
 * Selecting an invalid date does not trigger selection events
 * Selecting event is cancelable
 * Opening and closing events are cancelable
