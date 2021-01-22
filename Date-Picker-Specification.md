@@ -144,7 +144,6 @@ All user stories must be satisfied.
 * Clear button should reset the date value.
 * User is able to navigate through date parts using the arrow keys
 * User is able to navigate through date parts using the mouse wheel
-should stop spinning on max/min when isSpinLoop is set to false
 * Setting isSpinLoop to false should stop looping the drop down over the min/max date value.
 * Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set.
 * Changing a date part should not affect hours, minutes, seconds and milliseconds of the selected date.
