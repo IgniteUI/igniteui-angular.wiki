@@ -124,10 +124,9 @@ Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a pro
 - **Story 4**: I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
 - **Story 5**: I want to have a default template which does not require any additional configuration.
 - **Story 6**: I want to be able to bind `ngModel` to the date picker.
-- **Story 8**: I want to be able to provide my own date editors and bind them to `ngModel`.
-- **Story 9**: I want to be able to provide custom formatting functionality.
-- **Story 10**: I want to be able to set a label in the editor.
-- **Story 12**: I want to be able to set a placeholder in the editor.
+- **Story 7**: I want to be able to provide custom formatting functionality.
+- **Story 8**: I want to be able to set a label in the editor.
+- **Story 9**: I want to be able to set a placeholder in the editor.
 
 ### <a id='acceptance-criteria'>3.3 Acceptance criteria</a>
 All user stories must be satisfied.
