@@ -61,6 +61,7 @@ The default user experience includes a readonly input that holds time in the fol
 - Customizable formats for the mask in and outside of edit mode.
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode).
 - Keyboard navigation in the calendar.
+- Keyboard/mouse navigation through each time portion in the editor and the calendar.
 - Customizable positioning and open/close animation of the calendar.
 - Expanding/collapsing of the picker's calendar upon events.
 - ARIA support
