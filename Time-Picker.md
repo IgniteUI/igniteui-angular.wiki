@@ -257,7 +257,6 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 - `role` is `combobox`.
 - `aria-haspopup` is `dialog`.
 - `aria-expanded` - indicates expanded state of the dropdown.
-- `aria-disabled` - indicates disabled state of the TimePicker component.
 - `aria-labelledby` - which relates to a specified label
 - `autocomplete` is `off` to prevent the browser from remembering previous inputs
 - the default toggle icon has two variants for `aria-label`:
