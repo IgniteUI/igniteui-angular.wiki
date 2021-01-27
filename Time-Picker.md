@@ -263,7 +263,7 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 - the default toggle icon has two variants for `aria-label`:
 	- in `dialog` mode it has a prompt text such as `Choose Time` if there is no selected date; selecting any time portion from the calendar will change that to `Change Time` as well as the currently chosen time which is in the picker's specified format
 	- in `dropdown` mode it holds the `Choose Time` prompt and after selecting time from the calendar will change to `Change Time`; it should also be excluded from the `TAB` sequence
-- `aria-expanded` - indicates whether the picker is required.
+- `aria-required` - indicates whether the picker is required.
 
 ## <a id='assumptions-and-limitations'>8. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
