@@ -4,14 +4,15 @@
 
 ## <a name='revision-history'>Revision History</a>
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Zdravko Kolev   | June 10, 2019      | Initial version         |
+| Version   | User             | Date                  | Notes                                 |
+| --------: | ---------------- | --------------------- | ------------------------------------- |
+| 0.1       | Zdravko Kolev    | June 10, 2019         | Initial version                       |
 | 0.2       | Nadia Robakova   | January 10, 2020      | Move tests guidelines to new file     |
+| 0.3       | Konstantin Dinev | January 27, 2021      | Updating guidelines                   |
 
 
 - [ ] Radoslav Karaivanov | Date:
-- [ ] Konstantin Dinev | Date:
+- [x] Konstantin Dinev | Date: 01/27/2021
 
 ## <a name='coding-conventions'>Coding Conventions<a>
 1. Use `upper camel case (PascalCase)` when naming `classes` and `interfaces` (`exceptionService` to `ExceptionService`)
@@ -49,6 +50,8 @@ public autoGenerate = false;
 10. Using of `Anonymous objects` is not a good practice. Instead of having an anonymous object type define a specific `Interface` that can be referenced by our code.
 11. Use whole words in names when possible.
 12. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
+13. Use PascalCase `enum` naming.
+14. `ViewChild`, `ViewChildren`, `ContentChild`, `ContentChildren` should have `private` accessibility in components, unless the component can be inherited and you want to reuse it's view/content children, in which case the accessibility should be `protected`. If you want to access view/content childrent in tests, then cast the component to `any` type and access the private member this way.
 
 ## <a name='general-naming-guidelines'>General Naming Guidelines<a>
 1. Use upper camel case for class names `export class IgxAvatar`
