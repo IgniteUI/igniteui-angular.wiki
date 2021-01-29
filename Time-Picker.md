@@ -247,7 +247,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | closing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing, cancelable. |
 | closed | IBaseEventArgs | Fired after the calendar has closed. |
 | selecting	| IBaseCancelableBrowserEventArgs	| Fired before the picker finishes a selection, cancelable.
-| selected	| Date	| Fired when the selected date value has changed.
+| selected	| Date	| Fired when the selected time value has changed.
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
