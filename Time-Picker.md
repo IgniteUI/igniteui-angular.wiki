@@ -74,7 +74,7 @@ The default user experience includes a readonly input that holds time in the fol
 </igx-time-picker>
 ```
 
-### <a id='change-def-icon'>2.2 Changing the default icon</a>
+### <a id='change-def-icon'>2.2 Templating the default icon</a>
 
 The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated icon will be placed.
 
@@ -223,7 +223,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxTimePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | value | Date | The value of the time picker. |
-| headerPosiion  | headerPosiion | Sets dialog calendar's header orientation. Default is `horizontal`.|
+| headerPosition  | headerPosition | Sets dialog calendar's header orientation. Default is `horizontal`.|
 
 ### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
