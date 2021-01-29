@@ -49,7 +49,7 @@ Here is the basic definition of an `igx-time-picker`:
 </igx-time-picker>
 ```
 
-The default user experience includes a readonly input that holds time in the following format: `hh:mm tt.`. Clicking on the input will open a dropdown holding a calendar with time portions from which an end user may select a value.
+The default user experience includes a readonly input that holds time in the following format: `hh:mm a.`. Clicking on the input will open a dropdown holding a calendar with time portions from which an end user may select a value.
 
 ## <a id='features'>2. Features</a>
 
@@ -66,7 +66,7 @@ The default user experience includes a readonly input that holds time in the fol
 - Expanding/collapsing of the picker's calendar upon events.
 - ARIA support
 
-### <a id='change-label'>2.1 Changing the label</a>
+### <a id='change-label'>2.1 Setting the label</a>
 
 ```html
 <igx-time-picker>
@@ -223,7 +223,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxTimePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | value | Date | The value of the time picker. |
-| vertical | boolean | Sets component's orientation. Default is `false`.|
+| headerPosiion  | headerPosiion | Sets dialog calendar's header orientation. Default is `horizontal`.|
 
 ### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
@@ -231,6 +231,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | open | void | Opens the calendar. |
 | close | void | Closes the calendar. |
 | toggle | void | Toggles the calendar between opened and closed state. |
+| select | void	| Accepts a Date object and selects the corresponding time from the calendar.
 | increment | void | Increments a given `DatePart` by a given threshold. |
 | decrement | void | Decrements a given `DatePart` by a given threshold. |
 | scrollHourIntoView | void | Scrolls a hour item into view.|
@@ -245,7 +246,8 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | opened | IBaseEventArgs | Fired after the calendar has opened. |
 | closing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing, cancelable. |
 | closed | IBaseEventArgs | Fired after the calendar has closed. |
-| validationFailed | IgxTimePickerValidationFailedEventArgs | Emitted when an invalid value is being set |
+| selecting	| IBaseCancelableBrowserEventArgs	| Fired before the picker finishes a selection, cancelable.
+| selected	| Date	| Fired when the selected date value has changed.
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
