@@ -71,6 +71,60 @@ The `IgxTreeComponent` is a data-bindable component that provides users with an 
 * be able to load data on demand to expediate initial load times
   * be able to control the way that data loading is presented to the use (templating)
 
+Examples:
+```html
+<!-- Standard example -->
+<igx-tree [...inputs]>
+	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded] [selected]>
+		{{ node.text }}
+		<img [src]="node.image" alt="node.imageAlt" />
+		
+		<igx-tree-node *ngFor="let children of node.children" [data]="children" [expanded] [selected]>
+			<igx-tree-url-node *ngFor="let leafchild of children.children" [data]="leafchild" [url]="leafchild.url" target="_blank">
+				<a href="node.url">{{ node.text }}</a>
+			</igx-tree-url-node>
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+
+<!-- Simple example with hardcoded nodes -->
+<igx-tree [...inputs]>
+	<igx-tree-node [expanded] [selected]>
+		I am a parent node
+		<img [src]="hard_coded_src.webb" alt="Alt Text" />
+		
+		<igx-tree-node [expanded] [selected]>
+			I am a child node
+			<igx-tree-url-node [url]="https://google.com">
+				I am a child node of the child
+			</igx-tree-url-node>
+		</igx-tree-node>
+	</igx-tree-node>
+	
+	<igx-tree-node [expanded] [selected]>
+		I am a parent node 2
+		<img [src]="hard_coded_src.webb" alt="Alt Text" />
+		
+		<igx-tree-node [expanded] [selected]>
+			I am a child node
+		</igx-tree-node>
+	</igx-tree-node>
+
+	<igx-tree-node [expanded] [selected]>
+		I am a parent node 3
+		<img [src]="hard_coded_src.webb" alt="Alt Text" />
+		
+		<igx-tree-node [expanded] [selected]>
+			I am a child node 1
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+```
+```typescript
+// Custom node resolver for different layer bindings
+const resolver = (nodeData: any, value: any) => nodeData.productId === value;
+```
+
 ### End User Experience
 #### Scenarios:
 * TBD
