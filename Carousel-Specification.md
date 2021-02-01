@@ -19,6 +19,7 @@
 | 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft                  |
 | 0.2       | Stefan Ivanov     | Oct 9, 2019       | Update - in progress           |
 | 1.0       | Zdravko Kolev     | Nov 7, 2019       | Add Test plan                  |
+| 2.0       | Zdravko Kolev     | Feb 1, 2021       | Update Accessibility section   |
 
 
 A carousel component is used to browse a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
@@ -26,7 +27,7 @@ A carousel component is used to browse a collection of slides like galleries of 
 ## <a name='objectives'>2. Objectives</a>
 `igx-carousel` can be used as standalone component in order to show a set of slides. It should be highly customizable, providing capabilities like `slide transitions and animations`, `hide\show navigation buttons`, `dynamically load images`, `i18n and accessibility support`.
 
-## ## <a name='user-stories'>3. User Stories</a> 
+## <a name='user-stories'>3. User Stories</a> 
 
 ### End user
 
@@ -136,16 +137,40 @@ The end user interface consists of:
 * `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `onSlideChanged` event.
 
 ## <a name='accessibility'>7. Accessibility</a>
+### WAI-ARIA Roles, States, and Properties
+ * The Carousel base element role is [`region`](https://www.w3.org/TR/wai-aria-1.1/#region) - section containing content that is relevant to specific purpose and users will likely want to be able to navigate easily.
+ * Carousel indicators are with role [`tab`](https://www.w3.org/TR/wai-aria-1.1/#tab) -  grouping label providing a mechanism for selecting the tab content that is to be rendered to the user
+ * The element that serves as the container for the set of tabs (carousel indicators) role is set to [`tablist`](https://www.w3.org/TR/wai-aria-1.1/#tab).
+ * Each slide element is set with role [`tabpanel`](https://www.w3.org/TR/wai-aria-1.1/#tabpanel).
+ * The element that serves as the container for the set of igx-slides is set with [aria-live](https://www.w3.org/TR/wai-aria-1.1/#aria-live)="polite". Both options are
+   - `off`: if the carousel is automatically rotating.
+   - `polite`: if the carousel is NOT automatically rotating.
 
 ### <a name='aria-support'>7.1 ARIA support</a>
-* `Roles`: 
- * role="button" https://www.w3.org/TR/wai-aria/roles#button
- * role="list" https://www.w3.org/TR/wai-aria/roles#list
-* `Attributes`: 
- * aria-label="carousel" https://www.w3.org/TR/wai-aria/states_and_properties#aria-label
+#### **Carousel component**
+##### `Roles`: 
+ * [role="region"](https://www.w3.org/TR/wai-aria-1.1/#region)
+ * [role="button"](https://www.w3.org/TR/wai-aria/roles#button)
+ * [role="tablist"](https://www.w3.org/TR/wai-aria-1.1/#tablist)
+ * [role="tab"](https://www.w3.org/TR/wai-aria-1.1/#tab)
+##### `Attributes`:   
+ * [aria-roledescription](https://www.w3.org/TR/wai-aria-1.1/#aria-roledescription)='carousel'
+ * [aria-selected](https://www.w3.org/TR/wai-aria/states_and_properties#aria-selected)="slide.active" 
+ * [aria-controls](https://www.w3.org/TR/wai-aria-1.1/#aria-controls)="'panel-' + slide.index" 
+ * [aria-live](https://www.w3.org/TR/wai-aria-1.1/#aria-live)="!interval || stoppedByInteraction ? 'polite' : 'off'" 
+ * [aria-label](https://www.w3.org/TR/wai-aria/states_and_properties#aria-label)="carousel" 
  * aria-label="setAriaLabel(slide)" - slide based
- * aria-selected="slide.active" https://www.w3.org/TR/wai-aria/states_and_properties#aria-selected
+ * aria-label (buttons)
+   - aria-label="resourceStrings.igx_carousel_previous_slide" (keydown.enter)="prev()"
+   - aria-label="resourceStrings.igx_carousel_next_slide" (keydown.enter)="next()"
 
+#### **Slide component**
+##### `Roles`: 
+ * attr.role=["tabpanel"](https://www.w3.org/TR/wai-aria-1.1/#tabpanel) -  container for the resources associated with a tab, where each tab is contained in a tablist.
+##### `Attributes`:
+ * id="panel-${this.index}"
+ * aria-labelledby="tab-${this.index}-${this.total}"
+ * aria-selected="active" active slide - class.igx-slide--current
 ### <a name='keyboard'>7.2 Keyboard navigation</a>
 | Key        | Result           |
 | ---------- | ---------------- |
