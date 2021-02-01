@@ -26,7 +26,7 @@ A carousel component is used to browse a collection of slides like galleries of 
 ## <a name='objectives'>2. Objectives</a>
 `igx-carousel` can be used as standalone component in order to show a set of slides. It should be highly customizable, providing capabilities like `slide transitions and animations`, `hide\show navigation buttons`, `dynamically load images`, `i18n and accessibility support`.
 
-## ## <a name='user-stories'>3. User Stories</a> 
+## <a name='user-stories'>3. User Stories</a> 
 
 ### End user
 
