@@ -26,7 +26,8 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 0.1     | Yoanna Ivanova,                    | Date              | Initial Draft                             |
+| 0.1     | Yoanna Ivanova                     | Date              | Initial Draft                             |
+| 1.0     | Zdravko Kolev                      | 02/03/2021        | Currency data type column                 |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -127,7 +128,7 @@ The different default templates for various types of data shown in different col
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the currency value display as dollar, euro or any other currency based on `currencyCode`, `symbol` or `symbol-narrow`:
+- Story 1: As a developer, I want to have the currency value display as dollar, euro or any other currency based on [`currencyCode`, `symbol` or `symbol-narrow`](https://angular.io/api/common/CurrencyPipe#currencypipe):
 
 ```html
 <p>{{Value | currency:'INR':'code'}}</p>
@@ -148,7 +149,7 @@ Few countries like Canada have two currency codes like symbol CA$ and symbol-nar
 
 Indian rupee does not have symbol-narrow so the default rupee symbol displayed.
 
-If I want to display my own custom name as symbol I should pass symbol as a paramter as shown in last example. I am passing ‘Indian Rupee’ as display parameter.
+If I want to display my own custom name as symbol I should pass symbol as a parameter as shown in last example. I am passing ‘Indian Rupee’ as display parameter.
 
 - Story 2:  As a developer I want to be able to customize the decimal point of the currency value by passing a digitInfo parameter.
 
