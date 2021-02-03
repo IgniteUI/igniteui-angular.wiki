@@ -3,7 +3,12 @@
 ### Contents
 
 1. [Overview](#overview)
-2. [User Stories](#user-stories)
+2. [User Stories](#user-stories)  
+  2.1 [Number data type](#number-type)
+  2.2 [String data type](#string-type)
+  2.2 [Date data type](#date-type)
+  2.2 [Boolean data type](#bool-type)
+  2.2 [Currency data type](#currency-type)
 3. [Functionality](#functionality)
 
 ### Owned by
@@ -44,6 +49,9 @@ The different default templates for various types of data shown in different col
 
 ![Boolean column](https://i.ibb.co/njv7RyJ/Boolean-column-type.jpg)
 
+**Currency column type**
+![Currency column](https://i.ibb.co/4pw6tzG/currency-Type.png)
+
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
@@ -54,7 +62,7 @@ The different default templates for various types of data shown in different col
 
 ## <a name='user-stories'>2. User Stories</a>
 
-### <a id='as-an-end-user'>Number data type</a>
+### <a id='number-type'>Number data type</a>
 
 **Developer stories:**
 
@@ -71,7 +79,7 @@ The different default templates for various types of data shown in different col
 - Story 2: As an end-user, I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
 - Story 3: As an end-user, I expect that the number column has RTL support so that it can cover other language formats.
 
-### <a id='as-an-end-user'>String data type</a>
+### <a id='string-type'>String data type</a>
 
 **Developer stories:**
 
@@ -86,7 +94,7 @@ The different default templates for various types of data shown in different col
 - Story 3: As an end-user, I expect that the string column has a left horizontal alignment, so it looks like Excel.
 - Story 4: As an end-user, I expect that the string column has RTL support so that it supports different languages.
 
-### <a id='as-an-end-user'>Date data type</a>
+### <a id='date-type'>Date data type</a>
 
 **Developer stories:**
 
@@ -101,7 +109,7 @@ The different default templates for various types of data shown in different col
 - Story 3: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
 
 
-### <a id='as-an-end-user'>Boolean data type</a>
+### <a id='bool-type'>Boolean data type</a>
 
 **Developer stories:**
 
@@ -114,6 +122,92 @@ The different default templates for various types of data shown in different col
 - Story 1: Аs an end-user, I want to be able to visually identify what is the current value of a boolean column so that I can distinguish the values quickly.
 - Story 2: Аs an end-user, I want to be able to edit the current value of a boolean column so that I can change the state.
 - Story 3: Аs an end-user, I expect that the boolean column has a central horizontal alignment so that the icons are more readable and visually clear.
+
+### <a id='currency-type'>Currency data type</a>
+
+**Developer stories:**
+
+- Story 1: As a developer, I want to have the currency value display as dollar, euro or any other currency based on `currencyCode`, `symbol` or `symbol-narrow`:
+
+```html
+<p>{{Value | currency:'INR':'code'}}</p>
+
+<!--output 'CA$100.23'-->
+<p>{{Value | currency:'CAD':'symbol'}}</p>
+
+<!--output '$100.23'-->
+<p>{{Value |currency:'CAD':'symbol-narrow'}}</p>
+
+<!--output '₹100.23'-->
+<p>{{Value |currency:'INR':'symbol-narrow'}}</p>
+
+<!--output 'Indian Rupee100.23'-->
+<p>{{Value | currency:'INR':'Indian Rupee'}}</p>
+```
+Few countries like Canada have two currency codes like symbol CA$ and symbol-narrow $. If the country locale does not have symbol-narrow, default symbol will be displayed.
+
+Indian rupee does not have symbol-narrow so the default rupee symbol displayed.
+
+If I want to display my own custom name as symbol I should pass symbol as a paramter as shown in last example. I am passing ‘Indian Rupee’ as display parameter.
+
+- Story 2:  As a developer I want to be able to customize the decimal point of the currency value by passing a digitInfo parameter.
+
+The syntax of the digitInfo parameter should be: “numberOfInteger:minimumFractions-maxFractions”.
+
+```html
+<!--output '₹0,100.35'-->
+<p>{{Value |currency:'INR':'symbol':'4.2-2'}}</p>
+
+<!--output '₹100.2'-->
+<p>{{Value |currency:'INR':'symbol':'3.1-1'}}</p>
+```
+
+Angular Currency Pipe by default displays two decimal points irrespective of currency type. 
+
+- Story 3: As a developer I want to be able to pass a `local` format as parameter:
+
+```html
+<!--output '0 100,23 $CA'-->
+<p>{{Value | currency:'CAD':'symbol':'4.2-2':'fr'}}</p>
+
+<!--output '100,23 $CA'-->
+<p>{{Value | currency:'CAD':'symbol':'3.2-2':'fr'}}</p>
+```
+
+- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+
+```html
+<igx-grid (onColumnInit)="init($event, t)" #grid1 [data]="data | async" [autoGenerate]="true"></igx-grid>
+<br />
+
+<!-- Through template with the Angular currency pipe -->
+<ng-template #t let-value>
+  {{ value | currency:'USD':'symbol':'1.0-0'}}
+</ng-template>
+```
+- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+
+```ts
+  // Through column formatter property
+  public formatCurrency(value: number) {
+    return `$${value.toFixed(0)}`;
+  }
+
+  init(column: IgxColumnComponent, template) {
+    switch (column.field) {
+      ...
+      case "Open Price":
+        column.formatter = this.formatCurrency;
+        break;
+      default:
+        return;
+    }
+```
+
+**End-user stories:**
+
+- Story 1: Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
+- Story 2: Аs an end-user, I want to be able to edit the current value of a currency column so that I can change the value.
 
 ## <a name='functionality'>3. Functionality</a>
 
