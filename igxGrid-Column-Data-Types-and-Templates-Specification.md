@@ -4,11 +4,11 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)  
-  2.1 [Number data type](#number-type)
-  2.2 [String data type](#string-type)
-  2.2 [Date data type](#date-type)
-  2.2 [Boolean data type](#bool-type)
-  2.2 [Currency data type](#currency-type)
+ - [Number data type](#number-type)
+ - [String data type](#string-type)
+ - [Date data type](#date-type)
+ - [Boolean data type](#bool-type)
+ - [Currency data type](#currency-type)
 3. [Functionality](#functionality)
 
 ### Owned by
