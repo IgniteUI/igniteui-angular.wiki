@@ -152,9 +152,9 @@ All user stories must be satisfied.
     * mouse wheel
 * User can navigate through time portions with arrow keys.
 If in dropdown mode the values in the input should change accordingly.
-* Setting isSpinLoop to false should stop looping the drop down over "00:00" for the hours and "00" - "60" for the minutes.
-* Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set.
-* Setting isSpinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
+* Setting spinLoop to false should stop looping the drop down over "00:00" for the hours and "00" - "60" for the minutes.
+* Setting spinLoop to false should not accept values from the drop down before/over the min/max values when they are set.
+* Setting spinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
 * Setting invalid time should trigger a onValidationFailed event.
 * Should spin over time portions with the itemsDelta value
 * When setting the itemsDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`
@@ -215,7 +215,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | displayFormat | string | The display value of the editor. |
 | id       | string  | Sets the value of the id attribute.
 | inputFormat | string | The format that the editor will use to display the date/time. |
-| isSpinLoop | boolean | Sets whether the time spinning will wrap around. Default is `true`.|
+| spinLoop | boolean | Sets whether the time spinning will wrap around. Default is `true`.|
 | itemsDelta | object | Sets the delta by which hour and minute items would be changed. |
 | mode |  InteractionMode | Sets whether `IgxTimePickerComponent` is in dialog or dropdown mode. |
 | okButtonLabel    | string  | Sets the text of the ok button label.
