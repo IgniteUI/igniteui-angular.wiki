@@ -223,7 +223,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxTimePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | value | Date | The value of the time picker. |
-| dialogPosition  | dialogPosition | Sets dialog calendar's header orientation. Default is `horizontal`.|
+| dialogHeader  | dialogHeader | Sets dialog calendar's header orientation. Default is `horizontal`.|
 
 ### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
