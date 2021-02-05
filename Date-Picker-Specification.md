@@ -52,21 +52,21 @@ Here is the basic definition of an `igx-date-picker`:
 </igx-date-picker>
 ```
 
-The default user experience includes a readonly input that holds a single date in the following format - `MM/dd/yyyy`. Clicking on the input will result in a dialog pop-up that will hold a calendar from which an end user may select a value.
+The default user experience includes a readonly input that holds a single date in the following format - `MM/dd/yyyy`. Clicking on the input will result in a dropdown pop-up that will hold a calendar from which an end user may select a value.
 
 ## <a id='features'>2. Features</a>
 
 - Selecting a date from the calendar.
 - Dropdown and dialog modes for the calendar.
-- Typing, pasting, dragging and dropping a date string (in a pre-defined format) into the editor with an immediate effect in the calendar.
+- Typing, pasting, dragging and dropping a date string (in a pre-defined format) into the editor.
 - Support for min and max dates.
 - Model binding and custom validation.
 - Customizable formats for the mask in and outside of edit mode.
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode).
+- Ability to change the orientation of the calendar's header - horizontal or vertical (dialog mode).
 - Keyboard navigation in the calendar.
 - Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, week numbers.
 - Customizable positioning and open/close animation of the calendar.
-- Expanding/collapsing of the picker's calendar upon events.
 - ARIA support
 
 ### <a id='change-label'>2.1 Changing the label</a>
@@ -99,7 +99,7 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 </igx-date-picker>
 ```
 
-Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element. This adds a default click handler to it. It should also be mentioned that this acts as an override to the default toggle icon and as such it can not be stacked.
+Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element which adds a default click handler to it. It should also be mentioned that this acts as an override to the default toggle icon and as such cannot be stacked.
 ```html
 <igx-date-picker>
     <igx-picker-toggle igxPrefix>
@@ -184,7 +184,7 @@ All user stories must be satisfied.
 - Calendar
     - Year/Month/Day navigation 
     - Today’s Date Highlight
-    - leading/trailing month days (configurable) 
+    - leading/trailing month days (configurable)
     - First day of the week configuration support 
 - Custom date display format
     - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
@@ -238,7 +238,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | spinLoop | boolean | Determines if the currently spun date segment should loop over. |
 | cancelButtonLabel | string | The label of the `cancel` button. No button is rendered if there is no label provided.
 | todayButtonLabel | string | The label of the `select today` button. No button is rendered if there is no label provided.
-| dialogHeader | DialogHeader | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. |
+| headerOrientation | HeaderOrientation | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. |
 
 
 ### <a id='methods-api'>6.2 Methods </a>
