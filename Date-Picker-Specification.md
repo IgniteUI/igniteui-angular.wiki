@@ -4,7 +4,7 @@
 
 2. [Features](#features)
     * [2.1 Changing the label](#change-label)
-    * [2.2 Changing the default icon](#change-def-icon)
+    * [2.2 Setting prefixes and suffixes](#setting-pref-suf)
 
 3. [User Scenarios](#user-scenarios)
     * [3.1 As an end user](#as-an-end-user)
@@ -48,6 +48,7 @@ If the input field is editable, the user can type a date or select one from the 
 Here is the basic definition of an `igx-date-picker`:
 ```html
 <igx-date-picker [(ngModel)]="date">
+    <label igxLabel>Date</label>
 </igx-date-picker>
 ```
 
@@ -76,10 +77,11 @@ The default user experience includes a readonly input that holds a single date i
 </igx-date-picker>
 ```
 
-### <a id='change-def-icon'>2.2 Changing the default icon</a>
+### <a id='setting-pref-suf'>2.2 Setting prefixes and suffixes</a>
 
-The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated icon will be placed.
+The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated element will be placed.
 
+Here is an example with the `igx-icon`:
 ```html
 <igx-date-picker #picker>
     <igx-icon igxSuffix (click)="picker.open()">
@@ -92,8 +94,8 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 
 ```html
 <igx-date-picker #picker>
-    <igx-icon (click)="picker.increment(DatePart.Days, 2)" igxSuffix>expand_more</igx-icon>
-    <igx-icon (click)="picker.decrement(DatePart.Days, 2)" igxSuffix>expand_less</igx-icon>
+    <igx-icon (click)="picker.increment(DatePart.Days)" igxSuffix>expand_more</igx-icon>
+    <igx-icon (click)="picker.decrement(DatePart.Days)" igxSuffix>expand_less</igx-icon>
 </igx-date-picker>
 ```
 
@@ -142,33 +144,39 @@ All user stories must be satisfied.
 * `Escape` key closes the dropdown discarding the selected date in the calendar.
 * Selecting a date from the dropdown closes the calendar and the input accepts current selection.
 * Clear button should reset the date value.
-* User is able to navigate through date parts using the arrow keys
-* User is able to navigate through date parts using the mouse wheel
-* Setting isSpinLoop to false should stop looping the drop down over the min/max date value.
-* Setting isSpinLoop to false should not accept values from the drop down before/over the min/max values when they are set.
+* User is able to navigate through date parts using the arrow keys.
+* User is able to navigate through date parts using the mouse wheel.
+* Setting `spinLoop` to false should stop looping the drop down over the min/max date value.
+* Setting `spinLoop` to false should not accept values from the drop down before/over the min/max values when they are set.
 * Changing a date part should not affect hours, minutes, seconds and milliseconds of the selected date.
 
 ### <a id='rendering-tests'>4.2 Rendering tests</a>
-* All input properties are initialized with their default values
+* All input properties are initialized with their default values.
 * Should be able to change the mode at runtime.
-* Today's date is highlighted
-* When disabled the 'disabled' class is applied to the input
-* When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing
-* When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing
-* When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise
-* All aria attributes should be applied correctly
-* Months are rendered correctly when displayMonthsCount is set
+* Today's date is highlighted.
+* Focusing in dropdown mode selects the text in the input.
+* When disabled the `disabled` class is applied to the input.
+* When in dialog mode a modal overlay with calendar is shown/hidden on opening/closing.
+* When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing.
+* When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise.
+* All aria attributes should be applied correctly.
 
 ### <a id='api-tests'>4.3 API tests</a>
-* All ControlValueAccessor interface methods are correctly implemented
-* The open() method opens the dropdown and triggers opening and opened events
-* The close() method closes the dropdown and triggers closing and closed events
-* The toggle() method toggles the calendar and triggers opening and closing events
-* increment() and decrement() methods should change date parts correctly
-* The select() method selects a date from the calendar and fires selecting and selected events
-* Selecting an invalid date does not trigger selection events
-* Selecting event is cancelable
-* Opening and closing events are cancelable
+* The picker should update its value properly when bound with `ngModel`
+* The `open()` method opens the dropdown and triggers opening and opened events.
+* The `close()` method closes the dropdown and triggers closing and closed events.
+* The `toggle()` method toggles the calendar and triggers opening and closing events.
+* The `select()` method selects a date from the calendar and fires selecting and selected events.
+* The `deselect()` method removes selection from the calendar.
+* The `clear()` method sets the value to null, emits `valueChange` and sets the value to null.
+* the `selectToday()` method selects the current day from the calendar.
+* the `increment()` method increments a `DatePart` by one and `valueChange` is emitted.
+* the `decrement()` method decrements a `DatePart` by one and `valueChange` is emitted.
+* Entering an invalid date does not trigger selection events but triggers.
+* Entering an invalid date or selecting a date outside of a specified min/max range triggers `validationFailed`.
+* Selecting event is cancelable.
+* Opening and closing events are cancelable.
+* If set, `minValue` and `maxValue` should determine the picker's valid state.
 
 ## <a id='functionality'>5. Functionality</a>
 - Date input or selection
@@ -205,30 +213,47 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 
 | Name | Type | Description |
 |:-----|:----|:------------|
+| id | string | `attr.id` of the picker.
 | mode |  InteractionMode | Sets whether `IgxDatePickerComponent` is in dialog or dropdown mode. |
 | value | Date | The value of the editor. |
+| minValue | Date \| string | The minimum value required for the picker to remain valid.
+| maxValue | Date \| string | The maximum value required for the editor to remain valid.
 | displayFormat | string | The display value of the editor. |
 | inputFormat | string | The format that the editor will use to display the date/time. |
+| formatOptions | IFormatOptions | The calendar's format options for the day view. | 
+| specialDates | DateRangeDescriptor[] | Dates that will be marked as special in the calendar. |
+| disabledDates | DateRangeDescriptor[] | Dates that will be disabled in the calendar. |
+| formatViews | IFormatViews | Determines if `day`, `month` and `year` will be rendered in the calendar. `locale` and `formatOptions` are taken into account as well, if present. |
 | displayMonthsCount | number | Sets the number of displayed month views. Default is `2`. |
 | hideOutsideDays | boolean | Sets whether dates that are not part of the current month will be displayed. Default is `false`.|
+| showWeekNumbers | number | Shows or hides week numbers. |
+| tabindex | number | The editor's tabindex |
 | weekStart| number | Sets the start day of the week. |
 | locale | string | Locale settings used in displayFormat |
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | disabled | boolean | Disables or enables the picker.
-| outlet | IgxOverlayOutletDirective or ElementRef | The container used for the pop up element.
-| type | IgxInputGroupType | Determines how the picker will be styled.
+| outlet | IgxOverlayOutletDirective \| ElementRef | The container used for the pop up element.
+| type | IgxInputGroupType | Determines how the picker will be styled. |
+| spinLoop | boolean | Determines if the currently spun date segment should loop over. |
+| cancelButtonLabel | string | The label of the `cancel` button. No button is rendered if there is no label provided.
+| todayButtonLabel | string | The label of the `select today` button. No button is rendered if there is no label provided.
+| dialogHeader | DialogHeader | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. |
 
 
 ### <a id='methods-api'>6.2 Methods </a>
 | Name | Type | Description |
 |:-----|:----|:------------|
 | select | void | Accepts a Date object and selects the corresponding date from the calendar. |
+| deselect | void | Deselects the calendar's date. |
+| selectToday | void | Selects today in the calendar. |
+| clear | void | Clears the picker's input. |
 | open | void | Opens the calendar. |
 | close | void | Closes the calendar. |
 | toggle | void | Toggles the calendar between opened and closed state. |
-| increment | void | Increments a given `DatePart` by a given threshold. |
-| decrement | void | Decrements a given `DatePart` by a given threshold.
+| increment | void | Accepts a `DatePart` and increments it by one. If no value is provided, it defaults to the part at the position of the cursor. |
+| decrement | void | Accepts a `DatePart` and decrements it by one. If no value is provided, it defaults to the part at the position of the cursor. |
+
 
 
 ### <a id='events-api'>6.3 Events </a>
@@ -240,6 +265,8 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | opened | IBaseEventArgs | Fired after the calendar has opened. |
 | closing | IBaseCancelableBrowserEventArgs | Fired when the calendar has started closing, cancelable. |
 | closed | IBaseEventArgs | Fired after the calendar has closed. |
+| valueChange | Date | Emitted when the picker's value changes.
+| validationFailed | IDatePickerValidationFailedEventArgs | Emitted when the picker enters an invalid state.
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
