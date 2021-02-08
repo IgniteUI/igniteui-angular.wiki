@@ -23,11 +23,13 @@
 | Version | User               | Date           | Notes                                            |
 |--------:|--------------------|----------------|--------------------------------------------------|
 | 0.1     | Viktor Slavov      | Jan 27, 2021   | Initial Draft                                    |
+| 0.2     | Viktor Slavov      | Feb 8, 2021    | Update Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `IgxTreeComponent` is a data-bindable component that provides users with an easy way of visualizing hierarchical data in a tree view.
+The `IgxTreeComponent` is a component with which users can easily represent hierarchical data in an easy-to-navigate way.
+The `igxTreeComponent` should primarily be used as a navigational component when visualizing a nested data structure. 
 
 ## <a name='user--developer-stories'>2. User and Developer Stories</a>
 
@@ -37,7 +39,7 @@ The `IgxTreeComponent` is a data-bindable component that provides users with an 
 * have hierarchical data visualized in a pleasing and easy-to-navigate way
 * be able to expand and collapse tree nodes so I can always have only the most viable information visible on my screen
   * have a visually pleasing transition between opened and closed node states
-* have a node highlighted to better keep track of the information I'm looking at
+* have a node highlighted to better keep track of the information I'm looking at (active node)
 * be able to quickly navigate through and expand/collapse nodes of the tree using a mouse
 * be able to quickly navigate through and expand/collapse nodes of the tree using a keyboard
 * mark a single node as selected, using my mouse and a specific UI part
@@ -57,72 +59,116 @@ The `IgxTreeComponent` is a data-bindable component that provides users with an 
 ### Developer Stories
 
 #### As a developer, I want to:
-* be able to quickly create a tree view by binding the component to hierarchical data
-* have control over the way individual nodes are displayed (templating)
+* be able to quickly create a tree view declaring the node hierarchy
+* have full control over a node's content, as well as it's child nodes (declarative)
 * have an easy way to find a node inside of the control with OOB API
 * expand/collapse a single or multiple nodes programmatically
 * enable/disable selection for nodes and differentiate between selection scenarios:
   * selecting a node marks **only** the focused node for as selection
   * selecting a node marks the focused node **and all child nodes** as selected
 * set a node's selection state programmatically
-* manipulated the bound data through the control
 * be able to perform custom handling on user interaction - node selection, toggling 
 * be able to control the opening / closing animation of nodes
+* be able to manipulate the visualized tree by manipulating the my data source
 * be able to load data on demand to expediate initial load times
-  * be able to control the way that data loading is presented to the use (templating)
+* be able to ensure proper `aria` roles in the different cases (e.g. node has a link)
 
-Examples:
+### Examples
+
+#### Simple tree iterating data:
 ```html
 <!-- Standard example -->
-<igx-tree [...inputs]>
-	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded] [selected]>
+<igx-tree>
+	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
 		{{ node.text }}
 		<img [src]="node.image" alt="node.imageAlt" />
-		
-		<igx-tree-node *ngFor="let children of node.children" [data]="children" [expanded] [selected]>
-			<igx-tree-url-node *ngFor="let leafchild of children.children" [data]="leafchild" [url]="leafchild.url" target="_blank">
-				<a href="node.url">{{ node.text }}</a>
-			</igx-tree-url-node>
+		<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
+      {{ child.text }}
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+```
+
+#### Simple tree w/ links
+
+When a node should render a link, add `igxTreeNodeLink` to the `a` tag. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
+```html
+<igx-tree>
+	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+		{{ node.text }}
+		<img [src]="node.image" alt="node.imageAlt" />
+		<igx-tree-node *ngFor="let child of node.children" [data]="child">
+				<a igxTreeNodeLink href="child.url" target="_blank">{{ child.text }}</a>
 		</igx-tree-node>
 	</igx-tree-node>
 </igx-tree>
 
+```
+
+#### Tree w/ hardcoded nodes
+
+```html
 <!-- Simple example with hardcoded nodes -->
-<igx-tree [...inputs]>
-	<igx-tree-node [expanded] [selected]>
-		I am a parent node
+<igx-tree>
+	<igx-tree-node [expanded]="true" [selected]="false">
+		I am a parent node 1
 		<img [src]="hard_coded_src.webb" alt="Alt Text" />
 		
-		<igx-tree-node [expanded] [selected]>
-			I am a child node
+		<igx-tree-node [expanded]="true" [selected]="false">
+			I am a child node 1
 			<igx-tree-url-node [url]="https://google.com">
 				I am a child node of the child
 			</igx-tree-url-node>
 		</igx-tree-node>
 	</igx-tree-node>
 	
-	<igx-tree-node [expanded] [selected]>
+	<igx-tree-node [expanded]="false" [selected]="false">
 		I am a parent node 2
 		<img [src]="hard_coded_src.webb" alt="Alt Text" />
 		
-		<igx-tree-node [expanded] [selected]>
-			I am a child node
+		<igx-tree-node [expanded]="false" [selected]="false">
+			I am a child node 1
 		</igx-tree-node>
 	</igx-tree-node>
 
-	<igx-tree-node [expanded] [selected]>
+	<igx-tree-node [expanded]="false" [selected]="false">
 		I am a parent node 3
 		<img [src]="hard_coded_src.webb" alt="Alt Text" />
 		
-		<igx-tree-node [expanded] [selected]>
+		<igx-tree-node [expanded]="false" [selected]="false">
 			I am a child node 1
 		</igx-tree-node>
 	</igx-tree-node>
 </igx-tree>
 ```
+
+
+#### Finding nodes
+When finding nodes, you can pass a custom comparer function in order to find the data
+```html
+<igx-tree>
+	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+		{{ node.text }}
+		<img [src]="node.image" alt="node.imageAlt" />
+		<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
+      {{ child.text }}
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+```
+
 ```typescript
-// Custom node resolver for different layer bindings
-const resolver = (nodeData: any, value: any) => nodeData.productId === value;
+export class MyTreeViewComponent {
+  public data: { [key: string]: any, valueKey: string } = MY_DATA;
+  @ViewChild(IgxTreeComponent, { read: IgxTreeComponent })
+  public tree;
+
+  findNode(valueKey: string) {
+    const comparer: (nodeData: any, node: IgxTreeNodeComponent) => boolean =
+      (data: any, node: IgxTreeNodeComponent) => nodeData.valueKey === data;
+    this.tree.findData(valueKey, comparer);
+  }
+}
 ```
 
 ### End User Experience
@@ -164,26 +210,29 @@ When selection is enabled, node can be selected via keyboard interaction.
 
 ## <a name='API'>3.2. API</a> 
 
-### IgxTreeNode
+### IgxTreeNodeComponent
 
-A representation of the node state
+#### Accessors
+
+**Get**
+
+  | Name           | Description                                                                  | Type               |
+  |-----------------|-------------------------------------------------------------------------------|---------------------|
+  | id              | The unique id of the tree node                                                | `string`            |
+  | parentNode      | The parent node of the current node (if any)                                  | `IgxTreeNodeComponent` |
+  | level           | The "depth" of the node. If root node - 0, if a child of parent  - `parent.level` + 1 | `number`    |
+  | tree            | A reference to the tree the node is a part of                                 | `IgxTree`           |
+  | children        | A collection of child nodes. `null` if node does not have children            |  `any[]` \| `null`  |
+  | role | The `role` attribute assigned to the rendered `igx-tree-node` DOM element    | `string` | 
 
 #### Properties
 
    | Name            | Description                                                                   | Type                |
    |-----------------|-------------------------------------------------------------------------------|---------------------|
-   | id              | The unique id of the tree node                                                | `string`            |
-   | parentId        | The unique id of the parent node, if any                                      | `string` \| `null`  |
    | expanded        | If the node is expanded                                                       | `boolean` \| `null` |
    | selected        | If the node is selected                                                       | `boolean`           |
-   | tree            | A reference to the tree the node is a part of                                 | `IgxTree`           |
-   | data            | The data bound to a node                                                      | `any`               |
-   | level           | The "depth" of the node. If root node - 0, if a child of parent  - `parent.level` + 1 | `number`    |
-   | children        | A collection of child nodes. `null` if node does not have children            |  `any[]` \| `null`  |
-   | valueKey        | The property from the bound data object that should be used for the node's ID | `string`            |
-   | textKey         | The property from the bound data object that should be used for the node's display text | `string`   |
-   | childKey        | The property from the bound data object that should be used for a node's child collection | `string` |
-   | index    | The node's index in the parent node's context | `string` |
+   | data            | The data entry that the node is visualizing. Required for searching through nodes       | `any`               |
+
 
 `IgxTree`
 
@@ -193,8 +242,7 @@ A representation of the node state
 
    | Name           | Description                                                                  | Type               |
    |-----------------|-------------------------------------------------------------------------------|---------------------|
-   | id             | The unique id of tree                                                        | `string`           |
-   | rootNodes      | The collection of root nodes of the tree                                     | `IgxTreeNode[]`    |
+   | id             | The unique id of tree  (not bound to the `id` html attribute )                 | `string`           |
 
 
 #### Properties
@@ -202,39 +250,31 @@ A representation of the node state
    | Name           | Description                                                                  | Type               |
    |-----------------|-------------------------------------------------------------------------------|---------------------|
    | selection      | The selection state of the tree                                              | `"None"` | `"BiState"` | `"Cascading"` |
-   | data           | The data bound to the tree                                                   | `any[]`            |
    | animationSettings | The setting for the animation when opening / closing a node                |  `{ openAnimation: AnimationMetadata, closeAnimation: AnimationMetadata }`                 |
-   | valueKey | The property from the bound data object that should be used for the node's ID | `string` |
-   | textKey | The property from the bound data object that should be used for the node's display text | `string` |
-   | childKey | The property from the bound data object that should be used for a node's child collection | `string` |
+   | singleBranchExpand | Whether a single or multiple of a parent's child nodes can be expanded. Default is `false` | `boolean` |
 
 #### Methods
    | Name           | Description               | Parameters             |
    |-----------------|----------------------------|-------------------------|
-   | findNode     | Returns a reference to a specified node. Param is the path to the node or the unique nodeId | `nodePath: string[] | string` |
-   | toggle       | Toggles a specified node   | `nodeId: string`          |
-   | expand       | Expands a specified node   | `nodeId: string`       |
-   | close        | Closes the IgxSelect.     | none                   |
-   | select       | Marks the specified node as selected | `nodeId: string` |
-   | deselect     | Deselects the specified node as selected | `nodeId: string` |
-   | setSelection | Sets the specified nodes as selected, clearing the previous selection | `nodeIds: string[]` |
-   | selectAll    | Sets all nodes as select. If a parent id is provided, set all child nodes as selected | `parentNodeId?: string` |
-   | deselectAll  | Deselects all nodes. If a parent id is provided, deselect all child nodes | `parentNodeId?: string` |
-   | deleteNode | Removes a node from the tree and bound data object | `nodeId: string` |
-   | addNode | Adds a node to the tree and the bound data object. If a parent node is specified, insert the new node as a child | `data: any`, `parentId?: string` |
+   | findNode     | Returns a reference to a node with specified `[data]` as an object reference. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key) | `data: any \| comparer?: (data: any, node: IgxTreeNodeComponent) => boolean` |
+   | toggle       | Toggles a specified node   | `node: IgxTreeNodeComponent`          |
+   | expand       | Expands a specified node   | `node: IgxTreeNodeComponent`       |
+   | select       | Marks the specified node as selected. Behavior depends on specified selection mode. | `node: IgxTreeNodeComponent` |
+   | deselect     | Deselects the specified node as selected. Behavior depends on specified selection mode. | `node: IgxTreeNodeComponent` |
+   | setSelection | Sets the specified nodes as selected, clearing the previous selection | `node: IgxTreeNodeComponent[]` |
  
 #### Events
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | onSelection | Emitted when item selection is changing, before the selection completes | true       | TBD |
-   | onOpening   | Emitted before the a node is opened.                                 | true       | TBD |
-   | onOpened    | Emitted after the a node is opened.                                  | false      | TBD |
-   | onClosing   | Emitted before the a node is closed.                                 | true       | TBD |
-   | onClosed    | Emitted after the a node is closed.                                  | false      | TBD |
-   | onNodeDragStart | Emitted when a node drag is stared                                  | true       | TBD |
-   | onNodeDragMove | Emitted when the cursor moves while a node dragged                                  | false       | TBD |
-   | onNodeDrop | Emitted when a node is dropped                                           | false      | TBD |
+   | selection | Emitted when item selection is changing, before the selection completes | true       | `owner: IgxTreeComponent, selectedNodes: IgxTreeComponent[]` |
+   | nodeOpening   | Emitted before the a node is opened.                                 | true       | `node: IgxTreeNodeComponent, owner: IgxTreeComponent, cancel: boolean` |
+   | nodeOpened    | Emitted after the a node is opened.                                  | false      | `node: IgxTreeNodeComponent, owner: IgxTreeComponent` |
+   | nodeClosing   | Emitted before the a node is closed.                                 | true       | `node: IgxTreeNodeComponent, owner: IgxTreeComponent, cancel: boolean` |
+   | nodeClosed    | Emitted after the a node is closed.                                  | false      | `node: IgxTreeNodeComponent, owner: IgxTreeComponent` |
+   | nodeDragStart | Emitted when a node drag is stared                                  | true       | `IDragStartEventArgs & { node: IgxTreeNodeComponent }` |
+   | nodeDragMove | Emitted when the cursor moves while a node dragged                   | true       | `IDragMoveEventArgs & { node: IgxTreeNodeComponent }` |
+   | nodeDrop | Emitted when a node is dropped                                           | false      | `IDragDropEventArgs & { node: IgxTreeNodeComponent }` |
 
 # <a name='tests'>4. Test Scenarios
 ## <a name='automation'> 4.1. Automation
@@ -245,10 +285,20 @@ TBD
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
-[Tree Aria example](https://www.w3.org/TR/wai-aria-practices/examples/treeview/treeview-2/treeview-2a.html) which ed
+[Tree Aria example](https://www.w3.org/TR/wai-aria-practices/examples/treeview/treeview-2/treeview-2a.html)
+
+An `igx-tree` will have `role="tree"`. `aria-labelledby` should be manually added if there is a label/ heading associated w/ the tree.
+
+An `igx-tree-node`'s child will be held in a container w/ `role="group"`.
+
+An `igx-tree-node` will have `role="treeitem"` if there is **no** link w/ `igxTreeNodeLink` directive specified in it.
+If there is such a link, the `role="treeitem"` will go on the link (as it is the interactable component of the node).
+
+A node's expanded state will be properly reflected in the node's `aria-expanded` attribute.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-None, as of now
+The `igx-tree` does not support recursively creating the `igx-tree-nodes` via template. This is a limitation in place because of a [bug](#link) in the Angular framework.
+The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth needs to be visualized, you could use the [`igx-tree-grid`]()
 
 ## <a name='references'>7. References</a>
 [IgxTree Issue](https://github.com/IgniteUI/igniteui-angular/issues/7475)
