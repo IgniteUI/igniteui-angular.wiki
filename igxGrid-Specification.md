@@ -47,6 +47,7 @@
 | 1.1       | Stefan Ivanov       | Mar 26, 2020     | Updating keyboard navigation section |
 | 1.2       | Nadia Robakova      | Apr 01, 2020     | Updating keyboard navigation test plan with header navigation |
 | 1.3       | Zdravko Kolev       | Dec 18, 2020     | Update wiki based on new active node changes    |
+| 1.3       | Zdravko Kolev       | Feb 02, 2021     | '-ed' and '-ing' events change    |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -675,6 +676,36 @@ Cell in edit mode, the tab navigation will go through all editable cells, till t
 | onScroll | Emitted when grid is scrolled vertically or horizontally. |
 | activeNodeChange | Emitted when the active node of the grid is changed. |
 
+Changes as of February 2nd, 2021:
+
+
+⚠ Behavioral changes
+🆕 New stuff
+
+Еvent | Interface
+-- | --
+sorting   🆕 | ISortingEventArgs   🆕
+filtering 🆕 | IFilteringEventArgs   🆕
+onPaging 🆕 | IPagingEventArgs🆕
+onColumnPinning ⚠ | IPinColumnCancellableEventArgs   🆕
+columnVisibilityChanging   🆕 | IColumnVisibilityChangingEventArgs 🆕
+columnResizing   🆕 | IColumnResizingEventArgs 🆕
+onColumnMovingStart | IColumnMovingStartEventArgs
+onColumnMoving | IColumnMovingEventArgs
+ |  
+onSortingDone | ISortingExpression   \| Array<ISortingExpression>
+onFilteringDone | IFilteringExpressionsTree
+onPagingDone ⚠ | IPageEventArgs
+columnPinned 🆕 | IPinColumnEventArgs
+onColumnVisibilityChanged | IColumnVisibilityChangedEventArgs
+onColumnResized | IColumnResizeEventArgs
+onColumnMovingEnd | IColumnMovingEndEventArgs
+
+Notes: All '-ing' events interfaces will extend `IBaseEventArgs` and `CancelableEventArgs`
+⚠ Behavioral changes:
+- `pageChange` is now hidden, and exposes a message to use `onPagingDone` instead.
+- `onPagingDone` will be emitted AFTER the operation has completed
+- `onColumnPinning` to emit `IPinColumnCancellableEventArgs`, instead of `IPinColumnEventArgs`. `isPinned` in both "ing" and "ed" events will contain the current pin state of the column.
 
 ### IgxGridRowComponent
 
