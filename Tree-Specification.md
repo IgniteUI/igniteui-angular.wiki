@@ -298,7 +298,7 @@ A node's expanded state will be properly reflected in the node's `aria-expanded`
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 The `igx-tree` does not support recursively creating the `igx-tree-nodes` via template. This is a limitation in place because of a [bug](#link) in the Angular framework.
-The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth needs to be visualized, you could use the [`igx-tree-grid`]()
+The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth needs to be visualized, you could use the [`igx-tree-grid`](https://github.com/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
 
 ## <a name='references'>7. References</a>
 [IgxTree Issue](https://github.com/IgniteUI/igniteui-angular/issues/7475)
