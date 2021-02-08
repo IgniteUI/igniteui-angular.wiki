@@ -292,13 +292,14 @@ An `igx-tree` will have `role="tree"`. `aria-labelledby` should be manually adde
 An `igx-tree-node`'s child will be held in a container w/ `role="group"`.
 
 An `igx-tree-node` will have `role="treeitem"` if there is **no** link w/ `igxTreeNodeLink` directive specified in it.
-If there is such a link, the `role="treeitem"` will go on the link (as it is the interactable component of the node).
+If there is such a link (`a` tag), the `role="treeitem"` will go on the link (as it is the interactable component of the node).
 
 A node's expanded state will be properly reflected in the node's `aria-expanded` attribute.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 The `igx-tree` does not support recursively creating the `igx-tree-nodes` via template. This is a limitation in place because of a [bug](#link) in the Angular framework.
-The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth needs to be visualized, you could use the [`igx-tree-grid`](https://github.com/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
+All of the nodes should be declared manually, meaning if you intend to visualize a very deep hierarchy, this would impact the size of your template file.
+The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth and homogenous data needs to be visualized, you could use the [`igx-tree-grid`](https://github.com/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
 
 ## <a name='references'>7. References</a>
 [IgxTree Issue](https://github.com/IgniteUI/igniteui-angular/issues/7475)
