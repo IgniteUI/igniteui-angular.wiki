@@ -190,8 +190,8 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
 
 * ARROW DOWN moves to the next visible node. Does nothing if on the LAST node.
 * ARROW UP moves to the previous visible node. Does nothing if one the FIRST node.
-* TAB performs the same as ARROW DOWN. If on the FIRST node, moves to the next element w/ tabIndex outside of the tree.
-* SHIFT + TAB performs the same as ARROW UP. If on the LAST node, moves to the previous element w/ tabIndex outside of the tree.
+* TAB performs the same as ARROW DOWN. If on the LAST node, moves to the next element w/ tabIndex outside of the tree.
+* SHIFT + TAB performs the same as ARROW UP. If on the FIRST node, moves to the previous element w/ tabIndex outside of the tree.
 * HOME navigates to the FIRST node.
 * END navigates to the LAST node.
 * ARROW RIGHT on an **expanded** parent node navigates to the first child of the node.
