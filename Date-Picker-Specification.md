@@ -285,6 +285,8 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 
 The `IgxDatePickerComponent` is decorated with the following properties:
 
+> Input ARIA
+
 - `role` is `combobox`
 - `aria-haspopup` is `dialog`
 - `aria-expanded` - which shows if the calendar container is visible
@@ -294,6 +296,10 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 	- in `dialog` mode it has a prompt text such as `Choose Date` if there is no selected date; selecting any date from the calendar will change that to `Change Date` as well as the currently chosen date which is in the picker's specified format
 	- in `dropdown` mode it holds the `Choose Date` prompt and after selecting a date from the calendar will change to `Change Date`; it should also be excluded from the `TAB` sequence
 - `aria-required` is `true` if the picker has been marked as required
+
+> Dialog ARIA
+  - role="dialog"
+  - trap the focus inside the dialog (until ECS) (implement that in the overlay).
 
 > **RTL Support**
 
