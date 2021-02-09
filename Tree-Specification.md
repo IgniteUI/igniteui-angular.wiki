@@ -284,6 +284,8 @@ When selection is enabled, node can be selected via keyboard interaction.
   - Should only render nodes inside of tree (no other elements)
   - Should support multiple levels of nesting (igx-tree-node under igx-tree-node)
   - Should not render collapsed node's children
+  - Should not render expand indicator if node has no children
+  - Should not render default select indicator if selection mode is `'None'`
   - Should render default indicator for expansion properly depending on node state
   - Should render default select marker properly depending on node state
   - Should accept template for expansion indicator
@@ -296,7 +298,6 @@ When selection is enabled, node can be selected via keyboard interaction.
   - Should collapse sibling nodes when `singleBranchExpand === true`
 
 ### Selection
-  - Should change default node template based on selection (no indicators if 'None')
   - Should be able to change selection type to all 3 options ('None' (default), 'BiState', 'Cascading')
 
 #### BiState
