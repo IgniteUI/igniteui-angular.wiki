@@ -75,6 +75,7 @@ The date editor directive supports the following user scenarios:
 - **Story 11**: I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected portion. (app scenario / input group integration?)
 - **Story 12**: I want to clear the entered value in the input using a `clear` button. (app scenario?)
 - **Story 13**: I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background / text coloring. (input group integration?)
+- **Story 14**: I want to be able to use the mouse wheel to to spin date portions. The spinning should occur on the current cursor position.
 
 ### <a id='as-a-developer'>As a developer</a>
 #### P0
