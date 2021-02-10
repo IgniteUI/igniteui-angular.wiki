@@ -10,6 +10,8 @@
  - [Boolean data type](#bool-type)
  - [Currency data type](#currency-type)
 3. [Functionality](#functionality)
+4. [Test plans](#test-plans)
+ - [Currency type](#currency-type-test-plan)
 
 ### Owned by
 **Team Name - Team Leader Name**
@@ -28,6 +30,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 0.1     | Yoanna Ivanova                     | Date              | Initial Draft                             |
 | 1.0     | Zdravko Kolev                      | 02/03/2021        | Currency data type column                 |
+| 1.1     | Zdravko Kolev                      | 02/10/2021        | Currency data test plan                 |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -126,67 +129,79 @@ The different default templates for various types of data shown in different col
 
 ### <a id='currency-type'>Currency data type</a>
 
-**Developer stories:**
+### _Developer stories_
 
-- Story 1: As a developer, I want to have the currency value display as dollar, euro or any other currency based on [`currencyCode`, `symbol` or `symbol-narrow`](https://angular.io/api/common/CurrencyPipe#currencypipe):
+#### **Story 1:** As a developer, I want to have the currency value displayed with dollar, euro or any other currency sign based on set **app LOCALE_ID** or **grid.locale**:
 
-```html
-<p>{{Value | currency:'INR':'code'}}</p>
 
-<!--output 'CA$100.23'-->
-<p>{{Value | currency:'CAD':'symbol'}}</p>
+**LOCALE_ID**
 
-<!--output '$100.23'-->
-<p>{{Value |currency:'CAD':'symbol-narrow'}}</p>
+```ts
+import { LOCALE_ID } from '@angular/core';
+...
 
-<!--output '₹100.23'-->
-<p>{{Value |currency:'INR':'symbol-narrow'}}</p>
+ @Component({
+    selector: 'app-component.sample',
+    templateUrl: 'grid-component.sample.html',
+    providers: [{provide: LOCALE_ID, useValue: 'fr-FR' }]
+})
 
-<!--output 'Indian Rupee100.23'-->
-<p>{{Value | currency:'INR':'Indian Rupee'}}</p>
-```
-Few countries like Canada have two currency codes like symbol CA$ and symbol-narrow $. If the country locale does not have symbol-narrow, default symbol will be displayed.
-
-Indian rupee does not have symbol-narrow so the default rupee symbol displayed.
-
-If I want to display my own custom name as symbol I should pass symbol as a parameter as shown in last example. I am passing ‘Indian Rupee’ as display parameter.
-
-- Story 2:  As a developer I want to be able to customize the decimal point of the currency value by passing a digitInfo parameter.
-
-The syntax of the digitInfo parameter should be: “numberOfInteger:minimumFractions-maxFractions”.
-
-```html
-<!--output '₹0,100.35'-->
-<p>{{Value |currency:'INR':'symbol':'4.2-2'}}</p>
-
-<!--output '₹100.2'-->
-<p>{{Value |currency:'INR':'symbol':'3.1-1'}}</p>
 ```
 
-Angular Currency Pipe by default displays two decimal points irrespective of currency type. 
+**Result:**
 
-- Story 3: As a developer I want to be able to pass a `local` format as parameter:
+![Initial state](https://i.ibb.co/9cGBd7B/1.jpg)
+
+**Set Grid's locale**
 
 ```html
-<!--output '0 100,23 $CA'-->
-<p>{{Value | currency:'CAD':'symbol':'4.2-2':'fr'}}</p>
-
-<!--output '100,23 $CA'-->
-<p>{{Value | currency:'CAD':'symbol':'3.2-2':'fr'}}</p>
+<igx-grid [locale]="'fr-FR'" [data]="data">
+</igx-grid>
 ```
 
-- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+#### **Story 2:**  As a developer I want to be able to customize the 'decimal point (digitsInfo)', 'currencyCode' and 'display' of the currency value by passing a format options - leveraging the [pipeArgs] column input.
+
+```ts
+public options = {
+  digitsInfo: '3.4-4',
+  currencyCode: 'USD',
+  display: 'symbol-narrow'
+};
+public formatOptions = this.options;
+```
 
 ```html
-<igx-grid (onColumnInit)="init($event, t)" #grid1 [data]="data | async" [autoGenerate]="true"></igx-grid>
-<br />
+<igx-column field="UnitsInStock" 
+    [pipeArgs]="formatOptions" 
+    [dataType]="'currency'">
+</igx-column>
+```
+
+Result without `pipeArgs`:
+
+![Without pipeArgs](https://i.ibb.co/fDJKn45/3.jpg)
+
+
+Result with `pipeArgs`:
+
+![With set pipeArgs](https://i.ibb.co/1T1Zmz2/2.jpg)
+
+
+#### **Story 3:** As a developer, I want to be able to see the currency symbol while editing a cell. The position is based on the `locale` value (left or right). Image:
+
+![In edit mode](https://i.ibb.co/LCR8cWW/4.jpg)
+
+#### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+
+```html
+<igx-grid #grid1 [data]="data | async" [autoGenerate]="true"></igx-grid>
 
 <!-- Through template with the Angular currency pipe -->
-<ng-template #t let-value>
+<ng-template let-value>
   {{ value | currency:'USD':'symbol':'1.0-0'}}
 </ng-template>
 ```
-- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+#### **Story 5:** As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```ts
   // Through column formatter property
@@ -205,10 +220,19 @@ Angular Currency Pipe by default displays two decimal points irrespective of cur
     }
 ```
 
-**End-user stories:**
 
-- Story 1: Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
-- Story 2: Аs an end-user, I want to be able to edit the current value of a currency column so that I can change the value.
+### _End-user stories_
+
+#### **Story 1:** Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
+#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a currency column so that I can change the value.
+
+#### **Story 3:** As an end-user, I want to see the currency format applied to the Summary row. Image:
+
+![Initial state](https://i.ibb.co/7zqTx2Q/5.jpg)
+
+#### **Story 4:** As an end-user, I want to see the currency format applied to the Filtering UI. Image:
+
+![Initial state](https://i.ibb.co/cDTGR0C/6.jpg)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -273,3 +297,56 @@ Upon double click on the cell, the users enter edit mode.
 ![Compact](https://i.ibb.co/zm2NysM/compact.jpg)
 
 * There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
+
+##  <a id='test-plans'>4. Test plans</a>
+
+### <a id='currency-type-test-plan'>Currency type test plan</a>
+
+1. Verify euro currency sign is present after `grid.locale` property is set to 'fr-FR'
+
+2. Verify changing of the currency sign after using a different `grid.locale` - for example 'en-US' value.
+
+3. Verify a proper set of pipeArgs, example:
+
+```ts
+public options = {
+  digitsInfo: '3.4-4',
+  currencyCode: 'USD',
+  display: 'symbol-narrow'
+};
+public formatOptions = this.options;
+```
+
+```html
+<igx-column [pipeArgs]="formatOptions" [dataType]="'currency'">
+</igx-column>
+```
+
+4. Verify that [formatter] takes precedence over [pipeArgs] when both are set:
+
+```ts
+public options = {
+  digitsInfo: '2.4-4',
+  currencyCode: 'USD',
+  display: 'symbol-narrow'
+};
+public formatOptions = this.options;
+
+public formatCurrency(value: number) {
+  return '$$' + value.toFixed(3);
+}
+```
+
+```html
+<igx-column field="UnitsInStock" 
+      [pipeArgs]="formatOptions"
+      [dataType]="'currency'"
+      [formatter]="formatCurrency">
+  </igx-column>
+```
+
+5. Verify that the summary rows have applied formatting based on `locale` and/or `pipeArgs`.
+
+6. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
+
+7. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
