@@ -282,7 +282,7 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 > Dialog ARIA
  - spinbutton + label (either label should read the hour/minute or the entire time)
  - role="dialog"
- - trap the focus inside the dialog (until ECS) (implement that in the overlay).
+ - trap the focus inside the dialog (until ESC) (implement that in the overlay).
 
 > **RTL Support**
 
