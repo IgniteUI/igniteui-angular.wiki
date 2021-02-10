@@ -268,6 +268,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 
 The `IgxTimePickerComponent` is decorated with the following properties:
 
+> Input ARIA
 - `role` is `combobox`
 - `aria-haspopup` is `dialog`
 - `aria-expanded` - indicates the expanded state of the dropdown
@@ -277,6 +278,11 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 	- in `dialog` mode it has a prompt text such as `Choose Time` if there is no selected date; selecting any time portion from the calendar will change that to `Change Time` as well as the currently chosen time which is in the picker's specified format
 	- in `dropdown` mode it holds the `Choose Time` prompt and after selecting a time from the calendar will change to `Change Time`; it should also be excluded from the `TAB` sequence
 - `aria-required` - indicates whether the picker is required
+
+> Dialog ARIA
+ - spinbutton + label (either label should read the hour/minute or the entire time)
+ - role="dialog"
+ - trap the focus inside the dialog (until ESC) (implement that in the overlay).
 
 > **RTL Support**
 

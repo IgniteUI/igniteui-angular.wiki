@@ -24,6 +24,7 @@
 |--------:|--------------------|----------------|--------------------------------------------------|
 | 0.1     | Viktor Slavov      | Jan 27, 2021   | Initial Draft                                    |
 | 0.2     | Viktor Slavov      | Feb 8, 2021    | Update Initial Draft                             |
+| 0.3     | Viktor Slavov      | Feb 9, 2021    | Add Test Scenario Outline                        |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -218,12 +219,12 @@ When selection is enabled, node can be selected via keyboard interaction.
 
   | Name           | Description                                                                  | Type               |
   |-----------------|-------------------------------------------------------------------------------|---------------------|
-  | id              | The unique id of the tree node                                                | `string`            |
+  | id              | The unique id of the tree node. Used for state management and selection.      | `string`            |
   | parentNode      | The parent node of the current node (if any)                                  | `IgxTreeNodeComponent` |
   | level           | The "depth" of the node. If root node - 0, if a child of parent  - `parent.level` + 1 | `number`    |
   | tree            | A reference to the tree the node is a part of                                 | `IgxTree`           |
   | children        | A collection of child nodes. `null` if node does not have children            |  `any[]` \| `null`  |
-  | role | The `role` attribute assigned to the rendered `igx-tree-node` DOM element    | `string` | 
+  | role            | The `role` attribute assigned to the rendered `igx-tree-node` DOM element    | `string` | 
 
 #### Properties
 
@@ -234,7 +235,7 @@ When selection is enabled, node can be selected via keyboard interaction.
    | data            | The data entry that the node is visualizing. Required for searching through nodes       | `any`               |
 
 
-`IgxTree`
+### IgxTreeComponent
 
 #### Accessors
 
@@ -278,10 +279,49 @@ When selection is enabled, node can be selected via keyboard interaction.
 
 # <a name='tests'>4. Test Scenarios
 ## <a name='automation'> 4.1. Automation
-TBD
+### Basic
+  - Should render tree w/ nodes
+  - Should only render nodes inside of tree (no other elements)
+  - Should support multiple levels of nesting (igx-tree-node under igx-tree-node)
+  - Should not render collapsed node's children
+  - Should not render expand indicator if node has no children
+  - Should not render default select indicator if selection mode is `'None'`
+  - Should render default indicator for expansion properly depending on node state
+  - Should render default select marker properly depending on node state
+  - Should accept template for expansion indicator
+  - Should accept template for select marker
+
+### Expand/Collapse
+  - Should collapse nodes
+  - Should expand nodes
+  - Should collapse all child nodes when collapsing a node
+  - Should collapse sibling nodes when `singleBranchExpand === true`
+
+### Selection
+  - Should be able to change selection type to all 3 options ('None' (default), 'BiState', 'Cascading')
+
+#### BiState
+  - Should select nodes
+  - Should deselect nodes
+  - Should be able to set the node selection and clear the previous selection (`setSelection`)
+
+#### Cascading
+  - Partially selected parents should have the default indicator render as `indeterminate`
+  - Selecting a node should select its children
+  - Selecting a child should mark its parent node as partially selected
+  - Selecting the last non-selected child should mark the parent as selected
+  - Deselecting a selected child under a selected parent should mark the parent as partially selected
+
+### Keyboard Navigation
+See [navigation](#navigation)
+
+### Aria
+See [aria-support](#aria-support)
+  - Rendered tree and nodes have expected aria attributes
+  - Passing a link child in a node w/ `igxTreeNodeLink` directive should change aria roles of the the node
 
 ## <a name='manual'> 4.2. Manual
-TBD
+
 
 ## <a name='aria-support'>5. ARIA Support</a>
 
