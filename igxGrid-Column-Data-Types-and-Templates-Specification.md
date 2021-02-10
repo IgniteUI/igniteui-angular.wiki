@@ -194,13 +194,15 @@ Result with `pipeArgs`:
 #### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```html
-<igx-grid #grid1 [data]="data | async" [autoGenerate]="true"></igx-grid>
+<igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'currency'"></igx-grid>
 
 <!-- Through template with the Angular currency pipe -->
 <ng-template let-value>
   {{ value | currency:'USD':'symbol':'1.0-0'}}
 </ng-template>
 ```
+
+**Note:** The custom template should take precedence over the column data type.
 #### **Story 5:** As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```ts
@@ -220,7 +222,7 @@ Result with `pipeArgs`:
     }
 ```
 
-
+**Note:** The [formatter] should take precedence over the column data type.
 ### _End-user stories_
 
 #### **Story 1:** Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
@@ -232,7 +234,7 @@ Result with `pipeArgs`:
 
 #### **Story 4:** As an end-user, I want to see the currency format applied to the Filtering UI. Image:
 
-![Initial state](https://i.ibb.co/cDTGR0C/6.jpg)
+![Initial state](https://i.ibb.co/djt6QGK/7.jpg)
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -322,31 +324,8 @@ public formatOptions = this.options;
 </igx-column>
 ```
 
-4. Verify that [formatter] takes precedence over [pipeArgs] when both are set:
+4. Verify that the summary rows have applied formatting based on `locale` and/or `pipeArgs`.
 
-```ts
-public options = {
-  digitsInfo: '2.4-4',
-  currencyCode: 'USD',
-  display: 'symbol-narrow'
-};
-public formatOptions = this.options;
+5. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
 
-public formatCurrency(value: number) {
-  return '$$' + value.toFixed(3);
-}
-```
-
-```html
-<igx-column field="UnitsInStock" 
-      [pipeArgs]="formatOptions"
-      [dataType]="'currency'"
-      [formatter]="formatCurrency">
-  </igx-column>
-```
-
-5. Verify that the summary rows have applied formatting based on `locale` and/or `pipeArgs`.
-
-6. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
-
-7. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
+6. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
