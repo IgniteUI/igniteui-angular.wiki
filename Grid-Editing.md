@@ -107,15 +107,6 @@ While editing if the following action occurs it will:
 | Delete row |        ❌         |       ✔       |    ✔   |      ❌        |
 
 
-OLD OLD OLD
-  * Without commiting the changes
-    * On key press `Escape`
-    * When you perform **sorting**, **filtering**, **searching** and **hiding operations**
-  * Commiting the changes
-    * On key press `Enter`
-    * On key press `F2`
-    * When perform **paging**, **resizing**, **pinning** and **moving** operations.
-
 # Cell Editing
 
 Enabled if the column is set to be `editable`.
