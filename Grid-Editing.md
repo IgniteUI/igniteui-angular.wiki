@@ -84,6 +84,29 @@ with the default editing templates provided by the grid and/or the ones supplied
 
 # Common behaviors
 ### Exit edit mode
+
+While editing if the following action occurs it will:
+
+|  Feature   | Keep in edit mode | Exit edit mode | Commit | Does not commit |
+|------------|-------------------|----------------|--------|-----------------|
+| Filtering  |        ❌         |       ✔       |    ❌  |       ✔        |
+| Sorting    |        ❌         |       ✔       |    ❌  |       ✔        |
+| Paging     |        ❌         |       ✔       |    ❌  |       ✔        |
+| Moving     |        ❌         |       ✔       |    ❌  |       ✔        |
+| Pinning    |        ❌         |       ✔       |    ❌  |       ✔        |
+| Hiding     |        ❌         |       ✔       |    ❌  |       ✔        |
+| Group By   |        ❌         |       ✔       |    ❌  |       ✔        |
+| Resizing   |        ✔          |       ❌      |    ❌  |       ❌       |
+| Enter      |        ❌         |       ✔       |    ✔   |      ❌        |
+| Escape     |        ❌         |       ✔       |    ❌  |       ✔        |
+| F2         |        ❌         |       ✔       |    ✔   |      ❌        |
+| Tab click  |        ❌         |       ✔       |    ✔   |      ❌        |
+| Cell click |        ❌         |       ✔       |    ✔   |      ❌        |
+| Add new row|        ❌         |       ✔       |    ✔   |      ❌        |
+| Delete row |        ❌         |       ✔       |    ✔   |      ❌        |
+
+
+OLD OLD OLD
   * Without commiting the changes
     * On key press `Escape`
     * When you perform **sorting**, **filtering**, **searching** and **hiding operations**
