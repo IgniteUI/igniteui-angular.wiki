@@ -33,9 +33,11 @@
 
 ## <a name='overview'>1. Overview</a>
 
-Provide an Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display and input formats are customizable.
+`IgxDatePicker` - Angular native date picker widget that uses the `igx-calendar` and lets users input or select a date value. The display and input formats are customizable.
 
-If the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field.
+When the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field. `IgxDatePicker` displays in a dropdown mode by default.
+
+Also, the user experience includes a read-only input that holds a single date in the following format by default - MM/dd/yyyy. Clicking on the input will result in a dialog pop-up that will hold a calendar from which an end-user may select a value.
 
 Here is the basic definition of an `igx-date-picker`:
 ```html
@@ -44,21 +46,21 @@ Here is the basic definition of an `igx-date-picker`:
 </igx-date-picker>
 ```
 
-The default user experience includes a read-only input that holds a single date in the following format - `MM/dd/yyyy`. Clicking on the input will result in a dropdown pop-up that will hold a calendar from which an end-user may select a value.
-
 ### Objectives
 
 - Selecting a date from the calendar
-- Dropdown and dialog modes for the calendar
-- Typing, pasting, dragging, and dropping a date string (in a pre-defined format) into the editor
-- Support for min and max dates
+- Dropdown mode (by default) and dialog mode for the calendar
+- Typing, pasting, dragging, and dropping a date string (in a pre-defined format) into the editor (dropdown mode)
+- Support for min and max date/month
 - Model binding and custom validation
 - Customizable formats for the mask in and outside of edit mode
+- Localization and custom date formatting support
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
-- Ability to change the orientation of the calendar's header - horizontal or vertical (dialog mode)
+- Ability to change the orientation of the calendar's header (dialog mode only) - horizontal or vertical.
 - Keyboard navigation in the calendar
-- Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, week numbers
+- Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, display week numbers
 - Customizable positioning and open/close animation of the calendar
+- Customizable action buttons
 - ARIA support
 
 ### Changing the label
@@ -108,35 +110,48 @@ All user stories must be satisfied.
 
 **Developer stories:**
 
- - Story 1: I want to be able to implement a shortcut for the current day.
- - Story 2: I want to be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
- - Story 3: I want to be able to set the starting/first day of the week and the date format based on their locale.
- - Story 4: I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
- - Story 5: I want to have a default template that does not require any additional configuration.
- - Story 6: I want to be able to bind `ngModel` to the date picker.
- - Story 7: I want to be able to provide custom formatting functionality.
- - Story 8: I want to be able to set a label in the editor.
- - Story 9: I want to be able to set a placeholder in the editor.
+ - Story 1: As a developer, I want to be able to implement a shortcut for the current day.
+ - Story 2: As a developer, I want to be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
+ - Story 3: As a developer, I want to be able to set the first day of the week (Sunday or Monday) and the date format based on their locale.
+ - Story 4: As a developer, I want to be able to show or hide week numbers.
+ - Story 5: As a developer, I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
+ - Story 6: As a developer, I want to have a default template that does not require any additional configuration.
+ - Story 7: As a developer, I want to be able to bind `ngModel` to the date picker.
+ - Story 8: As a developer, I want to be able to provide custom formatting functionality.
+ - Story 9: As a developer, I want to be able to set a label in the editor.
+ - Story 10: As a developer, I want to be able to set a placeholder in the editor.
+ - Story 11: As a developer, I want to be able to set the display mode.
+ - Story 12: As a developer, I want to be able to set the number of displayed months in the calendar.
+ - Story 13: As a developer, I want to be able to add custom action buttons apart from the predefined.
+ - Story 14: As a developer, I want to be able to customize the input group look.
+ - Story 15: As a developer, I want to be able to set the localization to be controlled through its locale input.
+ - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
+ - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
+ - Story 18: As a developer, I want to be able to implement keyboard navigation in the editor.
 
 **End-user stories:**
 
- - Story 1: I want to be able to visually identify what day it is today – a day of the week, date of the month.
- - Story 2: I want to be able to visually differentiate the selected date.
- - Story 3: I want to be able to visually differentiate business, weekend, and disabled days.
- - Story 4: I want to be able to navigate to upcoming and past months and years in different ways. (scroll, swipe, arrows, keyboard).
- - Story 5: I want to be able to navigate the calendar with the keyboard.
- - Story 6: I want to be able to edit dates in the editor (dropdown mode).
- - Story 7: I want to be informed if the dates I've entered are valid and within range (if such is specified).
+ - Story 1: As an end-user, I want to be able to visually identify what day it is today – a day of the week, date of the month, year.
+ - Story 2: As an end-user, I want to be able to select a date from the calendar.
+ - Story 3: As an end-user, I want to be able to visually differentiate the selected date.
+ - Story 4: As an end-user, I want to be able to visually differentiate business, weekend, disabled, and special days.
+ - Story 5: As an end-user, I want to be able to navigate to upcoming and past days, months, and years in different ways (scroll, swipe, arrows, keyboard).
+ - Story 6: As an end-user, I want to be able to navigate the calendar with the keyboard.
+ - Story 7: As an end-user, I want to be able to edit dates in the editor (dropdown mode only).
+ - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
 
 ## <a name='functionality'>3. Functionality</a>
 
 - Date input or selection
-    - If the picker is in a dropdown mode, selecting a date from its calendar will automatically fill in the input field with the corresponding value after which the dropdown is collapsed. If the picker is in a dialog mode, the user will have to press the confirmation button (by default `OK`) which will then fill in the value in the editor. Pressing the `CANCEL` (by default) button will revert any selection made. Both of these buttons will result in the dialog hiding when pressed.
+    - When `IgxDatePicker` is in a dropdown mode (default mode), the user can either type a date in the input field or select a date from its calendar that automatically fills in the input field with the corresponding value after which the dropdown is collapsed. In dialog mode, the input is read-only so the user can select a date from its calendar that will lead to closing the dialog automatically. The `IgxDatePicker` can display a `TODAY` button (by default) that selects today's date and a `CANCEL` button (by default) that closes in and keeps the current selection. Both of these buttons will result in hiding the dropdown and dialog when pressed.
 - Calendar
     - Year/Month/Day navigation 
-    - Today’s Date Highlight
-    - leading/trailing month days (configurable)
-    - First day of the week configuration support 
+    - Today’s date highlight
+    - Leading/trailing month days (configurable)
+    - First day of the week (configurable)
+    - Week numbers
+    - Multi view mode
+    - Header (dialog mode only)
 - Custom date display format
     - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
@@ -145,11 +160,35 @@ All user stories must be satisfied.
 
 3.1. End-User Experience
 
-A user can select a date from the calendar, be it in dropdown or dialog mode. In dialog mode the input will always be read-only and clicking anywhere on it will open the dialog. In dropdown mode, a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown menu is achieved through a key combination or by clicking on the toggle icon.
+A user can select a date from the calendar, be it in dropdown (default) or dialog mode. In dropdown mode, a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown is achieved through a key combination or by clicking on the toggle icon. In dialog mode the input will always be read-only and clicking anywhere on it will open the dialog. A calendar's header appears only in dialog mode displayed in a horizontal or vertical orientation.
+
+Input with a selected date (date display format by default)
+
+![](https://i.ibb.co/T2JR4mc/Filled-input.png)
+
+Editable Input in Dropdown Mode
+
+![](https://i.ibb.co/FXySRWL/Editable-Input-in-Dropdown-Mode.png)
+
+Dropdown Mode (default) Date Picker with buttons
+
+![](https://i.ibb.co/SRz4RBz/Dropdown-Mode-default-Date-Picker.png)
+
+Dialog Mode Date Picker (calendar's header in horizontal orientation)
+
+![](https://i.ibb.co/XJHKzf7/Dialog-Mode-Date-Picker.png)
+
+Dialog Mode (calendar's header in vertical orientation)
+
+![](https://i.ibb.co/N2vBXZj/Dialog-Mode-Vertical.png)
+
+Multi-view mode
+
+![](https://i.ibb.co/gTZmFjz/Multi-View-Mode.png)
 
 3.2. Developer Experience
 
-By default, the date picker will be in a dialog state with a read-only input. Templating of icons and placeholders is achieved through content projection.
+By default, the date picker will be in editable dropdown mode. Templating of icons and placeholders is achieved through content projection.
 
 3.3. Globalization/Localization
 
@@ -159,9 +198,12 @@ By default, the date picker will be in a dialog state with a read-only input. Te
 
 |Keys|Description|
 |----|-----------|
-|<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the drop-down calendar and focuses it |
-|<kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the drop-down and focuses the last focused input field |
-|<kbd>Esc</kbd> | Closes the drop-down and focuses the last focused input field |
+| <kbd>Space</kbd> | Opens the dropdown calendar and focuses it |
+| <kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown calendar and focuses it |
+| <kbd>Esc</kbd> | Closes the dropdown and focuses the last focused input field |
+| <kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown and focuses the last focused input field |
+| Focus on a date part + <kbd>&uarr;</kbd> | Increments a date part |
+| Focus on a date part + <kbd>&darr;</kbd> | Decrements a date part |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification#keyboard-navigation)
 
