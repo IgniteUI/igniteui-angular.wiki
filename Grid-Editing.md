@@ -34,7 +34,8 @@
 | 1.1       | Zdravko Kolev       | Mar 13, 2019 | Updating Exit edit mode section           |
 | 1.2       | Nadia Robakova      | Mar 23, 2019 | Updating Exit edit mode section           |
 | 1.3       | Damyan Petev        | Aug 28, 2020 | Events and sequence updates               |
-| 1.3       | Alex Kamenov        | Sep 18, 2020 | Tests: Events and sequence updates        |
+| 1.4       | Alex Kamenov        | Sep 18, 2020 | Tests: Events and sequence updates        |
+| 1.5       | Zdravko Kolev       | Feb 22, 2021 | Add exit edit mode capabilities           |
 
 # Overview
 
