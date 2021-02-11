@@ -9,9 +9,11 @@
  - [Date data type](#date-type)
  - [Boolean data type](#bool-type)
  - [Currency data type](#currency-type)
+ - [Percent data type](#percent-type)
 3. [Functionality](#functionality)
 4. [Test plans](#test-plans)
  - [Currency type](#currency-type-test-plan)
+ - [Percent type](#percent-type-test-plan)
 
 ### Owned by
 **Team Name - Team Leader Name**
@@ -226,7 +228,7 @@ Result with `pipeArgs`:
 ### _End-user stories_
 
 #### **Story 1:** Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
-#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a currency column so that I can change the value.
+#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a currency column.
 
 #### **Story 3:** As an end-user, I want to see the currency format applied to the Summary row. Image:
 
@@ -235,6 +237,63 @@ Result with `pipeArgs`:
 #### **Story 4:** As an end-user, I want to see the currency format applied to the Filtering UI. Image:
 
 ![Initial state](https://i.ibb.co/djt6QGK/7.jpg)
+
+### <a id='percent-type'>Percent data type</a>
+
+### _Developer stories_
+
+#### **Story 1:** As a developer, I want to have the cell value displayed with percent (%) symbol when the column dataType is set to 'percent':
+
+#### **Story 2:**  As a developer I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input.
+
+
+```ts
+public options = {
+  digitsInfo: '1.4-4'
+};
+public formatOptions = this.options;
+```
+
+```html
+<igx-column field="UnitsInStock" 
+    [pipeArgs]="formatOptions" 
+    [dataType]="'percent'">
+</igx-column>
+```
+
+Result without `pipeArgs`:
+
+![Without pipeArgs]()
+
+
+Result with `pipeArgs`:
+
+![With set pipeArgs]()
+
+#### **Story 3:** As a developer, I want to be able to see the percent symbol while editing a cell. Image:
+
+![In edit mode]()
+
+#### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template.
+
+**Note:** The custom template should take precedence over the column data type.
+
+#### **Story 5:** As a developer I want to still be able to pass a custom currency pipe through a column formatter
+
+**Note:** The [formatter] should take precedence over the column data type.
+
+### _End-user stories_
+
+#### **Story 1:** Аs an end-user, I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
+#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a percent column.
+
+#### **Story 3:** As an end-user, I want to see the percent symbol part of the Summary row. Image:
+
+![Initial state]()
+
+#### **Story 4:** As an end-user, I want to see the percent symbol applied to the Filtering UI list of items. Image:
+
+![Initial state]()
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -329,3 +388,27 @@ public formatOptions = this.options;
 5. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
 
 6. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
+
+### <a id='percent-type-test-plan'>Percent type test plan</a>
+
+1. Verify percent (%) symbol is present after column dataType is set to 'percent' value.
+
+2. Verify a proper set of pipeArgs, example:
+
+```ts
+public options = {
+  digitsInfo: '1.4-4',
+};
+public formatOptions = this.options;
+```
+
+```html
+<igx-column [pipeArgs]="formatOptions" [dataType]="'percent'">
+</igx-column>
+```
+
+3. Verify that the summary rows have applied formatting based on `pipeArgs`.
+
+4. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
+
+5. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
