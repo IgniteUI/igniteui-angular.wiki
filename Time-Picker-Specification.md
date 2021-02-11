@@ -32,7 +32,11 @@
 | 1       | Names of Developers and Designers  | Date              |                                           |
 
 ## <a name='overview'>1. Overview</a>
-Provide an Angular native time picker widget, which allows the user to select a time portion of the day from a dropdown/dialog, which is then reflected in the input field. Additionally, if the input field is editable, the user can type or edit time in it. The display and input formats of the component are customizable.
+`IgxTimePicker` - Angular native time picker widget, that lets users input or select a time portion. The display and input formats are customizable.
+
+When the input field is editable, the user can type time or select one from the dropdown that appears below the input field. `IgxTimePicker` displays in a dropdown mode by default.
+
+Also, the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dialog pop-up that will hold a calendar with time portions from which the end-user may select a value.
 
 Here is the basic definition of an `igx-time-picker`:
 ```html
@@ -40,20 +44,20 @@ Here is the basic definition of an `igx-time-picker`:
 </igx-time-picker>
 ```
 
-The default user experience includes a read-only input that holds time in the following format: `hh:mm a.`. Clicking on the input will open a dropdown holding a calendar with time portions from which an end-user may select a value.
-
 ### Objectives
 
 - Selecting a time portion from the calendar
-- Support dropdown and dialog modes
-- Typing, pasting, dragging, and dropping a time string (in a pre-defined format) into the editor with an immediate effect in the calendar
+- Support dropdown (by default) and dialog modes
+- Typing, pasting, dragging, and dropping a time string (in a pre-defined format) into the editor (dropdown mode)
 - Support for min and max value
 - Model binding and custom validation
 - Customizable formats for the mask in and outside of edit mode
+- Custom time formatting support
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
-- Keyboard navigation in the calendar
+- Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
 - Keyboard/mouse navigation through each time portion in the editor and the calendar
 - Customizable positioning and open/close animation of the calendar
+- Customizable action buttons
 - Expanding/collapsing of the picker's calendar upon events
 - ARIA support
 
@@ -103,47 +107,72 @@ All user stories must be satisfied.
 
 **Developer stories:**
 
- - Story 1: I want to be able to change component mode.
- - Story 2: I want to be able to set the default time format.
- - Story 3: I want to be able to set the time format based on users' locale.
- - Story 4: I want to have support for 12H/24H with a 12-hour clock format AM/PM accordingly.
- - Story 5: I want to be able to set whether the seconds, minutes, and hour spinning will wrap around.
- - Story 6: I want to be able to set the time span by which hour and minute items will be changed.
- - Story 7: I want to be able to set a time range to limit the user selection.
- - Story 8: I want to be able to customize the handling in case time outside the possible time range is selected.
- - Story 9: I want to be able to bind `ngModel` to the time picker.
- - Story 10: I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
- - Story 11: I want to be able to provide custom formatting functionality.
- - Story 12: I want to be able to set a label in the editor.
- - Story 13: I want to have a default template that does not require any additional configuration.
- - Story 14: I want to be able to customize the buttons in the time picker dropdown.
+ - Story 1: As a developer, I want to be able to change component mode.
+ - Story 2: As a developer, I want to be able to set the default time format.
+ - Story 3: As a developer, I want to be able to set the time format based on users' locale.
+ - Story 4: As a developer, I want to have support for 12H/24H with a 12-hour clock format AM/PM accordingly.
+ - Story 5: As a developer, I want to be able to set whether the seconds, minutes, and hour spinning will wrap around.
+ - Story 6: As a developer, I want to be able to set the time span by which hour and minute items will be changed.
+ - Story 7: As a developer, I want to be able to set a time range to limit the user selection.
+ - Story 8: As a developer, I want to be able to customize the handling in case time outside the possible time range is selected.
+ - Story 9: As a developer, I want to be able to bind `ngModel` to the time picker.
+ - Story 10: As a developer, I want to have a mechanism for canceling the closing of the time picker dropdown/dialog.
+ - Story 11: As a developer, I want to be able to provide custom formatting functionality.
+ - Story 12: As a developer, I want to be able to set a label in the editor.
+ - Story 13: As a developer, I want to be able to customize the input group look.
+ - Story 14: As a developer, I want to have a default template that does not require any additional configuration.
+ - Story 15: As a developer, I want to be able to customize the buttons.
+ - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
+ - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
+ - Story 18: As a developer, I want to be able to implement keyboard navigation.
 
 **End-user stories:**
 
- - Story 1: I want to be able to select the time from a dropdown/dialog with scrollable time portions.
- - Story 2: I want to be able to navigate each portion of the time separately i.e. hours by scrolling through or using the keyboard arrow keys in the input or in the dropdown/dialog.
- - Story 3: I want to be able to edit time in the editor (dropdown mode).
- - Story 4: I want to be able to visually differentiate when user interaction is allowed or not.
- - Story 5: I want to be able to discard any changes via a CANCEL button or click outside the drop-down (identical behavior to hit the ESC key).
- - Story 6: I want to be informed if the time I've entered is valid and within range (if such is specified).
+ - Story 1: As an end-user, I want to be able to select a time from a dropdown/dialog with scrollable time portions.
+ - Story 2: As an end-user, I want to be able to navigate each portion of the time separately i.e. hours by scrolling through or using the keyboard arrow keys in the input or in the dropdown/dialog.
+ - Story 3: As an end-user, I want to be able to edit time in the input (dropdown mode only).
+ - Story 4: As an end-user, I want to be able to visually differentiate when an interaction is allowed or not.
+ - Story 5: As an end-user, I want to be able to discard any changes via a button or click outside the current mode (identical behavior hitting the ESC key).
+ - Story 6: As an end-user, I want to be informed if the time I've entered is valid and within range (if such is specified).
+ - Story 7: As an end-user, I want to be able to visually differentiate the selected time.
 
 ## <a name='functionality'>3. Functionality</a>
 
 - Time input or selection
-    - To select a time from the calendar the user will have to press the confirmation button (by default `OK`), the `enter` key, or an outside click which will then fill in the value in the editor. Pressing the `CANCEL` (by default) button or `escape` key will revert any selection made. Both will result in the dialog closed.
+     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its calendar, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its calendar and press the confirmation button `OK` (by default) or press the `enter` key, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default), `escape` key, or click outside will revert any selection made. Both buttons will result in hiding the dropdown and dialog when pressed.
+
 - Calendar
     - Each time portion navigation 
     - Selected time highlight (incl. header)
 - Custom date display format
     - The `IgxTimePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
-- Date Validation (min/max check) 
+- Time Validation (min/max check) 
     - Min and max values can be set which can additionally configure the validity of the picker. Additionally, the calendar will display all time parts that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
 3.1. End-User Experience
 
-A user can select a time from the calendar, be it in dropdown or dialog mode. In dialog mode the input will always be read-only and clicking anywhere on it will open the dialog. In dropdown mode, a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown menu is achieved through a key combination or by clicking on the toggle icon.
-The user can navigate each time portion separately (depending on the current caret position) in the calendar or the input (dropdown mode only) with arrow keys or mouse wheel.
+A user can select a time from the calendar, be it in dropdown or dialog mode. In dropdown mode, a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown menu is achieved through a key combination or by clicking on the toggle icon. In dialog mode the input will always be read-only and clicking anywhere on it will open the dialog. The user can navigate each time portion separately (depending on the current caret position) in the calendar or the input (dropdown mode only) with arrow keys or mouse wheel. A calendar's header appears only in dialog mode displayed in a horizontal or vertical orientation.
+
+Input with a selected time (time display format by default)
+
+![](https://i.ibb.co/nrPQnj4/Filled-Input.png)
+
+Editable Input in Dropdown Mode
+
+![](https://i.ibb.co/7KF9w1Q/Editable-Input-in-Dropdown-Mode.png)
+
+Dropdown Mode (default) Time Picker
+
+![](https://i.ibb.co/Lx4JHzh/Dropdown-Mode-default-Time-Picker.png)
+
+Dialog Mode Time Picker (calendar's header in horizontal orientation)
+
+![](https://i.ibb.co/YfXcgCd/Dialog-Mode-Time-Picker.png)
+
+Dialog Mode (calendar's header in vertical orientation)
+
+![](https://i.ibb.co/2kPdNWF/Dialog-Mode-Vertical.png)
 
 3.2. Developer Experience
 
