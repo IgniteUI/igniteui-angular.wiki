@@ -158,7 +158,7 @@ Filled Input Dropdown/Dialog Mode
 
 ![](https://i.ibb.co/nrPQnj4/Filled-Input.png)
 
-Editable Input Dropdown Mode
+Focused Input in Editable Dropdown Mode
 
 ![](https://i.ibb.co/7KF9w1Q/Editable-Input-in-Dropdown-Mode.png)
 
