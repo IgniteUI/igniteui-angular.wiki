@@ -186,10 +186,10 @@ By default, the time picker will be in a dropdown mode with an editable input. T
 
 |Keys|Description|
 |----|-----------|
-|<kbd>Space</kbd> | Opens the drop-down calendar and focuses it |
-|<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the drop-down calendar and focuses it |
-|<kbd>Esc</kbd> | Closes the drop-down and accepts the selected value |
-|<kbd>Enter</kbd> | Closes the drop-down and accepts the selected value |
+|<kbd>Space</kbd> | Opens the dropdown calendar and focuses it |
+|<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown calendar and focuses it |
+|<kbd>Esc</kbd> | Accepts the selected value and closes the dropdown |
+|<kbd>Enter</kbd> | Accepts the selected value and closes the dropdown |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 
