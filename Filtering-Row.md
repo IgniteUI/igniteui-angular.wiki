@@ -99,6 +99,10 @@ I want to apply filtering on the entire grid.
 
 As a developer I want to create custom filtering conditions.
 
+As a developer I want to provide custom filtering strategy.
+
+As a developer I want to provide a filtering strategy that filters the values based on their formatted values.
+
 
 ### UX Solution
 The user journey starts from Idle state where no filter are applied on the filter row.
