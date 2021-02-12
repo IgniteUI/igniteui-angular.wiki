@@ -162,23 +162,23 @@ All user stories must be satisfied.
 
 A user can select a date from the calendar, be it in dropdown (default) or dialog mode. In dropdown mode, a user will be able to type, copy/paste, drag/drop values in the editor. Opening of the dropdown is achieved through a key combination or by clicking on the toggle icon. In dialog mode the input will always be read-only and clicking anywhere on it will open the dialog. A calendar's header appears only in dialog mode displayed in a horizontal or vertical orientation.
 
-Input with a selected date (date display format by default)
+Filled Input Dropdown/Dialog Mode
 
 ![](https://i.ibb.co/T2JR4mc/Filled-input.png)
 
-Editable Input in Dropdown Mode
+Focused Input in Editable Dropdown Mode
 
 ![](https://i.ibb.co/FXySRWL/Editable-Input-in-Dropdown-Mode.png)
 
-Dropdown Mode (default) Date Picker with buttons
+Dropdown Mode (default) with buttons
 
 ![](https://i.ibb.co/SRz4RBz/Dropdown-Mode-default-Date-Picker.png)
 
-Dialog Mode Date Picker (calendar's header in horizontal orientation)
+Dialog Mode (the header in horizontal orientation)
 
 ![](https://i.ibb.co/XJHKzf7/Dialog-Mode-Date-Picker.png)
 
-Dialog Mode (calendar's header in vertical orientation)
+Dialog Mode (the header in vertical orientation)
 
 ![](https://i.ibb.co/N2vBXZj/Dialog-Mode-Vertical.png)
 
