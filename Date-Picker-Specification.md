@@ -37,7 +37,7 @@
 
 When the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field. `IgxDatePicker` displays in a dropdown mode by default.
 
-Also, the user experience includes a read-only input that holds a single date in the following format by default - MM/dd/yyyy. Clicking on the input will result in a dialog pop-up that will hold a calendar from which an end-user may select a value.
+Also, the user experience includes a read-only input that holds a single date in the following format by default - MM/dd/yyyy. Clicking on the input will result in a dialog pop-up that will hold a calendar from which the end-user may select a value.
 
 Here is the basic definition of an `igx-date-picker`:
 ```html
@@ -51,12 +51,12 @@ Here is the basic definition of an `igx-date-picker`:
 - Selecting a date from the calendar
 - Dropdown mode (by default) and dialog mode for the calendar
 - Typing, pasting, dragging, and dropping a date string (in a pre-defined format) into the editor (dropdown mode)
-- Support for min and max date/month
+- Support for min and max value
 - Model binding and custom validation
 - Customizable formats for the mask in and outside of edit mode
 - Localization and custom date formatting support
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
-- Ability to change the orientation of the calendar's header (dialog mode only) - horizontal or vertical.
+- Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
 - Keyboard navigation in the calendar
 - Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, display week numbers
 - Customizable positioning and open/close animation of the calendar
@@ -120,37 +120,37 @@ All user stories must be satisfied.
  - Story 8: As a developer, I want to be able to provide custom formatting functionality.
  - Story 9: As a developer, I want to be able to set a label in the editor.
  - Story 10: As a developer, I want to be able to set a placeholder in the editor.
- - Story 11: As a developer, I want to be able to set the display mode.
+ - Story 11: As a developer, I want to be able to change component mode.
  - Story 12: As a developer, I want to be able to set the number of displayed months in the calendar.
- - Story 13: As a developer, I want to be able to add custom action buttons apart from the predefined.
+ - Story 13: As a developer, I want to be able to customize the buttons.
  - Story 14: As a developer, I want to be able to customize the input group look.
  - Story 15: As a developer, I want to be able to set the localization to be controlled through its locale input.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
  - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
- - Story 18: As a developer, I want to be able to implement keyboard navigation in the editor.
+ - Story 18: As a developer, I want to be able to implement keyboard navigation.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be able to visually identify what day it is today – a day of the week, date of the month, year.
- - Story 2: As an end-user, I want to be able to select a date from the calendar.
+ - Story 2: As an end-user, I want to be able to select a date from dropdown/dialog.
  - Story 3: As an end-user, I want to be able to visually differentiate the selected date.
  - Story 4: As an end-user, I want to be able to visually differentiate business, weekend, disabled, and special days.
  - Story 5: As an end-user, I want to be able to navigate to upcoming and past days, months, and years in different ways (scroll, swipe, arrows, keyboard).
  - Story 6: As an end-user, I want to be able to navigate the calendar with the keyboard.
- - Story 7: As an end-user, I want to be able to edit dates in the editor (dropdown mode only).
+ - Story 7: As an end-user, I want to be able to edit dates in the input (dropdown mode only).
  - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
 
 ## <a name='functionality'>3. Functionality</a>
 
 - Date input or selection
-    - When `IgxDatePicker` is in a dropdown mode (default mode), the user can either type a date in the input field or select a date from its calendar that automatically fills in the input field with the corresponding value after which the dropdown is collapsed. In dialog mode, the input is read-only so the user can select a date from its calendar that will lead to closing the dialog automatically. The `IgxDatePicker` can display a `TODAY` button (by default) that selects today's date and a `CANCEL` button (by default) that closes in and keeps the current selection. Both of these buttons will result in hiding the dropdown and dialog when pressed.
+    - When `IgxDatePicker` is in a dropdown mode (default mode), the user can either type a date in the input field or select a date from its calendar that automatically fills in the input field with the corresponding value after which the dropdown is collapsed. In dialog mode, the input is read-only so the user can select a date from its calendar that will lead to closing the dialog automatically. The `IgxDatePicker` can display a `TODAY` button (by default) that selects today's date and a `CANCEL` button (by default) that closes in and keeps the current selection. Both buttons will result in hiding the dropdown and dialog when pressed.
 - Calendar
     - Year/Month/Day navigation 
     - Today’s date highlight
     - Leading/trailing month days (configurable)
     - First day of the week (configurable)
     - Week numbers
-    - Multi view mode
+    - Multi-view mode
     - Header (dialog mode only)
 - Custom date display format
     - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
