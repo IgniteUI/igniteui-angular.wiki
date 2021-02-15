@@ -85,6 +85,7 @@ The different default templates for various types of data shown in different col
 - Story 2: As an end-user, I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
 - Story 3: As an end-user, I expect that the number column has RTL support so that it can cover other language formats.
 
+> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
 ### <a id='string-type'>String data type</a>
 
 **Developer stories:**
@@ -93,7 +94,6 @@ The different default templates for various types of data shown in different col
 - Story 2: As a developer, I expect that very long strings are automatically trimmed and ellipsis is added, so that they can fit the available column width.
 - Story 3: As a developer, I want to be able to format strings e.g. display them only as upper case, so that I have control over the display.
 
-> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
 
 **End-user stories:**
 
