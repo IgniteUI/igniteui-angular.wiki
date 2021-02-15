@@ -139,6 +139,9 @@ All user stories must be satisfied.
  - Story 6: As an end-user, I want to be able to navigate the calendar with the keyboard.
  - Story 7: As an end-user, I want to be able to edit dates in the input (dropdown mode only).
  - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
+ - Story 9: As an end-user, I want to be able to see more than one displayed month in the calendar simultaneously.
+ - Story 10: As an end-user, I want to be able to see the weeks' numbers.
+ - Story 11: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2020, 1.12.2020, 12/1/2020.
 
 ## <a name='functionality'>3. Functionality</a>
 
