@@ -255,14 +255,11 @@ When selection is enabled, node can be selected via keyboard interaction.
    | singleBranchExpand | Whether a single or multiple of a parent's child nodes can be expanded. Default is `false` | `boolean` |
 
 #### Methods
-   | Name           | Description               | Parameters             |
-   |-----------------|----------------------------|-------------------------|
-   | findNode     | Returns a reference to a node with specified `[data]` as an object reference. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key) | `data: any \| comparer?: (data: any, node: IgxTreeNodeComponent) => boolean` |
-   | toggle       | Toggles a specified node   | `node: IgxTreeNodeComponent`          |
-   | expand       | Expands a specified node   | `node: IgxTreeNodeComponent`       |
-   | select       | Marks the specified node as selected. Behavior depends on specified selection mode. | `node: IgxTreeNodeComponent` |
-   | deselect     | Deselects the specified node as selected. Behavior depends on specified selection mode. | `node: IgxTreeNodeComponent` |
-   | setSelection | Sets the specified nodes as selected, clearing the previous selection | `node: IgxTreeNodeComponent[]` |
+   | Name           | Description               | Parameters             | Returns |
+   |-----------------|----------------------------|-------------------------|--------|
+   | findNodes     | Returns an array of nodes which match the specified data. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** nodes match | `data: T\| comparer?: (data: T, node: IgxTreeNodeComponent<T>) => boolean` | `IgxTreeNodeComponent<T>[]` \| `null` | 
+   | selectAll | Sets the specified nodes as selected, clearing the previous selection. If no nodes passed, selects **all visible** (expanded parents and leaf) nodes | `nodes?: IgxTreeNodeComponent[]` | `void` |
+| expandAll | Sets the specified nodes as expanded. If no nodes passed, expands all visible parent nodes | `nodes?: IgxTreeNodeComponent[]` | `void` |
  
 #### Events
 
