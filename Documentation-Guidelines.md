@@ -211,6 +211,8 @@ Below is a summary of the most common ones as well as our custom defined `igx-` 
  | **internal**      | Internal API can be stripped from compiled d.ts definitions. **DO NOT** apply to `ngModule`-s.  |
  | **deprecated**    | Mark class or API as deprecated. Apply alongside deprecation decorator |
 
+> Note: [Deprecation practices and period](https://angular.io/guide/releases#deprecation-practices) - we strictly follow *Angular* on both, when an API or a feature is deprecated, it will still be present in the next *two major releases*. After that, deprecated APIs and features will be candidates for removal.
+
 
 ### Angular decorated classes - Component/Directive/Injectable/Pipe
 This applies to classes exposed as public API and intended for stand-alone use.
