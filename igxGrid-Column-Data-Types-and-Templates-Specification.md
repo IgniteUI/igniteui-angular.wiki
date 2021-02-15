@@ -393,6 +393,8 @@ public formatOptions = this.options;
 
 6. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
 
+7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
+
 ### <a id='percent-type-test-plan'>Percent type test plan</a>
 
 1. Verify percent (%) symbol is present after column dataType is set to 'percent' value.
@@ -419,6 +421,6 @@ public formatOptions = this.options;
 
 5. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
 
-6. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) pr from `digitsInfo` - minFractionDigits 
+6. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
 
 7. Verify that negative values have appropriate text color.
