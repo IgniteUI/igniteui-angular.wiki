@@ -3,7 +3,7 @@
 ### Contents
 
 1. [Overview](#overview)
-2. [User and Developer Stories](#user-developer-stories)
+2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 
     [3.1. Keyboard Navigation](#navigation)
@@ -14,27 +14,40 @@
      [4.1. Automation](#automation)
 
      [4.2. Manual tests](#manual)
-5. [ARIA support](#aria-support)
+5. [Accessibility](#ccessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
+
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+Stefan Ivanov
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Stefan Ivanov | Date: 15 Feb 2021
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date: 
 
 ## Revision History
 
 | Version | User               | Date           | Notes                                            |
 |--------:|--------------------|----------------|--------------------------------------------------|
-| 0.1     | Viktor Slavov      | Jan 27, 2021   | Initial Draft                                    |
-| 0.2     | Viktor Slavov      | Feb 8, 2021    | Update Initial Draft                             |
-| 0.3     | Viktor Slavov      | Feb 9, 2021    | Add Test Scenario Outline                        |
+| 1       | Viktor Slavov, Stefan Ivanov      | Feb 15, 2021   | Initial Draft                     |
 
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `IgxTreeComponent` is a component with which users can easily represent hierarchical data in an easy-to-navigate way.
+The `IgxTreeComponent` is a component allowing a developer user to show a set of items in a hierarchical fashion allowing his end-users to use them for easily navigating structured information e.g. a site map of a website or documentation topics.
 The `igxTreeComponent` should primarily be used as a navigational component when visualizing a nested data structure. 
 
-## <a name='user--developer-stories'>2. User and Developer Stories</a>
+## <a name='user-stories'>2. User Stories</a>
 
-### User Stories
+### End-user Stories
 
 #### As an end-user, I want to:
 * have hierarchical data visualized in a pleasing and easy-to-navigate way
@@ -320,7 +333,7 @@ See [aria-support](#aria-support)
 ## <a name='manual'> 4.2. Manual
 
 
-## <a name='aria-support'>5. ARIA Support</a>
+## <a name='accessibility'>5. Accessibility</a>
 
 [Tree Aria example](https://www.w3.org/TR/wai-aria-practices/examples/treeview/treeview-2/treeview-2a.html)
 
