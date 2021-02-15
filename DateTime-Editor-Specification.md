@@ -165,9 +165,9 @@ Incrementing/decrementing the date/time section where the cursor currently is vi
 | <kbd>End</kbd> | Move to the end |
 | <kbd>Ctrl</kbd> / <kbd>Command</kbd> + <kbd>&larr;</kbd> | Move to the beginning of the date/time section - current one or left one |
 | <kbd>Ctrl</kbd> / <kbd>Command</kbd> + <kbd>&rarr;</kbd> | Move to the end of the date/time section - current on or right one |
-| <kbd>&darr;</kbd> | On a date/time section should decrement that part of the edited date |
-| <kbd>&uarr;</kbd> | On a date/time section should increment that part of the edited date |
-| <kbd>Ctrl</kbd> / <kbd>Command</kbd> + <kbd>;</kbd> | Sets the current date and time as the value of the editor |
+| Focus on a date/time part + <kbd>&darr;</kbd> | Decrements a date/time part |
+| Focus on a date/time part + <kbd>&uarr;</kbd> | Increments a date/time part |
+| <kbd>Ctrl</kbd> / <kbd>Command</kbd> + <kbd>;</kbd> | Sets the current date/time as the value of the editor |
 
 ###### Note: In the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
