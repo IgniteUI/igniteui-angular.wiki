@@ -139,6 +139,9 @@ All user stories must be satisfied.
  - Story 6: As an end-user, I want to be able to navigate the calendar with the keyboard.
  - Story 7: As an end-user, I want to be able to edit dates in the input (dropdown mode only).
  - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
+ - Story 9: As an end-user, I want to be able to see more than one displayed month in the calendar simultaneously.
+ - Story 10: As an end-user, I want to be able to see the weeks' numbers.
+ - Story 11: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2021, 1.12.2021, 12/1/2021.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -202,8 +205,6 @@ By default, the date picker will be in editable dropdown mode. Templating of ico
 | <kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown calendar and focuses it |
 | <kbd>Esc</kbd> | Closes the dropdown and focuses the last focused input field |
 | <kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown and focuses the last focused input field |
-| Focus on a date part + <kbd>&uarr;</kbd> | Increments a date part |
-| Focus on a date part + <kbd>&darr;</kbd> | Decrements a date part |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification#keyboard-navigation)
 
