@@ -280,4 +280,4 @@ Not applicable
 
 ## <a name='references'>7. References</a>
 
-[sample-design](https://ibb.co/1K877VX)
+[sample-design](https://i.ibb.co/PhY74YR/Sample-Design.png)
