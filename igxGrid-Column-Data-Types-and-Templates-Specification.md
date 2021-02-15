@@ -93,6 +93,8 @@ The different default templates for various types of data shown in different col
 - Story 2: As a developer, I expect that very long strings are automatically trimmed and ellipsis is added, so that they can fit the available column width.
 - Story 3: As a developer, I want to be able to format strings e.g. display them only as upper case, so that I have control over the display.
 
+> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
+
 **End-user stories:**
 
 - Story 1: As an end-user, I want to be able to enter characters e.g. letters, spaces, punctuation, digits, emojis, so that I can write various combinations of characters.
@@ -188,6 +190,7 @@ Result with `pipeArgs`:
 
 ![With set pipeArgs](https://i.ibb.co/1T1Zmz2/2.jpg)
 
+When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
 
 #### **Story 3:** As a developer, I want to be able to see the currency symbol while editing a cell. The position is based on the `locale` value (left or right). Image:
 
@@ -244,12 +247,14 @@ Result with `pipeArgs`:
 
 #### **Story 1:** As a developer, I want to have the cell value displayed with percent (%) symbol when the column dataType is set to 'percent':
 
+![Initial state](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
+
 #### **Story 2:**  As a developer I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input.
 
 
 ```ts
 public options = {
-  digitsInfo: '1.4-4'
+  digitsInfo: '2.2-3'
 };
 public formatOptions = this.options;
 ```
@@ -263,16 +268,18 @@ public formatOptions = this.options;
 
 Result without `pipeArgs`:
 
-![Without pipeArgs]()
+![Without digits info](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
 
 
 Result with `pipeArgs`:
 
-![With set pipeArgs]()
+![With digits info](https://i.ibb.co/3v22qBd/with-digits-info.jpg)
 
-#### **Story 3:** As a developer, I want to be able to see the percent symbol while editing a cell. Image:
+When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
 
-![In edit mode]()
+#### **Story 3:** As a developer, I want to be able to see the percent symbol while editing a cell and modify the underlying data. Also a preview of the 'percent' equivalent should be shown. Image:
+
+![Preview value](https://i.ibb.co/SN6Q364/percent-preview.jpg)
 
 #### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template.
 
@@ -282,18 +289,15 @@ Result with `pipeArgs`:
 
 **Note:** The [formatter] should take precedence over the column data type.
 
+
 ### _End-user stories_
 
-#### **Story 1:** Аs an end-user, I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
-#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a percent column.
+#### **Story 1:** Аs an end-user I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
+#### **Story 2:** Аs an end-user I want to be able to edit the current value of a percent column. The underlying data source value should be edited, not a formatter equivalent of it.
 
-#### **Story 3:** As an end-user, I want to see the percent symbol part of the Summary row. Image:
+#### **Story 3:** As an end-user I want to see the percent symbol part of the Summary row. Image:
 
-![Initial state]()
-
-#### **Story 4:** As an end-user, I want to see the percent symbol applied to the Filtering UI list of items. Image:
-
-![Initial state]()
+#### **Story 4:** As an end-user I want to be able to distinguish negative from positive percent values by text color. 
 
 ## <a name='functionality'>3. Functionality</a>
 
