@@ -141,6 +141,13 @@ The splitter can be vertical or horizontal, which is defined by the `type` Input
 
 ### Outputs
 
+- `igxSplitter`
+    | Name | Description | Cancelable | Arguments |
+    |----|----|----|----|
+    | resizeStart | Emits when pane resizing starts. |   false   |    ISplitterBarResizeEventArgs |
+    | resizing | Emits while panes are being resized. |   false   |    ISplitterBarResizeEventArgs |
+    | resizeEnd | Emits when pane resizing ends. |   false   |    ISplitterBarResizeEventArgs |
+
 - `igxSplitterPane`
 
     | Name | Description | Cancelable | Arguments |
