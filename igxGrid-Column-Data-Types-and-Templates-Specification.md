@@ -397,6 +397,8 @@ public formatOptions = this.options;
 
 1. Verify percent (%) symbol is present after column dataType is set to 'percent' value.
 
+2. Verify that **preview value** is present on cell and row editing.
+
 2. Verify a proper set of pipeArgs, example:
 
 ```ts
@@ -416,3 +418,7 @@ public formatOptions = this.options;
 4. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
 
 5. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
+
+6. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) pr from `digitsInfo` - minFractionDigits 
+
+7. Verify that negative values have appropriate text color.
