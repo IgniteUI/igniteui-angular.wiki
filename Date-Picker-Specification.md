@@ -205,8 +205,6 @@ By default, the date picker will be in editable dropdown mode. Templating of ico
 | <kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown calendar and focuses it |
 | <kbd>Esc</kbd> | Closes the dropdown and focuses the last focused input field |
 | <kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown and focuses the last focused input field |
-| Focus on a date part + <kbd>&uarr;</kbd> | Increments a date part |
-| Focus on a date part + <kbd>&darr;</kbd> | Decrements a date part |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification#keyboard-navigation)
 
