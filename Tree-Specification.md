@@ -42,35 +42,45 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The `IgxTreeComponent` is a component allowing a developer user to show a set of items in a hierarchical fashion allowing his end-users to use them for easily navigating structured information e.g. a site map of a website or documentation topics.
+The `IgxTreeComponent` is a component allowing a developer user to show a set of nodes in a hierarchical fashion allowing his end-users to use them for easily navigating structured information e.g. a site map of a website or documentation topics.
 The `igxTreeComponent` should primarily be used as a navigational component when visualizing a nested data structure. 
+
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
+
+1.
+2.
+3.
+...
 
 ## <a name='user-stories'>2. User Stories</a>
 
 ### End-user Stories
 
-#### As an end-user, I want to:
-* have hierarchical data visualized in a pleasing and easy-to-navigate way
-* be able to expand and collapse tree nodes so I can always have only the most viable information visible on my screen
-  * have a visually pleasing transition between opened and closed node states
-* have a node highlighted to better keep track of the information I'm looking at (active node)
-* be able to quickly navigate through and expand/collapse nodes of the tree using a mouse
-* be able to quickly navigate through and expand/collapse nodes of the tree using a keyboard
-* mark a single node as selected, using my mouse and a specific UI part
-* mark a single node as selected, using my keyboard
-* mark a single node as selected, also marking all of its descendants
-* have a visual indicator if:
-  * a node is selected
-  * if **all** of a node's descendants are marked as selected
-  * if **some** of a node's descendants are marked as selected
-  * if **none** of a node's descendants are marked as selected
-* be able to rearrange data in via drag and drop, considering that I can achieve the following:
-  * move a node to a different parent
-  * rearrange nodes under the same parent
-  * have a visual indicator of the expected result of my drag-and-drop interaction
-* be able to discern when a node's information is being loaded (load-on-demand scenario)
+The tree should allow me, as an end-user, to understand the relationships between the various nodes and use it to navigate the hierarchy of content. 
+
+**End-user stories:**
+
+- Story 1: As an end-user, I want to have the nodes organized in a clear hierarchy, so that I can understand their relationship with one another.
+- Story 2: As an end-user, I want to have the nodes organized in a clear hierarchy, so that I can easily expand/collapse them and select the node I am looking for.
+- Story 3: As an end-user, I want to be able to expand/collapse nodes, so that I can create a state with the most viable information for me on my screen.
+- Story 4: As an end-user, I want to have animations when nodes are expanded/collapsed, so that their relationship with one another is more obvious.
+- Story 5: As an end-user, I want to have a clear indication of the selected (active) node, so that I have a better understanding of the information I'm looking at on the rest of my screen.
+- Story 6: As an end-user, I want to have a clear indication if some/all/none of the child nodes of a give node are selected, so that I have a clear understanding of the current selection of nodes.
+- Story 7: As an end-user, I want to select a single node, so that I navigate to the content it offers.
+- Story 8: As an end-user, I want to select multiple nodes, so that I can perform an operation on all of them at once.
+- Story 9: As an end-user, I want to have a cascading selection of a parent node implicitly selecting all of its children, grandchildren etc., so that I can perform an operation on all of them at once.
+- Story 10: As an end-user, I want to be able to quickly expand/collapse/select a node with mouse and keyboard, so that I have a variety of convenient ways to interact with the hierarchy.
+- Story 11: As an end-user, I want to change a node's parent by dragging it to another one, so that I can reorganize the hierarchy.
+- Story 12: As an end-user, I want to move a node by dragging it above/below a sibling one, so that I can reorder nodes at the same level of the hierarchy.
+- Story 13: As an end-user, I want to have a clear visual indication when dragging a node, so that I can have the right expectancy of where a node would be placed upon dropping it.
+- Story 14: As an end-user, I want to have a clear visual indication when a node is loading its information/children, so that I have expectancy in scenarios with remote data/load on demand.
 
 ### Developer Stories
+
+The tree should allow me, as a developer, to visually represent the relationship between nodes in my data and use it to provide means for my users to navigate and edit it.
+
+**Developer Stories**
 
 #### As a developer, I want to:
 * be able to quickly create a tree view declaring the node hierarchy
