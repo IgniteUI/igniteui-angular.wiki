@@ -23,7 +23,7 @@
 
 **Developer Name**
 
-Stefan Ivanov
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
