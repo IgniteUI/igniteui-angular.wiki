@@ -153,8 +153,8 @@ All user stories must be satisfied.
 
 Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
 
-![](https://i.ibb.co/D9LzszH/Iterating-Dates-copy.png)
-![](https://i.ibb.co/jh8KqRL/Iterating.png)
+![](https://i.ibb.co/8KJBkdc/Iterating-Date.png)
+![](https://i.ibb.co/xs7MJvk/Iterating-Time.png)
 
 |Keys|Description|
 |----|-----------|
