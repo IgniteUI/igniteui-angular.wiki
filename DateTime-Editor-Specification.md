@@ -281,4 +281,4 @@ Not applicable
 
 ## <a name='references'>7. References</a>
 
-[sample-design](https://i.ibb.co/PhY74YR/Sample-Design.png)
+[sample-design](https://i.ibb.co/tspjrwB/Sample-Design.png)
