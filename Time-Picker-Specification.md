@@ -156,11 +156,11 @@ A user can select a time from the calendar, be it in dropdown or dialog mode. In
 
 Filled Input Dropdown/Dialog Mode
 
-![](https://i.ibb.co/nrPQnj4/Filled-Input.png)
+![](https://i.ibb.co/VY2bJnC/Filled-Input-Dropdown-Dialog-Mode.png)
 
 Focused Input in Editable Dropdown Mode
 
-![](https://i.ibb.co/7KF9w1Q/Editable-Input-in-Dropdown-Mode.png)
+![](https://i.ibb.co/Qbgsk8G/Focused-Input-in-Editable-Dropdown-Mode.png)
 
 Dropdown Mode (default) 24H
 
@@ -168,7 +168,7 @@ Dropdown Mode (default) 24H
 
 Dialog Mode 12H (the header in horizontal orientation)
 
-![](https://i.ibb.co/X5xLc8B/Dialog-Mode-Horizontal-12hr.png)
+![](https://i.ibb.co/rscm5rm/Dialog-Mode-Horizontal-12hr.png)
 
 Dialog Mode 12H (the header in vertical orientation)
 
