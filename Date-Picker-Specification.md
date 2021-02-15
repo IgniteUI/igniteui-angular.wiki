@@ -141,7 +141,7 @@ All user stories must be satisfied.
  - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
  - Story 9: As an end-user, I want to be able to see more than one displayed month in the calendar simultaneously.
  - Story 10: As an end-user, I want to be able to see the weeks' numbers.
- - Story 11: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2020, 1.12.2020, 12/1/2020.
+ - Story 11: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2021, 1.12.2021, 12/1/2021.
 
 ## <a name='functionality'>3. Functionality</a>
 
