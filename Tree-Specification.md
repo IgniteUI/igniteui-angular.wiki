@@ -66,7 +66,7 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 - Story 3: As an end-user, I want to be able to expand/collapse nodes, so that I can create a state with the most viable information for me on my screen.
 - Story 4: As an end-user, I want to have animations when nodes are expanded/collapsed, so that their relationship with one another is more obvious.
 - Story 5: As an end-user, I want to have a clear indication of the selected (active) node, so that I have a better understanding of the information I'm looking at on the rest of my screen.
-- Story 6: As an end-user, I want to have a clear indication if some/all/none of the child nodes of a give node are selected, so that I have a clear understanding of the current selection of nodes.
+- Story 6: As an end-user, I want to have a clear indication if some/all/none of the child nodes of a given node are selected, so that I have a clear understanding of the current selection of nodes.
 - Story 7: As an end-user, I want to select a single node, so that I navigate to the content it offers.
 - Story 8: As an end-user, I want to select multiple nodes, so that I can perform an operation on all of them at once.
 - Story 9: As an end-user, I want to have a cascading selection of a parent node implicitly selecting all of its children, grandchildren etc., so that I can perform an operation on all of them at once.
