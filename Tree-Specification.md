@@ -82,20 +82,19 @@ The tree should allow me, as a developer, to visually represent the relationship
 
 **Developer Stories**
 
-#### As a developer, I want to:
-* be able to quickly create a tree view declaring the node hierarchy
-* have full control over a node's content, as well as it's child nodes (declarative)
-* have an easy way to find a node inside of the control with OOB API
-* expand/collapse a single or multiple nodes programmatically
-* enable/disable selection for nodes and differentiate between selection scenarios:
-  * selecting a node marks **only** the focused node for as selection
-  * selecting a node marks the focused node **and all child nodes** as selected
-* set a node's selection state programmatically
-* be able to perform custom handling on user interaction - node selection, toggling 
-* be able to control the opening / closing animation of nodes
-* be able to manipulate the visualized tree by manipulating the my data source
-* be able to load data on demand to expediate initial load times
-* be able to ensure proper `aria` roles in the different cases (e.g. node has a link)
+- Story 1: As a developer, I want to be able to easily create a tree view declaring the node hierarchy.
+- Story 2: As a developer, I want to have full control over a node's content, as well as its child nodes (declarative approach).
+- Story 3: As a developer, I want to have an easy way to find a node inside of the control with OOB API.
+- Story 4: As a developer, I want to expand/collapse one or more nodes programmatically.
+- Story 5: As a developer, I want to enable/disable the selection of a single node.
+- Story 6: As a developer, I want to enable/disable the selection of multiple nodes.
+- Story 7: As a developer, I want to enable/disable cascading selection of nodes so that selecting a node, selects all nodes in the tree below it as well and the state of each node reflects the cumulative one of its children.
+- Story 8: As a developer, I want to set a node's selection state programmatically.
+- Story 9: As a developer, I want to be able to perform custom handling on user interaction - node selection, expansion/collapsing.
+- Story 10: As a developer, I want to be able to control the animation when nodes are expanded/collapsed.
+- Story 11: As a developer, I expect that manipulating the data source would update the visualized tree accordingly.
+- Story 12: As a developer, I want to be able to load data on demand to expedite initial load times.
+- Story 13: As a developer, I want to be able to ensure accessibility e.g. via proper `aria` roles in different cases such as node having a link.
 
 ### Examples
 
