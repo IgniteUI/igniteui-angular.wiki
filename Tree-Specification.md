@@ -5,10 +5,11 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-
-    [3.1. Keyboard Navigation](#navigation)
-
-    [3.2. API](#API)
+    [3.1 End-user Expereince](#end-user-xp)
+    [3.2 Developer Experience](#dev-xp)
+    [3.3 Globalization/Localization](#globalization)
+    [3.4 Keyboard Navigation](#keyboard)
+    [3.5 API](#API)
 4. [Test scenarios](#tests)
     
      [4.1. Automation](#automation)
@@ -101,12 +102,12 @@ The tree should allow me, as a developer, to visually represent the relationship
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 
-3.1. End-User Experience 
+<a name='end-user-xp'>3.1. End-User Experience</a> 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
-3.2. Developer Experience 
+<a name='dev-xp'>3.2. Developer Experience</a>
 
 #### Simple tree iterating data:
 ```html
@@ -204,42 +205,31 @@ export class MyTreeViewComponent {
 }
 ```
 
-3.3. Globalization/Localization 
+<a name='globalization'>3.3. Globalization/Localization</a>
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. Keyboard Navigation
+<a name='keyboard'>3.4. Keyboard Navigation</a>
 
-|Keys|Description|
-|----|-----------|
-|    |           |
-
-### Node navigation
-
-Keyboard can be used to navigate through all nodes in the tree.
+The keyboard can be used to navigate through all nodes in the tree.
 _FIRST and LAST node refers to the respective visible node WITHOUT expanding/collapsing any existing node_
 
-* ARROW DOWN moves to the next visible node. Does nothing if on the LAST node.
-* ARROW UP moves to the previous visible node. Does nothing if one the FIRST node.
-* TAB performs the same as ARROW DOWN. If on the LAST node, moves to the next element w/ tabIndex outside of the tree.
-* SHIFT + TAB performs the same as ARROW UP. If on the FIRST node, moves to the previous element w/ tabIndex outside of the tree.
-* HOME navigates to the FIRST node.
-* END navigates to the LAST node.
-* ARROW RIGHT on an **expanded** parent node navigates to the first child of the node.
-* ARROW LEFT on a child node navigates to the **parent** node. 
+|Keys.          |Description|
+|---------------|-----------|
+| ARROW DOWN    | moves to the next visible node. Does nothing if on the LAST node.       |
+|  ARROW UP     | moves to the previous visible node. Does nothing if one the FIRST node. |
+|     TAB       | moves to the next visible node. If on the LAST node, moves to the next element w/ tabIndex outside of the tree.     |
+| SHIFT + TAB   | moves to the previous visible node. If on the LAST node, moves to the next element w/ tabIndex outside of the tree. |
+|   HOME        | navigates to the FIRST node.          |
+|   END         | navigates to the LAST node.          |
+| ARROW RIGHT   | on an **expanded** parent node, navigates to the first child of the node. If on a leaf node, moves to the next visible node. If on a **collapsed** parent node, expands it. |
+| ARROW LEFT    | on an **expanded** parent node, collapses it. If on a child node, moves to its parent node. |
+|   SPACE       | toggles selection of the current node. |
+| SHIFT + CLICK | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT. |
+| CTRL + CLICK  | when multiple selection is enabled, add the clicked node to the selected nodes collection or remove it if already selected. |
 
-### Toggling nodes
-Node expanded state can be toggled via keyboard interaction w/ ARROW KEYS.
 
-* ARROW LEFT **collapses** and expanded node. If the node is already **collapsed** and is not a child node itself - does nothing.
-* ARROW RIGHT **expands** a collapsed node. If the node is already **expanded** - moves to the first child node.
-
-### Selection
-When selection is enabled, node can be selected via keyboard interaction.
-
-* SPACE toggles a node's selection state (selected/deselected).
-
-## <a name='API'>3.5. API</a> 
+## <a name='API'>3.5 API</a> 
 
 ### IgxTreeNodeComponent
 
