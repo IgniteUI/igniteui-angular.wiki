@@ -96,7 +96,17 @@ The tree should allow me, as a developer, to visually represent the relationship
 - Story 12: As a developer, I want to be able to load data on demand to expedite initial load times.
 - Story 13: As a developer, I want to be able to ensure accessibility e.g. via proper `aria` roles in different cases such as node having a link.
 
-### Examples
+## <a name='functionality'>3. Functionality</a>
+
+> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+
+
+3.1. End-User Experience 
+> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
+> ** End-to-end user experience[prototype](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
+3.2. Developer Experience 
 
 #### Simple tree iterating data:
 ```html
@@ -194,17 +204,15 @@ export class MyTreeViewComponent {
 }
 ```
 
-### End User Experience
-#### Scenarios:
-* TBD
-* TBD
-* TBD
-* TBD
+3.3. Globalization/Localization 
 
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-# <a name='functionality'>3. Functionality</a>
+3.4. Keyboard Navigation
 
-## <a name='navigation'>3.1. Keyboard Navigation</a> 
+|Keys|Description|
+|----|-----------|
+|    |           |
 
 ### Node navigation
 
@@ -231,7 +239,7 @@ When selection is enabled, node can be selected via keyboard interaction.
 
 * SPACE toggles a node's selection state (selected/deselected).
 
-## <a name='API'>3.2. API</a> 
+## <a name='API'>3.5. API</a> 
 
 ### IgxTreeNodeComponent
 
