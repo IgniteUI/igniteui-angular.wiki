@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 16 Feb 2021
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
