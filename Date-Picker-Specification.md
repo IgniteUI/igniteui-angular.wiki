@@ -13,7 +13,7 @@
 ### Owned by
 **Team Name**
 
-**Developer Name**
+**Boris Penkov**
 
 **Yoanna Ivanova**
 
@@ -29,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| 1       | Boris Penkov, Plamena Miteva, Yoanna Ivanova  | Date    15 Feb 2021  |                             |
 
 ## <a name='overview'>1. Overview</a>
 
