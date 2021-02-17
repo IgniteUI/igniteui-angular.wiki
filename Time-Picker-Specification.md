@@ -160,9 +160,9 @@ All user stories must be satisfied.
 
 A user can select a time from the calendar, be it in dropdown or dialog mode. In dropdown mode, the user will additionally be able to type, copy/paste, drag/drop values in the input field. Opening of the dropdown menu is achieved by clicking on the toggle icon or via the keyboard. In dialog mode, the input will always be read-only, and clicking anywhere on it opens the dialog. The user can navigate each time portion separately. In the picker interface that is possible with arrow keys or mouse wheel. In dropdown mode also the caret in the input field signifies which time portion will be incremented/decremented. A header is shown only in dialog mode displayed in a horizontal or vertical orientation.
 
-Filled Input Dialog Mode (In Dropdown Mode also a clear icon will be shown)
+Filled Input Dropdown/Dialog Mode
 
-![](https://i.ibb.co/VY2bJnC/Filled-Input-Dropdown-Dialog-Mode.png)
+![](https://i.ibb.co/LhMLLvm/Filled-Input-Dropdown-Dialog-Mode.png)
 
 Focused Input in Editable Dropdown Mode
 
@@ -170,11 +170,11 @@ Focused Input in Editable Dropdown Mode
 
 Dropdown Mode (default) 24H
 
-![](https://i.ibb.co/5RTpQpF/Dropdown-Mode-default-24h.png)
+![](https://i.ibb.co/BNWRHqw/Dropdown-Mode-default-24h.png)
 
 Dialog Mode 12H (the header in horizontal orientation)
 
-![](https://i.ibb.co/rscm5rm/Dialog-Mode-Horizontal-12hr.png)
+![](https://i.ibb.co/ysSYMPv/Dialog-Mode-Horizontal-12hr.png)
 
 Dialog Mode 12H (the header in vertical orientation)
 
