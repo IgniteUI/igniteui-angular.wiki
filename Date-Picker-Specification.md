@@ -63,7 +63,7 @@ Here is the basic definition of an `igx-date-picker`:
 - Customizable action buttons
 - ARIA support
 
-### Changing the label, prefixes, suffixes and igxHint
+### Changing the label, prefixes, suffixes, and hint
 
 Setting the label:
 ```html
@@ -242,7 +242,6 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 |:-----|:------------|:----|
 | select | Accepts a Date object and selects the corresponding date from the calendar. | void |
 | deselect | Deselects the calendar's date. | void |
-| selectToday | Selects today in the calendar. | void |
 | clear | Clears the picker's input. | void |
 | open | Opens the calendar. | void |
 | close | Closes the calendar. | void |
@@ -305,14 +304,13 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 * Scenario 5: The `select()` method selects a date from the calendar and fires selecting and selected events.
 * Scenario 6: The `deselect()` method removes selection from the calendar.
 * Scenario 7: The `clear()` method sets the value to null, emits `valueChange`, and sets the value to null.
-* Scenario 8: the `selectToday()` method selects the current day from the calendar.
-* Scenario 9: the `increment()` method increments a `DatePart` by one and `valueChange` is emitted.
-* Scenario 10: the `decrement()` method decrements a `DatePart` by one and `valueChange` is emitted.
-* Scenario 11: Entering an invalid date does not trigger selection events but triggers.
-* Scenario 12: Entering an invalid date or selecting a date outside of a specified min/max range triggers `validationFailed`.
-* Scenario 13: Selecting event is cancelable.
-* Scenario 14: Opening and closing events are cancelable.
-* Scenario 15: If set, `minValue` and `maxValue` should determine the picker's valid state.
+* Scenario 8: the `increment()` method increments a `DatePart` by one and `valueChange` is emitted.
+* Scenario 9: the `decrement()` method decrements a `DatePart` by one and `valueChange` is emitted.
+* Scenario 10: Entering an invalid date does not trigger selection events but triggers.
+* Scenario 11: Entering an invalid date or selecting a date outside of a specified min/max range triggers `validationFailed`.
+* Scenario 12: Selecting event is cancelable.
+* Scenario 13: Opening and closing events are cancelable.
+* Scenario 14: If set, `minValue` and `maxValue` should determine the picker's valid state.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
