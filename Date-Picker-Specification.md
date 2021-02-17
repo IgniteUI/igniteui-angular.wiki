@@ -83,7 +83,7 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 </igx-date-picker>
 ```
 
-Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element which overrides to the default toggle icon. Toggle can be marked as prefix or suffix.
+Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element which replaces the default toggle icon. Toggle can be marked as prefix or suffix.
 
 ```html
 <igx-date-picker>
