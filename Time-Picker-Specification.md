@@ -23,7 +23,7 @@
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Damyan Petev | Date: 
 
 ## Revision History
 
