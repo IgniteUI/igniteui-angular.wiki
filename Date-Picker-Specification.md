@@ -73,18 +73,9 @@ Here is the basic definition of an `igx-date-picker`:
 
 ### Setting prefixes and suffixes
 
-The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated element will be placed.
+The `igxPrefix` and `igxSuffix` directives may be used to project elements before and after the input field.
 
-Here is an example with the `igx-icon`:
-```html
-<igx-date-picker #picker>
-    <igx-icon igxSuffix (click)="picker.open()">
-        calendar_view_day
-    </igx-icon>
-</igx-date-picker>
-```
-
-You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example, these could be used to provide the end-user with the ability to spin a date portion with two buttons. Also, having projected icons like this will not affect the default toggle icon.
+Here is an example with the `igx-icon`. You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example, these could be used to provide the end-user with the ability to spin a date portion with two buttons. Also, having projected icons like this will not affect the default toggle icon.
 
 ```html
 <igx-date-picker #picker>
