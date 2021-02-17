@@ -201,11 +201,11 @@ By default, the date picker will be in editable dropdown mode. Templating of ico
 
 |Keys|Description|
 |----|-----------|
-| <kbd>Space</kbd> | Opens the dropdown calendar and focuses it |
+| <kbd>Space</kbd> | Opens the dropdown/dialog calendar and focuses it |
 | <kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown calendar and focuses it |
-| <kbd>Esc</kbd> | Closes the dropdown and focuses the last focused input field |
-| <kbd>Enter</kbd> | Closes the dropdown, selecting the focused date and moves the focus to the last focused input field |
-| <kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown and focuses the last focused input field |
+| <kbd>Esc</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
+| <kbd>Enter</kbd> | Closes the dropdown/dialog, selecting the focused date and moves the focus to the last focused input field |
+| <kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
 | <kbd>&larr;</kbd> | In dropdown mode moves the caret one character to the left where possible |
 | <kbd>&rarr;</kbd> | In dropdown mode moves the caret one character to the right where possible |
 | <kbd>&uarr;</kbd> | In dropdown mode increments the date portion where the caret currently is |
