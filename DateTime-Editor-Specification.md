@@ -66,24 +66,33 @@ All user stories must be satisfied.
 
 #### P0
 
- - Story 1: As a developer, I want to define a mask specifying the date/time separate input format. `inputFormat` (see `Functionality`, section `Custom date display format`)
- - Story 2: As a developer, I want to define a mask specifying the date/time display format. `displayFormat`
+ - Story 1: As a developer, I want to define a mask specifying the date/time separate `inputFormat` (see `Functionality`, section `Custom date display format`).
+ - Story 2: As a developer, I want to define a mask specifying the date/time `displayFormat`.
  - Story 3: As a developer, I want the editor to use the format as a placeholder when the option is not set.
  - Story 4: As a developer, I want to be able to specify the prompt characters.
- - Story 5: As a developer, I want to be able to set predefined masks in a simple manner - `shortDate, longDate, etc` like in [DatePipe](https://angular.io/api/common/DatePipe#pre-defined-format-options).
- - Story 6: As a developer, I want enumeration formats (`shortDate, longDate`) to be taken from locale settings.
+ - Story 5: As a developer, I want to be able to set predefined masks in a simple manner - `shortDate`, `longDate`, etc like in [DatePipe](https://angular.io/api/common/DatePipe#pre-defined-format-options).
+ - Story 6: As a developer, I want enumeration formats (`shortDate`, `longDate`) to be taken from the user locale settings.
  - Story 7: As a developer, I want to be able to configure the editor as editable (default value), read-only and disabled.
  - Story 8: As a developer, I want to be able to bind `ngModel`.
  - Story 9: As a developer, I want to be able to set a default date/time value for the editor.
  - Story 10: As a developer, I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
  - Story 11: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
+ - Story 12: As a developer, I expect the editor to complete partially entered dates.
+    - `_ _ _ _-12-_ _` > `2000-12-01`
+    - `2012-_ _-_ _` > `2012-01-01`
+    - `0015-_ _-_ _` > `2015-01-01`
+ - Story 13: As a developer, I expect that the editor will clear invalid input on blur.
 
 
 #### P1
 
  - Story 12: As a developer, I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
- - Story 13 (optional): As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
+ - Story 13: As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
  - Story 14: I want to be able to specify the step (spin delta) at which the selected time part will be incremented/decremented.
+ - Story 15: As a developer, I expect typing correction on user input. For e.g. Typing 777777 will result in _7/_7/7777.
+ - Story 16: As a developer, I want the editor to ignore/adjust any invalid value that the user pastes. "30/30/3333".\
+ - Story 17: As a developer, I want to define a century threshold, e.g. if set to 30 it will convert 25 to 2025 and 35 to 1935.
+ - Story 18: As a developer, I want the editor to modify the date that the end-user sees based on its UTC value and potentially specified time offset.
 
 **End-user stories:**
 
@@ -91,24 +100,18 @@ All user stories must be satisfied.
 
  - Story 1: As an end-user, I want to be able to display date/time values based on a defined input format.
  - Story 2: As an end-user, I want to be able to edit the date/time value in the editor.
- - Story 3: As an end-user, While editing I want the fields that need to be filled to be clearly indicated with prompt characters.
- - Story 4: As an end-user, I expect to see a placeholder text when the input is empty that suggests to me what to type in.
- - Story 5: As an end-user, I want the editor to complete partially entered dates.
-    - `_ _ _ _-12-_ _` > `2000-12-01`
-    - `2012-_ _-_ _` > `2012-01-01`
-    - `0015-_ _-_ _` > `2015-01-01`
- - Story 6: As an end-user, I want the editor to clear any invalid input (on blur).
+ - Story 3: As an end-user, I want to be able to paste or drag-and-drop dates from elsewhere into the editor.
+ - Story 4: As an end-user, I want the fields that need to be filled to be clearly indicated with prompt characters while editing.
+ - Story 5: As an end-user, I expect to see a placeholder text when the input is empty that suggests to me what to type in.
+ - Story 6: As an end-user, I expect to be guided and my input to be converted to a valid date and time as I type in the editor.
 
 #### P1
 
- - Story 7: As an end-user, I want to have typing correction on user input. For e.g. Typing 777777 will result in _7/_7/7777.
- - Story 8: As an end-user, I want the editor to ignore/adjust any invalid value that I paste. "30/30/3333"
- - Story 9: As an end-user, I want the editor to handle entering partial dates or dates in short date format (century threshold).
- - Story 10: As an end-user, I want the editor to modify the date that the end-user sees based on its UTC value and potentially specified time offset.
- - Story 11: As an end-user, I want the editor to have visual buttons that can be used to increment/decrement the editor's currently selected portion. (app scenario / input group integration?)
- - Story 12: As an end-user, I want to clear the entered value in the input using a `clear` button. (app scenario?)
- - Story 13: As an end-user, I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background/text coloring. (input group integration?)
- - Story 14: As an end-user, I want to be able to use the mouse wheel to spin date/time portions. The spinning should occur on the current cursor position.
+ - Story 7: As an end-user, I want the editor to handle partial dates or dates in short date format.
+ - Story 8: As an end-user, I want the editor to have buttons for incrementing/decrementing the currently selected date/time portion. (app scenario / input group integration?)
+ - Story 9: As an end-user, I want to clear the entered value in the input using a `clear` button.
+ - Story 10: As an end-user, I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background/text coloring. (input group integration?)
+ - Story 11: As an end-user, I want to be able to use the mouse wheel to spin date/time portions. The spinning should occur for the date/time portion where the caret currently is in the editor.
 
 ## <a name='functionality'>3. Functionality</a>
 
