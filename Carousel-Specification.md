@@ -9,7 +9,7 @@
 9. [Test plan](#test-plan)
 
 - [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date: 
+- [x] Radoslav Mirchev | Date: Feb 17, 2021
 - [ ] Simeon Simeonov | Date: 
 
 ## <a name='revision-history'>1. Revision History</a>
