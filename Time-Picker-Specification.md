@@ -133,7 +133,8 @@ All user stories must be satisfied.
  - Story 3: As an end-user, I want to be able to scroll/click to change the focused time portion for each portion separately.
  - Story 4: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys in the input field and in the dropdown/dialog.
  - Story 5: As an end-user, I want to be able to edit/type in the time in the input (dropdown mode only).
- - Story 6: As an end-user, I want to be able to discard any changes via the cancel button or a click outside the picker (identical behavior hitting the ESC key).
+ - Story 6: As an end-user, I want to be able to discard any changes via the cancel button (identical behavior hitting the ESC key).
+ - Story 7: As an end-user, I want to be able to confirm my current time selection via the OK button or a click outside the picker (identical behavior hitting the ENTER key).
  - Story 7: As an end-user, I want to be informed if the time I've entered is valid and within range (if such is specified).
  - Story 8: As an end-user, I want to be able to clear the selected time.
  - Story 9: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
