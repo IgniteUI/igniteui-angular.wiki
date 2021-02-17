@@ -129,9 +129,16 @@ All user stories must be satisfied.
     - The `IgxDateTimeEditor` uses Angular's [DatePipe](https://angular.io/api/common/DatePipe) which allows it to support pre-defined format options, such as `shortDate` and `longDate`. It can also accept a constructed format string using characters supported by `DatePipe`, e.g. `EE/MM/yyyy`.
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
+Date/Time Editor
+
+![](https://i.ibb.co/T2JR4mc/Filled-input.png)
+![](https://i.ibb.co/VY2bJnC/Filled-Input-Dropdown-Dialog-Mode.png)
+
+Focused Date/Time Editor
+
+![](https://i.ibb.co/FXySRWL/Editable-Input-in-Dropdown-Mode.png)
+![](https://i.ibb.co/Qbgsk8G/Focused-Input-in-Editable-Dropdown-Mode.png)
 
 3.2. Developer Experience 
 
