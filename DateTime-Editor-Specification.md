@@ -76,11 +76,14 @@ All user stories must be satisfied.
  - Story 8: As a developer, I want to be able to bind `ngModel`.
  - Story 9: As a developer, I want to be able to set a default date/time value for the editor.
  - Story 10: As a developer, I want to be informed when the editor's value has changed and I want to be able to access the new and old values through the event data.
+ - Story 11: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
+
 
 #### P1
 
- - Story 11: As a developer, I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
- - Story 12 (optional): As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
+ - Story 12: As a developer, I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
+ - Story 13 (optional): As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
+ - Story 14: I want to be able to specify the step (spin delta) at which the selected time part will be incremented/decremented.
 
 **End-user stories:**
 
@@ -135,28 +138,6 @@ All user stories must be satisfied.
 
 3.4. Keyboard Navigation
 
-#### P0
-
- - Story 1: I expect to have keyboard navigation between date sections using Ctrl/Cmd + Arrow Left/Right.
-    - Jumps from the current section to the same caret position of the next/previous section.
-    - On start/end sections, first jumps to the other end of the section following the direction of the arrow (RTL?) 
- - Story 2: I expect to be able to increment/decrement date portions using Arrow Up/Down.
- - Story 3: I want to specify if incrementing continues past the maximum and wraps around (by default it does) e.g. for minutes from 59 to 00 or just stays at it.
- - Story 4: I want to set the current day and time in the editor via a shortcut (Ctrl/Cmd + ; as it is in Excel).
-
-#### P1
-
- - Story 5: I want to be able to specify the step (spin delta) at which the selected time part will be incremented / decremented. (one delta, or delta per section?)
-
-###### Note: Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality.
-
-
-Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
-
-![](https://i.ibb.co/8KJBkdc/Iterating-Date.png)
-
-![](https://i.ibb.co/xs7MJvk/Iterating-Time.png)
-
 |Keys|Description|
 |----|-----------|
 | <kbd>&larr;</kbd> | Move one character to the left |
@@ -168,6 +149,16 @@ Incrementing/decrementing the date/time section where the cursor currently is vi
 | Focus on a date/time part + <kbd>&darr;</kbd> | Decrements a date/time part |
 | Focus on a date/time part + <kbd>&uarr;</kbd> | Increments a date/time part |
 | <kbd>Ctrl</kbd> / <kbd>Command</kbd> + <kbd>;</kbd> | Sets the current date/time as the value of the editor |
+
+###### Note: Navigation through different date editor sections should happen using the Arrow Left/Right keys, similar to the HTML [input type date](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date) functionality.
+
+
+Incrementing/decrementing the date/time section where the cursor currently is via the keyboard:
+
+![](https://i.ibb.co/8KJBkdc/Iterating-Date.png)
+
+![](https://i.ibb.co/xs7MJvk/Iterating-Time.png)
+
 
 ###### Note: In the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
 
