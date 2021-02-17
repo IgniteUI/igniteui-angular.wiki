@@ -63,9 +63,9 @@ Here is the basic definition of an `igx-date-picker`:
 - Customizable action buttons
 - ARIA support
 
-### Changing the label, prefixes and suffixes
+### Changing the label, prefixes, suffixes and igxHint
 
-Tempalteing the label:
+Setting the label:
 ```html
 <igx-date-picker>
     <label igxLabel>Custom Label</label>
