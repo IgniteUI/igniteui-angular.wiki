@@ -51,13 +51,13 @@ Here is the basic definition of an `igx-date-picker`:
 - Selecting a date from the calendar
 - Dropdown mode (by default) and dialog mode for the calendar
 - Typing, pasting, dragging, and dropping a date string (in a pre-defined format) into the editor (dropdown mode)
-- Model binding and custom validation with bound model
-- Support for min and max value
-- Customizable formats for the mask in and outside of edit mode
-- Localization and custom date formatting support
-- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
+- Model binding
+- Support for min and max value, custom validation with bound model
+- Customizable input mask and display format
+- Localization
+- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode) [igxDateTimeEditor keyboard navigation](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
+- Keyboard navigation in the calendar [igxCalendar keyboard navigation](https://github.com/IgniteUI/igniteui-angular/wiki/Calendar-Views-Specification)
 - Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
-- Keyboard navigation in the calendar
 - Highlight of today's date, customizable week start, customizable previous' and next month's visible days, customizable amount of months' views, display week numbers
 - Customizable positioning and open/close animation of the calendar
 - Customizable action buttons
