@@ -226,7 +226,7 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | showWeekNumbers | Shows or hides week numbers. | number |
 | tabindex | The editor's tabindex. | number |
 | weekStart| Sets the start day of the week. | number |
-| locale | Locale settings used in displayFormat. | string |
+| locale | Locale settings used in `displayFormat` and for localizing the calendar.  | string |
 | overlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. | OverlaySettings |
 | placeholder | Sets the placeholder text for empty input. | string |
 | disabled | Disables or enables the picker. | boolean |
@@ -235,15 +235,14 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | spinLoop | Determines if the currently spun date segment should loop over. | boolean |
 | cancelButtonLabel | The label of the `cancel` button. No button is rendered if there is no label provided. | string |
 | todayButtonLabel | The label of the `select today` button. No button is rendered if there is no label provided. | string |
-| headerOrientation | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. | HeaderOrientation |
+| headerOrientation | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. | 'horizontal' \| 'vertical' |
 
 ### Methods
 
 | Name | Description | Return type |
 |:-----|:------------|:----|
 | select | Accepts a Date object and selects the corresponding date from the calendar. | void |
-| deselect | Deselects the calendar's date. | void |
-| clear | Clears the picker's input. | void |
+| clear | Clears the editor's date. | void |
 | open | Opens the calendar. | void |
 | close | Closes the calendar. | void |
 | toggle | Toggles the calendar between opened and closed states. | void |
@@ -260,13 +259,14 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | opened | Fired after the calendar has opened. | IBaseEventArgs |
 | closing | Fired when the calendar has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
 | closed | Fired after the calendar has closed. | IBaseEventArgs |
-| valueChange | Emitted when the picker's value changes. | Date |
-| validationFailed | Emitted when the picker enters an invalid state. | IDatePickerValidationFailedEventArgs |
+| valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | Date |
+| validationFailed | Emitted when a user enters an invalid date string or when the value is not within a min/max range. | IDatePickerValidationFailedEventArgs |
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
  - [`CancelableBrowserEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/cancelablebrowsereventargs.html)
  - [`DatePart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/datepart.html)
+ - [`IgxDateTimeEditorDirective`](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -326,13 +326,11 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 - `aria-expanded` - which shows if the calendar container is visible
 - `aria-labelledby` - which relates to a specified label
 - `aria-autocomplete` is `off` to prevent the browser from remembering previous inputs (when editable)
-- the default toggle icon has two variants for `aria-label`:
-	- in `dialog` mode it has a prompt text such as `Choose Date` if there is no selected date; selecting any date from the calendar will change that to `Change Date` as well as the currently chosen date which is in the picker's specified format
-	- in `dropdown` mode it holds the `Choose Date` prompt and after selecting a date from the calendar will change to `Change Date`; it should also be excluded from the `TAB` sequence
+- the default toggle icon will have a `title` that is initially set to `Choose Date`, after selecting a date from the picker, it will change to `Change Date`, clearing the picker's value will revert the `title` back to its initial state
 - `aria-required` is `true` if the picker has been marked as required
 
 > Dialog ARIA
-  - role="dialog"
+  - `role="dialog"`
   - trap the focus inside the dialog (until ESC) https://github.com/IgniteUI/igniteui-angular/issues/8961.
 
 > **RTL Support**
@@ -343,6 +341,7 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 |  |  |
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
+- DatePicker combobox example - [W3C](https://w3c.github.io/aria-practices/examples/combobox/combobox-datepicker.html)
+- Combobox design pattern - [W3C](https://w3c.github.io/aria-practices/#combobox)
 
 ***
