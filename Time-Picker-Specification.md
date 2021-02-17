@@ -129,21 +129,23 @@ All user stories must be satisfied.
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be able to visually differentiate the selected time.
- - Story 2: As an end-user, I want to be able to select the desired time from a dropdown/dialog.
- - Story 3: As an end-user, I want to be able to scroll/click to change the focused time portion for each portion separately.
- - Story 4: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys in the input field and in the dropdown/dialog.
- - Story 5: As an end-user, I want to be able to edit/type in the time in the input (dropdown mode only).
- - Story 6: As an end-user, I want to be able to discard any changes via the cancel button (identical behavior hitting the ESC key).
- - Story 7: As an end-user, I want to be able to confirm my current time selection via the OK button or a click outside the picker (identical behavior hitting the ENTER key).
- - Story 7: As an end-user, I want to be informed if the time I've entered is valid and within range (if such is specified).
- - Story 8: As an end-user, I want to be able to clear the selected time.
- - Story 9: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
+ - Story 2: As an end-user, I want to have a clear visual highlighting the currently focused time portion.
+ - Story 3: As an end-user, I want to be able to select the desired time from a dropdown/dialog.
+ - Story 4: As an end-user, I want to be able to scroll/click to change the focused time portion for each portion separately.
+ - Story 5: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys in the input field and in the dropdown/dialog.
+ - Story 6: As an end-user, I want to be able to edit/type in the time in the input (dropdown mode only).
+ - Story 7: As an end-user, I want to be able to discard any changes via the cancel button (identical behavior hitting the ESC key).
+ - Story 8: As an end-user, I want to be able to confirm my current time selection via the OK button or a click outside the picker (identical behavior hitting the ENTER key).
+ - Story 9: As an end-user, I expect to have a clear indication of when a range is specified to limit the possible selections (if such is specified).
+ - Story 10: As an end-user, I want to be informed if the time I've entered is valid.
+ - Story 11: As an end-user, I want to be able to clear the selected time.
+ - Story 12: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
 
 
 ## <a name='functionality'>3. Functionality</a>
 
 - Time input or selection
-     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its calendar, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its calendar and press the confirmation button `OK` (by default) or press the `enter` key, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default), `escape` key, or click outside will revert any selection made. Both buttons will result in hiding the dropdown and dialog when pressed.
+     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its calendar, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its calendar and press the confirmation button `OK` (by default), press the `enter` key, or click outside the dialog, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. Any of these actions results in hiding the dropdown and dialog when pressed.
 
 - Calendar
     - Each time portion navigation 
