@@ -15,7 +15,7 @@
 
 **Developer Name**
 
-**Designer Name**
+**Yoanna Ivanova**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
@@ -23,7 +23,7 @@
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Damyan Petev | Date: 
 
 ## Revision History
 
