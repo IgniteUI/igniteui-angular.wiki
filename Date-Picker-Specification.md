@@ -105,20 +105,20 @@ All user stories must be satisfied.
  - Story 2: As a developer, I want to be able to show and hide leading and trailing days from the previous and the following month visually identifying them as such.
  - Story 3: As a developer, I want to be able to set the first day of the week (Sunday or Monday) and the date format based on their locale.
  - Story 4: As a developer, I want to be able to show or hide week numbers.
- - Story 5: As a developer, I want to have a mechanism for canceling the closing of the date picker dropdown/dialog.
+ - Story 5: As a developer, I want to have a mechanism for canceling the opening and closing of the date picker dropdown/dialog.
  - Story 6: As a developer, I want to have a default template that does not require any additional configuration.
  - Story 7: As a developer, I want to be able to bind `ngModel` to the date picker.
  - Story 8: As a developer, I want to be able to provide custom formatting functionality.
  - Story 9: As a developer, I want to be able to set a label in the editor.
  - Story 10: As a developer, I want to be able to set a placeholder in the editor.
- - Story 11: As a developer, I want to be able to change component mode.
+ - Story 11: As a developer, I want to be able to change component mode (dialog or dropdown).
  - Story 12: As a developer, I want to be able to set the number of displayed months in the calendar.
  - Story 13: As a developer, I want to be able to customize the buttons.
  - Story 14: As a developer, I want to be able to customize the input group look.
  - Story 15: As a developer, I want to be able to set the localization to be controlled through its locale input.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
  - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
- - Story 18: As a developer, I want to be able to implement keyboard navigation.
+ - Story 18: As a developer, I want to be able to set business, weekend, disabled, and special days.
 
 **End-user stories:**
 
@@ -126,13 +126,12 @@ All user stories must be satisfied.
  - Story 2: As an end-user, I want to be able to select a date from dropdown/dialog.
  - Story 3: As an end-user, I want to be able to visually differentiate the selected date.
  - Story 4: As an end-user, I want to be able to visually differentiate business, weekend, disabled, and special days.
- - Story 5: As an end-user, I want to be able to navigate to upcoming and past days, months, and years in different ways (scroll, swipe, arrows, keyboard).
- - Story 6: As an end-user, I want to be able to navigate the calendar with the keyboard.
- - Story 7: As an end-user, I want to be able to edit dates in the input (dropdown mode only).
- - Story 8: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
- - Story 9: As an end-user, I want to be able to see more than one displayed month in the calendar simultaneously.
- - Story 10: As an end-user, I want to be able to see the weeks' numbers.
- - Story 11: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2021, 1.12.2021, 12/1/2021.
+ - Story 5: As an end-user, I want to be able to navigate to upcoming and past days, months, and years in different ways (scroll, swipe, arrows, keyboard). I want to be able to navigate the calendar with the keyboard.
+ - Story 6: As an end-user, I want to be able to edit dates in the input (dropdown mode only).
+ - Story 7: As an end-user, I want to be informed if the dates I've entered are valid and within range (if such is specified).
+ - Story 8: As an end-user, I want to be able to see more than one displayed month in the calendar simultaneously.
+ - Story 9: As an end-user, I want to be able to see the weeks' numbers.
+ - Story 10: As an end-user, I want to be able to see the calendar in a format familiar to me, e.g. 1 Dec 2021, 1.12.2021, 12/1/2021.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -144,13 +143,13 @@ All user stories must be satisfied.
     - Leading/trailing month days (configurable)
     - First day of the week (configurable)
     - Week numbers
-    - Multi-view mode
+    - Multi-month view mode
     - Header (dialog mode only)
-- Custom date display format
+- Custom date format
     - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
 - Date Validation (min/max check) 
-    - Min and max values can be set which can additionally configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
+    - Min and max values can be set which can configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date that is outside of the specified range is written in the editable editor, the picker model (if bound), will become invalid after blurring (by default).
 
 3.1. End-User Experience
 
@@ -182,11 +181,13 @@ Multi-view mode
 
 3.2. Developer Experience
 
-By default, the date picker will be in editable dropdown mode. Templating of icons and placeholders is achieved through content projection.
+By default, the date picker will be in editable dropdown mode. Templating of icons, hint, etc. is achieved through content projection.
 
 3.3. Globalization/Localization
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+1. locale property
+2. supports date pipe formats
+3. Buttons and Tooltips (for closing button)
 
 3.4. Keyboard Navigation
 
@@ -332,7 +333,7 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 
 > Dialog ARIA
   - role="dialog"
-  - trap the focus inside the dialog (until ESC) (implement that in the overlay).
+  - trap the focus inside the dialog (until ESC) https://github.com/IgniteUI/igniteui-angular/issues/8961.
 
 > **RTL Support**
 
@@ -343,3 +344,5 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
+
+***
