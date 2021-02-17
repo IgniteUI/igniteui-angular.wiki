@@ -15,11 +15,11 @@
 
 **Developer Name**
 
-**Designer Name**
+**Yoanna Ivanova**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [ ] Stefan Ivanov | Date: 17 Feb 2021
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
