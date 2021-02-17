@@ -107,34 +107,37 @@ All user stories must be satisfied.
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to be able to change component mode.
+ - Story 1: As a developer, I want to be able to choose whether to show the picker in a dropdown or a dialog.
  - Story 2: As a developer, I want to be able to set the default time format.
  - Story 3: As a developer, I want to be able to set the time format based on users' locale.
  - Story 4: As a developer, I want to have support for 12H/24H with a 12-hour clock format AM/PM accordingly.
  - Story 5: As a developer, I want to be able to set whether the seconds, minutes, and hour spinning will wrap around.
- - Story 6: As a developer, I want to be able to set the time span by which hour and minute items will be changed.
- - Story 7: As a developer, I want to be able to set a time range to limit the user selection.
- - Story 8: As a developer, I want to be able to customize the handling in case time outside the possible time range is selected.
+ - Story 6: As a developer, I want to be able to set the delta by which hour and minute items will be changed.
+ - Story 7: As a developer, I want to be able to set a time range to limit user selection within that range.
+ - Story 8: As a developer, I want to be able to customize the handling in case the user selects time outside the allowed range.
  - Story 9: As a developer, I want to be able to bind `ngModel` to the time picker.
  - Story 10: As a developer, I want to have a mechanism for canceling the closing of the time picker dropdown/dialog.
  - Story 11: As a developer, I want to be able to provide custom formatting functionality.
- - Story 12: As a developer, I want to be able to set a label in the editor.
- - Story 13: As a developer, I want to be able to customize the input group look.
+ - Story 12: As a developer, I want to be able to set the label of the time picker input field.
+ - Story 13: As a developer, I want to be able to customize the style and look of the input field.
  - Story 14: As a developer, I want to have a default template that does not require any additional configuration.
- - Story 15: As a developer, I want to be able to customize the buttons.
+ - Story 15: As a developer, I want to be able to customize the buttons shown on the picker interface.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
  - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
  - Story 18: As a developer, I want to be able to implement keyboard navigation.
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to be able to select a time from a dropdown/dialog with scrollable time portions.
- - Story 2: As an end-user, I want to be able to navigate each portion of the time separately i.e. hours by scrolling through or using the keyboard arrow keys in the input or in the dropdown/dialog.
- - Story 3: As an end-user, I want to be able to edit time in the input (dropdown mode only).
- - Story 4: As an end-user, I want to be able to visually differentiate when an interaction is allowed or not.
- - Story 5: As an end-user, I want to be able to discard any changes via a button or click outside the current mode (identical behavior hitting the ESC key).
- - Story 6: As an end-user, I want to be informed if the time I've entered is valid and within range (if such is specified).
- - Story 7: As an end-user, I want to be able to visually differentiate the selected time.
+ - Story 1: As an end-user, I want to be able to visually differentiate the selected time.
+ - Story 2: As an end-user, I want to be able to select the desired time from a dropdown/dialog.
+ - Story 3: As an end-user, I want to be able to scroll/click to change the focused time portion for each portion separately.
+ - Story 4: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys in the input field and in the dropdown/dialog.
+ - Story 5: As an end-user, I want to be able to edit/type in the time in the input (dropdown mode only).
+ - Story 6: As an end-user, I want to be able to discard any changes via the cancel button or a click outside the picker (identical behavior hitting the ESC key).
+ - Story 7: As an end-user, I want to be informed if the time I've entered is valid and within range (if such is specified).
+ - Story 8: As an end-user, I want to be able to clear the selected time.
+ - Story 9: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
+
 
 ## <a name='functionality'>3. Functionality</a>
 
