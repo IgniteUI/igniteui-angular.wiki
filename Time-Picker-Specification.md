@@ -15,7 +15,7 @@
 
 **Developer Name**
 
-**Designer Name**
+**Yoanna Ivanova**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
