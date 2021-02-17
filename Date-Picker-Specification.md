@@ -63,15 +63,14 @@ Here is the basic definition of an `igx-date-picker`:
 - Customizable action buttons
 - ARIA support
 
-### Changing the label
+### Changing the label, prefixes and suffixes
 
+Tempalteing the label:
 ```html
 <igx-date-picker>
     <label igxLabel>Custom Label</label>
 </igx-date-picker>
 ```
-
-### Setting prefixes and suffixes
 
 The `igxPrefix` and `igxSuffix` directives may be used to project elements before and after the input field.
 
@@ -84,7 +83,7 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 </igx-date-picker>
 ```
 
-Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element which adds a default click handler to it. It should also be mentioned that this acts as an override to the default toggle icon and as such cannot be stacked.
+Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element which overrides to the default toggle icon and as such cannot be stacked.
 ```html
 <igx-date-picker>
     <igx-picker-toggle igxPrefix>
