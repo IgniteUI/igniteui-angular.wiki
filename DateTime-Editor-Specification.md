@@ -82,17 +82,20 @@ All user stories must be satisfied.
     - `2012-_ _-_ _` > `2012-01-01`
     - `0015-_ _-_ _` > `2015-01-01`
  - Story 13: As a developer, I expect that the editor will clear invalid input on blur.
+ - Story 14: I want the editor accept Min and Max properties which control the validity of the `ngModel`.
+
 
 
 #### P1
 
- - Story 12: As a developer, I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
- - Story 13: As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
- - Story 14: I want to be able to specify the step (spin delta) at which the selected time part will be incremented/decremented.
- - Story 15: As a developer, I expect typing correction on user input. For e.g. Typing 777777 will result in _7/_7/7777.
- - Story 16: As a developer, I want the editor to ignore/adjust any invalid value that the user pastes. "30/30/3333".\
- - Story 17: As a developer, I want to define a century threshold, e.g. if set to 30 it will convert 25 to 2025 and 35 to 1935.
- - Story 18: As a developer, I want the editor to modify the date that the end-user sees based on its UTC value and potentially specified time offset.
+ - Story 15: As a developer, I want to be able to instantiate the date/time editor directive on an input element inside `IgxInputGroup`.
+ - Story 16: As a developer, I want to be able to enable/disable the zero prefixes for dates/months/hours e.g. `9:03` or `09:03` in addition or alternative to the custom format masks.
+ - Story 17: I want to be able to specify the step (spin delta) at which the selected time part will be incremented/decremented.
+ - Story 18: As a developer, I expect typing correction on user input. For e.g. Typing 777777 will result in _7/_7/7777.
+ - Story 19: As a developer, I want the editor to ignore/adjust any invalid value that the user pastes. "30/30/3333".\
+ - Story 20: As a developer, I want to define a century threshold, e.g. if set to 30 it will convert 25 to 2025 and 35 to 1935.
+ - Story 21: As a developer, I want the editor to modify the date that the end-user sees based on its UTC value and potentially specified time offset.
+ - Story 22: As a developer, I want to have validation on blur for date/time formats e.g. `30/02/2020` is not a valid date and on blur it will be changed to nearest valid calendar date `29/02/2020` or will revert to empty. Or will stay as it as now and form component will be marked as invalid.
 
 **End-user stories:**
 
@@ -104,14 +107,15 @@ All user stories must be satisfied.
  - Story 4: As an end-user, I want the fields that need to be filled to be clearly indicated with prompt characters while editing.
  - Story 5: As an end-user, I expect to see a placeholder text when the input is empty that suggests to me what to type in.
  - Story 6: As an end-user, I expect to be guided and my input to be converted to a valid date and time as I type in the editor.
+ - Story 7: As an end-user, I want to be notified if the date I inserted is not valid, e.g. does not fit in the allowed range or for another reason.
 
 #### P1
 
- - Story 7: As an end-user, I want the editor to handle partial dates or dates in short date format.
- - Story 8: As an end-user, I want the editor to have buttons for incrementing/decrementing the currently selected date/time portion. (app scenario / input group integration?)
- - Story 9: As an end-user, I want to clear the entered value in the input using a `clear` button.
- - Story 10: As an end-user, I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background/text coloring. (input group integration?)
- - Story 11: As an end-user, I want to be able to use the mouse wheel to spin date/time portions. The spinning should occur for the date/time portion where the caret currently is in the editor.
+ - Story 8: As an end-user, I want the editor to handle partial dates or dates in short date format.
+ - Story 9: As an end-user, I want the editor to have buttons for incrementing/decrementing the currently selected date/time portion. (app scenario / input group integration?)
+ - Story 10: As an end-user, I want to clear the entered value in the input using a `clear` button.
+ - Story 11: As an end-user, I want to have a visual cue about the portion of the time that is currently in focus / hovered through a subtle background/text coloring. (input group integration?)
+ - Story 12: As an end-user, I want to be able to use the mouse wheel to spin date/time portions. The spinning should occur for the date/time portion where the caret currently is in the editor.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -171,16 +175,6 @@ Incrementing/decrementing the date/time section where the cursor currently is vi
 
 
 ###### Note: In the igxMask directive similar navigation can happen using the CTRL + Arrow Left/Right keys and ALT + Arrow Left/Right keys ([demo](https://www.infragistics.com/products/ignite-ui-angular/angular/components/mask.html)).
-
-### Validation
-
-#### P0
-
- - Story 1: I want the editor accept Min and Max properties which control the validity of the `ngModel`.
-
-#### P1
-
- - Story 2: I want to have validation on blur for date/time formats e.g. `30/02/2020` is not a valid date and on blur it will be changed to nearest valid calendar date `29/02/2020` or will revert to empty. Or will stay as it as now and form component will be marked as invalid.
 
 ##### Logged Issues
 
