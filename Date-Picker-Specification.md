@@ -37,7 +37,7 @@
 
 When the input field is editable, the user can type a date or select one from the calendar that appears in a dropdown below the input field. `IgxDatePicker` displays in a dropdown mode by default.
 
-Also, the user experience includes a read-only input that holds a single date in the following format by default - MM/dd/yyyy. Clicking on the input will result in a dialog pop-up that will hold a calendar from which the end-user may select a value.
+Also, the user experience includes a read-only input (in dialog mode) that holds a single date in the following format by default - MM/dd/yyyy. Clicking on the input will result in a dialog pop-up that will hold a calendar from which the end-user may select a value.
 
 Here is the basic definition of an `igx-date-picker`:
 ```html
@@ -51,8 +51,8 @@ Here is the basic definition of an `igx-date-picker`:
 - Selecting a date from the calendar
 - Dropdown mode (by default) and dialog mode for the calendar
 - Typing, pasting, dragging, and dropping a date string (in a pre-defined format) into the editor (dropdown mode)
+- Model binding and custom validation with bound model
 - Support for min and max value
-- Model binding and custom validation
 - Customizable formats for the mask in and outside of edit mode
 - Localization and custom date formatting support
 - Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
