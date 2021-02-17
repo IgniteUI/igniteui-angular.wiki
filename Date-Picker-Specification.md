@@ -217,10 +217,10 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | maxValue | The maximum value required for the editor to remain valid. | Date \| string |
 | displayFormat | The display value of the editor. | string |
 | inputFormat | The format that the editor will use to display the date/time. | string |
-| formatOptions | The calendar's format options for the day view. | IFormatOptions | 
+| calendarFormat | The calendar's format options for the day view. | PickersFormatOptions | 
 | specialDates | Dates that will be marked as special in the calendar. | DateRangeDescriptor[] |
 | disabledDates | Dates that will be disabled in the calendar. | DateRangeDescriptor[] |
-| formatViews | Determines if `day`, `month` and `year` will be rendered in the calendar. `locale` and `formatOptions` are taken into account as well, if present. | IFormatViews |
+| formatViews | Determines if `day`, `month` and `year` will be rendered in the calendar. `locale` and `formatOptions` are taken into account as well, if present. | PickersFormatViews |
 | displayMonthsCount | Sets the number of displayed month views. Default is `2`. | number |
 | hideOutsideDays | Sets whether dates that are not part of the current month will be displayed. Default is `false`. | boolean |
 | showWeekNumbers | Shows or hides week numbers. | number |
