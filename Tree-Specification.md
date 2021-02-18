@@ -5,16 +5,21 @@
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-    [3.1 End-user Expereince](#end-user-xp)
-    [3.2 Developer Experience](#dev-xp)
-    [3.3 Globalization/Localization](#globalization)
-    [3.4 Keyboard Navigation](#keyboard)
-    [3.5 API](#API)
+
+    3.1 [End-user Expereince](#end-user-xp)
+
+    3.2 [Developer Experience](#dev-xp)
+
+    3.3 [Globalization/Localization](#globalization)
+
+    3.4 [Keyboard Navigation](#keyboard)
+
+    3.5 [API](#API)
 4. [Test scenarios](#tests)
     
-     [4.1. Automation](#automation)
+     4.1. [Automation](#automation)
 
-     [4.2. Manual tests](#manual)
+     4.2. [Manual tests](#manual)
 5. [Accessibility](#ccessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
@@ -39,6 +44,7 @@
 | Version | User               | Date           | Notes                                            |
 |--------:|--------------------|----------------|--------------------------------------------------|
 | 1       | Viktor Slavov, Stefan Ivanov      | Feb 15, 2021   | Initial Draft                     |
+| 2       | Viktor Slavov      | Feb 18, 2021   | Fix Link Formatting                     |
 
 ## <a name='overview'>1. Overview</a>
 
