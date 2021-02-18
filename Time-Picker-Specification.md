@@ -34,9 +34,9 @@
 ## <a name='overview'>1. Overview</a>
 `IgxTimePicker` - Angular native time picker widget, that lets users input or select a time portion. The display and input formats are customizable.
 
-When the input field is editable, the user can type time or select one from the dropdown that appears below the input field. `IgxTimePicker` displays in a dropdown mode by default.
+In dropdown mode, which is the default one, the input field is editable and the user can type time or select one from the dropdown that appears below the input field. 
 
-Also, the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dialog pop-up that will hold a calendar with time portions from which the end-user may select a value.
+In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dialog pop-up that will hold a calendar with time portions from which the end-user may select a value.
 
 Here is the basic definition of an `igx-time-picker`:
 ```html
@@ -47,39 +47,29 @@ Here is the basic definition of an `igx-time-picker`:
 ### Objectives
 
 - Selecting a time portion from the calendar
-- Support dropdown (by default) and dialog modes
+- Dropdown mode (by default) and dialog mode for the calendar
 - Typing, pasting, dragging, and dropping a time string (in a pre-defined format) into the editor (dropdown mode)
-- Support for min and max value
-- Model binding and custom validation
-- Customizable formats for the mask in and outside of edit mode
-- Custom time formatting support
-- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode)
-- Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
+- Support for min and max value, custom validation with bound model
+- Model binding
+- Customizable input mask and display format
+- Localization
+- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode) [igxDateTimeEditor keyboard navigation](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 - Keyboard/mouse navigation through each time portion in the editor and the calendar
+- Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
 - Customizable positioning and open/close animation of the calendar
 - Customizable action buttons
-- Expanding/collapsing of the picker's calendar upon events
 - ARIA support
 
-### Changing the label
+### Changing the label, prefixes, suffixes, and hint
+
+Setting the label:
 
 ```html
 <igx-time-picker>
     <label igxLabel>Custom Label</label>
 </igx-time-picker>
 ```
-
-### Templating the default icon
-
-The `igxPrefix` and `igxSuffix` directives may be used to determine where the templated icon will be placed.
-
-```html
-<igx-time-picker #picker>
-    <igx-icon igxSuffix (click)="picker.open()">
-        access_time
-    </igx-icon>
-</igx-time-picker>
-```
+The `igxPrefix` and `igxSuffix` directives may be used to project elements before and after the input field.
 
 You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example, these could be used to provide the end-user with the ability to spin a time portion with two buttons. Also, having projected icons like this will not affect the default toggle icon.
 
@@ -182,11 +172,12 @@ Dialog Mode 12H (the header in vertical orientation)
 
 3.2. Developer Experience
 
-By default, the time picker will be in a dropdown mode with an editable input. Templating of icons and placeholders is achieved through content projection.
+By default, the time picker will be in a dropdown mode with an editable input. Templating of icons, hint, etc. is achieved through content projection.
 
 3.3. Globalization/Localization
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+- locale property
+- supports date pipe formats
 
 3.4. Keyboard Navigation
 
@@ -210,19 +201,22 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | Name | Description | Type |
 |:-----|:------------|:----|
 | cancelButtonLabel | Sets the text of the cancel button label. | string |
+| dialogHeader  | Sets dialog calendar's header orientation. Default is `horizontal`. | dialogHeader |
 | disabled | Disables or enables the picker. | boolean |
 | displayFormat | The display value of the editor. | string |
 | id | Sets the value of the id attribute. | string |
-| inputFormat | The format that the editor will use to display the date/time. | string |
-| spinLoop | Sets whether the time spinning will wrap around. Default is `true`. | boolean |
-| itemsDelta | Sets the delta by which hour and minute items would be changed. | object |
+| inputFormat | The format that the editor will use to display the time. | string |
+| itemsDelta | Sets the threshold by which each time portion would be changed. | object |
+| maxValue	| The maximum time value that can be set.	| Date | string |
+| minValue	| The minimum  time value that can be set.	| Date | string |
 | mode | Sets whether `IgxTimePickerComponent` is in dialog or dropdown mode. | InteractionMode |
 | okButtonLabel | Sets the text of the ok button label. | string |
 | outlet | The container used for the pop-up element. | IgxOverlayOutletDirective \| ElementRef |
 | overlaySettings | Changes the default overlay settings used by the `IgxTimePickerComponent`. | OverlaySettings |
 | placeholder | Sets the placeholder text for empty input. | string |
+| spinLoop | Sets whether the time spinning will wrap around. Default is `true`. | boolean |
+| tabindex | The editor's tabindex. | number |
 | value | The value of the time picker. | Date |
-| dialogHeader  | Sets dialog calendar's header orientation. Default is `horizontal`. | dialogHeader |
 
 ### Methods
 
@@ -249,11 +243,14 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | closed | Fired after the calendar has closed. | IBaseEventArgs |
 | selecting | Fired before the picker finishes a selection, cancelable. | IBaseCancelableBrowserEventArgs |
 | selected | Fired when the selected time value has changed. | Date |
+| valueChanged | Emitted when the picker's value changes. | IgxTimePickerValueChangedEventArgs |
+| validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	ITimePickerValidationFailedEventArgs
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
  - [`CancelableBrowserEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/cancelablebrowsereventargs.html)
  - [`DatePart`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/enums/datepart.html)
+ - [`IgxDateTimeEditorDirective`](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -309,10 +306,8 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 - `aria-haspopup` is `dialog`
 - `aria-expanded` - indicates the expanded state of the dropdown
 - `aria-labelledby` - which relates to a specified label
-- `autocomplete` is `off` to prevent the browser from remembering previous inputs
-- the default toggle icon has two variants for `aria-label`:
-	- in `dialog` mode it has a prompt text such as `Choose Time` if there is no selected date; selecting any time portion from the calendar will change that to `Change Time` as well as the currently chosen time which is in the picker's specified format
-	- in `dropdown` mode it holds the `Choose Time` prompt and after selecting a time from the calendar will change to `Change Time`; it should also be excluded from the `TAB` sequence
+- `autocomplete` is `off` to prevent the browser from remembering previous inputs (when editable)
+- the default toggle icon will have a `title` that is initially set to `Choose Time`, after selecting time from the picker, it will change to `Change Time`, clearing the picker's value will revert the `title` back to its initial state
 - `aria-required` - indicates whether the picker is required
 
 > Dialog ARIA
