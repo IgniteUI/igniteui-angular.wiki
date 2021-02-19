@@ -74,40 +74,40 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 - Story 4: As an end-user, I want to have animations when nodes are expanded/collapsed, so that their relationship with one another is more obvious.
 - Story 5: As an end-user, I want to have a clear indication of the selected (active) node, so that I have a better understanding of the information I'm looking at on the rest of my screen.
 
-![](https://i.ibb.co/GQMxnfx/Active.png)
+![](https://i.ibb.co/TPKWNmF/Active.png)
 
 
 - Story 6: As an end-user, I want to have a clear indication if some/all/none of the child nodes of a given node are selected, so that I have a clear understanding of the current selection of nodes.
 - Story 7: As an end-user, I want to select a single node, so that I navigate to the content it offers.
 - Story 8: As an end-user, I want to select multiple nodes, so that I can perform an operation on all of them at once.
 
-![](https://i.ibb.co/g7PzvGJ/Multiple-Selection-of-Bottom-Two.png)
+![](https://i.ibb.co/JHDK5cn/Multiple-Selection-of-Bottom-Two.png)
 
 
 - Story 9: As an end-user, I want to have a cascading selection of a parent node implicitly selecting all of its children, grandchildren etc., so that I can perform an operation on all of them at once.
 
-![](https://i.ibb.co/nfc1Fss/Cascading-Selection-of-Papa-Johnes.png)
+![](https://i.ibb.co/ZhDY38G/Cascading-Selection-of-Papa-Johnes.png)
 
 
 - Story 10: As an end-user, I want to be able to quickly expand/collapse/select a node with mouse and keyboard, so that I have a variety of convenient ways to interact with the hierarchy.
 - Story 11: As an end-user, I want to change a node's parent by dragging it to another one, so that I can reorganize the hierarchy.
 
-![](https://i.ibb.co/MpNPhzC/Drag-Between.png)
+![](https://i.ibb.co/9yqXy50/Drag-Between.png)
 
 
 - Story 12: As an end-user, I want to move a node by dragging it above/below a sibling one, so that I can reorder nodes at the same level of the hierarchy.
 
-![](https://i.ibb.co/Y8HXRnV/Drag-Within.png)
+![](https://i.ibb.co/gdDmKJ1/Drag-Within.png)
 
 
 - Story 13: As an end-user, I want to have a clear visual indication when dragging a node, so that I can have the right expectancy of where a node would be placed upon dropping it.
 
-![](https://i.ibb.co/Kw9jGmM/Drag-No-Drop.png)
+![](https://i.ibb.co/ZYyQ3Wz/Drag-No-Drop.png)
 
 
 - Story 14: As an end-user, I want to have a clear visual indication when a node is loading its information/children, so that I have expectancy in scenarios with remote data/load on demand.
 
-![](https://i.ibb.co/GJw3j2b/Load-on-Demand.png)
+![](https://i.ibb.co/kJFgF6G/Load-on-Demand.png)
 
 
 ### Developer Stories
@@ -138,7 +138,7 @@ The tree should allow me, as a developer, to visually represent the relationship
 <a name='end-user-xp'>3.1. End-User Experience</a> 
 
 The Tree component should support the three display densities available for other components comfortable, cosy and compact. They come with distinct node heights and padding.
-![](https://i.ibb.co/pdR2mtS/tree-dd.png)
+![](https://i.ibb.co/dLw4x6x/tree-dd.png)
 
 ** All use cases and variants above are also available for [hand-off](https://share.goabstract.com/6c6e6d3f-ead5-445e-b43e-75699027f324)
 
