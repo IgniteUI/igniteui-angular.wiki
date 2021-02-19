@@ -23,13 +23,13 @@
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
-- [ ] Damyan Petev | Date: 
+- [x] Damyan Petev | Date: 19 Feb 2021
 
 ## Revision History
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Boris Penkov, Plamena Miteva, Yoanna Ivanova  | Date    15 Feb 2021  |                             |
+| 2       | Boris Penkov, Plamena Miteva, Yoanna Ivanova  | Date    15 Feb 2021  |                             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -72,7 +72,7 @@ Setting the label:
 </igx-date-picker>
 ```
 
-The `igxPrefix` and `igxSuffix` directives may be used to project elements before and after the input field.
+The `igxPrefix`, `igxSuffix` and `igxHint` directives may be used to project elements before, after and under the input field.
 
 You can add multiple instances of the `igxPrefix` and `igxSuffix` directives which will stack one after the other. For example, these could be used to provide the end-user with the ability to spin a date portion with two buttons. Also, having projected icons like this will not affect the default toggle icon.
 
@@ -185,9 +185,9 @@ By default, the date picker will be in editable dropdown mode. Templating of ico
 
 3.3. Globalization/Localization
 
-1. locale property
-2. supports date pipe formats
-3. Buttons and Tooltips (for closing button)
+1. `locale` property affecting display and calendar
+2. Display format supports date pipe formats locale agnostics
+3. Tooltips on built-in buttons localizable through resource strings
 
 3.4. Keyboard Navigation
 
@@ -202,7 +202,7 @@ By default, the date picker will be in editable dropdown mode. Templating of ico
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification#keyboard-navigation)
 
 ### Validation
-Validation should work as expected in both scenarios - dropdown mode with an editable input and dialog mode with a read-only input.
+The Date Picker integrates with Angular's Form Control allowing `ngModel` and `formControlName` directives to be applied on the component. Given that, when the underlying model becomes invalid the Date Picker will reflect that visually. This allows for any built-in (e.g. `required`) as well as custom validators applied to be reflected in the component state. The Date Picker also implements the `Validator` interface so the `minValue` and `maxValue` options will also affect the validity of the model (rather than just the editor).
 
 3.5. API
 
@@ -335,13 +335,16 @@ The `IgxDatePickerComponent` is decorated with the following properties:
 
 > **RTL Support**
 
+Right-to-left languages should be supported.
+https://github.com/IgniteUI/igniteui-angular/issues/5791
+
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
 
 ## <a name='references'>7. References</a>
-- DatePicker combobox example - [W3C](https://w3c.github.io/aria-practices/examples/combobox/combobox-datepicker.html)
-- Combobox design pattern - [W3C](https://w3c.github.io/aria-practices/#combobox)
+- DatePicker combobox example - [W3C WAI-ARIA](https://w3c.github.io/aria-practices/examples/combobox/combobox-datepicker.html)
+- Combobox design pattern - [W3C WAI-ARIA](https://www.w3.org/TR/wai-aria-practices-1.1/#combobox)
 
 ***
