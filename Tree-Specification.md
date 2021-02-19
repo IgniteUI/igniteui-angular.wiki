@@ -93,16 +93,14 @@ The tree should allow me, as an end-user, to understand the relationships betwee
 - Story 11: As an end-user, I want to change a node's parent by dragging it to another one, so that I can reorganize the hierarchy.
 
 ![](https://i.ibb.co/9yqXy50/Drag-Between.png)
-
-
-- Story 12: As an end-user, I want to move a node by dragging it above/below a sibling one, so that I can reorder nodes at the same level of the hierarchy.
-
 ![](https://i.ibb.co/gdDmKJ1/Drag-Within.png)
 
 
+- Story 12: As an end-user, I want to move a node by dragging it above/below a sibling one, so that I can reorder nodes at the same level of the hierarchy.
 - Story 13: As an end-user, I want to have a clear visual indication when dragging a node, so that I can have the right expectancy of where a node would be placed upon dropping it.
 
 ![](https://i.ibb.co/ZYyQ3Wz/Drag-No-Drop.png)
+![](https://i.ibb.co/gdDmKJ1/Drag-Within.png)
 
 
 - Story 14: As an end-user, I want to have a clear visual indication when a node is loading its information/children, so that I have expectancy in scenarios with remote data/load on demand.
