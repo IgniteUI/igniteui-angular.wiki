@@ -94,7 +94,7 @@ The default action buttons(OK and Cancel) in the drop down can be customized by 
 <igx-time-picker #picker [value]="date">
     <ng-template igxTimePickerActions>
         <div class="action-buttons">
-            <button igxButton="flat" (click)="selectCurrentTime(picker)">Today</button>
+            <button igxButton="flat" (click)="selectCurrentTime(picker)">Current Time</button>
         </div>
     </ng-template>
 </igx-time-picker>
