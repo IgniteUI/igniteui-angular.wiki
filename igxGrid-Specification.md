@@ -239,9 +239,7 @@ Description for all functionalities.
 
  - **Editing** - cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. [Editing Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing) 
 
- - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available. The pager will be hidden when there are no records to show in the grid. If any input/output property or other handling needs to be done, an external paginator should be used and all that handling to happen over the paginator. 
- 
- All paging props in the grid, that acted as a proxy between the grid and the paginator, are now deprecated and will be removed: `page`, `perPage`, `paginate`, `nextPage`, `previousPage`, `totalPages`. `onPagingDone` output is removed. They would be accessible only though the paging component.
+ - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available. The pager will be hidden when there are no records to show in the grid. If any input/output property or other handling needs to be done, an external paginator should be used and all that handling to happen over the paginator. All paging props in the grid, that acted as a proxy between the grid and the paginator, are now deprecatred and will be removed: `page`, `perPage`, `paginate`, `nextPage`, `previousPage`, `totalPages`. `onPagingDone` output is removed.
 
  - **Virtualization (local)** Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data. igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizontally (columns).
 It works by rendering only the data is currently visible in the grid. Elements outside of the visible view port are loaded on demand as they are scrolled into view by the end-user.
@@ -678,9 +676,8 @@ Cell in edit mode, the tab navigation will go through all editable cells, till t
 | onScroll | Emitted when grid is scrolled vertically or horizontally. |
 | activeNodeChange | Emitted when the active node of the grid is changed. |
 
-#### Grid events - table with updates
-
 Changes as of February 2nd, 2021:
+
 
 ⚠ Behavioral changes
 🆕 New stuff
