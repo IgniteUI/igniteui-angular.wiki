@@ -48,7 +48,6 @@
 | 1.2       | Nadia Robakova      | Apr 01, 2020     | Updating keyboard navigation test plan with header navigation |
 | 1.3       | Zdravko Kolev       | Dec 18, 2020     | Update wiki based on new active node changes    |
 | 1.3       | Zdravko Kolev       | Feb 02, 2021     | '-ed' and '-ing' events change    |
-| 1.4       | Hristo Anastasov     | Feb 11, 2021    | Changes in how the Grid interacts with the paginator   |
 
 
 ## <a name='overview'>2. Overview</a>
@@ -239,7 +238,7 @@ Description for all functionalities.
 
  - **Editing** - cell contents may be set as editable per column. All cells but the header ones may have built-in editing form. [Editing Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Editing) 
 
- - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available. The pager will be hidden when there are no records to show in the grid. If any input/output property or other handling needs to be done, an external paginator should be used and all that handling to happen over the paginator. All paging props in the grid, that acted as a proxy between the grid and the paginator, are now deprecatred and will be removed: `page`, `perPage`, `paginate`, `nextPage`, `previousPage`, `totalPages`. `onPagingDone` output is removed.
+ - **Paging** - the grid pagination is decoupled and provided by the pager component. If visible, the pager toolbar on arrow taps/clicks will transition the user to the next/previous page. A button to jump to first/last and next/prev page is also available. The pager will be hidden when there are no records to show in the grid.
 
  - **Virtualization (local)** Virtualization is a feature of the igxGrid that reduces the number of active in-memory and DOM objects, as a result boosting performance when binding to large sets of data. igxGrid uses the [IgxForOfDirective](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification) in order to virtualize its content both vertically (rows) and horizontally (columns).
 It works by rendering only the data is currently visible in the grid. Elements outside of the visible view port are loaded on demand as they are scrolled into view by the end-user.
@@ -665,6 +664,7 @@ Cell in edit mode, the tab navigation will go through all editable cells, till t
 | onColumnInit | Used on column initialization, emits before column is initialized. |
 | onSortingDone | Used on column sorting, emits after sorting has been done. |
 | onFilteringDone | Used on column filtering, emits after filtering has been done. |
+| onPagingDone | Used on grid paging, emits after loading of a new page has been done. |
 | onRowAdded | Used on row adding, emits after new row has been added to the grid. |
 | onRowDeleted | Used on row deleting, emits after row has been deleted from the grid. |
 | onDoubleClick | Used on cell double clicking, emits when cell has been double clicked from the grid. |
@@ -686,6 +686,7 @@ Changes as of February 2nd, 2021:
 -- | --
 sorting   🆕 | ISortingEventArgs   🆕
 filtering 🆕 | IFilteringEventArgs   🆕
+onPaging 🆕 | IPagingEventArgs🆕
 onColumnPinning ⚠ | IPinColumnCancellableEventArgs   🆕
 columnVisibilityChanging   🆕 | IColumnVisibilityChangingEventArgs 🆕
 columnResizing   🆕 | IColumnResizingEventArgs 🆕
@@ -694,7 +695,7 @@ onColumnMoving | IColumnMovingEventArgs
  |  
 onSortingDone | ISortingExpression   \| Array<ISortingExpression>
 onFilteringDone | IFilteringExpressionsTree
-onPagingDone ⚠ | IPageEventArgs ⚠
+onPagingDone ⚠ | IPageEventArgs
 columnPinned 🆕 | IPinColumnEventArgs
 onColumnVisibilityChanged | IColumnVisibilityChangedEventArgs
 onColumnResized | IColumnResizeEventArgs
@@ -702,12 +703,9 @@ onColumnMovingEnd | IColumnMovingEndEventArgs
 
 Notes: All '-ing' events interfaces will extend `IBaseEventArgs` and `CancelableEventArgs`
 ⚠ Behavioral changes:
-- `page`, `perPage`, `paginate`, `nextPage`, `previousPage`, `totalPages` in the grid are deprecated and will be removed.
+- `pageChange` is now hidden, and exposes a message to use `onPagingDone` instead.
+- `onPagingDone` will be emitted AFTER the operation has completed
 - `onColumnPinning` to emit `IPinColumnCancellableEventArgs`, instead of `IPinColumnEventArgs`. `isPinned` in both "ing" and "ed" events will contain the current pin state of the column.
-- `IPagingEventArgs` removed
-
-Breaking changes:
-- `onPagingDone` removed
 
 ### IgxGridRowComponent
 
