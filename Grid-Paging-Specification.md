@@ -22,7 +22,6 @@
 | Version   | User            | Date              | Notes                   |
 | --------: | --------------- | ----------------- | ----------------------- |
 | 0.1       | Danail Marinov  | July 3, 2019      | Initial draft           |
-| 0.2       | Hristo Anastasov  | February 11, 2021      | events exposed           |
 
 
 - [ ] Stefan Ivanov | Date:
@@ -42,16 +41,15 @@ The Grid Paging Component is used to:
 As an end user:
 - I want to see how many records are currently being displayed per page
 - I want to be able to select the number of records displayed per page
-- I want to see on which page I currently am
+- I want to see on which Grid page I currently am
 - I want to know what is the total number of pages according to the number of records displayed //**not clear do you mean number of pages???**
 - I want to be able to navigate to the first/last Grid page through the icon button 
 - I want to be able to navigate to the next/previous Grid page through the icon button
-- I want to be able to listen on paging events and change the page to navigate to or cancel the paging through the event arguments.
 
 
 As a developer:
 - I want to be able to set the number of records shown per page
-- I want to be able to set Paginator display density 
+- I want to be able to set Grid Paging display density 
 - I want to be able to enable/disable/hide Pager buttons and Dropdown
 - I want to be able to apply theme on the Paging according to the Grid theme
 //**add a story for the template**
