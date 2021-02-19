@@ -60,7 +60,7 @@ Here is the basic definition of an `igx-time-picker`:
 - Customizable action buttons
 - ARIA support
 
-### Changing the label, prefixes, suffixes, and hint
+### Changing the label, prefixes, suffixes, hint and action buttons
 
 Setting the label:
 
@@ -86,6 +86,17 @@ Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a pro
     <igx-picker-toggle igxPrefix>
        <igx-icon>access_time</igx-icon>
     </igx-picker-toggle>
+</igx-time-picker>
+```
+The default action buttons(OK and Cancel) in the drop down can be customized by using ng-template.
+
+```html
+<igx-time-picker #picker [value]="date" [displayFormat]="'h a'" >
+    <ng-template igxTimePickerActions>
+        <div class="action-buttons">
+            <button igxButton="flat" (click)="selectToday(picker)">Today</button>
+        </div>
+    </ng-template>
 </igx-time-picker>
 ```
 
