@@ -18,7 +18,7 @@
 **Yoanna Ivanova**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
+- [X] Plamena Miteva | Date: 19 Feb 2021
 - [x] Stefan Ivanov | Date: 17 Feb 2021
 
 ### Signed off by
