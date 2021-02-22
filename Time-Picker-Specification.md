@@ -147,6 +147,7 @@ All user stories must be satisfied.
 
 - Time input or selection
      - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its calendar, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its calendar and press the confirmation button `OK` (by default), press the `enter` key, or click outside the dialog, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. Any of these actions results in hiding the dropdown and dialog when pressed.
+    - When the value is a string value pressing the clear button will clear it. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Calendar
     - Each time portion navigation 
