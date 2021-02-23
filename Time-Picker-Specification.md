@@ -36,7 +36,7 @@
 
 In dropdown mode, which is the default one, the input field is editable and the user can type time or select one from the dropdown that appears below the input field. 
 
-In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dialog pop-up that will hold a calendar with time portions from which the end-user may select a value.
+In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dropdown pop-up that holds time portions from which the end-user may select a value.
 
 Here is the basic definition of an `igx-time-picker`:
 ```html
