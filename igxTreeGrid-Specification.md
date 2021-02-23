@@ -242,6 +242,63 @@ Aside from the key combinations "inherited" from the igxGrid, the Tree Grid shou
 * Scenario 7: Should return the correct type of cell when clicking on a cell.
 * Scenario 8: Should return the correct type of cell when clicking on a child cell.
 
+**Cascading Selection**
+
+_**Basic Scenarios**_
+* Scenario 1: Clicking on parent row`s checkbox should select the row, as well as all its leaf nodes and their leaf nodes(if any) and set their row selector checkbox state to checked. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 2: Deselecting parent row should deselect all its leaf nodes and their leaf nodes(if any) and correctly set their row selector checkbox’s states. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 3: Selecting all children of particular parent should select the row and set its checkbox state to selected. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 4: Deselecting all children of particular parent should deselect it and set its checkbox state to deselected. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 5: If all rows of particular parent are selected, deselecting one of them should deselect the parent and set its checkbox state to indeterminate. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 6: If all rows of particular parent are deselected, selecting one of them should set parent’s checkbox state to indeterminate. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 7: If all rows but one are deselected, deselecting this last selected row should deselect the parent row and set its checkbox state to deselected. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 8: If all rows but one are selected, selecting this last non-selected row should select the parent row and set its checkbox state to selected. All direct and non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 9: Set nested child row, that has its own children, as initially selected and verify that both direct and indirect parent`s checkboxes are set in the correct state.
+* Scenario 10: Select parent row with children not yet rendered, expand it so that all children are loaded, check whether all children checkbox states are correct - > checked.
+
+**_Navigation_**
+
+* Scenario 1: When selecting range of records using Shift + click key selection of parent should select all its children even if they are not in the selected range. 
+* Scenario 2: In case that that there are already selected rows in the grid, click on parent row that is not selected should select only the newly clicked row and its children and deselect the rest.
+* Scenario 3: In case that that there are already selected rows in the grid, Ctrl + click on parent row that is not selected should add the row and its children to the selected rows collection.
+
+_**Updating**_
+
+_Add Row_
+* Scenario 1: When all children of a parent are selected, respectively the parent is selected as well, and we add new row parent checkbox state -> indeterminate because newly added rows are coming as not selected.
+* Scenario 2: When parent has no children and it is selected and we add child. Parent checkbox state  -> not selected because newly added rows are coming as not selected.
+
+_Delete Row_
+* Scenario 1: When all leaf nodes are selected and we delete one of them. Parent checkbox state -> selected.
+* Scenario 2: When all leaf nodes but one are selected and we delete the non-selected record. Parent checkbox state -> selected.
+* Scenario 5: When we delete the only selected child of a parent row.  Parent checkbox state  -> not selected.
+
+_Batch Updating_
+* Scenario 1: When all leaf rows are selected a certain parent, we add a new leaf row and then revert transaction we should have the correct parent checkbox state -> selected.
+* Scenario 2: When all rows are selected in a certain node, we add a new row and then commit transaction we should have the correct parent checkbox state -> indeterminate.
+* Scenario 3: When all leaf nodes are selected and we delete one of them. Parent checkbox state -> selected.
+* Scenario 4: When all leaf nodes but one are selected and we delete the non-selected record. Parent checkbox state -> selected.
+* Scenario 5: When we delete the only selected child of a parent row.  Parent checkbox state  -> not selected.
+
+**_Filtering_**
+
+* Scenario 1: If there is only one selected leaf row for a particular parent and we filter it out parent`s checkbox state -> non-selected. All non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 2: If there is only one non-selected row for a particular parent and we filter it out parent`s checkbox state -> selected. All non-direct parents’ checkbox states should be set correctly as well.
+* Scenario 3: "No rows are selected. Filter out all children for certain parent. Select this parent. It should be the only one within the selectedRows collection. Remove filtering. The selectedRows collection should be empty.
+All non-direct parents’ checkbox states should be set correctly as well."
+* Scenario 4: Filter out all selected children for a certain parent and explicitly deselect it. Remove filtering. Parent row should be selected again. All non-direct parents’ checkbox states should be set correctly as well.
+
+_**Updating + Filtering**_
+
+* Scenario 1: Parent with two children, one of them selected -> indeterminate parent state. Filter out both children -> parent not selected.  Select parent and add new child. Newly added child is not selected so the parent should be deselected as well. Revert filtering so that previous records are back in the view and parent should become in indeterminate state because one of it children is selected.
+* Scenario 2: Parent with two selected children -> selected. Filter out one of the children and delete the other. Check parent -> not selected.
+
+_**Events**_
+* Scenario 1: selectAllRows/clearRowSelection
+* Scenario 2: Cancel row selection events and check removed arguments.
+* Scenario 3: Select rows using the selectRowsWithNoEvent method and check whether selection is correct. Select rows through UI and check arguments.
+* Scenario 4: Change the newSelection arguments of onSelectedRowChange. The arguments SHOULD be correct.
+
 **CRUD**
 * Scenario 1: Should support adding root row through treeGrid API.
 * Scenario 2: Should support adding child rows through treeGrid API.
