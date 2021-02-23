@@ -41,22 +41,23 @@ In dialog mode the user experience includes a read-only input that holds time in
 Here is the basic definition of an `igx-time-picker`:
 ```html
 <igx-time-picker [(ngModel)]="time">
+<label igxLabel>Select time</label>
 </igx-time-picker>
 ```
 
 ### Objectives
 
-- Selecting a time portion from the calendar
-- Dropdown mode (by default) and dialog mode for the calendar
+- Selecting a time portion from the dropdown
+- Dropdown mode (by default) and dialog mode for the dropdown
 - Typing, pasting, dragging, and dropping a time string (in a pre-defined format) into the editor (dropdown mode)
 - Support for min and max value, custom validation with bound model
 - Model binding
 - Customizable input mask and display format
 - Localization
-- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the calendar (dropdown mode) [igxDateTimeEditor keyboard navigation](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
-- Keyboard/mouse navigation through each time portion in the editor and the calendar
-- Changing the orientation of the calendar's header (dialog mode only) - horizontal or vertical
-- Customizable positioning and open/close animation of the calendar
+- Keyboard navigation in the editor with specified key combinations for expanding and collapsing of the dropdown (dropdown mode) [igxDateTimeEditor keyboard navigation](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
+- Keyboard/mouse navigation through each time portion in the editor and the dropdown
+- Changing the orientation of the dropdown's header (dialog mode only) - horizontal or vertical
+- Customizable positioning and open/close animation of the dropdown
 - Customizable action buttons
 - ARIA support
 
@@ -92,7 +93,7 @@ The default action buttons(OK and Cancel) in the drop down can be customized by 
 
 ```html
 <igx-time-picker #picker [value]="date">
-    <ng-template igxTimePickerActions>
+    <ng-template igxPickerActions>
         <div class="action-buttons">
             <button igxButton="flat" (click)="selectCurrentTime(picker)">Current Time</button>
         </div>
@@ -108,7 +109,7 @@ All user stories must be satisfied.
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to be able to choose whether to show the picker in a dropdown or a dialog.
+  - Story 1: As a developer, I want to be able to choose whether to show the picker in a dropdown or a dialog.
  - Story 2: As a developer, I want to be able to set the default time format.
  - Story 3: As a developer, I want to be able to set the time format based on users' locale.
  - Story 4: As a developer, I want to have support for 12H/24H with a 12-hour clock format AM/PM accordingly.
@@ -117,7 +118,7 @@ All user stories must be satisfied.
  - Story 7: As a developer, I want to be able to set a time range to limit user selection within that range.
  - Story 8: As a developer, I want to be able to customize the handling in case the user selects time outside the allowed range.
  - Story 9: As a developer, I want to be able to bind `ngModel` to the time picker.
- - Story 10: As a developer, I want to have a mechanism for canceling the closing of the time picker dropdown/dialog.
+ - Story 10: As a developer, I want to have a mechanism for canceling the opening and closing of the time picker dropdown/dialog.
  - Story 11: As a developer, I want to be able to provide custom formatting functionality.
  - Story 12: As a developer, I want to be able to set the label of the time picker input field.
  - Story 13: As a developer, I want to be able to customize the style and look of the input field.
@@ -125,23 +126,20 @@ All user stories must be satisfied.
  - Story 15: As a developer, I want to be able to customize the buttons shown on the picker interface.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
  - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
- - Story 18: As a developer, I want to be able to implement keyboard navigation.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to be able to visually differentiate the selected time.
- - Story 2: As an end-user, I want to have a clear visual highlighting the currently focused time portion.
+ - Story 2: As an end-user, I want to have a clear visual highlighting of the currently focused time portion.
  - Story 3: As an end-user, I want to be able to select the desired time from a dropdown/dialog.
- - Story 4: As an end-user, I want to be able to scroll/click to change the focused time portion for each portion separately.
- - Story 5: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys in the input field and in the dropdown/dialog.
- - Story 6: As an end-user, I want to be able to edit/type in the time in the input (dropdown mode only).
- - Story 7: As an end-user, I want to be able to discard any changes via the cancel button (identical behavior hitting the ESC key).
- - Story 8: As an end-user, I want to be able to confirm my current time selection via the OK button or a click outside the picker (identical behavior hitting the ENTER key).
- - Story 9: As an end-user, I expect to have a clear indication of when a range is specified to limit the possible selections (if such is specified).
- - Story 10: As an end-user, I want to be informed if the time I've entered is valid.
- - Story 11: As an end-user, I want to be able to clear the selected time.
- - Story 12: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
-
+ - Story 4: As an end-user, I want to be able to navigate the time portions and change their values via the keyboard arrow keys or by scrolling in the input field and in the dropdown/dialog.
+ - Story 5: As an end-user, I want to be able to edit the time portions in the input (dropdown mode only).
+ - Story 6: As an end-user, I want to be able to discard any changes via the cancel button (identical behavior hitting the ESC key).
+ - Story 7: As an end-user, I want to be able to confirm my current time selection via the OK button or a click outside the picker (identical behavior hitting the ENTER key).
+ - Story 8: As an end-user, I expect to have a clear indication of when a range is specified to limit the possible selections (if such is specified).
+ - Story 9: As an end-user, I want to be informed if the time I've entered is valid.
+ - Story 10: As an end-user, I want to be able to clear the selected time.
+ - Story 11: As an end-user, I expect to see time in my locale standard e.g. 12hr mode with AM/PM vs. a 24hr mode.
 
 ## <a name='functionality'>3. Functionality</a>
 
