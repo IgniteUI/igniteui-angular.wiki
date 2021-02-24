@@ -125,7 +125,7 @@ All user stories must be satisfied.
  - Story 14: As a developer, I want to have a default template that does not require any additional configuration.
  - Story 15: As a developer, I want to be able to customize the buttons shown on the picker interface.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
- - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
+ - Story 17: As a developer, I want to be able to customize the position and animation of the dropdown.
 
 **End-user stories:**
 
@@ -144,7 +144,7 @@ All user stories must be satisfied.
 ## <a name='functionality'>3. Functionality</a>
 
 - Time input or selection
-     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its calendar, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its calendar and press the confirmation button `OK` (by default), press the `enter` key, or click outside the dialog, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. Any of these actions results in hiding the dropdown and dialog when pressed.
+     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown, and press the confirmation button `OK` (by default)/press the `enter` key, or click outside which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. In dialog mode, the input is read-only so the user can select a time portion from its dropdown and press the confirmation button `OK` (by default), press the `enter` key, or click outside the dialog, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. Any of these actions results in hiding the dropdown and dialog when pressed.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
@@ -155,11 +155,11 @@ All user stories must be satisfied.
     - The `IgxTimePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
 - Time Validation (min/max check) 
-    - Min and max values can be set which can configure the validity of the picker. Additionally, the dropdown will display all time parts that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
+    - Min and max values can be set which can configure the validity of the picker. Additionally, the picker's UI will display all time parts that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
 3.1. End-User Experience
 
-A user can select a time from the calendar, be it in dropdown or dialog mode. In dropdown mode, the user will additionally be able to type, copy/paste, drag/drop values in the input field. Opening of the dropdown menu is achieved by clicking on the toggle icon or via the keyboard. In dialog mode, the input will always be read-only, and clicking anywhere on it opens the dialog. The user can navigate each time portion separately with arrow keys or mouse wheel. While in dialog mode time portion navigation is possible only from the picker interface, in dropdown mode this is possible in both the dropdown and the input. The caret position in the input signifies which time portion will be incremented/decremented. A header is shown only in dialog mode displayed in a horizontal or vertical orientation.
+A user can select a time from the dropdown, be it in dropdown or dialog mode. In dropdown mode, the user will additionally be able to type, copy/paste, drag/drop values in the input field. Opening of the dropdown menu is achieved by clicking on the toggle icon or via the keyboard. In dialog mode, the input will always be read-only, and clicking anywhere on it opens the dialog. The user can navigate each time portion separately with arrow keys or mouse wheel. While in dialog mode time portion navigation is possible only from the picker interface, in dropdown mode this is possible in both the dropdown and the input. The caret position in the input signifies which time portion will be incremented/decremented. A header is shown only in dialog mode displayed in a horizontal or vertical orientation.
 
 Filled Input Dropdown/Dialog Mode
 
@@ -233,10 +233,10 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 
 | Name | Description | Return type |
 |:-----|:------------|:----|
-| open | Opens the calendar. | void |
-| close | Closes the calendar. | void |
-| toggle | Toggles the calendar between opened and closed states. | void |
-| select | Accepts a Date object and selects the corresponding time from the calendar.	| void |
+| open | Opens the dropdown. | void |
+| close | Closes the dropdown. | void |
+| toggle | Toggles the dropdown between opened and closed states. | void |
+| select | Accepts a Date object and selects the corresponding time from the dropdown.	| void |
 | increment | Increments a given `DatePart` by a given threshold. | void |
 | decrement | Decrements a given `DatePart` by a given threshold. | void |
 | scrollHourIntoView | Scrolls an hour item into view. | void |
@@ -248,10 +248,10 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 
 | Name | Description | Emitted with |
 |:-----|:------------|:----|
-| opening | Fired when the calendar has started opening, cancelable. | IBaseCancelableBrowserEventArgs |
-| opened | Fired after the calendar has opened. | IBaseEventArgs |
-| closing | Fired when the calendar has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
-| closed | Fired after the calendar has closed. | IBaseEventArgs |
+| opening | Fired when the dropdown has started opening, cancelable. | IBaseCancelableBrowserEventArgs |
+| opened | Fired after the dropdown has opened. | IBaseEventArgs |
+| closing | Fired when the dropdown has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
+| closed | Fired after the dropdown has closed. | IBaseEventArgs |
 | selecting | Fired before the picker finishes a selection, cancelable. | IBaseCancelableBrowserEventArgs |
 | selected | Fired when the selected time value has changed. | Date \| string |
 | valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | IgxTimePickerValueChangedEventArgs |
@@ -270,23 +270,24 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 1: Toggle icon should open/close the dropdown and keep the current selection.
 * Scenario 2: `Alt` + `ArrowDown` keys should open the dropdown; outside click closes it and the input accepts current selection.
 * Scenario 3: `Space` key opens the dropdown; `Enter` key closes it and the input accepts current selection.
-* Scenario 4: `Escape` key closes the dropdown discarding the selected time in the calendar.
+* Scenario 4: `Escape` key closes the dropdown discarding the selected time in it.
 * Scenario 5: While the dropdown is open clicking outside the dropdown closes it and accepts the current selection.
-* Scenario 6: Clear button should reset the time value if the value is Date and clear it(set to null) if it is a string.
-* Scenario 7: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
+* Scenario 6: In dialog mode outside click while the dialog is open closes it and accepts the current selection.
+* Scenario 14: Selecting invalid time from the dropdown should trigger validationFailed event.
+* Scenario 7: Clear button should reset the time value if the value is Date and clear it(set to null) if it is a string.
+* Scenario 8: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
     * arrows
     * mouse wheel
-* Scenario 8: User is able to increase and decrease each time portion in the UI, depending on the current caret position, using:
+* Scenario 9: User is able to increase and decrease each time portion in the UI, depending on the current caret position, using:
     * arrows
     * mouse wheel
-* Scenario 9: User can navigate through time portions with arrow keys. If in dropdown mode the values in the input should change accordingly.
-* Scenario 10: Setting spinLoop to false should stop looping the drop-down over "00:00" for the hours and "00" - "60" for the minutes.
-* Scenario 11: Setting spinLoop to false should not accept values from the drop-down before/over the min/max values when they are set.
-* Scenario 12: Setting spinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
-* Scenario 13: Setting invalid time should trigger validationFailed event.
-* Scenario 14: Should spin over time portions with the spinDelta value.
-* Scenario 15: When setting the spinDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`.
-* Scenario 16: Setting the time to time after midnight should not change the date in 12-hour format.
+* Scenario 10: User can navigate through time portions with arrow keys. If in dropdown mode the values in the input should change accordingly.
+* Scenario 11: Setting spinLoop to false should stop looping the drop-down over "00:00" for the hours and "00" - "60" for the minutes.
+* Scenario 12: Setting spinLoop to false should not accept values from the drop-down before/over the min/max values when they are set.
+* Scenario 13: Setting spinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
+* Scenario 15: Should spin over time portions with the spinDelta value.
+* Scenario 16: When setting the spinDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`.
+* Scenario 17: When spinLoop enabled in 12-hour format iterating over hours should loop from "11PM" to "12AM".
 
 **Rendering**
 
@@ -308,7 +309,8 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 6: Opening and closing events are cancelable.
 * Scenario 7: The select() method selects time and triggers selecting and selected events.
 * Scenario 8: Selecting event is cancelable.
-* Scenario 9: valueChange/validationFailed event is triggered upon valid/invalid time selection.
+* Scenario 9: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
+* Scenario 10: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
