@@ -115,14 +115,14 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to display multiple tab items with their associate panels in a tabs component and scroll the tab headers if they don't fit in.
- - Story 2: As a developer, I want to customize each tab header with label, icon, both.
+ - Story 1: As a developer, I want to display multiple tab items with their associate panels in a tabs component.
+ - Story 2: As a developer, I want to customize each tab header with a label, an icon, or both.
  - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
  - Story 4: As a developer, I want to be able to choose between 2 types of tabs using `type`:
-   * fixed size. All tab headers are equal size and fit the width of the tabs component.
-   * content fit. The size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding.
+   * fixed size. All tab headers are equal in size and fit the width of the tabs component.
+   * content fit. The size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled to show the tabs that are not in view.
  - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
- 
+
  <!-- This is currently not supported -->
  <!-- - Story 6: As a developer, I want to two options when the tabs overflow of their container:
    * have scrollable tabs.
@@ -134,9 +134,16 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 1: As an end-user, I want to navigate between the tab items upon tab header click.
  - Story 2: As an end-user, I want to navigate between the invisible tab headers using scroll when there are many tabs that don't fit the parent container. 
  - Story 3: As an end-user, I want to have customized tabs with label, icon or both.
- - Story 4: As an end-user, I want to have the following dimensions of the tabs:
 
- Width minimum and maximum (inclusive of padding)
+## <a name='functionality'>3. Functionality</a>
+
+> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+
+3.1. End-User Experience 
+
+The default dimensions of the tabs are as follows:
+
+Width minimum and maximum (inclusive of padding)
 
     Maximum (whichever fits and is smaller): 264dp or (the value of view size minus 56dp)
     Minimum: 160dp for larger views, 72 dp for smaller views
@@ -148,12 +155,6 @@ Height
 Alignment
 
     Centered or aligned with left keyline
-
-## <a name='functionality'>3. Functionality</a>
-
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
-3.1. End-User Experience 
 
 **Scrollable Tabs**:
 As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end it has an arrow pointing to the end. After a scroll the first area is populated with an arrow pointing at the start. 
