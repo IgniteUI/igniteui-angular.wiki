@@ -274,18 +274,18 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: `Escape` key closes the dropdown discarding the selected time in it.
 * Scenario 5: While the dropdown is open clicking outside the dropdown closes it and accepts the current selection.
 * Scenario 6: In dialog mode outside click while the dialog is open closes it and accepts the current selection.
-* Scenario 14: Selecting invalid time from the dropdown should trigger validationFailed event.
-* Scenario 7: Clear button should reset the time value if the value is Date and clear it(set to null) if it is a string.
-* Scenario 8: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
+* Scenario 7: Selecting invalid time from the dropdown should trigger validationFailed event.
+* Scenario 8: Clear button should reset the time value if the value is Date and clear it (set to null) if it is a string.
+* Scenario 9: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
     * arrows
     * mouse wheel
-* Scenario 9: User is able to increase and decrease each time portion in the UI, depending on the current caret position, using:
+* Scenario 10: User is able to increase and decrease each time portion in the UI, depending on the current caret position, using:
     * arrows
     * mouse wheel
-* Scenario 10: User can navigate through time portions with arrow keys. If in dropdown mode the values in the input should change accordingly.
-* Scenario 11: Setting spinLoop to false should stop looping the drop-down over "00:00" for the hours and "00" - "60" for the minutes.
-* Scenario 12: Setting spinLoop to false should not accept values from the drop-down before/over the min/max values when they are set.
-* Scenario 13: Setting spinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
+* Scenario 11: User can navigate through time portions with arrow keys. If in dropdown mode the values in the input should change accordingly.
+* Scenario 12: Setting spinLoop to false should stop looping the drop-down over "00:00" for the hours and "00" - "60" for the minutes.
+* Scenario 13: Setting spinLoop to false should not accept values from the drop-down before/over the min/max values when they are set.
+* Scenario 14: Setting spinLoop to false should prevent scrolling with mouse/arrows the input before/over the min/max values if they are set. If they are not set it should break at "00:00" for the hours and "00" - "60" for the minutes.
 * Scenario 15: Should spin over time portions with the spinDelta value.
 * Scenario 16: When setting the spinDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`.
 * Scenario 17: When spinLoop enabled in 12-hour format iterating over hours should loop from "11PM" to "12AM".
