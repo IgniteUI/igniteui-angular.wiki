@@ -229,4 +229,4 @@ _(No public API)_
 |  |  |
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
+https://material.io/components/bottom-navigation
