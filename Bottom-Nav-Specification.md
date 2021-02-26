@@ -1,4 +1,4 @@
-# {Feature name} Specification 
+# Bottom-Nav Specification 
 
 ### Contents
 
