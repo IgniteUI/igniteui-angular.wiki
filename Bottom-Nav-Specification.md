@@ -54,6 +54,40 @@
 </igx-bottom-nav>
 ```
 
+The `igx-bottom-nav` component could also be used as a tab strip integrated with routing. In this scenario tab panels are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
+
+```html
+<router-outlet></router-outlet>
+
+<igx-bottom-nav>
+  <igx-bottom-nav-item
+      routerLinkActive
+      #rla1="routerLinkActive"
+      [selected]="rla1.isActive"
+  >
+      <igx-bottom-nav-header
+          [label]="'Tab 1'"
+          [icon]="'folder'"
+          routerLink="/tabs-routing/view1"
+      >
+      </igx-bottom-nav-header>
+  </igx-bottom-nav-item>
+
+  <igx-bottom-nav-item
+      routerLinkActive
+      #rla2="routerLinkActive"
+      [selected]="rla2.isActive"
+  >
+      <igx-bottom-nav-header
+          [label]="'Tab 2'"
+          [icon]="'folder'"
+          routerLink="/tabs-routing/view2"
+      >
+      </igx-bottom-nav-header>
+  </igx-bottom-nav-item>
+</igx-bottom-nav>
+```
+
 ### Objectives
 `igx-bottom-nav` should follow the mobile-first approach and should be suitable for hybrid applications.
 > **End-to-end user experience [prototype](www.example.com)**
