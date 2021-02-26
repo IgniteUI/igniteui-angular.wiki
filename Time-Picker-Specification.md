@@ -42,7 +42,7 @@ Here is the basic definition of an `igx-time-picker`:
 
 ```html
 <igx-time-picker [(ngModel)]="time">
-<label igxLabel>Select time</label>
+    <label igxLabel>Select time</label>
 </igx-time-picker>
 ```
 
