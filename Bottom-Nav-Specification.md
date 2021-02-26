@@ -1,4 +1,4 @@
-# Bottom-Nav Specification 
+# Bottom Nav Specification 
 
 ### Contents
 
