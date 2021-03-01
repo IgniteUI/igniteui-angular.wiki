@@ -92,8 +92,17 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 
 ### Objectives
-> **Define the high-level goals**
-> **End-to-end user experience [prototype](www.example.com)**
+
+- Selecting a tab header and viewing its content
+- Differentiation between tab items states (active, inactive, disabled)
+- Content-fit tabs (default) and fluid tabs types
+- Horizontal/Vertical tabs
+- Customizable tab header - modifying by including icon/label, setting icon position, prefix/suffix support
+- Customizing tab items amount
+- Scrolling when there are multiple tab items
+- Keyboard navigation between tab items
+- Customizing the animation for transition of the content of the tabs
+- Wrapping long labels in tab header to a second line
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -101,12 +110,12 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 1. The tabs component should calculate its layout based on the Material guidelines.
 2. The tabs should be scrollable in the container through buttons.
 <!-- This is currently not supported -->
-<!-- or "More" tab should be provided to list the not visible tabs and possibility to select specific tab. -->
+<!-- or "More" tab should be provided to list the not visible tabs and the possibility to select a specific tab. -->
 3. The developer should be able to determine whether the tab item is disabled.
 4. The developer should be able to customize the tab item by icon and label or custom template.
 5. The developer should be able to set random HTML content in a group.
 6. The developer should be able to specify explicitly the selected tab item through code.
-6. The end user should be able to select a tab item.
+6. The end-user should be able to select a tab item.
 7. The tabs and their content should synchronize their states: selected/disabled.
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -119,25 +128,36 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 2: As a developer, I want to customize each tab header with a label, an icon, or both.
  - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
  - Story 4: As a developer, I want to be able to choose between 2 types of tabs using `type`:
-   * fixed size. All tab headers are equal in size and fit the width of the tabs component.
-   * content fit. The size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled to show the tabs that are not in view.
+   * Fluid size - all tab headers are equal in size and fit the width of the tabs component.
+   * Content-fit - the size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
  - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
 
  <!-- This is currently not supported -->
- <!-- - Story 6: As a developer, I want to two options when the tabs overflow of their container:
-   * have scrollable tabs.
-   * have a dropdown icon that shows the hidden content. -->
+ <!-- - Story 6: As a developer, I want to have two options when the tabs overflow of their container:
+   * have scrollable tabs
+   * have a dropdown icon that shows the hidden content
+      - Story 7: As a developer, I want each tab header to have a prefix/suffix support, so that I can set tabs with a "Close" button.
+      - Story 8: As a developer, I want to be able to change tab highlight position.
+      - Story 9: As a developer, I want to be able to change the tabs orientation to horizontal or vertical.
+      - Story 10: As a developer, I want to be able to change the icon position in the tab header - on top of label/before label.
+      - Story 11: As a developer, I want to be able to set active, inactive and disabled tabs states.
+      - Story 12: As a developer, I want to be able to set the number of displayed tab items.
+      - Story 13: As a developer, I want to enable/disable animation for transition of the content of the tabs.
+      - Story 14: As a developer, I want to wrap long labels in tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
 
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to navigate between the tab items upon tab header click.
  - Story 2: As an end-user, I want to navigate between the invisible tab headers using scroll when there are many tabs that don't fit the parent container. 
- - Story 3: As an end-user, I want to have customized tabs with label, icon or both.
+ - Story 3: As an end-user, I want to have customized tabs with label, icon, both, close button.
+ - Story 4: As an end-user, I want to be able to visually differentiate active, inactive and disabled tabs.
+ - Story 5: As an end-user, I want to be able to view tabs in horizontal/vertical direction.
+ - Story 6: As an end-user, I want to be able to close tabs.
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+> **Describe behaviour, design, look and feel of the implemented feature. Always include visual mock-up**
 
 3.1. End-User Experience 
 
@@ -157,18 +177,18 @@ Alignment
     Centered or aligned with left keyline
 
 **Scrollable Tabs**:
-As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end it has an arrow pointing to the end. After a scroll the first area is populated with an arrow pointing at the start. 
+As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
 
-In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the later is seen fully visible. 
+In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. 
 
 The scroll's range is done in pixels.
 
 3.2. Developer Experience 
 
 - The developer should be able to add multiple tab items. 
-- The developer should be able to specify the mechanism for tab positioning (fixed, content fit).  
+- The developer should be able to specify the mechanism for tab positioning (fluid, content-fit).  
 - The developer should be able to set enable/disable state to tabs items.
-- Tabs component should provided its current selected tab item and its index.
+- Tabs component should provide its current selected tab item and its index.
 
 3.3. Globalization/Localization 
 
@@ -181,7 +201,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 
 |Keys|Description|
 |----|-----------|
-| Tab | When focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tabpanel element|
+| Tab | When the focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tabpanel element|
 | Right Arrow | Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
 |Left Arrow| Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
 |Home| 	Moves focus to the first tab and activates it.|
@@ -198,7 +218,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 |--|--|--|--|--|
 | `selectedIndex` | Gets/sets the index of the selected tab. | `number` |  | 
 | `selectedItem` | Gets the selected tab item component. | `IgxTabItemDirective` |  |  
-| `type` | Gets/sets the tab item sizing mode. By default, the sizing type is `contentfit` and the tab item width is sized to its content in the range of min/max width. When `fixed` is set, all tabs have equal size to fit the view port. | `IgxTabsType` | `contentfit` | `fixed \| contentfit` |
+| `type` | Gets/sets the tab item sizing mode. By default, the sizing type is `contentfit` and the tab item width is sized to its content in the range of min/max width. When `fluid` is set, all tabs have equal size to fit the view port. | `IgxTabsType` | `contentfit` | `fluid \| contentfit` |
 | `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` |
 
 #### Events
