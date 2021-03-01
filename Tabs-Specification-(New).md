@@ -96,13 +96,14 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 - Selecting a tab header and viewing its content
 - Differentiation between tab items states (active, inactive, disabled)
 - Content-fit tabs (default) and fluid tabs types
-- Horizontal/Vertical tabs
-- Customizable tab header - modifying by including icon/label, setting icon position, prefix/suffix support
-- Customizing tab items amount
+- __???Horizontal/Vertical tabs__
+- Templatable tab header - modifying by including icon/label, setting icon position, prefix/suffix support
+- Setting the number of tab items
 - Scrolling when there are multiple tab items
 - Keyboard navigation between tab items
-- Customizing the animation for transition of the content of the tabs
+- Customizing the animation for the transition of the content of the tabs
 - Wrapping long labels in tab header to a second line
+- Closing/Hiding tabs
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -136,28 +137,29 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  <!-- - Story 6: As a developer, I want to have two options when the tabs overflow of their container:
    * have scrollable tabs
    * have a dropdown icon that shows the hidden content
-      - Story 7: As a developer, I want each tab header to have a prefix/suffix support, so that I can set tabs with a "Close" button.
-      - Story 8: As a developer, I want to be able to change tab highlight position.
-      - Story 9: As a developer, I want to be able to change the tabs orientation to horizontal or vertical.
-      - Story 10: As a developer, I want to be able to change the icon position in the tab header - on top of label/before label.
-      - Story 11: As a developer, I want to be able to set active, inactive and disabled tabs states.
+      - Story 7: As a developer, I want to hide tabs programmatically.
+      - Story 8: As a developer, I want to template the tab header with a suffix icon to let the user "Close" that tab.
+      - Story 9: As a developer, I want to be able to change the tab highlight position.
+      - Story 10: As a developer, I want to be able to change the orientation of the tabs to horizontal or vertical.
+      - Story 11: As a developer, I want to be able to change the icon position in the tab header - above/before/after the label.
+      - Story 12: As a developer, I want to be able to disable certain tabs.
       - Story 12: As a developer, I want to be able to set the number of displayed tab items.
-      - Story 13: As a developer, I want to enable/disable animation for transition of the content of the tabs.
-      - Story 14: As a developer, I want to wrap long labels in tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
+      - Story 13: As a developer, I want to enable/disable the transition animation for the content of the tabs.
+      - Story 14: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
 
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to navigate between the tab items upon tab header click.
- - Story 2: As an end-user, I want to navigate between the invisible tab headers using scroll when there are many tabs that don't fit the parent container. 
- - Story 3: As an end-user, I want to have customized tabs with label, icon, both, close button.
- - Story 4: As an end-user, I want to be able to visually differentiate active, inactive and disabled tabs.
- - Story 5: As an end-user, I want to be able to view tabs in horizontal/vertical direction.
- - Story 6: As an end-user, I want to be able to close tabs.
+ - Story 2: As an end-user, I want to navigate by scrolling to tabs that are out of view when they are too many to fit the parent container. 
+ - Story 3: As an end-user, I want to have customized tab headers e.g. with a label, an icon, both, close button.
+ - Story 4: As an end-user, I want to be able to visually differentiate active, inactive, and disabled tabs.
+ - Story 5: As an end-user, I want to be able to view tabs in a horizontal or vertical direction.
+ - Story 6: As an end-user, I want to be able to close tabs removing their header from the parent container.
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behaviour, design, look and feel of the implemented feature. Always include visual mock-up**
+> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 3.1. End-User Experience 
 
