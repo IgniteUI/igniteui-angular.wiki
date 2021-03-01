@@ -97,13 +97,13 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 1. The bottom-nav should calculate its layout only by itself.
 <!-- This is currently not supported -->
-<!-- 2. The developer should be able to determine the alignment of the tab list. -->
-2. The developer should be able to determines whether the tab is disabled.
-3. The developer should be able to customize the tab by icon and label.
-4. The developer should be able to set random HTML content in a panel.
-5. The end user should be able to select a tab/panel.
-6. The tabs and respective panels should synchronize their states: selected/disabled.
-7. Updates in panels should be indicated on the respective tab as a badge.
+<!-- 2. Alignment of bottom-nav items should be configurable. -->
+2. Bottom-nav items can be disabled if necessary.
+3. Bottom-nav items are templatable with an icon and label elements.
+4. The bottom-nav panel may contain arbitrary HTML content.
+5. A bottom-nav panel is selectable upon user interaction with the corresponding bottom-nav item.
+6. Items and their respective panels are in sync with regard to their state: selected/disabled.
+7. Updates in a panel are indicated via a badge shown on the respective item.
 
 ## <a name='user-stories'>2. User Stories</a>
 
