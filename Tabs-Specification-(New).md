@@ -168,16 +168,16 @@ The default dimensions of the tabs are as follows:
 
 Width minimum and maximum (inclusive of padding)
 
-    Maximum (whichever fits and is smaller): 264dp or (the value of view size minus 56dp)
-    Minimum: 160dp for larger views, 72 dp for smaller views
+    Maximum (whichever fits and is smaller): 360dp or (the value of view size minus 56dp)
+    Minimum: 160dp for larger views, 90dp for smaller views
 
 Height
 
-    48dp
+    48dp when content is icon or text, 72dp when content is icon and text stacked vertically
 
 Alignment
 
-    Centered or aligned with left keyline
+    Centered, left, or right-aligned
 
 **Scrollable Tabs**:
 As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
