@@ -142,10 +142,11 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
       - Story 9: As a developer, I want to be able to change the tab highlight position.
       - Story 10: As a developer, I want to be able to change the orientation of the tabs to horizontal or vertical.
       - Story 11: As a developer, I want to be able to change the icon position in the tab header - above/before/after the label.
-      - Story 12: As a developer, I want to be able to disable certain tabs.
-      - Story 12: As a developer, I want to be able to set the number of displayed tab items.
-      - Story 13: As a developer, I want to enable/disable the transition animation for the content of the tabs.
-      - Story 14: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
+      - Story 12: As a developer, I want to set the active tab indication line to be positioned either at the top or at the bottom of the tab header item.
+      - Story 13: As a developer, I want to be able to disable certain tabs.
+      - Story 14: As a developer, I want to be able to set the number of displayed tab items.
+      - Story 15: As a developer, I want to enable/disable the transition animation for the content of the tabs.
+      - Story 16: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
 
 
 **End-user stories:**
