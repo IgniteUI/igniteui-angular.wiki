@@ -33,21 +33,27 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-panel` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
+`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-panel` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxTabHeaderIcon` and `igxTabHeaderLabel` directives are exposed for styling the tab header icon and label. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
 
 Tabs are ordered in a single row above their associated content. 
 
 ```html
 <igx-tabs>
   <igx-tab-item>
-    <igx-tab-header label="Tab 1"></igx-tab-header>
+    <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>folder</igx-icon>
+        <span igxTabHeaderLabel>Tab 1</span>
+    </igx-tab-header>
     <igx-tab-panel>
         <h1>Tab 1 Content</h1>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
     </igx-tab-panel>
   </igx-tab-item>
   <igx-tab-item>
-    <igx-tab-header label="Tab 2"></igx-tab-header>
+    <igx-tab-header>
+        <igx-icon igxTabHeaderIcon>folder</igx-icon>
+        <span igxTabHeaderLabel>Tab 2</span>
+    </igx-tab-header>
     <igx-tab-panel>
         <h1>Tab 2 Content</h1>
         <p>Lorem ipsum dolor sit amet...</p>
@@ -60,31 +66,31 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 ```html
 <igx-tabs>
-  <igx-tab-item
-      routerLinkActive
-      #rla1="routerLinkActive"
-      [selected]="rla1.isActive"
-  >
-      <igx-tab-header
-          [label]="'Tab 1'"
-          [icon]="'folder'"
-          routerLink="/tabs-routing/view1"
-      >
-      </igx-tab-header>
-  </igx-tab-item>
+    <igx-tab-item
+        routerLinkActive
+        #rla1="routerLinkActive"
+        [selected]="rla1.isActive"
+    >
+        <igx-tab-header
+            routerLink="/tabs-routing/view1"
+        >
+            <igx-icon igxTabHeaderIcon>folder</igx-icon>
+            <span igxTabHeaderLabel>Tab 1</span>
+        </igx-tab-header>
+    </igx-tab-item>
 
-  <igx-tab-item
-      routerLinkActive
-      #rla2="routerLinkActive"
-      [selected]="rla2.isActive"
-  >
-      <igx-tab-header
-          [label]="'Tab 2'"
-          [icon]="'folder'"
-          routerLink="/tabs-routing/view2"
-      >
-      </igx-tab-header>
-  </igx-tab-item>
+    <igx-tab-item
+        routerLinkActive
+        #rla2="routerLinkActive"
+        [selected]="rla2.isActive"
+    >
+        <igx-tab-header
+            routerLink="/tabs-routing/view2"
+        >
+            <igx-icon igxTabHeaderIcon>folder</igx-icon>
+            <span igxTabHeaderLabel>Tab 2</span>
+        </igx-tab-header>
+    </igx-tab-item>
 </igx-tabs>
 
 <router-outlet></router-outlet>
@@ -241,13 +247,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 | `disabled` | Gets/sets whether the tab item is disabled. | boolean | `false` |  |
 
 ### IgxTabHeaderComponent
-
-#### Options
-
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| `icon` | Gets/sets the icon. | string |  |  |
-| `label` | Gets/sets the text label. | string |  |  |
+_(No public API)_
 
 ### IgxTabPanelComponent
 _(No public API)_
