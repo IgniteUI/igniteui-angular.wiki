@@ -45,6 +45,7 @@
 |--------:|--------------------|----------------|--------------------------------------------------|
 | 1       | Viktor Slavov, Stefan Ivanov      | Feb 15, 2021   | Initial Draft                     |
 | 2       | Viktor Slavov      | Feb 18, 2021   | Fix Link Formatting                     |
+| 3       | Viktor Slavov      | Mar 8, 2021   | Rework selection events                     |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -53,11 +54,18 @@ The `IgxTreeComponent` is a component allowing a developer user to show a set of
 The `igxTreeComponent` should primarily be used as a navigational component when visualizing a nested data structure. 
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
+The tree should have the following features out-of-the-box
+
+1. Render nested nodes
+2. Expand/Collapsed state
+3. Selection modes
+    3.1. None - no selection
+    3.2. BiState - a node is either selected or not. Selection is always multiple.
+    3.3. Cascading - selecting nodes selects child nodes. Indeterminate state for partially selected collection
+4. Keyboard navigation
+5. Aria support
+
 ...
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -162,6 +170,23 @@ When a node should render a link, add `igxTreeNodeLink` to the `a` tag. This wil
 ```html
 <igx-tree>
 	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+		{{ node.text }}
+		<img [src]="node.image" alt="node.imageAlt" />
+		<igx-tree-node *ngFor="let child of node.children" [data]="child">
+				<a igxTreeNodeLink href="child.url" target="_blank">{{ child.text }}</a>
+		</igx-tree-node>
+	</igx-tree-node>
+</igx-tree>
+
+```
+
+#### Two-way data binding node states
+
+Nodes can be bound to a model so that their `expanded` and `selected` states are reflected in the data.
+
+```html
+<igx-tree (nodeSelection)="handleSelectionEvent($event)">
+	<igx-tree-node *ngFor="let nodes of data" [data]="node" [(expanded)]="node.expanded" [(selected)]="node.selected">
 		{{ node.text }}
 		<img [src]="node.image" alt="node.imageAlt" />
 		<igx-tree-node *ngFor="let child of node.children" [data]="child">
@@ -283,8 +308,8 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
 
    | Name            | Description                                                                   | Type                |
    |-----------------|-------------------------------------------------------------------------------|---------------------|
-   | expanded        | If the node is expanded                                                       | `boolean` \| `null` |
-   | selected        | If the node is selected                                                       | `boolean`           |
+   | expanded        | The node expansion state                                                       | `boolean` \| `null` |
+   | selected        | The node selection state                                                       | `boolean`           |
    | data            | The data entry that the node is visualizing. Required for searching through nodes       | `any`               |
 
 
@@ -311,17 +336,16 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
    | Name           | Description               | Parameters             | Returns |
    |-----------------|----------------------------|-------------------------|--------|
    | findNodes     | Returns an array of nodes which match the specified data. `[data]` input should be specified in order to find nodes. A custom comparer function can be specified for custom search (e.g. by a specific value key). Returns `null` if **no** nodes match | `data: T\| comparer?: (data: T, node: IgxTreeNodeComponent<T>) => boolean` | `IgxTreeNodeComponent<T>[]` \| `null` | 
-   | selectAll | Sets the specified nodes as selected, clearing the previous selection. If no nodes passed, selects **all nodes** | `nodes?: IgxTreeNodeComponent[]` | `void` |
-| expandAll | Sets the specified nodes as expanded. If no nodes passed, expands **all parent nodes** | `nodes?: IgxTreeNodeComponent[]` | `void` |
+   | deselectAll | Deselects all nodes. If a nodes array is passed, deselects only the specified nodes | `nodes?: IgxTreeNodeComponent[]` | `void` |
+    | collapseAll |  Collapses the specified nodes. If no nodes passed, collapses **all parent nodes** | `nodes?: IgxTreeNodeComponent[]` | `void` |
+    | expandAll | Sets the specified nodes as expanded. If no nodes passed, expands **all parent nodes** | `nodes?: IgxTreeNodeComponent[]` | `void` |
  
 #### Events
 
    | Name        | Description                                                             | Cancelable | Parameters |
    |-------------|-------------------------------------------------------------------------|------------|------------|
-   | selection | Emitted when item selection is changing, before the selection completes | true       | `owner: IgxTreeComponent, selectedNodes: IgxTreeComponent[]` |
-   | nodeOpening   | Emitted before the a node is opened.                                 | true       | `node: IgxTreeNodeComponent, owner: IgxTreeComponent, cancel: boolean` |
+   | nodeSelection | Emitted when item selection is changing, before the selection completes | true       | `owner: IgxTreeComponent, selectedNodes: IgxTreeComponent[]` |
    | nodeOpened    | Emitted after the a node is opened.                                  | false      | `node: IgxTreeNodeComponent, owner: IgxTreeComponent` |
-   | nodeClosing   | Emitted before the a node is closed.                                 | true       | `node: IgxTreeNodeComponent, owner: IgxTreeComponent, cancel: boolean` |
    | nodeClosed    | Emitted after the a node is closed.                                  | false      | `node: IgxTreeNodeComponent, owner: IgxTreeComponent` |
    | nodeDragStart | Emitted when a node drag is stared                                  | true       | `IDragStartEventArgs & { node: IgxTreeNodeComponent }` |
    | nodeDragMove | Emitted when the cursor moves while a node dragged                   | true       | `IDragMoveEventArgs & { node: IgxTreeNodeComponent }` |
@@ -356,11 +380,20 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
   - Should be able to set the node selection and clear the previous selection (`setSelection`)
 
 #### Cascading
-  - Partially selected parents should have the default indicator render as `indeterminate`
+  - Clicking on parent nodes`s checkbox should select/deselect it
   - Selecting a node should select its children
-  - Selecting a child should mark its parent node as partially selected
-  - Selecting the last non-selected child should mark the parent as selected
-  - Deselecting a selected child under a selected parent should mark the parent as partially selected
+  - Selecting all children of a parent should mark the parent as selected. All direct and non-direct parents should be affected correctly.
+  - Deselecting all children of a parent should mark the parent as deselected. All direct and non-direct parents should be affected correctly.
+  - Selecting a single child should mark the parent as indeterminate. All direct and non-direct parent should be affected correctly.
+  - Selecting the last non-selected child should mark the parent as selected and NOT indeterminate. All direct and non-direct parent should be affected correctly.
+  - Set nested child, that has its own children, as initially selected. Verify that direct and indirect parents have correct state.
+  - Partially selected parents should have the default indicator render as `indeterminate`
+
+##### Tri-state Navigation
+  - When selecting range of records using Shift + click key selection of parent should select all its children even if they are not in the selected range.
+  - In case that that there are already selected nodes in the tree, click on parent node , that is not selected, should select only the newly clicked node and its children and deselect the rest.
+  - In case that that there are already selected nodes in the tree, click on parent node that is not selected should add the node and its children to the selected rows collection even if child nodes are not in the selected range.
+
 
 ### Keyboard Navigation
 See [navigation](#navigation)
