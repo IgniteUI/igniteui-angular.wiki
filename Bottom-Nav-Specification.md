@@ -33,19 +33,25 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-bottom-nav` component is used to organize or switch between similar data sets. It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the tab header.
+`igx-bottom-nav` component is used to organize or switch between similar data sets. It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the tab header icon and label.
 
 ```html
 <igx-bottom-nav>
     <igx-bottom-nav-item>
-        <igx-bottom-nav-header label="Tab 1"></igx-bottom-nav-header>
+        <igx-bottom-nav-header>
+            <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
+            <span igxBottomNavHeaderLabel>Tab 1</span>
+        </igx-bottom-nav-header>
         <igx-bottom-nav-panel>
             <h1>Tab 1 Content</h1>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         </igx-bottom-nav-panel>
     <igx-bottom-nav-item>
     <igx-bottom-nav-item>
-        <igx-bottom-nav-header label="Tab 2"></igx-bottom-nav-header>
+        <igx-bottom-nav-header>
+            <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
+            <span igxBottomNavHeaderLabel>Tab 2</span>
+        </igx-bottom-nav-header>
         <igx-bottom-nav-panel>
             <h1>Tab 2 Content</h1>
     	    <p>Lorem ipsum dolor sit amet...</p>
@@ -60,31 +66,31 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 <router-outlet></router-outlet>
 
 <igx-bottom-nav>
-  <igx-bottom-nav-item
-      routerLinkActive
-      #rla1="routerLinkActive"
-      [selected]="rla1.isActive"
-  >
-      <igx-bottom-nav-header
-          [label]="'Tab 1'"
-          [icon]="'folder'"
-          routerLink="/tabs-routing/view1"
-      >
-      </igx-bottom-nav-header>
-  </igx-bottom-nav-item>
+    <igx-bottom-nav-item
+        routerLinkActive
+        #rla1="routerLinkActive"
+        [selected]="rla1.isActive"
+    >
+        <igx-bottom-nav-header
+            routerLink="/tabs-routing/view1"
+        >
+            <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
+            <span igxBottomNavHeaderLabel>Tab 1</span>
+        </igx-bottom-nav-header>
+    </igx-bottom-nav-item>
 
-  <igx-bottom-nav-item
-      routerLinkActive
-      #rla2="routerLinkActive"
-      [selected]="rla2.isActive"
-  >
-      <igx-bottom-nav-header
-          [label]="'Tab 2'"
-          [icon]="'folder'"
-          routerLink="/tabs-routing/view2"
-      >
-      </igx-bottom-nav-header>
-  </igx-bottom-nav-item>
+    <igx-bottom-nav-item
+        routerLinkActive
+        #rla2="routerLinkActive"
+        [selected]="rla2.isActive"
+    >
+        <igx-bottom-nav-header
+            routerLink="/tabs-routing/view2"
+        >
+            <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
+            <span igxBottomNavHeaderLabel>Tab 2</span>
+        </igx-bottom-nav-header>
+    </igx-bottom-nav-item>
 </igx-bottom-nav>
 ```
 
@@ -190,13 +196,7 @@ As a developer I want to:
 | `disabled` | Gets/sets whether the tab item is disabled. | boolean | `false` |  |
 
 ### IgxBottomNavHeaderComponent
-
-#### Options
-
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-| `icon` | Gets/sets the icon. | string |  |  |
-| `label` | Gets/sets the text label. | string |  |  |
+_(No public API)_
 
 ### IgxBottomNavPanelComponent
 _(No public API)_
