@@ -192,6 +192,42 @@ In case of a selection of a partially visible tabs item, the tabs pre-scroll so 
 
 The scroll's range is done in pixels.
 
+Fluid Type - text and active, inactive, disabled states of tab items
+
+![](https://i.ibb.co/ry0tBhk/Fluid-Tab-Type-text-only-with-all-states.png)
+
+Icons
+
+![](https://i.ibb.co/Gdc29wR/Tabs-icon-only.png)
+
+Text and icon stacked vertically
+
+![](https://i.ibb.co/PjVd0sB/Tabs-text-and-icon-stacked-vertically.png)
+
+Content-fit Type - text and icon stacked horizontally
+
+![](https://i.ibb.co/mNBQ9Dz/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
+
+Tabs with a suffix - close button
+
+![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
+
+Active tab indication line positioned at the top
+
+![](https://i.ibb.co/D5pX6fL/Tabs-indication-line-at-the-top.png)
+
+Wrapped long label to a second line
+
+![](https://i.ibb.co/3kMGQk0/Tabs-second-line-text.png)
+
+Vertical orientation
+
+![](https://i.ibb.co/WnRsDQF/Tabs-vertical-orientation.png)
+
+A dropdown icon that shows the hidden content
+
+![](https://i.ibb.co/HLZLpqS/Tabs-dropdown-icon.png)
+
 3.2. Developer Experience 
 
 - The developer should be able to add multiple tab items. 
