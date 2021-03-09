@@ -218,7 +218,7 @@ Active tab indication line positioned at the top
 
 Wrapped long label to a second line
 
-![](https://i.ibb.co/3kMGQk0/Tabs-second-line-text.png)
+![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
 
 Vertical orientation
 
