@@ -101,7 +101,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 - Selecting a tab header and viewing its content
 - Differentiation between tab items states (active, inactive, disabled)
-- Content-fit tabs (default) and fluid tabs types
+- Content-fit (default) and fluid tab header sizing modes
 - __???Horizontal/Vertical tabs__
 - Templatable tab header - modifying by including icon/label, setting icon position, prefix/suffix support
 - Setting the number of tab items
@@ -134,7 +134,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 1: As a developer, I want to display multiple tab items with their associate panels in a tabs component.
  - Story 2: As a developer, I want to customize each tab header with a label, an icon, or both.
  - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
- - Story 4: As a developer, I want to be able to choose between 2 types of tabs using `type`:
+ - Story 4: As a developer, I want to be able to choose between 2 modes of tab headers sizing using `headerSizing`:
    * Fluid size - all tab headers are equal in size and fit the width of the tabs component.
    * Content-fit - the size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
  - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
@@ -195,7 +195,7 @@ The scroll's range is done in pixels.
 3.2. Developer Experience 
 
 - The developer should be able to add multiple tab items. 
-- The developer should be able to specify the mechanism for tab positioning (fluid, content-fit).  
+- The developer should be able to specify the mechanism for tab header sizing (fluid, content-fit).  
 - The developer should be able to set enable/disable state to tabs items.
 - Tabs component should provide its current selected tab item and its index.
 
@@ -227,7 +227,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 |--|--|--|--|--|
 | `selectedIndex` | Gets/sets the index of the selected tab. | `number` |  | 
 | `selectedItem` | Gets the selected tab item component. | `IgxTabItemDirective` |  |  
-| `type` | Gets/sets the tab item sizing mode. By default, the sizing type is `contentfit` and the tab item width is sized to its content in the range of min/max width. When `fluid` is set, all tabs have equal size to fit the view port. | `IgxTabsType` | `contentfit` | `fluid \| contentfit` |
+| `headerSizing` | Gets/sets the tab header sizing mode. By default, the sizing mode is `contentfit` and the tab item width is sized to its content in the range of min/max width. When `fluid` is set, all tabs have equal size to fit the view port. | `IgxTabsHeaderSizing` | `contentfit` | `fluid \| contentfit` |
 | `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` |
 
 #### Events
