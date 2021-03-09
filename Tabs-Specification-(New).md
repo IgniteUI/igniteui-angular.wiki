@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
@@ -179,7 +179,8 @@ Width minimum and maximum (inclusive of padding)
 
 Height
 
-    48dp when content is icon or text, 72dp when content is icon and text stacked vertically
+    48dp when content is only icon, only text, or horizontal stack of text and icon
+    72dp when content is icon and text stacked vertically
 
 Alignment
 
@@ -224,7 +225,7 @@ Vertical orientation
 
 ![](https://i.ibb.co/WnRsDQF/Tabs-vertical-orientation.png)
 
-A dropdown icon that shows the hidden content
+A dropdown (show more) button that shows the hidden content
 
 ![](https://i.ibb.co/HLZLpqS/Tabs-dropdown-icon.png)
 
