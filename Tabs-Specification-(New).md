@@ -184,7 +184,8 @@ Height
 
 Alignment
 
-    Centered, left, or right-aligned
+    Centered, start, or end
+![](https://i.ibb.co/GMBgvx9/alignment-tabs.png)
 
 **Scrollable Tabs**:
 As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
