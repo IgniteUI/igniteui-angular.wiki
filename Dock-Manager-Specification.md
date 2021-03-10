@@ -184,6 +184,8 @@ The Dock Manager provides built-in localized strings for the following languages
 | contentId        | The slot attribute's value of the content element. | true | `string` |
 | header           | The text header of the content pane. | false | `string` |
 | headerId         | The slot attribute's value of the header element. If headerId is set, the header will be disregarded. | false | `string` |
+| tabHeaderId      | The slot attribute's value of the tab header element. If not set, the `header` property value is used. | false | `string` |
+| unpinnedHeaderId | The slot attribute's value of the unpinned header element. If not set, the `header` property value is used. | false | `string` |
 | size             | The relative size of the pane. Defaults to 100. | false | `number` |
 | unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | `number` |
 | isPinned         | Describes whether a content pane is pinned or not. Defaults to true. | false | `boolean` |
@@ -192,6 +194,7 @@ The Dock Manager provides built-in localized strings for the following languages
 | allowPinning  | Specifies whether the end user is allowed to pin/unpin the pane. Defaults to true. | false | `boolean` |
 | allowDocking  | Specifies whether the end user is allowed to dock the pane. Defaults to true. | false | `boolean` |
 | allowFloating | Specifies whether the end user is allowed to make the pane floating. Defaults to true. | false | `boolean` |
+| hidden        | Determines whether a pane is hidden in the UI. Defaults to false. | false | `boolean` |
 
 \* - Marked API members are still not implemented.
 
