@@ -142,14 +142,10 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
  - Story 2: As an end-user, I want to be able to visually differentiate active, inactive, and disabled items.
  - Story 3: As an end-user, I want to have clarity about which panel each bottom nav header would lead me to e.g. clear labeling with icon and/or text.
  - Story 4: As an end-user, I want to be notified of updates related to one or more of the panels in the bottom nav via its headers.
- <!-- This is currently not supported -->
- <!-- - Story 5: As an end-user, I want to navigate between tabs with a swipe gesture. -->
 
 ## <a name='functionality'>3. Functionality</a>
 
 3.1. End-User Experience 
-<!-- This is currently not supported -->
-<!-- - Navigation \ Swipe gesture - I want to navigate between Tabs upon swipe gesture.  -->
 
 3 items with icons only
 
