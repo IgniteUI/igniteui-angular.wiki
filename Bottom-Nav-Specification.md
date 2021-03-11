@@ -125,7 +125,7 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to display multiple bottom nav items (2-5) with their associate panels in a bottom nav component.
+ - Story 1: As a developer, I want to display multiple bottom nav items (3-5) with their associate panels in a bottom nav component.
  - Story 2: As a developer, I want to customize each bottom nav header with:
    *	Label - should fit on a single line. If the text is longer then it wraps to a second line before it’s truncated (three points at the end)
    *	Icon
@@ -150,10 +150,6 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 3.1. End-User Experience 
 <!-- This is currently not supported -->
 <!-- - Navigation \ Swipe gesture - I want to navigate between Tabs upon swipe gesture.  -->
-
-2 items with labels only
-
-![](https://i.ibb.co/LYHJdWN/Bottom-nav-2-items-labels-only.png)
 
 3 items with icons only
 
