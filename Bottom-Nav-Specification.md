@@ -33,7 +33,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-bottom-nav` component is used to organize or switch between similar data sets. It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the header. The `igx-bottom-nav-header` may contain a label and/or icon with a badge in addition. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the header icon and label.
+`igx-bottom-nav` component is used to organize and switch between panels (app screens/modes). It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the header. The `igx-bottom-nav-header` contains an icon and/or a label. A badge can be placed on the `igx-bottom-nav-header` e.g. to indicate changes/update/notifications related to its respective screen/mode. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the header icon and label.
 
 ```html
 <igx-bottom-nav>
@@ -98,10 +98,10 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 > **End-to-end user experience [prototype](www.example.com)**
 
-- `igx-bottom-nav` should follow the mobile-first approach and should be suitable for hybrid applications
+- The `igx-bottom-nav` should follow a mobile-first approach and should be suitable for hybrid applications
 - Selecting a bottom nav header and viewing its content
 - Differentiation between bottom nav items states (active, inactive, disabled)
-- Templatable bottom nav header - modifying by including icon/label
+- Templatable bottom nav header - modifying by including icon/label etc.
 - Indication of bottom nav item update via a badge component
 - Setting the number of bottom nav items
 - Customizing the animation for the transition of the content of the items
@@ -125,8 +125,6 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 **Developer stories:**
 
-As a developer I want to:
-
  - Story 1: As a developer, I want to display multiple bottom nav items (2-5) with their associate panels in a bottom nav component.
  - Story 2: As a developer, I want to customize each bottom nav header with:
    *	Label - should fit on a single line. If the text is longer then it wraps to a second line before it’s truncated (three points at the end)
@@ -140,17 +138,14 @@ As a developer I want to:
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to navigate between the bottom nav items upon header click.
+ - Story 1: As an end-user, I want to navigate between panels upon clicking on the header of a bottom nav item.
  - Story 2: As an end-user, I want to be able to visually differentiate active, inactive, and disabled items.
- - Story 3: As an end-user, I want to have customized bottom nav headers e.g. with an icon, a label, both.
- - Story 4: As an end-user, I want to be notified of item updates via a badge component.
+ - Story 3: As an end-user, I want to have clarity about which panel each bottom nav header would lead me to e.g. clear labeling with icon and/or text.
+ - Story 4: As an end-user, I want to be notified of updates related to one or more of the panels in the bottom nav via its headers.
  <!-- This is currently not supported -->
- <!-- - Story 5: As an end-user, I want to navigate between tabs upon swipe gesture. -->
+ <!-- - Story 5: As an end-user, I want to navigate between tabs with a swipe gesture. -->
 
 ## <a name='functionality'>3. Functionality</a>
-
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
 
 3.1. End-User Experience 
 <!-- This is currently not supported -->
