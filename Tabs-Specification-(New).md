@@ -253,7 +253,6 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 |Left Arrow| Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
 |Home| 	Moves focus to the first tab and activates it.|
 |End |	Moves focus to the last tab and activates it.|
-|Delete| Removes the tab from the tab list and places focus on the previous tab.|
 
 3.5. API
 
