@@ -255,7 +255,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | closing | Fired when the dropdown has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
 | closed | Fired after the dropdown has closed. | IBaseEventArgs |
 | valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | Date \| string |
-| validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	ITimePickerValidationFailedEventArgs
+| validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	|ITimePickerValidationFailedEventArgs
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
