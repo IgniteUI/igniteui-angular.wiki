@@ -238,7 +238,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | open | Opens the dropdown. | void |
 | close | Closes the dropdown. | void |
 | toggle | Toggles the dropdown between opened and closed states. | void |
-| select | Accepts a Date object and selects the corresponding time from the dropdown.	| void |
+| select | Accepts a Date object or string and selects the corresponding time from the dropdown.	| void |
 | increment | Increments a given `DatePart` by a given threshold. | void |
 | decrement | Decrements a given `DatePart` by a given threshold. | void |
 | scrollHourIntoView | Scrolls an hour item into view. | void |
@@ -254,9 +254,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | opened | Fired after the dropdown has opened. | IBaseEventArgs |
 | closing | Fired when the dropdown has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
 | closed | Fired after the dropdown has closed. | IBaseEventArgs |
-| selecting | Fired before the picker finishes a selection, cancelable. | IBaseCancelableBrowserEventArgs |
-| selected | Fired when the selected time value has changed. | Date \| string |
-| valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | IgxTimePickerValueChangedEventArgs |
+| valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | Date \| string |
 | validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	ITimePickerValidationFailedEventArgs
 
 #### API Reference:
@@ -309,10 +307,8 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: The toggle() method opens/closes the dropdown and triggers opening/closing and opened/closed events.
 * Scenario 5: Increment() and decrement() methods should change date parts correctly.
 * Scenario 6: Opening and closing events are cancelable.
-* Scenario 7: The select() method selects time and triggers selecting and selected events.
-* Scenario 8: Selecting event is cancelable.
-* Scenario 9: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
-* Scenario 10: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
+* Scenario 7: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
+* Scenario 8: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
