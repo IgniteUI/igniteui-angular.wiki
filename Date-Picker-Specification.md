@@ -233,6 +233,7 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | outlet | The container used for the pop up element. | IgxOverlayOutletDirective \| ElementRef |
 | type | Determines how the picker will be styled. | IgxInputGroupType |
 | spinLoop | Determines if the currently spun date segment should loop over. | boolean |
+| spinDelta | Delta values used to increment or decrement each editor date part on spin actions. All values default to `1`. | DatePartDeltas |
 | cancelButtonLabel | The label of the `cancel` button. No button is rendered if there is no label provided. | string |
 | todayButtonLabel | The label of the `select today` button. No button is rendered if there is no label provided. | string |
 | headerOrientation | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. | 'horizontal' \| 'vertical' |
@@ -253,8 +254,6 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 
 | Name | Description | Emitted with |
 |:-----|:------------|:----|
-| selecting | Fired before the picker finishes a selection, cancelable. | IBaseCancelableBrowserEventArgs |
-| selected | Fired when the selected date value has changed. | Date |
 | opening | Fired when the calendar has started opening, cancelable. | IBaseCancelableBrowserEventArgs |
 | opened | Fired after the calendar has opened. | IBaseEventArgs |
 | closing | Fired when the calendar has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
@@ -302,16 +301,15 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 2: The `open()` method opens the dropdown and triggers the opening and opened events.
 * Scenario 3: The `close()` method closes the dropdown and triggers closing and closed events.
 * Scenario 4: The `toggle()` method toggles the calendar and triggers the opening and closing events.
-* Scenario 5: The `select()` method selects a date from the calendar and fires selecting and selected events.
+* Scenario 5: The `select()` method selects a date from the calendar and emits the `valueChange` event.
 * Scenario 6: The `deselect()` method removes selection from the calendar.
 * Scenario 7: The `clear()` method sets the value to null, emits `valueChange`, and sets the value to null.
 * Scenario 8: the `increment()` method increments a `DatePart` by one and `valueChange` is emitted.
 * Scenario 9: the `decrement()` method decrements a `DatePart` by one and `valueChange` is emitted.
 * Scenario 10: Entering an invalid date does not trigger selection events but triggers.
-* Scenario 11: Entering an invalid date or selecting a date outside of a specified min/max range triggers `validationFailed`.
-* Scenario 12: Selecting event is cancelable.
-* Scenario 13: Opening and closing events are cancelable.
-* Scenario 14: If set, `minValue` and `maxValue` should determine the picker's valid state.
+* Scenario 11: Entering an invalid date or selecting a date outside of a specified min/max range emits `validationFailed`.
+* Scenario 12: Opening and closing events are cancelable.
+* Scenario 13: If set, `minValue` and `maxValue` should determine the picker's valid state.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
