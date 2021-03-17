@@ -25,6 +25,8 @@
 | 0.5       | Stefan Ivanov       | 09.05.19     | Updating functionality and additional features sections |
 | 0.6       | Zdravko Kolev       | 06.07.20     | Add `showSummaryOnCollapse` images |
 | 0.7       | Hristo Anastasov    | 02.10.20     | Update expectations on summary result localization |
+| 0.8       | Maria Tsvyatkova    | 17.03.21     | Update summary result localization |
+
 
 
 - [ ] Simeon Simeonov | Date:
@@ -122,7 +124,7 @@ As a user, I want to:
 
 3.3. Globalization/Localization 
 
-Use the `locale` parameter in the operate method to get the summary result data localized as per the grid locale, or in a custom locale.
+Use the column's `summaryFormatter` property to add a method that gets the summary result data localized as per the grid locale, or in a custom locale.
 
 ####  <a name='user-interface'>3.4 User Interface</a>
 
@@ -173,7 +175,7 @@ The background colors for per-level summary and global/root summary are differen
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|`operate`|Returns a IgxSumamryResult[] object, which contains the default summaries for the column|`IgxSumamryResult[]`|`columnData`, `allData`, `fieldName`, `locale`|  |
+|`operate`|Returns a IgxSumamryResult[] object, which contains the default summaries for the column|`IgxSumamryResult[]`|`columnData`, `allData`, `fieldName`|  |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -211,6 +213,7 @@ The background colors for per-level summary and global/root summary are differen
 * Disable/Enable summary for only one column which has(Summary row should be hidden/shown)
 * Should be able to change 'hasSummary' property runtime and to recalculate grid sizes correctly
 * Verify summaries are correct when scrolling vertically and horizontally
+* Verify summaries are correct when summaryFormatter is applied
 
 #### Integration Scenarios
 
