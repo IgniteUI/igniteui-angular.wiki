@@ -420,9 +420,15 @@ If there is such a link (`a` tag), the `role="treeitem"` will go on the link (as
 A node's expanded state will be properly reflected in the node's `aria-expanded` attribute.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+
+### Recursive template nodes
 The `igx-tree` does not support recursively creating the `igx-tree-nodes` via template. This is a limitation in place because of a [bug](#link) in the Angular framework.
 All of the nodes should be declared manually, meaning if you intend to visualize a very deep hierarchy, this would impact the size of your template file.
 The tree is intended to be primarily used as a layout / navigational component. If a hierarchical data source with numerous levels of depth and homogenous data needs to be visualized, you could use the [`igx-tree-grid`](https://github.com/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
+
+### Using IgxTreeNodes with old View Engine (pre-Ivy)
+There is an issue in Angular's View Engine (pre-Ivy) that prevents the tree from being used when `enableIvy: false` is set in `tsconfig.json`.
+[Link to issue](https://github.com/angular/angular/issues/10098)
 
 ## <a name='references'>7. References</a>
 [IgxTree Issue](https://github.com/IgniteUI/igniteui-angular/issues/7475)
