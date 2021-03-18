@@ -41,6 +41,7 @@
 * [Row Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Pinning)
 * [Interaction Directives](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Interaction-Directives)
 * [Grid Add Row](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Add-Row)
+* [Grid Public Row API](https://github.com/IgniteUI/igniteui-angular/wiki/IgxGrid-PublicRow)
 ***
 
 #### igxTreeGrid
