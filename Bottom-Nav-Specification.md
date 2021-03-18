@@ -102,9 +102,9 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 - Selecting a bottom nav header and viewing its content
 - Differentiation between bottom nav items states (active, inactive, disabled)
 - Templatable bottom nav header - modifying by including icon/label etc.
-- Indication of bottom nav item update via a badge component
+- Indication of bottom nav item update via a badge component (using header template)
 - Setting the number of bottom nav items
-- Customizing the animation for the transition of the content of the items
+- _Customizing the animation for the transition of the content of the items (Not supported)_
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -117,7 +117,6 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 4. The bottom-nav panel may contain arbitrary HTML content.
 5. A bottom-nav panel is selectable upon user interaction with the corresponding bottom-nav item.
 6. Items and their respective panels are in sync with regard to their state: selected/disabled.
-7. Updates in a panel are indicated via a badge shown on the respective item.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -176,7 +175,6 @@ An item with a truncated label
 	- enabled / disabled, 
 	- updated / not updated.
 - Bottom-nav should provided its current selected tab and its index.
-- Badge placed into tab should display the counter of the changes, happened in relative panel.
 - The component should be hidden/shown as the main content is scrolled.
 - As a developer I want to automatically scroll to the top of the content on tap on a selected Tab.
 
