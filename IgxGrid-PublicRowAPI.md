@@ -24,7 +24,7 @@ As a solution, a new row-like interface should be exposed by the grids as the ty
 
 `IgxGridRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` are the new classes, which implement the new interface. These classes act as a façade for the corresponding row components: `IgxGridRowComponent`, `IgxTreeGridRowComponent`, `IgxHierarchicalGridRowComponent`. (see below). 
 
- ![Row Like API](https://github.com/igniteui/igniteui-angular.wiki/master/row-like-api.png)
+![Rows Hierarchy](https://github.com/IgniteUI/igniteui-angular/wiki/images/rows.png)
 
 ## <a name='implementation'>1. Implementation</a>
 
