@@ -102,14 +102,14 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 - Selecting a tab header and viewing its content
 - Differentiation between tab items states (active, inactive, disabled)
 - Content-fit (default) and fluid tab header sizing modes
-- __???Horizontal/Vertical tabs__
-- Templatable tab header - modifying by including icon/label, setting icon position, prefix/suffix support
+- _Horizontal/Vertical tabs (Not supported)_
+- Templatable tab header - modifying by including icon/label, setting icon position (on application level), prefix/suffix support
 - Setting the number of tab items
 - Scrolling when there are multiple tab items
 - Keyboard navigation between tab items
-- Customizing the animation for the transition of the content of the tabs
+- _Customizing the animation for the transition of the content of the tabs (Not supported)_
 - Wrapping long labels in tab header to a second line
-- Closing/Hiding tabs
+- Closing/Hiding tabs (on application level)
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -138,22 +138,20 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
    * Fluid size - all tab headers are equal in size and fit the width of the tabs component.
    * Content-fit - the size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
  - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
-
+ - Story 6: As a developer, I want to template the tab header with a suffix icon to let the user "Close" that tab (closing tab is application logic).
+ - Story 7: As a developer, I want to be able to disable certain tabs.
+ - Story 8: As a developer, I want to be able to set the number of displayed tab items.
+ - Story 9: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).
  <!-- This is currently not supported -->
- <!-- - Story 6: As a developer, I want to have two options when the tabs overflow of their container:
+ <!-- 
+ - Story 6: As a developer, I want to have two options when the tabs overflow of their container:
    * have scrollable tabs
    * have a dropdown icon that shows the hidden content
-      - Story 7: As a developer, I want to hide tabs programmatically.
-      - Story 8: As a developer, I want to template the tab header with a suffix icon to let the user "Close" that tab.
-      - Story 9: As a developer, I want to be able to change the tab highlight position.
-      - Story 10: As a developer, I want to be able to change the orientation of the tabs to horizontal or vertical.
-      - Story 11: As a developer, I want to be able to change the icon position in the tab header - above/before/after the label.
-      - Story 12: As a developer, I want to set the active tab indication line to be positioned either at the top or at the bottom of the tab header item.
-      - Story 13: As a developer, I want to be able to disable certain tabs.
-      - Story 14: As a developer, I want to be able to set the number of displayed tab items.
-      - Story 15: As a developer, I want to enable/disable the transition animation for the content of the tabs.
-      - Story 16: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).-->
-
+ - Story 7: As a developer, I want to hide tabs programmatically.
+ - Story 9: As a developer, I want to be able to change the tab highlight position.
+ - Story 10: As a developer, I want to be able to change the orientation of the tabs to horizontal or vertical.
+ - Story 11: As a developer, I want to be able to change the icon position in the tab header - above/before/after the label.
+ - Story 12: As a developer, I want to set the active tab indication line to be positioned either at the top or at the bottom of the tab header item. -->
 
 **End-user stories:**
 
@@ -161,8 +159,8 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 2: As an end-user, I want to navigate by scrolling to tabs that are out of view when they are too many to fit the parent container. 
  - Story 3: As an end-user, I want to have customized tab headers e.g. with a label, an icon, both, close button.
  - Story 4: As an end-user, I want to be able to visually differentiate active, inactive, and disabled tabs.
- - Story 5: As an end-user, I want to be able to view tabs in a horizontal or vertical direction.
- - Story 6: As an end-user, I want to be able to close tabs removing their header from the parent container.
+ - _Story 5: As an end-user, I want to be able to view tabs in a horizontal or vertical direction.(Not supported)_
+ - Story 6: As an end-user, I want to be able to close tabs removing their header from the parent container (application logic).
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -214,7 +212,7 @@ Tabs with a suffix - close button
 
 ![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
 
-Active tab indication line positioned at the top
+_Active tab indication line positioned at the top (Not supported)_
 
 ![](https://i.ibb.co/D5pX6fL/Tabs-indication-line-at-the-top.png)
 
@@ -222,11 +220,11 @@ Wrapped long label to a second line
 
 ![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
 
-Vertical orientation
+_Vertical orientation (Not supported)_
 
 ![](https://i.ibb.co/WnRsDQF/Tabs-vertical-orientation.png)
 
-A dropdown (show more) button that shows the hidden content
+_A dropdown (show more) button that shows the hidden content (Not supported)_
 
 ![](https://i.ibb.co/HLZLpqS/Tabs-dropdown-icon.png)
 
