@@ -145,7 +145,8 @@ All user stories must be satisfied.
 ## <a name='functionality'>3. Functionality</a>
 
 - Time input or selection
-     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown by mouse click or navigate each time portion in the dropdown by arrow keys or mouse wheel. Dropdown navigation will emit valueChange event and set the picker's value to the selected time if it is within the min/max range and keep the last valid value and emit validationFailed event when selected value is outside the min/max range. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown will close it and confirm the last valid value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown opening. In dialog mode, the input is read-only so the user can select a time portion from its dropdown and press the confirmation button `OK` (by default), press the `enter` key, or click outside the dialog, which will fill in the input field with the corresponding value. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made. Any of these actions results in hiding the dropdown and dialog when pressed.
+     - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown by mouse click or navigate each time portion in the dropdown by arrow keys or mouse wheel. In dialog mode, the input is read-only so the user can select a time portion from its dropdown by mouse click or time portions navigation.
+     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. If selected time is within the min/max range the picker's value will be set to it and the valueChange event will be emitted. In case the selected value is outside the min/max range the picker will keep the last valid value and emit validationFailed event. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will close it and confirm the last valid value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
@@ -237,7 +238,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | open | Opens the dropdown. | void |
 | close | Closes the dropdown. | void |
 | toggle | Toggles the dropdown between opened and closed states. | void |
-| select | Accepts a Date object and selects the corresponding time from the dropdown.	| void |
+| select | Accepts a Date object or string and selects the corresponding time from the dropdown.	| void |
 | increment | Increments a given `DatePart` by a given threshold. | void |
 | decrement | Decrements a given `DatePart` by a given threshold. | void |
 | scrollHourIntoView | Scrolls an hour item into view. | void |
@@ -253,10 +254,8 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | opened | Fired after the dropdown has opened. | IBaseEventArgs |
 | closing | Fired when the dropdown has started closing, cancelable. | IBaseCancelableBrowserEventArgs |
 | closed | Fired after the dropdown has closed. | IBaseEventArgs |
-| selecting | Fired before the picker finishes a selection, cancelable. | IBaseCancelableBrowserEventArgs |
-| selected | Fired when the selected time value has changed. | Date \| string |
-| valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | IgxTimePickerValueChangedEventArgs |
-| validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	ITimePickerValidationFailedEventArgs
+| valueChange | Emitted when the picker's value changes. Allows two-way binding of `value`. | Date \| string |
+| validationFailed | Emitted when a user enters an invalid time string or when the value is not within a min/max range.	|ITimePickerValidationFailedEventArgs
 
 #### API Reference:
  - [`IBaseEventArgs`](https://www.infragistics.com/products/ignite-ui-angular/docs/typescript/latest/interfaces/ibaseeventargs.html)
@@ -308,10 +307,8 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: The toggle() method opens/closes the dropdown and triggers opening/closing and opened/closed events.
 * Scenario 5: Increment() and decrement() methods should change date parts correctly.
 * Scenario 6: Opening and closing events are cancelable.
-* Scenario 7: The select() method selects time and triggers selecting and selected events.
-* Scenario 8: Selecting event is cancelable.
-* Scenario 9: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
-* Scenario 10: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
+* Scenario 7: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
+* Scenario 8: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 

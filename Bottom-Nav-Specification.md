@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
@@ -33,7 +33,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-bottom-nav` component is used to organize or switch between similar data sets. It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the tab header icon and label.
+`igx-bottom-nav` component is used to organize and switch between panels (app screens/modes). It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the header. The `igx-bottom-nav-header` contains an icon and/or a label. A badge can be placed on the `igx-bottom-nav-header` e.g. to indicate changes/update/notifications related to its respective screen/mode. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the header icon and label.
 
 ```html
 <igx-bottom-nav>
@@ -60,7 +60,7 @@
 </igx-bottom-nav>
 ```
 
-The `igx-bottom-nav` component could also be used as a tab strip integrated with routing. In this scenario tab panels are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
+The `igx-bottom-nav` component could also be used as a tab strip integrated with routing. In this scenario, tab panels are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
 
 ```html
 <router-outlet></router-outlet>
@@ -95,8 +95,16 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 ```
 
 ### Objectives
-`igx-bottom-nav` should follow the mobile-first approach and should be suitable for hybrid applications.
+
 > **End-to-end user experience [prototype](www.example.com)**
+
+- The `igx-bottom-nav` should follow a mobile-first approach and should be suitable for hybrid applications
+- Selecting a bottom nav header and viewing its content
+- Differentiation between bottom nav items states (active, inactive, disabled)
+- Templatable bottom nav header - modifying by including icon/label etc.
+- Indication of bottom nav item update via a badge component
+- Setting the number of bottom nav items
+- Customizing the animation for the transition of the content of the items
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -117,32 +125,47 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 **Developer stories:**
 
-As a developer I want to:
-
- - Story 1: As a developer, I want to add multiple (2-5) tabs/panels in the bottom-nav
- - Story 2: As a developer, I want to identify each tab with:
-   *	Label. The label should fit on a single line. If the text is longer than it wraps to a second line before it’s truncated.
-   *	Icon 
-   *	Label and icon (label is one line only)
- - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
- - Story 4: As a developer, I want to have the option to enable  animation of the transition of the panels.
+ - Story 1: As a developer, I want to display multiple bottom nav items (3-5) with their associate panels in a bottom nav component.
+ - Story 2: As a developer, I want to customize each bottom nav header with:
+   *	Label - should fit on a single line. If the text is longer then it wraps to a second line before it’s truncated (three points at the end)
+   *	Icon
+   *	Label and icon - the label is one line only (should fit the width of the respective header container) and is placed just below the icon
+ - Story 3: As a developer, I want to indicate updates in a panel via a badge shown in the header of the respective item (simple badge/badge with the numerical value of the updates).
+ - Story 4: As a developer, I want to have the option to set the currently selected bottom nav item through code.
+ - Story 5: As a developer, I want to enable/disable the animation for the transition of the content of the bottom nav items.
+ - Story 6: As a developer, I want to be able to disable certain bottom nav items.
+ - Story 7: As a developer, I want the header containers to distribute evenly across the bottom nav.
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to navigate between the tabs upon tap/click gesture.
- - Story 2: As an end-user, I want to track the state of the tab/panel - whether it is selected or updated.
- - Story 3: As an end-user, I want to be notified upon tab updates with a badge component.
- <!-- This is currently not supported -->
- <!-- - Story 4: As an end-user, I want to navigate between tabs upon swipe gesture. -->
+ - Story 1: As an end-user, I want to navigate between panels upon clicking on the header of a bottom nav item.
+ - Story 2: As an end-user, I want to be able to visually differentiate active, inactive, and disabled items.
+ - Story 3: As an end-user, I want to have clarity about which panel each bottom nav header would lead me to e.g. clear labeling with icon and/or text.
+ - Story 4: As an end-user, I want to be notified of updates related to one or more of the panels in the bottom nav via its headers.
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
-
 3.1. End-User Experience 
-<!-- This is currently not supported -->
-<!-- - Navigation \ Swipe gesture - I want to navigate between Tabs upon swipe gesture.  -->
+
+3 items with icons only
+
+![](https://i.ibb.co/x2j8pJQ/Bottom-nav-3-items-icons-only.png)
+
+4 items and an item with a badge with a number
+
+![](https://i.ibb.co/c2qKVFW/Bottom-nav-4-items-badge-with-a-number.png)
+
+An item with a simple badge
+
+![](https://i.ibb.co/TT7Ltmm/Bottom-nav-4-items-simple-badge.png)
+
+5 items with labels and icons and active, inactive, disabled states
+
+![](https://i.ibb.co/gwBshMG/Bottom-nav-5-items-with-labels-and-icons-states.png)
+
+An item with a truncated label
+
+![](https://i.ibb.co/BNP6gft/Bottom-nav-truncated-label.png)
 
 3.2. Developer Experience 
 

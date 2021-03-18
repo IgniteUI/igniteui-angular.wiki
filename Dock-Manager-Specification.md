@@ -131,12 +131,14 @@ The Dock Manager provides built-in localized strings for the following languages
 
 | Name            | Description                                                                    | Type                         |
 |-----------------|--------------------------------------------------------------------------------|------------------------------|
-| allowMaximize   | Specifies whether the end user is allowed to maximize panes. Defaults to true. | `boolean`                      |
+| activePane      | Gets/sets the active pane of the Dock Manager.                                 | `IgcContentPane`
+| allowMaximize   | Specifies whether the end user is allowed to maximize panes. Defaults to true. | `boolean`                    |
 | draggedPane     | Gets/sets the currently dragged pane.                                          | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
 | dropPosition    | Gets/sets the current drop position when performing custom drag/drop.          | `IgcDockManagerPoint`          |
 | layout          | Gets/sets the layout configuration of the Dock Manager.                        | `IgcDockManagerLayout`         |
 | maximizedPane   | Gets/sets the maximized pane.                                                  | `IgcContentPane` \| `IgcSplitPane` \| `IgcTabGroupPane` |
 | resourceStrings | Gets/sets the resource strings.                                                | `IgcDockManagerResourceStrings` |
+| allowFloatingPanesResize | Determines whether the end user is allowed to resize floating panes. Defaults to true. | `boolean` |
 
 
 ##### Methods
@@ -161,6 +163,10 @@ The Dock Manager provides built-in localized strings for the following languages
 | paneDragOver           | Raised when a pane is dragged over                     | true       | `CustomEvent<IgcPaneDragOverEventArgs>` |
 | paneDragEnd            | Raised when a pane drag ends                           | false      | `CustomEvent<IgcPaneDragEndEventArgs>` |
 | panePinnedToggle       | Raised when panes are about to get pinned/unpinned     | true       | `CustomEvent<IgcPanePinnedEventArgs>` |
+| floatingPaneResizeEnd  | Raised when a floating pane resize operation ends.     | false      | `CustomEvent<IgcFloatingPaneResizeStartEventArgs>` |
+| floatingPaneResizeStart| Raised when a floating pane resizing operation starts. | true       | `CustomEvent<IgcFloatingPaneResizeStartEventArgs>` |
+| floatingPaneResizing   | Raised when a floating pane resizing operation is in progress. | true       | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| activePaneChanged      | Raised when a pane is selected/activated               | true       | `CustomEvent<IgcActivePaneEventArgs>`
 
 #### IgcDockManagerLayout
 
@@ -178,6 +184,8 @@ The Dock Manager provides built-in localized strings for the following languages
 | contentId        | The slot attribute's value of the content element. | true | `string` |
 | header           | The text header of the content pane. | false | `string` |
 | headerId         | The slot attribute's value of the header element. If headerId is set, the header will be disregarded. | false | `string` |
+| tabHeaderId      | The slot attribute's value of the tab header element. If not set, the `header` property value is used. | false | `string` |
+| unpinnedHeaderId | The slot attribute's value of the unpinned header element. If not set, the `header` property value is used. | false | `string` |
 | size             | The relative size of the pane. Defaults to 100. | false | `number` |
 | unpinnedSize     | The absolute size of the pane in an unpinned state. Defaults to 200. | false | `number` |
 | isPinned         | Describes whether a content pane is pinned or not. Defaults to true. | false | `boolean` |
@@ -186,6 +194,7 @@ The Dock Manager provides built-in localized strings for the following languages
 | allowPinning  | Specifies whether the end user is allowed to pin/unpin the pane. Defaults to true. | false | `boolean` |
 | allowDocking  | Specifies whether the end user is allowed to dock the pane. Defaults to true. | false | `boolean` |
 | allowFloating | Specifies whether the end user is allowed to make the pane floating. Defaults to true. | false | `boolean` |
+| hidden        | Determines whether a pane is hidden in the UI. Defaults to false. | false | `boolean` |
 
 \* - Marked API members are still not implemented.
 
@@ -201,6 +210,7 @@ The Dock Manager provides built-in localized strings for the following languages
 | floatingLocation | The absolute location point of the pane. Applies only for floating panes. | false | `IgcDockManagerPoint` |
 | floatingWidth    | The absolute width of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
 | floatingHeight   | The absolute height of the pane. Applies only for floating panes. Defaults to 100. | false | `number` |
+| floatingResizable| Determines whether floating pane resizing is allowed. Applies only for floating panes.| false | `boolean` |
 
 #### IgcTabGroupPane
 
