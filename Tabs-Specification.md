@@ -101,7 +101,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 - Selecting a tab header and viewing its content
 - Differentiation between tab items states (active, inactive, disabled)
-- Content-fit (default) and fluid tab header sizing modes
+- Start (default), end, center and justify tab alignments
 - _Horizontal/Vertical tabs (Not supported)_
 - Templatable tab header - modifying by including icon/label, setting icon position (on application level), prefix/suffix support
 - Setting the number of tab items
@@ -134,9 +134,14 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 1: As a developer, I want to display multiple tab items with their associate panels in a tabs component.
  - Story 2: As a developer, I want to customize each tab header with a label, an icon, or both.
  - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
- - Story 4: As a developer, I want to be able to choose between 2 modes of tab headers sizing using `headerSizing`:
-   * Fluid size - all tab headers are equal in size and fit the width of the tabs component.
-   * Content-fit - the size of the tab headers depends on their content (label, icon, both) and all tabs have equal padding. If they don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
+ - Story 4: As a developer, I want to be able to choose between 4 modes of tab header alignments:
+   * Start - the size of the tab headers depends on their content (label, icon, both), all tabs have equal padding and are aligned to **start**. 
+   * End - the size of the tab headers depends on their content (label, icon, both), all tabs have equal padding and are aligned to **end**.
+   * Center - the size of the tab headers depends on their content (label, icon, both), all tabs have equal padding and are aligned to **center**.
+   * Justify - all tab headers are equal in size and fit the width of the tabs component.
+
+   If the alignment is not **justify** and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
+
  - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
  - Story 6: As a developer, I want to template the tab header with a suffix icon to let the user "Close" that tab (closing tab is application logic).
  - Story 7: As a developer, I want to be able to disable certain tabs.
@@ -185,16 +190,17 @@ Alignment
     Centered, start, or end
 ![](https://i.ibb.co/GMBgvx9/alignment-tabs.png)
 
+    Justify
+
+![](https://i.ibb.co/ry0tBhk/Fluid-Tab-Type-text-only-with-all-states.png)
+
+
 **Scrollable Tabs**:
 As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
 
 In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. 
 
 The scroll's range is done in pixels.
-
-Fluid Type - text and active, inactive, disabled states of tab items
-
-![](https://i.ibb.co/ry0tBhk/Fluid-Tab-Type-text-only-with-all-states.png)
 
 Icons
 
@@ -231,7 +237,7 @@ _A dropdown (show more) button that shows the hidden content (Not supported)_
 3.2. Developer Experience 
 
 - The developer should be able to add multiple tab items. 
-- The developer should be able to specify the mechanism for tab header sizing (fluid, content-fit).  
+- The developer should be able to specify the tab header alignment (start, end, center, justify).  
 - The developer should be able to set enable/disable state to tabs items.
 - Tabs component should provide its current selected tab item and its index.
 
@@ -262,7 +268,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 |--|--|--|--|--|
 | `selectedIndex` | Gets/sets the index of the selected tab. | `number` |  | 
 | `selectedItem` | Gets the selected tab item component. | `IgxTabItemDirective` |  |  
-| `headerSizing` | Gets/sets the tab header sizing mode. By default, the sizing mode is `contentfit` and the tab item width is sized to its content in the range of min/max width. When `fluid` is set, all tabs have equal size to fit the view port. | `IgxTabsHeaderSizing` | `contentfit` | `fluid \| contentfit` |
+| `tabAlignment` | Gets/sets the tab header alignment. By default, the it is `start` and the tab item width is sized to its content in the range of min/max width and is start aligned. When `justify` is set, all tabs have equal size to fit the view port. | `IgxTabsAlignment` | `start` | `start \| end \| center \| justify` |
 | `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` |
 
 #### Events
