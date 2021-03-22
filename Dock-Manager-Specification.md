@@ -278,9 +278,7 @@ A
 | Cmd/Ctrl + Shift + F6           | Focus previous tab in document host |
 | Cmd/Ctrl + Arrow left           | Focus previous tab in document host |
 | Alt + F6                        | Focus next content pane             |
-| Alt + Arrow right               | Focus next content pane             |
 | Alt + Shift + F6                | Focus previous content pane         |
-| Alt + Arrow left                | Focus previous content pane         |
 | Cmd/Ctrl + F7                   | Show the navigator and iterate panes and documents starting from the first document forward |
 | Cmd/Ctrl + F8                   | Show the navigator and iterate panes and documents starting from the first document forward |
 | Alt + F7                        | Show the navigator and iterate panes and documents starting from the first pane forward |
