@@ -171,17 +171,17 @@ Focused Input in Editable Dropdown Mode
 
 ![](https://i.ibb.co/Qbgsk8G/Focused-Input-in-Editable-Dropdown-Mode.png)
 
-Dropdown Mode (default) 24H
+Dropdown Mode (default) 12H
 
-![](https://i.ibb.co/BNWRHqw/Dropdown-Mode-default-24h.png)
+![](https://i.ibb.co/QK3BgyQ/dropdown.png)
 
 Dialog Mode 12H (the header in horizontal orientation)
 
-![](https://i.ibb.co/ysSYMPv/Dialog-Mode-Horizontal-12hr.png)
+![](https://i.ibb.co/S6ptwwf/tp-horiz.png)
 
 Dialog Mode 12H (the header in vertical orientation)
 
-![](https://i.ibb.co/2kPdNWF/Dialog-Mode-Vertical.png)
+![](https://i.ibb.co/2K90Yp6/tp-vert.png)
 
 3.2. Developer Experience
 
