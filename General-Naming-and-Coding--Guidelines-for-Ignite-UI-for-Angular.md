@@ -52,6 +52,10 @@ public autoGenerate = false;
 12. [Strive for Cyclomatic Complexity not higher than 7](https://blogs.msdn.microsoft.com/zainnab/2011/05/17/code-metrics-cyclomatic-complexity/)
 13. Use PascalCase `enum` naming.
 14. `ViewChild`, `ViewChildren`, `ContentChild`, `ContentChildren` should have `private` accessibility in components, unless the component can be inherited and you want to reuse it's view/content children, in which case the accessibility should be `protected`. If you want to access view/content childrent in tests, then cast the component to `any` type and access the private member this way.
+15. When fixing a bug or making a change with a very specific reason you need to leave a comment above the code block change with the following format:
+ > Leave a comment above your change in the format \<initials\> \<date\> <Issue Number|Issue Link> \<Comment for the change\>  
+ > e.g. K.D. June 28th, 2021 #1234 Adding this comment as an example  
+ > e.g. K.D. June 28th, 2021 https://github.com/IgniteUI/ignite-ui/issues/1234 Adding this comment as an example  
 
 ## <a name='general-naming-guidelines'>General Naming Guidelines<a>
 1. Use upper camel case for class names `export class IgxAvatar`
