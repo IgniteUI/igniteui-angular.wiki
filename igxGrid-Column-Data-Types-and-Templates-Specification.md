@@ -118,7 +118,7 @@ The different default templates for various types of data shown in different col
 
 **Result:**
 
-![Initial state](https://raw.githubusercontent.com/wiki/IgniteUI/igniteui-angular/images/devstory1-datetime.jpg)
+![Initial state](https://i.ibb.co/kHyBknN/devstory1-datetime.jpg)
 
 #### **Story 2:**  As a developer, I want the datetime value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
 
