@@ -6,7 +6,7 @@
 2. [User Stories](#user-stories)  
  - [Number data type](#number-type)
  - [String data type](#string-type)
- - [DateTime data type](#date-time-type)
+ - [DateTime, Date and Time data type](#date-time-type)
  - [Boolean data type](#bool-type)
  - [Currency data type](#currency-type)
  - [Percent data type](#percent-type)
@@ -14,6 +14,7 @@
 4. [Test plans](#test-plans)
  - [Currency type](#currency-type-test-plan)
  - [Percent type](#percent-type-test-plan)
+ - [DateTime, Date and Time type](#datetime-type-test-plan)
 
 ### Owned by
 **Team Name - Team Leader Name**
@@ -103,11 +104,13 @@ The different default templates for various types of data shown in different col
 - Story 3: As an end-user, I expect that the string column has a left horizontal alignment, so it looks like Excel.
 - Story 4: As an end-user, I expect that the string column has RTL support so that it supports different languages.
 
-### <a id='date-time-type'>DateTime data type</a>
+### <a id='date-time-type'>DateTime, Date and Time data types</a>
 
 ### _Developer stories_
 
 #### **Story 1:**  As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes and seconds through the UI, so that I have control over the data.
+
+**DateTime**
 
 ```html
 <igx-column field="OrderDate" 
@@ -115,11 +118,24 @@ The different default templates for various types of data shown in different col
 </igx-column>
 ```
 
-**Result:**
+**Date**
 
-![Initial state](https://i.ibb.co/kHyBknN/devstory1-datetime.jpg)
+```html
+<igx-column field="OrderDate" 
+    [dataType]="'date'">
+</igx-column>
+```
 
-#### **Story 2:**  As a developer, I want the datetime value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
+**Time**
+
+```html
+<igx-column field="OrderDate" 
+    [dataType]="'time'">
+</igx-column>
+```
+
+This is applicable for *Date* and *Time* type columns as well. The date or time portion will be based on the column dataType.
+#### **Story 2:**  As a developer, I want the datetime/date/time value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
 
 **LOCALE_ID**
 
@@ -142,8 +158,9 @@ import { LOCALE_ID } from '@angular/core';
     [dataType]="'dateTime'">
 </igx-column>
 ```
+This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-#### **Story 3:** As a developer I want to be able to customize the 'format' and 'timezone' of the datetime value by passing a format options - leveraging the [pipeArgs] column input.
+#### **Story 3:** As a developer I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing a format options - leveraging the [pipeArgs] column input.
 
 ```ts
 public options = {
@@ -159,6 +176,7 @@ public formatOptions = this.options;
     [dataType]="'dateTime'">
 </igx-column>
 ```
+This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
 #### **Story 4:**  As a developer I want to still be able to pass a custom date pipe through ng-template.
 
@@ -171,14 +189,22 @@ public formatOptions = this.options;
 </ng-template>
 ```
 
-**Note:** The custom template should take precedence over the column data type.
+This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
+#### **Story 5:** As a developer I want to be able to perform sorting and filtering based on the relying value. In the case of:
+- **DateTime column** - The operation will be performed on the whole *datetime* value.
+- **Time column** - The operation will be performed only on the *time* portion of the value, the *date* portion will be ignored.
+- **Date column** - The operation will be performed only on the *date* portion of the value, the *time* portion will be ignored.
+
+**Note:** The custom template should take precedence over the column data type.
 
 ### _End-user stories_
 
 - Story 1: As an end-user, I want to be able to set a preferred datetime value through a input, so that I can change its display value in the table.
 - Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
-
+- Story 3: As an end-user, when using a column of type *DateTime* I expect to change the cell value with a input editor that access both date and time portion of the value.
+- Story 4: As an end-user, when using a column of type *Date* I expect to change the cell value with a DatePicker editor.
+- Story 5: As an end-user, when using a column of type *Time* I expect to change the cell value with a TimePicker editor.
 ### <a id='bool-type'>Boolean data type</a>
 
 **Developer stories:**
@@ -463,7 +489,7 @@ public formatOptions = this.options;
 
 2. Verify that **preview value** is present on cell and row editing.
 
-2. Verify a proper set of pipeArgs, example:
+3. Verify a proper set of pipeArgs, example:
 
 ```ts
 public options = {
@@ -477,12 +503,35 @@ public formatOptions = this.options;
 </igx-column>
 ```
 
-3. Verify that the summary rows have applied formatting based on `pipeArgs`.
+4. Verify that the summary rows have applied formatting based on `pipeArgs`.
 
-4. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
+5. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
 
-5. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
+6. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
 
-6. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
+7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
 
-7. Verify that negative values have appropriate text color.
+8. Verify that negative values have appropriate text color.
+
+### <a id='datetime-type-test-plan'>DateTime, Date and Time type test plan</a>
+
+1. Verify a proper set of pipeArgs, example:
+
+```ts
+public options = {
+  format: 'longTime',
+  timezone: 'UTC'
+};
+public formatOptions = this.options;
+```
+
+```html
+<igx-column [pipeArgs]="formatOptions" [dataType]="'dateTime'">
+</igx-column>
+```
+
+2. Verify that the summary rows have applied formatting based on `pipeArgs`.
+
+3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date or Time.
+
+4. Verify that while editing the DateTime, Date or Time value, it would be incremented/decremented with up/down arrows keys.
