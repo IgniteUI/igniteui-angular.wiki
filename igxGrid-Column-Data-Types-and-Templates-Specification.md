@@ -6,7 +6,6 @@
 2. [User Stories](#user-stories)  
  - [Number data type](#number-type)
  - [String data type](#string-type)
- - [Date data type](#date-type)
  - [DateTime data type](#date-time-type)
  - [Boolean data type](#bool-type)
  - [Currency data type](#currency-type)
