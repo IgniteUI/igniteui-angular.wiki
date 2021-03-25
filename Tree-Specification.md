@@ -299,6 +299,7 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
   |-----------------|-------------------------------------------------------------------------------|---------------------|
   | id              | The unique id of the tree node. Used for state management and selection.      | `string`            |
   | parentNode      | The parent node of the current node (if any)                                  | `IgxTreeNodeComponent` |
+  | path | The full path to the node, starting from the top-most ancestor | `IgxTreeNodeComponent[]` |
   | level           | The "depth" of the node. If root node - 0, if a child of parent  - `parent.level` + 1 | `number`    |
   | tree            | A reference to the tree the node is a part of                                 | `IgxTree`           |
   | children        | A collection of child nodes. `null` if node does not have children            |  `any[]` \| `null`  |
