@@ -7,6 +7,7 @@
  - [Number data type](#number-type)
  - [String data type](#string-type)
  - [Date data type](#date-type)
+ - [DateTime data type](#date-time-type)
  - [Boolean data type](#bool-type)
  - [Currency data type](#currency-type)
  - [Percent data type](#percent-type)
@@ -32,7 +33,8 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 0.1     | Yoanna Ivanova                     | Date              | Initial Draft                             |
 | 1.0     | Zdravko Kolev                      | 02/03/2021        | Currency data type column                 |
-| 1.1     | Zdravko Kolev                      | 02/10/2021        | Currency data test plan                 |
+| 1.1     | Zdravko Kolev                      | 02/10/2021        | Percent data test plan                    |
+| 1.2     | Zdravko Kolev                      | 03/25/2021        | Datetime data type column                 |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -102,20 +104,81 @@ The different default templates for various types of data shown in different col
 - Story 3: As an end-user, I expect that the string column has a left horizontal alignment, so it looks like Excel.
 - Story 4: As an end-user, I expect that the string column has RTL support so that it supports different languages.
 
-### <a id='date-type'>Date data type</a>
+### <a id='date-time-type'>DateTime data type</a>
 
-**Developer stories:**
+### _Developer stories_
 
-- Story 1: As a developer, I want to be able to change the date portions e.g. day, month, year, programmatically through the API, so that I have control over the data.
-- Story 2: As a developer, I want to be able to format the date and time value, so that I can adjust them according to locale format (dd/mm/yyyy, month/dd, etc. and hh:mm:ss, hh:tt, etc.).
-- Story 3: As a developer, I want to be able to show only the time portion of the date, so that I hide the rest of the date when it is not needed.
+#### **Story 1:**  As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes and seconds through the UI, so that I have control over the data.
 
-**End-user stories:**
+```html
+<igx-column field="OrderDate" 
+    [dataType]="'dateTime'">
+</igx-column>
+```
 
-- Story 1: As an end-user, I want to be able to select a preferred date through a date picker, so that I can change its display value in the table.
-- Story 2: As an end-user, I want to be able to edit the date as text, so that I can change its display value in the table.
-- Story 3: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
+**Result:**
 
+![Initial state](https://raw.githubusercontent.com/wiki/IgniteUI/igniteui-angular/images/devstory1-datetime.jpg)
+
+#### **Story 2:**  As a developer, I want the datetime value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
+
+**LOCALE_ID**
+
+```ts
+import { LOCALE_ID } from '@angular/core';
+...
+
+ @Component({
+    selector: 'app-component.sample',
+    templateUrl: 'grid-component.sample.html',
+    providers: [{provide: LOCALE_ID, useValue: 'fr-FR' }]
+})
+
+```
+
+**Set Grid's locale**
+
+```html
+<igx-column locale="'fr-FR'"
+    [dataType]="'dateTime'">
+</igx-column>
+```
+
+#### **Story 3:** As a developer I want to be able to customize the 'format' and 'timezone' of the datetime value by passing a format options - leveraging the [pipeArgs] column input.
+
+```ts
+public options = {
+  format: 'longTime',
+  timezone: 'UTC'
+};
+public formatOptions = this.options;
+```
+
+```html
+<igx-column field="OrderDate" 
+    [pipeArgs]="formatOptions" 
+    [dataType]="'dateTime'">
+</igx-column>
+```
+
+#### **Story 4:**  As a developer I want to still be able to pass a custom date pipe through ng-template.
+
+```html
+<igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'dateTime'"></igx-grid>
+
+<!-- Through template with the Angular currency pipe -->
+<ng-template let-value>
+  {{ value | date:'medium'}}
+</ng-template>
+```
+
+**Note:** The custom template should take precedence over the column data type.
+
+
+### _End-user stories_
+
+- Story 1: As an end-user, I want to be able to set a preferred datetime value through a input, so that I can change its display value in the table.
+- Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
 
 ### <a id='bool-type'>Boolean data type</a>
 
