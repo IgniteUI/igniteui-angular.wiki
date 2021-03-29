@@ -11,7 +11,8 @@
  - [Currency data type](#currency-type)
  - [Percent data type](#percent-type)
 3. [Functionality](#functionality)
-4. [Test plans](#test-plans)
+4. [ARIA support](#aria-support)
+5. [Test plans](#test-plans)
  - [Currency type](#currency-type-test-plan)
  - [Percent type](#percent-type-test-plan)
  - [DateTime, Date and Time type](#datetime-type-test-plan)
@@ -451,7 +452,20 @@ Upon double click on the cell, the users enter edit mode.
 
 * There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
 
-##  <a id='test-plans'>4. Test plans</a>
+##  <a id='aria-support'>4. Aria Support</a>
+When grid is loaded and a cell of any type is selected the default aria support will be present - the elements are navigable and the values will be identified with ease by any narrator. For example: number value will be read by its number and relevant Column header, when a cell of type Currency is selected, the number value will be read with the corresponding currency sign and related column header, same applies for the percent, and date type columns.
+
+Boolean type column currently is not returning any readable value and only the column header is read.
+
+Based on the column type when cell is put in edit mode, the following components with editing capabilities will appear:
+- Number - Regular igxInput. 'Edit text numeric' and number value will be read.
+- DateTime - igxDateTimeEditor directive is used. 'Edit text' and the date value will be read.
+- Time - igxTimePicker is used when put in edit mode. 'Edit text' and the time value will be read.
+- Date - igxDatePicker is used when put in edit mode. 'Edit text' and the date value will be read.
+- Boolean - ARIA support only for the column header is present when the cell is selected. When cell is put in edit mode 'Checkbox not checked/checked' will be read
+- Currency - `Edit text numeric` and numeric value will be read, without the currency sign.
+- Percent - `Edit text numeric` and numeric value will be read, without pronansiating the percent sign.
+##  <a id='test-plans'>5. Test plans</a>
 
 ### <a id='currency-type-test-plan'>Currency type test plan</a>
 
