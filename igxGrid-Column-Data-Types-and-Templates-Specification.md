@@ -461,7 +461,7 @@ Based on the column type when cell is put in edit mode, the following components
 - Number - Regular igxInput. 'Edit text numeric' and number value will be read.
 - DateTime - igxDateTimeEditor directive is used. 'Edit text' and the date value will be read.
 - Time - igxTimePicker is used when put in edit mode. 'Edit text' and the time value will be read.
-- Date - igxDatePicker is used when put in edit mode. 'Edit text' and the date value will be read.
+- Date - igxDatePicker is used when put in edit mode. 'Edit text' and the date value will be read. [DatePicker ARIA spec](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Picker-Specification#accessibility).
 - Boolean - ARIA support only for the column header is present when the cell is selected. When cell is put in edit mode 'Checkbox not checked/checked' will be read
 - Currency - `Edit text numeric` and numeric value will be read, without the currency sign.
 - Percent - `Edit text numeric` and numeric value will be read, without pronansiating the percent sign.
