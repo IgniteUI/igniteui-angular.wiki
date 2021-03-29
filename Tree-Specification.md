@@ -46,6 +46,7 @@
 | 1       | Viktor Slavov, Stefan Ivanov      | Feb 15, 2021   | Initial Draft                     |
 | 2       | Viktor Slavov      | Feb 18, 2021   | Fix Link Formatting                     |
 | 3       | Viktor Slavov      | Mar 8, 2021   | Rework selection events                     |
+| 4.      | Viktor Slavov      | Mar 29, 2021  | Update TreeNode API                         |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -309,9 +310,25 @@ _FIRST and LAST node refers to the respective visible node WITHOUT expanding/col
 
    | Name            | Description                                                                   | Type                |
    |-----------------|-------------------------------------------------------------------------------|---------------------|
-   | expanded        | The node expansion state                                                       | `boolean` \| `null` |
-   | selected        | The node selection state                                                       | `boolean`           |
+   | disabled        | Get/Set whether the node is disabled. Disabled nodes are ignore by keyboard nav | `boolean` |
+   | expanded        | The node expansion state. Does not trigger animation                                                       | `boolean` \| `null` |
+   | selected        | The node selection state. Does not trigger animation                                                       | `boolean`           |
    | data            | The data entry that the node is visualizing. Required for searching through nodes       | `any`               |
+   | active          | Marks the node as the tree's active node | `boolean` |
+
+#### Methods
+
+   | Name            | Description                                                                   | Parameters | Returns |
+   |-----------------|-------------------------------------------------------------------------------|------------|---------|
+   | expand | Expands the node, triggering animations                                                    | None | `void` |
+   | collapse | Collapses the node, triggering animations                                | None | `void` |
+   | toggle| Toggles node expansion state, triggering animations       | None    | `void` |\
+
+#### Events
+
+   | Name            | Description                                                                   | Cancelable | Parameters |
+   |-----------------|-------------------------------------------------------------------------------|------------|---------|
+   | expandedChange  | Emitted when the node's `expanded` property changes                           |   false    | `boolean` |
 
 
 ### IgxTreeComponent
