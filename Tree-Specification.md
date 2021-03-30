@@ -36,7 +36,7 @@
 - [ ] Stefan Ivanov | Date: 15 Feb 2021
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [ ] Director of Development Name | Date: 
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
