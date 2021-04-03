@@ -33,7 +33,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 15 Feb 2021
+- [x] Stefan Ivanov | Date: 15 Feb 2021
 
 ### Signed off by
 - [ ] Director of Development Name | Date: 
