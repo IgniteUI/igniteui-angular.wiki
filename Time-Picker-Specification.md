@@ -36,7 +36,7 @@
 
 In dropdown mode, which is the default one, the input field is editable and the user can type time or select one from the dropdown that appears below the input field. 
 
-In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dropdown pop-up that holds time portions from which the end-user may select a value.
+In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm tt`. Clicking on the input will result in a dropdown pop-up that holds time portions from which the end-user may select a value.
 
 Here is the basic definition of an `igx-time-picker`:
 
@@ -146,18 +146,20 @@ All user stories must be satisfied.
 
 - Time input or selection
      - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown by mouse click or navigate each time portion in the dropdown by arrow keys or mouse wheel. In dialog mode, the input is read-only so the user can select a time portion from its dropdown by mouse click or time portions navigation.
-     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. If selected time is within the min/max range the picker's value will be set to it and the valueChange event will be emitted. In case the selected value is outside the min/max range the picker will keep the last valid value and emit validationFailed event. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will close it and confirm the last valid value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
+     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. Every time selection sets the picker's value and the valueChange event is emitted. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will close it and confirm the last value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
+    - Displays time portions within min/max range if any or time between `00:00` and `24:00`. 
+    - Selected time highlight (incl. header in dialog mode).
+    - On dropdown/dialog opening the selected time will reflect the picker's value. However, in case the value is outside the min/max range or the value does not match the items delta, the minimum possible value will be selected, which will change component's value  as well.
     - Each time portion navigation 
-    - Selected time highlight (incl. header in dialog mode)
 
 - Custom date display format
     - The `IgxTimePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
 - Time Validation (min/max check) 
-    - Min and max values can be set which can configure the validity of the picker. Additionally, the picker's UI will display all time parts that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
+    - Min and max values can be set which can configure the validity of the picker. In that case the picker's UI will display only the time parts that are within the min-max range. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
 3.1. End-User Experience
 
