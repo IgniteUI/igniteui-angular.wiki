@@ -201,7 +201,7 @@ By default, the time picker will be in a dropdown mode with an editable input. T
 |<kbd>Space</kbd> | Opens the dropdown/dialog picker interface and focuses it |
 |<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown picker interface and focuses it |
 |<kbd>Esc</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
-|<kbd>Enter</kbd> | Closes the dropdown/dialog, applying the selected time and moves the focus to the last focused input field |
+|<kbd>Enter</kbd> | Closes the dropdown/dialog and moves the focus to the last focused input field |
 |<kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
@@ -241,12 +241,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | close | Closes the dropdown. | void |
 | toggle | Toggles the dropdown between opened and closed states. | void |
 | select | Accepts a Date object or string and selects the corresponding time from the dropdown.	| void |
+| clear | Clears/resets the picker's time	| void |
 | increment | Increments a given `DatePart` by a given threshold. | void |
 | decrement | Decrements a given `DatePart` by a given threshold. | void |
-| scrollHourIntoView | Scrolls an hour item into view. | void |
-| scrollMinuteIntoView | Scrolls a minute item into view. | void |
-| scrollSecondIntoView | Scrolls a second item into view. | void |
-| scrollAmPmIntoView | Scrolls between AM and PM item into view. | void |
 
 ### Events
 
