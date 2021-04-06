@@ -150,7 +150,7 @@ All user stories must be satisfied.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
-    - Displays time portions within min/max range if any or time between `00:00` and `24:00`. The displayed values for each time portion are calculated based on the items delta always starting from zero. For example if minutes delta is set to 20, the displayed values will be 0, 20, 40 and 60. If the minValue/maxValue does not match the items delta, the displayed values will start/end from the next/last possible value that matches the threshold.
+    - Displays time portions within min/max range if any or time between `00:00` and `24:00`. The displayed values for each time portion are calculated based on the items delta always starting from zero. For example if minutes delta is set to 20, the displayed minutes will be 0, 20, 40 and 60. If the minValue/maxValue does not match the items delta, the displayed values will start/end from the next/last possible value that matches the threshold.
     - Selected time highlight (incl. header in dialog mode).
     - On dropdown/dialog opening the selected time will reflect the picker's value. However, in case the value is outside the min/max range or the value does not match the items delta, the minimum possible value will be selected, which will change component's value  as well.
     - Each time portion navigation 
