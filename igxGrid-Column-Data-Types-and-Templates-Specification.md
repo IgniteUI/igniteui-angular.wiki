@@ -127,7 +127,7 @@ The different default templates for various types of data shown in different col
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes, and seconds through the UI, so that I have control over the data.
+- Story 1: As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes, and seconds through the API, so that I have control over the data.
 
 DateTime
 
