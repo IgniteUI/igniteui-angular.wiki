@@ -3,22 +3,19 @@
 ### Contents
 
 1. [Overview](#overview)
-2. [User Stories](#user-stories)  
- - [Number data type](#number-type)
- - [String data type](#string-type)
- - [DateTime, Date and Time data type](#date-time-type)
- - [Boolean data type](#bool-type)
- - [Currency data type](#currency-type)
- - [Percent data type](#percent-type)
+2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
-4. [ARIA support](#aria-support)
-5. [Test plans](#test-plans)
- - [Currency type](#currency-type-test-plan)
- - [Percent type](#percent-type-test-plan)
- - [DateTime, Date and Time type](#datetime-type-test-plan)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
 
 ### Owned by
-**Team Name - Team Leader Name**
+**Team Name**
+
+**Developer Name**
+
+**Designer Name**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
@@ -39,8 +36,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-### Objectives
-The different default templates for various types of data shown in different columns of the grid are crucial for ease of comprehension and distinguishing between the different meanings that columns have in large amounts of data shown in tabular form.
+The different default templates for various types of data shown in different columns of the grid are crucial for ease of comprehension and distinguishing between the different meanings that columns have in large amounts of data shown in tabular form. The default value for column dataType is a string.
 
 **Number column type**
 
@@ -50,16 +46,38 @@ The different default templates for various types of data shown in different col
 
 ![String column](https://i.ibb.co/jJf22j8/String-column-type.png)
 
+**DateTime column type**
+
+![DateTime column](https://i.ibb.co/KjGyqSB/Date-Time-column-type.jpg)
+
 **Date column type**
 
 ![Date column](https://i.ibb.co/HH7F00N/Date-column-type.jpg)
+
+**Time column type**
+
+![Time column](https://i.ibb.co/w6KLQwp/Time-column-type.jpg)
 
 **Boolean column type**
 
 ![Boolean column](https://i.ibb.co/njv7RyJ/Boolean-column-type.jpg)
 
 **Currency column type**
-![Currency column](https://i.ibb.co/4pw6tzG/currency-Type.png)
+
+![Currency column](https://i.ibb.co/TRgthLL/Currency-column-type.png)
+
+**Percent column type**
+
+![Currency column](https://i.ibb.co/qNbcK2J/Percent-column-type.png)
+
+### Objectives
+
+- Providing a default handling of number, string, date, boolean, currency, and percent column data types
+- Enabling data type-specific templates
+- RTL support and support for different display formats based on locale settings
+- Editing of cell's value
+- Increment/decrement of value with keyboard keys (number,currency,percent)
+- ARIA support
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -71,7 +89,7 @@ The different default templates for various types of data shown in different col
 
 ## <a name='user-stories'>2. User Stories</a>
 
-### <a id='number-type'>Number data type</a>
+### Number data type
 
 **Developer stories:**
 
@@ -84,19 +102,19 @@ The different default templates for various types of data shown in different col
 
 **End-user stories:**
 
-- Story 1: As an end-user, I want to be able to enter different types of numbers e.g. integer, currency, percent, so that I can cover different conditions.
+- Story 1: As an end-user, I want to be able to enter different types of numbers e.g. integer, so that I can cover different conditions.
 - Story 2: As an end-user, I expect that the number column has a right horizontal alignment so that it can be distinguished from the string value.
 - Story 3: As an end-user, I expect that the number column has RTL support so that it can cover other language formats.
 
-> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
-### <a id='string-type'>String data type</a>
+> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0.)
+
+### String data type
 
 **Developer stories:**
 
 - Story 1: As a developer, I want to be able to change the value programmatically through the API, so that I have control over the data.
 - Story 2: As a developer, I expect that very long strings are automatically trimmed and ellipsis is added, so that they can fit the available column width.
 - Story 3: As a developer, I want to be able to format strings e.g. display them only as upper case, so that I have control over the display.
-
 
 **End-user stories:**
 
@@ -105,13 +123,13 @@ The different default templates for various types of data shown in different col
 - Story 3: As an end-user, I expect that the string column has a left horizontal alignment, so it looks like Excel.
 - Story 4: As an end-user, I expect that the string column has RTL support so that it supports different languages.
 
-### <a id='date-time-type'>DateTime, Date and Time data types</a>
+### DateTime, Date and Time data types
 
-### _Developer stories_
+**Developer stories:**
 
-#### **Story 1:**  As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes and seconds through the UI, so that I have control over the data.
+- Story 1: As a developer, I want to be able to change the datetime portions e.g. day, month, year, hours, minutes, and seconds through the UI, so that I have control over the data.
 
-**DateTime**
+DateTime
 
 ```html
 <igx-column field="OrderDate" 
@@ -119,7 +137,7 @@ The different default templates for various types of data shown in different col
 </igx-column>
 ```
 
-**Date**
+Date
 
 ```html
 <igx-column field="OrderDate" 
@@ -127,7 +145,7 @@ The different default templates for various types of data shown in different col
 </igx-column>
 ```
 
-**Time**
+Time
 
 ```html
 <igx-column field="OrderDate" 
@@ -135,10 +153,11 @@ The different default templates for various types of data shown in different col
 </igx-column>
 ```
 
-This is applicable for *Date* and *Time* type columns as well. The date or time portion will be based on the column dataType.
-#### **Story 2:**  As a developer, I want the datetime/date/time value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
+> Note: This is applicable for *Date* and *Time* type columns as well. The date or time portion will be based on the column dataType.
 
-**LOCALE_ID**
+- Story 2:  As a developer, I want the datetime/date/time value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
+
+LOCALE_ID
 
 ```ts
 import { LOCALE_ID } from '@angular/core';
@@ -152,16 +171,16 @@ import { LOCALE_ID } from '@angular/core';
 
 ```
 
-**Set Grid's locale**
+Set Grid's locale
 
 ```html
 <igx-column locale="'fr-FR'"
     [dataType]="'dateTime'">
 </igx-column>
 ```
-This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
+> Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-#### **Story 3:** As a developer I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing a format options - leveraging the [pipeArgs] column input.
+- Story 3: As a developer I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing format options - leveraging the [pipeArgs] column input.
 
 ```ts
 public options = {
@@ -177,9 +196,9 @@ public formatOptions = this.options;
     [dataType]="'dateTime'">
 </igx-column>
 ```
-This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
+> Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-#### **Story 4:**  As a developer I want to still be able to pass a custom date pipe through ng-template.
+- Story 4:  As a developer I want to still be able to pass a custom date pipe through ng-template.
 
 ```html
 <igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'dateTime'"></igx-grid>
@@ -190,28 +209,29 @@ This is applicable for *Date* and *Time* type columns as well. Based on the colu
 </ng-template>
 ```
 
-This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
+> Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-#### **Story 5:** As a developer I want to be able to perform sorting and filtering based on the relying value. In the case of:
-- **DateTime column** - The operation will be performed on the whole *datetime* value.
-- **Time column** - The operation will be performed only on the *time* portion of the value, the *date* portion will be ignored.
-- **Date column** - The operation will be performed only on the *date* portion of the value, the *time* portion will be ignored.
+- Story 5: As a developer I want to be able to perform sorting and filtering based on the relying value. In the case of:
+  - **DateTime column** - The operation will be performed on the whole *datetime* value.
+  - **Time column** - The operation will be performed only on the *time* portion of the value, the *date* portion will be ignored.
+  - **Date column** - The operation will be performed only on the *date* portion of the value, the *time* portion will be ignored.
 
-**Note:** The custom template should take precedence over the column data type.
+> Note: The custom template should take precedence over the column data type.
 
-### _End-user stories_
+**End-user stories:**
 
-- Story 1: As an end-user, I want to be able to set a preferred datetime value through a input, so that I can change its display value in the table.
-- Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is not confused with the number column type.
-- Story 3: As an end-user, when using a column of type *DateTime* I expect to change the cell value with a input editor that access both date and time portion of the value.
+- Story 1: As an end-user, I want to be able to set a preferred datetime value through an input, so that I can change its display value in the table.
+- Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is distinguished from the number column type.
+- Story 3: As an end-user, when using a column of type *DateTime* I expect to change the cell value with an input editor that accesses both the date and time portion of the value.
 - Story 4: As an end-user, when using a column of type *Date* I expect to change the cell value with a DatePicker editor.
 - Story 5: As an end-user, when using a column of type *Time* I expect to change the cell value with a TimePicker editor.
-### <a id='bool-type'>Boolean data type</a>
+
+### Boolean data type
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default, so that it is easier for the end-user to distinguish them.
-- Story 2: As a developer, I want to change the boolean value for the column through the API, so I have direct control over them.
+- Story 1: As a developer, I want to have the boolean value display as [check](https://material.io/resources/icons/?search=chec&icon=check&style=baseline) or [clear](https://material.io/resources/icons/?search=erase&icon=clear&style=baseline) material icons instead of true or false by default, so that it is easier and quicker for the end-user to distinguish them.
+- Story 2: As a developer, I want to change the boolean value for the column through the API, so that I have direct control over them.
 - Story 3: As a developer, I want to be able to change the default way boolean columns are visualized by providing a template, so I have control over the visualization.
 
 **End-user stories:**
@@ -220,14 +240,13 @@ This is applicable for *Date* and *Time* type columns as well. Based on the colu
 - Story 2: Аs an end-user, I want to be able to edit the current value of a boolean column so that I can change the state.
 - Story 3: Аs an end-user, I expect that the boolean column has a central horizontal alignment so that the icons are more readable and visually clear.
 
-### <a id='currency-type'>Currency data type</a>
+### Currency data type
 
-### _Developer stories_
+**Developer stories:**
 
-#### **Story 1:** As a developer, I want to have the currency value displayed with dollar, euro or any other currency sign based on set **app LOCALE_ID** or **grid.locale**:
+- Story 1: As a developer, I want to have the currency value displayed with a dollar, euro, or any other currency sign based on set **app LOCALE_ID** or **grid.locale**:
 
-
-**LOCALE_ID**
+LOCALE_ID
 
 ```ts
 import { LOCALE_ID } from '@angular/core';
@@ -241,18 +260,18 @@ import { LOCALE_ID } from '@angular/core';
 
 ```
 
-**Result:**
+Result:
 
 ![Initial state](https://i.ibb.co/9cGBd7B/1.jpg)
 
-**Set Grid's locale**
+Set Grid's locale
 
 ```html
 <igx-grid [locale]="'fr-FR'" [data]="data">
 </igx-grid>
 ```
 
-#### **Story 2:**  As a developer I want to be able to customize the 'decimal point (digitsInfo)', 'currencyCode' and 'display' of the currency value by passing a format options - leveraging the [pipeArgs] column input.
+- Story 2: As a developer I want to be able to customize the 'decimal point (digitsInfo)', 'currencyCode' and 'display' of the currency value by passing a format options - leveraging the [pipeArgs] column input:
 
 ```ts
 public options = {
@@ -274,18 +293,17 @@ Result without `pipeArgs`:
 
 ![Without pipeArgs](https://i.ibb.co/fDJKn45/3.jpg)
 
-
 Result with `pipeArgs`:
 
 ![With set pipeArgs](https://i.ibb.co/1T1Zmz2/2.jpg)
 
-When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
+> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0.)
 
-#### **Story 3:** As a developer, I want to be able to see the currency symbol while editing a cell. The position is based on the `locale` value (left or right). Image:
+- Story 3: As a developer, I want to be able to see the currency symbol while editing a cell. The position is based on the `locale` value (left or right):
 
 ![In edit mode](https://i.ibb.co/LCR8cWW/4.jpg)
 
-#### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```html
 <igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'currency'"></igx-grid>
@@ -296,8 +314,9 @@ When using up/down **arrow keys** the value should increment/decrement with a st
 </ng-template>
 ```
 
-**Note:** The custom template should take precedence over the column data type.
-#### **Story 5:** As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+> Note: The custom template should take precedence over the column data type.
+
+- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```ts
   // Through column formatter property
@@ -316,30 +335,29 @@ When using up/down **arrow keys** the value should increment/decrement with a st
     }
 ```
 
-**Note:** The [formatter] should take precedence over the column data type.
-### _End-user stories_
+> Note: The [formatter] should take precedence over the column data type.
 
-#### **Story 1:** Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
-#### **Story 2:** Аs an end-user, I want to be able to edit the current value of a currency column.
+**End-user stories:**
 
-#### **Story 3:** As an end-user, I want to see the currency format applied to the Summary row. Image:
+- Story 1: Аs an end-user, I want to be able to visually identify what is the current value of a currency column so that I can distinguish the values quickly.
+- Story 2: Аs an end-user, I want to be able to edit the current value of a currency column.
+- Story 3: As an end-user, I want to see the currency format applied to the Summary row:
 
 ![Initial state](https://i.ibb.co/7zqTx2Q/5.jpg)
 
-#### **Story 4:** As an end-user, I want to see the currency format applied to the Filtering UI. Image:
+- Story 4: As an end-user, I want to see the currency format applied to the Filtering UI:
 
 ![Initial state](https://i.ibb.co/djt6QGK/7.jpg)
 
-### <a id='percent-type'>Percent data type</a>
+### Percent data type
 
-### _Developer stories_
+**Developer stories:**
 
-#### **Story 1:** As a developer, I want to have the cell value displayed with percent (%) symbol when the column dataType is set to 'percent':
+- Story 1: As a developer, I want to have the cell value displayed with percent (%) symbol when the column dataType is set to 'percent':
 
 ![Initial state](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
 
-#### **Story 2:**  As a developer I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input.
-
+- Story 2: As a developer I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input:
 
 ```ts
 public options = {
@@ -359,34 +377,30 @@ Result without `pipeArgs`:
 
 ![Without digits info](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
 
-
 Result with `pipeArgs`:
 
 ![With digits info](https://i.ibb.co/3v22qBd/with-digits-info.jpg)
 
-When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0)
+> Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0.)
 
-#### **Story 3:** As a developer, I want to be able to see the percent symbol while editing a cell and modify the underlying data. Also a preview of the 'percent' equivalent should be shown. Image:
+- Story 3: As a developer, I want to be able to see the percent symbol while editing a cell and modify the underlying data. Also, a preview of the 'percent' equivalent should be shown:
 
 ![Preview value](https://i.ibb.co/SN6Q364/percent-preview.jpg)
 
-#### **Story 4:**  As a developer I want to still be able to pass a custom currency pipe through ng-template.
+- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template.
 
-**Note:** The custom template should take precedence over the column data type.
+> Note: The custom template should take precedence over the column data type.
 
-#### **Story 5:** As a developer I want to still be able to pass a custom currency pipe through a column formatter
+- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter.
 
-**Note:** The [formatter] should take precedence over the column data type.
+> Note: The [formatter] should take precedence over the column data type.
 
+**End-user stories:**
 
-### _End-user stories_
-
-#### **Story 1:** Аs an end-user I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
-#### **Story 2:** Аs an end-user I want to be able to edit the current value of a percent column. The underlying data source value should be edited, not a formatter equivalent of it.
-
-#### **Story 3:** As an end-user I want to see the percent symbol part of the Summary row. Image:
-
-#### **Story 4:** As an end-user I want to be able to distinguish negative from positive percent values by text color. 
+- Story 1: Аs an end-user I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
+- Story 2: Аs an end-user I want to be able to edit the current value of a percent column. The underlying data source value should be edited, not a formatter equivalent of it.
+- Story 3: As an end-user I want to see the percent symbol part of the Summary row.
+- Story 4: As an end-user I want to be able to distinguish negative from positive percent values by text color.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -394,41 +408,41 @@ When using up/down **arrow keys** the value should increment/decrement with a st
 
 **Number column**
 
-Initially, users see the number value display.
+Initially, users see the number value display:
 
 ![Initial state](https://i.ibb.co/Z2MdZnY/Number-default-behavior-01.jpg)
 
-Upon double click on the cell, the users enter edit mode.
+Upon double-click on the cell, the users enter edit mode:
 
 ![Edit](https://i.ibb.co/CHBtS8S/Number-default-behavior-02.jpg)
 
 **String column**
 
-Initially, users see the string value display.
+Initially, users see the string value display:
 
 ![Initial state](https://i.ibb.co/9Ybvf97/string.jpg)
 
-Upon double click on the cell, the users enter edit mode.
+Upon double-click on the cell, the users enter edit mode:
 
 ![Edit](https://i.ibb.co/7G971k3/string-edit.jpg)
 
 **Date column**
 
-Initially, users see the date value display.
+Initially, users see the date value display:
 
 ![Initial state](https://i.ibb.co/GJhcccw/date.jpg)
 
-Upon double click on the cell, the users enter edit mode.
+Upon double-click on the cell, the users enter edit mode:
 
 ![Edit](https://i.ibb.co/fqRrbPr/date-edit.jpg)
 
 **Boolean column**
 
-Users see a "clear" icon for false values and a "check" icon for true values.
+Initially, users see a "clear" icon for false values and a "check" icon for true values:
 
 ![Initial state](https://i.ibb.co/5ncbtDQ/Feature-default-behavior-01.jpg)
 
-Upon double click on the cell, the users enter edit mode.
+Upon double-click on the cell, the users enter edit mode with a checkbox:
 
 ![Edit](https://i.ibb.co/Vp1nZ6K/Feature-default-behavior-02.jpg)
 
@@ -436,7 +450,27 @@ Upon double click on the cell, the users enter edit mode.
 
 ![Dimensions](https://i.ibb.co/2P5ysnD/dimensions.jpg)
 
-* Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
+> Note: Icons sizes according to display density (cosy, comfortable, compact) - remain the same.
+
+**Currency column**
+
+Initially, users see the currency value display:
+
+![Initial state](https://i.ibb.co/2dHCRQ5/currency.png)
+
+Upon double-click on the cell, the users enter edit mode:
+
+![Edit](https://i.ibb.co/D1X16Sq/edit-currency.png)
+
+**Percent column**
+
+Initially, users see the percent value display:
+
+![Initial state](https://i.ibb.co/7VJv72m/percent.png)
+
+Upon double-click on the cell, the users enter edit mode:
+
+![Edit](https://i.ibb.co/fSc4JZT/edit-percent.png)
 
 * **Comfortable** display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
 
@@ -450,29 +484,45 @@ Upon double click on the cell, the users enter edit mode.
 
 ![Compact](https://i.ibb.co/zm2NysM/compact.jpg)
 
-* There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
+> Note: There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
 
-##  <a id='aria-support'>4. Aria Support</a>
-When grid is loaded and a cell of any type is selected the default aria support will be present - the elements are navigable and the values will be identified with ease by any narrator. For example: number value will be read by its number and relevant Column header, when a cell of type Currency is selected, the number value will be read with the corresponding currency sign and related column header, same applies for the percent, and date type columns.
+3.2. Developer Experience 
 
-Boolean type column currently is not returning any readable value and only the column header is read.
+3.3. Globalization/Localization 
 
-Based on the column type when cell is put in edit mode, the following components with editing capabilities will appear:
-- Number - Regular igxInput. 'Edit text numeric' and number value will be read.
-- DateTime - igxDateTimeEditor directive is used. 'Edit text' and the date value will be read.
-- Time - igxTimePicker is used when put in edit mode. 'Edit text' and the time value will be read.
-- Date - igxDatePicker is used when put in edit mode. 'Edit text' and the date value will be read. [DatePicker ARIA spec](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Picker-Specification#accessibility).
-- Boolean - ARIA support only for the column header is present when the cell is selected. When cell is put in edit mode 'Checkbox not checked/checked' will be read
-- Currency - `Edit text numeric` and numeric value will be read, without the currency sign.
-- Percent - `Edit text numeric` and numeric value will be read, without pronansiating the percent sign.
-##  <a id='test-plans'>5. Test plans</a>
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-### <a id='currency-type-test-plan'>Currency type test plan</a>
+3.4. Keyboard Navigation
+
+|Keys|Description|
+|----|-----------|
+|    |           |
+
+3.5. API
+
+### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|  |  |  |  |  |
+
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|  |  |  |  |
+
+## <a name='test-scenarios'>4. Test Scenarios</a>
+
+**Currency type test plan**
 
 1. Verify euro currency sign is present after `grid.locale` property is set to 'fr-FR'
-
 2. Verify changing of the currency sign after using a different `grid.locale` - for example 'en-US' value.
-
 3. Verify a proper set of pipeArgs, example:
 
 ```ts
@@ -490,19 +540,14 @@ public formatOptions = this.options;
 ```
 
 4. Verify that the summary rows have applied formatting based on `locale` and/or `pipeArgs`.
-
 5. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
+6. When a cell is put in edit mode - verify that the editing input group has its currency code displayed.
+7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 
-6. When cell is put in edit mode - Verify that the editing input group has its currency code displayed.
-
-7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
-
-### <a id='percent-type-test-plan'>Percent type test plan</a>
+**Percent type test plan**
 
 1. Verify percent (%) symbol is present after column dataType is set to 'percent' value.
-
 2. Verify that **preview value** is present on cell and row editing.
-
 3. Verify a proper set of pipeArgs, example:
 
 ```ts
@@ -518,16 +563,12 @@ public formatOptions = this.options;
 ```
 
 4. Verify that the summary rows have applied formatting based on `pipeArgs`.
-
 5. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
-
-6. When cell is put in edit mode - Verify that the editing input group has its percent sign displayed.
-
-7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits 
-
+6. When a cell is put in edit mode - verify that the editing input group has its percent sign displayed.
+7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 8. Verify that negative values have appropriate text color.
 
-### <a id='datetime-type-test-plan'>DateTime, Date and Time type test plan</a>
+**DateTime, Date and Time type test plan**
 
 1. Verify a proper set of pipeArgs, example:
 
@@ -545,7 +586,32 @@ public formatOptions = this.options;
 ```
 
 2. Verify that the summary rows have applied formatting based on `pipeArgs`.
+3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date, or Time.
+4. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
 
-3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date or Time.
+## <a name='accessibility'>5. Accessibility</a>
 
-4. Verify that while editing the DateTime, Date or Time value, it would be incremented/decremented with up/down arrows keys.
+> **ARIA Support**
+
+When the grid is loaded and a cell of any type is selected the default aria support will be present - the elements are navigable and the values will be identified with ease by any narrator. For example the number value will be read by its number and relevant Column header when a cell of type Currency is selected, the number value will be read with the corresponding currency sign and related column header, the same applies to the percent and date type columns.
+
+> Note: Boolean type column currently is not returning any readable value and only the column header is read.
+
+Based on the column type when a cell is put in edit mode, the following components with editing capabilities will appear:
+- **Number** - Regular igxInput. 'Edit text numeric' and number value will be read.
+- **DateTime** - igxDateTimeEditor directive is used. 'Edit text' and the date value will be read.
+- **Date** - igxDatePicker is used when put in edit mode. 'Edit text' and the date value will be read. [DatePicker ARIA spec](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Picker-Specification#accessibility).
+- **Time** - igxTimePicker is used when put in edit mode. 'Edit text' and the time value will be read.
+- **Boolean** - ARIA support only for the column header is present when the cell is selected. When the cell is put in edit mode 'Checkbox not checked/checked' will be read.
+- **Currency** - `Edit text numeric` and the numeric value will be read, without the currency sign.
+- **Percent** - `Edit text numeric` and the numeric value will be read, without pronouncing the percent sign.
+
+> **RTL Support**
+
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>7. References</a>
+> **Specify all referenced external sources**
