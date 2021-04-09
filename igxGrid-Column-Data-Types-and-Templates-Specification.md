@@ -180,7 +180,7 @@ Set Grid's locale
 ```
 > Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-- Story 3: As a developer I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing format options - leveraging the [pipeArgs] column input.
+- Story 3: As a developer, I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing format options - leveraging the [pipeArgs] column input.
 
 ```ts
 public options = {
@@ -198,7 +198,7 @@ public formatOptions = this.options;
 ```
 > Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-- Story 4:  As a developer I want to still be able to pass a custom date pipe through ng-template.
+- Story 4:  As a developer, I want to still be able to pass a custom date pipe through ng-template.
 
 ```html
 <igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'dateTime'"></igx-grid>
@@ -211,7 +211,7 @@ public formatOptions = this.options;
 
 > Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
-- Story 5: As a developer I want to be able to perform sorting and filtering based on the relying value. In the case of:
+- Story 5: As a developer, I want to be able to perform sorting and filtering based on the relying value. In the case of:
   - **DateTime column** - The operation will be performed on the whole *datetime* value.
   - **Time column** - The operation will be performed only on the *time* portion of the value, the *date* portion will be ignored.
   - **Date column** - The operation will be performed only on the *date* portion of the value, the *time* portion will be ignored.
@@ -262,7 +262,7 @@ import { LOCALE_ID } from '@angular/core';
 
 Result:
 
-![Initial state](https://i.ibb.co/9cGBd7B/1.jpg)
+![Initial state](https://i.ibb.co/vX8hxWY/1.png)
 
 Set Grid's locale
 
@@ -271,7 +271,7 @@ Set Grid's locale
 </igx-grid>
 ```
 
-- Story 2: As a developer I want to be able to customize the 'decimal point (digitsInfo)', 'currencyCode' and 'display' of the currency value by passing a format options - leveraging the [pipeArgs] column input:
+- Story 2: As a developer, I want to be able to customize the 'decimal point (digitsInfo)', 'currencyCode' and 'display' of the currency value by passing a format options - leveraging the [pipeArgs] column input:
 
 ```ts
 public options = {
@@ -291,19 +291,19 @@ public formatOptions = this.options;
 
 Result without `pipeArgs`:
 
-![Without pipeArgs](https://i.ibb.co/fDJKn45/3.jpg)
+![Without pipeArgs](https://i.ibb.co/947pR8H/3.png)
 
 Result with `pipeArgs`:
 
-![With set pipeArgs](https://i.ibb.co/1T1Zmz2/2.jpg)
+![With set pipeArgs](https://i.ibb.co/7G06mz8/2.png)
 
 > Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0.)
 
 - Story 3: As a developer, I want to be able to see the currency symbol while editing a cell. The position is based on the `locale` value (left or right):
 
-![In edit mode](https://i.ibb.co/LCR8cWW/4.jpg)
+![In edit mode](https://i.ibb.co/Lz9hC5h/4.png)
 
-- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+- Story 4: As a developer, I want to still be able to pass a custom currency pipe through ng-template [(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```html
 <igx-grid #grid1 [data]="data | async" [autoGenerate]="true" [dataType]="'currency'"></igx-grid>
@@ -316,7 +316,7 @@ Result with `pipeArgs`:
 
 > Note: The custom template should take precedence over the column data type.
 
-- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
+- Story 5: As a developer, I want to still be able to pass a custom currency pipe through a column formatter[(online sample)](https://stackblitz.com/edit/angular-gokdfw-ehzkdj?file=src/app/grid/grid-sample-2/grid-sample-2.component.ts):
 
 ```ts
   // Through column formatter property
@@ -343,11 +343,11 @@ Result with `pipeArgs`:
 - Story 2: Аs an end-user, I want to be able to edit the current value of a currency column.
 - Story 3: As an end-user, I want to see the currency format applied to the Summary row:
 
-![Initial state](https://i.ibb.co/7zqTx2Q/5.jpg)
+![Initial state](https://i.ibb.co/gb00KyH/5.png)
 
 - Story 4: As an end-user, I want to see the currency format applied to the Filtering UI:
 
-![Initial state](https://i.ibb.co/djt6QGK/7.jpg)
+![Initial state](https://i.ibb.co/x70bwRC/7.png)
 
 ### Percent data type
 
@@ -355,9 +355,9 @@ Result with `pipeArgs`:
 
 - Story 1: As a developer, I want to have the cell value displayed with percent (%) symbol when the column dataType is set to 'percent':
 
-![Initial state](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
+![Initial state](https://i.ibb.co/xfq59fz/default-value-with-percent.png)
 
-- Story 2: As a developer I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input:
+- Story 2: As a developer, I want to be able to customize the 'decimal point (digitsInfo)' - leveraging the [pipeArgs] column input:
 
 ```ts
 public options = {
@@ -375,23 +375,23 @@ public formatOptions = this.options;
 
 Result without `pipeArgs`:
 
-![Without digits info](https://i.ibb.co/5YdzJh0/default-value-with-percent.jpg)
+![Without digits info](https://i.ibb.co/xfq59fz/default-value-with-percent.png)
 
 Result with `pipeArgs`:
 
-![With digits info](https://i.ibb.co/3v22qBd/with-digits-info.jpg)
+![With digits info](https://i.ibb.co/TPkMVVq/with-digits-info.png)
 
 > Note: When using up/down **arrow keys** the value should increment/decrement with a step based on the *digitsInfo* - minFractionDigits (The minimum number of digits after the decimal point. Default is 0.)
 
 - Story 3: As a developer, I want to be able to see the percent symbol while editing a cell and modify the underlying data. Also, a preview of the 'percent' equivalent should be shown:
 
-![Preview value](https://i.ibb.co/SN6Q364/percent-preview.jpg)
+![Preview value](https://i.ibb.co/3pZhhzX/percent-preview.png)
 
-- Story 4: As a developer I want to still be able to pass a custom currency pipe through ng-template.
+- Story 4: As a developer, I want to still be able to pass a custom currency pipe through ng-template.
 
 > Note: The custom template should take precedence over the column data type.
 
-- Story 5: As a developer I want to still be able to pass a custom currency pipe through a column formatter.
+- Story 5: As a developer, I want to still be able to pass a custom currency pipe through a column formatter.
 
 > Note: The [formatter] should take precedence over the column data type.
 
@@ -399,8 +399,8 @@ Result with `pipeArgs`:
 
 - Story 1: Аs an end-user I want to be able to visually identify what is the value of a percent column so that I can distinguish the values from the other columns quickly.
 - Story 2: Аs an end-user I want to be able to edit the current value of a percent column. The underlying data source value should be edited, not a formatter equivalent of it.
-- Story 3: As an end-user I want to see the percent symbol part of the Summary row.
-- Story 4: As an end-user I want to be able to distinguish negative from positive percent values by text color.
+- Story 3: As an end-user, I want to see the percent symbol part of the Summary row.
+- Story 4: As an end-user, I want to be able to distinguish negative from positive percent values by text color.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -542,7 +542,7 @@ public formatOptions = this.options;
 4. Verify that the summary rows have applied formatting based on `locale` and/or `pipeArgs`.
 5. Verify that the Filtering UI list is populated with values that include the currency code based on `locale` and/or `pipeArgs`.
 6. When a cell is put in edit mode - verify that the editing input group has its currency code displayed.
-7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits.
+7. Verify that while editing the value is incremented/decremented with up/down arrow keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 
 **Percent type test plan**
 
@@ -565,7 +565,7 @@ public formatOptions = this.options;
 4. Verify that the summary rows have applied formatting based on `pipeArgs`.
 5. Verify that the Filtering UI list is populated with values that include the percent symbol and formatting based on `pipeArgs`.
 6. When a cell is put in edit mode - verify that the editing input group has its percent sign displayed.
-7. Verify that while editing the value is incremented/decremented with up/down arrows keys based on default step (1) or from `digitsInfo` - minFractionDigits.
+7. Verify that while editing the value is incremented/decremented with up/down arrow keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 8. Verify that negative values have appropriate text color.
 
 **DateTime, Date and Time type test plan**
@@ -593,7 +593,7 @@ public formatOptions = this.options;
 
 > **ARIA Support**
 
-When the grid is loaded and a cell of any type is selected the default aria support will be present - the elements are navigable and the values will be identified with ease by any narrator. For example the number value will be read by its number and relevant Column header when a cell of type Currency is selected, the number value will be read with the corresponding currency sign and related column header, the same applies to the percent and date type columns.
+When the grid is loaded and a cell of any type is selected the default aria support will be present - the elements are navigable and the values will be identified with ease by any narrator. For example, the number value will be read by its number and relevant Column header when a cell of type Currency is selected, the number value will be read with the corresponding currency sign and related column header, the same applies to the percent and date type columns.
 
 > Note: Boolean type column currently is not returning any readable value and only the column header is read.
 
