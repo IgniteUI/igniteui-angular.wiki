@@ -456,21 +456,21 @@ Upon double-click on the cell, the users enter edit mode with a checkbox:
 
 Initially, users see the currency value display:
 
-![Initial state](https://i.ibb.co/2dHCRQ5/currency.png)
+![Initial state](https://i.ibb.co/yYrSwqj/currency-initial.png)
 
 Upon double-click on the cell, the users enter edit mode:
 
-![Edit](https://i.ibb.co/D1X16Sq/edit-currency.png)
+![Edit](https://i.ibb.co/6Bgmvjs/currency-edit.png)
 
 **Percent column**
 
 Initially, users see the percent value display:
 
-![Initial state](https://i.ibb.co/7VJv72m/percent.png)
+![Initial state](https://i.ibb.co/N2W5wrV/percent-initial.png)
 
 Upon double-click on the cell, the users enter edit mode:
 
-![Edit](https://i.ibb.co/fSc4JZT/edit-percent.png)
+![Edit](https://i.ibb.co/TrW4wnm/percent-edit.png)
 
 * **Comfortable** display density - default display density with the lowest intense and row height equal to 50px. Left and Right paddings are 24px; Minimal column width is 48px.
 
