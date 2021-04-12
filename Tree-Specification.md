@@ -64,9 +64,9 @@ The tree should have the following features out-of-the-box
 3. Disabled nodes which do not support any user interaction (e.g. permission based tree view)
 4. Active nodes  - a note marked as "active" is highlighted w/ a specific style (e.g. the current location on a site map)
 5. Selection
-    5.1. None - no selection through user input. API selection manipulation is still possible
-    5.2. BiState - each node has a checkbox through which it can be selected via user input. Each node has two states - selected or not. Supports multiple selection.
-    5.3. Cascading - selecting a node selects its child nodes. Partially selected collections mark the resp. nodes as indeterminate.
+    - 5.1. None - no selection through user input. API selection manipulation is still possible
+    - 5.2. BiState - each node has a checkbox through which it can be selected via user input. Each node has two states - selected or not. Supports multiple selection.
+    - 5.3. Cascading - selecting a node selects its child nodes. Partially selected collections mark the resp. nodes as indeterminate.
 5. Keyboard navigation, supporting all of the previously mention features
 6. Link support, when tree nodes should contain anchors (`<a>` tags)
 7. Accessibility features - all nodes should have proper aria roles and be fully readable and traversable via screen readers
@@ -147,6 +147,7 @@ The tree should allow me, as a developer, to visually represent the relationship
 - Story 18: As a developer, I want to be able to bind a node's expansion state to a data model and ensure consistency between the two.
 - Story 19: As a developer, I want to be able to bind a node's selection state to a data model and ensure consistency between the two.
 - Story 20: As a developer, I want to be able to template the expand/collapse indicators for the tree.
+- Story 21: As a developer, I want to be able to specify how many expanded sibling nodes there can be (`singleBranchExpand` input).
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -304,8 +305,9 @@ When navigation to nodes that are outside of view, if the tree (`igx-tree` tag) 
 When finishing state transition animations (expand/collapse), if the target node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
 When initializing the tree and a node is marked as active, if that node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the activated node into view.
 
-_FIRST and LAST node refers to the respective visible node WITHOUT expanding/collapsing any existing node_
-_Disabled nodes are not counted as visible nodes for the purpose of keyboard navigation_
+_FIRST and LAST node refers to the respective visible node WITHOUT expanding/collapsing any existing node._
+
+_Disabled nodes are not counted as visible nodes for the purpose of keyboard navigation._
 
 |Keys          |Description| Activates Node |
 |---------------|-----------|-----------|
@@ -317,7 +319,7 @@ _Disabled nodes are not counted as visible nodes for the purpose of keyboard nav
 | SHIFT + TAB   | Navigate to the previous focusable element on the page, outside of the tree.* | false |
 |   HOME        | Navigates to the FIRST node. | true |
 |   END         | Navigates to the LAST node. | true |
-| ARROW RIGHT   | On an **expanded** parent node, navigates to the first child of the node. If on a leaf node, moves to the next visible node. If on a **collapsed** parent node, expands it. | true |
+| ARROW RIGHT   | On an **expanded** parent node, navigates to the first child of the node. If on a **collapsed** parent node, expands it. | true |
 | ARROW LEFT    | On an **expanded** parent node, collapses it. If on a child node, moves to its parent node. | true |
 |   SPACE       | Toggles selection of the current node. Marks the node as active. | true |
 |      *        | Expand the node and all sibling nodes on the same level  w/ children | true |
@@ -327,7 +329,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
 | Combination        |Description| Activates Node |
 |---------------|-----------|-----------|
-| SHIFT + CLICK | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT.  true |
+| SHIFT + CLICK / SPACE | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT.  true |
 
 ## <a name='API'>3.5 API</a> 
 
@@ -502,7 +504,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    - Should not prevent event's default behavior on `Enter` key press
    - Should perform nothing when `tree.selection === 'None'` on `Space` key press
    - Should select node when `tree.selection !== 'None'` on `Space` key press, moving active
-   - Should select node range when `tree.selection !== 'None'` on `Space` key press, moving active
+   - Should select node range when `tree.selection !== 'None'` on `Space + Shift` keys press, moving active
    - Should emit `tree.activeNodeChange` when the active node changes
    - Should scroll to `active` node if tree has scrollbar and node is out of view
    - Should trigger events on links w/ `igxTreeNodeLink` directive instead of parent
