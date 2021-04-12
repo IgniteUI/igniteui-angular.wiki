@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [x] Stefan Ivanov | Date: 12 Apr 2021
 
 ### Signed off by
 - [ ] Radoslav Mirchev | Date: 
@@ -29,10 +29,8 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 0.1     | Yoanna Ivanova                     | Date              | Initial Draft                             |
-| 1.0     | Zdravko Kolev                      | 02/03/2021        | Currency data type column                 |
-| 1.1     | Zdravko Kolev                      | 02/10/2021        | Percent data test plan                    |
-| 1.2     | Zdravko Kolev                      | 03/25/2021        | Datetime data type column                 |
+| 1.0     | Yoanna Ivanova                     | 07/24/2020        | Initial Draft                             |
+| 2.0     | Zdravko Kolev, Yoanna Ivanova      | 04/09/2021        | Currency, Percent, Datetime               |
 
 ## <a name='overview'>1. Overview</a>
 
