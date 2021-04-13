@@ -80,10 +80,13 @@ The different default templates for various types of data shown in different col
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
-...
+1. Default handling for Boolean data type columns.
+2. Default handling for Currency and Percent data type columns.
+3. Default handling for Datetime and Time data type columns.
+4. To be able to perform sorting with any data type columns.
+5. To be able to perform filtering operations with any data type columns.
+6. To be able to perform editing operations with any data type columns.
+7. To be able to perform grouping operations with any data type columns.
 
 ## <a name='user-stories'>2. User Stories</a>
 
