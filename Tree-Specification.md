@@ -166,7 +166,7 @@ The `IgxTreeComponent` should support the three display densities available for 
 
 #### Simple tree iterating data:
 
-Developer are able to the tree and it's nodes by declaring the node hierarchy and iterating through a data set:
+Developers are able to declare the tree and its nodes by specifying the node hierarchy and iterating through a data set:
 ```html
 <!-- Standard example -->
 <igx-tree>
@@ -301,7 +301,7 @@ The active node, in most cases, is the last node on which user interaction took 
 
 In most cases, moving the focused node also moves the active node.
 
-When navigation to nodes that are outside of view, if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
+When navigating to nodes that are outside of view, if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
 When finishing state transition animations (expand/collapse), if the target node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the focused node into view.
 When initializing the tree and a node is marked as active, if that node is outside of view AND if the tree (`igx-tree` tag) has a scrollbar, scrolls the activated node into view.
 
@@ -329,7 +329,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
 
 | Combination        |Description| Activates Node |
 |---------------|-----------|-----------|
-| SHIFT + CLICK / SPACE | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT.  true |
+| SHIFT + CLICK / SPACE | when multiple selection is enabled, toggles selection of all nodes between the active one and the one clicked while holding SHIFT. | true |
 
 ## <a name='API'>3.5 API</a> 
 
