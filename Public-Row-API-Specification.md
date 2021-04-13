@@ -253,5 +253,10 @@ Test cases to be added:
 | read `row.hasChildren` for igx-hierarchical-grid |	returns true if row has row islands |
 | read `row.hasChildren` for igx-tree-grid |	returns true if row has children |
 | read `row.hasChildren` for igx-grid |	always returns false |
+| groupBy the `igx-grid` and enable summaries for column. use `getRowByIndex` to get a row that happens to be a groupby row or summary row | instance of the corresponding `IgxGridRow`, `IgxSummaryRow` or `IgxGroupBy` row to be returned |
+| Add top pinned records in grid. Use `getRowByIndex(0)` to get the top pinned record. | instance of the pinned record to be returned |
+| Add bottom pinned records in grid. Use `getRowByIndex(lastIndex)` to get the bottom pinned record. | instance of the pinned record to be returned |
+| Add pinned records in grid. Use the row API to select/delete the row, etc. | Both the data row and the pinned row should reflect the change |
+
 
 
