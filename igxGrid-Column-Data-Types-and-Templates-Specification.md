@@ -22,7 +22,7 @@
 - [x] Stefan Ivanov | Date: 12 Apr 2021
 
 ### Signed off by
-- [ ] Radoslav Mirchev | Date: 
+- [x] Radoslav Mirchev | Date: 13 Apr 2021
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
