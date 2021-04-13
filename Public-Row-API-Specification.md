@@ -3,8 +3,10 @@
 ### Contents
 
 1. [Task](#task)
-1. [Overview](#overview)
-2. [Implementation](#implementation)
+2. [Overview](#overview)
+3. [Implementation](#implementation)
+4. [limitations](#limitation)
+5. [changes](#changes)
 
 ## Revision History
 
@@ -12,6 +14,7 @@
 |--------:|------------------|-------------------|-------------------------------------------|
 | 0.1     | Hristo Anastasov | March 18, 2021    | Initial Draft                             |
 | 0.2     | Hristo Anastasov | March 25, 2021    | API polishing, implementation without injecting row                         |
+| 0.3     | Hristo Anastasov | April 13, 2021    | Details, Limitations                        |
 
 ## <a name='task'>1. Task</a>
 
@@ -21,42 +24,47 @@ However this is far from useful as with the current implementation virtualizatio
 As a solution, a new row-like interface should be exposed by the grids as the type returned from certain public API calls. This new interface will act as a façade for the core row API (while also taking the current virtualization state into account. 
  
 
-## <a name='overview'>1. Overview</a>
+## <a name='overview'>2. Overview</a>
 
-`IgxGridRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` are the new classes, which implement the new interface. These classes act as a façade for the corresponding row components: `IgxGridRowComponent`, `IgxTreeGridRowComponent`, `IgxHierarchicalGridRowComponent`. (see below). 
+`IgxGridRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` are the new classes, which implement the new interface. These classes act as a façade for the corresponding row components: `IgxGridRowComponent`, `IgxTreeGridRowComponent`, `IgxHierarchicalGridRowComponent`. (see below).
 
-![Rows Hierarchy](https://github.com/IgniteUI/igniteui-angular/wiki/images/rows.png)
+`getRowByIndex` and `getRowByKey` now should not depend on what is there in the virtualization container. Instead, they depend on the data that populates the current page of the grid. This also includes the pinned rows, groupby rows and summary rows.
 
-## <a name='implementation'>1. Implementation</a>
+Internal functionalities and tests that depend on the rows DOM elements are changed to use `gridAPI.get_row_by_index` or `gridAPI.get_row_by_key` to work. Internal functionalities and tests that depend on the rows public API, continue use the public `getRowByIndex` and `getRowByKey`.
+
+## <a name='implementation'>3. Implementation</a>
 
 1. Declare the public `RowType` interface, which defines the public properties/methods to be exposed in the public API.
 
 ```typescript
 export interface RowType {
-    key: any;
-    data: any;
-    disabled: boolean;
     index: number;
-    pinned: boolean;
-    selected: boolean;
-    expanded: boolean;
-    deleted: boolean;
-    inEditMode: boolean;
-    // Always returns null for IgxGridRow
+    isGroupByRow?: boolean;
+    isSummaryRow?: boolean;
+    summaries?: Map<string, IgxSummaryResult[]>;
+    groupRow?: IGroupByRecord;
+    rowID?: any;
+    rowData?: any;
+    data?: any;
+    disabled?: boolean;
+    pinned?: boolean;
+    selected?: boolean;
+    expanded?: boolean;
+    deleted?: boolean;
+    inEditMode?: boolean;
     children?: ITreeGridRecord[];
-    // Always returns false for IgxGridRow
     parent?: ITreeGridRecord;
-    hasChildren: boolean;
-    update: (value: any) => void;
-    delete: () => any;
-    pin: () => void;
-    unpin: () => void;
+    hasChildren?: boolean;
+    update?: (value: any) => void;
+    delete?: () => any;
+    pin?: () => void;
+    unpin?: () => void;
 }
 ```
 
 2. Implement the new façade classes, which should implement the interface. This façade class takes the index of the row as parameter in the constructor, along with the corresponding grid component. Those are the only two needed to initialize the facade class instance - the index of the row and the grid.
 
-`IgxGridRow` and `IgxTreeGridRow` implement the same interface. Define a new interface if needed for the `IgxHierarchicalGridRow`.
+`IgxGridRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` implement the same interface `RowType`. The interface keeps most properties/methods optional, because `igxGroupByRow` and `IgxSummaryRow` also implement the same interface. This makes it possible for developers to always type the value returned from `getRowByIndex` as `RowType` regardless if the row at this index would happen to be a summary row or groupby row.
 
 API calls happen over the grid api and grid services and nothing depends on the actual row component anymore.
 
@@ -76,7 +84,7 @@ export class IgxGridRow implements RowType {
     /**
      * @hidden
      */
-    constructor(index: number, private _grid: IgxGridBaseDirective) {
+    constructor(private _grid: IgxGridBaseDirective, index: number, protected _data?: any) {
         this.index = index;
     }
 }
@@ -103,8 +111,24 @@ export class IgxTreeGridRow extends IgxGridRow implements RowType {
     /**
      * @hidden
      */
-    constructor(index: number, private _tgrid: IgxTreeGridComponent) {
-        super(index, _tgrid);
+    constructor(private _tgrid: IgxTreeGridComponent, index: number, _data?: any, private _treeRow?: ITreeGridRecord) {
+        super(_tgrid, index, _data);
+    }
+}
+
+export class IgxHierarchicalGridRow extends IgxGridRow implements RowType {
+    /**
+     * @hidden
+     */
+    constructor(private _hgrid: IgxHierarchicalGridComponent, index: number, _data?: any, private _treeRow?: ITreeGridRecord) {
+        super(_hgrid, index, _data);
+    }
+
+    /**
+     * Returns true if row islands exist.
+     */
+    public get hasChildren(): boolean {
+        return  !!this.grid.childLayoutKeys.length;
     }
 }
 ```
@@ -122,27 +146,89 @@ public intRow: IgxRowDirective<IgxGridBaseDirective & GridType>;
  */
 @Input()
 public get row(): RowType {
-    return new IgxGridRow(this.intRow.index, this.grid);     // grid-base.directive.ts
-    return new IgxTreeGridRow(this.intRow.index, this.grid); // tree-grid.component.ts
+    if (this.grid instanceof IgxTreeGridComponent) {
+        return new IgxTreeGridRow(this.grid, this.intRow.index, this.intRow.rowData, (this.intRow as IgxTreeGridRowComponent).treeRow);
+    }
+    if (this.grid instanceof IgxHierarchicalGridComponent) {
+        return new IgxHierarchicalGridRow(this.grid, this.intRow.index, this.intRow.rowData);
+    }
+    if (this.grid instanceof IgxGridComponent) {
+        return new IgxGridRow(this.grid, this.intRow.index, this.intRow.rowData);
+    }
 }
 ```
 
-3. Make the public row API’s work with instances of the new classes. Those instances are created on demand in corresponding calls: 
+4. Make the public row API’s work with instances of the new classes. Those instances are created on demand in corresponding calls: 
 
 ```typescript
-// grid-base.directive.ts 
+// grid.component.ts 
 public getRowByIndex(index: number): RowType {
-    if (index < 0 || index >= this.filteredSortedData.length) {
+    if (index < 0 || index >= this.allRowsData.length + this.pinnedRecordsCount) {
         return undefined;
     }
-    return new IgxGridRow(index, this);
+    return this.createRow(index);
+}
+
+public getRowByKey(key: any): RowType {
+    const rec = this.primaryKey ?
+        this.filteredSortedData.find(r => r[this.primaryKey] === key) :
+        this.filteredSortedData.find(r => r === key);
+    const index = this.allRowsData.indexOf(rec);
+    if (index < 0 || index > this.allRowsData.length) {
+        return undefined;
+    }
+
+    return new IgxGridRow(this, index, rec);
 }
 
 // tree-grid.component.ts
 public getRowByIndex(index: number): RowType {
+    if (index < 0 || index >= this.allRowsData.length + this.pinnedRecordsCount) {
+        return undefined;
+    }
+    return this.createRow(index);
+}
+
+public getRowByKey(key: any): RowType {
+    const rec = this.primaryKey ?
+        this.filteredSortedData.find(r => r[this.primaryKey] === key) :
+        this.filteredSortedData.find(r => r === key);
+    const index = this.allRowsData.findIndex(r => r.data && r.data === rec);
     if (index < 0 || index >= this.filteredSortedData.length) {
         return undefined;
     }
-    return new IgxTreeGridRow(index, this);
+    return new IgxTreeGridRow(this, index, rec);
+}
+
+// hierarchical-grid.component.ts
+public getRowByIndex(index: number): RowType {
+    const data = this.paging ? this.allRowsData : this.filteredSortedData;
+    if (index < 0 || index >= data.length + this.pinnedRecordsCount) {
+        return undefined;
+    }
+    return this.createRow(index);
+}
+
+public getRowByKey(key: any): RowType {
+    const data = this.paging ? this.allRowsData : this.filteredSortedData;
+    const rec = this.primaryKey ?
+        data.find(record => record[this.primaryKey] === key) :
+        data.find(record => record === key);
+    const index = data.indexOf[rec];
+    if (index < 0 || index > data.length) {
+        return undefined;
+    }
+
+    return new IgxHierarchicalGridRow(this, index, rec);
 }
 ```
+
+## <a name='limitation'>4. Limitations</a>
+- `getRowByIndex` works per page (as it has always been), i.e. first row on any page of the grid has index 0
+- `getRowByKey` will return `undefined` for a row that is on a different page, or is not visible if its parent (tree row or groupby row is collapsed)
+
+
+## <a name='changes'>5. Behavioural changes</a>
+- `getRowByIndex` will now return an instance of `IgxSummaryRow`, instead of `undefined`, if there is a summary row at that index
+- `getRowByKey` will now return `undefined`, instead of a row instance, for a row, if its parent groupby row is collapsed. See test "should allows expanding/collapsing groups"
+- `IPinRowEventArgs` does not emit an instance of the row anymore, only the `rowID`
