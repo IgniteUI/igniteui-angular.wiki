@@ -313,7 +313,7 @@ _Disabled nodes are not counted as visible nodes for the purpose of keyboard nav
 |---------------|-----------|-----------|
 | ARROW DOWN    | Moves to the next visible node. Does nothing if on the LAST node. | true |
 |  CTRL + ARROW DOWN  | Performs the same as ARROW DOWN. | false |
-|  ARROW UP     | Moves to the previous visible node. Does nothing if one the FIRST node. | true |
+|  ARROW UP     | Moves to the previous visible node. Does nothing if on the FIRST node. | true |
 |  CTRL + ARROW UP  | Performs the same as ARROW UP. | false |
 |     TAB       | Navigate to the next focusable element on the page, outside of the tree.* | false |
 | SHIFT + TAB   | Navigate to the previous focusable element on the page, outside of the tree.* | false |
