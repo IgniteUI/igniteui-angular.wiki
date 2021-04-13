@@ -5,8 +5,9 @@
 1. [Task](#task)
 2. [Overview](#overview)
 3. [Implementation](#implementation)
-4. [limitations](#limitation)
-5. [changes](#changes)
+4. [Limitations](#limitation)
+5. [Changes](#changes)
+6. [Test plan](#tests)
 
 ## Revision History
 
@@ -233,7 +234,7 @@ public getRowByKey(key: any): RowType {
 - `getRowByKey` will now return `undefined`, instead of a row instance, for a row, if its parent groupby row is collapsed. See test "should allows expanding/collapsing groups"
 - `IPinRowEventArgs` does not emit an instance of the row anymore, only the `rowID`
 
-## <a name='test'>5. Test plan</a>
+## <a name='tests'>6. Test plan</a>
 There are currently many tests for all grids that use `getRowByIndex`, `getRowByKey` and `cell.row` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the row public API usage.
 
 - Those that verify the correct DOM rendering, need to be rewritten to use the `gridAPI.get_row_by_index`, `gridAPI.get_row_by_key` and `cell.intRow`.
