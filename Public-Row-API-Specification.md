@@ -15,7 +15,7 @@
 | 0.1     | Hristo Anastasov | March 18, 2021    | Initial Draft                             |
 | 0.2     | Hristo Anastasov | March 25, 2021    | API polishing, implementation without injecting row                         |
 | 0.3     | Hristo Anastasov | April 13, 2021    | Details, Limitations                        |
-
+| 0.4     | Hristo Anastasov | April 13, 2021    | Test plan                        |
 ## <a name='task'>1. Task</a>
 
 Currently, grid APIs which return "row objects" are returning the actual row component from current state of the DOM. 
@@ -232,3 +232,25 @@ public getRowByKey(key: any): RowType {
 - `getRowByIndex` will now return an instance of `IgxSummaryRow`, instead of `undefined`, if there is a summary row at that index
 - `getRowByKey` will now return `undefined`, instead of a row instance, for a row, if its parent groupby row is collapsed. See test "should allows expanding/collapsing groups"
 - `IPinRowEventArgs` does not emit an instance of the row anymore, only the `rowID`
+
+## <a name='test'>5. Test plan</a>
+There are currently many tests for all grids that use `getRowByIndex`, `getRowByKey` and `cell.row` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the row public API usage.
+
+- Those that verify the correct DOM rendering, need to be rewritten to use the `gridAPI.get_row_by_index`, `gridAPI.get_row_by_key` and `cell.intRow`.
+- Those that verify the usage of the public API, continue to use the `getRowByIndex`, `getRowByKey` and `cell.row`. Some of them cast the type returned as `IgxRowComponent`, those casts need to be removed.
+
+Test cases to be added:
+| Test | 	Should verify |
+| -------------------------------------------------------------------------------------------------- |	------------------------------------------------
+| use `getRowByIndex` to get a row that is out of the virtualized dom container |	row is returned |
+| use `getRowByIndex` to get a row that is first or last |	row is returned |
+| use `getRowByIndex` to get a row whose index exceeds last index of the current page |	undefined is returned |
+| use `getRowByIndex(0)`  on different grid pages |	always returns the first row on the current page |
+| use `getRowByKey` to take a record, which is on another grid page |	returns undefined |
+| groupby in igx-grid, and use use `getRowByKey` to take a record, whose parent groupby row is collapsed |	returns undefined |
+| use use `getRowByKey` to take a record, whose parent tree row is collapsed |	returns undefined |
+| read `row.hasChildren` for igx-hierarchical-grid |	returns true if row has row islands |
+| read `row.hasChildren` for igx-tree-grid |	returns true if row has children |
+| read `row.hasChildren` for igx-grid |	always returns false |
+
+
