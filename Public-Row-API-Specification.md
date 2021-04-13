@@ -257,6 +257,8 @@ Test cases to be added:
 | Add top pinned records in grid. Use `getRowByIndex(0)` to get the top pinned record. | instance of the pinned record to be returned |
 | Add bottom pinned records in grid. Use `getRowByIndex(lastIndex)` to get the bottom pinned record. | instance of the pinned record to be returned |
 | Add pinned records in grid. Use the row API to select/delete the row, etc. | Both the data row and the pinned row should reflect the change |
+| Test the row API | Updates the corresponding state properly i.e. row.selected = true marks teh row as deleted |
+| Test the row.expanded API | Should work properly for `IgxGridRow` (when the grid has `igxGridDetail` template), `IgxGroupByRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` |
 
 
 
