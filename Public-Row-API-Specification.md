@@ -162,65 +162,28 @@ public get row(): RowType {
 4. Make the public row API’s work with instances of the new classes. Those instances are created on demand in corresponding calls: 
 
 ```typescript
-// grid.component.ts 
+// grid.component.ts
+// tree-grid.component.ts
+// hierarchical-grid.component.ts 
 public getRowByIndex(index: number): RowType {
-    if (index < 0 || index >= this.allRowsData.length + this.pinnedRecordsCount) {
-        return undefined;
-    }
+    ...
     return this.createRow(index);
 }
 
 public getRowByKey(key: any): RowType {
-    const rec = this.primaryKey ?
-        this.filteredSortedData.find(r => r[this.primaryKey] === key) :
-        this.filteredSortedData.find(r => r === key);
-    const index = this.allRowsData.indexOf(rec);
-    if (index < 0 || index > this.allRowsData.length) {
-        return undefined;
-    }
-
+    ...
     return new IgxGridRow(this, index, rec);
 }
 
-// tree-grid.component.ts
-public getRowByIndex(index: number): RowType {
-    if (index < 0 || index >= this.allRowsData.length + this.pinnedRecordsCount) {
-        return undefined;
+// cell.component.ts
+public get row(): RowType {
+    if (this.grid instanceof IgxTreeGridComponent) {
+        return new IgxTreeGridRow(this.grid, this.intRow.index, this.intRow.rowData, (this.intRow as IgxTreeGridRowComponent).treeRow);
+    } else if (this.grid instanceof IgxGridComponent) {
+        return new IgxGridRow(this.grid, this.intRow.index, this.intRow.rowData);
+    } else {
+        return new IgxHierarchicalGridRow(this.grid, this.intRow.index, this.intRow.rowData);
     }
-    return this.createRow(index);
-}
-
-public getRowByKey(key: any): RowType {
-    const rec = this.primaryKey ?
-        this.filteredSortedData.find(r => r[this.primaryKey] === key) :
-        this.filteredSortedData.find(r => r === key);
-    const index = this.allRowsData.findIndex(r => r.data && r.data === rec);
-    if (index < 0 || index >= this.filteredSortedData.length) {
-        return undefined;
-    }
-    return new IgxTreeGridRow(this, index, rec);
-}
-
-// hierarchical-grid.component.ts
-public getRowByIndex(index: number): RowType {
-    const data = this.paging ? this.allRowsData : this.filteredSortedData;
-    if (index < 0 || index >= data.length + this.pinnedRecordsCount) {
-        return undefined;
-    }
-    return this.createRow(index);
-}
-
-public getRowByKey(key: any): RowType {
-    const data = this.paging ? this.allRowsData : this.filteredSortedData;
-    const rec = this.primaryKey ?
-        data.find(record => record[this.primaryKey] === key) :
-        data.find(record => record === key);
-    const index = data.indexOf[rec];
-    if (index < 0 || index > data.length) {
-        return undefined;
-    }
-
-    return new IgxHierarchicalGridRow(this, index, rec);
 }
 ```
 
