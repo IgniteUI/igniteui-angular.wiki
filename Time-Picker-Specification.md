@@ -272,8 +272,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: `Escape` key closes the dropdown discarding the selected time in it.
 * Scenario 5: While the dropdown is open clicking outside the dropdown closes it and accepts the current selection.
 * Scenario 6: In dialog mode outside click while the dialog is open closes it and accepts the current selection.
-* Scenario 7: Selecting invalid time from the dropdown should trigger validationFailed event.
-* Scenario 8: Clear button should reset the time value if the value is Date and clear it (set to null) if it is a string.
+* Scenario 7: Selecting time from the dropdown should trigger valueChange event.
+* Scenario 8: Clear button resets the time value if the value is Date and clear it (set to null) if it is a string.
+* Scenario 9: When value is \'00:00:00\' or null pressing the clear button does not emit valueChange event.
 * Scenario 9: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
     * arrows
     * mouse wheel
@@ -293,10 +294,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 1: All input properties are initialized with their default values.
 * Scenario 2: Should be able to change the dropdown mode at runtime.
 * Scenario 3: Selected times are highlighted.
-* Scenario 4: When disabled the 'disabled' class is applied to the input.
-* Scenario 5: Time portions outside the range of the min and max values will be grayed out by applying a disabled theme.
-* Scenario 6: When in dialog mode, the selected time should be displayed in the dialog header.
-* Scenario 7: All aria attributes should be applied correctly.
+* Scenario 4: When in dialog mode, the selected time should be displayed in the dialog header.
+* Scenario 5: When disabled the 'disabled' class is applied to the input.
+* Scenario 6: All aria attributes should be applied correctly.
 
 **API**
 
@@ -307,7 +307,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 5: Increment() and decrement() methods should change date parts correctly.
 * Scenario 6: Opening and closing events are cancelable.
 * Scenario 7: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
-* Scenario 8: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
+* Scenario 8: Selecting time outside the minValue and maxValue range triggers validationFailed event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
