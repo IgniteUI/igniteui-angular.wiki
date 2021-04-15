@@ -36,7 +36,7 @@
 - [x] Stefan Ivanov | Date: 15 Feb 2021
 
 ### Signed off by
-- [ ] Director of Development Name | Date: 
+- [x] Konstantin Dinev | Date: 14 Apr 2021
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
