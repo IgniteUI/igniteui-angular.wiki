@@ -40,11 +40,15 @@ Internal functionalities and tests that depend on the rows DOM elements are chan
 ```typescript
 export interface RowType {
     index: number;
+    viewIndex?: number;
     isGroupByRow?: boolean;
     isSummaryRow?: boolean;
     summaries?: Map<string, IgxSummaryResult[]>;
     groupRow?: IGroupByRecord;
+    /** Deprecated, will be removed. key is the new property */
     rowID?: any;
+    key?: any;
+    /** Deprecated, will be removed. data is the new property */
     rowData?: any;
     data?: any;
     disabled?: boolean;
@@ -70,7 +74,7 @@ export interface RowType {
 API calls happen over the grid api and grid services and nothing depends on the actual row component anymore.
 
 ```typescript
-export class IgxGridRow implements RowType { 
+export class IgxGridRow extends BaseRow{ 
     public get pinned(): boolean {
         return this.grid.isRecordPinned(this.data);
     }
@@ -82,15 +86,13 @@ export class IgxGridRow implements RowType {
             this.grid.unpinRow(this.key);
         }
     }
-    /**
-     * @hidden
-     */
-    constructor(private _grid: IgxGridBaseDirective, index: number, protected _data?: any) {
-        this.index = index;
+    constructor(protected grid: IgxGridBaseDirective & FlatGridType,
+        public index: number, protected _data?: any) {
+        super();
     }
 }
 
-export class IgxTreeGridRow extends IgxGridRow implements RowType {
+export class IgxTreeGridRow extends BaseRow {
     public get treeRow(): ITreeGridRecord {
         return this._tgrid.records.get(this.key);
     }
@@ -109,20 +111,16 @@ export class IgxTreeGridRow extends IgxGridRow implements RowType {
         return this.treeRow.parent;
     }
 
-    /**
-     * @hidden
-     */
-    constructor(private _tgrid: IgxTreeGridComponent, index: number, _data?: any, private _treeRow?: ITreeGridRecord) {
-        super(_tgrid, index, _data);
+    constructor(protected grid: IgxGridBaseDirective & TreeGridType,
+        public index: number, protected _data?: any, private _treeRow?: ITreeGridRecord) {
+        super();
     }
 }
 
-export class IgxHierarchicalGridRow extends IgxGridRow implements RowType {
-    /**
-     * @hidden
-     */
-    constructor(private _hgrid: IgxHierarchicalGridComponent, index: number, _data?: any, private _treeRow?: ITreeGridRecord) {
-        super(_hgrid, index, _data);
+export class IgxHierarchicalGridRow extends BaseRow {
+    constructor(protected grid: IgxGridBaseDirective & HierarchicalGridType,
+        public index: number, protected _data?: any) {
+        super();
     }
 
     /**
@@ -190,12 +188,14 @@ public get row(): RowType {
 ## <a name='limitation'>4. Limitations</a>
 - `getRowByIndex` works per page (as it has always been), i.e. first row on any page of the grid has index 0
 - `getRowByKey` will return `undefined` for a row that is on a different page, or is not visible if its parent (tree row or groupby row is collapsed)
+- `IPinRowEventArgs` emits row, which will now be of type RowType
 
 
 ## <a name='changes'>5. Behavioural changes</a>
 - `getRowByIndex` will now return an instance of `IgxSummaryRow`, instead of `undefined`, if there is a summary row at that index
 - `getRowByKey` will now return `undefined`, instead of a row instance, for a row, if its parent groupby row is collapsed. See test "should allows expanding/collapsing groups"
-- `IPinRowEventArgs` does not emit an instance of the row anymore, only the `rowID`
+- `rowData` is deprecated. `data` is introduced
+- `rowID` is deprecated. `key` is introduced
 
 ## <a name='tests'>6. Test plan</a>
 There are currently many tests for all grids that use `getRowByIndex`, `getRowByKey` and `cell.row` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the row public API usage.
