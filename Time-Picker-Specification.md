@@ -81,6 +81,13 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
     <igx-icon (click)="picker.decrement(DatePart.Minutes, 2)" igxSuffix>expand_less</igx-icon>
 </igx-time-picker>
 ```
+The `igxHint` directive provides the opportunity to place a helper text below the input. It will be displayed at the beginning or at the end of the input depending on the value of the position property.
+
+```html
+<igx-time-picker #picker>
+    <igx-hint position="start">Ex.: 09:20:00</igx-hint>
+</igx-time-picker>
+```
 
 Additionally, the `IgxPickerToggleComponent` can be used as wrapper around a projected element. This adds a default click handler to it. It should also be mentioned that this acts as an override to the default toggle icon and as such it can not be stacked.
 ```html
