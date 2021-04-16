@@ -6,6 +6,9 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
+
+4.1. [Test Plan - Date](#test-scenarios-date)
+
 5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
@@ -569,7 +572,8 @@ public formatOptions = this.options;
 7. Verify that while editing the value is incremented/decremented with up/down arrow keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 8. Verify that negative values have appropriate text color.
 
-**DateTime, Date and Time type test plan**
+
+### <a name='test-scenarios-date'>4.1. DateTime, Date and Time type test plan</a>
 
 1. Verify a proper set of pipeArgs, example:
 
