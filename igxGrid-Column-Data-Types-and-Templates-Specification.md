@@ -227,8 +227,19 @@ public formatOptions = this.options;
 - Story 1: As an end-user, I want to be able to set a preferred datetime value through an input, so that I can change its display value in the table.
 - Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is distinguished from the number column type.
 - Story 3: As an end-user, when using a column of type *DateTime* I expect to change the cell value with an input editor that accesses both the date and time portion of the value.
+
+![](https://i.ibb.co/bX4gZXF/DateTime.png)
+
+
 - Story 4: As an end-user, when using a column of type *Date* I expect to change the cell value with a DatePicker editor.
+
+![](https://i.ibb.co/cLwrQBT/Date.png)
+
+
 - Story 5: As an end-user, when using a column of type *Time* I expect to change the cell value with a TimePicker editor.
+
+![](https://i.ibb.co/6gD4fps/Time.png)
+
 
 ### Boolean data type
 
