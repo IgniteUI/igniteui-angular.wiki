@@ -163,9 +163,9 @@ The Dock Manager provides built-in localized strings for the following languages
 | paneDragOver           | Raised when a pane is dragged over                     | true       | `CustomEvent<IgcPaneDragOverEventArgs>` |
 | paneDragEnd            | Raised when a pane drag ends                           | false      | `CustomEvent<IgcPaneDragEndEventArgs>` |
 | panePinnedToggle       | Raised when panes are about to get pinned/unpinned     | true       | `CustomEvent<IgcPanePinnedEventArgs>` |
-| floatingPaneResizeEnd  | Raised when a floating pane resize operation ends.     | false      | `CustomEvent<IgcFloatingPaneResizeStartEventArgs>` |
-| floatingPaneResizeStart| Raised when a floating pane resizing operation starts. | true       | `CustomEvent<IgcFloatingPaneResizeStartEventArgs>` |
-| floatingPaneResizing   | Raised when a floating pane resizing operation is in progress. | true       | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| floatingPaneResizeEnd  | Raised when a floating pane resize operation ends.     | false      | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| floatingPaneResizeStart| Raised when a floating pane resizing operation starts. | true       | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
+| floatingPaneResizeMove | Raised when a floating pane resizing operation is in progress. | true| `CustomEvent<IgcFloatingPaneResizeMoveEventArgs>` |
 | activePaneChanged      | Raised when a pane is selected/activated               | true       | `CustomEvent<IgcActivePaneEventArgs>`
 
 #### IgcDockManagerLayout
