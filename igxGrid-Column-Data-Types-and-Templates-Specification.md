@@ -586,6 +586,7 @@ public formatOptions = this.options;
 
 ### <a name='test-scenarios-date'>4.1. DateTime, Date and Time type test plan</a>
 
+#### Common tests
 1. Verify a proper set of pipeArgs, example:
 
 ```ts
@@ -597,6 +598,7 @@ public formatOptions = this.options;
 ```
 
 ```html
+// dateType could be 'dateTime', 'date' and 'time'
 <igx-column [pipeArgs]="formatOptions" [dataType]="'dateTime'">
 </igx-column>
 ```
@@ -604,6 +606,11 @@ public formatOptions = this.options;
 2. Verify that the summary rows have applied formatting based on `pipeArgs`.
 3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date, or Time.
 4. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
+5. Verify that the value is submitted on enter press after updating it with arrow keys.
+
+#### Exce-style filtering
+1. Verify that the value input is not editable when any Unary operands are used.
+
 
 ## <a name='accessibility'>5. Accessibility</a>
 
