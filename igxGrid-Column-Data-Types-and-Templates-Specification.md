@@ -611,6 +611,7 @@ public formatOptions = this.options;
 1. [Exce-style filtering] Verify that the value input is not editable when any Unary operands are used.
 2. [Exce-style filtering] Verify that the Filtering UI list is populated with values with a format based on the set `pipeArgs`.
 3. [Quick filter] Verify that on open/close (toggle) and blur of the editor the value is not submitted for filtering (the chip should not be added).
+4. Filter by all available conditions (IgxTimeFilteringOperand, IgxDateTimeFilteringOperand, IgxDateFilteringOperand) - Example with At, Not At, Before, After, At or Before, At or After, Empty, Not Empty, Null, Not Null
 
 ## <a name='accessibility'>5. Accessibility</a>
 
