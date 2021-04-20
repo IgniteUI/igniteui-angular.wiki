@@ -604,13 +604,13 @@ public formatOptions = this.options;
 ```
 
 2. Verify that the summary rows have applied formatting based on `pipeArgs`.
-3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date, or Time.
-4. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
-5. Verify that the value is submitted on enter press after updating it with arrow keys.
+3. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
+4. Verify that the value is submitted on enter press after updating it with arrow keys.
 
-#### Exce-style filtering
-1. Verify that the value input is not editable when any Unary operands are used.
-
+#### Filtering
+1. [Exce-style filtering] Verify that the value input is not editable when any Unary operands are used.
+2. [Exce-style filtering] Verify that the Filtering UI list is populated with values with a format based on the set `pipeArgs`.
+3. [Quick filter] Verify that on open/close (toggle) and blur of the editor the value is not submitted for filtering (the chip should not be added).
 
 ## <a name='accessibility'>5. Accessibility</a>
 
