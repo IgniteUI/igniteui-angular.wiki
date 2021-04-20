@@ -34,6 +34,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1.0     | Yoanna Ivanova                     | 07/24/2020        | Initial Draft                             |
 | 2.0     | Zdravko Kolev, Yoanna Ivanova      | 04/09/2021        | Currency, Percent, Datetime               |
+| 2.1     | Zdravko Kolev                      | 04/20/2021        | Update test plan                          |
 
 ## <a name='overview'>1. Overview</a>
 
