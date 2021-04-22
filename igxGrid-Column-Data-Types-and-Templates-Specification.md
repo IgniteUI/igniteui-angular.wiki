@@ -6,6 +6,9 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 4. [Test Scenarios](#test-scenarios)
+
+4.1. [Test Plan - Date](#test-scenarios-date)
+
 5. [Accessibility](#accessibility)
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
@@ -31,6 +34,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1.0     | Yoanna Ivanova                     | 07/24/2020        | Initial Draft                             |
 | 2.0     | Zdravko Kolev, Yoanna Ivanova      | 04/09/2021        | Currency, Percent, Datetime               |
+| 2.1     | Zdravko Kolev                      | 04/20/2021        | Update test plan                          |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -224,8 +228,19 @@ public formatOptions = this.options;
 - Story 1: As an end-user, I want to be able to set a preferred datetime value through an input, so that I can change its display value in the table.
 - Story 2: As an end-user, I expect that the date column has a left horizontal alignment, so it is distinguished from the number column type.
 - Story 3: As an end-user, when using a column of type *DateTime* I expect to change the cell value with an input editor that accesses both the date and time portion of the value.
+
+![](https://i.ibb.co/bX4gZXF/DateTime.png)
+
+
 - Story 4: As an end-user, when using a column of type *Date* I expect to change the cell value with a DatePicker editor.
+
+![](https://i.ibb.co/cLwrQBT/Date.png)
+
+
 - Story 5: As an end-user, when using a column of type *Time* I expect to change the cell value with a TimePicker editor.
+
+![](https://i.ibb.co/6gD4fps/Time.png)
+
 
 ### Boolean data type
 
@@ -569,8 +584,10 @@ public formatOptions = this.options;
 7. Verify that while editing the value is incremented/decremented with up/down arrow keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 8. Verify that negative values have appropriate text color.
 
-**DateTime, Date and Time type test plan**
 
+### <a name='test-scenarios-date'>4.1. DateTime, Date and Time type test plan</a>
+
+#### Common tests
 1. Verify a proper set of pipeArgs, example:
 
 ```ts
@@ -582,13 +599,20 @@ public formatOptions = this.options;
 ```
 
 ```html
+// dateType could be 'dateTime', 'date' and 'time'
 <igx-column [pipeArgs]="formatOptions" [dataType]="'dateTime'">
 </igx-column>
 ```
 
 2. Verify that the summary rows have applied formatting based on `pipeArgs`.
-3. Verify that the Filtering UI list is populated with values based on `pipeArgs` and the respective type column - DateTime, Date, or Time.
-4. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
+3. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
+4. Verify that the value is submitted on enter press after updating it with arrow keys.
+
+#### Filtering
+1. [Exce-style filtering] Verify that the value input is not editable when any Unary operands are used.
+2. [Exce-style filtering] Verify that the Filtering UI list is populated with values with a format based on the set `pipeArgs`.
+3. [Quick filter] Verify that on open/close (toggle) and blur of the editor the value is not submitted for filtering (the chip should not be added).
+4. Filter by all available conditions (IgxTimeFilteringOperand, IgxDateTimeFilteringOperand, IgxDateFilteringOperand) - Example with At, Not At, Before, After, At or Before, At or After, Empty, Not Empty, Null, Not Null
 
 ## <a name='accessibility'>5. Accessibility</a>
 

@@ -48,6 +48,7 @@
 | 3       | Viktor Slavov      | Mar 8, 2021   | Rework selection events                     |
 | 4.      | Viktor Slavov      | Mar 29, 2021  | Update TreeNode API                         |
 | 5.      | Viktor Slavov      | Apr 09, 2021  | Update test cases, finalize API, limitations                         |
+| 6.      | Viktor Slavov      | Apr 19, 2021  | Update outdated snippets  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -172,9 +173,9 @@ Developers are able to declare the tree and its nodes by specifying the node hie
 <igx-tree>
 	<igx-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
 		{{ node.text }}
-		<img [src]="node.image" alt="node.imageAlt" />
+		<img [src]="node.image" [alt]="node.imageAlt" />
 		<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
-      {{ child.text }}
+			{{ child.text }}
 		</igx-tree-node>
 	</igx-tree-node>
 </igx-tree>
@@ -185,11 +186,11 @@ Developers are able to declare the tree and its nodes by specifying the node hie
 When a node should render a link, add `igxTreeNodeLink` to the `a` tag. This will make sure the proper `aria` `role` is assigned to the node's `DOM` elements.
 ```html
 <igx-tree>
-	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+	<igx-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
 		{{ node.text }}
-		<img [src]="node.image" alt="node.imageAlt" />
+		<img [src]="node.image" [alt]="node.imageAlt" />
 		<igx-tree-node *ngFor="let child of node.children" [data]="child">
-				<a igxTreeNodeLink href="child.url" target="_blank">{{ child.text }}</a>
+				<a igxTreeNodeLink [href]="child.url" target="_blank">{{ child.text }}</a>
 		</igx-tree-node>
 	</igx-tree-node>
 </igx-tree>
@@ -201,11 +202,11 @@ When a node should render a link, add `igxTreeNodeLink` to the `a` tag. This wil
 Nodes can be bound to a data model so that their `expanded` and `selected` states are reflected in the data.
 ```html
 <igx-tree (nodeSelection)="handleSelectionEvent($event)">
-	<igx-tree-node *ngFor="let nodes of data" [data]="node" [(expanded)]="node.expanded" [(selected)]="node.selected">
+	<igx-tree-node *ngFor="let node of data" [data]="node" [(expanded)]="node.expanded" [(selected)]="node.selected">
 		{{ node.text }}
-		<img [src]="node.image" alt="node.imageAlt" />
+		<img [src]="node.image" [alt]="node.imageAlt" />
 		<igx-tree-node *ngFor="let child of node.children" [data]="child">
-				<a igxTreeNodeLink href="child.url" target="_blank">{{ child.text }}</a>
+				<a igxTreeNodeLink [href]="child.url" target="_blank">{{ child.text }}</a>
 		</igx-tree-node>
 	</igx-tree-node>
 </igx-tree>
@@ -224,15 +225,17 @@ To render a tree you do not necessarily need a data set - developers can create 
 		
 		<igx-tree-node [expanded]="true" [selected]="false">
 			I am a child node 1
-			<igx-tree-url-node [url]="https://google.com">
-				I am a child node of the child
-			</igx-tree-url-node>
+			<igx-tree-node>
+				<a igxTreeNodeLink href="https://google.com" target="_blank">
+					I am a child node of the child
+				</a>
+			</igx-tree-node>
 		</igx-tree-node>
 	</igx-tree-node>
 	
 	<igx-tree-node [expanded]="false" [selected]="false">
 		I am a parent node 2
-		<img [src]="hard_coded_src.webb" alt="Alt Text" />
+		<img src="hard_coded_src.webb" alt="Alt Text" />
 		
 		<igx-tree-node [expanded]="false" [selected]="false">
 			I am a child node 1
@@ -241,7 +244,7 @@ To render a tree you do not necessarily need a data set - developers can create 
 
 	<igx-tree-node [expanded]="false" [selected]="false">
 		I am a parent node 3
-		<img [src]="hard_coded_src.webb" alt="Alt Text" />
+		<img src="hard_coded_src.webb" alt="Alt Text" />
 		
 		<igx-tree-node [expanded]="false" [selected]="false">
 			I am a child node 1
@@ -259,9 +262,9 @@ To render a tree you do not necessarily need a data set - developers can create 
 When finding nodes, you can pass a custom comparer function in order to find the data
 ```html
 <igx-tree>
-	<igx-tree-node *ngFor="let nodes of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
+	<igx-tree-node *ngFor="let node of data" [data]="node" [expanded]="isNodeExpaded(node)" [selected]="isNodeSelected(node)">
 		{{ node.text }}
-		<img [src]="node.image" alt="node.imageAlt" />
+		<img [src]="node.image" [alt]="node.imageAlt" />
 		<igx-tree-node *ngFor="let child of node.children" [data]="child" [expanded]="isNodeExpaded(child)" [selected]="isNodeSelected(child)">
       {{ child.text }}
 		</igx-tree-node>
@@ -277,8 +280,8 @@ export class MyTreeViewComponent {
 
   findNode(valueKey: string) {
     const comparer: (nodeData: any, node: IgxTreeNodeComponent) => boolean =
-      (data: any, node: IgxTreeNodeComponent) => nodeData.valueKey === data;
-    this.tree.findData(valueKey, comparer);
+      (data: any, node: IgxTreeNodeComponent) => node.data.valueKey === data;
+    const matchNodes: IgxTreeNode<{ [key: string]: any, valueKey: string }>[] = this.tree.findNodes(valueKey, comparer);
   }
 }
 ```
