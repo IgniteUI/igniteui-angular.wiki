@@ -60,6 +60,7 @@ export interface RowType {
     children?: ITreeGridRecord[];
     parent?: ITreeGridRecord;
     hasChildren?: boolean;
+    grid: GridType;
     update?: (value: any) => void;
     delete?: () => any;
     pin?: () => void;
@@ -188,14 +189,16 @@ public get row(): RowType {
 ## <a name='limitation'>4. Limitations</a>
 - `getRowByIndex` works per page (as it has always been), i.e. first row on any page of the grid has index 0
 - `getRowByKey` will return `undefined` for a row that is on a different page, or is not visible if its parent (tree row or groupby row is collapsed)
-- `IPinRowEventArgs` emits row, which will now be of type RowType
-
+- `row` property emitted in `IPinRowEventArgs` is now of type `RowType`
+- `dragData` property emitted in `IRowDragStartEventArgs`, `IRowDragEndEventArgs` is now of type `RowType`
+- `IRowDragStartEventArgs`, `IRowDragEndEventArgs` now emit `dragElement` property.
 
 ## <a name='changes'>5. Behavioural changes</a>
 - `getRowByIndex` will now return an instance of `IgxSummaryRow`, instead of `undefined`, if there is a summary row at that index
 - `getRowByKey` will now return `undefined`, instead of a row instance, for a row, if its parent groupby row is collapsed. See test "should allows expanding/collapsing groups"
 - `rowData` is deprecated. `data` is introduced
 - `rowID` is deprecated. `key` is introduced
+- `toggle` method, exposed by the IgxHierarchicalRowComponent is not available. Use [`expanded`]({environment:angularApiUrl}/interfaces/rowtype.html#expanded) property for all row types
 
 ## <a name='tests'>6. Test plan</a>
 There are currently many tests for all grids that use `getRowByIndex`, `getRowByKey` and `cell.row` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the row public API usage.
