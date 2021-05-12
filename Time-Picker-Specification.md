@@ -207,8 +207,8 @@ By default, the time picker will be in a dropdown mode with an editable input. T
 |----|-----------|
 |<kbd>Space</kbd> | Opens the dropdown/dialog picker interface and focuses it |
 |<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown picker interface and focuses it |
-|<kbd>Esc</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
-|<kbd>Enter</kbd> | Closes the dropdown/dialog and moves the focus to the last focused input field |
+|<kbd>Esc</kbd> | Closes the dropdown/dialog, and focuses the last focused input field |
+|<kbd>Enter</kbd> | Closes the dropdown/dialog, accepts selected time and moves the focus to the last focused input field |
 |<kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
