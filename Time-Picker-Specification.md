@@ -153,7 +153,7 @@ All user stories must be satisfied.
 
 - Time input or selection
      - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown by mouse click or navigate each time portion in the dropdown by arrow keys or mouse wheel. In dialog mode, the input is read-only so the user can select a time portion from its dropdown by mouse click or time portions navigation.
-     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. Every time selection sets the picker's value and the valueChange event is emitted. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will close it and confirm the last value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
+     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will confirm the selected value and close the dropdown/dialog. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
