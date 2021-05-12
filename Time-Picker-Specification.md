@@ -159,7 +159,7 @@ All user stories must be satisfied.
 - Dropdown/Dialog
     - Displays time portions within min/max range if any or time between `00:00` and `24:00`. The displayed values for each time portion are calculated based on the items delta always starting from zero. For example if minutes delta is set to 20, the displayed minutes will be 0, 20, 40 and 60. If the minValue/maxValue does not match the items delta, the displayed values will start/end from the next/last possible value that matches the threshold.
     - Selected time highlight (incl. header in dialog mode).
-    - On dropdown/dialog opening the selected time will reflect the picker's value. However, in case the value is outside the min/max range or the value does not match the items delta, the minimum possible value will be selected, which will change component's value  as well.
+    - On dropdown/dialog opening the selected time will reflect the picker's value. However, in cases when the value is null, is outside the min/max range or does not match the items delta, the selected value in the dropdown/dialog will be the minimum possible value or the closest value that match items delta.
     - Each time portion navigation 
 
 - Custom date display format
