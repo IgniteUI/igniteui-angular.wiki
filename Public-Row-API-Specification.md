@@ -57,9 +57,10 @@ export interface RowType {
     expanded?: boolean;
     deleted?: boolean;
     inEditMode?: boolean;
-    children?: ITreeGridRecord[];
-    parent?: ITreeGridRecord;
+    children?: RowType[];
+    parent?: RowType;
     hasChildren?: boolean;
+    treeRow?: ITreeGridRecord;
     grid: GridType;
     update?: (value: any) => void;
     delete?: () => any;
@@ -96,20 +97,6 @@ export class IgxGridRow extends BaseRow{
 export class IgxTreeGridRow extends BaseRow {
     public get treeRow(): ITreeGridRecord {
         return this._tgrid.records.get(this.key);
-    }
-
-    /**
-     * Returns the child rows.
-     */
-    public get children(): ITreeGridRecord[] {
-        return this.treeRow.children;
-    }
-
-    /**
-     * Returns the parent row.
-     */
-    public get parent(): ITreeGridRecord {
-        return this.treeRow.parent;
     }
 
     constructor(protected grid: IgxGridBaseDirective & TreeGridType,
