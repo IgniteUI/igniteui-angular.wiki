@@ -331,10 +331,12 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 - the default toggle icon will have a `title` that is initially set to `Choose Time`, after selecting time from the picker, it will change to `Change Time`, clearing the picker's value will revert the `title` back to its initial state
 - `aria-required` - indicates whether the picker is required
 
-> Dialog ARIA
- - spinbutton + label (either label should read the hour/minute or the entire time)
- - role="dialog"
- - trap the focus inside the dialog (until ESC) (implement that in the overlay).
+> Dropdown/dialog selected time ARIA
+ - `role` is `spinbutton`
+ - `aria-label` - reflects the type of the time portion (hour, minutes, seconds, ampm)
+ - `aria-valuenow` - the current value of the time portion
+ - `aria-valuemin` - the minimum possible value of the time portion
+ - `aria-valuemax` - the maximum possible value of the time portion
 
 > **RTL Support**
 
