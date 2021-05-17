@@ -1,4 +1,4 @@
-# {Feature name} Specification 
+# Accordion Specification 
 
 ### Contents
 
