@@ -82,7 +82,15 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+| Tab | Moves the focus to the first panel / Outside the accordion to the next tab index (accordion is a single tab stop element unless the layout of the expand panels contain focusable elements such as a button) |
+| Arrow Down | Move the focus to the panel below |
+| Arrow Up | Move the focus to the panel above |
+| Ctrl + Arrow Down | Move the focus to the last panel of the accordion |
+| Ctrl + Arrow Up | Move the focus to the first panel of the accordion |
+| Alt + Arrow Right | Expand the focused panel in the accordion |
+| Alt + Arrow Left | Collapse the focused panel in the accordion |
+| Shift + Alt + Arrow Right | Expand all panels when this is enabled |
+| Shift + Alt + Arrow Left | Collapse all panels whichever panel is focused |
 
 3.5. API
 
