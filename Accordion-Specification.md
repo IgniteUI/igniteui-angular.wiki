@@ -29,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| 1       | Stefan Ivanov                      | 18 May 2021       |                                           |
 
 ## <a name='overview'>1. Overview</a>
 
