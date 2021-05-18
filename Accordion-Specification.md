@@ -52,8 +52,8 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to create a simple accordion, so that I can display a compact FAQ section
+ - Story 2: As a developer, I want to be able to choose whether single or multiple panels can be expanded at the same time
  - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
 
 **End-user stories:**
