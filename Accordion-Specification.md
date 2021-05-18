@@ -35,13 +35,8 @@
 
 ### Objectives
 igx-Accordion - Angular native accordion widget combining a collection of igx-ExpansionPanels in a vertical or horizontal layout. It allows the end-user to interact with an overview of data and dig into the details that come with it in an interactive fashion creating an interface that does not overload with information and is compact in size. The igx-Accordion is templatable by the same mechanisms that allow one to define the layout of the igx-Expansion panel and has two interactive modes 
-* only one igx-ExpansionPanel can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time)
-* multiple igx-ExpansionPanel can be expanded together, which means that only explicit user interaction or use of the API affects the state of the igx-Accordion
-
-[single expand accordion prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
-
-[multi expand accordion prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
-
+* only one igx-ExpansionPanel can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time) [prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
+* multiple igx-ExpansionPanel can be expanded together, which means that only explicit user interaction or use of the API affects the state of the igx-Accordion [prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
