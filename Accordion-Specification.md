@@ -120,6 +120,7 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+[fill from here](https://www.w3.org/TR/wai-aria-practices/#accordion)
 
 > **RTL Support**
 
