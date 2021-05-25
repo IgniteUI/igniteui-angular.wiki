@@ -99,15 +99,14 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 |Keys|Description|
 |----|-----------|
-| Tab | Moves the focus to the first panel / Outside the accordion to the next tab index (accordion is a single tab stop element unless the layout of the expand panels contain focusable elements such as a button) |
+| Tab | Moves the focus to the first(if the focus is before accordeon)/next panel |
+| Shift + Tab | Moves the focus to the last(if the focus is after accordeon)/previous panel |
 | Arrow Down | Move the focus to the panel below |
 | Arrow Up | Move the focus to the panel above |
-| End | Move the focus to the last panel of the accordion |
-| Home | Move the focus to the first panel of the accordion |
-| Alt + Arrow Right | Expand the focused panel in the accordion |
-| Alt + Arrow Left | Collapse the focused panel in the accordion |
-| Shift + Alt + Arrow Right | Expand all panels when this is enabled |
-| Shift + Alt + Arrow Left | Collapse all panels whichever panel is focused |
+| Alt + Arrow Down | Expand the focused panel in the accordion |
+| Alt + Arrow Up | Collapse the focused panel in the accordion |
+| Shift + Alt + Arrow Down | Expand all panels when this is enabled |
+| Shift + Alt + Arrow Up | Collapse all panels whichever panel is focused |
 
 3.5. API
 
