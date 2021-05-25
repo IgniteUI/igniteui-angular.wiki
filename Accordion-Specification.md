@@ -63,9 +63,10 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to be able to expand an accordion item/panel, so that I can read more details about it.
+ - Story 2: As an end-user, I want to be able to collapse an accordion item/panel, so that I can hide the details and focus on another one.
+ - Story 3: As an end-user, I want to be able to collapse all accordion items/panels at once, so that I can move on to the next section of the webpage.
+ - Story 4: As an end-user, I want to be able to navigate the accordion and its items with the keyboard, so that I can navigate faster and take advantage of screen readers.
 
 ## <a name='functionality'>3. Functionality</a>
 
