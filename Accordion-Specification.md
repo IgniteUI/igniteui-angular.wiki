@@ -70,7 +70,7 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+The Accordion supports the exploration of information in a compact way through progressive disclosure of items/panels. It supports mouse and keyboard to facilitate ease of use, navigation and accessibility. 
 
 
 3.1. End-User Experience 
