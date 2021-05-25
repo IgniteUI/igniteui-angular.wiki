@@ -74,8 +74,17 @@ igx-Accordion - Angular native accordion widget combining a collection of igx-Ex
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
+The Accordion component lets the end-user interact with an overview of the data to see its full details for a collection of items/panels. It can be seen as a collection of vertically stacked Expansion Panels supporting simple navigation between them. The paradigm is frequently used to show simple or more complex FAQ sections with primarily textual content, but it is also possible to have actions and other elements in the details part. 
+
+Sometimes, an accordion may appear in the details of an Expansion Panel when more complex structures need to be presented creating some sort of shallow nesting. 
+![](https://i.ibb.co/vzp2R6k/Artboard-9.png)
+
+Other times, an Accordion may appear in a side panel e.g. to render some elaborate filter options. 
+![](https://i.ibb.co/z7Zj9rJ/Artboard-8.png)
+
+There are two navigation modes that can be seen below
+1. [single expand prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
+2. [multiple expand prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
 3.2. Developer Experience 
