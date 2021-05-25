@@ -85,7 +85,9 @@ Other times, an Accordion may appear in a side panel e.g. to render some elabora
 There are two navigation modes that can be seen below
 1. [single expand prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
 2. [multiple expand prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
+The Accordion comes with the built-in styling from the Expansion Panel. The only extra care that has to be accounted for is that the Accordion size i.e. its width is propagated to each Expansion Panel in it and there is an 8px margin above and below the element in an expanded state.
+![](https://i.ibb.co/qp9SQw9/Artboard-7.png) 
 
 3.2. Developer Experience 
 
