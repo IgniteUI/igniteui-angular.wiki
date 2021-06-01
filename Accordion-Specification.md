@@ -110,22 +110,35 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 3.5. API
 
-### Options
+### Accessors
+
+|Name|Description|Type|
+|--|--|--|
+| panels | All `IgxExpansionPanel` children of the accordion | `IgxExpansionPanelComponent[]` |
+
+### Properties
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' | N/A |
+| expansionMode | How the accordion handles panel expansion | `IgxAccordionMode` | `'single'` | `'single' \| 'multiple'` |
+| animationSettings | Animation settings that **override** all single animations passed to underlying panels | `AnimationSettings` | `null` | N/A |
+
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| closeAll | Closes all opened expansion panels when `expansionMode === 'multi'` | `void` | N/A |
+| expandAll | Expands all collapsed expansion panels when `expansionMode === 'multi'` | `void` | N/A |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| panelExpanded | Re-emits the `IgxExpansionPanel.contentExpanded` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
+| panelCollapsed | Re-emits the `IgxExpansionPanel.contentCollapsed` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
+| panelExpanding | Re-emits the `IgxExpansionPanel.contentExpanding` event. | `true` | `{ owner: IgxExpansionPanel, event?: Event }` |
+| panelCollapsing | Re-emits the `IgxExpansionPanel.contentCollapsing` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
