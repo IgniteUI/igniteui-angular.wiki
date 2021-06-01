@@ -129,7 +129,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| closeAll | Closes all opened expansion panels when `expansionMode === 'multi'` | `void` | N/A |
+| collapseAll | Collapse all expanded expansion panels when `expansionMode === 'multi'` | `void` | N/A |
 | expandAll | Expands all collapsed expansion panels when `expansionMode === 'multi'` | `void` | N/A |
 
 ### Events
