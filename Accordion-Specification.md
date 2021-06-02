@@ -107,6 +107,8 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 | Alt + Arrow Up | Collapse the focused panel in the accordion |
 | Shift + Alt + Arrow Down | Expand all panels when this is enabled |
 | Shift + Alt + Arrow Up | Collapse all panels whichever panel is focused |
+| Home | Navigates to the first panel in the accordion |
+| End | Navigates to the last panel in the accordion |
 
 3.5. API
 
