@@ -82,14 +82,14 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 ##### Input
 |Name |Type | Description | Default |
 |:---|:--|:--|:--|
-| `collapsed` | `boolean` | Should the contents of the control be hidden | `true` |
+| `collapsed` | `boolean` | Should the contents of the control be hidden. Does not trigger animations. | `true` |
 | `animationSettings` | `{ openAnimation: AnimationMetadata, closeAnimation: AnimationMetadata }` | What animations should be played when expand/collapse is triggered | `{ openAnimation: growVerIn, closeAnimation: growVerOut }` | 
 
 ##### Outputs
 |Name |Emits | Description |
 |:--|:--|:--|
-| `onCollapsed` | `IExpansionPanelEventArgs` | Emitted when `collapse()` finishes |
-| `onExpanded` | `IExpansionPanelEventArgs` | Emitted when `expanded()` finishes |
+| `contentCollapsed` | `IExpansionPanelEventArgs` | Emitted when `collapse()` finishes |
+| `contentExpanded` | `IExpansionPanelEventArgs` | Emitted when `expanded()` finishes |
 
 ##### Methods
 |Name |Signature | Description |
