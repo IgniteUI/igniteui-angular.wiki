@@ -119,6 +119,8 @@ The `IgxExpansionPanelComponent` allows full configuration of the content shown 
 | `disabled` | `boolean` | Should the control respond to user interaction | `false` |
 | `iconPosition` | `enum ICON_POSITION` | Where should the icon be displayed ('left', 'right' or 'none') | `left` |
 
+__**Marking a header as disabled sets its `tabindex` to `-1`, making in inaccessible via `Tab` navigation.**__
+
 ##### Outputs
 |Name |Emits | Description |
 |:--|:--|:--|
