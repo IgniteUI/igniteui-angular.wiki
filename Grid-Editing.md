@@ -11,7 +11,7 @@
     - [Scrolling](#scrolling)
 - [Row editing](#row-editing)
     - [Transactions](#transactions)
-    - [Navigation](#navigation)
+    - [Navigation](#behavior-navigation-and-interaction-with-other-features)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
 - [Event arguments and sequence](#event-arguments-and-sequence)
