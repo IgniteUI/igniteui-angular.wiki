@@ -143,10 +143,32 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 | panelCollapsing | Re-emits the `IgxExpansionPanel.contentCollapsing` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
+### Basic
+- Should render accordion w/ expansion panels
+- Should only render expansion panels inside of accordion (no other elements)
+- Should calculate accordion's panels correctly
+- Should allow overriding animationSettings that are used for expansion panels toggle
+- Should be able to render nested accordions
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+### Expand/Collapse
+- Should update the current expansion state when collapseAll is invoked.
+- Should update the current expansion state when expandAll is invoked.
+- Should be able to expand only one panel when expansionMode is set to 'single'
+- Should be able to expand multiple panels when expansionMode is set to 'multiple'
+- Should emit ing and ed events when expand panel state is toggled
+
+### Keyboard Navigation
+- Should navigate to first (if the focus is before accordion)/next panel on TAB key press
+- Should navigate to last (if the focus is after accordion)/previous panel on SHIFT + TAB key press
+- Should navigate to the panel below on Arrow Down key press
+- Should navigate to the panel above on Arrow Up key press
+- Should navigate between direct child panels only (nested accordion scenario)
+- Should expand the focused panel on ALT + Arrow Down key press
+- Should collapse the focused panel on ALT + Arrow Up key press
+- Should expand all panels when expansionMode is 'multiple' on Shift + Alt + Arrow Down key press
+- Should collapse all panels on Shift + Alt + Arrow Up key press
+- Should navigate to first panel on Home key press
+- Should navigate to last panel on End key press
 
 ## <a name='accessibility'>5. Accessibility</a>
 
