@@ -144,10 +144,10 @@ See [Event arguments and sequence](#event-arguments-and-sequence) for more detai
 
 
 # Row Editing
-![Editing](https://i.ibb.co/D10BksJ/edit1.png)
+![Editing](https://i.ibb.co/HGTDjD0/edit1.png)
 
 When row editing is enabled for a grid that has some of its columns defined as not editable, within the row edit UI their content is displayed in a grayed-out / disabled style. Text, numbers and icons are shown in grays.500 color and boolean columns will show a disabled checkbox in on/off state depending on the value from the data source.
-![Not Editable Fields](https://i.ibb.co/pPBXD7P/edit2.png)
+![Not Editable Fields](https://i.ibb.co/Q8RZGkN/edit2.png)
 
 ### Inputs:
 `rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
