@@ -156,6 +156,8 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 - Should be able to expand only one panel when expansionMode is set to 'single'
 - Should be able to expand multiple panels when expansionMode is set to 'multiple'
 - Should emit ing and ed events when expand panel state is toggled
+- Should preserve expanded panel when expansionMode is changed from 'single' to 'multiple'
+- Should collapse all expanded panels except for the first one (if any) when expansionMode is changed from 'multiple' to 'single'
 
 ### Keyboard Navigation
 - Should navigate to first (if the focus is before accordion)/next panel on TAB key press
