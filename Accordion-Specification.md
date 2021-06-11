@@ -22,7 +22,7 @@
 - [ ] Stefan Ivanov | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [x] Konstantin Dinev | Date: 11 Jun 2021
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
