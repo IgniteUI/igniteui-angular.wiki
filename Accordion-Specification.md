@@ -34,9 +34,9 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-`igx-accordion` - Angular native accordion component combining a collection of `igx-Expansion-panel`s in a vertical layout. It allows the end-user to see an overview of data and dig into the details that come with it in an interactive fashion. The igx-Accordion does not overload the user with information, making it compact in size and using progressive disclosure to unveil more of it. Its items are templatable out of the box since each of them is an igx-Expansion panel that comes with built-in templating. The igx-Accordion has two interactive modes: 
-* only one igx-ExpansionPanel can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time) [prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
-* multiple igx-ExpansionPanel can be expanded together, which means that only explicit user interaction or use of the API affects the state of the igx-Accordion [prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
+`igx-accordion` - Angular native accordion component combining a collection of `igx-Expansion-panel`s in a vertical layout. It allows the end-user to see an overview of data and dig into the details that come with it in an interactive fashion. The `igx-accordion` does not overload the user with information, making it compact in size and using progressive disclosure to unveil more of it. Its items are templatable out of the box since each of them is an `igx-expansion-panel` that comes with built-in templating. The `igx-accordion` has two interactive modes: 
+* only one `igx-expansion-panel` can be expanded at a time (selecting a collapsed panel would collapse the currently expanded one, while the selected one is expanding at the same time) [prototype](https://xd.adobe.com/view/900f6429-f9c0-403e-b5ca-0e4ff3b2afc2-c55c/)
+* multiple `igx-expansion-panel`s can be expanded together, which means that only explicit user interaction or use of the API affects the state of the `igx-accordion` [prototype](https://xd.adobe.com/view/e5e990bd-432a-4115-8ebd-d19063ea0193-b0ba/)
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -54,12 +54,13 @@
 
  - Story 1: As a developer, I want to create a simple accordion in a declarative fashion, showing a title when collapsed and complementing it with a text paragraph when expanded, so that I can display a compact FAQ section.
  - Story 2: As a developer, I want to be able to choose whether single or multiple panels can be expanded at the same time so that I can determine the accordion interactivity.
- - Story 3: As a developer, I want to be able to template each igx-ExpansionPanel individually, so that I can add a CTA button or hyperlink where appropriate.
- - Story 4: As a developer, I expect that each igx-ExpansionPanel within an igx-Accordion supports the same degree of customizations and styling as they normally do as a standalone component.
+ - Story 3: As a developer, I want to be able to template each `igx-expansion-panel` individually, so that I can add a CTA button or hyperlink where appropriate.
+ - Story 4: As a developer, I expect that each `igx-expansion-panel` within an `igx-accordion` supports the same degree of customizations and styling as they normally do as a standalone component.
  - Story 5: As a developer, I want to be able to remove the default margins added to an expanded panel, so that it does not stand out as much from the rest of the accordion.
  - Story 6: As a developer, I expect that all panels in an accordion have responsive sizing out of the box that is controlled by the size of the accordion.
  - Story 7: As a developer, I expect that the accordion is accessible and supports keyboard navigation out of the box.
  - Story 8: As a developer, I want to be able to place an accordion within another component e.g. a side panel, navigation drawer or dock-manager pane, so that I can create elaborate UIs.
+ - Story 9: As a developer, I want to be able to define certain panels as disabled at initialization or at runtime.
 
 **End-user stories:**
 
