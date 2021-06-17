@@ -124,7 +124,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 | id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' | N/A |
-| expansionMode | How the accordion handles panel expansion | `IgxAccordionMode` | `'single'` | `'single' \| 'multiple'` |
+| singleBranchExpand | How the accordion handles panel expansion | `boolean` | `'false'` | `'false' \| 'true'` |
 | animationSettings | Animation settings that **override** all single animations passed to underlying panels | `AnimationSettings` | `null` | N/A |
 
 
@@ -133,7 +133,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 | collapseAll | Collapse all expanded expansion panels when `expansionMode === 'multi'` | `void` | N/A |
-| expandAll | Expands all collapsed expansion panels when `expansionMode === 'multi'` | `void` | N/A |
+| expandAll | Expands all collapsed expansion panels | `void` | N/A |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -154,11 +154,10 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 ### Expand/Collapse
 - Should update the current expansion state when collapseAll is invoked.
 - Should update the current expansion state when expandAll is invoked.
-- Should be able to expand only one panel when expansionMode is set to 'single'
-- Should be able to expand multiple panels when expansionMode is set to 'multiple'
+- Should be able to expand only one panel when singleBranchExpand is set to 'true'
+- Should be able to expand multiple panels when singleBranchExpand is set to 'false'
 - Should emit ing and ed events when expand panel state is toggled
-- Should preserve expanded panel when expansionMode is changed from 'single' to 'multiple'
-- Should collapse all expanded panels except for the first one (if any) when expansionMode is changed from 'multiple' to 'single'
+- Should preserve expanded panel when singleBranchExpand is changed from 'false' to 'true'
 
 ### Keyboard Navigation
 - Should navigate to first (if the focus is before accordion)/next panel on TAB key press
@@ -168,7 +167,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 - Should navigate between direct child panels only (nested accordion scenario)
 - Should expand the focused panel on ALT + Arrow Down key press
 - Should collapse the focused panel on ALT + Arrow Up key press
-- Should expand all panels when expansionMode is 'multiple' on Shift + Alt + Arrow Down key press
+- Should expand all panels when singleBranchExpand is 'false' on Shift + Alt + Arrow Down key press
 - Should collapse all panels on Shift + Alt + Arrow Up key press
 - Should navigate to first panel on Home key press
 - Should navigate to last panel on End key press
