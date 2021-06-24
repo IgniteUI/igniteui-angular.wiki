@@ -46,6 +46,8 @@
 
 **[Tabs Specification](/IgniteUI/igniteui-js-blocks/wiki/Tabs-Specification)**
 
+**[Tree Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Tree-Specification)**
+
 **[Card Specification](/IgniteUI/igniteui-js-blocks/wiki/Card-Specification)**
 
 **[List Specification](/IgniteUI/igniteui-js-blocks/wiki/List-Specification)**

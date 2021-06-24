@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [x] Stefan Ivanov | Date: 17 Feb 2021
+- [x] Stefan Ivanov | Date: 6 Apr 2021
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 15 Mar 2021
@@ -36,7 +36,7 @@
 
 In dropdown mode, which is the default one, the input field is editable and the user can type time or select one from the dropdown that appears below the input field. 
 
-In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm a`. Clicking on the input will result in a dropdown pop-up that holds time portions from which the end-user may select a value.
+In dialog mode the user experience includes a read-only input that holds time in the following format by default - `hh:mm tt`. Clicking on the input will result in a dropdown pop-up that holds time portions from which the end-user may select a value.
 
 Here is the basic definition of an `igx-time-picker`:
 
@@ -79,6 +79,13 @@ You can add multiple instances of the `igxPrefix` and `igxSuffix` directives whi
 <igx-time-picker #picker>
     <igx-icon (click)="picker.increment(DatePart.Minutes, 2)" igxSuffix>expand_more</igx-icon>
     <igx-icon (click)="picker.decrement(DatePart.Minutes, 2)" igxSuffix>expand_less</igx-icon>
+</igx-time-picker>
+```
+The `igxHint` directive provides the opportunity to place a helper text below the input. It will be displayed at the beginning or at the end of the input depending on the value of the position property.
+
+```html
+<igx-time-picker #picker>
+    <igx-hint position="start">Ex.: 09:20:00</igx-hint>
 </igx-time-picker>
 ```
 
@@ -146,18 +153,20 @@ All user stories must be satisfied.
 
 - Time input or selection
      - When `IgxTimePicker` is in a dropdown mode (default mode), the user can either type a time portion in the input field, select time from its dropdown by mouse click or navigate each time portion in the dropdown by arrow keys or mouse wheel. In dialog mode, the input is read-only so the user can select a time portion from its dropdown by mouse click or time portions navigation.
-     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. If selected time is within the min/max range the picker's value will be set to it and the valueChange event will be emitted. In case the selected value is outside the min/max range the picker will keep the last valid value and emit validationFailed event. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will close it and confirm the last valid value selected. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
+     - The user can navigate each time portion in the dropdown/dialog by arrow keys or mouse wheel. Pressing the confirmation button `OK` (by default)/the `enter` key, or clicking outside the dropdown/dialog will confirm the selected value and close the dropdown/dialog. Pressing the `CANCEL` button (by default) or `escape` key will revert any selection made to the time picker's value at the moment of dropdown/dialog opening.
     - When the value is a string pressing the clear button will set it to null. However if the value is a Date object, pressing the clear button will reset the time to `00:00:00`.
 
 - Dropdown/Dialog
+    - Displays time portions within min/max range if any or time between `00:00` and `24:00`. The displayed values for each time portion are calculated based on the items delta always starting from zero. For example if minutes delta is set to 20, the displayed minutes will be 0, 20, 40 and 60. If the minValue/maxValue does not match the items delta, the displayed values will start/end from the next/last possible value that matches the threshold.
+    - Selected time highlight (incl. header in dialog mode).
+    - On dropdown/dialog opening the selected time will reflect the picker's value. However, in cases when the value is null, is outside the min/max range or does not match the items delta, the selected value in the dropdown/dialog will be the minimum possible value or the closest value that match items delta.
     - Each time portion navigation 
-    - Selected time highlight (incl. header in dialog mode)
 
 - Custom date display format
     - The `IgxTimePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
 - Time Validation (min/max check) 
-    - Min and max values can be set which can configure the validity of the picker. Additionally, the picker's UI will display all time parts that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
+    - Min and max values can be set which can configure the validity of the picker. In that case the picker's UI will display only the time parts that are within the min-max range. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
 3.1. End-User Experience
 
@@ -198,8 +207,8 @@ By default, the time picker will be in a dropdown mode with an editable input. T
 |----|-----------|
 |<kbd>Space</kbd> | Opens the dropdown/dialog picker interface and focuses it |
 |<kbd>Alt</kbd> + <kbd>&darr;</kbd> | Opens the dropdown picker interface and focuses it |
-|<kbd>Esc</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
-|<kbd>Enter</kbd> | Closes the dropdown/dialog, applying the selected time and moves the focus to the last focused input field |
+|<kbd>Esc</kbd> | Closes the dropdown/dialog, and focuses the last focused input field |
+|<kbd>Enter</kbd> | Closes the dropdown/dialog, accepts selected time and moves the focus to the last focused input field |
 |<kbd>Alt</kbd> + <kbd>&uarr;</kbd> | Closes the dropdown/dialog and focuses the last focused input field |
 
 * For keyboard navigation inside of an editable editor please refer to [IgxDateTimeEditorDirective specification](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification)
@@ -239,12 +248,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | close | Closes the dropdown. | void |
 | toggle | Toggles the dropdown between opened and closed states. | void |
 | select | Accepts a Date object or string and selects the corresponding time from the dropdown.	| void |
+| clear | Clears/resets the picker's time	| void |
 | increment | Increments a given `DatePart` by a given threshold. | void |
 | decrement | Decrements a given `DatePart` by a given threshold. | void |
-| scrollHourIntoView | Scrolls an hour item into view. | void |
-| scrollMinuteIntoView | Scrolls a minute item into view. | void |
-| scrollSecondIntoView | Scrolls a second item into view. | void |
-| scrollAmPmIntoView | Scrolls between AM and PM item into view. | void |
 
 ### Events
 
@@ -273,8 +279,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: `Escape` key closes the dropdown discarding the selected time in it.
 * Scenario 5: While the dropdown is open clicking outside the dropdown closes it and accepts the current selection.
 * Scenario 6: In dialog mode outside click while the dialog is open closes it and accepts the current selection.
-* Scenario 7: Selecting invalid time from the dropdown should trigger validationFailed event.
-* Scenario 8: Clear button should reset the time value if the value is Date and clear it (set to null) if it is a string.
+* Scenario 7: Selecting time from the dropdown should trigger valueChange event.
+* Scenario 8: Clear button resets the time value if the value is Date and clear it (set to null) if it is a string.
+* Scenario 9: When value is \'00:00:00\' or null pressing the clear button does not emit valueChange event.
 * Scenario 9: User is able to increase and decrease each time portion in the input, depending on the current caret position, using:
     * arrows
     * mouse wheel
@@ -294,10 +301,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 1: All input properties are initialized with their default values.
 * Scenario 2: Should be able to change the dropdown mode at runtime.
 * Scenario 3: Selected times are highlighted.
-* Scenario 4: When disabled the 'disabled' class is applied to the input.
-* Scenario 5: Time portions outside the range of the min and max values will be grayed out by applying a disabled theme.
-* Scenario 6: When in dialog mode, the selected time should be displayed in the dialog header.
-* Scenario 7: All aria attributes should be applied correctly.
+* Scenario 4: When in dialog mode, the selected time should be displayed in the dialog header.
+* Scenario 5: When disabled the 'disabled' class is applied to the input.
+* Scenario 6: All aria attributes should be applied correctly.
 
 **API**
 
@@ -308,7 +314,7 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 5: Increment() and decrement() methods should change date parts correctly.
 * Scenario 6: Opening and closing events are cancelable.
 * Scenario 7: Selecting time within the minValue and maxValue range sets the value and fires valueChange event.
-* Scenario 8: Selecting time outside the minValue and maxValue range does not set the value and triggers validationFailed event.
+* Scenario 8: Selecting time outside the minValue and maxValue range triggers validationFailed event.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
@@ -325,10 +331,12 @@ The `IgxTimePickerComponent` is decorated with the following properties:
 - the default toggle icon will have a `title` that is initially set to `Choose Time`, after selecting time from the picker, it will change to `Change Time`, clearing the picker's value will revert the `title` back to its initial state
 - `aria-required` - indicates whether the picker is required
 
-> Dialog ARIA
- - spinbutton + label (either label should read the hour/minute or the entire time)
- - role="dialog"
- - trap the focus inside the dialog (until ESC) (implement that in the overlay).
+> Dropdown/dialog selected time ARIA
+ - `role` is `spinbutton`
+ - `aria-label` - reflects the type of the time portion (hour, minutes, seconds, ampm)
+ - `aria-valuenow` - the current value of the time portion
+ - `aria-valuemin` - the minimum possible value of the time portion
+ - `aria-valuemax` - the maximum possible value of the time portion
 
 > **RTL Support**
 

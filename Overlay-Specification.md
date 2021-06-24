@@ -40,6 +40,7 @@
 | 1.5     | Ivaylo Ganchev     | Jan 20, 2020 | API update. Add onPositioned event        |
 | 1.6     | Milko Venkov       | Jul 17, 2020 | CloseOnEscpe added                        |
 | 1.7     | Plamena Miteva     | Sep 21, 2020 | Move target to overlay settings           |
+| 2.0     | Milko Venkov       | Apr 04, 2021 | API update. Detach method added           |
 ## <a name='overview'>2. Overview</a>
 
 ### Objectives
@@ -69,7 +70,7 @@ The `igx-overlay` should be able to handle specific mouse and keyboard interacti
 
 ## <a name='functionality'>4. Functionality</a>
 
-In order to show any content in `igx-overlay` developer should provide `igx-overlay` service as dependency injection. Then developer should call `attach` method of the `igx-overlay` instance. This will generate unique `id`. `attach` method accepts `ElementRef`/`Component`. When `Component` is provided `igx-overlay` will create the component trough `ComponentFactoryResolver`. Then `igx-overlay` will take the `ElementRef` of created component and will use it when should show its content. With the `id` in hand developer may call `show` method of the `igx-overlay` instance. `show` method will take the `nativeElement` of the `ElementRef` and will show it depending on the provided `OverlaySettings`. After the content is shown in the overlay developer may reposition the content by calling `reposition` method. Finally developer may hide the content by calling `hide` method. If several overlays are shown developer may hide all of them by calling `hideAll` method.
+In order to show any content in `igx-overlay` developer should provide `igx-overlay` service as dependency injection. Then developer should call `attach` method of the `igx-overlay` instance. This will generate unique `id`. `attach` method accepts `ElementRef`/`Component` and `OverlaySettings`. When `Component` is provided `igx-overlay` will create the component trough `ComponentFactoryResolver`. Then `igx-overlay` will take the `ElementRef` of created component and will use it when should show its content. In both cases the content will be shown depending on the provided `OverlaySettings`. If `OverlaySettings` are not provided default ones will be used. With the `id` in hand developer may call `show` method of the `igx-overlay` instance. `show` method will take the `nativeElement` of the `ElementRef` and will show it. After the content is shown in the overlay developer may reposition the content by calling `reposition` method. Then developer may hide the content by calling `hide` method. If several overlays are shown developer may hide all of them by calling `hideAll` method. At this point developer may call `show` and `hide` and same instance of the overlay will be shown. Finally developer may call `detach` method to remove the overlay instance. If several overlays are shown developer may remove all of them by calling `detachAll` method.
 
 The way content will be shown in the overlay depends on the provided `OverlaySettings`. Here is how each setting affects the overlay:
 - `closeOnOutsideClick` - this is a boolean property with default value `true`. When set to `true` if user clicks outside of the content shown in the overlay, the overlay will close itself. When set to `false` outside clicks will have no effect.
@@ -128,7 +129,7 @@ Developers are able to show a Component or ElementRef at desired position.
    |modal               | Set if the overlay should be in modal mode          | boolean                             |
    |closeOnOutsideClick | Set if the overlay should closed on outside click   | boolean                             |
    |closeOnEscape       | Set if the overlay should closed on Esc key press   | boolean                             |
-   | outlet             | IgxOverlayOutletDirective or ElementRef             | Set the outlet container to attach the overlay to|
+   |outlet              | IgxOverlayOutletDirective or ElementRef             | Set the outlet container to attach the overlay to|
 
 
  `PositionSettings`
@@ -151,9 +152,11 @@ Developers are able to show a Component or ElementRef at desired position.
    |-----------------|---------------------------------------------------------------------------------|------------|
    |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |element, overlaySettings?|
    |attach           | Generates Id. Provide this Id when call `show(id, settings?)` method            |component, overlaySettings?, moduleRef?|
-   |show             | Shows the overlay for provided id                                               |id, overlaySettings?|
-   |hide             | Remove the provided native element of for the component with provided id        |id          |
-   |hideAll          | Remove the all native elements and hides the overlay                            |-           |
+   |show             | Shows the overlay for provided id                                               |id          |
+   |hide             | Hides the overlay for provided id                                               |id          |
+   |hideAll          | Hides all overlays                                                              |-           |
+   |detach           | Remove the provided native element of for the component with provided id        |id          |
+   |detachAll        | Remove the all native elements                                                  |-           |
    |reposition       | Repositions the native element of the component with provided id                |id          |
    |setOffset        | Repositions the component in the horizontal and/or vertical directions.         |id, deltaX, deltaY |
 
@@ -179,8 +182,8 @@ Developers are able to show a Component or ElementRef at desired position.
    | Name                        | Description                                                         | Parameters |
    |-----------------------------|---------------------------------------------------------------------|------------|
    |getPointFromPositionsSettings| Calculates the point from which the overlay should start showing    |settings    |
-|createAbsoluteOverlaySettings| Creates overlay settings with global or container position strategy based on a preset position settings    |position?, outlet?|
-|createRelativeOverlaySettings| Creates overlay settings with auto, connected or elastic position strategy based on a preset position settings    |target, strategy?, position?|
+   |createAbsoluteOverlaySettings| Creates overlay settings with global or container position strategy based on a preset position settings    |position?, outlet?|
+   |createRelativeOverlaySettings| Creates overlay settings with auto, connected or elastic position strategy based on a preset position settings    |target, strategy?, position?|
 
 ### Events
 
@@ -190,7 +193,6 @@ Developers are able to show a Component or ElementRef at desired position.
 | Name        | Description                                   | Cancelable | Parameters |
 |-------------|-----------------------------------------------|------------|------------|
 |onOpening    | Emitted before overlay shows                  | true       |            |
-|onPositioned | Emitted after overlay's content is positioned | false      |            |
 |onOpened     | Emitted after overlay shows                   | false      |            |
 |onClosing    | Emitted before overlay hides                  | true       |            |
 |onClosed     | Emitted after overlay hides                   | false      |            |

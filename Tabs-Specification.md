@@ -33,7 +33,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-panel` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxTabHeaderIcon` and `igxTabHeaderLabel` directives are exposed for styling the tab header icon and label. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
+`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-content` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxTabHeaderIcon` and `igxTabHeaderLabel` directives are exposed for styling the tab header icon and label. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
 
 Tabs are ordered in a single row above their associated content. 
 
@@ -44,25 +44,25 @@ Tabs are ordered in a single row above their associated content.
         <igx-icon igxTabHeaderIcon>folder</igx-icon>
         <span igxTabHeaderLabel>Tab 1</span>
     </igx-tab-header>
-    <igx-tab-panel>
+    <igx-tab-content>
         <h1>Tab 1 Content</h1>
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    </igx-tab-panel>
+    </igx-tab-content>
   </igx-tab-item>
   <igx-tab-item>
     <igx-tab-header>
         <igx-icon igxTabHeaderIcon>folder</igx-icon>
         <span igxTabHeaderLabel>Tab 2</span>
     </igx-tab-header>
-    <igx-tab-panel>
+    <igx-tab-content>
         <h1>Tab 2 Content</h1>
         <p>Lorem ipsum dolor sit amet...</p>
-    </igx-tab-panel>
+    </igx-tab-content>
   </igx-tab-item>
 </igx-tabs>
 ```
 
-The `igx-tabs` component could also be used as a tab strip integrated with routing. In this scenario tab panels are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
+The `igx-tabs` component could also be used as a tab strip integrated with routing. In this scenario tab contents are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
 
 ```html
 <igx-tabs>
@@ -131,7 +131,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to display multiple tab items with their associate panels in a tabs component.
+ - Story 1: As a developer, I want to display multiple tab items with their associated contents in a tabs component.
  - Story 2: As a developer, I want to customize each tab header with a label, an icon, or both.
  - Story 3: As a developer, I want to have the option to set the currently selected tab item through code.
  - Story 4: As a developer, I want to be able to choose between 4 modes of tab header alignments:
@@ -142,7 +142,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 
    If the alignment is not **justify** and the tab headers don't fit in the available width for the tabs container it can be scrolled (left and right scroll buttons/left and right swipe/mousewheel) to show the tabs that are not in view.
 
- - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' panels.
+ - Story 5: As a developer, I want to have the option to disable and enable the animation of the transition of the tabs' contents.
  - Story 6: As a developer, I want to template the tab header with a suffix icon to let the user "Close" that tab (closing tab is application logic).
  - Story 7: As a developer, I want to be able to disable certain tabs.
  - Story 8: As a developer, I want to be able to set the number of displayed tab items.
@@ -252,7 +252,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 
 |Keys|Description|
 |----|-----------|
-| Tab | When the focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tabpanel element|
+| Tab | When the focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tab content element|
 | Right Arrow | Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
 |Left Arrow| Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
 |Home| 	Moves focus to the first tab and activates it.|
@@ -290,7 +290,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 ### IgxTabHeaderComponent
 _(No public API)_
 
-### IgxTabPanelComponent
+### IgxTabContentComponent
 _(No public API)_
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
@@ -305,12 +305,12 @@ _(No public API)_
 
 - Roles:
 	- Tabs has `tabs` role.
-	- Tab panel has `tabpanel` role.
+	- Tab content has `tabpanel` role.
 	- Tab header has `tab` role.
     - Tab headers container has `tablist` role.
 - Attributes: 
-	- Include `aria-controls` on the tab header to link it to its panel.
-    - Include `aria-labelledby` on the tab panel to link it to its header.
+	- Include `aria-controls` on the tab header to link it to its content.
+    - Include `aria-labelledby` on the tab content to link it to its header.
 	- Include `aria-selected` on the tab header.
 
 > **RTL Support**

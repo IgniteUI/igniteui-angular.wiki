@@ -33,7 +33,7 @@
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-bottom-nav` component is used to organize and switch between panels (app screens/modes). It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-panel` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the header. The `igx-bottom-nav-header` contains an icon and/or a label. A badge can be placed on the `igx-bottom-nav-header` e.g. to indicate changes/update/notifications related to its respective screen/mode. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the header icon and label.
+`igx-bottom-nav` component is used to organize and switch between contents (app screens/modes). It contains `igx-bottom-nav-item` components. The `igx-bottom-nav-item` component is a wrapper for `igx-bottom-nav-content` and `igx-bottom-nav-header` components that will represent respectively the container for the data and the header. The `igx-bottom-nav-header` contains an icon and/or a label. A badge can be placed on the `igx-bottom-nav-header` e.g. to indicate changes/update/notifications related to its respective screen/mode. The `igxBottomNavHeaderIcon` and `igxBottomNavHeaderLabel` directives are exposed for styling the header icon and label.
 
 ```html
 <igx-bottom-nav>
@@ -42,25 +42,25 @@
             <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
             <span igxBottomNavHeaderLabel>Tab 1</span>
         </igx-bottom-nav-header>
-        <igx-bottom-nav-panel>
+        <igx-bottom-nav-content>
             <h1>Tab 1 Content</h1>
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </igx-bottom-nav-panel>
+        </igx-bottom-nav-content>
     <igx-bottom-nav-item>
     <igx-bottom-nav-item>
         <igx-bottom-nav-header>
             <igx-icon igxBottomNavHeaderIcon>folder</igx-icon>
             <span igxBottomNavHeaderLabel>Tab 2</span>
         </igx-bottom-nav-header>
-        <igx-bottom-nav-panel>
+        <igx-bottom-nav-content>
             <h1>Tab 2 Content</h1>
     	    <p>Lorem ipsum dolor sit amet...</p>
-        </igx-bottom-nav-panel>
+        </igx-bottom-nav-content>
     <igx-bottom-nav-item>
 </igx-bottom-nav>
 ```
 
-The `igx-bottom-nav` component could also be used as a tab strip integrated with routing. In this scenario, tab panels are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
+The `igx-bottom-nav` component could also be used as a tab strip integrated with routing. In this scenario, tab contents are not defined. The component is not tied to any particular router. The following code snippet demonstrates an integration with the Angular router:
 
 ```html
 <router-outlet></router-outlet>
@@ -114,9 +114,9 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 <!-- 2. Alignment of bottom-nav items should be configurable. -->
 2. Bottom-nav items can be disabled if necessary.
 3. Bottom-nav items are templatable with an icon and label elements.
-4. The bottom-nav panel may contain arbitrary HTML content.
-5. A bottom-nav panel is selectable upon user interaction with the corresponding bottom-nav item.
-6. Items and their respective panels are in sync with regard to their state: selected/disabled.
+4. The bottom-nav content may contain arbitrary HTML content.
+5. A bottom-nav content is selectable upon user interaction with the corresponding bottom-nav item.
+6. Items and their respective contents are in sync with regard to their state: selected/disabled.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -124,12 +124,12 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to display multiple bottom nav items (3-5) with their associate panels in a bottom nav component.
+ - Story 1: As a developer, I want to display multiple bottom nav items (3-5) with their associated contents in a bottom nav component.
  - Story 2: As a developer, I want to customize each bottom nav header with:
    *	Label - should fit on a single line. If the text is longer then it wraps to a second line before it’s truncated (three points at the end)
    *	Icon
    *	Label and icon - the label is one line only (should fit the width of the respective header container) and is placed just below the icon
- - Story 3: As a developer, I want to indicate updates in a panel via a badge shown in the header of the respective item (simple badge/badge with the numerical value of the updates).
+ - Story 3: As a developer, I want to indicate updates in a tab item via a badge shown in the header of the respective item (simple badge/badge with the numerical value of the updates).
  - Story 4: As a developer, I want to have the option to set the currently selected bottom nav item through code.
  - Story 5: As a developer, I want to enable/disable the animation for the transition of the content of the bottom nav items.
  - Story 6: As a developer, I want to be able to disable certain bottom nav items.
@@ -137,10 +137,10 @@ The `igx-bottom-nav` component could also be used as a tab strip integrated with
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to navigate between panels upon clicking on the header of a bottom nav item.
+ - Story 1: As an end-user, I want to navigate between contents upon clicking on the header of a bottom nav item.
  - Story 2: As an end-user, I want to be able to visually differentiate active, inactive, and disabled items.
- - Story 3: As an end-user, I want to have clarity about which panel each bottom nav header would lead me to e.g. clear labeling with icon and/or text.
- - Story 4: As an end-user, I want to be notified of updates related to one or more of the panels in the bottom nav via its headers.
+ - Story 3: As an end-user, I want to have clarity about which content each bottom nav header would lead me to e.g. clear labeling with icon and/or text.
+ - Story 4: As an end-user, I want to be notified of updates related to one or more of the contents in the bottom nav via its headers.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -219,7 +219,7 @@ An item with a truncated label
 ### IgxBottomNavHeaderComponent
 _(No public API)_
 
-### IgxBottomNavPanelComponent
+### IgxBottomNavContentComponent
 _(No public API)_
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
@@ -234,12 +234,12 @@ _(No public API)_
 
 - Roles:
 	- Bottom-nav has `tabs` role.
-	- Panel has `tabpanel` role.
-	- Header has `tab` role.
+	- Bottom-nav content has `tabpanel` role.
+	- Bottom-nav header has `tab` role.
     - Headers container has `tablist` role.
 - Attributes: 
-	- Include `aria-controls` on the header to link it to its panel.
-    - Include `aria-labelledby` on the panel to link it to its header.
+	- Include `aria-controls` on the header to link it to its content.
+    - Include `aria-labelledby` on the content to link it to its header.
 	- Include `aria-selected` on the header.
 
 > **RTL Support**

@@ -11,7 +11,7 @@
     - [Scrolling](#scrolling)
 - [Row editing](#row-editing)
     - [Transactions](#transactions)
-    - [Navigation](#navigation)
+    - [Navigation](#behavior-navigation-and-interaction-with-other-features)
     - [Additional Keyboard Navigation Scenarios](#additional-keyboard-navigation-scenarios)
     - [Test Scenarios](#test-scenarios)
 - [Event arguments and sequence](#event-arguments-and-sequence)
@@ -144,7 +144,10 @@ See [Event arguments and sequence](#event-arguments-and-sequence) for more detai
 
 
 # Row Editing
-![Editing](https://user-images.githubusercontent.com/1702064/45551682-5d21ac00-b837-11e8-846c-f84e7152e332.png)
+![Editing](https://i.ibb.co/HGTDjD0/edit1.png)
+
+When row editing is enabled for a grid that has some of its columns defined as not editable, within the row edit UI their content is displayed in a grayed-out / disabled style. Text, numbers and icons are shown in grays.500 color and boolean columns will show a disabled checkbox in on/off state depending on the value from the data source.
+![Not Editable Fields](https://i.ibb.co/Q8RZGkN/edit2.png)
 
 ### Inputs:
 `rowEditable` - enables/disables row editing overlay. If rowEditable is enabled then all columns that have field property defined, unless primaryKey, will be editable, even though the editable property is not defined for them.
