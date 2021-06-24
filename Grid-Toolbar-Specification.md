@@ -50,6 +50,7 @@
 |     0.3 | Danail Marinov      | Jun 13, 2019  | Update Dev stories and Display Density                                |
 |     2.0 | Stefan Ivanov       | Jul 6, 2020   | Adding improved stories and UI for exporting & updating spec template |
 |     3.0 | Radoslav Karaivanov | Sept 16, 2020 | Toolbar refactoring                                                   |
+|     3.1 | Zdravko Kolev       | July 24, 2021 | Expose overlaySettings per action                                     |
 
 ## Overview
 The toolbar provides a container component located at the top of the Grid and containing default grid related interactions
@@ -107,6 +108,30 @@ Provide a way for users to centralize grid related UI and interactions.
 4. Ability to reorder the zones of the toolbar (additional support for RTL)
 5. The toolbar is static in relation to the virtualized grid body. That is if a horizontal scroll
 is present, it won't scroll the toolbar itself.
+6. Ability to change the overlay setting for each action (`hiding` | `pinning` | `advanced filtering` | `exporter`)
+
+```html
+<igx-grid-toolbar-actions>
+    <igx-grid-toolbar-pinning [overlaySettings]="overlaySettingsGlobal"></igx-grid-toolbar-pinning>
+    <igx-grid-toolbar-hiding [overlaySettings]="overlaySettingsAuto"></igx-grid-toolbar-hiding>
+    <igx-grid-toolbar-advanced-filtering [overlaySettings]="overlaySettingsGlobal"></igx-grid-toolbar-advanced-filtering>
+    <igx-grid-toolbar-exporter [overlaySettings]="overlaySettingsElastic" [exportCSV]="csv" [exportExcel]="excel">
+    </igx-grid-toolbar-exporter>
+</igx-grid-toolbar-actions>
+```
+
+```ts
+public positionStrategyGlobal = new GlobalPositionStrategy({
+    openAnimation: scaleInCenter,
+    closeAnimation: scaleOutCenter
+});
+public overlaySettingsGlobal = {
+    positionStrategy: this.positionStrategyGlobal,
+    scrollStrategy: new AbsoluteScrollStrategy(),
+    modal: true,
+    closeOnEscape: true
+};
+```
 
 ### Developer Stories
 * As a developer, I want the toolbar not to be scrollable even when the grid has horizontal scrollbars so that all functionalities it contains are always visible.
@@ -191,6 +216,13 @@ When triggering an export of the grid via the toolbar, the export button should 
 </igx-grid>
 ```
 
+* enabling different overlay settings
+```html
+ <igx-grid-toolbar-actions>
+    <igx-grid-toolbar-pinning [overlaySettings]="overlaySettingsGlobal"></igx-grid-toolbar-pinning>
+    <igx-grid-toolbar-hiding [overlaySettings]="overlaySettingsAuto"></igx-grid-toolbar-hiding>
+    ...
+```
 ### Localization
 Given that all of the components of the toolbar now can be templated, developers can use
 the default Angular mechanism for localization/globalization.
