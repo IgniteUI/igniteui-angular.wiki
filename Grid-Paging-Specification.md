@@ -19,9 +19,10 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User            | Date              | Notes                   |
-| --------: | --------------- | ----------------- | ----------------------- |
-| 0.1       | Danail Marinov  | July 3, 2019      | Initial draft           |
+| Version   | User            | Date              | Notes                      |
+| --------: | --------------- | ----------------- | -------------------------- |
+| 0.1       | Danail Marinov  | July 3, 2019      | Initial draft              |
+| 1.0       | Zdravko Kolev   | June 28, 2021     | Paginator template changes |
 
 
 - [ ] Stefan Ivanov | Date:
@@ -60,6 +61,36 @@ As a developer:
 
 The Grid Paging component is attached to the Grid bottom and if the Grid includes Summary, then Paging row is placed after the Summaries. **As an end user, I can change the number of records displayed per page through the dropdown that by default is positioned in the left end of the Paging row. As an end user, I can move to the first/last or next/previous page through the icon buttons that are by default placed in the right end of the Paging row.**//**this part duplicates the stories I'd remove it from here** Changing the number of rows displayed per page may result in change of the total number of Grid pages. The number of pages depends on the total number of grid rows and the rows displayed per page.
 
+The Grid Paging component allows you to define a custom content, as it is shown in the example below:
+
+```html
+<igx-paginator [totalRecords]='20'>
+    <igx-paginator-content>
+        <div id="numberPager">
+            <button [disabled]="paginator.isFirstPage" (click)="paginator.previousPage()" igxButton="flat">
+                PREV
+            </button>
+            <span>
+               Page {{paginator.page}} of {{paginator.totalPages}}
+            </span>
+            <button [disabled]="paginator.isLastPage" (click)="paginator.nextPage()" igxButton="flat">
+                NEXT
+            </button>
+        </div>
+    </igx-paginator-content>
+</igx-paginator>
+```
+
+There are two new components that can be used as predefined solutions for a *page size select element* and *page navigation*.
+
+```html
+<igx-paginator #pag [totalRecords]='20'>
+    <igx-paginator-content>
+        <igx-page-size></igx-page-size>
+        <igx-page-nav></igx-page-nav>
+    </igx-paginator-content>
+</igx-paginator>
+```
 
 **4.2 Display density - Comfortable, Cozy and Compact**
 
@@ -88,7 +119,12 @@ If paging is integrated with Hierarchical Grid, then each grid (that have at lea
 
 <a href="https://ibb.co/dBxbv22"><img src="https://i.ibb.co/b1DHVBB/Hierarhical-Grid-1.png" alt="Hierarhical-Grid-1" border="0"></a>
 
-
+#### <a name='api'>4.6 API</a>
+##### Events
+- *perPageChange* - Emitted when `perPage` property value of the paginator is changed.
+- *pageChange* - Emitted after the current page is changed.
+- *paging* - Cancellable - Emitted before paging is performed.
+- *pagingDone* - Emitted after paging is performed.
 ### Acceptance criteria 
 
 ## <a name='aria-support'>5. ARIA Support</a>
