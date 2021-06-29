@@ -1,22 +1,45 @@
-Avatar is an image defining identity for an app element.
+# Avatar Specification 
 
-## Objectives
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
+
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+**Stefan Ivanov**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Simeon Simeonov | Date: 
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date: 
+
+## Revision History
+
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+| 1       | Stefan Ivanov                      | Date  29 Jun 2021 | Update spec template                      |
+
+## <a name='overview'>1. Overview</a>
+
+Avatar is used as a circular or square representation of the user identity typically in a user profile.
+
+### Objectives
 It is providing API for the most common use cases, leaving maximum flexibility in developer hands. It follows the mobile-first approach and should be suitable for hybrid applications. 
 
-## User Stories 
-### Developer
+### Acceptance criteria 
 
-As a developer I want to be able to provide a way to display certain image, initials or icon as avatar. Using [ ] binding.
-
-```html
-<igx-avatar initials="ZK" width="100" roundShape="true" bgColor="#ff6978">
-</igx-avatar>
-```
-
-### End user
-As an end user, I want to be given a visual representation of certain image, initials or icon.
-
-## Acceptance criteria 
 1. Have avatar that shows image. 
 2. Have avatar that shows initials as image. 
 3. Have avatar that shows *icon as image*. 
@@ -26,7 +49,26 @@ As an end user, I want to be given a visual representation of certain image, ini
 7. The avatar should have the ability to set *initials* background color. 
 8. The avatar should have the ability to set *rounded shape*.
 
-## Functionality
+## <a name='user-stories'>2. User Stories</a>
+
+**Developer stories:**
+
+ - Story 1: As a developer, I want to be able to provide a way to display a certain image, initials, or icon as avatar. Using [ ] binding.
+
+```html
+<igx-avatar initials="ZK" width="100" roundShape="true" bgColor="#ff6978">
+</igx-avatar>
+```
+ - Story 2: As a developer, I want to be able to show avatars in different sizes e.g. larger ones for profile screens and smaller ones for list items and toolbars.
+ - Story 3: As a developer, I want to be able to choose between the circular and square shapes of the avatar.
+ - Story 4: As a developer, I want to be able to customize the avatar giving different combinations of colors for background and foreground elements.
+
+**End-user stories:**
+
+ - Story 1: As an end-user, I want to be shown a visual representation of me as a user via an image, initials, or icon.
+
+## <a name='functionality'>3. Functionality</a>
+
 ### End User Experience 
 The avatar should always display image, initials or icon.
 ### Developer Experience
