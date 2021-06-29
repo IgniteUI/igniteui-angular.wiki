@@ -69,9 +69,12 @@ It is providing API for the most common use cases, leaving maximum flexibility i
 
 ## <a name='functionality'>3. Functionality</a>
 
-### End User Experience 
-The avatar should always display image, initials or icon.
-### Developer Experience
+3.1. End-User Experience 
+
+The avatar should always display image, initials or icon. It comes in a circle or square shape with 3 different sizes (*small*, *medium* or *large*).
+
+3.2. Developer Experience 
+
 `initials`: Set the initials that should be shown by the avatar.
 
 `roundShape`: Change the type of the Avatar, by using roundShape the avatar will look like circle or square.  
@@ -86,31 +89,36 @@ The avatar should always display image, initials or icon.
 
 `size`: Set the size of the avatar to either *small*, *medium* or *large*.
 
-### User Interface 
-The end user interface consists of:
- 
-1. Image, initials or icon representation of the avatar
+3.5. API
 
-2. In a circle or square shape.
+### Options
 
-3. With 3 different sizes (*small*, *medium* or *large*).
-
-
-### API
 You should be able to configure the `igx-avatar` by passing an Options object to it.
-* `Properties`
- * `src` - Set the image source of the avatar.
- * `initials` - Set the initials of the avatar.
- * `icon` - Set the icon of the avatar. Currently all icons from the material icon set are supported. Not applicable for initals and image avatars.
- * `bgColor` - Set the background color of initials or icon avatars.
- * `color` - Set the color of initilas or icon avatars. (*optional*)
- * `roundShape` - Set the shape of the avatar to circle. The default shape is square.
- * `size` - Set the size of the avatar to either *small*, *medium* or *large*.
-* Methods Internal 
- * `generateInitials()` - Create canvas element
- * `isRounded()` - Check the rounded property and return Boolean
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| `src` | Set the image source of the avatar |  |  |  |
+| `initials` | Set the initials of the avatar |  |  |  |
+| `icon` | Set the icon of the avatar |  |  |  |
+| `bgColor` | Set the background color of initials or icon avatars |  |  |  |
+| `color` | Set the color of initilas or icon avatars |  |  |  |
+| `roundShape` | Set the shape of the avatar to circle |  | square |  |
+| `size` | Set the size of the avatar |  |  | *small*, *medium* or *large* |
 
-### ARIA support
+### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+| `generateInitials()` | Create canvas element |  |  |
+| `isRounded()` | Check the rounded property | Boolean |  |
+
+## <a name='test-scenarios'>4. Test Scenarios</a>
+
+**Automation**
+* Scenario 1:
+* scenario 2:
+
+## <a name='accessibility'>5. Accessibility</a>
+
 * `Roles`: 
  * role="img". https://www.w3.org/TR/wai-aria/roles#img
 * `Attributes`: 
