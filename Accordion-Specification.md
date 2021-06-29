@@ -136,12 +136,14 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 | expandAll | Expands all collapsed expansion panels when `singleBranchExpand === false` | `void` | N/A |
 
 ### Events
-|Name|Description|Cancelable|Parameters|
+|Name|Description|Cancelable|Interface|
 |--|--|--|--|
-| panelExpanded | Re-emits the `IgxExpansionPanel.contentExpanded` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
-| panelCollapsed | Re-emits the `IgxExpansionPanel.contentCollapsed` event. | `false` | `{ owner: IgxExpansionPanel, event?: Event }` |
-| panelExpanding | Re-emits the `IgxExpansionPanel.contentExpanding` event. | `true` | `{ owner: IgxExpansionPanel, event?: Event }` |
-| panelCollapsing | Re-emits the `IgxExpansionPanel.contentCollapsing` event. | `true` | `{ owner: IgxExpansionPanel, event?: Event }` |
+| panelExpanded | Re-emits the `IgxExpansionPanel.contentExpanded` event. | `false` | `IAccordionEventArgs` |
+| panelCollapsed | Re-emits the `IgxExpansionPanel.contentCollapsed` event. | `false` | `IAccordionEventArgs` |
+| panelExpanding | Re-emits the `IgxExpansionPanel.contentExpanding` event. | `true` | `IAccordionCancelableEventArgs` |
+| panelCollapsing | Re-emits the `IgxExpansionPanel.contentCollapsing` event. | `true` | `IAccordionCancelableEventArgs` |
+
+Notes: All '-ing' events interfaces will extend `IExpansionPanelCancelableEventArgs` and all '-ed' events interfaces will extend `IExpansionPanelEventArgs`
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 ### Basic
