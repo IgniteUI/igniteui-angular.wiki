@@ -13,12 +13,11 @@
 ### Owned by
 **Team Name**
 
-**Developer Name**
+**Silvia Ivanova**
 
 **Stefan Ivanov**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
 - [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
