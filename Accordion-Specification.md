@@ -122,7 +122,7 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 ### Properties
 
 |Name|Description|Type|Default value|
-|--|--|--|--|--|
+|--|--|--|--|
 | id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' |
 | singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` |
 | animationSettings | Animation settings that **override** all single animations passed to underlying panels | `AnimationSettings` | `null` |
