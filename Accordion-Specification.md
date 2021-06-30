@@ -121,11 +121,11 @@ The Accordion comes with the built-in styling from the Expansion Panel. The only
 
 ### Properties
 
-|Name|Description|Type|Default value|Valid values|
+|Name|Description|Type|Default value|
 |--|--|--|--|--|
-| id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' | N/A |
-| singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` | `false \| true` |
-| animationSettings | Animation settings that **override** all single animations passed to underlying panels | `AnimationSettings` | `null` | N/A |
+| id | The id of the accordion. Bound to `attr.id` | `string` | 'accordion-${iter}' |
+| singleBranchExpand | How the accordion handles panel expansion | `boolean` | `false` |
+| animationSettings | Animation settings that **override** all single animations passed to underlying panels | `AnimationSettings` | `null` |
 
 
 ### Methods
@@ -156,10 +156,10 @@ Notes: All '-ing' events interfaces will extend `IExpansionPanelCancelableEventA
 ### Expand/Collapse
 - Should update the current expansion state when collapseAll is invoked.
 - Should update the current expansion state when expandAll is invoked.
-- Should be able to expand only one panel when singleBranchExpand is set to 'true'
-- Should be able to expand multiple panels when singleBranchExpand is set to 'false'
+- Should be able to expand only one panel when singleBranchExpand is set to `true`
+- Should be able to expand multiple panels when singleBranchExpand is set to `false`
 - Should emit ing and ed events when expand panel state is toggled
-- Should preserve expanded panel when singleBranchExpand is changed from 'false' to 'true'
+- Should preserve expanded panel when singleBranchExpand is changed from `false` to `true`
 
 ### Keyboard Navigation
 - Should navigate to first (if the focus is before accordion)/next panel on TAB key press
@@ -169,7 +169,7 @@ Notes: All '-ing' events interfaces will extend `IExpansionPanelCancelableEventA
 - Should navigate between direct child panels only (nested accordion scenario)
 - Should expand the focused panel on ALT + Arrow Down key press
 - Should collapse the focused panel on ALT + Arrow Up key press
-- Should expand all panels when singleBranchExpand is 'false' on Shift + Alt + Arrow Down key press
+- Should expand all panels when singleBranchExpand is `false` on Shift + Alt + Arrow Down key press
 - Should collapse all panels on Shift + Alt + Arrow Up key press
 - Should navigate to first panel on Home key press
 - Should navigate to last panel on End key press
