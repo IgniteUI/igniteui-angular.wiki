@@ -78,7 +78,7 @@ The avatar should always display image, initials or icon. It comes in a circle o
 
 `roundShape`: Change the type of the Avatar, by using roundShape the avatar will look like circle or square.  
 
-`bgColor`: Set the background corner of the initials or icon avatars.
+`bgColor`: Set the background color of the initials or icon avatars.
 
 `color`: Set the color of the initials or icon avatars.
 
