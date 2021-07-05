@@ -1,4 +1,37 @@
-## Overview
+# Badge Specification 
+
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
+
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+**Stefan Ivanov**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Simeon Simeonov | Date: 
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date: 
+
+## Revision History
+
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+| 1       | Stefan Ivanov                      | 5 Jul 2021        | Update spec format                        |
+
+## <a name='overview'>1. Overview</a>
 `igx-badge` is a circular-shaped component, usually used to indicate that there is an update on status of the item related to (such as avatar, navigation menu, list item or anywhere else in an app where some active indication is required).
 
 ```html
