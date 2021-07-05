@@ -95,13 +95,13 @@ The avatar should always display image, initials or icon. It comes in a circle o
 You should be able to configure the `igx-avatar` by passing an Options object to it.
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| `src` | Set the image source of the avatar |  |  |  |
-| `initials` | Set the initials of the avatar |  |  |  |
-| `icon` | Set the icon of the avatar |  |  |  |
-| `bgColor` | Set the background color of initials or icon avatars |  |  |  |
-| `color` | Set the color of initilas or icon avatars |  |  |  |
-| `roundShape` | Set the shape of the avatar to circle |  | square |  |
-| `size` | Set the size of the avatar |  |  | *small*, *medium* or *large* |
+| `src` | Set the image source of the avatar | string |  |  |
+| `initials` | Set the initials of the avatar | string |  |  |
+| `icon` | Set the icon of the avatar | string |  |  |
+| `bgColor` | Set the background color of initials or icon avatars | string |  |  |
+| `color` | Set the color of initilas or icon avatars | string |  |  |
+| `roundShape` | Set the shape of the avatar to circle | boolean | false |  |
+| `size` | Set the size of the avatar | string |  | *small*, *medium* or *large* |
 
 ### Methods
 
