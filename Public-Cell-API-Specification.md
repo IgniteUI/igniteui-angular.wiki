@@ -4,7 +4,6 @@
 
 1. [Task](#task)
 2. [Overview](#overview)
-3. Integration
 3. [Implementation](#implementation)
 4. [Limitations](#limitation)
 5. [Changes](#changes)
