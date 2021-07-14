@@ -10,6 +10,11 @@
 5. [Changes](#changes)
 6. [Test plan](#tests)
 
+- [ ] Konstantin Dinev | Date:
+- [ ] Radosvlav Karaivanov | Date:
+- [ ] Radoslav Mirchev | Date:
+- [ ] Stefan Ivanov | Date:
+
 ## Revision History
 
 | Version | User             | Date              | Notes                                     |
