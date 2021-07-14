@@ -61,7 +61,7 @@ export interface CellType {
 }
 ```
 
-2. Implement the new façade classes, which should implement the interface. This façade class takes the row and column indexes as parameter in the constructor, along with the corresponding grid component.
+2. Implement the new façade classes, which should implement the interface. This façade class takes the row index and column field as parameters in the constructor, along with the corresponding grid component.
 
 `IgxGridCell` implements the interface `CellType`.
 
