@@ -29,7 +29,7 @@ As a solution, a new row-like interface should be exposed by the grids as the ty
 
 `IgxGridRow`, `IgxTreeGridRow` and `IgxHierarchicalGridRow` are the new classes, which implement the new interface. These classes act as a façade for the corresponding row components: `IgxGridRowComponent`, `IgxTreeGridRowComponent`, `IgxHierarchicalGridRowComponent`. (see below).
 
-`getRowByIndex` and `getRowByKey` now should not depend on what is there in the virtualization container. Instead, they depend on the data that populates the current page of the grid. This also includes the pinned rows, groupby rows and summary rows.
+`getRowByIndex` and `getRowByKey` now should not depend on what is there in the virtualization container. This also includes the pinned rows, groupby rows and summary rows.
 
 Internal functionalities and tests that depend on the rows DOM elements are changed to use `gridAPI.get_row_by_index` or `gridAPI.get_row_by_key` to work. Internal functionalities and tests that depend on the rows public API, continue use the public `getRowByIndex` and `getRowByKey`.
 

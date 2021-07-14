@@ -41,14 +41,20 @@
 * [Row Pinning](https://github.com/IgniteUI/igniteui-angular/wiki/Row-Pinning)
 * [Interaction Directives](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Interaction-Directives)
 * [Grid Add Row](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Add-Row)
+* [Grid Public Row](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Row-API-Specification)
+* [Grid Public Cell](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Cell-API-Specification)
 ***
 
 #### igxTreeGrid
 * [Tree Grid](/IgniteUI/igniteui-angular/wiki/igxTreeGrid-Specification)
+* [Grid Public Row](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Row-API-Specification)
+* [Grid Public Cell](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Cell-API-Specification)
 ***
 
 #### igxHierarchicalGrid
 * [Hierarchical Grid](/IgniteUI/igniteui-angular/wiki/Hierarchical-Grid-Specification)
+* [Grid Public Row](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Row-API-Specification)
+* [Grid Public Cell](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Cell-API-Specification)
 ***
 
 * [Filtering](/IgniteUI/igniteui-angular/wiki/Filtering-Specification)
