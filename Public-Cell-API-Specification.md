@@ -49,7 +49,9 @@ Internal functionalities and tests that depend on the cells DOM elements are cha
  - `getCellByKey`
 
  ```typescript
- const firstCell: CellType = grid.getCellByColumn(rowIndex, field);
+ const cell: CellType = grid.getCellByColumn(rowIndex, field);
+ const cell: CellType = grid.getCellByKey(rowID, field);
+ const cell: CellType = grid.getCellByColumnVisibleIndex(rowIndex, columnIndex);
  ```
 
 ## <a name='implementation'>3. Implementation</a>
