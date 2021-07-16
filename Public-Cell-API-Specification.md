@@ -31,21 +31,26 @@ As a solution, a new cell-like interface should be exposed by the grids as the t
 
 ## <a name='overview'>2. Overview</a>
 
-`IgxGridCell` is a new class, which implement the new `CellType` interface. ThesThise class act as a façade for the corresponding cell components: `IgxGridCellComponent`
-`IgxTreeGridCellComponent`
-`IgxHierarchicalGridCellwComponent`.
+`IgxGridCell` is a new class, which implement the new `CellType` interface. ThesThise class act as a façade for the corresponding cell components: 
+- `IgxGridCellComponent`
+- `IgxTreeGridCellComponent`
+- `IgxHierarchicalGridCellwComponent`.
 
 `getCellByKey` and `getCellByColumn` and `getCellByColumnVisibleIndex` now should not depend on what is there in the virtualization container.
 
 Internal functionalities and tests that depend on the cells DOM elements are changed to use
-`gridAPI.get_cell_by_key`
- `gridAPI.get_cell_by_index` or
- `gridAPI.get_cell_by_visible_index` to work.
+- `gridAPI.get_cell_by_key`
+- `gridAPI.get_cell_by_index`
+- `gridAPI.get_cell_by_visible_index`
  
  Internal functionalities and tests that depend on the cells public API, continue use the public 
- `getCellByColumn` 
- `getCellByColumnVisibleIndex` and
- `getCellByKey` methods.
+ - `getCellByColumn` 
+ - `getCellByColumnVisibleIndex`
+ - `getCellByKey`
+
+ ```typescript
+ const firstCell: CellType = grid.getCellByColumn(rowIndex, field);
+ ```
 
 ## <a name='implementation'>3. Implementation</a>
 
@@ -89,7 +94,7 @@ export class IgxGridCell implements CellType {
 }
 ```
 
-3. 4. Make the public cell API’s work with instances of the new classes. Those instances are created on demand in corresponding calls:
+3. Make the public cell API’s work with instances of the new classes. Those instances are created on demand in corresponding calls:
 ```typescript
     public getCellByColumn(rowIndex: number, columnField: string): CellType {
         const row = this.getRowByIndex(rowIndex);
