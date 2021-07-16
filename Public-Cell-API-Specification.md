@@ -31,10 +31,21 @@ As a solution, a new cell-like interface should be exposed by the grids as the t
 
 ## <a name='overview'>2. Overview</a>
 
-`IgxGridCell` is a new class, which implement the new `CellType` interface. ThesThise class act as a façade for the corresponding cell components: `IgxGridCellComponent`, `IgxTreeGridCellComponent`, `IgxHierarchicalGridCellwComponent`. (see below).
+`IgxGridCell` is a new class, which implement the new `CellType` interface. ThesThise class act as a façade for the corresponding cell components: `IgxGridCellComponent`
+`IgxTreeGridCellComponent`
+`IgxHierarchicalGridCellwComponent`.
+
 `getCellByKey` and `getCellByColumn` and `getCellByColumnVisibleIndex` now should not depend on what is there in the virtualization container.
 
-Internal functionalities and tests that depend on the cells DOM elements are changed to use `gridAPI.get_cell_by_key` or `gridAPI.get_cell_by_index` or `gridAPI.get_cell_by_visible_index` to work. Internal functionalities and tests that depend on the cells public API, continue use the public `getCellByColumn`, `getCellByColumnVisibleIndex` and `getCellByKey` methods.
+Internal functionalities and tests that depend on the cells DOM elements are changed to use
+`gridAPI.get_cell_by_key`
+ `gridAPI.get_cell_by_index` or
+ `gridAPI.get_cell_by_visible_index` to work.
+ 
+ Internal functionalities and tests that depend on the cells public API, continue use the public 
+ `getCellByColumn` 
+ `getCellByColumnVisibleIndex` and
+ `getCellByKey` methods.
 
 ## <a name='implementation'>3. Implementation</a>
 
@@ -63,30 +74,14 @@ export interface CellType {
 ```typescript
 export class IgxGridCell implements CellType {
 	constructor(
-			grid: IgxGridBaseDirective | IgxGridComponent | IgxTreeGridComponent | IgxHierarchicalGridComponent,
-			row: number | RowType,
-			column: string | IgxColumnComponent);
+		grid: IgxGridBaseDirective | IgxGridComponent | IgxTreeGridComponent | IgxHierarchicalGridComponent,
+		row: number | RowType,
+		column: string | IgxColumnComponent);
 
-  	/**
-	 * Returns the row containing the cell.
-	 * ```typescript
-	 * let row = this.cell.row;
-	 * ```
-	 *
-	 * @memberof IgxGridCell
-	 */
 	public get row(): RowType {
 		return this._row || this.grid.createRow(this._rowIndex);
 	}
 
-	/**
-	 * Returns the column of the cell.
-	 * ```typescript
-	 * let column = this.cell.column;
-	 * ```
-	 *
-	 * @memberof IgxGridCell
-	 */
 	public get column(): IgxColumnComponent {
 		return this._column || this.grid.getColumnByName(this._columnField);
 	}
@@ -128,7 +123,7 @@ If at the given index there is a row different from data row, cell API will retu
 ## <a name='changes'>5. Behavioural changes</a>
 - `getCellByColumn` will now return an instance of `IgxGridCell`
 - `getCellByKey`will now return an instance of `IgxGridCell`
-- `getCellByColumnVisibleIndex` will now return an instance of `IgxGridCell`
+- `getCellByColumnVisibleIndex` will now return an instance of `IgxGridCell`, but is deprecated and will be removed in further versions.
 
 ## <a name='tests'>6. Test plan</a>
 There are currently many tests for all grids that use `getCellByKey`, `getCellByColumn` and `getCellByColumnVisibleIndex` and `row.cells` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the cell public API usage.
