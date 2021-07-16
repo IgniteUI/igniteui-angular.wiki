@@ -19,6 +19,7 @@
 | Version | User             | Date              | Notes                                     |
 |--------:|------------------|-------------------|-------------------------------------------|
 | 0.1     | Hristo Anastasov | July 14, 2021    | Initial Draft                             |
+| 0.2     | Hristo Anastasov | July 16, 2021    | API revision                              |
 
 ## <a name='task'>1. Task</a>
 
@@ -41,23 +42,17 @@ Internal functionalities and tests that depend on the cells DOM elements are cha
 
 ```typescript
 export interface CellType {
-	columnIndex: number;
-	visibleColumnIndex: number;
-	rowIndex: number;
 	value: any;
 	editValue: any;
 	selected: boolean;
 	editable: boolean;
 	editMode: boolean;
-	columnSelected: boolean;
 	column: IgxColumnComponent;
 	row: RowType;
-	rowData: any;
 	grid: IgxGridComponent | IgxTreeGridComponent | IgxHierarchicalGridComponent;
 	cellID: { rowID: any; columnID: number; rowIndex: number };
 	width: string;
 	update?: (value: any) => void;
-	setEditMode?: (value: boolean) => void;
 }
 ```
 
@@ -68,10 +63,9 @@ export interface CellType {
 ```typescript
 export class IgxGridCell implements CellType {
 	constructor(
-		public grid: IgxGridComponent | IgxTreeGridComponent | IgxHierarchicalGridComponent,
-		public rowIndex: number,
-		private columnField: string) {
-	}
+			grid: IgxGridBaseDirective | IgxGridComponent | IgxTreeGridComponent | IgxHierarchicalGridComponent,
+			row: number | RowType,
+			column: string | IgxColumnComponent);
 
   	/**
 	 * Returns the row containing the cell.
@@ -82,7 +76,7 @@ export class IgxGridCell implements CellType {
 	 * @memberof IgxGridCell
 	 */
 	public get row(): RowType {
-		return this.grid.createRow(this.rowIndex);
+		return this._row || this.grid.createRow(this._rowIndex);
 	}
 
 	/**
@@ -94,7 +88,7 @@ export class IgxGridCell implements CellType {
 	 * @memberof IgxGridCell
 	 */
 	public get column(): IgxColumnComponent {
-		return this.grid.getColumnByName(this.columnField);
+		return this._column || this.grid.getColumnByName(this._columnField);
 	}
   ...
 }
@@ -103,16 +97,10 @@ export class IgxGridCell implements CellType {
 3. 4. Make the public cell API’s work with instances of the new classes. Those instances are created on demand in corresponding calls:
 ```typescript
     public getCellByColumn(rowIndex: number, columnField: string): CellType {
+        const row = this.getRowByIndex(rowIndex);
         const column = this.columnList.find((col) => col.field === columnField);
-        if (column) {
+        if (row && row instanceof IgxGridRow && column) {
             return new IgxGridCell(this, rowIndex, columnField);
-        }
-    }
-
-    public getCellByColumnVisibleIndex(rowIndex: number, index: number): CellType {
-        const column = this.columnList.find((col) => col.visibleIndex === index);
-        if (column) {
-            return new IgxGridCell(this, rowIndex, column.field);
         }
     }
 
@@ -123,6 +111,15 @@ export class IgxGridCell implements CellType {
             return new IgxGridCell(this, row.index, columnField);
         }
     }
+
+    @DeprecateMethod('`getCellByColumnVisibleIndex` is deprecated. Use `getCellByColumn` or `getCellByKey` instead')
+    public getCellByColumnVisibleIndex(rowIndex: number, index: number): CellType {
+        const row = this.getRowByIndex(rowIndex);
+        const column = this.columnList.find((col) => col.visibleIndex === index);
+        if (row && row instanceof IgxGridRow && column) {
+            return new IgxGridCell(this, rowIndex, column.field);
+        }
+    }
 ```
 
 ## <a name='limitation'>4. Limitations</a>
@@ -130,8 +127,8 @@ If at the given index there is a row different from data row, cell API will retu
 
 ## <a name='changes'>5. Behavioural changes</a>
 - `getCellByColumn` will now return an instance of `IgxGridCell`
-- `getCellByColumnVisibleIndex` will now return an instance of `IgxGridCell`
 - `getCellByKey`will now return an instance of `IgxGridCell`
+- `getCellByColumnVisibleIndex` will now return an instance of `IgxGridCell`
 
 ## <a name='tests'>6. Test plan</a>
 There are currently many tests for all grids that use `getCellByKey`, `getCellByColumn` and `getCellByColumnVisibleIndex` and `row.cells` public APIs. Many of them verify correct rendering of the DOM elements, the rest of them verify the cell public API usage.
