@@ -22,7 +22,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Zdravko Kolev                      | Date  2  Feb 2017 | Initial Draft                             |
-| 2       | Stefan Ivanov                      | Date  20 Jul 2021 | Update Template, Add stories and test scenarios, Complete API |
+| 2       | Stefan Ivanov, Silvia Ivanova      | Date  20 Jul 2021 | Rewrite for completeness                  |
 
 
 
