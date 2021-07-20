@@ -97,7 +97,7 @@ There is no user interface for this feature.
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 | header | The header of the exported column. Can be modified by the developer, which will be reflected in the excel file, but it won't affect the grid in any way. | String | N/A | Any valid string |
-| columnIndex | The index of the column in the exported excel file. Modifications to this option won't affect the exported file | Number | N/A | Any valid Number greater than or equal to 0 |
+| columnIndex | The index of the column in the exported excel file. If the user explicitly sets a value, it will be reflected in the exported file | Number | N/A | Any valid Number greater than or equal to 0 |
 | cancel | Specifies whether the exporting of the column should be canceled | Boolean  | false | true/false |
 
 ## ExcelExportEndedEventArgs
