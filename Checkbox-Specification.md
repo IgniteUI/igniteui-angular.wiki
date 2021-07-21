@@ -108,9 +108,12 @@ You should be able to configure the `igx-checkbox` by setting its properties:
 | `checked` | Sets the initial state of the checkbox to `checked`| boolean | false |
 | `indeterminate` | Sets the initial state of the checkbox to `indeterminate` | boolean | false |
 | `disabled` | Sets the accessibility state of the checkbox | boolean | false |
-| `required` | Makes the checkbox a required field | boolean | false | `true` |
-| `invalid` | Sets the validity of the checkbox | boolean | false | `true` |
-| `label-position` | Sets the label postion of the checkbox | Before / After | after | `true` |
+| `disableRipple` | Enables/Disables the ripple effect | boolean | false |
+| `disableTransitions` | Sets/gets whether the checkbox should disable all css transitions | boolean | false |
+| `focused` | Sets/gets whether the checkbox component is on focus | boolean | false |
+| `readonly` | Sets/gets whether the checkbox is readonly | boolean | false |
+| `required` | Makes the checkbox a required field | boolean | false |
+| `label-position` | Sets the label postion of the checkbox | string | after |
 
 ### Events
 
