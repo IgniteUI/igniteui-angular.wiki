@@ -1,6 +1,38 @@
-`igx-checkbox` component provides capability make a binary choice for a certain condition. 
+# Checkbox Specification 
 
-## Objectives
+### Contents
+
+1. [Overview](#overview)
+2. [User Stories](#user-stories)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
+5. [Accessibility](#accessibility)
+
+### Owned by
+**Team Name**: Design and Web Development (DnD)
+
+**Developer**: Silvia Ivanova
+
+**Designer**: Stefan Ivanov
+
+### Requires approval from
+- [ ] Simeon Simeonov | Date: 
+
+### Signed off by
+- [ ] Product Owner: Radoslav Mirchev | Date: 
+- [ ] Radoslav Karaivanov | Date: 
+
+## Revision History
+
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+| 1       | Zdravko Kolev                      | Date  18 Feb 2017 | Initial spec                              |
+
+## <a name='overview'>1. Overview</a>
+
+The `<igc-checkbox>` component is used to provide a capability for making a binary choice for a certain condition. It follows the native browser checkbox element and behaves in the same way.
+
+### Objectives
 It is providing API for the most common use cases when it comes make a binary choice for a certain condition. It follows the native browser checkbox element and behaves in the same way.
 
 ```html
