@@ -31,7 +31,7 @@
 The `<igx-switch>` component is used to provide a capability for making a binary choice of a single settings option.
 
 ### Objectives
-It is providing API for the most common use cases when it comes make a binary choice for a certain condition. *Switch* takes on common visual properties of the radio button.
+It is providing API for the most common use cases when it comes make a binary choice for a certain condition.
 
 ### Acceptance criteria 
 
