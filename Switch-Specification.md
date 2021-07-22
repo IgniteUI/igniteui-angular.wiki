@@ -36,7 +36,7 @@ It is providing API for the most common use cases when it comes make a binary ch
 ### Acceptance criteria 
 
 1. The switch component should have a toggle visual representation.
-2. The switch component should have a clickable button.
+2. The switch component should have a clickable element and label.
 3. The switch component should be identifiable via a property, like name.
 4. The switch component should represent a unit of information, like value.
 5. The switch component should provide a way to be disabled.
