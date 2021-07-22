@@ -35,7 +35,7 @@
 The `<igx-checkbox>` component is used to provide a capability for making a binary choice for a certain condition. It follows the native browser checkbox element and behaves in the same way.
 
 ### Objectives
-It is providing API for the most common use cases when it comes to making a binary choice for a certain condition. It follows the native browser checkbox element and behaves in the same way.
+It is providing API for the most common use cases when it comes to making a binary choice for a certain condition.
 
 ### Acceptance criteria 
 
