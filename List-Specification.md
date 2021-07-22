@@ -131,10 +131,13 @@ A list consists of a single continuous column of tessellated sub-divisions of eq
 | Name | Description |
 | :--- | :--- |
 | *Event emitters* | *Notify for a change* |
-| onPanStateChange  | Triggered when pan gesture is executed on list item  |
-| onLeftPan  | Triggered when left pan gesture is executed on list item  |
-| onRightPan  | Triggered when right pan gesture is executed on list item  |
-| onItemClicked  | Triggered when a list item has been clicked  |
+| panStateChange  | Triggered when pan gesture is executed on list item  |
+| leftPan  | Triggered when left pan gesture is executed on list item  |
+| rightPan  | Triggered when right pan gesture is executed on list item  |
+| itemClicked  | Triggered when a list item has been clicked  |
+| startPan  | Triggered when start a pan gesture on list item  |
+| endPan  | Triggered when a pan gesture execution on list item has ended  |
+| resetPan  | Triggered when the pan end threshold not reached  |
 
 ## igx-list-item
 
