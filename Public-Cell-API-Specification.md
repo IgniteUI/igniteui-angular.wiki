@@ -31,7 +31,7 @@ As a solution, a new cell-like interface should be exposed by the grids as the t
 
 ## <a name='overview'>2. Overview</a>
 
-`IgxGridCell` is a new class, which implement the new `CellType` interface. ThesThise class act as a façade for the corresponding cell components: 
+`IgxGridCell` is a new class, which implement the new `CellType` interface. This class act as a façade for the corresponding cell components: 
 - `IgxGridCellComponent`
 - `IgxTreeGridCellComponent`
 - `IgxHierarchicalGridCellwComponent`.
