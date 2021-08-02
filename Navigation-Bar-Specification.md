@@ -4,25 +4,80 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [API](#api)
-4. [Test Scenarios](#test)
+3. [Functionality](#functionality)
+4. [Test Scenarios](#test-scenarios)
 5. [Accessibility](#accessibility)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+7. [References](#references)
+
+### Owned by
+**Team Name**
+
+**Developer Name**
+
+**Designer Name**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [ ] Design Manager Name | Date: 
+
+### Signed off by
+- [ ] Product Owner Name | Date: 
+- [ ] Platform Architect Name | Date: 
 
 ## Revision History
 
-| Version | User             | Date           | Notes                                     |
-|--------:|------------------|----------------|-------------------------------------------|
-|      |      |        |       |
-
-
-- [ ] Diyan Dimitrov   | Date:
-- [ ] Konstantin Dinev | Date:
-- [ ] Radoslav Mirchev | Date:
+| Version | Users                              | Date              | Notes                                     |
+|--------:|------------------------------------|-------------------|-------------------------------------------|
+| 1       | Zdravko, Stefan Ivanov, Anastas Staev | 2 Aug 2021     | Spec updated to latest template           |
 
 ## <a name='overview'>1. Overview</a>
 
-A navigation bar is used to facilitate parent-child like navigational patterns within an app. A nav bar is placed above the content in a header/toolbar.  
+A navigation bar is used to facilitate parent-child-like navigational patterns within an app. A navbar is placed above the content in a header/toolbar.  
 
+### Objectives
+
+The navbar should provide a templatable, toolbar-looking area at the top of your application screen to serve as an area for high level app navigation. It should provide a minimal API, focused on providing maximum flexibility for common use cases. The navbar should be created in a mobile-first approach but have a hybrid nature that works equally well on desktop and handheld devices.
+
+### Acceptance criteria 
+
+1.
+2.
+3.
+
+## <a name='user-stories'>2. User Stories</a>
+
+**Developer stories:**
+
+ - Story 1: As a developer, I want to define a page, so that I can specify where an action on the navbar would take the user to.
+ - Story 2: As a developer, I want to define a hierarchy, so that users always have a root page where they start from.
+ - Story 3: As a developer, I want to have a back button, so that users are automatically taken to the previous view upon clicking on it.
+ - Story 4: As a developer, I want to have a title, so that I can tell my users the page where they are currently at.
+ - Story 5: As a developer, I want to have action icons, so that users can navigate to inner pages and views.
+ - Story 6: As a developer, I want to decide whether the navbar stays or becomes hidden as the user scrolls the page, so that I can show more content in his screen.
+ - Story 7: As a developer, I want to be able to offer search in the navbar, so that I allow users to search for a specific piece of content, rather than navigate to discover it.
+ - Story 8: As a developer, I want to have custom action nav icon, so that I can specify a different interaction than the default one.
+
+**End-user stories:**
+
+ - Story 1: As an end-user, I want to have a backbutton, so that I can go to the previews view in case I navigated to the wrong place.
+ - Story 2: As an end-user, I want to have a title, so that I have certainty about the information I am looking at on the current page.
+ - Story 3: As an end-user, I want to have action buttons, so that I can freely navigate to other pages.
+ - Story 4: As an end-user, I want to have search in the navbar, so that I can discover the needed information more easily.
+
+## <a name='functionality'>3. Functionality</a>
+
+> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+
+
+3.1. End-User Experience 
+> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
+> ** End-to-end user experience[prototype](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+
+3.2. Developer Experience 
+
+Defining a navbar for your app should be as simple as:
 ```html
 <igx-navbar [title]="currentView" actionButtonIcon="arrow_back" [isActionButtonVisible]="canGoBack()"
      (onAction)="navigateBack()">
@@ -30,128 +85,52 @@ A navigation bar is used to facilitate parent-child like navigational patterns w
 
 ```
 
-Goals: 
-* Minimal API, focused on providing maximum flexibility for common use cases 
-* Mobile only approach 
-* Hybrid 
+3.3. Globalization/Localization 
 
-## <a name='user-stories'>2. User Stories</a>
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-### Critical developer stories 
-- **Define a page:** As a citizen developer I want to define a page element.
+3.4. Keyboard Navigation
 
-- **Define a hierarchy:** As a citizen developer I want to define a root page.
+|Keys|Description|
+|----|-----------|
+|    |           |
 
-- **Back Button:** As a citizen developer I want to add a Back Button icon to a nav bar. Back button pushes the previous page on the navigational stack and it is left aligned by default. 
+3.5. API
 
-*Android*
+### Options
 
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/1.png" alt="Arrow image" width="40">
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+| actionButtonIcon | sets the icon of the navbar | string |  |  |
+| isActionButtonVisible | Gets/sets the visibility of the action button | boolean |  |  |
+| isTitleContentVisible | Gets/sets the visibility of the title | boolean |  |  |
+| title | sets the title of the navbar | string |  |  |
 
-*Ex.g.*
+### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| action | The event that will be thrown when the action is executed |  |  |
 
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/2.png" alt="Fun times image" width="260">
+## <a name='test-scenarios'>4. Test Scenarios</a>
 
-*iOS*
+**Automation**
+* Scenario 1: Should properly initialize properties
+* Scenario 2: Should change properties' default values
+* Scenario 3: Should trigger on action event
+* Scenario 4: Should have default action icon when user has not provided one
+* Scenario 5: Should have custom action icon/content when user has provided one
 
-Back icon and the title of the previous page or just "Back".
+## <a name='accessibility'>5. Accessibility</a>
 
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/3.png" alt="Back image" width="65">
-
-*Ex.g.*
-
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/4.png" alt="Choose services image" width="300">
-
-### Important developer stories
-- **Title:** As a citizen developer I want to add a Title to a Navigational bar and be able to show a custom content as a Title.
-
-
-*Android*
-
-Next to the Back Button, left Aligned to the bar.
-
-*Ex.g.*
-
- <img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/2.png" alt="Fun times image" width="260">
-
-*iOS*
-Centered to the bar.
-
-*Ex.g.* 
-
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/4.png" alt="Choose services image" width="300">
-
-- **Action Icons:** As a citizen developer I want to add an unlimited number of icons alighned on the right side of the bar by default. 
-
-- **On Scroll:** As a developer I want to hide/show the component as the main content is scrolled.
-
-- **Search:** As a citizen developer I want to add a search option located in a navigation bar. (more detalis in Search API) 
-
-*Android*
-Back button disables Search
-
-*Eg.x.*
-
-
-<img src="https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/7.png" alt="ada image" width="260">
-
-
-*iOS*
-Cancel disables back button, acts like a Back Button  
-
-*Ex.g.* 
-
-![Search photos image](https://github.com/IgniteUI/igniteui-js-blocks/blob/master/src/navbar/wiki-images/8.png)
-
-- **Custom Action Nav icon:** As a citizen developer I want to be able to define a custom action nav icon instead of using the default one.
-
-### Nice-to-have developer stories 
-- **Gestures:** As a citizen developer I want to define gestures to navigate back to the previous page. 
-
-
-### Critical User Stories 
-- **Back Button:** As an user I want to be able to navigate back to my previous page with a back button. 
-
-### Important User Stories 
-- **Title:** As an user I want to know the status of the system. 
-
-- **Action Buttons:** As an user I want to apply actions on content of the view. 
-
-- **On Scroll:** As  an user I want to hide/show the navigation bar as I scroll the main content. 
-
-- **Search:** As an user I want to search thru my content. 
-
-### Nice-to-Have User Stories 
-
-- **Gestures:** As an user I want to navigate to me previous page with the help of gestures 
-
-## <a name='api'>3. API</a>
-
-### IgxNavbarComponent Properties
-
-| Name | Type | Description |
-| :--- |:--- | :--- |
-| id | string | An input property that sets the value of the `id` attribute. If not provided it will be automatically generated. |
-| isActionButtonVisible | boolean | Specify whether the `IgxNavbarComponent` default action button should be visible. |
-| actionButtonIcon | string | An input property that sets the default icon of the `IgxNavbarComponent`. |
-| title | string | An input property that sets the title of the `IgxNavbarComponent`. If IgxNavbarTitle or igx-navbar-title is provided, the default Title would be overridden |
-| titleId | string | An input property that sets the titleId of the `IgxNavbarComponent`. If not set it will be automatically generated. |
-
-### IgxNavbarComponent Events
-
-|Name|Description|
-|--|--|
-| onAction | The event that will be thrown when the action of the default icon is executed. (Provides a reference to the `IgxNavbar` component as an argument) |
-
-## <a name='test'>4. Test Scenarios</a>
-
-### Automation
-- Should properly initialize properties
-- Should change properties' default values
-- Should trigger on action event
-- Should have default action icon when user has not provided one
-- Should have custom action icon/content when user has provided one
-
-
-## <a name='accessibility'>5. Accessibility/Internationalization </a>
+> **ARIA Support**
 The IgxNavbar component has a role of **navigation**.
+
+> **RTL Support**
+
+## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>7. References</a>
+> **Specify all referenced external sources**
