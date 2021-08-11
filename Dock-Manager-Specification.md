@@ -31,7 +31,7 @@
 | 0.2       | Diyan Dimitrov   | Aug 25, 2020      | API spec                |
 | 0.3       | Diyan Dimitrov   | Oct 30, 2020      | Update API spec         |
 | 0.4       | Dimitar Dimitrov | Nov 24, 2020      | Localization            |
-
+| 0.5       | Diyan Dimitrov   | Aug 11, 2021      | CSS Parts               |
 
 ## <a name='revision-history'>2. Overview</a>
 The Dock Manager provides a framework for complex layouts splitting the view into multiple smaller ones. This can be done recursively in order to create arbitrary layouts that can be manipulated and adjusted at runtime.
@@ -167,6 +167,41 @@ The Dock Manager provides built-in localized strings for the following languages
 | floatingPaneResizeStart| Raised when a floating pane resizing operation starts. | true       | `CustomEvent<IgcFloatingPaneResizeEventArgs>` |
 | floatingPaneResizeMove | Raised when a floating pane resizing operation is in progress. | true| `CustomEvent<IgcFloatingPaneResizeMoveEventArgs>` |
 | activePaneChanged      | Raised when a pane is selected/activated               | true       | `CustomEvent<IgcActivePaneEventArgs>`
+
+##### CSS Parts
+|Name | Description |
+|-----|-------------|
+| content-pane | The content pane component |
+| pane-header | The content pane header component |
+| pane-header-content | The content area of the content pane header |
+| pane-header-actions | The actions area of the content pane header |
+| floating-pane-header | The header component of a content pane placed in a floating window |
+| floating-pane-header-content | The content area of the header of a content pane placed in a floating window |
+| floating-pane-header-actions | The actions area of the header of a content pane placed in a floating window |
+| floating-window | The floating window component |
+| floating-window-header | The header component of the floating window |
+| floating-window-header-content | The content area of the floating window header |
+| floating-window-header-actions | The actions area of the floating window header |
+| split-pane | The split pane component |
+| splitter | The resizing splitter component |
+| splitter-base | The base element of the splitter component |
+| splitter-ghost | The ghost element of the splitter component |
+| unpinned-pane-header | The unpinned pane header component |
+| tab-header | The tab header component |
+| tab-strip-area | The tab strip area containing the tab headers |
+| document-tab-header | The tab header of a document |
+| document-strip-area | The document tab strip area |
+| context-menu | The context menu component |
+| context-menu-item | An item in the context menu component |
+| docking-preview | The docking preview area |
+| docking-indicator | The non-root docking indicator |
+| root-docking-indicator | The root docking indicator |
+| pane-navigator | The pane navigator component |
+| pane-navigator-header | The header area of the pane navigator |
+| pane-navigator-body | The body area of the pane navigator |
+| pane-navigator-items-group | An items group in the pane navigator component |
+| pane-navigator-items-group-title | The title element of an items group in the pane navigator |
+| pane-navigator-item | An item in the pane navigator |
 
 #### IgcDockManagerLayout
 
