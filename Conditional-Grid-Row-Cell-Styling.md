@@ -105,3 +105,10 @@ The grid introduces the following input properties:
 ```
 (row: RowType) => boolean
 ```
+
+TO DO
+Only to the data row, no group by row, summary row; (Limitation)
+Да върнем новата сигнатура за cellClasses - CellType
+CellType.width?
+evenRowCSS and oddRowCSS to be depricated 
+Check the performance in the dev.demos sample
