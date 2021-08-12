@@ -43,7 +43,7 @@
 * [Grid Add Row](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-Add-Row)
 * [Grid Public Row](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Row-API-Specification)
 * [Grid Public Cell](https://github.com/IgniteUI/igniteui-angular/wiki/Public-Cell-API-Specification)
-* [Conditional Styling](https://github.com/IgniteUI/igniteui-angular/wiki/Conditional-Styling)
+* [Conditional Styling](https://github.com/IgniteUI/igniteui-angular/wiki/Conditional-Grid-Row-Cell-Styling)
 ***
 
 #### igxTreeGrid
