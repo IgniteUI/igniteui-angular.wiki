@@ -117,3 +117,7 @@ CellType.width?
 evenRowCSS and oddRowCSS to be depricated 
 
 Check the performance in the dev.demos sample
+
+For samples - to have editing, to have active state.
+
+For tests - one for properties and one for classes.
