@@ -1,4 +1,4 @@
-# Conditional Styling 
+# Conditional Grid Row/Cell Styling
 
 ## Contents
 1. [Revision history](#revision-history)
