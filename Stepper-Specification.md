@@ -50,15 +50,24 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to be able to choose the stepper layout, so that I can show a horizontal one on desktop and a vertical one on smartphone screens.
+ - Story 2: As a developer, I want to be able to choose whether steps are mandatory or optional, so that I can have proper validation at the end of the flow.
+ - Story 3: As a developer, I want to be able to define arbitrary layout as the content for a step, so that I can create progressive forms and onboarding flows without being constrained.
+ - Story 4: As a developer, I want to be able to define the position of the label for step, so that I can place it before, after, above or below the visual indication.
+ - Story 5: As a developer, I want to be able to customize the visual step element, so that I can add a graphic element in it.
+ - Story 6: As a developer, I want to be able to define whether a line should be drawn to connect the steps, so that I can hide it when labels are longer and appear between steps.
+ - Story 7: As a developer, I want to be able to define the stepper as strictly linear, so that I don't let users to move to the next step unless everything up to it has been completed.
+ - Story 8: As a developer, I want to be able to define the stepper as read-only, so that it only serves as a visual cue but cannot be clicked to navigate between steps.
+
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to have a clear visual indication of what I should expect from each step, so that I know which ones are relevant/important to me.
+ - Story 2: As an end-user, I want to have a clear visual indication for the step I am currently at, so that I know approximately how much is left.
+ - Story 3: As an end-user, I want to have a clear visual indication for completed and uncompleted steps, so that I can finish what is left.
+ - Story 4: As an end-user, I want to have a clear visual indication for optional steps, so that I can skip them if they are not relevant.
+ - Story 5: As an end-user, I want to navigate between the steps with the keyboard one at a time, so that I can fill a progressive form more quickly.
+
 
 ## <a name='functionality'>3. Functionality</a>
 
