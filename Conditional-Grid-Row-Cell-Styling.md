@@ -32,11 +32,11 @@
 `igx-grid` is a component used to display tabular data in a series of rows and columns. These rows and columns provide the ability of conditional styling based on certain criteria - cell value, row index and etc.
 
 ## <a name='objectives'>3. Objectives</a>
-Provide means for the citizen developers to implement a simple common case, yet customizable cell/row styles with minimal effort.
+Provide means for the developers to implement a simple common case, yet customizable cell/row styles with minimal effort.
 
 ## <a name='user-stories'>4. User Stories</a>
 ### <a name='developer'>4.1. Developer</a>
-1. As a citizen developer, I want to add a **style** with a Grid Input (row styling) and Column Input (cell styling).
+1. As a developer, I want to add a **style** with a Grid Input (row styling) and Column Input (cell styling).
 
 *Column input for cellClasses:*
 
@@ -49,7 +49,7 @@ Provide means for the citizen developers to implement a simple common case, yet 
 ```
 <igx-grid [rowClasses]="beatsPerMinuteClasses"></igx-grid>
 ```
-2. As a citizen developer, I want to be able to define a **cell style** based on a condition that will return a boolean value that determines whether to apply a certain class or not ('downFont' and 'upFont' being the CSS classes)
+2. As a developer, I want to be able to define a **cell style** based on a condition that will return a boolean value that determines whether to apply a certain class or not ('downFont' and 'upFont' being the CSS classes)
 
 ```
 public beatsPerMinuteClasses = {
@@ -58,7 +58,7 @@ public beatsPerMinuteClasses = {
 };
 ```
 
-3. As a citizen developer, I want to be able to define a **cell style** based on a condition that will return a style definition as object literal. Each of the object properties should be relevant to CSS properties (e.g.):
+3. As a developer, I want to be able to define a **cell style** based on a condition that will return a style definition as object literal. Each of the object properties should be relevant to CSS properties (e.g.):
 
 ```
 public styles = {
@@ -68,10 +68,10 @@ public styles = {
 };
 ```
 
-4. As a citizen developer, I want to be able to define a **row style** based on a condition that will return a boolean value that determines whether to apply a certain class or not ('downFont' and 'upFont' being the CSS classes)
+4. As a developer, I want to be able to define a **row style** based on a condition that will return a boolean value that determines whether to apply a certain class or not ('downFont' and 'upFont' being the CSS classes)
 
 
-5. As a citizen developer, I want to be able to define a **row style** based on a condition that will return a style definition as object literal. Each of the object properties should be relevant to CSS properties (e.g.):
+5. As a developer, I want to be able to define a **row style** based on a condition that will return a style definition as object literal. Each of the object properties should be relevant to CSS properties (e.g.):
 
 ### <a name='end-user'>4.2. End User</a>
 As an end user, I want to have different rows/cells styles in my Grid, so that I could be presented with different visual details and distinguish any visual elements in aesthetic way.
@@ -107,8 +107,13 @@ The grid introduces the following input properties:
 ```
 
 TO DO
+
 Only to the data row, no group by row, summary row; (Limitation)
+
 Да върнем новата сигнатура за cellClasses - CellType
+
 CellType.width?
+
 evenRowCSS and oddRowCSS to be depricated 
+
 Check the performance in the dev.demos sample
