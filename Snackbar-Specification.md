@@ -7,7 +7,7 @@
 
 
 ## Overview
-`igx-snackbar` is a native Angular component part of the JS Blocks family. It provides feedback about an operation by showing brief message at the bottom of the screen on mobile and lower left on larger devices. igx-Snackbar will appear above all other elements on screen and only one can be displayed at a time.
+`igx-snackbar` is a native Angular component part of the Ignite UI for Angular Library. It provides feedback about an operation by showing brief message at the bottom of the screen on mobile and lower left on larger devices. igx-Snackbar will appear above all other elements on screen and only one can be displayed at a time.
 
 `igx-snackbar` contains a single line of text directly related to the operation performed. It may contain a text action, but no icons.
 

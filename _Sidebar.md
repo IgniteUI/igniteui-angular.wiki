@@ -95,3 +95,5 @@
 **[Drag and Drop Specification](https://github.com/IgniteUI/igniteui-angular/wiki/Drag&Drop-Directives-Specification)**
 
 **[Grid State Persistence](https://github.com/IgniteUI/igniteui-angular/wiki/Grid-State-Persistence)**
+
+**[Conditional Styling](https://github.com/IgniteUI/igniteui-angular/wiki/Conditional-Styling)**

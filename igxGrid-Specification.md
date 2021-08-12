@@ -613,9 +613,12 @@ Cell in edit mode, the tab navigation will go through all editable cells, till t
 | hidden | Enables the hiding feature of the column | bool |
 | width | Set column width | string |
 | headerClasses | Add styles to the header | string |
-| cellClasses | Add styles to the cell | string |
-| index | Set column index - order | number |
-| formatter |  | any |
+| cellClasses   | Add classes to the cell  | object |
+| cellStyles    | Add styles to the cell   | object |
+| rowClasses    | Add classes to the row  | object | Приема обект, имаш клас с value true/false или callback-ва функция която да върне булева стойност
+| rowStyles     | Add styles to the row   | object |
+| index         | Set column index - order | number |
+| formatter     |                          | any    |
 | filteringCondition | Set filtering condition - `contains`, `startsWith`, `endsWith`, `doesNotContain`, `equals`, `doesNotEqual`, `null`, `notNull`, `empty`, `notEmpty` | STRING_FILTERS enumeration |
 | filteringIgnoreCase | Capital and lower-case letters distinguishing for filtering value | bool |
 | sortingIgnoreCase | Capital and lower-case letters distinguishing for sorting value | bool |
