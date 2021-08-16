@@ -76,8 +76,8 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 3.1. End-User Experience 
 References:
-[!](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
-[!](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
+![](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
+![](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
 
 3.2. Developer Experience 
 
