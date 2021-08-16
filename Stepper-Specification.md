@@ -39,10 +39,14 @@ The stepper conveys the progression of a sequence of individual steps indicating
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
-...
+1. The stepper should inform the user about the history of actions.
+2. The stepper should inform the user about the current progress.
+3. The stepper should inform the user about which and how many steps remain.
+4. The stepper should show the direction of movement.
+5. The stepper should support an arbitrary number of steps, usually, 3-5 are optimal.
+6. The stepper should support numbering as a way to show the order of steps.
+7. The stepper should support icons and visuals to better describe each individual step.
+
 
 ## <a name='user-stories'>2. User Stories</a>
 
