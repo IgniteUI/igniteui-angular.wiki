@@ -46,7 +46,7 @@ The stepper conveys the progression of a sequence of individual steps indicating
 5. The stepper should support an arbitrary number of steps, usually, 3-5 are optimal.
 6. The stepper should support numbering as a way to show the order of steps.
 7. The stepper should support icons and visuals to better describe each individual step.
-
+8. The stepper should support a horizontal layout for desktop and vertical for mobile.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -79,7 +79,9 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 
 3.1. End-User Experience 
-References:
+Nesting steppers into each other is frustrating and destroys the UX. 
+
+References for well-designed and functional steppers:
 ![](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
 ![](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
 
