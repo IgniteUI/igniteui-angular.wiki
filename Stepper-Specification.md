@@ -55,8 +55,8 @@ The stepper conveys the progression of a sequence of individual steps indicating
  - Story 3: As a developer, I want to be able to define arbitrary layout as the content for a step, so that I can create progressive forms and onboarding flows without being constrained.
  - Story 4: As a developer, I want to be able to define the position of the label for step, so that I can place it before, after, above or below the visual indication.
  - Story 5: As a developer, I want to be able to customize the visual step element, so that I can add a graphic element in it.
- - Story 6: As a developer, I want to be able to define whether a line should be drawn to connect the steps, so that I can hide it when labels are longer and appear between steps.
- - Story 7: As a developer, I want to be able to define the stepper as strictly linear, so that I don't let users to move to the next step unless everything up to it has been completed.
+ - Story 6: As a developer, I want to be able to define whether a line should be drawn to connect the steps, so that I can support the user to understand the sequence of steps.
+ - Story 7: As a developer, I want to be able to define the stepper as strictly linear (gated mode vs. ungated mode where you navigate steps freely), so that I don't let users to move to the next step unless everything up to it has been completed.
  - Story 8: As a developer, I want to be able to define the stepper as read-only, so that it only serves as a visual cue but cannot be clicked to navigate between steps.
 
 
