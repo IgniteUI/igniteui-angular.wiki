@@ -75,9 +75,9 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 
 3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+References:
+[!](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
+[!](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
 
 3.2. Developer Experience 
 
