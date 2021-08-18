@@ -71,6 +71,7 @@ The stepper conveys the progression of a sequence of individual steps indicating
  - Story 3: As an end-user, I want to have a clear visual indication for completed and uncompleted steps, so that I can finish what is left.
  - Story 4: As an end-user, I want to have a clear visual indication for optional steps, so that I can skip them if they are not relevant.
  - Story 5: As an end-user, I want to navigate between the steps with the keyboard one at a time, so that I can fill a progressive form more quickly.
+ - Story 6: As an end-user, I want to see the progress of a multistep process, so that I can e.g. track the delivery of an order.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -84,6 +85,7 @@ Nesting steppers into each other is frustrating and destroys the UX.
 References for well-designed and functional steppers:
 ![](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
 ![](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
+![](https://i.ibb.co/nCg17XK/Screenshot-2021-08-18-at-13-33-05.png)
 
 3.2. Developer Experience 
 
