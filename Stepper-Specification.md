@@ -89,6 +89,10 @@ References for well-designed and functional steppers:
 
 3.2. Developer Experience 
 
+- The developer should be able to add multiple steps. 
+- The developer should be able to re-template the indicator of the steps. 
+- The developer should be able to re-template the label of the steps.
+
 3.3. Globalization/Localization 
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
@@ -97,26 +101,76 @@ References for well-designed and functional steppers:
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+|Arrow Up|Focuses the previous step in a vertical stepper.|
+|Arrow Down|Focuses the next step in a vertical stepper.|
+|Arrow Left|Focuses the previous step in a horizontal stepper.|
+|Arrow Right|Focuses the next step in a horizontal stepper.|
+|Home|Focuses the first step of the stepper.|
+|End|Focuses the last step of the stepper.|
+|Enter / Space|Activates the currently focused step.|
+|Tab|Moves the focus to the next tabbable element.|
+|Shift + Tab|Moves the focus to the previous tabbable element.|
 
 3.5. API
 
-### Options
+### IgxStepperComponent
+
+#### Options
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+|id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
+|steps|Gets/sets the collection of steps that will be rendered in the stepper.|`IgxStepComponent[]`|||
+|orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
+|stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| label \| full`|
+|labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| top`|
+|linear|Whether the validity of previous steps should be checked or not.|`boolean`|`false`||
+|animationSettings|Specifies the duration of the progress indicator animation.|`AnimationSettings`|`null`||
 
-### Methods
+#### Methods
+
+|Name|Description|Return type|Parameters|
+|--|--|--|--|
+|navigateTo|Activates the step given as parameter.|`void`|`step: IgxStepComponent`|
+
+#### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+|activeStepChanging|Emitted when the active step is about to change.|yes|`{ step: IgxStepComponent, owner: IgxStepperComponent, cancel: boolean }`|
+|activeStepChanged|Emitted when the active step is changed.|no|`{ step: IgxStepComponent, owner: IgxStepperComponent}`|
+
+### IgxStepComponent
+
+#### Accessors
+
+|Name|Description|Type|
+|--|--|--|
+|valid|Gets whether the step is valid.|`boolean`|
+|index|Gets the step index inside of the stepper.|`number`|
+
+#### Options
+
+|Name|Description|Type|Default value|Valid values|
+|--|--|--|--|--|
+|active|Gets/sets whether the step is activated.|`boolean`|`false`|  |
+|skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
+|optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
+|interactable|Gets/sets whether the step is interactable.|`boolean`|`true`|  |
+|state|Gets/sets the step state.|`IgxStepState`|`unvisited`|`completed \| current \| unvisited`|
+|label|Gets/sets the text of the step label.|`string`|||
+|icon|Gets/sets the icon name of the step. If provided, the icon will be rendered inside the step indicator, instead of the default content|`string`|||
+
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |  |  |  |  |
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
 |  |  |  |  |
+
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
