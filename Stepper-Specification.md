@@ -120,24 +120,29 @@ References for well-designed and functional steppers:
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
-|steps|Gets/sets the collection of steps that will be rendered in the stepper.|`IgxStepComponent[]`|||
+|steps|Gets/sets the collection of steps that will be rendered in the stepper.|`QueryList<IgxStepComponent>`|||
 |orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| label \| full`|
-|labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| top`|
-|linear|Whether the validity of previous steps should be checked or not.|`boolean`|`false`||
+|labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| start`|
+|linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`||
 |animationSettings|Specifies the duration of the progress indicator animation.|`AnimationSettings`|`null`||
+|invalidIcon|Gets/sets the icon name that will be rendered inside the step if it is invalid after moving to the next step.|`string`|||
+|validIcon|Gets/sets the icon name that will be rendered inside the step if it is valid after moving to the next step.|`string`|||
+|indicatorTemplate|Get/Set a reference to a custom template that should be used for rendering the indicator of the steps.|`TemplateRef<any>`|||
+|labelTemplate|Get/Set a reference to a custom template that should be used for rendering the label of the steps.|`TemplateRef<any>`|||
 
 #### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|navigateTo|Activates the step given as parameter.|`void`|`step: IgxStepComponent`|
+|navigateTo|Activates the step given as a parameter.|`void`|`step: IgxStepComponent`|
+|reset|Resets the stepper to its initial state.|`void`||
 
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|activeStepChanging|Emitted when the active step is about to change.|yes|`{ step: IgxStepComponent, owner: IgxStepperComponent, cancel: boolean }`|
-|activeStepChanged|Emitted when the active step is changed.|no|`{ step: IgxStepComponent, owner: IgxStepperComponent}`|
+|activeStepChanging|Emitted when the active step is about to change.|yes|`{ oldIndex: number, newIndex: number, owner: IgxStepperComponent, cancel: boolean }`|
+|activeStepChanged|Emitted when the active step is changed.|no|`{ index: number, owner: IgxStepperComponent}`|
 
 ### IgxStepComponent
 
@@ -169,7 +174,7 @@ References for well-designed and functional steppers:
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+|activated|Emitted when the step's active property changes|`false`|`boolean`|
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
