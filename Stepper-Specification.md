@@ -174,7 +174,7 @@ References for well-designed and functional steppers:
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|activated|Emitted when the step's active property changes|`false`|`boolean`|
+|activated|Emitted when the step's active property changes|no|`boolean`|
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
