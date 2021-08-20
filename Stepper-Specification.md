@@ -161,7 +161,8 @@ References for well-designed and functional steppers:
 |skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
 |interactable|Gets/sets whether the step is interactable.|`boolean`|`true`|  |
-|state|Gets/sets the step state.|`IgxStepState`|`unvisited`|`completed \| current \| unvisited`|
+|complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
+|completedStyle|Gets/sets whether the progress indicator is dashed or solid|`IgxStepperProgressLine`|`solid`|`solid \| dashed`|
 |label|Gets/sets the text of the step label.|`string`|||
 |icon|Gets/sets the icon name of the step. If provided, the icon will be rendered inside the step indicator, instead of the default content|`string`|||
 
