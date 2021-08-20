@@ -92,6 +92,33 @@ References for well-designed and functional steppers:
 - The developer should be able to add multiple steps. 
 - The developer should be able to re-template the indicator of the steps. 
 - The developer should be able to re-template the label of the steps.
+```html
+<igx-stepper>
+	<igx-step indicatorTemplate="stepIcon" labelTemplate="stepLabel">
+	</igx-step>
+
+        <ng-template igxStepIcon="stepIcon">
+          <igx-icon>home</igx-icon>
+        </ng-template>
+        <ng-template igxStepLabel="stepLabel">
+          <label igxLabel>Home</label>
+        </ng-template>
+</igx-stepper>
+```
+- The developer should be able to re-template the valid/invalid indicator state after moving to the next step.
+
+```html
+<igx-stepper validIconTemplate="validState" invalidIconTemplate="invalidState">
+        ...	
+
+        <ng-template igxStepValidIcon="validState">
+          <igx-icon>check</igx-icon>
+        </ng-template>
+        <ng-template igxStepInvalidIcon="invalidState">
+          <igx-icon>error</igx-icon>
+        </ng-template>
+</igx-stepper>
+```
 
 3.3. Globalization/Localization 
 
@@ -126,10 +153,8 @@ References for well-designed and functional steppers:
 |labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| start`|
 |linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`||
 |animationSettings|Specifies the duration of the progress indicator animation.|`AnimationSettings`|`null`||
-|invalidIcon|Gets/sets the icon name that will be rendered inside the step if it is invalid after moving to the next step.|`string`|||
-|validIcon|Gets/sets the icon name that will be rendered inside the step if it is valid after moving to the next step.|`string`|||
-|indicatorTemplate|Get/Set a reference to a custom template that should be used for rendering the indicator of the steps.|`TemplateRef<any>`|||
-|labelTemplate|Get/Set a reference to a custom template that should be used for rendering the label of the steps.|`TemplateRef<any>`|||
+|invalidIconTemplate|Get/Set a reference to a custom template that should be used for rendering the step indicator if it is invalid.|`TemplateRef<any>`|||
+|validIconTemplate|Get/Set a reference to a custom template that should be used for rendering the step indicator if it is valid.|`TemplateRef<any>`|||
 
 #### Methods
 
@@ -163,8 +188,8 @@ References for well-designed and functional steppers:
 |interactable|Gets/sets whether the step is interactable.|`boolean`|`true`|  |
 |complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
 |completedStyle|Gets/sets the progress indicator type|`IgxStepperProgressLine`|`solid`|`solid \| dashed`|
-|label|Gets/sets the text of the step label.|`string`|||
-|icon|Gets/sets the icon name of the step. If provided, the icon will be rendered inside the step indicator, instead of the default content|`string`|||
+|indicatorTemplate|Get/Set a reference to a custom template that should be used for rendering the indicator of the step.|`TemplateRef<any>`|||
+|labelTemplate|Get/Set a reference to a custom template that should be used for rendering the label of the step.|`TemplateRef<any>`|||
 
 #### Methods
 
