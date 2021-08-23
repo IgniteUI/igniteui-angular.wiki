@@ -144,8 +144,6 @@ References for well-designed and functional steppers:
 |labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| start`|
 |linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`||
 |animationSettings|Specifies the duration of the progress indicator animation.|`AnimationSettings`|`null`||
-|invalidIconTemplate|Get/Set a reference to a custom template that should be used for rendering the step indicator if it is invalid.|`TemplateRef<any>`|||
-|validIconTemplate|Get/Set a reference to a custom template that should be used for rendering the step indicator if it is valid.|`TemplateRef<any>`|||
 
 #### Methods
 
@@ -179,8 +177,6 @@ References for well-designed and functional steppers:
 |interactable|Gets/sets whether the step is interactable.|`boolean`|`true`|  |
 |complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
 |completedStyle|Gets/sets the progress indicator type|`IgxStepperProgressLine`|`solid`|`solid \| dashed`|
-|indicatorTemplate|Get/Set a reference to a custom template that should be used for rendering the indicator of the step.|`TemplateRef<any>`|||
-|labelTemplate|Get/Set a reference to a custom template that should be used for rendering the label of the step.|`TemplateRef<any>`|||
 
 #### Methods
 
