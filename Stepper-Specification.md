@@ -94,29 +94,20 @@ References for well-designed and functional steppers:
 - The developer should be able to re-template the label of the steps.
 ```html
 <igx-stepper>
-	<igx-step indicatorTemplate="stepIcon" labelTemplate="stepLabel">
+	<igx-step>
+            <igx-icon igxStepIcon>home</igx-icon>
+            <label igxStepLabel>Home</label>
+            ...
 	</igx-step>
-
-        <ng-template igxStepIcon="stepIcon">
-          <igx-icon>home</igx-icon>
-        </ng-template>
-        <ng-template igxStepLabel="stepLabel">
-          <label igxLabel>Home</label>
-        </ng-template>
 </igx-stepper>
 ```
 - The developer should be able to re-template the valid/invalid indicator state after moving to the next step.
 
 ```html
-<igx-stepper validIconTemplate="validState" invalidIconTemplate="invalidState">
-        ...	
-
-        <ng-template igxStepValidIcon="validState">
-          <igx-icon>check</igx-icon>
-        </ng-template>
-        <ng-template igxStepInvalidIcon="invalidState">
-          <igx-icon>error</igx-icon>
-        </ng-template>
+<igx-stepper>       
+    <igx-icon igxStepValidIcon>check</igx-icon>
+    <igx-icon igxStepInvalidIcon>error</igx-icon>
+    ...
 </igx-stepper>
 ```
 
@@ -160,7 +151,7 @@ References for well-designed and functional steppers:
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|navigateTo|Activates the step given as a parameter.|`void`|`step: IgxStepComponent`|
+|navigateTo|Activates the step given by index.|`void`|`index: number`|
 |reset|Resets the stepper to its initial state.|`void`||
 
 #### Events
