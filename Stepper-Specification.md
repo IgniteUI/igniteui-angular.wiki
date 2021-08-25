@@ -164,17 +164,17 @@ References for well-designed and functional steppers:
 
 |Name|Description|Type|
 |--|--|--|
-|valid|Gets whether the step is valid.|`boolean`|
 |index|Gets the step index inside of the stepper.|`number`|
 
 #### Options
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
+|isValid|Gets/sets whether the step is valid.|`boolean`|`true`||
 |active|Gets/sets whether the step is activated.|`boolean`|`false`|  |
 |skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
-|interactable|Gets/sets whether the step is interactable.|`boolean`|`true`|  |
+|disabled|Gets/sets whether the step is interactable.|`boolean`|`false`|  |
 |complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
 |completedStyle|Gets/sets the progress indicator type|`IgxStepperProgressLine`|`solid`|`solid \| dashed`|
 
@@ -187,7 +187,7 @@ References for well-designed and functional steppers:
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|activated|Emitted when the step's active property changes|no|`boolean`|
+|activeChanged|Emitted when the step's active property changes|no|`boolean`|
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
