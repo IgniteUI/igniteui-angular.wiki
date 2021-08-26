@@ -48,9 +48,9 @@ igxPivotPipe transforms flat data into a data format suitable for igxTreeGrid an
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to pass rows, columns, values and filters parameters so that I can transform flat data into pivot data [prototype](www.example.com)
- - Story 2: As a developer, I want to use igxPivotPipe so that I can create pivot view from igxTreeGrid  [prototype](www.example.com)
- - Story 3: As a developer, I want to be have a flexible way to declare values parameter, so that I can have different kind of aggregations  [prototype](www.example.com)
+ - Story 1: As a developer, I want to pass rows, columns, values and filters parameters so that I can transform flat data into pivot data
+ - Story 2: As a developer, I want to use igxPivotPipe so that I can create pivot view from igxTreeGrid
+ - Story 3: As a developer, I want to be have a flexible way to declare values parameter, so that I can have different kind of aggregations
 
 ## <a name='functionality'>3. Functionality</a>
 
