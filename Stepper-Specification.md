@@ -133,12 +133,17 @@ References for well-designed and functional steppers:
 
 ### IgxStepperComponent
 
+#### Accessors
+
+|Name|Description|Type|
+|--|--|--|
+|steps|Gets the steps that are rendered in the stepper.|`IgxStepComponent[]`|
+
 #### Options
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
-|steps|Gets/sets the collection of steps that will be rendered in the stepper.|`IgxStepComponent[]`|||
 |orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| label \| full`|
 |labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| start`|
