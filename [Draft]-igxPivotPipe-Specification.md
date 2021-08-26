@@ -104,31 +104,81 @@ Expected data should look like this:
 | Components        |          | 240 |         |
 
 Note that the columns Bulgaria, USA, Uruguay were values in the original data and now are defined as columns. Also the aggregation in this example assumes summing of the values, but this should also be declared.
-Using igxPivot and defining the column groups and columns in a proper way, igxTreeGrid can easily demonstrate the pivot view:
+
+Expected result from igxPivot for the following example:
+```
+[
+    {
+        "UnitsSold": 1526,
+        "Groups": "Clothing (4)",
+        "_Igx_Hidden_Data_": {
+            "ProductCategory": "Clothing"
+        },
+        "Bulgaria": 774,
+        "USA": 296,
+        "Uruguay": 456
+    },
+    {
+        "UnitsSold": 68,
+        "Groups": "Bikes (1)",
+        "_Igx_Hidden_Data_": {
+            "ProductCategory": "Bikes"
+        },
+        "Uruguay": 68
+    },
+    {
+        "UnitsSold": 293,
+        "Groups": "Accessories (1)",
+        "_Igx_Hidden_Data_": {
+            "ProductCategory": "Accessories"
+        },
+        "USA": 293
+    },
+    {
+        "UnitsSold": 240,
+        "Groups": "Components (1)",
+        "_Igx_Hidden_Data_": {
+            "ProductCategory": "Components"
+        },
+        "USA": 240
+    }
+]
+```
+
+Using this result from igxPivotPipe and defining the column groups and columns in a proper way igxTreeGrid demonstrates the pivot view:
 ![image](https://user-images.githubusercontent.com/1182001/130984462-060af028-a92b-4331-9850-a6c9ca0c81e7.png)
 
 
 3.1. Developer Experience 
 
-
-3.5. API
+igxPivotPipe definition and parameters
+```
+export class IgxPivotPipe extends IgxTreeGridGroupingPipe implements PipeTransform {
+    public transform(collection: any[],
+        rows: IGroupingExpression[],
+        groupKey: string,
+        childDataKey: string,
+        grid: IgxTreeGridComponent,
+        values?: ITreeGridAggregation[],
+        columns?: string[],
+        filter?: FilteringExpressionsTree
+    )
+```
+3.2. API
 
 ### Options
 
-| Name | Description | Type | Default value | Valid values |
-| ---- | ----------- | ---- | ------------- | ------------ |
-|      |             |      |               |              |
+| Name         | Description                                                                                    | Type                     | Default value | Valid values |
+| ------------ | ---------------------------------------------------------------------------------------------- | ------------------------ | ------------- | ------------ |
+| collection   | The flat data                                                                                  | any[]                    |               |              |
+| rows         | Grouping expression to define the rows in the pivot view                                       | IGroupingExpression[]    |               |              |
+| groupKey     | The grouping field, this is the property to store the groups information from rows perspective | string                   |               |              |
+| childDataKey | The childDataKey property of the igxTreeGrid, used to access children                          | string                   |               |              |
+| grid         | The treegrid component                                                                         | IgxTreeGridComponent     |               |              |
+| values       | The aggregations on the values                                                                 | ITreeGridAggregation[]   |               |              |
+| columns      | The field, whose values are transformed into columns                                           | string[]                 |               |              |
+| filter       | A filter to remove specific values                                                             | FilteringExpressionsTree |               |              |
 
-### Methods
-
-| Name | Description | Return type | Parameters |
-| ---- | ----------- | ----------- | ---------- |
-|      |             |             |            |
-
-### Events
-| Name | Description | Cancelable | Parameters |
-| ---- | ----------- | ---------- | ---------- |
-|      |             |            |            |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
