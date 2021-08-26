@@ -60,7 +60,7 @@ igxPivotPipe works only with flat data.
 Starting from the rows we need to group their values and create a row for each of their values, if there is more than one row we need to do a subgroup of its values and create a sub row of it. 
 https://www.infragistics.com/products/ignite-ui-angular/angular/components/treegrid/groupby
 
-![](https://user-images.githubusercontent.com/1182001/130748254-a8a876d8-32a7-4933-ab24-deabe053572c.png)
+![image](https://user-images.githubusercontent.com/1182001/130997987-7291956e-216c-407b-a8cc-268bc334f0ee.png)
 
 This part is completely identical with the IgxTreeGridGroupingPipe functionality.
 The approach in the second step is similar, but it is in horizontal matter. We need to take the values for the columns and group them. Each unique value is a column in the pivot view. There could be more than one columns and this requires creating a subgroup of these columns.
@@ -196,4 +196,6 @@ Declaration of an aggregation:
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 
 ## <a name='references'>6. References</a>
-> **Specify all referenced external sources**
+* https://www.infragistics.com/products/ignite-ui-angular/angular/components/treegrid/groupby
+* https://en.wikipedia.org/wiki/Pivot_table
+* https://www.igniteui.com/help/igpivotgrid-overview
