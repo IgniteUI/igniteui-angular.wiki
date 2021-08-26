@@ -175,6 +175,7 @@ References for well-designed and functional steppers:
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
+|id|The id of the step. Bound to attr.id|`string`|'step-${iter}'||
 |isValid|Gets/sets whether the step is valid.|`boolean`|`true`||
 |active|Gets/sets whether the step is activated.|`boolean`|`false`|  |
 |skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
