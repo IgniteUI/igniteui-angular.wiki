@@ -162,6 +162,7 @@ export class IgxPivotPipe extends IgxTreeGridGroupingPipe implements PipeTransfo
         filter?: FilteringExpressionsTree
     )
 ```
+
 Declaration of an aggregation:
 ```
 [{
@@ -169,6 +170,7 @@ Declaration of an aggregation:
     aggregate: (parent: ITreeGridRecord, children: any[]) => children.map((c) => c.UnitsSold).reduce((sum, n) => sum + n, 0)
 }]
 ```
+
 3.2. API
 
 ### Options
