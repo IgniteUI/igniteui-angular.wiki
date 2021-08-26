@@ -104,14 +104,11 @@ Expected data should look like this:
 | Components        |          | 240 |         |
 
 Note that the columns Bulgaria, USA, Uruguay were values in the original data and now are defined as columns. Also the aggregation in this example assumes summing of the values, but this should also be declared.
+Using igxPivot and defining the column groups and columns in a proper way, igxTreeGrid can easily demonstrate the pivot view:
+![image](https://user-images.githubusercontent.com/1182001/130984462-060af028-a92b-4331-9850-a6c9ca0c81e7.png)
 
 
-3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
-
-3.2. Developer Experience 
+3.1. Developer Experience 
 
 
 3.5. API
