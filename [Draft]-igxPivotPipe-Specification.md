@@ -32,41 +32,38 @@
 
 ## <a name='overview'>1. Overview</a>
 Pivot table is a new table build by grouping and aggregating specific values.
-Pivoting through data structures requires declaring four basis elements: rows, columns, values and filters. These will be the pivot parameters of the igxPivotPipe, as they are going the determine the pivot view.
+Pivoting through data structures requires declaring four basis elements: rows, columns, values and filters. These are the pivot parameters of the igxPivotPipe, as they determine the pivot view.
 
 ### Objectives
 igxPivotPipe transforms flat data into a data format suitable for igxTreeGrid and in the same way matching the pivoting parameters. For example it takes column values and transforms them into columns.
 
 ### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
 
-1.
-2.
-3.
-...
+1. igxPivotPipe should allow transforming flat data into pivot data.
+2. igxPivotPipe should allow declaring multiple rows, columns, values and filters
+3. igxPivotPipe should output the data in a readable way for igxTreeGrid
+
 
 ## <a name='user-stories'>2. User Stories</a>
 
-> **Elaborate more on the multi-facetted use cases**
-
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to pass rows, columns, values and filters parameters so that I can transform flat data into pivot data [prototype](www.example.com)
+ - Story 2: As a developer, I want to use igxPivotPipe so that I can create pivot view from igxTreeGrid  [prototype](www.example.com)
+ - Story 3: As a developer, I want to be have a flexible way to declare values parameter, so that I can have different kind of aggregations  [prototype](www.example.com)
 
 ## <a name='functionality'>3. Functionality</a>
 
-Rows, columns, values and filters need to be declared.
+Rows, columns and values need to be declared.
 
-The requirement for the pivoting is to use flat data.
+igxPivotPipe works only with flat data.
 Starting from the rows we need to group their values and create a row for each of their values, if there is more than one row we need to do a subgroup of its values and create a sub row of it. 
 https://www.infragistics.com/products/ignite-ui-angular/angular/components/treegrid/groupby
 
 ![](https://user-images.githubusercontent.com/1182001/130748254-a8a876d8-32a7-4933-ab24-deabe053572c.png)
 
-This part is completely identical with the treegrid grouping pipe functionality.
-The approach in the second step is similar only in horizontal matter. We need to take the values for the columns and group them. Each unique value will form a column. There could be more than one columns and this will require creating a subgroup of these columns
+This part is completely identical with the IgxTreeGridGroupingPipe functionality.
+The approach in the second step is similar only in horizontal matter. We need to take the values for the columns and group them. Each unique value will form a column. There could be more than one columns and this will require creating a subgroup of these columns.
 At this point the bare bone skeleton of the pivot view is created, but no data is showing into the cells. Based on the groups from step 1 and step 2 we need to aggregate the values from the fields that are selected for values.
 
 There is a requirement for rows, columns, filters and values to be dynamically calculated so that when the users are using the pivot view, these values will reflect the current state of the pivot view.
