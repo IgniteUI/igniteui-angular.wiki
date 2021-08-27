@@ -198,9 +198,38 @@ References for well-designed and functional steppers:
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
-**Automation**
-* Scenario 1:
-* scenario 2:
+### Basic
+- Should render a stepper containing a sequence of steps
+- Should skip steps when skip is set to true
+- Should allow activating a step when skip is set to true
+- Should not allow activating a step when disabled is set to true
+- Should not allow moving forward to next step in linear mode if the previous step is invalid
+- Should emit ing and ed events when a step is activated
+- Should be able to cancel the activeStepChanging event
+- A step should emit activeChanged event when its active property changes
+
+### Appearance
+- Should render the stepper according to the specified orientation (vertical/horizontal)
+- Should indicate the currently active step
+- Should indicate that a step is completed
+- Should indicate that a step is invalid
+- Should render the visual step element according to the specified stepType
+- Should place the label in the step element according to the specified labelPosition when stepType is set to either “label” or “full”
+- Should indicate each step with a corresponding number when igxStepIcon is not specified in the step template and stepType is either “indicator” or “full”
+- Should render step icon and label when such are defined in the template
+- Should allow overriding the default valid and invalid icons
+- Should allow overriding animationSettings that are used for transitioning between steps
+
+### Keyboard Navigation
+- Should navigate to the stepper (if the focus is before stepper) on TAB key press
+- Should navigate to the stepper (if the focus is after stepper) on SHIFT + TAB key press
+- Should navigate to the next step in vertical orientation on Arrow Down key press
+- Should navigate to the previous step in vertical orientation on Arrow Up key press
+- Should navigate to the next step in horizontal orientation on Arrow Right key press
+- Should navigate to the previous step in horizontal orientation on Arrow Left key press
+- Should navigate to first step on Home key press
+- Should navigate to last step on End key press
+- Should activate the currently focused step on Enter/Space key press
 
 ## <a name='accessibility'>5. Accessibility</a>
 
