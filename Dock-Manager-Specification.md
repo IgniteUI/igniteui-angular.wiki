@@ -175,22 +175,20 @@ The Dock Manager provides built-in localized strings for the following languages
 | pane-header | The content pane header component |
 | pane-header-content | The content area of the content pane header |
 | pane-header-actions | The actions area of the content pane header |
-| floating-pane-header | The header component of a content pane placed in a floating window |
-| floating-pane-header-content | The content area of the header of a content pane placed in a floating window |
-| floating-pane-header-actions | The actions area of the header of a content pane placed in a floating window |
-| floating-window | The floating window component |
-| floating-window-header | The header component of the floating window |
-| floating-window-header-content | The content area of the floating window header |
-| floating-window-header-actions | The actions area of the floating window header |
+| active | Indicates an active state. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`, `tab-header`. |
+| floating | Indicates a floating pane placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
+| window| Indicates a floating window placement. Applies to `pane-header`, `pane-header-content`, `pane-header-actions`. |
 | split-pane | The split pane component |
 | splitter | The resizing splitter component |
 | splitter-base | The base element of the splitter component |
 | splitter-ghost | The ghost element of the splitter component |
 | unpinned-pane-header | The unpinned pane header component |
 | tab-header | The tab header component |
+| selected | Indicates a selected state. Applies to `tab-header`. |
 | tab-strip-area | The tab strip area containing the tab headers |
-| document-tab-header | The tab header of a document |
-| document-strip-area | The document tab strip area |
+| tab-strip-actions | The tab strip area containing the tab headers |
+| top | Indicates a top tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
+| bottom | Indicates a bottom tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
 | context-menu | The context menu component |
 | context-menu-item | An item in the context menu component |
 | docking-preview | The docking preview area |
