@@ -186,6 +186,21 @@ Declaration of an aggregation:
 | columns      | The field, whose values are transformed into columns                                           | string[]                 |               |              |
 | filter       | A filter to remove specific values                                                             | FilteringExpressionsTree |               |              |
 
+ > MK: The igPivotGrid also has dimension options to define the full columns/rows hierarchy: https://www.igniteui.com/help/api/2021.1/ui.igPivotDataSelector#options:dataSourceOptions.flatDataOptions.metadata.cube.dimensions
+It determines what possible options for columns/rows appear in the data selector and the hierarchy of column/row elements that can be expanded to show more granular aggregation information.
+ For example, it can show 1 level with just ProductCategory:
+ http://jsfiddle.net/mhu1L7d0/1/
+ But it could also be configured to show further hierarchy with individual country sales for each product for example:
+ http://jsfiddle.net/mhu1L7d0/3/
+ Same for the columns. They can have just one level, or could describe a hierarchy, sometimes with custom fields (i.e. “All Sellers” does not exist as 
+ field but is defined as root level of the hierarchy).
+ For the pipe rows it may be possible to describe an array of group expressions and have the order of group expressions determine the hierarchy and you 
+ could also define custom groups with a custom group comparer (if for example you want to show a “All Categories” as root as such a field does not exist 
+ out of the box in the data). We should check if the grid allows setting multiple group expressions for the same field but with different comparers to 
+ make sure this can be supported.
+ For the columns, IMO they should also allow setting a more complex object (not just string) if we need to define a more complex or custom hierarchy in 
+ them as well. Perhaps they can also be IGroupingExpression[] similar to the rows and also support setting a custom comparer.
+
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
