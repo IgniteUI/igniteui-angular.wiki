@@ -158,7 +158,7 @@ export class IgxPivotPipe extends IgxTreeGridGroupingPipe implements PipeTransfo
         childDataKey: string,
         grid: IgxTreeGridComponent,
         values?: ITreeGridAggregation[],
-        columns?: string[],
+        columns?: IGroupingExpression[],
         filter?: FilteringExpressionsTree
     )
 ```
@@ -183,7 +183,7 @@ Declaration of an aggregation:
 | childDataKey | The childDataKey property of the igxTreeGrid, used to access children                          | string                   |               |              |
 | grid         | The treegrid component                                                                         | IgxTreeGridComponent     |               |              |
 | values       | The aggregations on the values                                                                 | ITreeGridAggregation[]   |               |              |
-| columns      | The field, whose values are transformed into columns                                           | string[]                 |               |              |
+| columns      | The field, whose values are transformed into columns                                           | IGroupingExpression[]    |               |              |
 | filter       | A filter to remove specific values                                                             | FilteringExpressionsTree |               |              |
 
  > MK: The igPivotGrid also has dimension options to define the full columns/rows hierarchy: https://www.igniteui.com/help/api/2021.1/ui.igPivotDataSelector#options:dataSourceOptions.flatDataOptions.metadata.cube.dimensions
