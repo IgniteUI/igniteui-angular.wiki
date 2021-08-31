@@ -83,7 +83,7 @@ The data can be presented in the following simple table:
 | ProductCategory | UnitPrice | SellerName | Country  | Date       | UnitsSold |
 | --------------- | --------- | ---------- | -------- | ---------- | --------- |
 | Clothing        | 12.81     | Stanley    | Bulgaria | 01/01/2021 | 282       |
-| Components      | 49.57     | Elisa      | USA      | 01/05/2019 | 296       |
+| Clothing        | 49.57     | Elisa      | USA      | 01/05/2019 | 296       |
 | Bikes           | 3.56      | Lydia      | Uruguay  | 01/06/2020 | 68        |
 | Accessories     | 85.58     | David      | USA      | 04/07/2021 | 293       |
 | Components      | 18.13     | John       | USA      | 12/08/2021 | 240       |
