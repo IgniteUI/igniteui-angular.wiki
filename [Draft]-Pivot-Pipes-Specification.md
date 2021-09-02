@@ -32,7 +32,7 @@
 
 ## <a name='overview'>1. Overview</a>
 Pivot table is a new table build by grouping and aggregating specific values.
-Pivoting through data structures requires declaring four basis elements: rows, columns, values and filters. These are the pivot parameters of the igxPivotPipe, as they determine the pivot view.
+Pivoting through data structures requires declaring four basis elements: rows, columns, values and filters.
 
 ### Objectives
 In order to achieve pivot view, the flat data must go through the following three pipes:
