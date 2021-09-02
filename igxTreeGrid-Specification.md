@@ -75,6 +75,7 @@ Provide Ignite UI for Angular igxTreeGrid component that supports the existing i
  - Story 7: As a developer, I want to offer aggregated information for a given level in the hierarchy of the grid. This can be achieved through a special row that can be either on top of the group of entries as a header or just below it as a footer.
  - Story 8: As a developer, I want to configure whether the selection is single or multiple. By default, row selection is disabled.
  - Story 9: As a developer, I want to enable a multiple selection mode in a cascading fashion. By default the multiple selection mode allows the end-user to select records one by one like in a flat grid.
+ - Story 10: As a developer, I want to configure whether the parents of the records matching particular filtering condition should be displayed after a filtering is applied. By default the parents are displayed in a grayed-out fashion to provide additional context.
 
 **End-user stories:**
 
@@ -113,7 +114,7 @@ Filtering in the tree grid returns all matching records, where for records deepe
 
 In some cases, you may want the tree grid to display only the records matching particular filtering condition without any trace for their parents. This can be achieved by using the MatchingRecordsOnlyFilteringStrategy:
 
-<img src="https://i.ibb.co/9y5sqpJ/Filtering-Strategy.png" width="853"> 
+<img src="https://i.ibb.co/fn0ztjZ/Filtering-Strategy.png" width="853"> 
 
 Row and Cell Selection (select all included). Akin to the igx-grid, the tree grid supports none, single, and multiple as modes for row selection, but given the hierarchical nature of the data in the Tree Grid it also supports multipleCascade mode:
 
