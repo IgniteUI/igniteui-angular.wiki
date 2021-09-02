@@ -76,7 +76,7 @@ This pipe allows declaring
 * hierarchies, when there are multiple subgroups need to be collapsed and presented as a single value
 * aggregations of the values
 
->Note In most of the cases aggregations in row and column pipes will be the same
+>In most of the cases aggregations in row and column pipes will be the same
 
 Here's an example.
 The following flat json data:
