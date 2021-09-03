@@ -187,6 +187,8 @@ The Dock Manager provides built-in localized strings for the following languages
 | selected | Indicates a selected state. Applies to `tab-header`. |
 | tab-strip-area | The tab strip area containing the tab headers |
 | tab-strip-actions | The tab strip area containing the tab headers |
+| tabs-content | The content area of the tabs |
+| document | Indicates a document host. Applies to `tabs-content`. |
 | top | Indicates a top tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
 | bottom | Indicates a bottom tabs position. Applies to `tab-header`, `tab-strip-area`, `tab-strip-actions`. |
 | context-menu | The context menu component |
