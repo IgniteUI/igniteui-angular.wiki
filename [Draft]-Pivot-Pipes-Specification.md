@@ -29,6 +29,7 @@
 | Version | Users          | Date        | Notes              |
 | ------: | -------------- | ----------- | ------------------ |
 |       1 | Deyan Kamburov | 25 Aug 2021 | Initial spec draft |
+|       2 | Deyan Kamburov | 2 Sept 2021 | Update draft new requirements  |
 
 ## <a name='overview'>1. Overview</a>
 Pivot table is a new table build by grouping and aggregating specific values.
