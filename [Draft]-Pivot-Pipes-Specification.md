@@ -65,6 +65,7 @@ The combination of these pipes generates pivot view, where the data is grouped a
 In order to achieve proper pivot view, these pipes should be used in specific order: First - filter, then row and at the end column pipe. Also row and column pipe takes aggregations parameter. It makes no sense to have do pivoting without aggregations(called also values and measures).
 
 ### Filter Pipe
+The filtering UI should be excel style filtering. The pipe should allow `FilteringExpressionsTree` to be used as parameter. The filtering expression tree should be build be the pivot data selector and used in filter pivot pipe to filter out the unselected records, before starting to grouping and aggregating by rows and columns.
 ### Row Pipe
 Starting from the rows we need to group their values and create a row for each of their unique values, if there is more than one row we need to do a subgroup of its values and create a sub row of it. 
 This pipe allows declaring 
