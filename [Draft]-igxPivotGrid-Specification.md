@@ -114,6 +114,8 @@ Also for the columns in the pivot grid the following features are not supported:
 
 3.2. Developer Experience 
 
+### Dimensions
+
 User needs to be able to define the main 3 dimensions : `rows`, `columns`, `values` for the aggregation. It should be possible to define a more complex hierarchy for the row/column dimensions and also it should be possible to set  aggregation (predefined or custom) for the values.
 
 This can be done via a `pivotConfiguration` input property for the `igxPivotGrid` with the following interface:
@@ -125,25 +127,93 @@ export interface IPivotConfiguration {
     rows: IPivotDimension[] | null;
     columns: IPivotDimension[] | null;
     values: IPivotValue[] | null;
+    // A predefined or defined via the `igxPivotSelector` filter expression tree to be applied in the filter pipe.
+    filters: FilteringExpressionsTree | null;
 }
 
 export interface IPivotDimension {
-    name: string;
-    // allow defining a hierarchy when multiple sub groups need to be extracted from single value
+    // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
     childLevels: IPivotDimension[];
     // field name which to use to extract value or function that extract the value.
     member: string | ((data: any) => any);
+    // Enables/Disables a particular dimension from pivot structure.
+    enabled: bool;
 }
 
 export interface IPivotValue {
-    name: string;
-    // aggregate function - can use one of the predefined like IgxNumberSummaryOperand.sum(data) etc.
+    member: string;
+    // aggregate function - can use one of the predefined like IgxNumberSummaryOperand.sum etc.
     aggregate: (data: any[]) => any;
+    // Enables/Disables a particular value from pivot aggregation.
+    enabled: bool;
 }
 ```
+The same configuration can be shared with the `igxPivotSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view.
 
+The `igxPivotSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
 
+### Filters
 
+Additional filters can be applied via the `filters` property. Note that the filter is applied for the `rows`/`column` and not for the aggregated value (`values`). It will remove those unique row/column values from the view and they will be excluded from further aggregations.
+
+In case the related field is associated with dimension that has a hierarchy levels defined (`childLevels`) then the excel style filter should show a tree-like structure representing the hierarchy with the unique values on each level as extracted via the `member` property of the dimension (either simple prop extraction or custom function). Filter expression should contains that unique value with condition `equals` and should compare it to the `member`'s extracted value for the related level.
+
+For example, for a dimension with 4 levels applied to a single date field, with the following data:
+
+```
+[{ "Date": "01/01/2012", ... },
+{ "Date": "01/05/2013", ...},
+{ "Date": "01/06/2011", ...},
+{ "Date": "04/07/2012", ...},
+{ "Date": "01/19/2013" , ... }]
+```
+
+And the following dimension
+
+```
+const dimension: IPivotDimension = {
+            member: () => 'All Periods',
+            childLevels: [{
+                member: (data) => new Date(data.Date).getFullYear(),
+                childLevels:[{
+                    member: (data) => new Date(data.Date).getMonth(),
+                    childLevels: [{
+                        member: (data) => new Date(data.Date)
+                    }]
+                }]
+            }]
+        };
+```
+We'd should get a tree structure with 4 levels:
+
+ - [x] All Periods
+    - [x] 2011
+        - [x] 6
+            - [x] 01/06/2011
+    - [x] 2012
+        - [x] 1
+            - [x] 01/01/2012
+        - [x] 7
+            - [x] 04/07/2012
+    - [x] 2013
+        - [x] 1
+            - [x] 01/05/2013
+            - [x] 01/19/2013
+
+When only 2011 is selected the filter expression should be:
+
+```
+     const expression = [
+     {
+        condition: IgxNumberFilteringOperand.instance().condition('equal'),
+        member:  (data) => new Date(data.Date).getFullYear(),
+        searchVal: 2011
+      }];
+```
+Condition type should match the data type ( in this case it's number) and it should use the same member extraction logic (field name or custom function) on the data fields it compares.
+
+This expression should be added to the `FilteringExpressionsTree` for the the `filters` and later processed by the pivot filtering pipe in the `igxPivotGrid`. Result should be just 1 data row (since only 1 row is from year 2011).
+The result can then be passed on to the pivot data pipe for aggregation.
 
 3.3. Globalization/Localization 
 
