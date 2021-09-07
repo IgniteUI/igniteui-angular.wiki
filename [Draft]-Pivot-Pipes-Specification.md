@@ -119,20 +119,30 @@ Note that the columns Bulgaria, USA, Uruguay were values in the original data an
 
 3.1. Developer Experience 
 
-igxPivotRowPipe definition and parameters
+`IgxPivotRowPipe`, `IgxPivotColumnPipe` and `IgxPivotFilterPipe` definition and parameters
 ```
 export class IgxPivotRowPipe implements PipeTransform {
     public transform(collection: any[],
         rows: IPivotDimension [],
         values?: IPivotValue[]
     )
+...
+}
 
 export class IgxPivotColumnPipe implements PipeTransform {
     public transform(collection: any[],
         columns: IPivotDimension [],
         values?: IPivotValue[]
     )
+...
+}
 
+export class IgxPivotFilterPipe implements PipeTransform {
+    public transform(collection: any[], expressionsTree: IFilteringExpressionsTree,
+        filterStrategy: IFilteringStrategy,
+        advancedExpressionsTree: IFilteringExpressionsTree) {
+...
+}
 export interface IPivotDimension {
     name: string;
     // allow defining a hierarchy when multiple sub groups need to be extracted from single value
