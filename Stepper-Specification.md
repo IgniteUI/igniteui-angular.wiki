@@ -177,7 +177,7 @@ References for well-designed and functional steppers:
 |--|--|--|--|--|
 |id|The id of the step. Bound to attr.id|`string`|'step-${iter}'||
 |isValid|Gets/sets whether the step is valid.|`boolean`|`true`||
-|active|Gets/sets whether the step is activated.|`boolean`|`false`|  |
+|active|Gets/sets whether the step is activе. Two-way data binding. |`boolean`|`false`|  |
 |skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
 |disabled|Gets/sets whether the step is interactable.|`boolean`|`false`|  |
@@ -193,7 +193,7 @@ References for well-designed and functional steppers:
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|activeChanged|Emitted when the step's active property changes|no|`boolean`|
+|activeChange|Emitted when the step's active property changes|no|`boolean`|
 
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
