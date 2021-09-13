@@ -112,7 +112,7 @@ Filtering in the tree grid returns all matching records, where for records deepe
 
 ![](https://i.ibb.co/tQGLtHV/Filtered-Tree-Grid.png)
 
-In some cases, you may want the tree grid to display only the records matching particular filtering condition without any trace for their parents. This can be achieved by using the MatchingRecordsOnlyFilteringStrategy:
+In some cases, you may want the tree grid to display only the records matching particular filtering condition without any trace for their parents. This can be achieved by using the TreeGridMatchingRecordsOnlyFilteringStrategy:
 
 <img src="https://i.ibb.co/fn0ztjZ/Filtering-Strategy.png" width="853"> 
 
@@ -293,7 +293,7 @@ _Batch Updating_
 * Scenario 3: "No rows are selected. Filter out all children for certain parent. Select this parent. It should be the only one within the selectedRows collection. Remove filtering. The selectedRows collection should be empty.
 All non-direct parents’ checkbox states should be set correctly as well."
 * Scenario 4: Filter out all selected children for a certain parent and explicitly deselect it. Remove filtering. Parent row should be selected again. All non-direct parents’ checkbox states should be set correctly as well.
-* Scenario 5: Use MatchingRecordsOnlyFilteringStrategy and filter out a child row. The parent of the record that is matching the filtering conditions should not be displayed.
+* Scenario 5: Use TreeGridMatchingRecordsOnlyFilteringStrategy and filter out a child row. The parent of the record that is matching the filtering conditions should not be displayed.
 
 _**Updating + Filtering**_
 
