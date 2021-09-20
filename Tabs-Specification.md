@@ -304,7 +304,6 @@ _(No public API)_
 > **ARIA Support**
 
 - Roles:
-	- Tabs has `tabs` role.
 	- Tab content has `tabpanel` role.
 	- Tab header has `tab` role.
     - Tab headers container has `tablist` role.
