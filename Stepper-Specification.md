@@ -81,7 +81,7 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 3.1. End-User Experience 
 
-The stepper is a collection of step header elements that let you navigate to different pieces of details for each step and the details view itself. (stepper design handoff)[https://share.goabstract.com/c7549eb4-eb47-4eca-a909-07784279511c]
+The stepper is a collection of step header elements that let you navigate to different pieces of details for each step and the details view itself. [stepper design handoff](https://share.goabstract.com/c7549eb4-eb47-4eca-a909-07784279511c)
 
 Nesting steppers into each other is frustrating and destroys the UX. 
 
