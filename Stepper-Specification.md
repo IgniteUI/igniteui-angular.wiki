@@ -57,7 +57,7 @@ The stepper conveys the progression of a sequence of individual steps indicating
  - Story 1: As a developer, I want to be able to choose the stepper layout, so that I can show a horizontal one on desktop and a vertical one on smartphone screens.
  - Story 2: As a developer, I want to be able to choose whether steps are mandatory or optional, so that I can have proper validation at the end of the flow.
  - Story 3: As a developer, I want to be able to define arbitrary layout as the content for a step, so that I can create progressive forms and onboarding flows without being constrained.
- - Story 4: As a developer, I want to be able to define the position of the label for step, so that I can place it before, after, above or below the visual indication.
+ - Story 4: As a developer, I want to be able to define the position of the title for step, so that I can place it before, after, above or below the visual indication.
  - Story 5: As a developer, I want to be able to customize the visual step element, so that I can add a graphic element in it.
  - Story 6: As a developer, I want to be able to define whether a line should be drawn to connect the steps, so that I can support the user to understand the sequence of steps.
  - Story 7: As a developer, I want to be able to define the stepper as strictly linear (gated mode vs. ungated mode where you navigate steps freely), so that I don't let users to move to the next step unless everything up to it has been completed.
@@ -94,22 +94,28 @@ References for well-designed and functional steppers:
 
 - The developer should be able to add multiple steps. 
 - The developer should be able to re-template the indicator of the steps. 
-- The developer should be able to re-template the label of the steps.
+- The developer should be able to re-template the title of the steps.
+- The developer should be able to re-template the subtitle of the steps.
+- The developer should be able to re-template the content of the steps.
 ```html
 <igx-stepper>
 	<igx-step>
-            <igx-icon igxStepIcon>home</igx-icon>
-            <label igxStepLabel>Home</label>
-            ...
+            <igx-icon igxStepIndicator>home</igx-icon>
+            <p igxStepTitle>Home</p>
+            <p igxStepSubTitle>Home Sub Title</p>
+            <div igxStepContent>
+              ...
+            </div
 	</igx-step>
 </igx-stepper>
 ```
-- The developer should be able to re-template the valid/invalid indicator state after moving to the next step.
+- The developer should be able to re-template the active, invalid and completed indicator state.
 
 ```html
-<igx-stepper>       
-    <igx-icon igxStepValidIcon>check</igx-icon>
-    <igx-icon igxStepInvalidIcon>error</igx-icon>
+<igx-stepper>
+    <igx-icon igxStepActiveIndicator>edit</igx-icon>
+    <igx-icon igxStepInvalidIndicator>error</igx-icon>
+    <igx-icon igxStepCompletedIndicator>check</igx-icon>
     ...
 </igx-stepper>
 ```
@@ -147,17 +153,21 @@ References for well-designed and functional steppers:
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
-|orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
-|stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| label \| full`|
-|labelPosition|Gets/sets the position of the labels in the stepper.|`IgxStepperLabelPosition`|`bottom`|`bottom \| top \| end \| start`|
+|orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`vertical`|`horizontal \| vertical`|
+|stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| title \| full`|
+|titlePosition|Gets/sets the position of the titles in the stepper.|`IgxStepperTitlePosition`|`bottom`|`bottom \| top \| end \| start`|
 |linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`||
-|animationSettings|Specifies the duration of the progress indicator animation.|`AnimationSettings`|`null`||
+|verticalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is vertical.| `IgxStepperVerticalAnimationType \| string`|`grow`|`grow \| fade \| none`|
+|horizontalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is horizontal.| `CarouselAnimationType \| string`|`slide`|`slide \| fade \| none`|
+|animationDuration|Gets/sets the duration of the animation.| `number` |320||
 
 #### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |navigateTo|Activates the step given by index.|`void`|`index: number`|
+|next|Activates the next enabled step.|`void`||
+|prev|Activates the previous enabled step.|`void`||
 |reset|Resets the stepper to its initial state.|`void`||
 
 #### Events
@@ -181,11 +191,9 @@ References for well-designed and functional steppers:
 |id|The id of the step. Bound to attr.id|`string`|'step-${iter}'||
 |isValid|Gets/sets whether the step is valid.|`boolean`|`true`||
 |active|Gets/sets whether the step is activе. Two-way data binding. |`boolean`|`false`|  |
-|skip|Gets/sets whether the step should be skipped.|`boolean`|`false`|  |
 |optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
 |disabled|Gets/sets whether the step is interactable.|`boolean`|`false`|  |
 |complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
-|completedStyle|Gets/sets the progress indicator type|`IgxStepperProgressLine`|`solid`|`solid \| dashed`|
 
 #### Methods
 
@@ -204,7 +212,6 @@ References for well-designed and functional steppers:
 ### Basic
 - Should render a stepper containing a sequence of steps
 - Should skip steps when skip is set to true
-- Should allow activating a step when skip is set to true
 - Should not allow activating a step when disabled is set to true
 - Should not allow moving forward to next step in linear mode if the previous step is invalid
 - Should emit ing and ed events when a step is activated
@@ -217,9 +224,9 @@ References for well-designed and functional steppers:
 - Should indicate that a step is completed
 - Should indicate that a step is invalid
 - Should render the visual step element according to the specified stepType
-- Should place the label in the step element according to the specified labelPosition when stepType is set to either “label” or “full”
+- Should place the title in the step element according to the specified titlePosition when stepType is set to either “title” or “full”
 - Should indicate each step with a corresponding number when igxStepIcon is not specified in the step template and stepType is either “indicator” or “full”
-- Should render step icon and label when such are defined in the template
+- Should render step icon and title when such are defined in the template
 - Should allow overriding the default valid and invalid icons
 - Should allow overriding animationSettings that are used for transitioning between steps
 
