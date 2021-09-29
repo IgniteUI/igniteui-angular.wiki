@@ -212,7 +212,6 @@ References for well-designed and functional steppers:
 
 ### Basic
 - Should render a stepper containing a sequence of steps
-- Should skip steps when skip is set to true
 - Should not allow activating a step when disabled is set to true
 - Should not allow moving forward to next step in linear mode if the previous step is invalid
 - Should emit ing and ed events when a step is activated
@@ -225,10 +224,9 @@ References for well-designed and functional steppers:
 - Should indicate that a step is completed
 - Should indicate that a step is invalid
 - Should render the visual step element according to the specified stepType
-- Should place the title in the step element according to the specified titlePosition when stepType is set to either “title” or “full”
-- Should indicate each step with a corresponding number when igxStepIcon is not specified in the step template and stepType is either “indicator” or “full”
-- Should render step icon and title when such are defined in the template
-- Should allow overriding the default valid and invalid icons
+- Should place the title in the step element according to the specified title position when stepType is set to “full”
+- Should indicate each step with a corresponding number when igxStepIndicator is not specified in the step template and stepType is either “indicator” or “full”
+- Should render step indicator and title when such are defined in the template
 - Should allow overriding animationSettings that are used for transitioning between steps
 
 ### Keyboard Navigation
@@ -241,6 +239,7 @@ References for well-designed and functional steppers:
 - Should navigate to first step on Home key press
 - Should navigate to last step on End key press
 - Should activate the currently focused step on Enter/Space key press
+- Should specify tabIndex=”0” for the active step and tabIndex=”-1” for the other steps
 
 ## <a name='accessibility'>5. Accessibility</a>
 
