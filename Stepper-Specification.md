@@ -160,7 +160,7 @@ References for well-designed and functional steppers:
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
-|orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`vertical`|`horizontal \| vertical`|
+|orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| title \| full`|
 |horizontalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is horizontal.|`IgxStepperTitlePosition`|`bottom`|`bottom \| top \| end \| start`|
 |verticalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is vertical.|`IgxStepperTitlePosition`|`end`|`bottom \| top \| end \| start`|
@@ -250,7 +250,7 @@ References for well-designed and functional steppers:
 
 ## <a name='accessibility'>5. Accessibility</a>
 
-> **ARIA Support**
+> **ARIA Support** [fill from here](https://www.w3.org/TR/wai-aria-practices-1.1/#tabpanel)
 
 > **RTL Support**
 
