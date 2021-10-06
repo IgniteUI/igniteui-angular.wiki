@@ -224,7 +224,7 @@ References for well-designed and functional steppers:
 - Should not allow moving forward to next step in linear mode if the previous step is invalid
 - Should emit ing and ed events when a step is activated
 - Should be able to cancel the activeStepChanging event
-- A step should emit activeChanged event when its active property changes
+- A step should emit activeChange event when its active property changes
 
 ### Appearance
 - Should render the stepper according to the specified orientation (vertical/horizontal)
@@ -234,6 +234,7 @@ References for well-designed and functional steppers:
 - Should render the visual step element according to the specified stepType
 - Should place the title in the step element according to the specified title position when stepType is set to “full”
 - Should indicate each step with a corresponding number when igxStepIndicator is not specified in the step template and stepType is either “indicator” or “full”
+- Should be able to display the steps' content above the steps headers when the stepper is horizontally orientated
 - Should render step indicator and title when such are defined in the template
 - Should allow overriding animationSettings that are used for transitioning between steps
 
