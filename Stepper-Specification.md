@@ -175,9 +175,9 @@ References for well-designed and functional steppers:
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |navigateTo|Activates the step given by index.|`void`|`index: number`|
-|next|Activates the next enabled step.|`void`||
-|prev|Activates the previous enabled step.|`void`||
-|reset|Resets the stepper to its initial state.|`void`||
+|next|Activates the next enabled step.|`void`|`N/A`|
+|prev|Activates the previous enabled step.|`void`|`N/A`|
+|reset|Resets the stepper to its initial state.|`void`|`N/A`|
 
 #### Events
 |Name|Description|Cancelable|Parameters|
@@ -195,14 +195,14 @@ References for well-designed and functional steppers:
 
 #### Options
 
-|Name|Description|Type|Default value|Valid values|
-|--|--|--|--|--|
-|id|The id of the step. Bound to attr.id|`string`|'step-${iter}'||
-|isValid|Gets/sets whether the step is valid.|`boolean`|`true`||
-|active|Gets/sets whether the step is activе. Two-way data binding. |`boolean`|`false`|  |
-|optional|Gets/sets whether the step is optional.|`boolean`|`false`|  |
-|disabled|Gets/sets whether the step is interactable.|`boolean`|`false`|  |
-|complete|Gets/sets whether the step is completed.|`boolean`|`false`|  |
+|Name|Description|Type|Default value|
+|--|--|--|--|
+|id|The id of the step. Bound to attr.id|`string`|'step-${iter}'|
+|isValid|Gets/sets whether the step is valid.|`boolean`|`true`|
+|active|Gets/sets whether the step is activе. Two-way data binding. |`boolean`|`false`|
+|optional|Gets/sets whether the step is optional.|`boolean`|`false`|
+|disabled|Gets/sets whether the step is interactable.|`boolean`|`false`|
+|complete|Gets/sets whether the step is completed.|`boolean`|`false`|
 
 #### Methods
 
