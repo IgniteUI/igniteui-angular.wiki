@@ -61,6 +61,7 @@ The stepper conveys the progression of a sequence of individual steps indicating
  - Story 5: As a developer, I want to be able to customize the visual step element, so that I can add a graphic element in it.
  - Story 6: As a developer, I want to be able to choose the type of line that connects the steps. Possible options are dashed, solid and doted.
  - Story 7: As a developer, I want to be able to define the stepper as strictly linear (gated mode vs. ungated mode where you navigate steps freely), so that I don't let users to move to the next step unless everything up to it has been completed.
+ - Story 8: As a developer, I want to be able to choose the animations applied to the stepper when the active step is changing.
 
 
 **End-user stories:**
@@ -98,14 +99,14 @@ References for well-designed and functional steppers:
 - The developer should be able to re-template the content of the steps.
 ```html
 <igx-stepper>
-	<igx-step>
-            <igx-icon igxStepIndicator>home</igx-icon>
-            <p igxStepTitle>Home</p>
-            <p igxStepSubTitle>Home Sub Title</p>
-            <div igxStepContent>
-              ...
-            </div
-	</igx-step>
+    <igx-step>
+       <igx-icon igxStepIndicator>home</igx-icon>
+       <p igxStepTitle>Home</p>
+       <p igxStepSubTitle>Home Sub Title</p>
+       <div igxStepContent>
+          ...
+       </div
+    </igx-step>
 </igx-stepper>
 ```
 - The developer should be able to re-template the active, invalid and completed indicator state.
@@ -145,6 +146,9 @@ References for well-designed and functional steppers:
 |Tab|Moves the focus to the next tabbable element.|
 |Shift + Tab|Moves the focus to the previous tabbable element.|
 
+**Note:**
+- By design when the user presses the Tab key over the step header the focus will move to the step content container. In case the container should be skipped the developer should set the content container tabInex to -1.
+
 3.5. API
 
 ### IgxStepperComponent
@@ -159,25 +163,25 @@ References for well-designed and functional steppers:
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'||
+|id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'|`-`|
 |orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| title \| full`|
 |horizontalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is horizontal.|`IgxStepperTitlePosition`|`bottom`|`bottom \| top \| end \| start`|
 |verticalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is vertical.|`IgxStepperTitlePosition`|`end`|`bottom \| top \| end \| start`|
-|linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`||
-|contentTop|Whether the steps content should be displayed above the steps header when the stepper orientation is Horizontal.|`boolean`|`false`||
+|linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`|`-`|
+|contentTop|Whether the steps content should be displayed above the steps header when the stepper orientation is Horizontal.|`boolean`|`false`|`-`|
 |verticalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is vertical.| `IgxStepperVerticalAnimationType \| string`|`grow`|`grow \| fade \| none`|
 |horizontalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is horizontal.| `CarouselAnimationType \| string`|`slide`|`slide \| fade \| none`|
-|animationDuration|Gets/sets the duration of the animation.| `number` |320||
+|animationDuration|Gets/sets the duration of the animation.| `number` |320|`-`|
 
 #### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 |navigateTo|Activates the step given by index.|`void`|`index: number`|
-|next|Activates the next enabled step.|`void`|`N/A`|
-|prev|Activates the previous enabled step.|`void`|`N/A`|
-|reset|Resets the stepper to its initial state.|`void`|`N/A`|
+|next|Activates the next enabled step.|`void`|`-`|
+|prev|Activates the previous enabled step.|`void`|`-`|
+|reset|Resets the stepper to its initial state.|`void`|`-`|
 
 #### Events
 |Name|Description|Cancelable|Parameters|
@@ -221,7 +225,7 @@ References for well-designed and functional steppers:
 ### Basic
 - Should render a stepper containing a sequence of steps
 - Should not allow activating a step when disabled is set to true
-- Should not allow moving forward to next step in linear mode if the previous step is invalid
+- Should not allow moving forward to the next step in linear mode if the previous step is invalid
 - Should emit ing and ed events when a step is activated
 - Should be able to cancel the activeStepChanging event
 - A step should emit activeChange event when its active property changes
