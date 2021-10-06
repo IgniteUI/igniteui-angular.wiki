@@ -236,6 +236,7 @@ References for well-designed and functional steppers:
 - Should indicate each step with a corresponding number when igxStepIndicator is not specified in the step template and stepType is either “indicator” or “full”
 - Should be able to display the steps' content above the steps headers when the stepper is horizontally orientated
 - Should render step indicator and title when such are defined in the template
+- Should allow overriding the default invalid, completed and active indicators
 - Should allow overriding animationSettings that are used for transitioning between steps
 
 ### Keyboard Navigation
