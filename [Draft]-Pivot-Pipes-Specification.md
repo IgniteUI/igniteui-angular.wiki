@@ -124,7 +124,9 @@ Note that the columns Bulgaria, USA, Uruguay were values in the original data an
 export class IgxPivotRowPipe implements PipeTransform {
     public transform(collection: any[],
         rows: IPivotDimension [],
-        values?: IPivotValue[]
+        expansionStates: Map<any, boolean>,
+        values?: IPivotValue[],
+        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
     )
 ...
 }
@@ -132,7 +134,8 @@ export class IgxPivotRowPipe implements PipeTransform {
 export class IgxPivotColumnPipe implements PipeTransform {
     public transform(collection: any[],
         columns: IPivotDimension [],
-        values?: IPivotValue[]
+        values?: IPivotValue[],
+        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
     )
 ...
 }
@@ -144,17 +147,28 @@ export class IgxPivotFilterPipe implements PipeTransform {
 ...
 }
 export interface IPivotDimension {
-    name: string;
-    // allow defining a hierarchy when multiple sub groups need to be extracted from single value
+    // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
     childLevels: IPivotDimension[];
     // field name which to use to extract value or function that extract the value.
     member: string | ((data: any) => any);
+    // Enables/Disables a particular dimension from pivot structure.
+    enabled: boolean;
+    // additional field name when using member as a function
+    fieldName?: string;
 }
 
 export interface IPivotValue {
     name: string;
     // aggregate function - can use one of the predefined like IgxNumberSummaryOperand.sum(data) etc.
     aggregate: (data: any[]) => any;
+    // Enables/Disables a particular value from pivot aggregation.
+    enabled: boolean;
+    // Allow conditionally styling of the IgxPivotGrid cells 
+    styles?: any;
+    // Enables a data type specific template of the cells
+    dataType?: string;
+    // Applies display format to cell values.
+    formatter?: (value: any, rowData?: any) => any;
 }
 
 ```
