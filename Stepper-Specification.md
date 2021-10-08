@@ -255,6 +255,10 @@ References for well-designed and functional steppers:
 - Should activate the currently focused step on Enter/Space key press
 - Should specify tabIndex=”0” for the active step and tabIndex=”-1” for the other steps
 
+### Aria
+- Should render proper role and orientation attributes for the stepper
+- Should render proper aria attributes for each step
+
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support** [fill from here](https://www.w3.org/TR/wai-aria-practices-1.1/#tabpanel)
