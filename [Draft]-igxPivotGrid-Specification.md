@@ -146,6 +146,12 @@ export interface IPivotValue {
     aggregate: (data: any[]) => any;
     // Enables/Disables a particular value from pivot aggregation.
     enabled: bool;
+    // Allow conditionally styling of the IgxPivotGrid cells 
+    styles?: any;
+    // Enables a data type specific template of the cells
+    dataType?: string;
+    // Applies display format to cell values.
+    formatter?: (value: any, rowData?: any) => any;
 }
 ```
 The same configuration can be shared with the `igxPivotSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view.
