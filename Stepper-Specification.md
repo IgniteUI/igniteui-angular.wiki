@@ -34,7 +34,7 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-The stepper conveys the progression of a sequence of individual steps indicating how much of a workflow has been completed and how much is left. It usually shows as a vertical or horizontal line with connected, numbered elements indicating the individual steps.
+The stepper conveys the progression of a sequence of individual steps indicating how much of a workflow has been completed and how much is left. It usually shows as a vertical or horizontal line with connected, numbered elements indicating the individual steps. Another commonly used name for a stepper component is `wizard`.
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
