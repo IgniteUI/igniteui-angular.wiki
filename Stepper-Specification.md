@@ -224,14 +224,14 @@ References for well-designed and functional steppers:
 
 ### Basic
 - Should render a stepper containing a sequence of steps
-- Should not allow activating a step when disabled is set to true
+- Should not allow activating a step with the next/prev methods when disabled is set to true
 - Should not allow moving forward to the next step in linear mode if the previous step is invalid
 - Should emit ing and ed events when a step is activated
 - Should be able to cancel the activeStepChanging event
 - A step should emit activeChange event when its active property changes
 
 ### Appearance
-- Should render the stepper according to the specified orientation (vertical/horizontal)
+- Should apply the appropriate class to a stepper in horizontal mode
 - Should indicate the currently active step
 - Should indicate that a step is completed
 - Should indicate that a step is invalid
@@ -242,6 +242,9 @@ References for well-designed and functional steppers:
 - Should render step indicator and title when such are defined in the template
 - Should allow overriding the default invalid, completed and active indicators
 - Should allow overriding animationSettings that are used for transitioning between steps
+- Should render dynamically added step and properly set the linear disabled steps with its addition
+- Should activate the first accessible step and clear the visited steps collection when the stepper is reset
+- Should properly collapse the previously active step in horizontal orientation and horizontalAnimationType of type ‘fade’
 
 ### Keyboard Navigation
 - Should navigate to the stepper (if the focus is before stepper) on TAB key press
@@ -258,6 +261,16 @@ References for well-designed and functional steppers:
 ### Aria
 - Should render proper role and orientation attributes for the stepper
 - Should render proper aria attributes for each step
+
+### Stepper Service Unit Tests
+- Should properly register the specified stepper
+- Should expand a step by activating it and firing the step's activeChange event
+- Should expand a step through API by activating it and firing the step's activeChange event
+- Should collapse the currently active step and fire the change event
+- Should determine the steps that are marked as visited based on the active step
+-  Should determine the steps that are disabled in linear mode based on the validity of the active step
+- Should emit activating event
+
 
 ## <a name='accessibility'>5. Accessibility</a>
 
