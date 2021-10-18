@@ -11,9 +11,9 @@
 7. [References](#references)
 
 ### Owned by
-**Team Name**
+**Astrea**
 
-**Developer Name**
+**Martin Evtimov**
 
 **Stefan Ivanov**
 
