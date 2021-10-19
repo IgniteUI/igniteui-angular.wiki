@@ -53,3 +53,4 @@ The items below will only point the differences in the behavior, UI and API betw
  - Enter will select the focused item and will close the list.
  - Allow custom values will allow a value to be selected if only presented in the list. If not allowed, value will be cleared.
  - Navigating through the list items should automatically change input text. Value will be updated only on blur.
+ - When there is selected item and list is closed not sure if on arrow down, the list should be opened or the values in the input should be changed with the next one from the list???
