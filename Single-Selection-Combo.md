@@ -51,6 +51,7 @@ The items below will only point the differences in the behavior, UI and API betw
  - on opening the text will be automatically selected, so that filtering can start again.
  - if not all the text is selected, then the list will be automatically filtered, according to the input value.
  - Enter will select the first matched item and will close the list, even though the item is not fully typed. No autosuggest will be implemented.
+ - Clicking an item should also select an item and close the list.
  - Allow custom values will allow a value to be selected if only presented in the list. If not allowed, value will be cleared.
  - Navigating through the list items should automatically change input text. Value will be updated only on blur.
  - When there is selected item and list is closed not sure if on arrow down, the list should be opened or the values in the input should be changed with the next one from the list???
