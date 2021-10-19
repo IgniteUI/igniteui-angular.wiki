@@ -32,6 +32,7 @@
 | 0.2       | Danail Marinov      | 16.01.19     | Updated Spec  |
 | 0.3       | Danail Marinov      | 17.01.19     | Updated Spec  |
 | 2         | Stefan Ivanov       | 15.07.20     | Adding sort order indication  |
+| 2.1       | Hristo Anastasov    | 19.10.2021   | Adding `sortingOptions` input property |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -53,6 +54,7 @@ The sorting functionality of the grid allows the user to define the order of rec
 * Story 1: As a developer, I want to be able to mark columns as sortable/not sortable, so that I have control over the columns that end-users may sort.
 * Story 2: As a developer, I want to be able to sort columns in ascending/descending order programmatically so that I can define an initial state of the grid.
 * Story 3: As a developer, I want to have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted so that the sort icon is clearly visible.
+* Story 4: As a developer, I want to be able to easily choose between single and multiple sorting modes by using an input property. If I  want to be able to further customize any options for sorting, i.e. choose between Three-state ot Two-state sorting, I want to be able to use the same input property.
 
 **End-user stories**
 * Story 1: As an end-user, I want to know on which columns I can apply sorting so that I can distinguish them from the rest.
@@ -125,7 +127,7 @@ The following [handoff](https://i.ibb.co/4PZwrtb/Screenshot-2020-07-22-at-16-02-
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| sortingOptions | An object providing a `Mode` property to enable choosing between single or multiple column sorting. | ISortingOptions | Mode: single |  Mode: Single | Multi (will be enum) |
 
 ### Methods
 
