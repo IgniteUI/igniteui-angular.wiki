@@ -22,7 +22,7 @@
 - [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
-- [x] Product Owner Radoslav Mirchev | Date: 19-Oct-21
+- [x] Product Owner: Radoslav Mirchev | Date: 19-Oct-21
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
