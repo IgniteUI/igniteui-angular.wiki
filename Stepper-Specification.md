@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Simeon Simeonov | Date: 
+- [x] Simeon Simeonov | Date: 19-Oct-21 
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 19-Oct-21
