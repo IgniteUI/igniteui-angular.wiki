@@ -10,6 +10,21 @@
 6. [Assumptions and Limitations](#assumptions-and-limitations)
 7. [References](#references)
 
+### Owned by
+**PwnJS**
+
+**Developer Name**
+
+**Stefan Ivanov**
+
+### Requires approval from
+- [ ] Peer Developer Name | Date: 
+- [x] Stefan Ivanov | Date: 
+
+### Signed off by
+- [ ] Konstantin Dinev | Date: 
+- [ ] Radoslav Karaivanov | Date: 
+
 ## Revision History
 
 | Version | User             | Date           | Notes                                     |
@@ -28,6 +43,7 @@
 | 1.5     | Stefan Ivanov    | June 1, 2020   | Add user story for ellipsis               |
 | 1.6     | Ivaylo Ganchev   | Jul 1, 2020    | Add default position strategy in use      |
 | 1.7     | Plamena Miteva   | Jul 19, 2020   | Add case sensitive search feature         |
+| 1.8     | Radoslav Mirchev | Oct 19, 2021   | Template Update                           |
 
 
 ## <a name='overview'>1. Overview</a>
