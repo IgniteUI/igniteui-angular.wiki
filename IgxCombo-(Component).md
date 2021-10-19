@@ -19,11 +19,11 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [x] Stefan Ivanov | Date: 
+- [ ] Stefan Ivanov | Date: 
 
 ### Signed off by
 - [ ] Konstantin Dinev | Date: 
-- [ ] Radoslav Karaivanov | Date: 
+- [ ] Architect | Date: 
 
 ## Revision History
 
