@@ -47,9 +47,9 @@ The items below will only point the differences in the behavior, UI and API betw
  - only one input.
  - the input is editable.
  - typing in the input will filter the list.
+ - close button appears when there is any text in the input
  - list will be open not only on click in the input or the drop down button but also when we start typing and the list is closed.
- - on opening the text will be automatically selected, so that filtering can start again.
- - if not all the text is selected, then the list will be automatically filtered, according to the input value.
+ - the list will be automatically filtered, according to the input value.
  - Enter will select the first matched item and will close the list, even though the item is not fully typed. No autosuggest will be implemented.
  - Clicking an item should also select an item and close the list.
  - Allow custom values will allow a value to be selected if only presented in the list. If not allowed, value will be cleared.
