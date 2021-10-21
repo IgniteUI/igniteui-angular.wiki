@@ -26,6 +26,7 @@
 | 0.6       | Zdravko Kolev       | 06.07.20     | Add `showSummaryOnCollapse` images |
 | 0.7       | Hristo Anastasov    | 02.10.20     | Update expectations on summary result localization |
 | 0.8       | Maria Tsvyatkova    | 17.03.21     | Update summary result localization |
+| 0.9       | Maria Tsvyatkova    | 21.10.21     | Update summary result formatting and localization |
 
 
 
@@ -47,6 +48,7 @@
   * `numeric`: min, max, average, sum, count
   * `string`: count 
   * `date`: latest, earliest, count
+  * `time`: latest, earliest, count
 (count - counts all cells that are Not empty)
 
 * be able to modify/edit/delete the "default summaries", so that they fit my specific needs.
@@ -99,7 +101,7 @@ As a user, I want to:
 > **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 * summaries are switched on per column
-* **ZK** all data records are accessible from each column
+* all data records are accessible from each column
 * each summary type has a label (min/max etc)
 * all similar types of summaries are positioned in one row, e.g. min first row, max second row.
 * all summary labels are aligned at the start of the column. When a grid is grouped by or a tree gird has summaries, the data-island summary rows have the first-column summary aligned with an indent that reflects the nesting.
@@ -111,8 +113,9 @@ As a user, I want to:
 * Row Editing – While editing, summaries are not updated; Summaries should be updated on Done button click. 
 * One event before ‘operate’ and one after ‘operate’.
 * The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
-* **ZK** Templated columns don’t have a summary result if enabled on the column.
-* **ZK** When the rows are grouped the summary provides access only to the grouped data, not to the whole data
+* Templated columns don’t have a summary result if enabled on the column.
+* When the rows are grouped the summary provides access only to the grouped data, not to the whole data
+* Default column type pipes and locale should also apply to summary results, unless specifically specified by a custom summary by defining a `defaultFormatting: false` for the custom summary result.
 
 ![](https://i.ibb.co/N3xbRr2/Summaries-Defined.png)
 
@@ -124,7 +127,7 @@ As a user, I want to:
 
 3.3. Globalization/Localization 
 
-Use the column's `summaryFormatter` property to add a method that gets the summary result data localized as per the grid locale, or in a custom locale.
+Localization applied to the grid and to columns would also apply to the corresponding summaries out of the box.
 
 ####  <a name='user-interface'>3.4 User Interface</a>
 
@@ -213,7 +216,8 @@ The background colors for per-level summary and global/root summary are differen
 * Disable/Enable summary for only one column which has(Summary row should be hidden/shown)
 * Should be able to change 'hasSummary' property runtime and to recalculate grid sizes correctly
 * Verify summaries are correct when scrolling vertically and horizontally
-* Verify summaries are correct when summaryFormatter is applied
+* Verify summaries are correct when `summaryFormatter` is applied
+* Verify summaries with extended summary operands apply column formatting depending on the `defaultFormatting` property of the `IgxSummaryResult`.
 
 #### Integration Scenarios
 
