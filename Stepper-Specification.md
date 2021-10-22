@@ -29,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Names of Developers and Designers  | Date              |                                           |
+| 0.1       | Vasya Kacheshmarova  | 10/22/2021              |           Add revision history                                |
 
 ## <a name='overview'>1. Overview</a>
 
