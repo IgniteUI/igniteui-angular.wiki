@@ -23,7 +23,7 @@
 
 ### Signed off by
 - [x] Product Owner: Radoslav Mirchev | Date: 19-Oct-21
-- [ ] Platform Architect Name | Date: 
+- [x] Platform Architect Name: Konstantin Dinev | Date: 22-Oct-21
 
 ## Revision History
 
