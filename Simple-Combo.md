@@ -41,6 +41,18 @@ The `igx-simple-combo` is a modification of the `igx-combo` component that allow
 
 Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-(Component)) for behavior and API that will be reused by the `igx-simple-combo`. This document will only point to the differences in the behavior, UI, and API between the `igx-simple-combo` and the `igx-combo`.
 
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
+
+1. The simple combo should allow the user to fill a form field by selecting a single value for it.
+2. The simple combo should allow typing in the input to filter the dropdown list.
+3. The simple combo should allow users to add custom values and select them.
+4. The simple combo should support keyboard navigation.
+5. The simple combo should support templating for its input and dropdown items.
+6. The simple combo should support the three display densities.
+7. The simple combo should be themeable.
+8. The simple combo should work with form validation rules.
+
 ## <a name='user-stories'>2. User Stories</a>
  - only one, editable input. No read-only mode.
  - typing in the input will filter the list.
