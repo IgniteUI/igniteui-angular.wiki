@@ -14,13 +14,13 @@
 ### Owned by
 **PwnJS**
 
-**Developer Name**
-
 **Boris Penkov**
+
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Nikolay Alipiev | Date: 
-- [ ] Stefan Ivanov | Date: 
+- [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
 - [ ] Konstantin Dinev | Date: 
