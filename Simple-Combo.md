@@ -24,7 +24,7 @@
 
 ### Signed off by
 - [ ] Konstantin Dinev | Date: 
-- [ ] Damyam Petev| Date: 
+- [ ] Damyam Petev | Date: 
 
 ## Revision History
 
