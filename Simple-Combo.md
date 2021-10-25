@@ -54,6 +54,15 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 8. The simple combo should work with form validation rules.
 
 ## <a name='user-stories'>2. User Stories</a>
+
+**Developer stories:**
+
+ - Story 1: As a developer, I want to…, so that I can…
+
+**End-user stories:**
+
+ - Story 1: As an end-user, I want to…, so that I can…
+
  - only one, editable input. No read-only mode.
  - typing in the input will filter the list.
  - close button appears when there is any text in the input, not only when there is a selected item.
@@ -61,3 +70,9 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
  - Enter will select the first matched item and will close the list, even though the item is not fully typed. No autosuggest will be implemented.
  - Space will select an item but will leave the list opened.
  - Clicking an item should select an item and close the list.
+
+## <a name='functionality'>3. Functionality</a>
+
+The simple combo should look and feel exactly as the [igx-combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-%28Component%29) so that when used together in a form they behave identically. The simple combo uses the value in its input field as the user types to search across all bound values and return matching ones, unless such are not existing when it is possible to add the value in the input as a selectable value in the list of items (when the property allows for this). The dropdown shows just a list of items that is scrollable when items exceed dropdown height and selection is singular i.e. if A is selected and I choose to select B, that also deselects A (there are no checkboxes in the list item template by default).
+
+3.1. End-User Experience
