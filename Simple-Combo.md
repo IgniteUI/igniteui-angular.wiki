@@ -58,20 +58,18 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 **Developer stories:**
 
  - Story 1: As a developer, I want the combo to filter the list of values according to what the user types in the input out of the box.
+ - Story 2: As a developer, I want to combine combos in a cascading scenario, so that I am able to fill the next one values with relevant content to the selection made in the current one e.g. cities only in that particular US state.
+ - Story 3: As a developer, I want the combo to style along with the other components so that I can easily change the theme of my whole application.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to type in the input, so that I can search for the value I want to select (i.e. no disabled input and no second input for search in the dropdown)
- - Story 2: As an end-user, I want to clear what I typed in the input so that I can revert the list of values in the dropdown to show all possible values.
+ - Story 2: As an end-user, I want to clear the value typed in the input so that I can revert the list of values in the dropdown to show all possible values.
  - Story 3: As an end-user, I want to clear my selection, so that the combo is in an empty/unselected state.
  - Story 4: As an end-user, I want to open the dropdown by clicking the dropdown icon, so that I can select a value.
- - Story 5: As an end-user, I want to open the dropdown by starting to type when the input is focused, so that I can select a value.
+ - Story 5: As an end-user, I want to open the dropdown by starting to type when the input is focused so that I can select a value.
  - Story 6: As an end-user, I want to use the keyboard to navigate and select values, so that I can save time when filling forms.
- - Story 7: As an end-user, I want to open the dropdown by starting to type when the input is focused, so that I can select a value.
-
- - Enter will select the first matched item and will close the list, even though the item is not fully typed. No autosuggest will be implemented.
- - Space will select an item but will leave the list opened.
- - Clicking an item should select an item and close the list.
+ - Story 7: As an end-user, I want to click a value, so that I can select it and close the dropdown to continue with the rest of the form.
 
 ## <a name='functionality'>3. Functionality</a>
 
