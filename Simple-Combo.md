@@ -59,7 +59,10 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 
  - Story 1: As a developer, I want the combo to filter the list of values according to what the user types in the input out of the box.
  - Story 2: As a developer, I want to combine combos in a cascading scenario, so that I am able to fill the next one values with relevant content to the selection made in the current one e.g. cities only in that particular US state.
+![](https://i.ibb.co/sJJCmbs/Single-Select-Cascading-Combo-Sample.png)
+
  - Story 3: As a developer, I want the combo to style along with the other components so that I can easily change the theme of my whole application.
+![](https://i.ibb.co/Q6hGm3B/Single-Select-Combo-Styling-Sample.png)
 
 **End-user stories:**
 
@@ -76,6 +79,8 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 The simple combo should look and feel exactly as the [igx-combo](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCombo-%28Component%29) so that when used together in a form they behave identically. The simple combo uses the value in its input field as the user types to search across all bound values and return matching ones, unless such are not existing when it is possible to add the value in the input as a selectable value in the list of items (when the property allows for this). The dropdown shows just a list of items that is scrollable when items exceed dropdown height and selection is singular i.e. if A is selected and I choose to select B, that also deselects A (there are no checkboxes in the list item template by default).
 
 3.1. End-User Experience
+![](https://i.ibb.co/M8b27dv/Single-Select-Combo-Usage-Sample.png)
+![](https://i.ibb.co/MkXPhN9/Single-Select-Combo-Overview-Sample.png)
 
 3.2. Developer Experience 
 
