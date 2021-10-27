@@ -166,7 +166,7 @@ References for well-designed and functional steppers:
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'|`-`|
 |orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| title \| full`|
-|verticalTitlePosition|Gets/sets the position of the titles in the stepper.|`IgxStepperTitlePosition`|`end`|`bottom \| top \| end \| start`|
+|titlePosition|Gets/sets the position of the titles in the stepper.Default value is `bottom` when the stepper is horizontally orientated and `end` when the layout is set to vertical.|`IgxStepperTitlePosition`|`bottom`|`bottom \| top \| end \| start`|
 |linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`|`-`|
 |contentTop|Whether the steps content should be displayed above the steps header when the stepper orientation is Horizontal.|`boolean`|`false`|`-`|
 |verticalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is vertical.| `VerticalAnimationType \| string`|`grow`|`grow \| fade \| none`|
