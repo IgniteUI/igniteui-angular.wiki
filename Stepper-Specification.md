@@ -166,12 +166,11 @@ References for well-designed and functional steppers:
 |id|The id of the stepper. Bound to attr.id|`string`|'stepper-${iter}'|`-`|
 |orientation|Gets/sets the orientation of the stepper.|`IgxStepperOrientation`|`horizontal`|`horizontal \| vertical`|
 |stepType|Gets/sets the type of the steps in the stepper.|`IgxStepType`|`indicator`|`indicator \| title \| full`|
-|horizontalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is horizontal.|`IgxStepperTitlePosition`|`bottom`|`bottom \| top \| end \| start`|
-|verticalTitlePosition|Gets/sets the position of the titles in the stepper when the orientation direction is vertical.|`IgxStepperTitlePosition`|`end`|`bottom \| top \| end \| start`|
+|verticalTitlePosition|Gets/sets the position of the titles in the stepper.|`IgxStepperTitlePosition`|`end`|`bottom \| top \| end \| start`|
 |linear|Whether the validity of previous steps should be checked and only in case, it's valid to be able to move forward or not.|`boolean`|`false`|`-`|
 |contentTop|Whether the steps content should be displayed above the steps header when the stepper orientation is Horizontal.|`boolean`|`false`|`-`|
-|verticalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is vertical.| `IgxStepperVerticalAnimationType \| string`|`grow`|`grow \| fade \| none`|
-|horizontalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is horizontal.| `CarouselAnimationType \| string`|`slide`|`slide \| fade \| none`|
+|verticalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is vertical.| `VerticalAnimationType \| string`|`grow`|`grow \| fade \| none`|
+|horizontalAnimationType|Gets/sets the animation type of the stepper when the orientation direction is horizontal.| `HorizontalAnimationType \| string`|`slide`|`slide \| fade \| none`|
 |animationDuration|Gets/sets the duration of the animation.| `number` |320|`-`|
 
 #### Methods
