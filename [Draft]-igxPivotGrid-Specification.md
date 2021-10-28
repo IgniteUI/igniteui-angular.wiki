@@ -16,11 +16,11 @@ Grinders
 
 **Developer Name**
 
-**Designer Name**
+**Stefan Ivanov**
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
