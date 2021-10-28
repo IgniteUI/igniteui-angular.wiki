@@ -28,9 +28,9 @@
 
 ## Revision History
 
-| Version | User             | Date           | Notes                                     |
-|--------:|------------------|----------------|-------------------------------------------|
-| 0.1     | Boris Penkov     | Oct 19, 2021   | Initial Draft                             |
+| Version | User                        | Date           | Notes                                     |
+|--------:|-----------------------------|----------------|-------------------------------------------|
+| 0.1     | Boris Penkov, Stefan Ivanov | Oct 28, 2021   | Initial Draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
