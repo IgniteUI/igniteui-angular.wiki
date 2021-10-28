@@ -48,6 +48,9 @@ Main purpose is to transform and display a flat array of data into a complex gro
 2. Should allow setting custom transformation strategy in case user receives an already processed data collection and just needs to display it.
 3. Should allow changing the specified `rows`, `columns`, `values` runtime via the UI, via the API or configuration.
 4. Should allow specifying global `filters` as well that can allow filtering unique values for the related row/column fields in an excel style like fashion.
+5. Should allow sorting the data represented in both `values` and `rows` / `columns`.
+6. Should display aggregate summary rows and columns for the specified pivot data structure.
+7. Should provide means to display the configuration made via the API as column headers with draggable chip elements.
 ...
 
 ## <a name='user-stories'>2. User Stories</a>
@@ -62,17 +65,25 @@ Main purpose is to transform and display a flat array of data into a complex gro
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As an end-user, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As an end-user, I want to filter the pivot data, so that I can show only relevant values.
+ - Story 2: As an end-user, I want to define the pivot `rows`, so that I can create row-based hierarchies.
+ - Story 3: As an end-user, I want to define the pivot `columns`, so that I can create column-based hierarchies.
+ - Story 4: As an end-user, I want to define the pivot `values`, so that I can show the relevant data for the `rows`/`columns` configuration.
+ - Story 5: As an end-user, I want to expand/collapse `rows` and `columns`, so that I can view data with more/less granularity.
+ - Story 6: As an end-user, I want to remove some of the applied `filters`, `rows`, `columns`, and `values`, so that I can change the pivot configuration.
+ - Story 7: As an end-user, I want to move an applied `filters`, `rows`, `columns` or `values` entity and change it to a different one, so that I can change the pivot configuration.
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
+3.1 End-User Experience
+
+The `igxPivotGrid` provides means to configure the pivot state from the API and show it in dedicated grid header elements in the left and top part of the header area [prototype](https://xd.adobe.com/view/087d988f-0fb6-4456-8bf4-ce908252c0f3-5d2e/). `filters`, `rows`, `columns`, and `values` are shown as chips that can be moved to another area, changing their impact on the pivot configuration, or one may also remove them via the clear icon to the right of each chip.
+
+3.2 Developer experience
 
 The `igxPivotGrid` inherits the igxBaseGrid and as such inherits most of its functionality and features. 
 
-However the following features will not be supported as they do not make sense in the context of a pivot table:
+However, the following features will not be supported as they do not make sense in the context of a pivot table:
 
 
 - Defining your own columns - With pivot data columns are generated runtime based on the specified pivot configuration, hence you cannot define your own custom columns.
