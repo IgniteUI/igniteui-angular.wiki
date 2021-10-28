@@ -30,7 +30,7 @@ Grinders
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Maya Kirova, Stefan Ivanov         | Date  28.10.2021  | Initial draft                             |
+| 1       | Maya Kirova, Stefan Ivanov         | 28 Oct 2021       | Initial draft                             |
 
 ## <a name='overview'>1. Overview</a>
 
