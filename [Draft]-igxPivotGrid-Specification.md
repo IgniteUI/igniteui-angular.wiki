@@ -103,20 +103,23 @@ Also for the columns in the pivot grid the following features are not supported:
     - Filter pipe
 
         To support `filters` applied in excel-style like fashion on the unique values of a `row` field, which should exclude the unselected records from the result.
-    - Pivot Transformation pipe
+    - Pivot Transformation pipes (Row pipe, Row expansion pipe and Column pipe)
 
         Pipe that applies grouping and aggregation based on the specified rows/columns/values. Details [here](https://github.com/IgniteUI/igniteui-angular/wiki/%5BDraft%5D-igxPivotPipe-Specification)
-    - Sorting pipe
+    - Sorting by aggregations pipe
 
         To allow sorting the aggregation values per column.
-
+    - Sorting by row dimension pipe
+            To support `sorting` applied based on the unique values of a `column` dimension field.
 
 - For the columns:
 
     - Filter pipe
             To support `filters` applied in excel-style like fashion on the unique values of a `column` field, which should exclude the unselected column fields from the result.
-    - Column data pipe
-        Pipe that should generate the full column collection based on the `columns` settings (including any hierarchies as column groups).
+    - Sorting by column dimension pipe
+            To support `sorting` applied based on the unique values of a `column` dimension field.
+    - Column auto-generation logic
+        Should generate the full column collection based on the `columns` settings (including any hierarchies as column groups).
 
 3.1. End-User Experience 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
@@ -135,11 +138,13 @@ Example:
 
 ```
 export interface IPivotConfiguration {
+    rowStrategy?: IPivotDimensionStrategy | null;
+    columnStrategy?: IPivotDimensionStrategy | null;
     rows: IPivotDimension[] | null;
     columns: IPivotDimension[] | null;
     values: IPivotValue[] | null;
-    // A predefined or defined via the `igxPivotSelector` filter expression tree to be applied in the filter pipe.
-    filters: FilteringExpressionsTree | null;
+    // dimensions to be displayed in the filter area.
+    filters?: IPivotDimension[] | null;
 }
 
 export interface IPivotDimension {
@@ -149,6 +154,8 @@ export interface IPivotDimension {
     member: string | ((data: any) => any);
     // Enables/Disables a particular dimension from pivot structure.
     enabled: bool;
+    // A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+    filter?: FilteringExpressionsTree | null;
 }
 
 export interface IPivotValue {
@@ -229,7 +236,7 @@ When only 2011 is selected the filter expression should be:
 ```
 Condition type should match the data type ( in this case it's number) and it should use the same member extraction logic (field name or custom function) on the data fields it compares.
 
-This expression should be added to the `FilteringExpressionsTree` for the the `filters` and later processed by the pivot filtering pipe in the `igxPivotGrid`. Result should be just 1 data row (since only 1 row is from year 2011).
+This expression should be added to the `FilteringExpressionsTree` for the related dimension in `filters` and later processed by the pivot filtering pipe in the `igxPivotGrid`. Result should be just 1 data row (since only 1 row is from year 2011).
 The result can then be passed on to the pivot data pipe for aggregation.
 
 3.3. Globalization/Localization 
