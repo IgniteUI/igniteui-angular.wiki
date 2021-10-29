@@ -68,7 +68,7 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 
  - Story 1: As an end-user, I want to type in the input, so that I can search for the value I want to select (i.e. no disabled input and no second input for search in the dropdown)
  - Story 2: As an end-user, I want to clear the value typed in the input so that I can revert the list of values in the dropdown to show all possible values.
- - Story 3: As an end-user, I want to clear my selection, so that the combo is in an empty/unselected state.
+ - Story 3: As an end-user, I want to clear my selection by erasing characters in the input, so that the combo is in an empty/unselected state.
  - Story 4: As an end-user, I want to open the dropdown by clicking the dropdown icon, so that I can select a value.
  - Story 5: As an end-user, I want to open the dropdown by starting to type when the input is focused so that I can select a value.
  - Story 6: As an end-user, I want to use the keyboard to navigate and select values, so that I can save time when filling forms.
