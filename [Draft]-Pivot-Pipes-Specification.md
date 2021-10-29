@@ -39,6 +39,7 @@ Pivoting through data structures requires declaring four basis elements: rows, c
 In order to achieve pivot view, the flat data must go through the following three pipes:
 * Filter pipe - filters out the data 
 * Row pipe - groups and aggregate the row values 
+* Row expansion pipe - resolve row expansion states.
 * Column pipe - groups and aggregate the column values, based on the result of the row pipe
 The combination of these pipes generates pivot view, where the data is grouped and aggregated accordingly.
 
@@ -68,15 +69,67 @@ In order to achieve proper pivot view, these pipes should be used in specific or
 The filtering UI should be excel style filtering. The pipe should allow `FilteringExpressionsTree` to be used as parameter. The filtering expression tree should be build be the pivot data selector and used in filter pivot pipe to filter out the unselected records, before starting to grouping and aggregating by rows and columns.
 ### Row Pipe
 Starting from the rows we need to group their values and create a row for each of their unique values, if there is more than one row we need to do a subgroup of its values and create a sub row of it. 
+If there are hierarchies in the row dimension (childLevel) they needs to be grouped and stored in the data as well for further processing. 
+This pipe allows declaring 
+* hierarchies
+* aggregations of the values
+
+The pivot row strategy used in this pipe can be customized or skipped by setting a custom `rowStrategy` via the `IPivotConfiguration`.
+Logic can be skipped, if for example the data is retrieved from a remote endpoint and is already pre-processed. To skip it you can use the predefined NoopPivotDimensionsStrategy:
+
+```
+rowStrategy: NoopPivotDimensionsStrategy.instance()
+```
+
+Or you can defined your own custom strategy that extends the existing one:
+
+```
+export class MyRowStrategy extends NoopPivotDimensionsStrategy {
+    public process(collection: any[], _: IPivotDimension[], __: IPivotValue[]): any[] {
+        ...
+        return collection;
+    }
+}
+```
+
+And set it as the current row strategy:
+
+```
+rowStrategy: MyRowStrategy.instance()
+```
+
+### Row Expansion Pipe
+Once the rows and their hierarchies are created in depth their expansion state can be resolved. Depending on whether the row has children and if they are expanded (expansion state is stored in the grid's expansionState collection by the row id) the hierarchy will be flattened in a single flat collection for further processing.
+
+### Column Pipe
+The approach in the last step is similar, but it is in horizontal matter. We need to take the values for the columns and group them. Each unique value is a column in the pivot view. There could be more than one columns and this requires creating a subgroup of these columns.
 This pipe allows declaring 
 * hierarchies, when there are multiple subgroups need to be collapsed and presented as a single value
 * aggregations of the values
 
-### Column Pipe
-The approach in the second step is similar, but it is in horizontal matter. We need to take the values for the columns and group them. Each unique value is a column in the pivot view. There could be more than one columns and this requires creating a subgroup of these columns.
-This pipe allows declaring 
-* hierarchies, when there are multiple subgroups need to be collapsed and presented as a single value
-* aggregations of the values
+The pivot column strategy used in this pipe can be customized or skipped by setting a custom `columnStrategy` via the `IPivotConfiguration`.
+Logic can be skipped, if for example the data is retrieved from a remote endpoint and is already pre-processed (all aggregations are populated). To skip it you can use the predefined NoopPivotDimensionsStrategy:
+
+```
+columnStrategy: NoopPivotDimensionsStrategy.instance()
+```
+
+Or you can defined your own custom strategy that extends the existing one:
+
+```
+export class MyColumnStrategy extends NoopPivotDimensionsStrategy {
+    public process(collection: any[], _: IPivotDimension[], __: IPivotValue[]): any[] {
+        ...
+        return collection;
+    }
+}
+```
+
+And set it as the current row strategy:
+
+```
+columnStrategy: MyColumnStrategy.instance()
+```
 
 >In most of the cases aggregations in row and column pipes will be the same
 
@@ -122,39 +175,65 @@ Note that the columns Bulgaria, USA, Uruguay were values in the original data an
 `IgxPivotRowPipe`, `IgxPivotColumnPipe` and `IgxPivotFilterPipe` definition and parameters
 ```
 export class IgxPivotRowPipe implements PipeTransform {
-    public transform(collection: any[],
-        rows: IPivotDimension [],
-        expansionStates: Map<any, boolean>,
-        values?: IPivotValue[],
+    public transform(collection: any,
+        config: IPivotConfiguration,
+        _: Map<any, boolean>,
+        _pipeTrigger?: number,
         pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
     )
 ...
 }
 
 export class IgxPivotColumnPipe implements PipeTransform {
-    public transform(collection: any[],
-        columns: IPivotDimension [],
-        values?: IPivotValue[],
+    public transform(collection: any,
+        config: IPivotConfiguration,
+        _: Map<any, boolean>,
+        _pipeTrigger?: number,
         pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
     )
 ...
 }
 
-export class IgxPivotFilterPipe implements PipeTransform {
-    public transform(collection: any[], expressionsTree: IFilteringExpressionsTree,
+export class IgxPivotRowExpansionPipe implements PipeTransform {
+    public transform(
+        collection: any[],
+        config: IPivotConfiguration,
+        expansionStates: Map<any, boolean>,
+        _pipeTrigger?: number,
+        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
+    )
+    ...
+}
+
+export class IgxPivotGridFilterPipe implements PipeTransform {
+    public transform(collection: any[],
+        config: IPivotConfiguration,
         filterStrategy: IFilteringStrategy,
-        advancedExpressionsTree: IFilteringExpressionsTree) {
+        advancedExpressionsTree: IFilteringExpressionsTree): any[] {
 ...
 }
+
+export interface IPivotConfiguration {
+    rowStrategy?: IPivotDimensionStrategy | null;
+    columnStrategy?: IPivotDimensionStrategy | null;
+    rows: IPivotDimension[] | null;
+    columns: IPivotDimension[] | null;
+    values: IPivotValue[] | null;
+    // dimensions to be displayed in the filter area.
+    filters?: IPivotDimension[] | null;
+}
+
 export interface IPivotDimension {
     // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
-    childLevels: IPivotDimension[];
+    childLevels?: IPivotDimension[];
     // field name which to use to extract value or function that extract the value.
     member: string | ((data: any) => any);
     // Enables/Disables a particular dimension from pivot structure.
     enabled: boolean;
     // additional field name when using member as a function
     fieldName?: string;
+    // A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+    filter?: FilteringExpressionsTree | null;
 }
 
 export interface IPivotValue {
