@@ -65,25 +65,27 @@ The combination of these pipes generates pivot view, where the data is grouped a
 
 In order to achieve proper pivot view, these pipes should be used in specific order: First - filter, then row and at the end column pipe. Also row and column pipe takes aggregations parameter. It makes no sense to have do pivoting without aggregations(called also values and measures).
 
-### Filter Pipe
+#### Filter Pipe
 The filtering UI should be excel style filtering. The pipe should allow `FilteringExpressionsTree` to be used as parameter. The filtering expression tree should be build be the pivot data selector and used in filter pivot pipe to filter out the unselected records, before starting to grouping and aggregating by rows and columns.
-### Row Pipe
+
+#### Row Pipe
 Starting from the rows we need to group their values and create a row for each of their unique values, if there is more than one row we need to do a subgroup of its values and create a sub row of it. 
 If there are hierarchies in the row dimension (childLevel) they needs to be grouped and stored in the data as well for further processing. 
-This pipe allows declaring 
+This pipe allows declaring
+
 * hierarchies
 * aggregations of the values
 
 The pivot row strategy used in this pipe can be customized or skipped by setting a custom `rowStrategy` via the `IPivotConfiguration`.
 Logic can be skipped, if for example the data is retrieved from a remote endpoint and is already pre-processed. To skip it you can use the predefined NoopPivotDimensionsStrategy:
 
-```
+```typescript
 rowStrategy: NoopPivotDimensionsStrategy.instance()
 ```
 
 Or you can defined your own custom strategy that extends the existing one:
 
-```
+```typescript
 export class MyRowStrategy extends NoopPivotDimensionsStrategy {
     public process(collection: any[], _: IPivotDimension[], __: IPivotValue[]): any[] {
         ...
@@ -94,14 +96,14 @@ export class MyRowStrategy extends NoopPivotDimensionsStrategy {
 
 And set it as the current row strategy:
 
-```
+```typescript
 rowStrategy: MyRowStrategy.instance()
 ```
 
-### Row Expansion Pipe
+#### Row Expansion Pipe
 Once the rows and their hierarchies are created in depth their expansion state can be resolved. Depending on whether the row has children and if they are expanded (expansion state is stored in the grid's expansionState collection by the row id) the hierarchy will be flattened in a single flat collection for further processing.
 
-### Column Pipe
+#### Column Pipe
 The approach in the last step is similar, but it is in horizontal matter. We need to take the values for the columns and group them. Each unique value is a column in the pivot view. There could be more than one columns and this requires creating a subgroup of these columns.
 This pipe allows declaring 
 * hierarchies, when there are multiple subgroups need to be collapsed and presented as a single value
@@ -110,13 +112,13 @@ This pipe allows declaring
 The pivot column strategy used in this pipe can be customized or skipped by setting a custom `columnStrategy` via the `IPivotConfiguration`.
 Logic can be skipped, if for example the data is retrieved from a remote endpoint and is already pre-processed (all aggregations are populated). To skip it you can use the predefined NoopPivotDimensionsStrategy:
 
-```
+```typescript
 columnStrategy: NoopPivotDimensionsStrategy.instance()
 ```
 
 Or you can defined your own custom strategy that extends the existing one:
 
-```
+```typescript
 export class MyColumnStrategy extends NoopPivotDimensionsStrategy {
     public process(collection: any[], _: IPivotDimension[], __: IPivotValue[]): any[] {
         ...
@@ -127,15 +129,16 @@ export class MyColumnStrategy extends NoopPivotDimensionsStrategy {
 
 And set it as the current row strategy:
 
-```
+```typescript
 columnStrategy: MyColumnStrategy.instance()
 ```
 
->In most of the cases aggregations in row and column pipes will be the same
+> **Note:** in most of the cases aggregations in row and column pipes will be the same
 
 Here's an example.
 The following flat json data:
-```
+
+```typescript
 [
     { "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley", "Country": "Bulgaria", "Date": "01/01/2021", "UnitsSold": 282 },
     { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa", "Country": "USA", "Date": "01/05/2019", "UnitsSold": 296 },
@@ -146,6 +149,7 @@ The following flat json data:
     { "ProductCategory": "Clothing", "UnitPrice": 16.05, "SellerName": "Walter", "Country": "Bulgaria", "Date": "02/19/2020", "UnitsSold": 492 }
 ]
 ```
+
 The data can be presented in the following simple table:
 | ProductCategory | UnitPrice | SellerName | Country  | Date       | UnitsSold |
 | --------------- | --------- | ---------- | -------- | ---------- | --------- |
@@ -168,12 +172,51 @@ Expected data should look like this:
 | Accessories       |          | 293 |         |
 | Components        |          | 240 |         |
 
-Note that the columns Bulgaria, USA, Uruguay were values in the original data and now are defined as columns.
+> **Note:** the columns Bulgaria, USA, Uruguay were values in the original data and now are defined as columns.
 
-3.1. Developer Experience 
+
+
+
+
+#### Measures (aggregations)
+
+The pivot aggregations or measures are functions that accept an array of values and return a single value that represent a property of that group. Each data cell of `igxPivotGrid` is populated with an aggregation for the subset of data determined by the position in the row and column dimensions (grouping) it represents.
+
+Measures are created as implementations of the `IPivotValue` interface.
+
+```typescript
+export interface IPivotValue {
+    member: string;
+    displayName?: string;
+    aggregate: PivotAggregation;
+    enabled: boolean;
+    styles?: any;
+    dataType?: string;
+    formatter?: (value: any, rowData?: any) => any;
+}
+```
+
+Where PivotAggregation is a predefined type that specifies the aggregation function.
+
+```typescript
+export type PivotAggregation = (members: any[], data: any[]) => any;
+```
+
+The function is sent two parameters by `igxPivotGrid` one array containing the values of the property specified  by `member` and the other the same size array of the records.
+
+> **Note:** `member` has to be unique but it doesn't have to represent a property in the data source. If no property in the data source matches `member` the first array contains `undefined` values.
+
+A number of predefined aggregations are exposed for different types of values. They aggregate only based on the `members` parameter and therefore can only be used for simple measures that correspond to values in the data source.
+
+- `IgxPivotAggregate` - exposes `count` and can be used for any type. The rest extend this to expose `count` for a specific type.
+- `IgxPivotNumericAggregate` - exposes `min`, `max`, `sum` and `average` for `number` values.
+- `IgxPivotDateAggregate` - exposes `latest` and `earliest` for `Date` values.
+- `IgxPivotTimeAggregate` - exposes `latestTime` and `earliestTime` for `Date` values.
+
+### 3.1 Developer Experience
 
 `IgxPivotRowPipe`, `IgxPivotColumnPipe` and `IgxPivotFilterPipe` definition and parameters
-```
+```typescript
 export class IgxPivotRowPipe implements PipeTransform {
     public transform(collection: any,
         config: IPivotConfiguration,
