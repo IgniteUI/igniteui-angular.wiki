@@ -113,7 +113,7 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 |  `valueKey`              | combo value data source property                  | string                      |
 |  `displayKey`            | combo display data source property                | string                      |
 |  `groupKey`              | combo item group                                  | string                      |
-|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
+|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | IForOfState               |
 |  `totalItemCount`        | total count of the virtual data items, when using remote service                                | number                      |
 |  `width `                | defines combo width                               | string                      |
 |  `height`                | defines combo height                              | string                      |
@@ -143,14 +143,14 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 ### Events
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
-| `selectionChanging` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `any`, newSelection: `any`, event: Event } |
+| `selectionChanging` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `any`, newSelection: `any`,  displayText: `string`, owner: `IgxSimpleComboComponent` } |
 | `searchInputUpdate`     | Emitted when an the search input's input event is triggered             | true         | `IComboSearchInputEventArgs`               |
-| `addition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>`, owner: IgxComboComponent }|
+| `addition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>`, owner: `IgxSimpleComboComponent` }|
 | `onDataPreLoad`     | Emitted when new chunk of data is loaded from the virtualization        | false        |            `IForOfState`          |
 | `opening`   | Emitted before the dropdown is opened                                   | true        | `IBaseCancelableBrowserEventArgs`         |
-| `opened`    | Emitted after the dropdown is opened                                    | false        | `void`                        |
+| `opened`    | Emitted after the dropdown is opened                                    | false        | `IBaseEventArgs`                        |
 | `closing`   | Emitted before the dropdown is closed                                   | true        | `IBaseCancelableBrowserEventArgs`         |
-| `closed`    | Emitted after the dropdown is closed                                    | false        | `void`                        |
+| `closed`    | Emitted after the dropdown is closed                                    | false        | `IBaseEventArgs`                        |
 
 ## <a name='test-scenarios'>5. Test Scenarios</a>
 
