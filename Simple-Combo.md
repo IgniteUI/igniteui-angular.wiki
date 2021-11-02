@@ -5,11 +5,13 @@
 
 1. [Overview](#overview)
 2. [User Stories](#user-stories)
-3. [Test Scenarios](#test-scenarios)
-4. [Functionality](#functionality)
-5. [ARIA support](#aria-support)
-6. [Assumptions and Limitations](#assumptions-and-limitations)
-7. [References](#references)
+3. [Functionality](#functionality)
+4. [Public API](#public-api)
+5. [Test Scenarios](#test-scenarios)
+6. [ARIA support](#aria-support)
+7. [Assumptions and Limitations](#assumptions-and-limitations)
+8. [References](#references)
+
 
 ### Owned by
 **PwnJS**
@@ -97,3 +99,74 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 |  Enter  |  Selects the focused value and closes the dropdown  |
 |  Enter  |  While the user is typing in the input selects the first item in the list  |
 |  Space  |  Selects the focused value in the dropdown without closing it  |
+
+## <a name='public-api'>4. Public API</a>
+### Properties
+| Name                     | Description                                       | Type                        |
+|--------------------------|---------------------------------------------------|-----------------------------|
+|  `id`                    | combo id                                          | string                      |
+|  `data`                  | combo data source                                 | any                         |
+|  `value`                 | combo value                                       | string                      |
+|  `allowCustomValue`      | enables/disables combo custom value                | boolean                     |
+|  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
+|  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
+|  `valueKey`              | combo value data source property                  | string                      |
+|  `displayKey`            | combo display data source property                | string                      |
+|  `groupKey`              | combo item group                                  | string                      |
+|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
+|  `totalItemCount`        | total count of the virtual data items, when using remote service                                | number                      |
+|  `width `                | defines combo width                               | string                      |
+|  `height`                | defines combo height                              | string                      |
+|  `itemsMaxHeight `       | defines dropdown maximum height                  | number                      |
+|  `itemsWidth `           | defines dropdown width                           | string                      |
+|  `itemHeight `           | defines dropdown item height                     | number                      |
+|  `placeholder `          | defines the "empty value" text                    | string                      |
+|  `searchPlaceholder `    | defines the placeholder text for the input     | string                      |
+|  `collapsed`             | gets dropdown state                              | boolean                     |
+|  `disabled`              | defines whether the control is active or not      | boolean                     |
+|  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
+|  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
+|  `overlaySettings`       | controls how the dropdown is displayed            | OverlaySettings            |
+
+
+### Methods
+| Name             | Description                 | Return type          | Parameters                  |
+|----------------- |-----------------------------|----------------------|-----------------------------|
+| `open`           | Opens dropdown             | `void`               | `None`                      |
+| `close`          | Closes dropdown            | `void`               | `None`                      |
+| `toggle`         | Toggles dropdown           | `void`               | `None`                      |
+| `select`         | Select a defined item      | `void`               | newItem: `any`              |
+| `deselect`       | Deselect a defined item    | `void`               | items: `any`                |
+| `selectedItems`  | Get current selection state| `Array<any>`         | `None`                      |
+
+
+### Events
+| Name                | Description                                                             | Cancelable   | Parameters                              |
+|------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
+| `selectionChanging` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `any`, newSelection: `any`, event: Event } |
+| `searchInputUpdate`     | Emitted when an the search input's input event is triggered             | true         | `IComboSearchInputEventArgs`               |
+| `addition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>`, owner: IgxComboComponent }|
+| `onDataPreLoad`     | Emitted when new chunk of data is loaded from the virtualization        | false        |            `IForOfState`          |
+| `opening`   | Emitted before the dropdown is opened                                   | true        | `IBaseCancelableBrowserEventArgs`         |
+| `opened`    | Emitted after the dropdown is opened                                    | false        | `void`                        |
+| `closing`   | Emitted before the dropdown is closed                                   | true        | `IBaseCancelableBrowserEventArgs`         |
+| `closed`    | Emitted after the dropdown is closed                                    | false        | `void`                        |
+
+## <a name='test-scenarios'>5. Test Scenarios</a>
+
+
+## <a name='aria-support'>6. ARIA Support</a>
+The following components gets the corresponding ARIA attributes:
+
+The `IgxSimpleCombo` should be given a meaningful label via `aria-label` or `aria-labelledby` if it has no text or label.
+
+The `IgxSimpleCombo` has role `listbox` and options in the dropdown have a role `option`.
+
+
+## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
+|Assumptions | Limitation Notes|
+|--|--|
+|  |  |
+
+## <a name='references'>8. References</a>
+> **Specify all referenced external sources**
