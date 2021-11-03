@@ -104,29 +104,27 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 ### Properties
 | Name                     | Description                                       | Type                        |
 |--------------------------|---------------------------------------------------|-----------------------------|
-|  `id`                    | combo id                                          | string                      |
-|  `data`                  | combo data source                                 | any                         |
-|  `value`                 | combo value                                       | string                      |
-|  `allowCustomValue`      | enables/disables combo custom value                | boolean                     |
-|  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
-|  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
-|  `valueKey`              | combo value data source property                  | string                      |
-|  `displayKey`            | combo display data source property                | string                      |
-|  `groupKey`              | combo item group                                  | string                      |
-|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | IForOfState               |
-|  `totalItemCount`        | total count of the virtual data items, when using remote service                                | number                      |
-|  `width `                | defines combo width                               | string                      |
-|  `height`                | defines combo height                              | string                      |
-|  `itemsMaxHeight `       | defines dropdown maximum height                  | number                      |
-|  `itemsWidth `           | defines dropdown width                           | string                      |
-|  `itemHeight `           | defines dropdown item height                     | number                      |
-|  `placeholder `          | defines the "empty value" text                    | string                      |
-|  `searchPlaceholder `    | defines the placeholder text for the input     | string                      |
-|  `collapsed`             | gets dropdown state                              | boolean                     |
-|  `disabled`              | defines whether the control is active or not      | boolean                     |
-|  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
-|  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
-|  `overlaySettings`       | controls how the dropdown is displayed            | OverlaySettings            |
+|  `id`                    | combo id                                          | `string`                      |
+|  `data`                  | combo data source                                 | `any`                         |
+|  `value`                 | combo value                                       | `string`                      |
+|  `allowCustomValue`      | enables/disables combo custom value                | `boolean`                     |
+|  `valueKey`              | combo value data source property                  | `string`                      |
+|  `displayKey`            | combo display data source property                | `string`                      |
+|  `groupKey`              | combo item group                                  | `string`                      |
+|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
+|  `totalItemCount`        | total count of the virtual data items, when using remote service                                | `number`                      |
+|  `width `                | defines combo width                               | `string`                      |
+|  `height`                | defines combo height                              | `string`                      |
+|  `itemsMaxHeight `       | defines dropdown maximum height                  | `number`                      |
+|  `itemsWidth `           | defines dropdown width                           | `string`                      |
+|  `itemHeight `           | defines dropdown item height                     | `number`                      |
+|  `placeholder `          | defines the "empty value" text                    | `string`                      |
+|  `collapsed`             | gets dropdown state                              | `boolean`                     |
+|  `disabled`              | defines whether the control is active or not      | `boolean`                     |
+|  `ariaLabelledBy`        | defines label ID related to combo                 | `boolean`                     |
+|  `valid`                 | gets if control is valid, when used in a form     | `boolean`                     |
+|  `overlaySettings`       | controls how the dropdown is displayed            | `OverlaySettings`            |
+| `selected`                | Get current selection state                       | `Array<any>`         |
 
 
 ### Methods
@@ -136,8 +134,7 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 | `close`          | Closes dropdown            | `void`               | `None`                      |
 | `toggle`         | Toggles dropdown           | `void`               | `None`                      |
 | `select`         | Select a defined item      | `void`               | newItem: `any`              |
-| `deselect`       | Deselect a defined item    | `void`               | items: `any`                |
-| `selectedItems`  | Get current selection state| `Array<any>`         | `None`                      |
+| `deselect`       | Deselect a defined item    | `void`               | item: `any`                |
 
 
 ### Events
