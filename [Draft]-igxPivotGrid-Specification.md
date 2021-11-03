@@ -149,9 +149,11 @@ export interface IPivotConfiguration {
 
 export interface IPivotDimension {
     // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
-    childLevel: IPivotDimension;
-    // field name which to use to extract value or function that extract the value.
-    member: string | ((data: any) => any);
+    childLevel?: IPivotDimension;
+    // field name which to use to extract value
+    memberName: string;
+    // function that extract the value
+    memberFunction?: (data: any) => any;
     // Enables/Disables a particular dimension from pivot structure.
     enabled: bool;
     // A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
@@ -180,7 +182,7 @@ The `igxPivotSelector` determines the full structure of all dimensions and the e
 
 Additional filters can be applied via the `filters` property. Note that the filter is applied for the `rows`/`column` and not for the aggregated value (`values`). It will remove those unique row/column values from the view and they will be excluded from further aggregations.
 
-In case the related field is associated with dimension that has a hierarchy level defined (`childLevel`) then the excel style filter should show a tree-like structure representing the hierarchy with the unique values on each level as extracted via the `member` property of the dimension (either simple prop extraction or custom function). Filter expression should contains that unique value with condition `equals` and should compare it to the `member`'s extracted value for the related level.
+In case the related field is associated with dimension that has a hierarchy level defined (`childLevel`) then the excel style filter should show a tree-like structure representing the hierarchy with the unique values on each level as extracted via the `memberName` property of the dimension or `memberFunction`. Filter expression should contains that unique value with condition `equals` and should compare it to the `memberName`'s extracted value for the related level.
 
 For example, for a dimension with 4 levels applied to a single date field, with the following data:
 
@@ -196,13 +198,17 @@ And the following dimension
 
 ```
 const dimension: IPivotDimension = {
-            member: () => 'All Periods',
+            memberName: 'All Periods',
+            memberFunction: () => 'All Periods',
             childLevel: {
-                member: (data) => new Date(data.Date).getFullYear(),
+                memberName: 'Year',
+                memberFunction: (data) => new Date(data.Date).getFullYear(),
                 childLevel:{
-                    member: (data) => new Date(data.Date).getMonth(),
+                    memberName: 'Month',
+                    memberFunction: (data) => new Date(data.Date).getMonth(),
                     childLevel: {
-                        member: (data) => new Date(data.Date)
+                        memberName: 'Date'
+                        memberFunction: (data) => new Date(data.Date)
                     }
                 }
             }
@@ -230,7 +236,8 @@ When only 2011 is selected the filter expression should be:
      const expression = [
      {
         condition: IgxNumberFilteringOperand.instance().condition('equal'),
-        member:  (data) => new Date(data.Date).getFullYear(),
+        memberName: 'Year',
+        memberFunction:  (data) => new Date(data.Date).getFullYear(),
         searchVal: 2011
       }];
 ```
