@@ -178,6 +178,51 @@ The same configuration can be shared with the `igxPivotSelector` to determine it
 
 The `igxPivotSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
 
+#### Predefined dimensions
+
+*Date dimension*
+
+The Ignite UI library provides also a predefined Date pivot dimension type, that can be instanced when defining row or column dimension for `IPivotConfiguration`.
+
+Its type is a class named `IgxPivotDateDimension` that requires a base dimension, which is used to generate further hierarchical dimensions like:
+ * All Periods
+ * Yeards
+ * Quarters
+ * Months
+
+Example:
+```typescript
+public pivotConfigHierarchy: IPivotConfiguration = {
+    rows: [
+        new IgxPivotDateDimension({ memberName: 'Date', enabled: true });
+    ]
+}
+
+```
+
+The `IgxPivotDateDimension` also accept an options object, that is used to override the default configuration, which generates `All periods`, `Years` and `Months` levels. The options are of type `IPivotDateDimensionOptions` and can configure each level of the dimension by setting it `true` or `false`.
+
+Example how to specify to display only the years and date levels of the dimension:
+```typescript
+public pivotConfigHierarchy: IPivotConfiguration = {
+    rows: [
+        new IgxPivotDateDimension({ memberName: 'Date', enabled: true }, { total: false, months: false });
+    ]
+}
+
+```
+
+The default options for the `IgxPivotDateDimension` are:
+```typescript
+{
+    total: true,
+    years: true,
+    months: true,
+    fullDate: true,
+    quarters: false
+}
+```
+
 ### Filters
 
 Additional filters can be applied via the `filters` property. Note that the filter is applied for the `rows`/`column` and not for the aggregated value (`values`). It will remove those unique row/column values from the view and they will be excluded from further aggregations.
