@@ -186,9 +186,10 @@ The Ignite UI library provides also a predefined Date pivot dimension type, that
 
 Its type is a class named `IgxPivotDateDimension` that requires a base dimension, which is used to generate further hierarchical dimensions like:
  * All Periods
- * Yeards
+ * Years
  * Quarters
  * Months
+ * Full Date
 
 Example:
 ```typescript
