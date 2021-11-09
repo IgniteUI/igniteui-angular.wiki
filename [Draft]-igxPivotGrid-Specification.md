@@ -84,7 +84,7 @@ The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering
 ![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
 
 As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
-https://i.ibb.co/C7JfSZF/pivot-chips.png)
+![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
 3.2 Developer experience
 
