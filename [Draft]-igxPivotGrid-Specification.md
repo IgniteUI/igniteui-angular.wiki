@@ -78,6 +78,13 @@ Main purpose is to transform and display a flat array of data into a complex gro
 3.1 End-User Experience
 
 The `igxPivotGrid` provides means to configure the pivot state from the API and show it in dedicated grid header elements in the left and top part of the header area [prototype](https://xd.adobe.com/view/d1c21056-ac39-41af-9daf-ff46c1896956-8491/). `filters`, `rows`, `columns`, and `values` are shown as chips that can be moved to another area, changing their impact on the pivot configuration, or one may also remove them via the clear icon to the right of each chip.
+![](https://i.ibb.co/bdh22Nk/pivot.png)
+
+The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering interface for unique value filtering.
+![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
+
+As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
+https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
 3.2 Developer experience
 
