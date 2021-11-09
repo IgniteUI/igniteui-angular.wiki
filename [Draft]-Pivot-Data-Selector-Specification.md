@@ -78,10 +78,14 @@
 3.1. End-User Experience 
 
 The igxPivotGrid provides means to configure the pivot state via a vertical panel UI called `data selector` that appears adjacent to the grid before or after it. Besides a searchable list with the grid data columns, there are also four expandable areas underneath for `filters`, `rows`, `columns`, and `values`. Drag and drop is possible between those 4 areas, as well as from the data columns area at the top to any of the four areas below it. Each area offers actions specific to its items such as an icon to change the sort order or aggregating function for the values.
+
 ![](https://i.ibb.co/1bPcpmj/pivot-ds.png)
 
+
 An action strip is shown upon hovering any column name at the top containing an action for assigning the column to one of the four pivot selectors: `filters`, `rows`, `columns`, and `values`.
+
 ![](https://i.ibb.co/JH2mkQK/pivot-ds-hover.png)
+
 
 3.2. Developer Experience 
 
