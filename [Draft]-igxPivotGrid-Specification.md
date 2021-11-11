@@ -86,6 +86,9 @@ The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering
 As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
 ![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
+Users should be able to choose the aggregation function for a given `value` column from a list with some default values combined with custom values if such have been added by developers via the API. Selection is possible via a dropdown shown from the `values` chip prefix.
+![](https://i.ibb.co/zGv4C4m/Screenshot-2021-11-11-at-11-30-05.png)
+
 3.2 Developer experience
 
 The `igxPivotGrid` inherits the igxBaseGrid and as such inherits most of its functionality and features. 
