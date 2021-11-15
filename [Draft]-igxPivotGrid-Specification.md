@@ -172,17 +172,36 @@ export interface IPivotDimension {
 
 export interface IPivotValue {
     member: string;
-    // aggregate function - can use one of the predefined like IgxNumberSummaryOperand.sum etc.
-    aggregate: (data: any[]) => any;
+    // display name if present shows instead of member for the column header of this value
+    displayName?: string;
+    /**
+     * Active aggregator definition with key, label and aggregator.
+     */
+    aggregate: IPivotAggregator;
+    /**
+     * List of aggregates to show in aggregate drop-down.
+     */
+    aggregateList?: IPivotAggregator[];
     // Enables/Disables a particular value from pivot aggregation.
-    enabled: bool;
-    // Allow conditionally styling of the IgxPivotGrid cells 
+    enabled: boolean;
+    // Allow conditionally styling of the IgxPivotGrid cells
     styles?: any;
     // Enables a data type specific template of the cells
-    dataType?: string;
+    dataType?: GridColumnDataType;
     // Applies display format to cell values.
     formatter?: (value: any, rowData?: any) => any;
 }
+
+export interface IPivotAggregator {
+    // Aggregation unique key.
+    key: string;
+    // Aggregation label to show in the UI.
+    label: string;
+    // Aggregator function can be a custom implementation of PivotAggregation or
+    // use predefined ones from IgxPivotAggregate and its variants.
+    aggregator: (members: any[], data?: any[]) => any;
+}
+
 ```
 The same configuration can be shared with the `igxPivotSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view.
 
