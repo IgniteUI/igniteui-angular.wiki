@@ -103,9 +103,11 @@ However, the following features will not be supported as they do not make sense 
 - Summaries - the pivot data already shows aggregated information, so summaries also do not make sense in its context. 
 - Paging - doesn't seem to be a common use case for pivot data.
 
-Also for the columns in the pivot grid the following features are not supported:
+For the columns in the pivot grid the following features are not supported:
 - Hiding - if you wish you can instead remove the column from your pivot grid configuration.
 
+Also, some features have slight different behavior:
+ - Row Selection - A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
 
 ### Pipes
 
