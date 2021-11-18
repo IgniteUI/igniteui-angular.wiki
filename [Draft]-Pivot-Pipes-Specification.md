@@ -316,8 +316,15 @@ export interface IPivotAggregator {
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+##### Basic
+ * Transforms flat data to pivot data.
+ * Transforms flat data to pivot data with single row dimension.
+ * Transforms flat data to pivot data with multiple (nested) row dimensions.
+ * Transforms flat data to pivot data with multiple column dimensions.
+ * Transforms flat data to pivot data with multiple value dimensions.
+ * Allow setting expand/collapse state.
+ * Allow setting `NoopPivotDimensionsStrategy` for rows/columns.
+ * Generate correct levels when using predefined dimensions.
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 The pivot pipes work only with flat data to achieve pivot data.
