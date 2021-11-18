@@ -355,8 +355,29 @@ The result can then be passed on to the pivot data pipe for aggregation.
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+##### Basic
+ * Apply formatter and type to value dimensions.
+ * Apply CSS classes to value dimensions.
+ * Allow changing default aggregation via value chip drop-down.
+ * Allow showing custom aggregations via pivot configuration.
+
+##### Integration
+* Filtering
+   * Show Excel Style Filtering via dimension chips.
+   * Filter rows via Excel Style Filtering dimension chips.
+   * Filter columns via Excel Style Filtering dimension chips.
+
+* Sorting
+   * Sort column for single row dimension.
+   * Sort column for all sibling dimensions.
+   * Sort row dimension values via row chip.
+   * Sort column dimension values via column chip.
+
+* Selection
+   * Select/deselect a row.
+   * Select/deselect a parent row and all its siblings.
+   * Select/deselect a column.
+   * Select/deselect a column group.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
