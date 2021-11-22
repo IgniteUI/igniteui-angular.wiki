@@ -360,6 +360,7 @@ The result can then be passed on to the pivot data pipe for aggregation.
  * Apply CSS classes to value dimensions.
  * Allow changing default aggregation via value chip drop-down.
  * Allow showing custom aggregations via pivot configuration.
+ * Allow removing dimensions from chip areas.
 
 ##### Integration
 * Filtering
