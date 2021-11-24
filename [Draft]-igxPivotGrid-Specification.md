@@ -90,7 +90,7 @@ Users should be able to choose the aggregation function for a given `value` colu
 ![](https://i.ibb.co/zGv4C4m/Screenshot-2021-11-11-at-11-30-05.png)
 
 When you drag a chip from one of the four pivot entities, there should be indications in areas where there are already other chips from the pivot state that the dragged one can be dropped there and added to them.
-![](https://i.ibb.co/CW2jNdS/Screenshot-2021-11-24-at-16-26-05.png)
+![](https://i.ibb.co/QX5q4bP/Screenshot-2021-11-24-at-16-34-34.png)
 
 3.2 Developer experience
 
