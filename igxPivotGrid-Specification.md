@@ -151,28 +151,45 @@ This can be done via a `pivotConfiguration` input property for the `igxPivotGrid
 
 Example:
 
-```
+```typescript
+/**
+ * Configuration of the pivot grid.
+ */
 export interface IPivotConfiguration {
+    /** A strategy to transform the rows. */
     rowStrategy?: IPivotDimensionStrategy | null;
+    /** A strategy to transform the columns. */
     columnStrategy?: IPivotDimensionStrategy | null;
+    /** A list of the rows. */
     rows: IPivotDimension[] | null;
+    /** A list of the columns. */
     columns: IPivotDimension[] | null;
+    /** A list of the values. */
     values: IPivotValue[] | null;
-    // dimensions to be displayed in the filter area.
+    /** Dimensions to be displayed in the filter area. */
     filters?: IPivotDimension[] | null;
+    /** Properties stored into the records during the aggregations. Avoid properties with the same names as in the original data. */
+    pivotKeys?: IPivotKeys;
 }
 
+
 export interface IPivotDimension {
-    // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
+    /** Allows defining a hierarchy when multiple sub groups need to be extracted from single member. */
     childLevel?: IPivotDimension;
-    // field name which to use to extract value
+    /** Field name to use in order to extract value. */
     memberName: string;
-    // function that extract the value
+    /** Function that extracts the value */
     memberFunction?: (data: any) => any;
-    // Enables/Disables a particular dimension from pivot structure.
-    enabled: bool;
-    // A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+    /** Enables/Disables a particular dimension from pivot structure. */
+    enabled: boolean;
+    /**
+     * A predefined or defined via the `igxPivotDataSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+     * */
     filter?: FilteringExpressionsTree | null;
+    sortDirection?: SortingDirection;
+    dataType?: GridColumnDataType;
+    // The width of the dimension cells to be rendered.Can be pixel or %.
+    width? : string;
 }
 
 export interface IPivotValue {
@@ -197,6 +214,15 @@ export interface IPivotValue {
     formatter?: (value: any, rowData?: any) => any;
 }
 
+export interface IPivotKeys {
+    children: string;
+    records: string;
+    aggregations: string;
+    level: string;
+    columnDimensionSeparator: string;
+    rowDimensionSeparator: string;
+}
+
 export interface IPivotAggregator {
     // Aggregation unique key.
     key: string;
@@ -208,9 +234,9 @@ export interface IPivotAggregator {
 }
 
 ```
-The same configuration can be shared with the `igxPivotSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view.
+The same configuration can be shared with the `IgxPivotDataSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view. Communication between `IgxPivotGrid` and `IgxPivotDataSelector` is achieved through `IPivotConfiguration` interface. The interface fully describes how the data should be transformed into pivot view data and the `IgxPivotGrid` uses it to render the pivot data. Changes into the properties of `IPivotConfiguration` are dynamically reflected in the `IgxPivotGrid`. The data operations/transformations are done by Pivot Transformation pipes.
 
-The `igxPivotSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
+The `IgxPivotDataSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
 
 #### Predefined dimensions
 
