@@ -232,8 +232,9 @@ export interface IPivotAggregator {
     // use predefined ones from IgxPivotAggregate and its variants.
     aggregator: (members: any[], data?: any[]) => any;
 }
-
 ```
+**Note:** In order to have multiple value dimensions with the same data field the user should set each dimension a different name and implement custom `IPivotAggregator`. 
+
 The same configuration can be shared with the `IgxPivotDataSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view. Communication between `IgxPivotGrid` and `IgxPivotDataSelector` is achieved through `IPivotConfiguration` interface. The interface fully describes how the data should be transformed into pivot view data and the `IgxPivotGrid` uses it to render the pivot data. Changes into the properties of `IPivotConfiguration` are dynamically reflected in the `IgxPivotGrid`. The data operations/transformations are done by Pivot Transformation pipes.
 
 The `IgxPivotDataSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
