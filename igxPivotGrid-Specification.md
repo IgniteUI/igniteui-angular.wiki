@@ -83,6 +83,10 @@ The `igxPivotGrid` provides means to configure the pivot state from the API and 
 The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering interface for unique value filtering.
 ![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
 
+When the chips can't fit into the filter area they are rendered in the dropdown.
+
+![dd-filter](https://user-images.githubusercontent.com/1182001/145596913-2419b023-4b1d-4ead-a982-4acb2242d949.png)
+
 As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
 ![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
@@ -91,6 +95,11 @@ Users should be able to choose the aggregation function for a given `value` colu
 
 When you drag a chip from one of the four pivot entities, there should be indications in areas where there are already other chips from the pivot state that the dragged one can be dropped there and added to them.
 ![](https://i.ibb.co/QX5q4bP/Screenshot-2021-11-24-at-16-34-34.png)
+
+It is also possible to drag a chip between other chips.
+
+<img width="594" alt="Screenshot 2021-12-08 at 15 32 40" src="https://user-images.githubusercontent.com/1182001/145597679-eb5e5517-4b2e-451a-b851-412512b7beb2.png">
+
 
 3.2 Developer experience
 
