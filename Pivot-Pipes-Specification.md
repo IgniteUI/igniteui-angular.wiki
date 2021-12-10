@@ -36,18 +36,21 @@ Pivot table is a new table build by grouping and aggregating specific values.
 Pivoting through data structures requires declaring four basis elements: rows, columns, values and filters.
 
 ### Objectives
-In order to achieve pivot view, the flat data must go through the following three pipes:
+In order to achieve pivot view, the flat data must go through the following pipes:
 * Filter pipe - filters out the data 
+* Sort pipe - sorts the data by the row values
 * Row pipe - groups and aggregate the row values 
-* Row expansion pipe - resolve row expansion states.
+* Row expansion pipe - resolve row expansion states
+* Column Sort pipe - sorts the data by the column values
 * Column pipe - groups and aggregate the column values, based on the result of the row pipe
+
 The combination of these pipes generates pivot view, where the data is grouped and aggregated accordingly.
 
 ### Acceptance criteria 
 
-1. The combination of the three should allow transforming flat data into pivot data.
-2. Row pipe should allow declaring multiple rows, aggregations,
-3. Column pipe should allow declaring multiple columns, aggregations,
+1. The combination of the six pipes should allow transforming flat data into pivot data.
+2. Row pipe should allow declaring multiple rows, aggregations.
+3. Column pipe should allow declaring multiple columns, aggregations.
 4. Filter pipe should allow filtering out some rows from the original data and they shouldn't be part of the final result.
 5. Final output the of data should be in a format understandable for a basic grid
 
@@ -63,7 +66,8 @@ The combination of these pipes generates pivot view, where the data is grouped a
 
 ## <a name='functionality'>3. Functionality</a>
 
-In order to achieve proper pivot view, these pipes should be used in specific order: First - filter, then row and at the end column pipe. Also row and column pipe takes aggregations parameter. It makes no sense to have do pivoting without aggregations(called also values and measures).
+In order to achieve proper pivot view, these pipes should be used in specific order: First - filter, then row, row expansion and at the end column pipe. 
+Sorting pipes can change the order of the data, but do not take part in aggregations. Also row and column pipe takes aggregations parameter. It makes no sense to have do pivoting without aggregations(called also values and measures).
 
 #### Filter Pipe
 The filtering UI should be excel style filtering. The pipe should allow `FilteringExpressionsTree` to be used as parameter. The filtering expression tree should be build be the pivot data selector and used in filter pivot pipe to filter out the unselected records, before starting to grouping and aggregating by rows and columns.
@@ -116,7 +120,7 @@ Logic can be skipped, if for example the data is retrieved from a remote endpoin
 columnStrategy: NoopPivotDimensionsStrategy.instance()
 ```
 
-Or you can defined your own custom strategy that extends the existing one:
+Or you can define your own custom strategy that extends the existing one:
 
 ```typescript
 export class MyColumnStrategy extends NoopPivotDimensionsStrategy {
@@ -188,21 +192,25 @@ Measures are created as implementations of the `IPivotValue` interface.
 export interface IPivotValue {
     member: string;
     displayName?: string;
-    aggregate: PivotAggregation;
+    aggregate: IPivotAggregator;
+    aggregateList?: IPivotAggregator[];
     enabled: boolean;
     styles?: any;
-    dataType?: string;
+    dataType?: GridColumnDataType;
     formatter?: (value: any, rowData?: any) => any;
 }
 ```
 
-Where PivotAggregation is a predefined type that specifies the aggregation function.
-
+Where IPivotAggregatoris a predefined type that specifies the aggregation function.
 ```typescript
-export type PivotAggregation = (members: any[], data: any[]) => any;
+export interface IPivotAggregator {
+    key: string;
+    label: string;
+    aggregator: (members: any[], data?: any[]) => any;
+}
 ```
 
-The function is sent two parameters by `igxPivotGrid` one array containing the values of the property specified  by `member` and the other the same size array of the records.
+The `aggregator` function is sent two parameters by `igxPivotGrid` one array containing the values of the property specified  by `member` and the other the same size array of the records.
 
 > **Note:** `member` has to be unique but it doesn't have to represent a property in the data source. If no property in the data source matches `member` the first array contains `undefined` values.
 
@@ -222,7 +230,7 @@ export class IgxPivotRowPipe implements PipeTransform {
         config: IPivotConfiguration,
         _: Map<any, boolean>,
         _pipeTrigger?: number,
-        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
+        __?
     )
 ...
 }
@@ -232,18 +240,18 @@ export class IgxPivotColumnPipe implements PipeTransform {
         config: IPivotConfiguration,
         _: Map<any, boolean>,
         _pipeTrigger?: number,
-        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
+        __?
     )
 ...
 }
 
 export class IgxPivotRowExpansionPipe implements PipeTransform {
-    public transform(
-        collection: any[],
+    public transform(collection: any[],
         config: IPivotConfiguration,
         expansionStates: Map<any, boolean>,
+        defaultExpand: boolean,
         _pipeTrigger?: number,
-        pivotKeys: IPivotKeys = {aggregations: 'aggregations', records: 'records', children: 'children', level: 'level'}
+        __?
     )
     ...
 }
@@ -252,31 +260,45 @@ export class IgxPivotGridFilterPipe implements PipeTransform {
     public transform(collection: any[],
         config: IPivotConfiguration,
         filterStrategy: IFilteringStrategy,
-        advancedExpressionsTree: IFilteringExpressionsTree): any[] {
+        advancedExpressionsTree: IFilteringExpressionsTree,
+        _filterPipeTrigger: number,
+        _pipeTrigger: number): any[] {
 ...
 }
 
 export interface IPivotConfiguration {
+    /** A strategy to transform the rows. */
     rowStrategy?: IPivotDimensionStrategy | null;
+    /** A strategy to transform the columns. */
     columnStrategy?: IPivotDimensionStrategy | null;
+    /** A list of the rows. */
     rows: IPivotDimension[] | null;
+    /** A list of the columns. */
     columns: IPivotDimension[] | null;
+    /** A list of the values. */
     values: IPivotValue[] | null;
-    // dimensions to be displayed in the filter area.
+    /** Dimensions to be displayed in the filter area. */
     filters?: IPivotDimension[] | null;
+    pivotKeys?: IPivotKeys;
 }
 
 export interface IPivotDimension {
-    // allow defining a hierarchy when multiple sub groups need to be extracted from single member.
-    childLevel?: IPivotDimension[];
-    // field name which to use to extract value
+    /** Allows defining a hierarchy when multiple sub groups need to be extracted from single member. */
+    childLevel?: IPivotDimension;
+    /** Field name to use in order to extract value. */
     memberName: string;
-    // function that extract the value
-    memberFunction? (data:any) => any;
-    // Enables/Disables a particular dimension from pivot structure.
+    /** Function that extracts the value */
+    memberFunction?: (data: any) => any;
+    /** Enables/Disables a particular dimension from pivot structure. */
     enabled: boolean;
-    // A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+    /**
+     * A predefined or defined via the `igxPivotSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+     * */
     filter?: FilteringExpressionsTree | null;
+    sortDirection?: SortingDirection;
+    dataType?: GridColumnDataType;
+    // The width of the dimension cells to be rendered.Can be pixel or %.
+    width? : string;
 }
 
 export interface IPivotValue {
