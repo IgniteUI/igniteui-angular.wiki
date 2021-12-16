@@ -362,6 +362,9 @@ Condition type should match the data type ( in this case it's number) and it sho
 This expression should be added to the `FilteringExpressionsTree` for the related dimension in `filters` and later processed by the pivot filtering pipe in the `igxPivotGrid`. Result should be just 1 data row (since only 1 row is from year 2011).
 The result can then be passed on to the pivot data pipe for aggregation.
 
+3.3 Communication with Pivot Data Selector
+The Pivot Grid exposes its model as IPivotConfiguration interface and it can be fully configured through it. It is a responsibility of the Pivot Data Selector to build the PivotConfiguration and change it dynamically through its UI. Pivot Data Selector should have an input for PivotConfiguration and be able to work with initial configuration, created by the developer.
+
 3.3. Globalization/Localization 
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
