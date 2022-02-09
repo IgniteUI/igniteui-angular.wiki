@@ -31,6 +31,7 @@ Grinders
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maya Kirova, Stefan Ivanov         | 28 Oct 2021       | Initial draft                             |
+| 2       | Stamen Stoychev                    | 9 Feb 2022        | Adding empty grid definition              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -120,6 +121,8 @@ For the columns in the pivot grid the following features are not supported:
 
 Also, some features have slight different behavior:
  - Row Selection - A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
+
+Because the pivot grid is defined by the dimensions and aggregations it produces for the data source, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values defined." . Developers can assign a Pivot Data Selector for such grids to allow their users to create configurations from scratch.
 
 ### Pipes
 
