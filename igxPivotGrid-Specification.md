@@ -122,7 +122,7 @@ For the columns in the pivot grid the following features are not supported:
 Also, some features have slight different behavior:
  - Row Selection - A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
 
-Because the pivot grid is defined by the dimensions and aggregations it produces for the data source, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values defined." . Developers can assign a Pivot Data Selector for such grids to allow their users to create configurations from scratch.
+Because the pivot grid is defined by the dimensions and values it produces for the data, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values." . The same result will be displayed if dimensions and values are defined but currently disabled via the `enabled` property. Developers can assign a Pivot Data Selector for such grids to allow their users to enabled or disable existing configurations of dimensions and values runtime via the pivot selector's UI.
 
 ### Pipes
 
@@ -384,18 +384,35 @@ The Pivot Grid exposes its model as IPivotConfiguration interface and it can be 
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| pivotConfiguration |  Gets/Sets the pivot configuration with all related dimensions and values. | IPivotConfiguration | | |
+| showPivotConfigurationUI | Gets/Sets whether to show the ui for the pivot grid configuration - chips and their corresponding containers for row, filter, column dimensions and values. | boolean | true | true or false |
+| superCompactMode | Enables a super compact theme for the component.| boolean | false | true or false |
+| defaultExpandState | Gets/Sets the default expand state for all row dimensions that have hierarchy.| boolean  | false | true or false.
+| emptyPivotGridTemplate | Gets/Sets a custom template when pivot grid is empty.|  TemplateRef<any> | | |
+
 
 ### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| insertDimensionAt | Inserts dimension in target collection by type at specified index or at the collection's end. | void | dimension, targetCollectionType, index |
+| moveDimension | Move dimension from its currently collection to the specified target collection by type at specified index or at the collection's end.| void | dimension, targetCollectionType, index |
+| removeDimension | Removes dimension from its currently collection.| void | dimension |
+| toggleDimension | Toggles the dimension's enabled state on or off.| void | dimension |
+| insertValueAt | Inserts value at specified index or at the end. | void | value, index |
+| moveValue | Move value from its currently at specified index or at the end.| void | value, index |
+| removeValue | Removes value from collection. | void | value |
+| toggleValue | Toggles the value's enabled state on or off. | void | value |
+| sortDimension | Sort the dimension and its children in the provided direction. | void | dimension, sortDirection |
+| autoSizeRowDimension | Auto-sizes row dimension cells. | void | dimension |
+
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| dimensionsChange | Emitted when the dimension collection is changed. | false | IDimensionsChange |
+| valuesChange | Emitted when the values collection is changed. | false | IValuesChange |
+| dimensionsSortingExpressionsChange | Emitted when a dimension is sorted. | false | ISortingExpression[] |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
