@@ -75,7 +75,8 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
  - Story 5: As an end-user, I want to open the dropdown by starting to type when the input is focused so that I can select a value.
  - Story 6: As an end-user, I want to use the keyboard to navigate and select values, so that I can save time when filling forms.
  - Story 7: As an end-user, I want to click a value, so that I can select it and close the dropdown to continue with the rest of the form.
- - Story 8: As an end-user, I want the dropdown menu to open whenever I interact with the value in the editor, be it by typing, deleting characters or clearing the whole value using the clear icon.
+ - Story 8: As an end-user, I expect that if I click the selected value, it will stay selected and the dropdown will close allowing me to continue with the rest of the form.
+ - Story 9: As an end-user, I want the dropdown menu to open whenever I interact with the value in the editor, be it by typing, deleting characters or clearing the whole value using the clear icon.
 
 ## <a name='functionality'>3. Functionality</a>
 
