@@ -33,6 +33,7 @@
 | 0.3       | Danail Marinov      | 17.01.19     | Updated Spec  |
 | 2         | Stefan Ivanov       | 15.07.20     | Adding sort order indication  |
 | 2.1       | Hristo Anastasov    | 19.10.2021   | Adding `sortingOptions` input property |
+| 2.2       | Hristo Anastasov    | 22.03.2022   | Decoupling sorting from grouping |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -55,12 +56,20 @@ The sorting functionality of the grid allows the user to define the order of rec
 * Story 2: As a developer, I want to be able to sort columns in ascending/descending order programmatically so that I can define an initial state of the grid.
 * Story 3: As a developer, I want to have ellipsis applied out of the box on the column name label when the column is too narrow and becomes sorted so that the sort icon is clearly visible.
 * Story 4: As a developer, I want to be able to easily choose between single and multiple sorting modes by using an input property. If I  want to be able to further customize any options for sorting, i.e. choose between Three-state ot Two-state sorting, I want to be able to use the same input property.
+* Story 5: As a developer, I want to be able to set sorting and ggrouping expressions separately, without the one affecting the other. If grouping/sorting expressions are in a conflict, grouping expressions should take precedance. Example: Column 'OrderDate' is grouped and in the grouping expressions the sort direction is 'ASC'. Trying to programatically sort the 'OrderDate' column in direction 'DESC' will apply a descending sorting indicator, but the column will be actually sorted by 'ASC'.
+* Story 6: As a developer, I want to be able to disregard the sorting MODE option, by working direcdtly with the API. Example: If sorting mode is single, I still want to be able to apply multiple sorting via API.
 
 **End-user stories**
 * Story 1: As an end-user, I want to know on which columns I can apply sorting so that I can distinguish them from the rest.
 * Story 2: As an end-user, I want to know which columns are currently sorted/unsorted so that I can have a clear understanding of the current state of the grid.
 * Story 3: As an end-user, I want to be able to distinguish whether ascending or descending order of the sorting is applied so that I have a clear understanding at a glance of the order in a particular column.
-* Story 4: As an end-user, I want to know the sequence in which columns have been sorted, when sorting spans more than one column so that I can have a clear understanding of the current state of the grid.
+* Story 4: As an end-user, I want to know the sequence in which columns have been sorted, when sorting spans more than one column so that I can have a clear understanding of the current state of the grid. Edit: sorting sequence will not be displayed while in single sorting mode.
+* Story 5: As an end user, I want to be able to group and sort columns separately, without having the one action affect the other. Examples:
+    - Column A is grouped. I am no longer able to sort column A though the UI. Column A will be missing the sorting indicator in its header.
+    - Column A is grouped. I sort Column B by UI. If sorting sequence is displayed, Column B is the 1st sorted column
+    - Column A is grouped. Clearing the sorting expressions does not clear the grouping and Column A is still grouped.
+    - Sorting mode is single. I still want to be able to group by multiple columns.
+
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -105,6 +114,8 @@ The display density does not affect the sorting indication, it respects the padd
 
 In rare cases when a grid has many columns and sorting is applied on an arbitrary number of them, the indicator may need to be a two-digit number. Then, the background color of the numeral will result in part of the icon being cut off like below.
 ![](https://i.ibb.co/vZGFjP7/Screenshot-2020-07-15-at-19-49-38.png)
+
+When sorting mode is Single, indicator will not be displayed.
 
 The following [handoff](https://i.ibb.co/4PZwrtb/Screenshot-2020-07-22-at-16-02-14.png) defines the relationship and styling characteristics of the sorting indicator with respect to the sort icon and the grid header cell.
 
