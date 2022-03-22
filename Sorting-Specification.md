@@ -138,7 +138,7 @@ The following [handoff](https://i.ibb.co/4PZwrtb/Screenshot-2020-07-22-at-16-02-
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| sortingOptions | An object providing a `Mode` property to enable choosing between single or multiple column sorting. | ISortingOptions | Mode: Multi|  Mode: Single | Multi (will be enum) |
+| sortingOptions | An object providing a `Mode` property to enable choosing between single or multiple column sorting. | ISortingOptions | Mode: Multi|  Mode: Single/Multi (will be enum) |
 
 ```html
 <igx-grid [sortingOptions]="sortingOptions"....>
