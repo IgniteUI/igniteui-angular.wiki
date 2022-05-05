@@ -17,32 +17,30 @@
 
 ## <a name='revision-history'>Revision History</a>
 
-| Version   | User            | Date              | Notes                     |
-| --------: | --------------- | ----------------- | ------------------------- |
-| 0.1       | Danail Marinov  | Apr 17, 2019      | Initial draft             |
-| 0.2       | Danail Marinov  | Apr 24, 2019      | Update                    |
-| 0.2.1     | Danail Marinov  | Jun 17, 2019      | Images update             |
-| 1.0       | Zdravko Kolev   | Oct 30, 2019      | Ticks dev stories and API |
-| 1.0.1     | Danail Marino   | Oct 30, 2019      | More User stories added/Hands-off updated |
-| 1.1       | Zdravko Kolev   | Nov 8, 2019       | Update test plan with slider ticks |
+| Version   | User             | Date              | Notes                     |
+| --------: | ---------------- | ----------------- | ------------------------- |
+| 0.1       | Danail Marinov   | Apr 17, 2019      | Initial draft             |
+| 0.2       | Danail Marinov   | Apr 24, 2019      | Update                    |
+| 0.2.1     | Danail Marinov   | Jun 17, 2019      | Images update             |
+| 1.0       | Zdravko Kolev    | Oct 30, 2019      | Ticks dev stories and API |
+| 1.0.1     | Danail Marino    | Oct 30, 2019      | More User stories added/Hands-off updated |
+| 1.1       | Zdravko Kolev    | Nov 8, 2019       | Update test plan with slider ticks |
+| 2.0       | Konstantin Dinev | May 5, 2022       | Update range slider and ngModel |
 
  
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
 - [ ] Zdravko Kolev | Date:
-- [ ] Konstantin Dinev | Date:
+- [x] Konstantin Dinev | Date: May 5, 2022
 - [ ] Aleksandar Kamenov | Date:
 
 ## <a name='overview'>1. Overview</a>
-Slider component allows users to make selections from a range of values. They offer range of values from which the user can select a single value, or a sub-range. Changes applied through a slider are immediate. Usually slider bars have icons, inputs or titles on their both sides. Sliders indicate the current state of the settings they control.
+Slider component allows users to make selections from a range of values. They offer range of values from which the user can select a single value, or a sub-range. Changes applied through a slider are immediate. Usually slider bars have icons, inputs or titles on their both sides. Sliders indicate the current state of the settings they control. Slider is a form component that can be used in both template-driven and reactive forms scenarios. 
 
 **Types**
 
-**1. Continuous slider** - allows users to select a value along a subjective range
-
-**2. Discrete slider** - can be adjusted to a specific value by referencing its value indicator
-
-
+ 1. **Continuous slider** - allows users to select a value along a subjective range
+ 2. **Discrete slider** - can be adjusted to a specific value by referencing its value indicator
 
 ## <a name='user-stories'>2. User Stories</a>
 * As an end user I want to see the range available for selection.
@@ -152,6 +150,18 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 * As a developer I want to be able to enable or disable slider.
 * As a developer I want to be able to edit all slider components such as thumb, track etc. and their properties such as color, shape etc.
 * As a developer I want to be able to edit ripple properties and animation for hover, pressed and focus state.
+* As a developer I want to be able to put the slider in a form and bind it to `[(ngMode)]` or a `FormGroup`.
+
+```html
+<form #myForm="ngForm">
+  <igx-slider [(ngModel)]="myModel.value"></igx-slider>
+  <!-- Works one way - slider notifies the model, the other way only if the whole range object changes -->
+  <igx-slider [(ngModel)]="myModel.range"></igx-slider>
+  <!-- Works both ways because of the primitive value bindings -->
+  <igx-slider [(upperValue)]="myModel.range.upper" [(lowerValue)]="myModel.range.lower"></igx-slider>
+</form>
+```
+
 * As a developer I want to be able to provide an array of primitive values that the slider could spread and visualize as thumb/tick labels.
 
 ```html
@@ -214,35 +224,35 @@ Hands-off: https://cloud.indigo.design/share/k6jrh8gvvwbk
 
 * As a developer I want to be able to enable `tick marks` that will help me easily determine slider scale and track easily the thumb positioning, as well as to set different tick intervals.
 	
-```ts
+```html
 <igx-slider [primaryTicks]="6">
 </igx-slider>
 ```
 
 * As a developer I want to be able to change the orientation of the `tick marks` - `Mirror` | `Top` | `Bottom `
 
-```ts
+```html
 <igx-slider [ticksOrientation]="'top'">
 </igx-slider>
-
 ```
+
 * As a developer I want to be able to set two different types of ticks - `primary` and `secondary`. 
 By default the height of the primary ticks are `16px`, and for the secondary `8px`.
 
-```ts
+```html
 <igx-slider [primaryTicks]="6" [secondaryTicks]="7">
 </igx-slider>
 ```
 
 * As a developer I want to be able to show or hide ticks label
-```ts
+```html
 <igx-slider [primaryTickLabels]="true" [secondaryTickLabels]="false">
 </igx-slider>
 ```
 
 * As a developer I want to be able to change ticks label orientation - `horizontal` | `toptobottom` | `bottomtotop`
 
-```ts
+```html
 <igx-slider [tickLabelsOrientation]="'horizontal'">
 </igx-slider>
 
@@ -296,6 +306,8 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 |continuous|Marks slider as continuous. By default the slider is considered as discrete. Continuous slider does not have ticks and does not show bubble labels for values.|boolean|false|
 |lowerBound|The lower boundary of the slider value. If not set is the same as min value.|number|0|
 |upperBound|The lower boundary of the slider value. If not set is the same as max value.|number|100|
+| lowerValue | The lower value of a RANGE slider. | number | 0 |
+| upperValue | The upper value of a RANGE slider. | number | 100 |
 |minValue|The minimum value for the slider.|number|0|
 |maxValue|The maximal value for the slider.|number|100|
 |step|The incremental/decremental step of the value when dragging the thumb. The step should be greater than 0.|number|1|
@@ -324,7 +336,9 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 ### Events
 |Name|Description|Cancelable|Parameters|
 |:--|:--|:--|:--|
-|onValueChange| This event is emitted every time the value is changed.|no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
+| valueChange | This event is emitted when user has stopped interacting the thumb and value is changed. |no|[ISliderValueChangeEventArgs](#islidervaluechangeeventargs)|
+| upperValueChange | This event is emitted when `upperValue` changes in a RANGE slider. | no | number |
+| lowerValueChange | This event is emitted when `lowerValue` changes in a RANGE slider. | no | number |
 
 ## <a name='test-scenarios'>6. Test Scenarios</a>
 ### Automation
