@@ -223,7 +223,7 @@ export interface IPivotValue {
     // Enables a data type specific template of the cells
     dataType?: GridColumnDataType;
     // Applies display format to cell values.
-    formatter?: (value: any, rowData?: any) => any;
+    formatter?: (value: any, rowData?: IPivotGridRecord, columnData?: IPivotGridColumn) => any;
 }
 
 export interface IPivotKeys {
