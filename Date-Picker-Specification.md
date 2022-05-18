@@ -225,8 +225,8 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | hideOutsideDays | Sets whether dates that are not part of the current month will be displayed. Default is `false`. | boolean |
 | showWeekNumbers | Shows or hides week numbers. | number |
 | tabindex | The editor's tabindex. | number |
-| weekStart| Sets the start day of the week. | number |
-| locale | Locale settings used in `displayFormat` and for localizing the calendar.  | string |
+| weekStart| Sets the start day of the week. If `weekStart` is not explicitly set, its value to be determined based on the calendar `locale` value, using [`getLocaleFirstDayOfWeek`](https://angular.io/api/common/getLocaleFirstDayOfWeek)  | number |
+| locale | Locale settings used in `displayFormat` and for localizing the calendar. If this `locale` is not set, its value to be determined based on the global Angular application `LOCALE_ID`.  | string |
 | overlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. | OverlaySettings |
 | placeholder | Sets the placeholder text for empty input. | string |
 | disabled | Disables or enables the picker. | boolean |

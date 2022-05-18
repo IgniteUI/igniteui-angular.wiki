@@ -228,8 +228,8 @@ Validation should work as expected in both scenarios - dropdown mode with an edi
 | hideOutsideDays | boolean | Sets whether dates that are not part of the current month will be displayed. Default is `false`.|
 | showWeekNumbers | number | Shows or hides week numbers. |
 | tabindex | number | The editor's tabindex |
-| weekStart| number | Sets the start day of the week. |
-| locale | string | Locale settings used in displayFormat |
+| weekStart| number | Sets the start day of the week. If `weekStart` is not explicitly set, its value to be determined based on the calendar `locale` value, using [`getLocaleFirstDayOfWeek`](https://angular.io/api/common/getLocaleFirstDayOfWeek) |
+| locale | string | Locale settings used in displayFormat. If this `locale` is not set, its value to be determined based on the global Angular application `LOCALE_ID`.  |
 | overlaySettings | OverlaySettings | Changes the default overlay settings used by the `IgxDatePickerComponent`. |
 | placeholder | string | Sets the placeholder text for an empty input.
 | disabled | boolean | Disables or enables the picker.

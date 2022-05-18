@@ -104,7 +104,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
     </ng-template>
 </igx-calendar>
 
- - Story 5: As an end-user, I want the calendar to control the locale used for formatting and displaying the dates in the calendar.
+ - Story 5: As an end-user, I want the calendar to control the locale used for formatting and displaying the dates in the calendar. 
+
+<igx-calendar [locale]=”locale” …> 
  - Story 6: As an end-user, I want the calendar to controls the date-time components in formatted output.
  - Story 7: As an end-user, I want the calendar to have different calendar views.
  - Story 8: As an end-user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
@@ -137,8 +139,8 @@ The first week is determined according to the [ISO 8601](https://en.wikipedia.or
 
 | Name | Type | Description |
 |:---|:--|:--|
-| weekStart | Number or WEEKDAYS | Sets which day the week will start. |
-| locale | string | Sets the locale used for formatting and displaying the dates in the calendar. For more information check out this page for valid formats |
+| weekStart | Number or WEEKDAYS | Sets which day the week will start.  If `weekStart` is not explicitly set, its value to be determined based on the calendar `locale` value, using [`getLocaleFirstDayOfWeek`](https://angular.io/api/common/getLocaleFirstDayOfWeek)  |
+| locale | string | Sets the locale used for formatting and displaying the dates in the calendar. If the calendar `locale` value is not set, I want its value to be determined based on the Angular application global `LOCALE_ID`. For more information check out this page for valid formats |
 | selection | string | Sets the type of selection in the calendar. Valid values are single (default), multi and range |
 | viewDate | Date | Sets the year/month that will be presented in the default view when the calendar renders. By default it is the first day in the current year/month |
 | value | Date or Date[] | Gets/Sets the current value of the calendar widget. Both multi-selection and range selection return an array of selected dates. |

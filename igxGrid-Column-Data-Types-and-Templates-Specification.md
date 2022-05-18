@@ -160,7 +160,7 @@ Time
 
 > Note: This is applicable for *Date* and *Time* type columns as well. The date or time portion will be based on the column dataType.
 
-- Story 2:  As a developer, I want the datetime/date/time value 'format' to change based on 'grid.locale' property or based on app LOCALE_ID.
+- Story 2:  As a developer, I want the datetime/date/time value 'format' to change based on 'grid.locale' property. If the grid `locale` value is not set, value to be determined based on the global Angular application `LOCALE_ID`.
 
 LOCALE_ID
 
@@ -179,11 +179,10 @@ import { LOCALE_ID } from '@angular/core';
 Set Grid's locale
 
 ```html
-<igx-column locale="'fr-FR'"
-    [dataType]="'dateTime'">
-</igx-column>
+<igx-grid locale="'fr-FR'"...>
+</igx-grid>
+
 ```
-> Note: This is applicable for *Date* and *Time* type columns as well. Based on the column type a certain portion of the datetime value will be used.
 
 - Story 3: As a developer, I want to be able to customize the 'format' and 'timezone' of the datetime/date/time value by passing format options - leveraging the [pipeArgs] column input.
 
@@ -223,6 +222,33 @@ public formatOptions = this.options;
 
 > Note: The custom template should take precedence over the column data type.
 
+- Story 6: As a developer, I want to have the date pickers used in the grid to be controlled by the grid `locale` property. If the grid `locale` is “FR”, I want the same `locale` to be used by the `igx-date-picker` or `igx-date-range-picker`. 
+
+- Story 7: As a developer, I want to be able to control the `weekStart` property of the date pickers used in the grid. The `IColumnPipeArgs` interface to include a `weekStart` property along with the `format`, `display`, `timezone`, etc.:
+
+```typescript
+const pipeArgs: IColumnPipeArgs = { 
+   weekStart: WEEKDAYS.Monday // or just a number 
+   format: 'longDate', 
+   timezone: 'UTC', 
+   digitsInfo: '1.1-2' 
+} 
+
+export interface IColumnPipeArgs { 
+    /** The first week day to be be displayed in calendar when filtering or editing a date column */ 
+    weekStart?: WEEKDAYS | number; 
+    format?: string; 
+    timezone?: string; 
+    digitsInfo?: string; 
+    currencyCode?: string; 
+    display?: string; 
+} 
+```
+
+```html
+<igx-column dataType="date" [pipeArgs]="pipeArgs"></igx-column> 
+```
+
 **End-user stories:**
 
 - Story 1: As an end-user, I want to be able to set a preferred datetime value through an input, so that I can change its display value in the table.
@@ -260,7 +286,7 @@ public formatOptions = this.options;
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the currency value displayed with a dollar, euro, or any other currency sign based on set **app LOCALE_ID** or **grid.locale**:
+- Story 1: As a developer, I want to have the currency value displayed with a dollar, euro, or any other currency sign based on **grid.locale** (if not set, grid.locale fallbacks to **app LOCALE_ID**)
 
 LOCALE_ID
 
