@@ -4,16 +4,15 @@ The `IgxExpansionPanelComponent` provides a way to display information in a togg
  - expanded *detail* view containing additional content in addition to the *summary* header.
 
 ## Objectives
-Provide Ignite UI for Angular igx-expansion-panel component that supports the following features:
+Provide Ignite UI for Angular `igx-expansion-panel` component that supports the following features:
 
  - Collapsible body
  - Header Icon Templates 
  - Disable user interaction
  - Animations configuration
  
-Provide a base component that can later be used for implementation of igx-accordion
 
-<img src="https://image.ibb.co/mGAfxz/Expansion.png" alt="Expansion_Panel" border="0">
+[Design definition](https://www.figma.com/file/GjfbpwcQ1Gh1XEsNwmhHMG/Expansion-Panel)
 
 ## User Stories 
 ### Developer
