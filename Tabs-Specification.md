@@ -214,7 +214,7 @@ Content-fit Type - text and icon stacked horizontally
 
 ![](https://i.ibb.co/mNBQ9Dz/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
-Tabs with a suffix - close button
+Tabs with a suffix - for example a close button
 
 ![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
 
