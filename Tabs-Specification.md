@@ -188,11 +188,11 @@ Height
 Alignment
 
     Centered, start, or end
-![](https://i.ibb.co/GMBgvx9/alignment-tabs.png)
+![](https://i.ibb.co/9yL5Fy7/alignment-tabs.png)
 
     Justify
 
-![](https://i.ibb.co/ry0tBhk/Fluid-Tab-Type-text-only-with-all-states.png)
+![](https://i.ibb.co/nRsbJ60/Fluid-Tab-Type-text-only-with-all-states.png)
 
 
 **Scrollable Tabs**:
@@ -204,35 +204,25 @@ The scroll's range is done in pixels.
 
 Icons
 
-![](https://i.ibb.co/Gdc29wR/Tabs-icon-only.png)
+![](https://i.ibb.co/mDRTmF4/Tabs-icon-only.png)
 
 Text and icon stacked vertically
 
-![](https://i.ibb.co/PjVd0sB/Tabs-text-and-icon-stacked-vertically.png)
+![](https://i.ibb.co/PcXCJK9/Tabs-text-and-icon-stacked-vertically.png)
 
 Content-fit Type - text and icon stacked horizontally
 
-![](https://i.ibb.co/mNBQ9Dz/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
+![](https://i.ibb.co/Zmz3MdT/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
 Tabs with a suffix - for example a close button
 
-![](https://i.ibb.co/N3Qtrwh/Tabs-suffix-close-button.png)
-
-_Active tab indication line positioned at the top (Not supported)_
-
-![](https://i.ibb.co/D5pX6fL/Tabs-indication-line-at-the-top.png)
+![](https://i.ibb.co/WnZpKVY/Tabs-suffix-close-button.png)
 
 Wrapped long label to a second line
 
-![](https://i.ibb.co/7GTV2xT/Tabs-second-line-text.png)
+![](https://i.ibb.co/FsnkTnR/Tabs-second-line-text.png)
 
-_Vertical orientation (Not supported)_
-
-![](https://i.ibb.co/WnRsDQF/Tabs-vertical-orientation.png)
-
-_A dropdown (show more) button that shows the hidden content (Not supported)_
-
-![](https://i.ibb.co/HLZLpqS/Tabs-dropdown-icon.png)
+** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/file/ehPlFd2vk3t60b22mXpqoJ/Tabs?node-id=0%3A1)
 
 3.2. Developer Experience 
 
