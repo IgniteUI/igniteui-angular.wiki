@@ -43,6 +43,7 @@ The `igx-grid` should support the selection of one or more rows, through a check
 * if filtering is applied then header checkbox will show state only for the filtered items, and clicking the header checkbox will select all filtered items, and will make the header checkbox selected (not indeterminate state, because it will not be related to all the items)
 * if paging is enabled in the grid then selecting header checkbox will select all the rows on all the pages
 * if hiding is enabled and all columns are hidden, then header and row selections are hidden too.
+* select/deselect grid rows and preserve previous selection on cell click holding ctrl key
 
 ### Developer Stories
 
