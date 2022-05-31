@@ -159,6 +159,19 @@ In the consuming project's `angular.json`, add `projects[app-name].architect.bui
 
 3. Run `ng g igniteui-angular/migrations/migration-collection.json:migration-12`
 
+**Alternative 2**
+Inside `\dist\igniteui-angular` you can call
+```
+npm pack
+```
+Then, copy/paste the generated .tgz file inside the @angular/cli generated project's root and run 
+```
+npm install .\igniteui-angular-0.0.1.tgz
+ng add igniteui-angular
+ng update igniteui-angular
+```
+
+
 ## Debugging
 If you need to debug the code that does the migration (the `index.ts` file), do the following:
 1) Add the following object in the `launch.json` file for the `igniteui-angular` repo:
