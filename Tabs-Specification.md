@@ -196,7 +196,7 @@ Alignment
 
 
 **Scrollable Tabs**:
-As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. This visually pushes the first tab thus causing a "jump" in case of resizing. The area at the start displays a disabled arrow, and at the end, it has an arrow pointing to the end. After a scroll, the first area is populated with an arrow pointing at the start. 
+As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. It has an arrow in disabled state pointing to the start and an arrow in enabled state pointing to the end. After scrolling by pressing the enabled arrow at the end, once you have tabs that are not fully visible in the left of the container the left arrow becomes enabled as well. After scrolling to the end of the container, the arrow at the end of the tabs container becomes disabled. 
 
 In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. 
 
@@ -212,15 +212,15 @@ Text and icon stacked vertically
 
 Content-fit Type - text and icon stacked horizontally
 
-![](https://i.ibb.co/Zmz3MdT/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
+![](https://i.ibb.co/HYXqhGg/Content-fit-Tab-Type-text-and-icon-stacked-horizontally.png)
 
 Tabs with a suffix - for example a close button
 
-![](https://i.ibb.co/WnZpKVY/Tabs-suffix-close-button.png)
+![](https://i.ibb.co/kyBKG80/Tabs-suffix-close-button.png)
 
 Wrapped long label to a second line
 
-![](https://i.ibb.co/FsnkTnR/Tabs-second-line-text.png)
+![](https://i.ibb.co/YNkrJkJ/Tabs-second-line-text.png)
 
 ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/file/ehPlFd2vk3t60b22mXpqoJ/Tabs?node-id=0%3A1)
 
