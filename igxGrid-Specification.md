@@ -51,7 +51,7 @@
 
 
 ## <a name='overview'>2. Overview</a>
-Grid's default styling follows Google's material design guidelines. The current grid version does not have hierarchical and tree grid features.
+Grid's default styling follows Google's material design guidelines.
 
 ### Objectives
 Provide Ignite UI for Angular igx-grid component that supports the following features:
