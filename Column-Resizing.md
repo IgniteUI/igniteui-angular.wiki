@@ -75,11 +75,20 @@ The resize indicator is constrained within the limits of the specified `minWidth
 
 #### Auto-size column
 
+##### Auto-size runtime
 Users should be able to auto-size a column by double clicking on its resize handle, which is located in the right side of the column's header.
 
 When the column is auto-sized it will take the size of the longest currently visible cell or header value.
 
-The new size is constrained within the `minWidth` and `maxWidth` setting of the column and cannot go outside their bounds. For example, if the new size exceeds `maxWidth` it will apply the specified `maxWidth` instead.
+##### Auto-size on initialization
+
+Users should be able specify a column as auto-sized by setting width to `auto`: 
+```
+<igx-column width='auto' ... />
+```
+When the column is first initialized in the view it will resolve to the size of the longest visible cell or header. This approach is more performance optimized than auto-sizing post initialization and is recommended especially in cases where you need to auto-size a large number of columns. 
+
+For both auto-sizing options the new size is constrained within the `minWidth` and `maxWidth` setting of the column and cannot go outside their bounds. For example, if the new size exceeds `maxWidth` it will apply the specified `maxWidth` instead.
 
 #### Resizing/Auto-sizing columns with percentage width
 
