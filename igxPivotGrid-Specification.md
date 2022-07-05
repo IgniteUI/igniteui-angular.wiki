@@ -404,6 +404,7 @@ The Pivot Grid exposes its model as IPivotConfiguration interface and it can be 
 | removeValue | Removes value from collection. | void | value |
 | toggleValue | Toggles the value's enabled state on or off. | void | value |
 | sortDimension | Sort the dimension and its children in the provided direction. | void | dimension, sortDirection |
+| filterDimension | Filters the dimension with the provided value and condition or expression tree. | void | dimension, value, conditionOrExpressionTree |
 | autoSizeRowDimension | Auto-sizes row dimension cells. | void | dimension |
 
 
