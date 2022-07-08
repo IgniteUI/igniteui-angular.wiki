@@ -33,6 +33,7 @@
 | Version | User                        | Date           | Notes                                     |
 |--------:|-----------------------------|----------------|-------------------------------------------|
 | 0.1     | Boris Penkov, Stefan Ivanov | Oct 28, 2021   | Initial Draft                             |
+| 0.2     | Plamena Miteva              | July 08, 2022  | Updating the API                          |
 
 ## <a name='overview'>1. Overview</a>
 
