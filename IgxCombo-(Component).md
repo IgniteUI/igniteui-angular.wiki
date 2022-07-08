@@ -44,7 +44,7 @@
 | 1.6     | Ivaylo Ganchev   | Jul 1, 2020    | Add default position strategy in use      |
 | 1.7     | Plamena Miteva   | Jul 19, 2020   | Add case sensitive search feature         |
 | 1.8     | Radoslav Mirchev | Oct 19, 2021   | Template Update                           |
-
+| 1.9     | Plamena Miteva   | July 08, 2022  | API Update                                |
 
 ## <a name='overview'>1. Overview</a>
 
