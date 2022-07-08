@@ -267,9 +267,9 @@ Adding a combo-box:
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
 
-The igxCombo component without text or label should be given a meaningful label via aria-label or aria-labelledby.
+The `aria-labelledby` attribute is applied to both combo input and dropdown and can be set by the `ariaLabelledBy` property, the combo label or placeholder.
 
-The igxCombo component has role="listbox" and options inside select have role="option".
+The dropdown item container has `aria-activedescendant` attribute to identify the currently active element of the item list and the items inside it have role role="option" or role="group" in case they are header items.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 When using the display density input or providing it through Angular's DI:
