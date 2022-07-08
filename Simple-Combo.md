@@ -157,10 +157,9 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 ## <a name='aria-support'>6. ARIA Support</a>
 The following components gets the corresponding ARIA attributes:
 
-The `IgxSimpleCombo` should be given a meaningful label via `aria-label` or `aria-labelledby` if it has no text or label.
+The `aria-labelledby` attribute is applied to both combo input and dropdown and can be set by the `ariaLabelledBy` property, the combo label or placeholder.
 
-The `IgxSimpleCombo` has role `listbox` and options in the dropdown have a role `option`.
-
+The dropdown item container has `aria-activedescendant` attribute to identify the currently active element of the item list and the items inside it have role role="option" or role="group" in case they are header items.
 
 ## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
