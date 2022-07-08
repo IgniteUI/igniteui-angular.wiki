@@ -27,6 +27,7 @@
 | 1.3     | Danail Marinov     | Jun 10, 2019   | Display Density variations                 |
 | 1.4     | Ivaylo Ganchev     | Feb 18, 2020   | Update default `mix-width` and `max-width` |
 | 1.5     | Stefan Ivanov      | June 1, 2020   | Add story for content ellipsis             |
+| 1.6     | Plamena Miteva     | July 8, 2022   | Updating the API                           |
 
 
 ## <a name='overview'>1. Overview</a>
@@ -176,6 +177,7 @@ DropDown can be configured for Comfortable, Cosy and Compact Display Density wit
    | id              | Sets/gets the dropdown's id                       | string                              |
    | element         | Get dropdown html element                         | HtmlElement                         |
    | collapsed       | Gets if the dropdown is collapsed                 | bool                                |
+   | labelledby      | Sets aria-labelledby attribute                    | string                              |
 
    `IgxDropDownItemComponent`
 
