@@ -29,7 +29,7 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Maya Kirova  | Date                | Initial Draft |
+| 1       | Maya Kirova  | 11/07/2022| Initial Draft |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -219,7 +219,8 @@ In that case the cell will remain in edit mode until a valid value is set.
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+| onFormGroupCreate | Event emitted when validation form group is created for an edited row. Emits the form group that with the form controls that will be used for validation.  | false  | FormGroup  |
+| onValidationStatusChange | Event emitted when validation status changes from valid to invalid or vice versa | false | IValidationStatus
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
