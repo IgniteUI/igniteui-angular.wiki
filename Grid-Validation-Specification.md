@@ -86,6 +86,15 @@ As a developer, I want to be able to:
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
+### Integration Scenarios
+
+- Batch editing (Transactions)
+
+In case there are transactions enabled for the grid and invalid values have been entered and submitted as a transaction, then the related cell should be marked with a `igx-grid__td--invalid` class.
+Once the transactions are submitted further tracking of the state is not possible so the cell will no longer be marked, it's up to the developer on application level to decide whether to allow invalid transactions to be commited into the data or not. Transactions can be checked before commiting them.
+
+When no batch editing is enabled (no transactions are tracked) cell will show errors and will be marked as invalid only while the cell/row is in edit mode. Once the value is submitted in the data, state cannot be tracked further. It's up to developer to decide whether to allow entering and submitting an invalid value. The related `cellEdit`, `rowEdit` events can be canceled to prevent invalid input from entering the data.
+
 3.2. Developer Experience 
 
 3.2.1 Configuration
