@@ -7,6 +7,7 @@
 | 0.3       | Hristo Anastasov | 06.11.2019 | Final version of API exposed. |
 | 0.4       | Hristo Anastasov | 19.11.2019 | Refining return type and parameters of public methods.|
 | 0.5       | Hristo Anastasov | 28.05.2020 | Add support for igxHierarchicalGrid and igxTreeGrid, support for expansion states|
+| 0.6       | Maya Kirova      | 18.07.2022 | Add support for igxPivotGrid by storing the `pivotConfiguration` |
 
 - [ ] Radoslav Mirchev | Date: 
 - [ ] Konstantin Dinev | Date:
@@ -22,7 +23,7 @@
 5. [Assumptions and Limitations](#assumptions-and-limitations)
 
 ### Objectives
-> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid` and `IgxHierarchicalGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
+> The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid`, `IgxHierarchicalGrid` and the `igxPivotGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -68,6 +69,7 @@ export interface IGridStateCollection {
     id: string;
     state: IGridState;
 }
+- pivot configuration state (only available for igxPivotGrid). 
 
 
 2. After applying the `IgxGridState` directive, calling `getState` with a `false` argument will return a non-serialized object implementing the `IGridState`, (`ITreeGridState`, `IHierarchicalGridState` yet to be added) interface.
@@ -94,7 +96,8 @@ interface IGridStateOptions {
     columns?: boolean;
     rowPinning?: Boolean;
     expansion? : Boolean;
-    rowIslands? : boolean
+    rowIslands? : boolean;
+    pivotConfiguration?: IPivotConfiguration;
 }
 ```
 
@@ -160,7 +163,8 @@ private _options: IGridStateOptions = {
     sorting: true,
     groupby: true,
     paging: true,
-    selection: true
+    selection: true,
+    pivotConfiguration: true
 };
 ```
 
@@ -183,7 +187,7 @@ N/A
 |Assumptions | Limitation Notes|
 |--|--|
 | Filtering depends on knowing the column data types. If Filtering is enabled, columns are enabled too. |  |
-
+| In case the state is stored and applied as string, custom functions and templates applied to any of the stored objects will not be restored out of the box. <br/> This includes, but is not limited to: <br/>     - `igxColumn` functions and temples - `fomatter`, `filters`, `summaries` etc.  <br/>      - Pivot Dimension and Value functions - `memberFunction`, `formatter`, `styles`, custom `aggregator` functions etc.  | For such scenarios, the functions/templates need to be manually applied on the related initialization events - `columnInit`, `dimensionInit`, `valueInit` etc.
 
 ## <a name='references'>6. References</a>
 N/A
