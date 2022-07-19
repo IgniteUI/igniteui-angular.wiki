@@ -1,4 +1,4 @@
-# {Feature name} Specification 
+# Query Builder Specification 
 
 ### Contents
 
