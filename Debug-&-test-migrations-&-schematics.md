@@ -18,3 +18,14 @@
 3. In `igniteui-cli` repo, check the `Run schematics:ng-new` or `Run schematics:cli-config` step in the [launch.json](https://github.com/IgniteUI/igniteui-cli/blob/master/.vscode/launch.json) and modify steps, according to the local directories for the test project and `igniteui-cli` repo and schematics entry point.
 4. Put a breakpoint and start debugging.
 
+### Test `ng add` schematics in igniteui-angular
+
+If you need to test schematics changes from both `igniteui-angular` and `igniteui-cli` you need to release a beta package for the `igniteui-cli` and update it here: ["@igniteui/angular-schematics": "~14.0.1000"](https://github.com/IgniteUI/igniteui-angular/blob/22a093c5242809c300cb7963ca37a0d607304d97/projects/igniteui-angular/package.json#L90)
+
+Then you need to:
+ - build the entire project `npm run build:lib`
+ - build schematics with `npm run build:schematics`.
+ - cwd to ./dist/igniteui-angular
+ - `npm pack`
+ - copy the pack (igniteui-angular-0.0.1.tgz) to the project you want to test (need to be created beforehand with `ng new`)
+ - `ng add .\igniteui-angular-0.0.1.tgz` (or use the alternative `npm i igniteui-angular-0.0.1.tgz` & `ng g igniteui-angular:ng-add`)
