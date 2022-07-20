@@ -78,7 +78,7 @@ As a developer, I want to be able to:
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
+Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
 
 
 3.1. End-User Experience 
