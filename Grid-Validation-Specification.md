@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maya Kirova  | 11/07/2022| Initial Draft |
+| 2       | Svilen Dimchevski  | 21/07/2022| Updated Functionality section |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -78,7 +79,7 @@ As a developer, I want to be able to:
 
 ## <a name='functionality'>3. Functionality</a>
 
-Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
+3.1. Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
 
 ### Integration Scenarios
 
