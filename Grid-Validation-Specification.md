@@ -80,12 +80,6 @@ As a developer, I want to be able to:
 
 Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
 
-
-3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
-
 ### Integration Scenarios
 
 - Batch editing (Transactions)
