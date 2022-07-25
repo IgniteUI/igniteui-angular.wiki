@@ -34,17 +34,17 @@
 ## <a name='overview'>1. Overview</a>
 
 ### Objectives
-Query Builder provides means for operating with complex filters by creating or editing conditions and grouping them using AND/OR logic. The set of operands depends on the type of data that the filter is applied on. It outputs the applied rule in a JSON format. 
+Query Builder provides means for operating with complex filters by creating or editing conditions and grouping them using AND/OR logic. The set of operands depends on the type of data that the filter is applied on. It outputs an object which could be serialized to JSON.
 
 ### Acceptance criteria 
 
 1. Have query builder that shows filtering options.
-2. The query builder should load predetermined filter rules.
-3. The filter rules must be set/edit by user interaction.
+2. The query builder should load predetermined filter expressions.
+3. The filter expressions must be set/edit by user interaction.
 4. The query builder must support adding/removing conditions and group filters.
 5. The filter operands must correspond to the type of data being filtered.
 6. The query builder must show whether AND or OR logic is applied to a group.
-7. The query builder must output a rule in a JSON format.
+7. The query builder must output an object representing the currently applied expression.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -76,8 +76,8 @@ Query Builder provides means for operating with complex filters by creating or e
 * As an end user, I want to be be able to insert filter or group of filters after selected filter or group of filters.
 * As an end user, I want to be able to select multiple filter conditions.
 * As an end user, I want to have exposed contextual menu having meaningful actions when more than one filtering conditions are selected.
-* As an end user, I want to be able to clear all created filters within the Query Builder. 
-* As an end user, I want to be able to apply all created filters within the Query Builder. 
+* As an end user, I want to be able to clear all created filters.
+* As an end user, I want to be able to apply all created filters. 
 * As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
 
 ## <a name='functionality'>3. Functionality</a>
@@ -105,10 +105,11 @@ Query Builder provides means for operating with complex filters by creating or e
 |Name|Description|Type|
 |--|--|--|
 | fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | [] |
-| rule | Sets the displayed rules as JSON data. | {} |
+| expression | Sets the displayed expressions as JSON data. | {} |
 | disabled | Disabled the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | ?allowDrag | Enables the dragging of conditions | true |
+| displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
 
 ### Methods
 
@@ -118,7 +119,7 @@ Query Builder provides means for operating with complex filters by creating or e
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| ruleChange | Emitted when condition, field, operand, value is changed. | no | - |
+| expressionChange | Emitted when condition, field, operand, value is changed. | no | - |
 | ?dragStart | Triggered when dragging started for a condition. | true | |
 | ?dragging | Triggered when a condition is being dragged. | true | - |
 | ?dragEnd | Triggered when a dragged condition is dropped. | true | - |
