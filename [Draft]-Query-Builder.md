@@ -90,6 +90,47 @@ Query Builder provides means for operating with complex filters by creating or e
 
 3.2. Developer Experience 
 
+### Fields
+
+The developer can define the fields to be filtered as well as their data type, header, filtering operands. If not specified, default filtering operands are set based on the data type.
+
+This can be done via the `fields` property with the following interface:
+
+```typescript
+ export interface IQueryBuilderField {
+    /** The field header */
+    header: string;
+    /** The name of the data field */
+    fieldName: string;
+    /** The field data type */
+    dataType: string;
+    /** The filter conditions for the specified field */
+    filteringConditions?: string[];
+}
+```
+### Expression
+
+The developer can set the initial expression or get the expression modified by the user with the expression property with the following interface;
+
+```typescript
+export interface IFilteringExpressionsTree {
+    /** The groups and conditions to be added */
+    filteringOperands: (IFilteringExpressionsTree | IFilteringExpression)[];
+    /** The operator for the group */
+    operator: 'and' | 'or';    
+}
+
+export interface IFilteringExpression {
+    /** The field on which the condition is applied */
+    fieldName: string;
+    /** The condition to be applied */
+    condition: IFilteringOperation;
+    /** The filtering value */
+    searchVal?: any;  
+}
+```
+
+
 3.3. Globalization/Localization 
 
 3.4. Keyboard Navigation
@@ -104,8 +145,8 @@ Query Builder provides means for operating with complex filters by creating or e
 
 |Name|Description|Type|
 |--|--|--|
-| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | [] |
-| expression | Sets the displayed expressions as JSON data. | {} |
+| fields  | An array of fields to be filtered. Contains information about  header, field, type, operands. | IQueryBuilderField[] |
+| expression | Sets the displayed expressions. | IFilteringExpressionsTree |
 | disabled | Disabled the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | ?allowDrag | Enables the dragging of conditions | true |
