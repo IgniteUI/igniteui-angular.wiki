@@ -44,7 +44,7 @@ Should show visual indicators (like error message, error styles etc.) when a cel
 Should have a option to prevent editing from continuing in case of invalid input.
 
 
-> **End-to-end user experience [prototype](www.example.com)**
+> **End-to-end user experience [prototype](https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1)**
 
 ### Acceptance criteria 
 > **Must-have before we can consider the feature a sprint candidate**
@@ -97,7 +97,8 @@ When no batch editing is enabled (no transactions are tracked) cell will show er
 - Validating via template-driven configuration
 
 You can use the predefined angular forms validators declaratively on the `igx-columns` to enable validation for the related cells while editing:
-```
+
+```html
 <igx-column required minlength="4" ...>
 ```
 
@@ -113,8 +114,8 @@ The following will be supported out of the box, as we will extend the base angul
 - pattern
 
 You can also defined your own custom directive that extends the column validator directive, for example:
-```
-   @Directive({
+```typescript
+  @Directive({
     selector: '[appForbiddenName]',
     providers: [{provide: NG_VALIDATORS, useExisting: ForbiddenValidatorDirective, multi: true}]
   })
@@ -132,7 +133,7 @@ You can also defined your own custom directive that extends the column validator
 
 And use this in the column template:
 
-```
+```html
 <igx-column appForbiddenName='bob' ...>
 ```
 
@@ -146,11 +147,11 @@ We also expose the `FormGroup` that will be used for validation when editing sta
 ```
 
 ``` typescript
-    public formCreateHandler(formGr: FormGroup) {
-        // add a validator
-       const prodName = formGr.get('UserName');
-       prodName.addValidators(forbiddenNameValidator(/bob/i))
-    }
+public formCreateHandler(formGr: FormGroup) {
+  // add a validator
+  const prodName = formGr.get('UserName');
+  prodName.addValidators(forbiddenNameValidator(/bob/i))
+}
 
 ```
 
@@ -158,13 +159,13 @@ We also expose the `FormGroup` that will be used for validation when editing sta
 
 The editing template can be modified with a custom one per column, for example:
 
-```
+```html
 <igx-column ... >
-<ng-template igxCellValidationError let-cell='cell'>
-            <div *ngIf="cell.formGroup?.get(cell.column?.field).errors?.['forbiddenName']">
-                This name is forbidden.
-            </div>
-        </ng-template>
+  <ng-template igxCellValidationError let-cell='cell'>
+    <div *ngIf="cell.formGroup?.get(cell.column?.field).errors?.['forbiddenName']">
+      This name is forbidden.
+    </div>
+  </ng-template>
 </igx-column>
 ```
 
@@ -176,12 +177,12 @@ The `editCell`/`editRow` events can be canceled in case the `isValid` argument i
 <igx-grid (cellEdit)='cellEdit($event)' ...>
 ```
 
-```ts
-    public cellEdit(evt) {
-        if (!evt.isValid) {
-            evt.cancel = true;
-        }
-    }
+```typescript
+public cellEdit(evt) {
+  if (!evt.isValid) {
+    evt.cancel = true;
+  }
+}
 ```
 
 In that case the cell will remain in edit mode until a valid value is set.
