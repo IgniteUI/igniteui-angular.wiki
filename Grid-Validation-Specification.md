@@ -19,7 +19,7 @@
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Svilen Dimchevski | Date: 
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maya Kirova  | 11/07/2022| Initial Draft |
+| 2       | Svilen Dimchevski  | 21/07/2022| Updated Functionality section |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -78,13 +79,7 @@ As a developer, I want to be able to:
 
 ## <a name='functionality'>3. Functionality</a>
 
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
-
-
-3.1. End-User Experience 
-> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
-> ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+3.1. Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
 
 ### Integration Scenarios
 
