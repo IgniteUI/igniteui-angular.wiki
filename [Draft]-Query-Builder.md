@@ -92,14 +92,14 @@ Query Builder provides means for operating with complex filters by creating or e
 
 ### Fields
 
-The developer can define the fields to be filtered as well as their data type, header, filtering operands. If not specified, default filtering operands are set based on the data type.
+The developer can define the fields to be filtered as well as their data type, label, filtering operands. If not specified, default filtering operands are set based on the data type.
 
 This can be done via the `fields` property with the following interface:
 
 ```typescript
  export interface IQueryBuilderField {
-    /** The field header */
-    header: string;
+    /** The field label */
+    label: string;
     /** The name of the data field */
     fieldName: string;
     /** The field data type */
@@ -108,9 +108,9 @@ This can be done via the `fields` property with the following interface:
     filteringConditions?: string[];
 }
 ```
-### Expression
+### Expressions Tree
 
-The developer can set the initial expression or get the expression modified by the user with the expression property with the following interface;
+The developer can set the initial expressions tree, or get the one modified by the user, by the expressionsTree property with the following interface:
 
 ```typescript
 export interface IFilteringExpressionsTree {
@@ -130,14 +130,16 @@ export interface IFilteringExpression {
 }
 ```
 
-
 3.3. Globalization/Localization 
 
 3.4. Keyboard Navigation
 
 |Keys|Description|
 |----|-----------|
-|    |           |
+|  Tab/Shift+Tab  | Navigates through buttons for adding new groups or conditions, buttons and fields of a condition in edit mode and chips of already set conditions and their corresponding remove, edit and add buttons. |
+| Enter/Space | Enters edit mode for a field. Selects specified value for a field. Applies the action of an active button. Selects/Deselects a chip. |
+| Arrow Up/Down | Navigates up/down through the dropdown menu items. |
+| Esc | Closes the drop down menu. |
 
 3.5. API
 
@@ -145,11 +147,11 @@ export interface IFilteringExpression {
 
 |Name|Description|Type|
 |--|--|--|
-| fields  | An array of fields to be filtered. Contains information about  header, field, type, operands. | IQueryBuilderField[] |
-| expression | Sets the displayed expressions. | IFilteringExpressionsTree |
-| disabled | Disabled the user interactions with the component. | boolean |
+| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | IQueryBuilderField[] |
+| expressionsTree | Gets/Sets the displayed expressions tree. | IFilteringExpressionsTree |
+| disabled | Disables the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
-| ?allowDrag | Enables the dragging of conditions | true |
+| ?allowDrag | Enables the dragging of conditions. | true |
 | displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
 
 ### Methods
@@ -160,7 +162,7 @@ export interface IFilteringExpression {
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| expressionChange | Emitted when condition, field, operand, value is changed. | no | - |
+| expressionsTreeChange | Emitted when condition, field, operand, value is changed. | no | - |
 | ?dragStart | Triggered when dragging started for a condition. | true | |
 | ?dragging | Triggered when a condition is being dragged. | true | - |
 | ?dragEnd | Triggered when a dragged condition is dropped. | true | - |
@@ -174,6 +176,26 @@ export interface IFilteringExpression {
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+
+* role="region" - set on the component level
+* aria-label="queryBuilder" - set on the component level
+
+* role="group" - container for the inputs which are defining a condition
+* aria-label (inputs) - provides text representation of the selected values
+
+* role="combobox" - set on the inputs for selecting a field and a condition
+* aria-haspopup="listbox"
+* aria-expanded
+* aria-owns
+
+* role="button" - set to items for adding new group or condition
+
+* role="option" - set for the chip of the already defined condition
+* aria-selected - set to true when a chip is selected
+
+* role="group" - set for the group of buttons for creating a group and deleting condition displayed when multiple chips are selected
+* aria-label="New Group Delete Filters"
+
 
 > **RTL Support**
 
