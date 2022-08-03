@@ -31,6 +31,7 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maya Kirova  | 11/07/2022| Initial Draft |
 | 2       | Svilen Dimchevski  | 21/07/2022| Updated Functionality section |
+| 3       | Maya Kirova  | 03/08/2022| Update and polish specification |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -46,8 +47,7 @@ Should have a option to prevent editing from continuing in case of invalid input
 
 > **End-to-end user experience [prototype](https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1)**
 
-### Acceptance criteria 
-> **Must-have before we can consider the feature a sprint candidate**
+### Acceptance criteria
 
 1. Should allow defining declaratively the default angular supported validators on the `igx-column` components. For example:
 ```
@@ -71,7 +71,8 @@ As a developer, I want to be able to:
 - customize the error messages.
 - access to the `FormGroup` used for validation so that I can further customize it.
 - prevent users from leaving edit mode for a cell when there are errors.
-- when `igxTransactionService` is used, then I should be able to get all invalid values before commiting.
+- get all invalid values before commiting.
+- set the validation trigger that would start validation on my inputs - similar to [updateOn](https://angular.io/api/forms/AbstractControl#updateOn).
 
 **End-user stories:**
 
@@ -83,12 +84,23 @@ As a developer, I want to be able to:
 
 ### Integration Scenarios
 
-- Batch editing (Transactions)
+- Base Transaction service
 
-In case there are transactions enabled for the grid and invalid values have been entered and submitted as a transaction, then the related cell should be marked with a `igx-grid__td--invalid` class.
-Once the transactions are submitted further tracking of the state is not possible so the cell will no longer be marked, it's up to the developer on application level to decide whether to allow invalid transactions to be commited into the data or not. Transactions can be checked before commiting them.
+Base transaction service is modified to store pending transactions and the related validation state. An additional API - `getInvalidTransactionLog` is exposed to return invalid transactions.
 
-When no batch editing is enabled (no transactions are tracked) cell will show errors and will be marked as invalid only while the cell/row is in edit mode. Once the value is submitted in the data, state cannot be tracked further. It's up to developer to decide whether to allow entering and submitting an invalid value. The related `cellEdit`, `rowEdit` events can be canceled to prevent invalid input from entering the data.
+In case invalid value has been entered in the editor or submitted as a transaction, then the related cell is marked with a `igx-grid__td--invalid` class. Additionally an error icon with tooltip with the additional error message is displayed in the cell.
+
+Transactions are created and receive a valid/invalid state once editing of the cell/row is complete. Transactions store that state until they are commited or cleared using the transaction service's methods - `commit`, `clear`.
+
+Until then the invalid transactions will mark the related cells as invalid and display the style and error message(s).
+
+Once the transactions are commited or cleared further tracking of the state is not possible so the cell will no longer be marked as invalid.
+
+It is up to the developer on application level to decide whether to allow invalid transactions to be created at all and if so how to handle them on commit. 
+- If no invalid values should be allowed to be entered in the data/transactions then the developer can cancel the `cellEdit`, `rowEdit` events to prevent entering an invalid state.
+
+ - In case the developer would like to handle the invalid transactions himself he can do so via the
+`getInvalidTransactionLog` API from the  `grid.transactions` object.  He can collect the invalid values and decide how to proceed - whether to clear them, propt the user to fix them, allow commiting them etc., depending on the use case.
 
 3.2. Developer Experience 
 
@@ -187,10 +199,21 @@ public cellEdit(evt) {
 
 In that case the cell will remain in edit mode until a valid value is set.
 
+3.2.3 Customizing the validation trigger.
+
+The validation trigger can be set via the `validationTrigger` property:
+
+```
+<igx-grid #grid validationTrigger='blur'></igx-grid>
+```
+Valid values are `change`, `blur`,`submit`.
+
 
 3.3. Globalization/Localization 
 
-> **Describe any special localization requirements such as the number of localizable strings, regional formats**
+Default errors originating from the predefined angular forms validators that are set on the columns will have a default error message (i.e. required - This field is required.)
+
+Default error message strings will need to be localized.
 
 3.4. Keyboard Navigation
 
@@ -204,13 +227,13 @@ In that case the cell will remain in edit mode until a valid value is set.
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+|validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' , 'submit'|
 
-### Methods
+### Methods (igxBaseTransactionService)
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|  |  |  |  |
+|getInvalidTransactionLog|Returns invalid transactions.|Array|id?:any|
 
 ### Events
 |Name|Description|Cancelable|Parameters|
@@ -228,12 +251,10 @@ In that case the cell will remain in edit mode until a valid value is set.
 
 > **ARIA Support**
 
-When cell becomes invalid the following attributes are applied to it:
+When the cell becomes invalid the following attributes are applied to it:
 - `aria-invalid` - set to true.
 - `aria-describeby` - set to the error message tooltip id that contains details on the error.
 
-
-> **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
@@ -241,4 +262,3 @@ When cell becomes invalid the following attributes are applied to it:
 |  |  |
 
 ## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
