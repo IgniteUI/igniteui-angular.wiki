@@ -228,6 +228,11 @@ In that case the cell will remain in edit mode until a valid value is set.
 
 > **ARIA Support**
 
+When cell becomes invalid the following attributes are applied to it:
+- `aria-invalid` - set to true.
+- `aria-describeby` - set to the error message tooltip id that contains details on the error.
+
+
 > **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
