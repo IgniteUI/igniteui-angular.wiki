@@ -14,15 +14,18 @@
 **Grinders**
 
 **Developer Name**
+Maya Kirova
 
 **Designer Name**
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
 - [ ] Svilen Dimchevski | Date: 
+- [ ] Konstantin Dinev | Date: 
+- [ ] Stamen Stoychev | Date: 
+- [ ] Deyan Kamburov | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
+- [ ] Radoslav Mirchev Name | Date: 
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
