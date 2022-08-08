@@ -45,7 +45,7 @@ Should extend  [Angular's reactive forms](https://angular.io/guide/form-validati
 
 Should show visual indicators (like error message, error styles etc.) when a cell/row enters invalid state.
 
-Should have a option to prevent editing from continuing in case of invalid input.
+Should have an option to prevent editing from continuing in case of invalid input.
 
 
 > **End-to-end user experience [prototype](https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1)**
@@ -61,7 +61,7 @@ These should then be used for cell validation.
 2. Should expose the generated `FormGroup` for the edited row/cell so that it can be customized by the user.
 
 3. Should allow customizing the error's.
-...
+
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -69,12 +69,12 @@ These should then be used for cell validation.
 
 As a developer, I want to be able to:
 
-- declaratively set angular's forms validators on the columns of the grid, so that I can validate the related cells on edit.
+- declaratively set Angular's forms validators on the columns of the grid, so that I can validate the related cells on edit.
 - set my own custom validator, so that I can validate according to my business requirements.
 - customize the error messages.
 - access to the `FormGroup` used for validation so that I can further customize it.
-- prevent users from leaving edit mode for a cell when there are errors.
-- get all invalid values before commiting.
+- prevent users from leaving edit mode for a cell/row when there are errors.
+- get all invalid values before commit.
 - set the validation trigger that would start validation on my inputs - similar to [updateOn](https://angular.io/api/forms/AbstractControl#updateOn).
 
 **End-user stories:**
