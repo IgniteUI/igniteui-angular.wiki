@@ -21,7 +21,7 @@ Maya Kirova
 ### Requires approval from
 - [ ] Svilen Dimchevski | Date: 
 - [ ] Konstantin Dinev | Date: 
-- [ ] Stamen Stoychev | Date: 
+- [x] Stamen Stoychev | Date: 09 August, 2022
 - [x] Deyan Kamburov | Date: 09 August, 2022
 
 ### Signed off by
