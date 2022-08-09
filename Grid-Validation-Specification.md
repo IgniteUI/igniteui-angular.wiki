@@ -22,7 +22,7 @@ Maya Kirova
 - [ ] Svilen Dimchevski | Date: 
 - [ ] Konstantin Dinev | Date: 
 - [ ] Stamen Stoychev | Date: 
-- [ ] Deyan Kamburov | Date: 
+- [x] Deyan Kamburov | Date: 09 August, 2022
 
 ### Signed off by
 - [ ] Radoslav Mirchev Name | Date: 
