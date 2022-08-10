@@ -19,7 +19,7 @@ Maya Kirova
 **Designer Name**
 
 ### Requires approval from
-- [ ] Svilen Dimchevski | Date: 
+- [x] Svilen Dimchevski | Date: 10 August, 2022
 - [ ] Konstantin Dinev | Date: 
 - [x] Stamen Stoychev | Date: 09 August, 2022
 - [x] Deyan Kamburov | Date: 09 August, 2022
