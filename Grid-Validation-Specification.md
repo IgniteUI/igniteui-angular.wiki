@@ -209,7 +209,7 @@ The validation trigger can be set via the `validationTrigger` property:
 ```
 <igx-grid #grid validationTrigger='blur'></igx-grid>
 ```
-Valid values are `change`, `blur`,`submit`.
+Valid values are `change`, `blur`.
 
 
 3.3. Globalization/Localization 
@@ -230,7 +230,7 @@ Default error message strings will need to be localized.
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' , 'submit'|
+|validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' |
 
 ### Methods (igxBaseTransactionService)
 
@@ -247,8 +247,18 @@ Default error message strings will need to be localized.
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+
+##### Basic
+- should allow setting built-in validators via template-driven configuration on the `<igx-column>`.
+- should allow setting custom validator via template-driven configuration on the `<igx-column>`.
+- should allow setting validators on the exposed FormGroup object.
+- should allow setting validation triggers -  'change' , 'blur'.
+- should mark invalid cell with `igx-grid__td--invalid` class and show the related error cell template.
+- should show the error message on error icon hover and when the invalid cell becomes active.
+- should allow customizing the error message template.
+- should allow preventing edit mode for cell/row to end by canceling the related event if `isValid` event argument is false.
+- should trigger the `onValidationStatusChange` event on grid when validation status changes.
+- should return invalid transaction using the transaction's `getInvalidTransactionLog` method.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
