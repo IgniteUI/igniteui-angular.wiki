@@ -86,11 +86,6 @@ The stepper is a collection of step header elements that let you navigate to dif
 
 Nesting steppers into each other is frustrating and destroys the UX. 
 
-References for well-designed and functional steppers:
-![](https://i.ibb.co/pd3msn3/Screenshot-2021-08-16-at-15-02-30.png)
-![](https://i.ibb.co/Z8RgQLy/Screenshot-2021-08-16-at-15-04-46.png)
-![](https://i.ibb.co/nCg17XK/Screenshot-2021-08-18-at-13-33-05.png)
-
 3.2. Developer Experience 
 
 - The developer should be able to add multiple steps. 
