@@ -75,9 +75,6 @@ The stepper conveys the progression of a sequence of individual steps indicating
 
 
 ## <a name='functionality'>3. Functionality</a>
-Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design-Handoff?node-id=0%3A1
-
-> **Describe behavior, design, look and feel of the implemented feature. Always include visual mock-up**
 
 
 3.1. End-User Experience 
@@ -85,6 +82,8 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
 The stepper is a collection of step header elements that let you navigate to different pieces of details for each step and the details view itself.
 
 Nesting steppers into each other is frustrating and destroys the UX. 
+
+Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design-Handoff?node-id=0%3A1
 
 3.2. Developer Experience 
 
