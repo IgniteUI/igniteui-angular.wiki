@@ -89,7 +89,11 @@ As a developer, I want to be able to:
 
 - Base Transaction service
 
-Base transaction service is modified to store pending transactions and the related validation state. An additional API - `getInvalidTransactionLog` is exposed to return invalid transactions.
+Base transaction service is modified to store validation transactions and the related validation state. Some additional APIs are also exposed:
+- `getInvalidTransactionLog` - Returns invalid transactions.
+- `addValidation` - Adds provided transaction with validation status.
+- `getAggregatedValidationState`- Returns the validation state of the record with provided id.
+- `getAggregatedValidationChanges`- Returns aggregated validation changes from all transactions
 
 In case invalid value has been entered in the editor or submitted as a transaction, then the related cell is marked with a `igx-grid__td--invalid` class. Additionally an error icon with tooltip with the additional error message is displayed in the cell.
 
@@ -236,6 +240,9 @@ Default error message strings will need to be localized.
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
+| addValidation | Adds provided transaction with validation status. | void |transaction: T, recordRef: any|
+| getAggregatedValidationState | Returns the validation state of the record with provided id | T | id:Aany |
+| getAggregatedValidationChanges | Returns aggregated validation changes from all transactions | T[] | |
 |getInvalidTransactionLog|Returns invalid transactions.|Array|id?:any|
 
 ### Events
