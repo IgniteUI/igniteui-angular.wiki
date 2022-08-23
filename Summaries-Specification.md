@@ -6,9 +6,9 @@
 2. [User Stories](#user-stories)
 3. [Functionality](#functionality)
 
-3.4. [User interface](#user-interface)
+    3.4. [User interface](#user-interface)
 
-3.5. [Feature integration](#feature-integration)
+    3.5. [Feature integration](#feature-integration)
 
 4. [ARIA support](#aria-support)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
@@ -160,6 +160,25 @@ The background colors for per-level summary and global/root summary are differen
 
 - GroupBy - There is `showSummaryOnCollapse` property that manages summaries visibility on Group row collapse/expands action. If `showSummaryOnCollapse` is set to `true`, the **summary row** will be visible on **Grouped row** collapse action. Default `showSummaryOnCollapse` value is `false`.
 
+- Excel Export - There is an `exportSummaries` option in `IgxEcelExporterOptions` that specifies whether the exported data should include the grid's summaries. Default `exportSummaries` value is **false**.
+
+The `IgxExcelExporterService` will export the default summaries for all column types as their equivalent excel functions so they will continue working properly when the sheet is modified.
+
+All records, with ExportRecordType different than `DataRecord`, will be exported as functions (`="value"`, instead of `value`). this is needed in order for Excel to differentiate between actual grid records and data that is not relevant, e.g. summary records, headers, etc.
+
+In the table below, you can find the corresponding Excel formula for each of the default summaries.
+
+Data Type | Function | Excel Function |
+|:--------|:--------:|:---------------|
+`string`, `boolean` | count | ="Count - "&SUMPRODUCT(--(NOT(ISFORMULA(start:end)))) |
+`number`, `currency`, `percent` | count | ="Count - "&COUNT(start:end) |
+|| min| ="Min - "&MIN(start:end) |
+|| max | ="Max - "&MAX(start:end) |
+|| average | ="Average - "&AVERAGE(start:end) |
+|| sum | ="Sum - "&SUM(start:end) |
+`date` | count | ="Count - "&SUMPRODUCT(--(NOT(ISFORMULA(start:end)))) |
+|| earliest | =CONCATENATE("Earliest - ", TEXT(MIN(start:end), format)) |
+|| latest | =CONCATENATE("Latest - ", TEXT(MAX(start:end), format)) |
 #### 3.6. Keyboard Navigation
 - The summary cell is focusable. If we are at the last column cell and press arrow down, we should focus the summary.
 - From `Real` cell - `Ctrl + end`, `Ctrl + home` – focus only real cell, as it is implemented in the `GroupBy` feature.
