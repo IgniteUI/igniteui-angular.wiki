@@ -85,29 +85,54 @@ As a developer, I want to be able to:
 
 3.1. Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
 
+### Validation service
+
+Validation state is managed and stored in a validation service. The service exposed the following public apis:
+
+- `getValidity` - returns IRecordValidationState[] that contains the state of each modified record.
+- `getInvalid` - returns just the invalid record states.
+- `clear` - clears the validity states.
+
+Related public interfaces are as follows:
+
+```
+export interface IRecordValidationState {
+    id: any;
+    valid: boolean;
+    state: IFieldValidationState[];
+}
+
+export interface IFieldValidationState {
+    field: string,
+    valid: boolean,
+    errors: ValidationErrors
+}
+```
+
+Validity is updated when editing rows/cells via the UI or via the api.
+
+When global grid validity changes from valid to invalid or vice versa the `validationStatusChange` event of grid will be emitted with the new state.
+
 ### Integration Scenarios
 
-- Base Transaction service
+#### Editing
 
-Base transaction service is modified to store validation transactions and the related validation state. Some additional APIs are also exposed:
-- `getInvalidTransactionLog` - Returns invalid transactions.
-- `addValidation` - Adds provided transaction with validation status.
-- `getAggregatedValidationState`- Returns the validation state of the record with provided id.
-- `getAggregatedValidationChanges`- Returns aggregated validation changes from all transactions
+- Batch editing
 
-In case invalid value has been entered in the editor or submitted as a transaction, then the related cell is marked with a `igx-grid__td--invalid` class. Additionally an error icon with tooltip with the additional error message is displayed in the cell.
+When batch editing is enabled transactions can modify the grid state using the `undo`/`redo` API.
 
-Transactions are created and receive a valid/invalid state once editing of the cell/row is complete. Transactions store that state until they are commited or cleared using the transaction service's methods - `commit`, `clear`.
+In those case validation state will update accordingly.
+Validation will re-trigger on the new value and the new state will be reflected in the validation service.
 
-Until then the invalid transactions will mark the related cells as invalid and display the style and error message(s).
 
-Once the transactions are commited or cleared further tracking of the state is not possible so the cell will no longer be marked as invalid.
+- Submitting invalid values
 
-It is up to the developer on application level to decide whether to allow invalid transactions to be created at all and if so how to handle them on commit. 
-- If no invalid values should be allowed to be entered in the data/transactions then the developer can cancel the `cellEdit`, `rowEdit` events to prevent entering an invalid state.
+It is up to the developer on application level to decide whether to allow invalid values to be submitted into the grid.
 
- - In case the developer would like to handle the invalid transactions himself he can do so via the
-`getInvalidTransactionLog` API from the  `grid.transactions` object.  He can collect the invalid values and decide how to proceed - whether to clear them, propt the user to fix them, allow commiting them etc., depending on the use case.
+- If no invalid values should be allowed to be entered in the data/transactions then the developer can cancel the `cellEdit`, `rowEdit` events to prevent the grid from entering an invalid state.
+
+ - In case the developer would like to handle the invalid records himself he can do so via the
+`getInvalid` API from the  `grid.validation` object. He can collect the invalid record information and decide how to proceed - whether to clear them, propt the user to fix them, allow commiting them etc., depending on the use case.
 
 3.2. Developer Experience 
 
@@ -138,7 +163,7 @@ You can also defined your own custom directive that extends the column validator
     selector: '[appForbiddenName]',
     providers: [{provide: NG_VALIDATORS, useExisting: ForbiddenValidatorDirective, multi: true}]
   })
-  export class ForbiddenValidatorDirective extends IgxColumnValidator {
+  export class ForbiddenValidatorDirective extends Validators {
     @Input('appForbiddenName') 
     public forbiddenName = '';
   
@@ -158,10 +183,10 @@ And use this in the column template:
 
 - Validating in reactive forms
 
-We also expose the `FormGroup` that will be used for validation when editing starts on a row/cell via a `onFormGroupCreate` event. You can add validators to it for the related fields:
+We also expose the `FormGroup` that will be used for validation when editing starts on a row/cell via a `formGroupCreated` event. You can add validators to it for the related fields:
 
 ```html
-<igx-grid (onFormGroupCreate)='formCreateHandler($event)' ...>
+<igx-grid (formGroupCreated)='formCreateHandler($event)' ...>
 
 ```
 
@@ -230,26 +255,31 @@ Default error message strings will need to be localized.
 
 3.5. API
 
-### Options
+### Grid
+
+#### Options
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' |
 
-### Methods (igxBaseTransactionService)
+
+#### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| formGroupCreated | Event emitted when validation form group is created for an edited row/cell. Emits the form group that with the form controls that will be used for validation.  | false  | FormGroup  |
+| validationStatusChange | Event emitted when validation status changes from valid to invalid or vice versa | false | Validity
+
+### Validation service
+
+
+## Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| addValidation | Adds provided transaction with validation status. | void |transaction: T, recordRef: any|
-| getAggregatedValidationState | Returns the validation state of the record with provided id | T | id:Aany |
-| getAggregatedValidationChanges | Returns aggregated validation changes from all transactions | T[] | |
-|getInvalidTransactionLog|Returns invalid transactions.|Array|id?:any|
-
-### Events
-|Name|Description|Cancelable|Parameters|
-|--|--|--|--|
-| onFormGroupCreate | Event emitted when validation form group is created for an edited row. Emits the form group that with the form controls that will be used for validation.  | false  | FormGroup  |
-| onValidationStatusChange | Event emitted when validation status changes from valid to invalid or vice versa | false | IValidationStatus
+| getValidity | Adds provided transaction with validation status. | IRecordValidationState[] |
+| getInvalid | Returns all invalid record states. |  IRecordValidationState[] |  |
+| clear | Clears validity state by id or clears all states if no id is passed. | void |id?:any|
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -264,8 +294,19 @@ Default error message strings will need to be localized.
 - should show the error message on error icon hover and when the invalid cell becomes active.
 - should allow customizing the error message template.
 - should allow preventing edit mode for cell/row to end by canceling the related event if `isValid` event argument is false.
-- should trigger the `onValidationStatusChange` event on grid when validation status changes.
-- should return invalid transaction using the transaction's `getInvalidTransactionLog` method.
+- should trigger the `validationStatusChange` event on grid when validation status changes.
+- should return invalid record states using `getInvalid` api.
+- should allow clearing validation states via `clear` api.
+- should apply aria attributes `aria-invalid`, `aria-errormessage` to cell and editor when cell is invalid.
+
+#### Integration
+
+- should update validity when setting new values via grid api(`updateRow`, `updateCell`).
+
+##### Batch editing
+- should update validity states on transaction's `undo`/`redo` api.
+- should not show error if record with invalid state is deleted.
+
 
 ## <a name='accessibility'>5. Accessibility</a>
 
@@ -273,7 +314,7 @@ Default error message strings will need to be localized.
 
 When the cell becomes invalid the following attributes are applied to it:
 - `aria-invalid` - set to true.
-- `aria-describeby` - set to the error message tooltip id that contains details on the error.
+- `aria-errormessage` - set to the error message tooltip id that contains details on the error.
 
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
