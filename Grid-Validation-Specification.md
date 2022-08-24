@@ -223,7 +223,7 @@ The `editCell`/`editRow` events can be canceled in case the `isValid` argument i
 
 ```typescript
 public cellEdit(evt) {
-  if (!evt.isValid) {
+  if (!evt.valid) {
     evt.cancel = true;
   }
 }
