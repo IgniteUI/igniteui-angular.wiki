@@ -88,8 +88,7 @@ As a developer, I want to be able to:
 ### Validation service
 
 Validation state is managed and stored in a validation service. The service exposed the following public apis:
-
-- `getValidity` - returns IRecordValidationState[] that contains the state of each modified record.
+- `valid` - returns if current state is valid.
 - `getInvalid` - returns just the invalid record states.
 - `clear` - clears the validity states.
 
@@ -206,7 +205,7 @@ The editing template can be modified with a custom one per column, for example:
 ```html
 <igx-column ... >
   <ng-template igxCellValidationError let-cell='cell'>
-    <div *ngIf="cell.formGroup?.get(cell.column?.field).errors?.['forbiddenName']">
+    <div *ngIf="cell.errors?.['forbiddenName']">
       This name is forbidden.
     </div>
   </ng-template>
@@ -272,12 +271,16 @@ Default error message strings will need to be localized.
 
 ### Validation service
 
+## Properties
+
+|Name|Description| |Return type |
+|--|--|--|--|
+| valid | Returns whether current state is valid. |  boolean |
 
 ## Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-| getValidity | Adds provided transaction with validation status. | IRecordValidationState[] |
 | getInvalid | Returns all invalid record states. |  IRecordValidationState[] |  |
 | clear | Clears validity state by id or clears all states if no id is passed. | void |id?:any|
 
