@@ -26,7 +26,7 @@ Maya Kirova
 
 ### Signed off by
 - [ ] Radoslav Mirchev Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Damyan Petev | Date: 
 
 ## Revision History
 
