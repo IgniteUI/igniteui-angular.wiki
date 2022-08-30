@@ -90,6 +90,7 @@ As a developer, I want to be able to:
 Validation state is managed and stored in a validation service. The service exposed the following public apis:
 - `valid` - returns if current state is valid.
 - `getInvalid` - returns just the invalid record states.
+- `markAsTouched` - marks the related record/field as touched.
 - `clear` - clears the validity states.
 
 Related public interfaces are as follows:
@@ -109,6 +110,9 @@ export interface IFieldValidationState {
 ```
 
 Validity is updated when editing rows/cells via the UI or via the api.
+However errors will be shown only if the row/cell has been touched by the user (via user interaction with the editor) or if it is manually marked as touched via the `markAsTouched` API.
+
+Only exception is the adding row, where all cell will be marked as touched when the row is added. 
 
 When global grid validity changes from valid to invalid or vice versa the `validationStatusChange` event of grid will be emitted with the new state.
 
@@ -282,6 +286,7 @@ Default error message strings will need to be localized.
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
 | getInvalid | Returns all invalid record states. |  IRecordValidationState[] |  |
+|markAsTouched | Marks the associated record or field as touched. | void | id: any, field?: string | 
 | clear | Clears validity state by id or clears all states if no id is passed. | void |id?:any|
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
@@ -304,7 +309,7 @@ Default error message strings will need to be localized.
 
 #### Integration
 
-- should update validity when setting new values via grid api(`updateRow`, `updateCell`).
+- should update validity state but should not show error message when setting new values via grid api(`updateRow`, `updateCell`).
 
 ##### Batch editing
 - should update validity states on transaction's `undo`/`redo` api.
