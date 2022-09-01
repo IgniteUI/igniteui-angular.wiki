@@ -56,6 +56,7 @@ Query Builder provides means for operating with complex filters by creating or e
 * As a developer, I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
 * As a developer, I want to create custom filtering conditions.
 * As a developer, I want to be able to set display density for the Query Builder.
+* As a developer, I want to change the title and show/hide the legend, so that I can customize the header of the component
 
 **End-user stories:**
 
@@ -90,6 +91,25 @@ Query Builder provides means for operating with complex filters by creating or e
 
 3.2. Developer Experience 
 
+The simple Query Builder component could be defined like this: 
+
+```html
+<igx-query-builder [displayDensity]="this.density"
+    [fields]="this.fields">
+</igx-query-builder>
+```
+
+The developer could customize the header by specifying a different title and/or hiding the legend using the IgxQueryBuilderHeaderComponent.
+
+```html
+<igx-query-builder [fields]="this.fields">
+    <!-- Custom header -->
+    <igx-query-builder-header [title]="'Custom title'"
+        [showLegend]="false">
+    </igx-query-builder-header>
+</igx-query-builder>
+```
+
 ### Fields
 
 The developer can define the fields to be filtered as well as their data type, label, filtering operands. If not specified, default filtering operands are set based on the data type.
@@ -99,13 +119,13 @@ This can be done via the `fields` property with the following interface:
 ```typescript
  export interface IQueryBuilderField {
     /** The field label */
-    label: string;
+    label?: string;
     /** The name of the data field */
     fieldName: string;
     /** The field data type */
-    dataType: string;
+    dataType: DataType;
     /** The filter conditions for the specified field */
-    filteringConditions?: string[];
+    conditions?: IFilteringOperation[];
 }
 ```
 ### Expressions Tree
@@ -143,29 +163,37 @@ export interface IFilteringExpression {
 
 3.5. API
 
-### Options
+### IgxQueryBuilderComponent
+
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
 | fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | IQueryBuilderField[] |
-| expressionsTree | Gets/Sets the displayed expressions tree. | IFilteringExpressionsTree |
+| expressionTree | Gets/Sets the displayed expressions tree. | IFilteringExpressionsTree |
 | disabled | Disables the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
-| ?allowDrag | Enables the dragging of conditions. | true |
 | displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
 
-### Methods
+#### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
+|?getTreeToGQL
 
-### Events
+#### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| expressionsTreeChange | Emitted when condition, field, operand, value is changed. | no | - |
-| ?dragStart | Triggered when dragging started for a condition. | true | |
-| ?dragging | Triggered when a condition is being dragged. | true | - |
-| ?dragEnd | Triggered when a dragged condition is dropped. | true | - |
+| expressionTreeChange | Emitted when condition, field, operand, value is changed. | no | - |
+
+### IgxQueryBuilderHeaderComponent
+
+#### Options
+
+|Name|Description|Type|
+|--|--|--|
+| title | Sets the title displayed in the header. | string |
+| showLegend | Determines whether the legend items are displayed or not. Defaults to true. | boolean |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
