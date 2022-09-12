@@ -117,15 +117,24 @@ The developer can define the fields to be filtered as well as their data type, l
 This can be done via the `fields` property with the following interface:
 
 ```typescript
- export interface IQueryBuilderField {
-    /** The field label */
-    label?: string;
+
+export interface FieldType {
     /** The name of the data field */
-    fieldName: string;
+    field: string;
+    /** The displayed text for the field. If not set, the field is used. */
+    header?: string;
     /** The field data type */
     dataType: DataType;
-    /** The filter conditions for the specified field */
-    conditions?: IFilteringOperation[];
+    /** Provides filtering operations. If not set, default ones are used based on data type */
+    filters: IgxFilteringOperand;
+    /** Sets the format pipe arguments for the field */
+    pipeArgs: IFieldPipeArgs;
+    /** The default time format */
+    defaultTimeFormat: string;
+    /** The default date time format */
+    defaultDateTimeFormat: string;
+    /** Applies custom formatter to the displayed values */
+    formatter(value: any, rowData?: any): any;
 }
 ```
 ### Expressions Tree
@@ -133,20 +142,25 @@ This can be done via the `fields` property with the following interface:
 The developer can set the initial expressions tree, or get the one modified by the user, by the expressionsTree property with the following interface:
 
 ```typescript
-export interface IFilteringExpressionsTree {
-    /** The groups and conditions to be added */
-    filteringOperands: (IFilteringExpressionsTree | IFilteringExpression)[];
-    /** The operator for the group */
-    operator: 'and' | 'or';    
+export interface IExpressionTree {
+    filteringOperands: (IExpressionTree | IExpression)[];
+    operator: FilteringLogic;
+    fieldName?: string;
 }
 
-export interface IFilteringExpression {
-    /** The field on which the condition is applied */
+export declare interface IExpression {
     fieldName: string;
-    /** The condition to be applied */
     condition: IFilteringOperation;
-    /** The filtering value */
-    searchVal?: any;  
+    searchVal?: any;
+    ignoreCase?: boolean;
+}
+
+export interface IFilteringOperation {
+    name: string;
+    isUnary: boolean;
+    iconName: string;
+    hidden?: boolean;
+    logic: (value: any, searchVal?: any, ignoreCase?: boolean) => boolean;
 }
 ```
 
@@ -169,8 +183,8 @@ export interface IFilteringExpression {
 
 |Name|Description|Type|
 |--|--|--|
-| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | IQueryBuilderField[] |
-| expressionTree | Gets/Sets the displayed expressions tree. | IFilteringExpressionsTree |
+| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | FieldType[] |
+| expressionTree | Gets/Sets the displayed expressions tree. | IExpressionTree |
 | disabled | Disables the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
