@@ -143,12 +143,12 @@ The developer can set the initial expressions tree, or get the one modified by t
 
 ```typescript
 export interface IExpressionTree {
-    filteringOperands: (IExpressionTree | IExpression)[];
+    filteringOperands: (IExpressionTree | IFilteringExpression)[];
     operator: FilteringLogic;
     fieldName?: string;
 }
 
-export declare interface IExpression {
+export declare interface IFilteringExpression {
     fieldName: string;
     condition: IFilteringOperation;
     searchVal?: any;
@@ -188,12 +188,7 @@ export interface IFilteringOperation {
 | disabled | Disables the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
-
-#### Methods
-
-|Name|Description|Return type|Parameters|
-|--|--|--|--|
-|?getTreeToGQL
+| resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
@@ -208,6 +203,7 @@ export interface IFilteringOperation {
 |--|--|--|
 | title | Sets the title displayed in the header. | string |
 | showLegend | Determines whether the legend items are displayed or not. Defaults to true. | boolean |
+| resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -215,36 +211,4 @@ export interface IFilteringOperation {
 * Scenario 1:
 * scenario 2:
 
-## <a name='accessibility'>5. Accessibility</a>
 
-> **ARIA Support**
-
-* role="region" - set on the component level
-* aria-label="queryBuilder" - set on the component level
-
-* role="group" - container for the inputs which are defining a condition
-* aria-label (inputs) - provides text representation of the selected values
-
-* role="combobox" - set on the inputs for selecting a field and a condition
-* aria-haspopup="listbox"
-* aria-expanded
-* aria-owns
-
-* role="button" - set to items for adding new group or condition
-
-* role="option" - set for the chip of the already defined condition
-* aria-selected - set to true when a chip is selected
-
-* role="group" - set for the group of buttons for creating a group and deleting condition displayed when multiple chips are selected
-* aria-label="New Group Delete Filters"
-
-
-> **RTL Support**
-
-## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
-
-## <a name='references'>7. References</a>
-> **Specify all referenced external sources**
