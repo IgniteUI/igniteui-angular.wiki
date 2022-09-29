@@ -50,7 +50,7 @@ Query Builder provides means for operating with complex filters by creating or e
 
 **Developer stories:**
 
-* As a developer, I want to be able to define the initial state of the Query Builder expressions tree.
+* As a developer, I want to be able to define the initial state of the Query Builder expression tree.
 * As a developer, I want to be able to clear the applied filtering expression programmatically.
 * As a developer, I want to be able to specify the operands applicable for a field corresponding to the type of data of that field.
 * As a developer, I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
@@ -69,7 +69,6 @@ Query Builder provides means for operating with complex filters by creating or e
 * As an end user, I want to be able to add or remove group of filters interactively.
 * As an end user, I want to be able to group filters interactively.
 * As an end user, I want to be able to ungroup filters that have been grouped before.
-<!-- * As an end user, I want to be able to reorder filters and group of filters through drag and drop. -->
 * As an end user, I want to have always exposed the name of the field on which the filter is applied on, the name of the filter operand applied and the typed filter value.
 * As an end user, I want to have always exposed the logical operation (AND, OR) applied for group of filters.
 * As an end user, I want to be able to perform selection on condition and group of conditions.
@@ -185,7 +184,6 @@ export interface IFilteringOperation {
 |--|--|--|
 | fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | FieldType[] |
 | expressionTree | Gets/Sets the displayed expressions tree. | IExpressionTree |
-| disabled | Disables the user interactions with the component. | boolean |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
 | resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
