@@ -82,11 +82,12 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 * get/set whether the field is required (required: true/false)
 * get/set the value(s) that are selected (single/multiple/clear)
 * get/set the editing state of the input (read-only: true/false)
-* bind the control to an array of primitive values (string, number)
+* bind the control to an array of primitive values
 * bind the control to an array of objects and:
     - be able to specify which property should be used for the text value
     - be able to specify which property should be used for the value
 * bind the control to a remote set of data 
+* select falsy values, i.e., 0, false, '', null, NaN
 * specify a template for the way data should be visualized inside the dropdown
 * specify a template for (or straight up remove) the icon for the combo's "clear" button
 * specify a template for (or straight up remove) the icon for the combo's "toggle" button
@@ -283,6 +284,13 @@ Due to limitations imposed by different browsers, be aware of the following:
 
   - In Firefox and IE, the combo input displays a cursor even though input is disabled
   - Hitting the *Backspace* key while on a disabled input in IE functions as the browser's *Back* navigation button
+
+When setting falsy values in the combo data, be aware of the following:
+
+* Primitive data:
+  - if 'undefined' is added to the array of data, e.g. `data = [0, false, '', NaN, null, undefined]`, it will not be displayed in the dropdown and will not be present in the combo data
+* Array of objects:
+  - if the property used for the value is `undefined`, the item will be displayed in the dropdown, but cannot be selected 
 
 ## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
