@@ -290,7 +290,7 @@ When setting falsy values in the combo data, be aware of the following:
 * Primitive data:
   - if 'undefined' is added to the array of data, e.g. `data = [0, false, '', NaN, null, undefined]`, it will not be displayed in the dropdown and will not be present in the combo data
 * Array of objects:
-  - if the property used for the value is `undefined`, the item will be displayed in the dropdown, but cannot be selected 
+  - if the value of the value property, i.e. `valueKey`, is `undefined`, the item will be displayed in the dropdown, but cannot be selected 
 
 ## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
