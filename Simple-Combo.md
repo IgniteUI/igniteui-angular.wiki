@@ -163,9 +163,9 @@ The `aria-labelledby` attribute is applied to both combo input and dropdown and 
 The dropdown item container has `aria-activedescendant` attribute to identify the currently active element of the item list and the items inside it have role role="option" or role="group" in case they are header items.
 
 ## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
-|Assumptions | Limitation Notes|
-|--|--|
-|  |  |
+When the combo is bound to a remote service and there is a predefined selection, be aware of the following:
+
+  - the input of the combo will remain blank until the requested data is not loaded.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
