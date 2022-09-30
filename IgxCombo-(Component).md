@@ -292,5 +292,9 @@ When setting falsy values in the combo data, be aware of the following:
 * Array of objects:
   - if the value of the value property, i.e. `valueKey`, is `undefined`, the item will be displayed in the dropdown, but cannot be selected 
 
+When the combo is bound to a remote service and there is a predefined selection, be aware of the following:
+
+  - the input of the combo will remain blank until the requested data is not loaded.
+
 ## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
