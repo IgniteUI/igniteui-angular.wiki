@@ -167,5 +167,8 @@ When the combo is bound to a remote service and there is a predefined selection,
 
   - the input of the combo will remain blank until the requested data is not loaded.
 
+When the combo is used in template/reactive forms, be aware of the following:
+  - if the simple combobox is bound via `ngModel` or `formControl` and the `required` validator is applied, `null, undefined, ''` values cannot be selected.
+
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
