@@ -77,11 +77,13 @@ The Add Row functionality of the Grid provides the interface for inserting a new
 
  - Story 5: As an end-user, I want to cancel the addition of the data, so that I can discard my input so far
 
- - Story 7: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added
+ - Story 6: As an end-user, I want to have a visual confirmation that a row has been added once I complete its input so that I have certainty that my data was added
 
 ![](https://i.ibb.co/VMnPyjs/Add-Row-Snackbar.png)
 
- - Story 8: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information
+ - Story 7: As an end-user, I want to make the grid scroll to the just added row so that I can inspect if it contains the correct information
+
+ - Story 8: As an end user, I want the count of defined columns to be displayed in the defaultRowEditTemplate when adding new row in grid with enabled batch editing.
 
 ## <a name='functionality'>3. Functionality</a>
 
