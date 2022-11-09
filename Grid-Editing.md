@@ -82,6 +82,7 @@ with the default editing templates provided by the grid and/or the ones supplied
 4. As an end user, I want to discard the changes to the cell value when I:
     - Press `Escape` key - Already supported. ESC revers and exits edit mode for the cell and row.
     - On blur - Won't discard, `Blur` commits. On selection of another cell, edited cell will commit its value.
+5. As an end user, I want to know the count of the changes and of the hidden columns when editing a row.
 
 # Common behaviors
 ### Exit edit mode
