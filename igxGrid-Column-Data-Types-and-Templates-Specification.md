@@ -26,7 +26,7 @@
 
 ### Signed off by
 - [x] Radoslav Mirchev | Date: 13 Apr 2021
-- [ ] Platform Architect Name | Date: 
+- [x] Konstantin Dinev | Date: 15 Nov 2022
 
 ## Revision History
 
@@ -462,7 +462,8 @@ Result with `pipeArgs`:
 - Story 2: As a developer, I want to have the cell value coming as image urls be picked up for image extensions and be automatically recognized as images making the column dataType image:
 
 ```ts
-// Add regex for image extensions
+// Matching the below regex should result in default handing for the values as images
+(/\.(gif|jpe?g|tiff?|png|webp|bmp)$/i).test(column.ProfilePicture);
 ```
 
 ```html
@@ -562,6 +563,12 @@ Upon double-click on the cell, the users enter edit mode:
 
 > Note: There is no change of the typeface when the display density is changed. Only the long string data can be shown with ellipses.
 
+**Image column**
+
+Initially, users see the currency value display:
+
+[Image column Initial state]
+
 3.2. Developer Experience 
 
 3.3. Globalization/Localization 
@@ -644,6 +651,11 @@ public formatOptions = this.options;
 7. Verify that while editing the value is incremented/decremented with up/down arrow keys based on default step (1) or from `digitsInfo` - minFractionDigits.
 8. Verify that negative values have appropriate text color.
 
+**Image type test plan**
+
+1. Verify image templates are rendered when image regex is recognized without explicit data type.
+2. Verify image templates are rendered with explicit data type.
+3. Verify operations (sorting/filtering/grouping/summaries/editing) are off by default.
 
 ### <a name='test-scenarios-date'>4.1. DateTime, Date and Time type test plan</a>
 
