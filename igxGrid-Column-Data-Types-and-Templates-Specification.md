@@ -35,6 +35,7 @@
 | 1.0     | Yoanna Ivanova                     | 07/24/2020        | Initial Draft                             |
 | 2.0     | Zdravko Kolev, Yoanna Ivanova      | 04/09/2021        | Currency, Percent, Datetime               |
 | 2.1     | Zdravko Kolev                      | 04/20/2021        | Update test plan                          |
+| 3.0     | Konstantin Dinev                   | 11/15/2022        | Image                                     |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -72,13 +73,17 @@ The different default templates for various types of data shown in different col
 
 ![Currency column](https://i.ibb.co/qNbcK2J/Percent-column-type.png)
 
+**Image column type**
+
+[Image column]
+
 ### Objectives
 
-- Providing a default handling of number, string, date, boolean, currency, and percent column data types
+- Providing a default handling of number, string, date, boolean, currency, percent and image column data types
 - Enabling data type-specific templates
 - RTL support and support for different display formats based on locale settings
 - Editing of cell's value
-- Increment/decrement of value with keyboard keys (number,currency,percent)
+- Increment/decrement of numeric value with keyboard arrow keys (number, currency, percent)
 - ARIA support
 
 ### Acceptance criteria 
@@ -87,10 +92,12 @@ The different default templates for various types of data shown in different col
 1. Default handling for Boolean data type columns.
 2. Default handling for Currency and Percent data type columns.
 3. Default handling for Datetime and Time data type columns.
-4. To be able to perform sorting with any data type columns.
-5. To be able to perform filtering operations with any data type columns.
-6. To be able to perform editing operations with any data type columns.
-7. To be able to perform grouping operations with any data type columns.
+4. Default handling for Image data type columns.
+5. To be able to perform sorting with any data type columns.
+6. To be able to perform filtering operations with any data type columns.
+7. To be able to perform editing operations with any data type columns.
+8. To be able to perform grouping operations with any data type columns.
+9. To have all operations disabled by default for image data type columns.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -443,6 +450,33 @@ Result with `pipeArgs`:
 - Story 2: Аs an end-user I want to be able to edit the current value of a percent column. The underlying data source value should be edited, not a formatter equivalent of it.
 - Story 3: As an end-user, I want to see the percent symbol part of the Summary row.
 - Story 4: As an end-user, I want to be able to distinguish negative from positive percent values by text color.
+
+### Image data type
+
+**Developer stories:**
+
+- Story 1: As a developer, I want to have the cell value coming as image urls displayed as images when column dataType is set to 'image':
+
+[Initial state]
+
+- Story 2: As a developer, I want to have the cell value coming as image urls be picked up for image extensions and be automatically recognized as images making the column dataType image:
+
+```ts
+// Add regex for image extensions
+```
+
+```html
+<igx-column field="ProfilePicture">
+</igx-column>
+```
+
+- Story 3: As a developer, I want all column operations to be disabled for columns of dataType image, unless I explicitly provide custom strategies for handling each operation:
+
+[Image column sorting/filtering disabled]
+
+**End-user stories:**
+
+- Story 1: Аs an end-user I want to see images in grid cells when image urls are provided in the data source.
 
 ## <a name='functionality'>3. Functionality</a>
 
