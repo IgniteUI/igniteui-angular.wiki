@@ -75,7 +75,8 @@ The different default templates for various types of data shown in different col
 
 **Image column type**
 
-[Image column]
+![Image column](https://user-images.githubusercontent.com/1472513/202171199-e10c1db2-2762-466b-bdd5-ba803790dcc7.png)
+
 
 ### Objectives
 
@@ -455,7 +456,7 @@ Result with `pipeArgs`:
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to have the cell value coming as image urls displayed as images when column dataType is set to 'image':
+- Story 1: As a developer, I want to have the cell value coming as image urls displayed as images when column dataType is set to `image`:
 
 [Initial state]
 
