@@ -158,8 +158,6 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 
 ## <a name='functionality'>4. Functionality</a>
 
-[Design Handoff](https://www.figma.com/file/kJxlQPb78W2C4S2g0gDjbs/Combo-Design-Handoff?node-id=97%3A2157&t=yuCAZ9GzeuDDtmdS-1)
-
 4.1. End User Experience
 
 Users are provided with an input field that has a dropdown with possible values. 
