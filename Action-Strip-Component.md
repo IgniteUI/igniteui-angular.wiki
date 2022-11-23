@@ -77,7 +77,7 @@ Creating an action strip component is as easy as:
 
 The action strip should have some predefined actions for the major components we anticipate the strip to be used with. An example would be the grid and editing, or pinning.
 
-When the action strip is defined inside the grid it will automatically show on mouse over and hide on mouse leave for the grid rows. Hence for the following example:
+When the action strip is defined inside the grid it will automatically show on mouse over and hide on mouse leave for the grid rows and for the grid itself. Hence for the following example:
 
 ```html
 <igx-grid *ngFor="let group of groups"
@@ -194,6 +194,7 @@ For the default grid actions that render multiple items, an additional option is
 </igx-action-strip>
 ```
 
+When the action strip is defined inside the grid as a menu, it will automatically show on mouse over and hide on mouse leave for the grid rows and for the grid itself, but the difference is that with an open drop-down menu, the action strip will stay open if the user mouse over the grid element and close if the user mouse leave the grid. 
 
 3.3. Integration scenarios
 
