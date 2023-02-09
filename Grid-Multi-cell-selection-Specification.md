@@ -49,7 +49,9 @@ The feature includes the following:
 
 8. Clicking with the left mouse key while holding <kbd>Ctrl</kbd> key will add single cell ranges into the selected cells collection.
 
-9. Non primary pointer interaction. "Clicking" by using the non primary button of a pointer device (mouse, touch pad, etc.) will not cause existing selection(s) to reset. If there is a grid cell currently in edit mode, it will be submitted and it will exit edit mode.
+9. Clicking with the left mouse key while holding <kbd>Ctrl</kbd> key on a selected cell will deselect this cell.
+
+10. Non primary pointer interaction. "Clicking" by using the non primary button of a pointer device (mouse, touch pad, etc.) will not cause existing selection(s) to reset. If there is a grid cell currently in edit mode, it will be submitted and it will exit edit mode.
 
 ## <a name='user-stories'>2. User Stories</a>
 
