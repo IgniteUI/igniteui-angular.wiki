@@ -59,7 +59,9 @@ Here is what will happen with transaction state when new transactions is added:
 * `Update` transaction type - when adding such a transaction one should provide `initialValue`. After successfully adding of such transaction it will be reflected in aggregated state like `Update` transaction type. If an aggregated transactions change results in the same as the `initialValue` then it will not be reflected in the state. One can also update `Add` transaction type - this will be reflected in aggregated state like `Add` transaction type. One can also update `Update` transaction type - this will remain like `Update` transaction type in aggregated state. If one tries to update `Delete` transaction type an exception will be thrown.
 * Delete transaction type - when adding such a transaction one should provide `initialValue`. After successfully adding of such transaction it will be reflected in aggregated state like `Deleted` transaction type. One can also delete `Add` transaction type, this will remove the record from the aggregated state. One can also delete `Update` transaction type, this will change the aggregated type to `Delete`. If one tries to delete `Delete` transaction type an exception will be thrown.
 
-[Here ](https://teams.microsoft.com/_#/pdf/viewer/teams/https%3A~2F~2Finfragisticsinc297.sharepoint.com~2Fsites~2FPwnJS~2FShared%20Documents~2FTransaction~2FTransactions%20paths.pdf?threadId=19%3A0ae2a108063444d6a72e561dc179973e%40thread.skype&baseUrl=https%3A~2F~2Finfragisticsinc297.sharepoint.com~2Fsites~2FPwnJS&fileId=AC33EF47-C19D-497B-B7DD-FAEA45DB1959&ctx=files&viewerAction=view)is visual representation of all possible transactions paths.
+Here is visual representation of all possible transactions paths:
+
+![Transactions State flow](https://github.com/IgniteUI/igniteui-angular/wiki/images/transactions-state-flow.webp)
 
 3.3. API
 ### Properties
