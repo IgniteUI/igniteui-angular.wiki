@@ -1,4 +1,4 @@
-#  Grid Validation Specification
+# igxPivotGrid Specification 
 
 ### Contents
 
@@ -11,212 +11,366 @@
 7. [References](#references)
 
 ### Owned by
-**Grinders**
+**Team Name**
+Grinders
 
 **Developer Name**
-Maya Kirova
 
-**Designer Name**
+**Stefan Ivanov**
 
 ### Requires approval from
-- [ ] Svilen Dimchevski | Date: 
-- [ ] Konstantin Dinev | Date: 
-- [ ] Stamen Stoychev | Date: 
-- [ ] Deyan Kamburov | Date: 
+- [ ] Peer Developer Name | Date: 
+- [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
-- [ ] Radoslav Mirchev Name | Date: 
+- [ ] Product Owner Name | Date: 
 - [ ] Platform Architect Name | Date: 
 
 ## Revision History
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 1       | Maya Kirova  | 11/07/2022| Initial Draft |
-| 2       | Svilen Dimchevski  | 21/07/2022| Updated Functionality section |
-| 3       | Maya Kirova  | 03/08/2022| Update and polish specification |
+| 1       | Maya Kirova, Stefan Ivanov         | 28 Oct 2021       | Initial draft                             |
+| 2       | Stamen Stoychev                    | 9 Feb 2022        | Adding empty grid definition              |
 
 ## <a name='overview'>1. Overview</a>
 
+ The `igxPivotGrid` is a data presentation control for displaying data in a [pivot table](https://en.wikipedia.org/wiki/Pivot_table). It enables users to perform complex analysis on the supplied data. 
+
 ### Objectives
-`igxGrid` should allow validating user input when editing cells/rows.
 
-Should extend  [Angular's reactive forms](https://angular.io/guide/form-validation#validating-input-in-reactive-forms) validation functionality to allow easier extensibility and maintainability.
-
-Should show visual indicators (like error message, error styles etc.) when a cell/row enters invalid state.
-
-Should have a option to prevent editing from continuing in case of invalid input.
+Main purpose is to transform and display a flat array of data into a complex grouped structure with aggregated values based on the main 3 dimensions: `rows`, `columns` and `values`, which the user may specify depending on his/her business needs.
 
 
-> **End-to-end user experience [prototype](https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1)**
+### Acceptance criteria 
+> **Must-have before we can consider the feature a sprint candidate**
 
-### Acceptance criteria
-
-1. Should allow defining declaratively the default angular supported validators on the `igx-column` components. For example:
-```
-<igx-column required ...>
-```
-These should then be used for cell validation.
-
-2. Should expose the generated `FormGroup` for the edited row/cell so that it can be customized by the user.
-
-3. Should allow customizing the error's.
+1. Should allow binding to a flat array of data and displaying pivot data described by the specified `rows`, `columns` and `values`.
+2. Should allow setting custom transformation strategy in case user receives an already processed data collection and just needs to display it.
+3. Should allow changing the specified `rows`, `columns`, `values` runtime via the UI, via the API or configuration.
+4. Should allow specifying global `filters` as well that can allow filtering unique values for the related row/column fields in an excel style like fashion.
+5. Should allow sorting the data represented in both `values` and `rows` / `columns`.
+6. Should display aggregate summary rows and columns for the specified pivot data structure.
+7. Should provide means to display the configuration made via the API as column headers with draggable chip elements.
 ...
 
 ## <a name='user-stories'>2. User Stories</a>
 
+> **Elaborate more on the multi-facetted use cases**
+
 **Developer stories:**
 
-As a developer, I want to be able to:
-
-- declaratively set angular's forms validators on the columns of the grid, so that I can validate the related cells on edit.
-- set my own custom validator, so that I can validate according to my business requirements.
-- customize the error messages.
-- access to the `FormGroup` used for validation so that I can further customize it.
-- prevent users from leaving edit mode for a cell when there are errors.
-- get all invalid values before commiting.
-- set the validation trigger that would start validation on my inputs - similar to [updateOn](https://angular.io/api/forms/AbstractControl#updateOn).
+ - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
 
 **End-user stories:**
 
- - Story 1: As an end-user, I want to get a descriptive validation message when I enter an invalid value, so that I can fix it. 
+ - Story 1: As an end-user, I want to filter the pivot data, so that I can show only relevant values.
+ - Story 2: As an end-user, I want to define the pivot `rows`, so that I can create row-based hierarchies.
+ - Story 3: As an end-user, I want to define the pivot `columns`, so that I can create column-based hierarchies.
+ - Story 4: As an end-user, I want to define the pivot `values`, so that I can show the relevant data for the `rows`/`columns` configuration.
+ - Story 5: As an end-user, I want to expand/collapse `rows` and `columns`, so that I can view data with more/less granularity.
+ - Story 6: As an end-user, I want to remove some of the applied `filters`, `rows`, `columns`, and `values`, so that I can change the pivot configuration.
+ - Story 7: As an end-user, I want to move an applied `filters`, `rows`, `columns` or `values` entity and change it to a different one, so that I can change the pivot configuration.
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1. Design handoff- https://www.figma.com/file/fmatez7lHAxkXHhybPIhIa/Validation-message?node-id=0%3A1
+3.1 End-User Experience
 
-### Integration Scenarios
+The `igxPivotGrid` provides means to configure the pivot state from the API and show it in dedicated grid header elements in the left and top part of the header area [prototype](https://xd.adobe.com/view/d1c21056-ac39-41af-9daf-ff46c1896956-8491/). `filters`, `rows`, `columns`, and `values` are shown as chips that can be moved to another area, changing their impact on the pivot configuration, or one may also remove them via the clear icon to the right of each chip.
+![](https://i.ibb.co/bdh22Nk/pivot.png)
 
-- Base Transaction service
+The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering interface for unique value filtering.
+![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
 
-Base transaction service is modified to store pending transactions and the related validation state. An additional API - `getInvalidTransactionLog` is exposed to return invalid transactions.
+When the chips can't fit into the filter area they are rendered in the dropdown.
 
-In case invalid value has been entered in the editor or submitted as a transaction, then the related cell is marked with a `igx-grid__td--invalid` class. Additionally an error icon with tooltip with the additional error message is displayed in the cell.
+![dd-filter](https://user-images.githubusercontent.com/1182001/145596913-2419b023-4b1d-4ead-a982-4acb2242d949.png)
 
-Transactions are created and receive a valid/invalid state once editing of the cell/row is complete. Transactions store that state until they are commited or cleared using the transaction service's methods - `commit`, `clear`.
+As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
+![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
-Until then the invalid transactions will mark the related cells as invalid and display the style and error message(s).
+Users should be able to choose the aggregation function for a given `value` column from a list with some default values combined with custom values if such have been added by developers via the API. Selection is possible via a dropdown shown from the `values` chip prefix.
+![](https://i.ibb.co/zGv4C4m/Screenshot-2021-11-11-at-11-30-05.png)
 
-Once the transactions are commited or cleared further tracking of the state is not possible so the cell will no longer be marked as invalid.
+When you drag a chip from one of the four pivot entities, there should be indications in areas where there are already other chips from the pivot state that the dragged one can be dropped there and added to them.
+![](https://i.ibb.co/QX5q4bP/Screenshot-2021-11-24-at-16-34-34.png)
 
-It is up to the developer on application level to decide whether to allow invalid transactions to be created at all and if so how to handle them on commit. 
-- If no invalid values should be allowed to be entered in the data/transactions then the developer can cancel the `cellEdit`, `rowEdit` events to prevent entering an invalid state.
+It is also possible to drag a chip between other chips.
 
- - In case the developer would like to handle the invalid transactions himself he can do so via the
-`getInvalidTransactionLog` API from the  `grid.transactions` object.  He can collect the invalid values and decide how to proceed - whether to clear them, propt the user to fix them, allow commiting them etc., depending on the use case.
+<img width="594" alt="Screenshot 2021-12-08 at 15 32 40" src="https://user-images.githubusercontent.com/1182001/145597679-eb5e5517-4b2e-451a-b851-412512b7beb2.png">
+
+
+3.2 Developer experience
+
+The `igxPivotGrid` inherits the igxBaseGrid and as such inherits most of its functionality and features. 
+
+However, the following features will not be supported as they do not make sense in the context of a pivot table:
+
+
+- Defining your own columns - With pivot data columns are generated runtime based on the specified pivot configuration, hence you cannot define your own custom columns.
+- CRUD - Pivot tables are meant to display aggregated information. Not to update the underlying data and as such CRUD does not make sense for them.
+- Grouping - Pivot tables already display grouped and aggregated information. Further grouping of columns would not make sense.
+- Row Pinning - you cannot pin individual rows as they are typically part of a aggregation group and would not make sense outside of it.
+- Summaries - the pivot data already shows aggregated information, so summaries also do not make sense in its context. 
+- Paging - doesn't seem to be a common use case for pivot data.
+
+For the columns in the pivot grid the following features are not supported:
+- Hiding - if you wish you can instead remove the column from your pivot grid configuration.
+
+Also, some features have slight different behavior:
+ - Row Selection - A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
+
+Because the pivot grid is defined by the dimensions and values it produces for the data, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values." . The same result will be displayed if dimensions and values are defined but currently disabled via the `enabled` property. Developers can assign a Pivot Data Selector for such grids to allow their users to enabled or disable existing configurations of dimensions and values runtime via the pivot selector's UI.
+
+### Pipes
+
+- For the data rows
+    - Filter pipe
+
+        To support `filters` applied in excel-style like fashion on the unique values of a `row` field, which should exclude the unselected records from the result.
+    - Pivot Transformation pipes (Row pipe, Row expansion pipe and Column pipe)
+
+        Pipe that applies grouping and aggregation based on the specified rows/columns/values. Details [here](https://github.com/IgniteUI/igniteui-angular/wiki/%5BDraft%5D-igxPivotPipe-Specification)
+    - Sorting by aggregations pipe
+
+        To allow sorting the aggregation values per column.
+    - Sorting by row dimension pipe
+            To support `sorting` applied based on the unique values of a `column` dimension field.
+
+- For the columns:
+
+    - Filter pipe
+            To support `filters` applied in excel-style like fashion on the unique values of a `column` field, which should exclude the unselected column fields from the result.
+    - Sorting by column dimension pipe
+            To support `sorting` applied based on the unique values of a `column` dimension field.
+    - Column auto-generation logic
+        Should generate the full column collection based on the `columns` settings (including any hierarchies as column groups).
+
+3.1. End-User Experience 
+> ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
+> ** End-to-end user experience[prototype](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
 3.2. Developer Experience 
 
-3.2.1 Configuration
+### Dimensions
 
-- Validating via template-driven configuration
+User needs to be able to define the main 3 dimensions : `rows`, `columns`, `values` for the aggregation. It should be possible to define a more complex hierarchy for the row/column dimensions and also it should be possible to set  aggregation (predefined or custom) for the values.
 
-You can use the predefined angular forms validators declaratively on the `igx-columns` to enable validation for the related cells while editing:
+This can be done via a `pivotConfiguration` input property for the `igxPivotGrid` with the following interface:
 
-```html
-<igx-column required minlength="4" ...>
-```
+Example:
 
-These will then be injected for the cell when edit and used for validation.
-
-The following will be supported out of the box, as we will extend the base angular directives to work on the `igx-column`:
-- required
-- min
-- max
-- email
-- minlength
-- maxlength
-- pattern
-
-You can also defined your own custom directive that extends the column validator directive, for example:
 ```typescript
-  @Directive({
-    selector: '[appForbiddenName]',
-    providers: [{provide: NG_VALIDATORS, useExisting: ForbiddenValidatorDirective, multi: true}]
-  })
-  export class ForbiddenValidatorDirective extends IgxColumnValidator {
-    @Input('appForbiddenName') 
-    public forbiddenName = '';
-  
-    validate(control: AbstractControl): ValidationErrors | null {
-      return this.forbiddenName ? forbiddenNameValidator(new RegExp(this.forbiddenName, 'i'))(control)
-                                : null;
-    }
-  }
+/**
+ * Configuration of the pivot grid.
+ */
+export interface IPivotConfiguration {
+    /** A strategy to transform the rows. */
+    rowStrategy?: IPivotDimensionStrategy | null;
+    /** A strategy to transform the columns. */
+    columnStrategy?: IPivotDimensionStrategy | null;
+    /** A list of the rows. */
+    rows: IPivotDimension[] | null;
+    /** A list of the columns. */
+    columns: IPivotDimension[] | null;
+    /** A list of the values. */
+    values: IPivotValue[] | null;
+    /** Dimensions to be displayed in the filter area. */
+    filters?: IPivotDimension[] | null;
+    /** Properties stored into the records during the aggregations. Avoid properties with the same names as in the original data. */
+    pivotKeys?: IPivotKeys;
+}
 
+
+export interface IPivotDimension {
+    /** Allows defining a hierarchy when multiple sub groups need to be extracted from single member. */
+    childLevel?: IPivotDimension;
+    /** Field name to use in order to extract value. */
+    memberName: string;
+    /** Function that extracts the value */
+    memberFunction?: (data: any) => any;
+    /** Enables/Disables a particular dimension from pivot structure. */
+    enabled: boolean;
+    /**
+     * A predefined or defined via the `igxPivotDataSelector` filter expression tree for the current dimension to be applied in the filter pipe.
+     * */
+    filter?: FilteringExpressionsTree | null;
+    sortDirection?: SortingDirection;
+    dataType?: GridColumnDataType;
+    // The width of the dimension cells to be rendered.Can be pixel or %.
+    width? : string;
+}
+
+export interface IPivotValue {
+    member: string;
+    // display name if present shows instead of member for the column header of this value
+    displayName?: string;
+    /**
+     * Active aggregator definition with key, label and aggregator.
+     */
+    aggregate: IPivotAggregator;
+    /**
+     * List of aggregates to show in aggregate drop-down.
+     */
+    aggregateList?: IPivotAggregator[];
+    // Enables/Disables a particular value from pivot aggregation.
+    enabled: boolean;
+    // Allow conditionally styling of the IgxPivotGrid cells
+    styles?: any;
+    // Enables a data type specific template of the cells
+    dataType?: GridColumnDataType;
+    // Applies display format to cell values.
+    formatter?: (value: any, rowData?: IPivotGridRecord, columnData?: IPivotGridColumn) => any;
+}
+
+export interface IPivotKeys {
+    children: string;
+    records: string;
+    aggregations: string;
+    level: string;
+    columnDimensionSeparator: string;
+    rowDimensionSeparator: string;
+}
+
+export interface IPivotAggregator {
+    // Aggregation unique key.
+    key: string;
+    // Aggregation label to show in the UI.
+    label: string;
+    // Aggregator function can be a custom implementation of PivotAggregation or
+    // use predefined ones from IgxPivotAggregate and its variants.
+    aggregator: (members: any[], data?: any[]) => any;
+}
 ```
+**Note:** In order to have multiple value dimensions with the same data field the user should set each dimension a different name and implement custom `IPivotAggregator`. 
 
-And use this in the column template:
+The same configuration can be shared with the `IgxPivotDataSelector` to determine its rows/columns/values/filters and will also bind the `enabled` property runtime in order to allow enabling/disabling the particular elements in the grid view. Communication between `IgxPivotGrid` and `IgxPivotDataSelector` is achieved through `IPivotConfiguration` interface. The interface fully describes how the data should be transformed into pivot view data and the `IgxPivotGrid` uses it to render the pivot data. Changes into the properties of `IPivotConfiguration` are dynamically reflected in the `IgxPivotGrid`. The data operations/transformations are done by Pivot Transformation pipes.
 
-```html
-<igx-column appForbiddenName='bob' ...>
-```
+The `IgxPivotDataSelector` determines the full structure of all dimensions and the enabled property determines whether the particular element is enabled for the related grid view. The value can be changed runtime via the pivot selector UI.
 
-- Validating in reactive forms
+#### Predefined dimensions
 
-We also expose the `FormGroup` that will be used for validation when editing starts on a row/cell via a `onFormGroupCreate` event. You can add validators to it for the related fields:
+*Date dimension*
 
-```html
-<igx-grid (onFormGroupCreate)='formCreateHandler($event)' ...>
+The Ignite UI library provides also a predefined Date pivot dimension type, that can be instanced when defining row or column dimension for `IPivotConfiguration`.
 
-```
+Its type is a class named `IgxPivotDateDimension` that requires a base dimension, which is used to generate further hierarchical dimensions like:
+ * All Periods
+ * Years
+ * Quarters
+ * Months
+ * Full Date
 
-``` typescript
-public formCreateHandler(formGr: FormGroup) {
-  // add a validator
-  const prodName = formGr.get('UserName');
-  prodName.addValidators(forbiddenNameValidator(/bob/i))
+Example:
+```typescript
+public pivotConfigHierarchy: IPivotConfiguration = {
+    rows: [
+        new IgxPivotDateDimension({ memberName: 'Date', enabled: true });
+    ]
 }
 
 ```
 
-3.2.2 Customizing errors
+The `IgxPivotDateDimension` also accept an options object, that is used to override the default configuration, which generates `All periods`, `Years` and `Months` levels. The options are of type `IPivotDateDimensionOptions` and can configure each level of the dimension by setting it `true` or `false`.
 
-The editing template can be modified with a custom one per column, for example:
-
-```html
-<igx-column ... >
-  <ng-template igxCellValidationError let-cell='cell'>
-    <div *ngIf="cell.formGroup?.get(cell.column?.field).errors?.['forbiddenName']">
-      This name is forbidden.
-    </div>
-  </ng-template>
-</igx-column>
-```
-
-3.2.3 Prevent edit end when input is invalid
-
-The `editCell`/`editRow` events can be canceled in case the `isValid` argument is false.
-
-```html
-<igx-grid (cellEdit)='cellEdit($event)' ...>
-```
-
+Example how to specify to display only the years and date levels of the dimension:
 ```typescript
-public cellEdit(evt) {
-  if (!evt.isValid) {
-    evt.cancel = true;
-  }
+public pivotConfigHierarchy: IPivotConfiguration = {
+    rows: [
+        new IgxPivotDateDimension({ memberName: 'Date', enabled: true }, { total: false, months: false });
+    ]
+}
+
+```
+
+The default options for the `IgxPivotDateDimension` are:
+```typescript
+{
+    total: true,
+    years: true,
+    months: true,
+    fullDate: true,
+    quarters: false
 }
 ```
 
-In that case the cell will remain in edit mode until a valid value is set.
+### Filters
 
-3.2.3 Customizing the validation trigger.
+Additional filters can be applied via the `filters` property. Note that the filter is applied for the `rows`/`column` and not for the aggregated value (`values`). It will remove those unique row/column values from the view and they will be excluded from further aggregations.
 
-The validation trigger can be set via the `validationTrigger` property:
+In case the related field is associated with dimension that has a hierarchy level defined (`childLevel`) then the excel style filter should show a tree-like structure representing the hierarchy with the unique values on each level as extracted via the `memberName` property of the dimension or `memberFunction`. Filter expression should contains that unique value with condition `equals` and should compare it to the `memberName`'s extracted value for the related level.
+
+For example, for a dimension with 4 levels applied to a single date field, with the following data:
 
 ```
-<igx-grid #grid validationTrigger='blur'></igx-grid>
+[{ "Date": "01/01/2012", ... },
+{ "Date": "01/05/2013", ...},
+{ "Date": "01/06/2011", ...},
+{ "Date": "04/07/2012", ...},
+{ "Date": "01/19/2013" , ... }]
 ```
-Valid values are `change`, `blur`,`submit`.
 
+And the following dimension
+
+```
+const dimension: IPivotDimension = {
+            memberName: 'All Periods',
+            memberFunction: () => 'All Periods',
+            childLevel: {
+                memberName: 'Year',
+                memberFunction: (data) => new Date(data.Date).getFullYear(),
+                childLevel:{
+                    memberName: 'Month',
+                    memberFunction: (data) => new Date(data.Date).getMonth(),
+                    childLevel: {
+                        memberName: 'Date'
+                        memberFunction: (data) => new Date(data.Date)
+                    }
+                }
+            }
+        };
+```
+We'd should get a tree structure with 4 levels:
+
+ - [x] All Periods
+    - [x] 2011
+        - [x] 6
+            - [x] 01/06/2011
+    - [x] 2012
+        - [x] 1
+            - [x] 01/01/2012
+        - [x] 7
+            - [x] 04/07/2012
+    - [x] 2013
+        - [x] 1
+            - [x] 01/05/2013
+            - [x] 01/19/2013
+
+When only 2011 is selected the filter expression should be:
+
+```
+     const expression = [
+     {
+        condition: IgxNumberFilteringOperand.instance().condition('equal'),
+        memberName: 'Year',
+        memberFunction:  (data) => new Date(data.Date).getFullYear(),
+        searchVal: 2011
+      }];
+```
+Condition type should match the data type ( in this case it's number) and it should use the same member extraction logic (field name or custom function) on the data fields it compares.
+
+This expression should be added to the `FilteringExpressionsTree` for the related dimension in `filters` and later processed by the pivot filtering pipe in the `igxPivotGrid`. Result should be just 1 data row (since only 1 row is from year 2011).
+The result can then be passed on to the pivot data pipe for aggregation.
+
+3.3 Communication with Pivot Data Selector
+The Pivot Grid exposes its model as IPivotConfiguration interface and it can be fully configured through it. It is a responsibility of the Pivot Data Selector to build the PivotConfiguration and change it dynamically through its UI. Pivot Data Selector should have an input for PivotConfiguration and be able to work with initial configuration, created by the developer.
 
 3.3. Globalization/Localization 
 
-Default errors originating from the predefined angular forms validators that are set on the columns will have a default error message (i.e. required - This field is required.)
-
-Default error message strings will need to be localized.
+> **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
 3.4. Keyboard Navigation
 
@@ -230,47 +384,70 @@ Default error message strings will need to be localized.
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' , 'submit'|
+| pivotConfiguration |  Gets/Sets the pivot configuration with all related dimensions and values. | IPivotConfiguration | | |
+| showPivotConfigurationUI | Gets/Sets whether to show the ui for the pivot grid configuration - chips and their corresponding containers for row, filter, column dimensions and values. | boolean | true | true or false |
+| superCompactMode | Enables a super compact theme for the component.| boolean | false | true or false |
+| defaultExpandState | Gets/Sets the default expand state for all row dimensions that have hierarchy.| boolean  | false | true or false.
+| emptyPivotGridTemplate | Gets/Sets a custom template when pivot grid is empty.|  TemplateRef<any> | | |
 
-### Methods (igxBaseTransactionService)
+
+### Methods
 
 |Name|Description|Return type|Parameters|
 |--|--|--|--|
-|getInvalidTransactionLog|Returns invalid transactions.|Array|id?:any|
+| insertDimensionAt | Inserts dimension in target collection by type at specified index or at the collection's end. | void | dimension, targetCollectionType, index |
+| moveDimension | Move dimension from its currently collection to the specified target collection by type at specified index or at the collection's end.| void | dimension, targetCollectionType, index |
+| removeDimension | Removes dimension from its currently collection.| void | dimension |
+| toggleDimension | Toggles the dimension's enabled state on or off.| void | dimension |
+| insertValueAt | Inserts value at specified index or at the end. | void | value, index |
+| moveValue | Move value from its currently at specified index or at the end.| void | value, index |
+| removeValue | Removes value from collection. | void | value |
+| toggleValue | Toggles the value's enabled state on or off. | void | value |
+| sortDimension | Sort the dimension and its children in the provided direction. | void | dimension, sortDirection |
+| filterDimension | Filters the dimension with the provided value and condition or expression tree. | void | dimension, value, conditionOrExpressionTree |
+| autoSizeRowDimension | Auto-sizes row dimension cells. | void | dimension |
+
 
 ### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| onFormGroupCreate | Event emitted when validation form group is created for an edited row. Emits the form group that with the form controls that will be used for validation.  | false  | FormGroup  |
-| onValidationStatusChange | Event emitted when validation status changes from valid to invalid or vice versa | false | IValidationStatus
+| dimensionsChange | Emitted when the dimension collection is changed. | false | IDimensionsChange |
+| valuesChange | Emitted when the values collection is changed. | false | IValuesChange |
+| dimensionsSortingExpressionsChange | Emitted when a dimension is sorted. | false | ISortingExpression[] |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-
 ##### Basic
-- should allow setting built-in validators via template-driven configuration on the `<igx-column>`.
-- should allow setting custom validator via template-driven configuration on the `<igx-column>`.
-- should allow setting validators on the exposed FormGroup object.
-- should allow setting validation triggers -  'change' , 'blur' , 'submit'.
-- should mark invalid cell with `igx-grid__td--invalid` class and show the related error cell template.
-- should show the error message on error icon hover and when the invalid cell becomes active.
-- should allow customizing the error message template.
-- should allow preventing edit mode for cell/row to end by canceling the related event if `isValid` event argument is false.
-- should trigger the `onValidationStatusChange` event on grid when validation status changes.
-- should return invalid transaction using the transaction's `getInvalidTransactionLog` method.
-
+ * Apply formatter and type to value dimensions.
+ * Apply CSS classes to value dimensions.
+ * Allow changing default aggregation via value chip drop-down.
+ * Allow showing custom aggregations via pivot configuration.
+ * Allow removing dimensions from chip areas.
 
 ##### Integration
+* Filtering
+   * Show Excel Style Filtering via dimension chips.
+   * Filter rows via Excel Style Filtering dimension chips.
+   * Filter columns via Excel Style Filtering dimension chips.
+
+* Sorting
+   * Sort column for single row dimension.
+   * Sort column for all sibling dimensions.
+   * Sort row dimension values via row chip.
+   * Sort column dimension values via column chip.
+
+* Selection
+   * Select/deselect a row.
+   * Select/deselect a parent row and all its siblings.
+   * Select/deselect a column.
+   * Select/deselect a column group.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
 
-When the cell becomes invalid the following attributes are applied to it:
-- `aria-invalid` - set to true.
-- `aria-describeby` - set to the error message tooltip id that contains details on the error.
-
+> **RTL Support**
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
@@ -278,3 +455,4 @@ When the cell becomes invalid the following attributes are applied to it:
 |  |  |
 
 ## <a name='references'>7. References</a>
+> **Specify all referenced external sources**
