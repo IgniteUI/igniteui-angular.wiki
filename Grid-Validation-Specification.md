@@ -137,6 +137,12 @@ It is up to the developer on application level to decide whether to allow invali
  - In case the developer would like to handle the invalid records himself he can do so via the
 `getInvalid` API from the  `grid.validation` object. He can collect the invalid record information and decide how to proceed - whether to clear them, propt the user to fix them, allow commiting them etc., depending on the use case.
 
+#### Changing Data
+
+In case the grid data is changed after an user has made editing operations on rows/cells, existing validation states will be re-evaluated based on the new data and transactions by row ids.
+In case updates are no longer relevant to the new data (i.e. a completely new unrelated data is set to the grid) it would be recommended to clear both the transaction and validation states of the grid via their `clear` API methods.
+
+
 3.2. Developer Experience 
 
 3.2.1 Configuration
