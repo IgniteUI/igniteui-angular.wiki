@@ -29,7 +29,8 @@
 
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
-| 0.1       | Vasya Kacheshmarova  | 10/22/2021              |           Add revision history section                                |
+| 0.1       | Vasya Kacheshmarova  | 10/22/2021              |           Add revision history section           
+| 1.0       | Teodosia Hristodorova  | 05/29/2023              |           Rename subtitle directive                            |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -97,7 +98,7 @@ Design Handoff- https://www.figma.com/file/iBiSKAZJ56Z3Pd0zertjHb/Stepper-Design
     <igx-step>
        <igx-icon igxStepIndicator>home</igx-icon>
        <p igxStepTitle>Home</p>
-       <p igxStepSubTitle>Home Sub Title</p>
+       <p igxStepSubtitle>Home Sub Title</p>
        <div igxStepContent>
           ...
        </div
