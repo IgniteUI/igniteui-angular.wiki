@@ -300,5 +300,5 @@ When the combo is bound to a remote service and there is a predefined selection,
   - the input of the combo will remain blank until the requested data is not loaded.
 
 ## <a name='references'>7. References</a>
-[igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
-[igxCombo API updates](https://github.com/IgniteUI/igniteui-angular/issues/13089)
+ - [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
+ - [igxCombo API updates](https://github.com/IgniteUI/igniteui-angular/issues/13089)
