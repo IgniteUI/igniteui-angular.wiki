@@ -45,6 +45,7 @@
 | 1.7     | Plamena Miteva   | Jul 19, 2020   | Add case sensitive search feature         |
 | 1.8     | Radoslav Mirchev | Oct 19, 2021   | Template Update                           |
 | 1.9     | Plamena Miteva   | July 08, 2022  | API Update                                |
+| 1.10    | Nikolay Alipiev  | June 07, 2023  | API Updates - change what `value` and `selection` are doing. Introduce `displayValue` |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -217,8 +218,10 @@ Adding a combo-box:
 |--------------------------|---------------------------------------------------|-----------------------------|
 |  `id`                    | combo id                                          | string                      |
 |  `data`                  | combo data source                                 | any                         |
-|  `value`                 | combo value                                       | string                      |
-|  `allowCustomValue`      | enables/disables combo custom value                | boolean                     |
+|  `value`                 | combo value - [] of value keys                    | string[]                    |
+|  `displayValue`          | combo value - [] of display keys or CSV           | string[]                    |
+|  `selection`             | combo selection - [] of selected data items       | any[]                       |
+|  `allowCustomValue`      | enables/disables combo custom value               | boolean                     |
 |  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
 |  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
 |  `valueKey`              | combo value data source property                  | string                      |
@@ -239,7 +242,7 @@ Adding a combo-box:
 |  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
 |  `overlaySettings`       | control how the drop-down is displayed            | IOverlaySettings            |
 
-* *Note:* the combo items inside of the combo drop down have a minimum height of `2 rem`
+* *Note:* the combo items inside of the combo drop-down to have a minimum height of `2 rem`
 ### Methods
 
 | Name             | Description                 | Return type          | Parameters                  |
@@ -298,3 +301,4 @@ When the combo is bound to a remote service and there is a predefined selection,
 
 ## <a name='references'>7. References</a>
 [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
+[igxCombo API updates](https://github.com/IgniteUI/igniteui-angular/issues/13089)
