@@ -26,6 +26,7 @@
 | 1.0.1     | Danail Marino    | Oct 30, 2019      | More User stories added/Hands-off updated |
 | 1.1       | Zdravko Kolev    | Nov 8, 2019       | Update test plan with slider ticks |
 | 2.0       | Konstantin Dinev | May 5, 2022       | Update range slider and ngModel |
+| 2.1       | Konstantin Dinev | Sep 19, 2023      | Removing thumb swap from test scenarios |
 
  
 - [ ] Stefan Ivanov | Date:
@@ -350,7 +351,7 @@ By default the height of the primary ticks are `16px`, and for the secondary `8p
 
 ##### RANGE type
 - When lower/upper values are not set, they should take the values of lower/upper bounds.
-- When the lower thumb gets to the upper thumb, the focus should change to the upper, in order to continue sliding and vica versa.
+- When the lower thumb gets to the upper thumb, the focus should change to the upper, in order to continue sliding and vica versa. - `removed because of #13403` The spec actually does not specify this behavior.
 - **Continuous(smooth) sliding should be allowed** - `should be tested`
 
 ##### Label view
