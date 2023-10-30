@@ -41,3 +41,20 @@ The icon button comes in 3 different types - flat, outlined, contained (default)
 ### API
 
 * `igxIconButton` - Set the type of igxIconButton to be used. The default is set to contained.
+
+## Test scenarios
+
+- Should render a <button> element with an `igx-icon` component inside.
+- Should set the icon button size (small, medium, large) correctly.
+- Should apply correct CSS classes to the element for all icon button types (flat, outlined, contained).
+- Should apply correct CSS classes and attributes to the element when the icon button is disabled.
+
+## Accessibility
+### Role
+
+- role="button" https://www.w3.org/TR/wai-aria-1.1/#button
+
+### Aria
+
+When the icon button is disabled
+- aria-disabled="true" https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
