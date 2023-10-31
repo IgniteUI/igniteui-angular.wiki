@@ -36,7 +36,7 @@ The `igxIconButton` is a directive that wraps a native `<button>` element and pr
 
 ## Functionality
 
-The icon button comes in 3 different types - flat, outlined, contained (default), and with 3 different sizes - small, medium, and large. It should be fully styled in accordance with the currently selected theme.
+The icon button comes in 3 different types - flat, outlined, contained (default), and with 3 different sizes - small, medium (default), and large. It should be fully styled in accordance with the currently selected theme.
 
 ### API
 
@@ -44,17 +44,17 @@ The icon button comes in 3 different types - flat, outlined, contained (default)
 
 ## Test scenarios
 
-- Should render a <button> element with an `igx-icon` component inside.
 - Should set the icon button size (small, medium, large) correctly.
 - Should apply correct CSS classes to the element for all icon button types (flat, outlined, contained).
 - Should apply correct CSS classes and attributes to the element when the icon button is disabled.
 
 ## Accessibility
 ### Role
+Guidance for usage of the `igxIconButton` directive with elements different than buttons:
 
 - role="button" https://www.w3.org/TR/wai-aria-1.1/#button
 
 ### Aria
 
-When the icon button is disabled
+When the icon button is disabled:
 - aria-disabled="true" https://www.w3.org/TR/wai-aria-1.1/#aria-disabled
