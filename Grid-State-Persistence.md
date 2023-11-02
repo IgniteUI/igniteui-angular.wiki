@@ -197,6 +197,8 @@ N/A
 
 For the web components version of the grids, we've added an `igc-grid-state` component, which extends the existing directive's functionality.
 
+**Note**: The component is not part of Angular's public API. It exist only for the web component version as a way to declaratively add the functionality to the web component's grid, since angular elements cannot wrap directives.
+
 It can be declaratively added to any of the grid components as a child:
 
 ```html
