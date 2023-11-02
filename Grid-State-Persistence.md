@@ -21,6 +21,7 @@
 3. [Functionality](#functionality)
 4. [API](#api)
 5. [Assumptions and Limitations](#assumptions-and-limitations)
+6. [Angular elements implementation](#angular-elements)
 
 ### Objectives
 > The Grid State Persistence feature aims at providing an easy out-of-the-box way for developers to save/and restore the state of the `IgxGrid`, `IgxTreeGrid`, `IgxHierarchicalGrid` and the `igxPivotGrid`. Once the `IgxGridState` directive is applied, the developer will be able to get the current state of a feature or all features using `getState` method, and later apply it on the grid using `setState` method (see [API](#api)).
@@ -191,3 +192,17 @@ N/A
 
 ## <a name='references'>6. References</a>
 N/A
+
+## <a name='angular-elements'>7. Angular elements implementation</a>
+
+For the web components version of the grids, we've added an `igc-grid-state` component, which extends the existing directive's functionality.
+
+It can be declaratively added to any of the grid components as a child:
+
+```html
+<igc-grid ...>
+    <igc-grid-state id="state"></igc-grid-state>
+</igx-grid>
+```
+
+And exposes the same API as the directive.
