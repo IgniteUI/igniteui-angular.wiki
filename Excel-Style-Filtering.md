@@ -27,7 +27,8 @@
 | 1.0       | Tacho Zhelev     | August 6, 2019    | Developer user stories   |
 | 1.1       | Dimitar Dimitrov | July 31, 2020     | Developer user stories   |
 | 1.2       | Hristo Anastasov | October 26, 2020  | Developer user stories   |
-| 1.3       | Martin Dragnev | November 2, 2023  | Add search list keyboard navigation and aria support   |
+| 1.3       | Martin Dragnev | November 2, 2023    | Add search list keyboard navigation and aria support   |
+| 1.4       | Ivaylo Barakov | November 8, 2023    | Update aria support      |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -198,6 +199,11 @@ The list below provides details about what changes have been made to the Excel S
 * The list containing search values is decorated with a `listbox` role.
 * `aria-activedescendant` attribute is set to the focusable list which value is the id of the currently focused list item. Format: ESFID-item-recordIndex.
 * The list items containing information about each search value are decorated with a `option` role.
+
+Additionally, a hidden container with the following attributes is included to show the number of matches in the list.
+
+* `aria-live="polite"` informs assistive technologies that the content may be dynamically updated and should be announced to the user  without interrupting the user's current activity.
+* `aria-atomic="true"` ensures that when changes happen, assistive technologies should announce the entire content of the element rather than incremental modifications.
 
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
