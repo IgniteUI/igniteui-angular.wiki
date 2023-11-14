@@ -29,6 +29,7 @@
 | 1.2       | Hristo Anastasov | October 26, 2020  | Developer user stories   |
 | 1.3       | Martin Dragnev | November 2, 2023    | Add search list keyboard navigation and aria support   |
 | 1.4       | Ivaylo Barakov | November 8, 2023    | Update aria support      |
+| 1.5       | Martin Dragnev | November 14, 2023    | Update handling for ArrowUp/ArrowDown when the current focused element is first/last      |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
