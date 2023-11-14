@@ -96,14 +96,11 @@ If using `Tab` navigation when the search field is focused then the first item o
 | --------: | ---------------- |
 | Tab    | Focus `CANCEL` button  |
 | Shift + Tab       | Focus search field   | 
-| ArrowUp       | Focus the previous record inside the list. If the current focused element is the first one, the focus goes to the search field   | 
-| ArrowDown       | Focus the next record inside the list. If the current focused element is the last one, the focus goes to the `CANCEL` button    | 
+| ArrowUp       | Focus the previous record inside the list. If the current focused element is the first one, the focus stays on the same element  | 
+| ArrowDown       | Focus the next record inside the list. If the current focused element is the last one, the focus stays on the same element    | 
 | Home      | Focus the first record in the list   | 
 | End      | Focus the last record in the list   | 
 | Space       | Select or Deselect the current focused record   |
-
-
-
 
 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added, but minimum one filter will remain available (otherwise is pointless to have Custom auto-filter dialogue). The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
