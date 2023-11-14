@@ -103,6 +103,8 @@ If using `Tab` navigation when the search field is focused then the first item o
 | End      | Focus the last record in the list   | 
 | Space       | Select or Deselect the current focused record   |
 
+**Note: As per the [listbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/listbox/) if the first/last element is focused and ArrowUp/ArrowDown is pressed then the focus stays on the same element.**
+
 Selection of Adding custom filter closes the initial dialog and opens another dialog window where the user can define custom filters. The first filter condition is predefined based on the previous user's selection and the focus is put on the value input. If I, as an end user, want to change the previously chosen condition, I can do it with SHIFT+TAB which will move the focus to the condition selector and triggering the dropdown can be done with ENTER. Filters can be fully edited and removed, as well as new filters input can be added, but minimum one filter will remain available (otherwise is pointless to have Custom auto-filter dialogue). The predefined value of the And/Or selector depends on the type of condition selected in the previous step.
 
 <a href="https://ibb.co/R97pJXm"><img src="https://i.ibb.co/R97pJXm/3-Define-first-filter.png" alt="3-Define-first-filter" border="0"></a>
