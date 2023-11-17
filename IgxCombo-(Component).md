@@ -46,6 +46,7 @@
 | 1.8     | Radoslav Mirchev | Oct 19, 2021   | Template Update                           |
 | 1.9     | Plamena Miteva   | July 08, 2022  | API Update                                |
 | 1.10    | Nikolay Alipiev  | June 07, 2023  | API Updates - change what `value` and `selection` are doing. Introduce `displayValue` |
+| 1.11    | Nikolay Alipiev  | Nov 17, 2023   | API Updates. Changes - PRs: [1](https://github.com/IgniteUI/igniteui-angular/pull/13619/files), [2](https://github.com/IgniteUI/igniteui-angular/pull/13647/files), [3](https://github.com/IgniteUI/igniteui-angular/pull/13648/files), [4](https://github.com/IgniteUI/igniteui-angular/pull/13646/files) |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -214,59 +215,69 @@ Adding a combo-box:
 
 1. `IgxComboComponent`
 
+| Name                  | Description                                       | Type                        |
+|-----------------------|---------------------------------------------------|-----------------------------|
+| `id`                  | combo id                                          | string                      |
+| `data`                | combo data source                                 | any[]                       |
+| `allowCustomValue`    | enables/disables combo custom value               | boolean                     |
+| `filterable`          | enables/disables combo drop down filtering - enabled by default | boolean       |
+| `showSearchCaseIcon`  | defines whether the search case-sensitive icon should be displayed - disabled by default | boolean |
+| `valueKey`            | combo value data source property                  | string                      |
+| `displayKey`          | combo display data source property                | string                      |
+| `groupKey`            | combo item group                                  | string                      |
+| `virtualizationState` | defines the current state of the virtualized data. It contains `startIndex` and `chunkSize` | `IForOfState` |
+| `totalItemCount`      | total count of the virtual data items, when using remote service | number       |
+| `width `              | defines combo width                               | string                      |
+| `displayDensity`      | defines the display density of the combo . Available options are `cosy`, `compact`, `comfortable` | `DisplayDensity | string` |
+| `itemsMaxHeight `     | defines drop down maximum height                  | number                      |
+| `itemsWidth `         | defines drop down width                           | string                      |
+| `itemHeight `         | defines drop down item height                     | number                      |
+| `placeholder `        | defines the "empty value" text                    | string                      |
+| `searchPlaceholder `  | defines the placeholder text for search input     | string                      |
+| `collapsed`           | gets drop down state                              | boolean                     |
+| `disabled`            | defines whether the control is active or not      | boolean                     |
+| `ariaLabelledBy`      | defines label ID related to combo                 | boolean                     |
+| `type`                | Combo style. - "line", "box", "border", "search"  | string                      |
+| `valid`               | gets if control is valid, when used in a form     | boolean                     |
+| `overlaySettings`     | gets/sets the custom overlay settings that control how the drop-down list displays | OverlaySettings |
+| `autoFocusSearch`     | controls whether the search input should be focused when the combo is opened | boolean |
+| `filteringOptions`    | Configures the way combo items will be filtered   | IComboFilteringOptions      |
+| `filterFunction`      | Gets/Sets the custom filtering function of the combo | `(collection: any[], searchValue: any, caseSensitive: boolean) => any[]` 
+
+### Getters
+
 | Name                     | Description                                       | Type                        |
 |--------------------------|---------------------------------------------------|-----------------------------|
-|  `id`                    | combo id                                          | string                      |
-|  `data`                  | combo data source                                 | any                         |
-|  `value`                 | combo value - [] of value keys                    | string[]                    |
-|  `displayValue`          | combo value - [] of display keys or CSV           | string[]                    |
-|  `selection`             | combo selection - [] of selected data items       | any[]                       |
-|  `allowCustomValue`      | enables/disables combo custom value               | boolean                     |
-|  `filterable`            | enables/disables combo drop down filtering - enabled by default                  | boolean |
-|  `showSearchCaseIcon`    | defines whether the search case-sensitive icon should be displayed - disabled by default                  | boolean |
-|  `valueKey`              | combo value data source property                  | string                      |
-|  `displayKey`            | combo dispaly data source property                | string                      |
-|  `groupKey`              | combo item group                                  | string                      |
-|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
-|  `totalItemCount`        | total count of the virtual data items, when using remote service                                | number                      |
-|  `width `                | defines combo width                               | string                      |
-|  `height`                | defines combo height                              | string                      |
-|  `itemsMaxHeight `       | defines drop down maximum height                  | number                      |
-|  `itemsWidth `           | defines drop down width                           | string                      |
-|  `itemHeight `           | defines drop down item height                     | number                      |
-|  `placeholder `          | defines the "empty value" text                    | string                      |
-|  `searchPlaceholder `    | defines the placeholder text for search input     | string                      |
-|  `collapsed`             | gets drop down state                              | boolean                     |
-|  `disabled`              | defines whether the control is active or not      | boolean                     |
-|  `ariaLabelledBy`        | defines label ID related to combo                 | boolean                     |
-|  `valid`                 | gets if control is valid, when used in a form     | boolean                     |
-|  `overlaySettings`       | control how the drop-down is displayed            | IOverlaySettings            |
+|  `displayValue`          | the value of the combo text field                 | string                      |
+|  `value`                 | the value of the combo                            | any[]                       |
+|  `selection`             | the selected items of the combo                   | any[]                       |
 
 * *Note:* the combo items inside of the combo drop-down to have a minimum height of `2 rem`
-### Methods
 
-| Name             | Description                 | Return type          | Parameters                  |
-|----------------- |-----------------------------|----------------------|-----------------------------|
-| `open`           | Opens drop down             | `void`               | `None`                      |
-| `close`          | Closes drop down            | `void`               | `None`                      |
-| `toggle`         | Toggles drop down           | `void`               | `None`                      |
-| `selectedItems`  | Get current selection state | `Array<any>`         | `None`                      |
-| `selectItems`    | Select defined items        | `void`               | items: `Array<any>`, clearCurrentSelection: `boolean` |
-| `deselectItems`  | Deselect defined items      | `void`               | items: `Array<any>`         |
-| `selectAllItems` | Select all (filtered) items | `void`               | ignoreFilter?: `boolean` - if `true` selects **all** values |
-| `deselectAllItems` | Deselect (filtered) all items | `void`           | ignoreFilter?: `boolean` - if `true` deselects **all** values |
+### Methods
+| Name               | Description                              | Return type | Parameters                                                    |
+|--------------------|------------------------------------------|-------------|---------------------------------------------------------------|
+| `open`             | Opens drop down                          | `void`      | `None`                                                        |
+| `close`            | Closes drop down                         | `void`      | `None`                                                        |
+| `toggle`           | Toggles drop down                        | `void`      | `None`                                                        |
+| `selectedItems`    | Get current selection state              | `any[]`     | `None`                                                        |
+| `select`      | Select defined items                     | `void`      | items: `any[]`, clearCurrentSelection: `boolean`              |
+| `deselect`    | Deselect defined items                   | `void`      | items: `any[]`                                                |
+| `selectAllItems`   | Select all (filtered) items              | `void`      | ignoreFilter?: `boolean` - if `true` selects **all** values   |
+| `deselectAllItems` | Deselect (filtered) all items            | `void`      | ignoreFilter?: `boolean` - if `true` deselects **all** values |
+| `selected`  | Toggles (select/deselect) an item by key | `void`      | itemID: any, select = true, event?: Event                     |
 
 ### Events
-| Name                | Description                                                             | Cancelable   | Parameters                              |
-|------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
-| `onSelectionChange` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `Array<any>`, newSelection: `Array<any>`, event: Event } |
-| `onSearchInput`     | Emitted when an the search input's input event is triggered             | true         | `IBaseCancelableEventArgs & { searchText: string }`               |
-| `onAddition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>`, owner: IgxComboComponent }|
-| `onDataPreLoad`     | Emitted when new chunk of data is loaded from the virtualization        | false        |            `IForOfState`          |
-| `onOpening`   | Emitted before the dropdown is opened                                   | true        | `IBaseCancelableBrowserEventArgs`         |
-| `onOpened`    | Emitted after the dropdown is opened                                    | false        | `void`                        |
-| `onClosing`   | Emitted before the dropdown is closed                                   | true        | `IBaseCancelableBrowserEventArgs`         |
-| `onClosed`    | Emitted after the dropdown is closed                                    | false        | `void`                        |
+ Name                | Description                                                             | Cancelable   | Emitted with                      |
+|---------------------|-------------------------------------------------------------------------|--------------|-----------------------------------|
+| `selectionChanging`   | Emitted when item selection is changing, before the selection completes | true         | `IComboSelectionChangingEventArgs`  |
+| `searchInputUpdate` | Emitted when an the search input's input event is triggered             | true         | `IComboSearchInputEventArgs`      |
+| `addition`          | Emitted when an item is being added to the data collection              | true         | `IComboItemAdditionEvent`         |
+| `dataPreLoad`       | Emitted when new chunk of data is loaded from the virtualization        | false        | `IForOfState`                     |
+| `opening`           | Emitted before the dropdown is opened                                   | false        | `IBaseCancelableBrowserEventArgs` |
+| `opened`            | Emitted after the dropdown is opened                                    | false        | `IBaseEventArgs`                  |
+| `closing`           | Emitted before the dropdown is closed                                   | false        | `IBaseCancelableBrowserEventArgs` |
+| `closed`            | Emitted after the dropdown is closed                                    | false        | `IBaseEventArgs`                  |
 
 ## <a name='aria-support'>5. ARIA Support</a>
 The following components gets the corresponding aria attributes:
