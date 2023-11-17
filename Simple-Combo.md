@@ -34,6 +34,7 @@
 |--------:|-----------------------------|----------------|-------------------------------------------|
 | 0.1     | Boris Penkov, Stefan Ivanov | Oct 28, 2021   | Initial Draft                             |
 | 0.2     | Plamena Miteva              | July 08, 2022  | Updating the API                          |
+| 1.0     | Nikolay Alipiev             | Nov 17, 2023   | API Updates. Changes - PRs: [1](https://github.com/IgniteUI/igniteui-angular/pull/13619/files), [2](https://github.com/IgniteUI/igniteui-angular/pull/13647/files), [3](https://github.com/IgniteUI/igniteui-angular/pull/13648/files), [4](https://github.com/IgniteUI/igniteui-angular/pull/13646/files) |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -99,22 +100,23 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 
 |Keys|Description|
 |----|-----------|
-|  Enter  |  Selects the focused value and closes the dropdown  |
-|  Enter  |  While the user is typing in the input selects the first item in the list  |
-|  Space  |  Selects the focused value in the dropdown without closing it  |
+|  Enter  | Select the focused value and close the dropdown  |
+|  Enter  |  While the user is typing in the input select the first item in the list  |
+|  Space  | Select the focused value in the dropdown without closing it  |
 
 ## <a name='public-api'>4. Public API</a>
 ### Properties
 | Name                     | Description                                       | Type                        |
 |--------------------------|---------------------------------------------------|-----------------------------|
 |  `id`                    | combo id                                          | `string`                      |
-|  `data`                  | combo data source                                 | `any`                         |
-|  `value`                 | combo value                                       | `string`                      |
+|  `data`                  | combo data source                                 | `any[]`                         |
+|  `value`                 | the value of the combo                            | any                         |
+|  `selection`             | the selected items of the combo                   | any                         |
 |  `allowCustomValue`      | enables/disables combo custom value                | `boolean`                     |
 |  `valueKey`              | combo value data source property                  | `string`                      |
 |  `displayKey`            | combo display data source property                | `string`                      |
 |  `groupKey`              | combo item group                                  | `string`                      |
-|  `virtualizationState`   | defined he current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
+|  `virtualizationState`   | defines the current state of the virtualized data. It contains `startIndex` and `chunkSize`      | `IForOfState`               |
 |  `totalItemCount`        | total count of the virtual data items, when using remote service                                | `number`                      |
 |  `width `                | defines combo width                               | `string`                      |
 |  `height`                | defines combo height                              | `string`                      |
@@ -125,10 +127,16 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 |  `collapsed`             | gets dropdown state                              | `boolean`                     |
 |  `disabled`              | defines whether the control is active or not      | `boolean`                     |
 |  `ariaLabelledBy`        | defines label ID related to combo                 | `boolean`                     |
-|  `valid`                 | gets if control is valid, when used in a form     | `boolean`                     |
+|  `valid`                 | gets if control is valid when used in a form     | `boolean`                     |
 |  `overlaySettings`       | controls how the dropdown is displayed            | `OverlaySettings`            |
 | `selected`                | Get current selection state                       | `Array<any>`         |
 
+### Getters
+| Name                     | Description                                       | Type                        |
+|--------------------------|---------------------------------------------------|-----------------------------|
+|  `displayValue`          | the value of the combo text field                 | string                      |
+|  `value`                 | the value of the combo                            | any                         |
+|  `selection`             | the selected items of the combo                   | any                         |
 
 ### Methods
 | Name             | Description                 | Return type          | Parameters                  |
