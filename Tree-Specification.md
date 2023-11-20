@@ -49,6 +49,7 @@
 | 4.      | Viktor Slavov      | Mar 29, 2021  | Update TreeNode API                         |
 | 5.      | Viktor Slavov      | Apr 09, 2021  | Update test cases, finalize API, limitations                         |
 | 6.      | Viktor Slavov      | Apr 19, 2021  | Update outdated snippets  |
+| 7.      | Teodosia Hristodorova    | Nov 20, 2023  | Add toggleNodeOnClick property  |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -149,6 +150,7 @@ The tree should allow me, as a developer, to visually represent the relationship
 - Story 19: As a developer, I want to be able to bind a node's selection state to a data model and ensure consistency between the two.
 - Story 20: As a developer, I want to be able to template the expand/collapse indicators for the tree.
 - Story 21: As a developer, I want to be able to specify how many expanded sibling nodes there can be (`singleBranchExpand` input).
+- Story 22: As a developer, I want to be able to specify if nodes could be expanded/collapsed when clicking over them (`toggleNodeOnClick` input).
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -354,6 +356,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
    | selection      | The selection state of the tree                                              | `"None"` \| `"BiState"` \| `"Cascading"` |
    | animationSettings | The setting for the animation when opening / closing a node               |  `{ openAnimation: AnimationMetadata, closeAnimation: AnimationMetadata }`                 |
    | singleBranchExpand | Whether a single or multiple of a parent's child nodes can be expanded. Default is `false` | `boolean` |
+   | toggleNodeOnClick| Whether clicking over nodes will change their expanded state or not. Default is `false` | `boolean` |
    | expandIndicator | Get\Set a reference to a custom template that should be used for rendering the expand/collapse indicators of nodes. | `TemplateRef<any>` |
    | displayDensity  | Get\Set the display density of the tree. Affects all child nodes | `DisplayDensity` |
 
@@ -448,6 +451,7 @@ When selection is enabled, end-user selection of nodes is **only allowed through
   - Should emit `ing` and `ed` events when node state is toggled
   - Should collapse all child nodes when collapsing a node
   - Should collapse sibling nodes when `singleBranchExpand === true`
+  - Should expand/collapse nodes when clicking over them if `toggleNodeOnClick === true`
   - Should collapse nodes w/o animation when `node.expanded` is set to `false`
   - Should expand nodes w/o animation when `node.expanded` is set to `true`
   - Should expand nodes w/ animation when `node.expand()` is called
