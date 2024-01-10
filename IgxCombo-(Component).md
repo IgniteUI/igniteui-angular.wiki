@@ -169,7 +169,7 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 4.1. End User Experience
 
 Users are provided with an input field that has a dropdown with possible values.
-The user can open the dropdown using the keyboard or by clicking the dropdown button or the textbox itself.
+The user can open the dropdown using the keyboard or by clicking the dropdown button, the label, or the textbox itself.
 The user can choose a value from the dropdown (using either mouse or keyboard).
 The user can type into the filtering input and the dropdown will display only the appropriate matching values.
 The user can change the search case-sensitivity.
