@@ -51,6 +51,7 @@
 |    1.10 | Nikolay Alipiev     | June 07, 2023 | API Updates - change what `value` and `selection` are doing. Introduce `displayValue`                                                                                                                                                                                                                      |
 |    1.11 | Nikolay Alipiev     | Nov 17, 2023  | API Updates. Changes - PRs: [1](https://github.com/IgniteUI/igniteui-angular/pull/13619/files), [2](https://github.com/IgniteUI/igniteui-angular/pull/13647/files), [3](https://github.com/IgniteUI/igniteui-angular/pull/13648/files), [4](https://github.com/IgniteUI/igniteui-angular/pull/13646/files) |
 |    1.12 | Radoslav Karaivanov | Jan 9, 2024   | Added groping section                                                                                                                                                                                                                                                                                      |
+| 1.13 | Radoslav Karaivanov | Jan 10, 2024 | Dropped items sort when grouping |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -212,7 +213,7 @@ Adding a combo-box:
 - Grouping
   - When a group key is set, the combo will group its items based on that key.
   - Items which cannot be resolved based on the passed group key (that is `T[groupKey]` returning `null` or `undefined`) will be aggregated into a group named "Other".
-  - When grouping is enabled, developers may control the sorting directions of both the groups and the items through the `groupSortingDirection` property. Defaults to `SortingDirection.Asc` (ascending).
+  - When grouping is enabled, developers may control the sorting directions of the groups through the `groupSortingDirection` property. Defaults to `SortingDirection.Asc` (ascending).
   - The sorting is locale aware.
 - Templates - item, header, footer, group, empty, add new item, action failure
 - Cascading Combos
