@@ -25,7 +25,16 @@ The `igxButton` directive should provide a way to use html elements like button,
 * `igxButton` - Set the type of igxButton to be used. Default is set to flat.
 * `igxButtonColor` -   Set the button text color. You can pass any CSS valid color value.
 * `igxButtonBackground` - Set the button background color. You can pass any CSS valid color value.
-* `displayDensity` - Set the button display density (defaults to 'comfortable').
+* `buttonSelected` - Emitted when the button is selected.
+* `selected` - Gets or sets whether the button is selected. Mainly used in the `IgxButtonGroup` component and it will have no effect if set separately. Example:
+```html
+<button type="button" igxButton="flat" [selected]="button.selected"></button>
+```
+* `igxLabel` - Sets the `aria-label` attribute. Example:
+```html
+<button type="button" igxButton="flat" igxLabel="Label"></button>
+```
+
 
 Button types:
 - `flat` - The default button type. Transparent background and primary theme color for text. 
