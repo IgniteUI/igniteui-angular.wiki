@@ -25,7 +25,7 @@ The `igxButton` directive should provide a way to use html elements like button,
 * `igxButton` - Set the type of igxButton to be used. Default is set to flat.
 * `igxButtonColor` -   Set the button text color. You can pass any CSS valid color value.
 * `igxButtonBackground` - Set the button background color. You can pass any CSS valid color value.
-* `buttonSelected` - emitted not only when a button gets selected, but also when it gets deselected.
+* `buttonSelected` - Emitted not only when a button gets selected, but also when it gets deselected.
 * `selected` - Gets or sets whether the button is selected. Mainly used in the `IgxButtonGroup` component and it will have no effect if set separately. Example:
 ```html
 <button type="button" igxButton="flat" [selected]="button.selected"></button>
