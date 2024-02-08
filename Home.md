@@ -6,10 +6,13 @@
 * [Template for writing a specification](/IgniteUI/igniteui-angular/wiki/Template-for-writing-a-specification)
 * [Ignite UI for Angular versioning](/IgniteUI/igniteui-angular/wiki/Ignite-UI-for-Angular-versioning)
 * [How to log an issue](/IgniteUI/igniteui-angular/wiki/How-to-log-an-Issue-on-Github)
-* [Update Migrations](https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)
-* [Debug & test migrations & schematics](https://github.com/IgniteUI/igniteui-angular/wiki/Debug-&-test-migrations-&-schematics)
 * [Test Implementation Guidelines](https://github.com/IgniteUI/igniteui-angular/wiki/Test-implementation-guidelines-for-Ignite-UI-for-Angular)
 * [API Documentation Metadata](/IgniteUI/igniteui-angular/wiki/Documentation-Guidelines)
+
+### Migrations & Schematics
+* [Debug & test migrations & schematics](https://github.com/IgniteUI/igniteui-angular/wiki/Debug-&-test-migrations-&-schematics)
+* [Update Migrations](https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)
+* [Architecture and Tricks for Migrations & Schematics]()
 
 ### Components' Specifications
 
