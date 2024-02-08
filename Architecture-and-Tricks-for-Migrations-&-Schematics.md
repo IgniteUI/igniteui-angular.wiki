@@ -5,3 +5,7 @@ With IVY introduced by angular, all angular packages became ESModules, except an
 ## Turn on encapsulation for `devkit/schematics` dependencies
 
 https://github.com/IgniteUI/igniteui-angular/pull/13712
+
+## Migrations are failing, when `@angular-devkit/core` is not on root level in the `node_modules`
+
+https://github.com/IgniteUI/igniteui-angular/issues/13668
