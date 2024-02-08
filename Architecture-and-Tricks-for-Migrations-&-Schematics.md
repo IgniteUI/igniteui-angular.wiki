@@ -4,7 +4,7 @@ With IVY introduced by angular, all angular packages became ESModules, except an
 
 ## Tips & Tricks
 
-Below you can find some well-described migrations & schematics issues that define basic concepts for that matter. Here are all [migrations](https://github.com/IgniteUI/igniteui-angular/issues?q=label%3Amigrations+is%3Aclosed) & [schematics](https://github.com/IgniteUI/igniteui-angular/issues?q=is%3Aclosed+label%3Aschematics) issues.
+Below you can find some well-described migrations' & schematics' issues that define basic concepts for that matter. Here are all [migrations](https://github.com/IgniteUI/igniteui-angular/issues?q=label%3Amigrations+is%3Aclosed) & [schematics](https://github.com/IgniteUI/igniteui-angular/issues?q=is%3Aclosed+label%3Aschematics) issues.
 
 ### Turn on encapsulation for `devkit/schematics` dependencies
 
