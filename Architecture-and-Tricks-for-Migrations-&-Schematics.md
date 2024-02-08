@@ -1,4 +1,4 @@
-## EcmaScript & CommonJS Modules in migrations & schematics
+## ES & CommonJS Modules in migrations & schematics
 
 With IVY introduced by angular, all angular packages became ESModules, except angular schematics, which is a CommonJS one. In our Ignite UI angular schematics we need to call some of the [other angular modules like @angular/compiler](https://github.com/IgniteUI/igniteui-angular/blob/dd7d95d565bca542d5352efa603b000355edd125/projects/igniteui-angular/migrations/update-17_1_0/index.ts#L16) and dynamic `import()` is needed. But this is compiled to `require()` instead of preserved as a dynamic module, because of the CommonJS nature of the schematics. Our solution, in that case, is to introduce a util function in a `.js` file instead of `.ts`, which contains the native dynamic `import()`, therefore being a `.js` after a compilation the import is preserved: https://github.com/IgniteUI/igniteui-angular/pull/10043/files#diff-be445e23dd0ce197a4f388f80338f15ed89c9d55e3492950a12447dd6fbcd68d
 
