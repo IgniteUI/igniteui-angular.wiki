@@ -13,6 +13,7 @@
 * [Debug & test migrations & schematics](https://github.com/IgniteUI/igniteui-angular/wiki/Debug-&-test-migrations-&-schematics)
 * [Update Migrations](https://github.com/IgniteUI/igniteui-angular/wiki/Update-Migrations)
 * [Architecture and Tricks for Migrations & Schematics](https://github.com/IgniteUI/igniteui-angular/wiki/Architecture-and-Tricks-for-Migrations-&-Schematics)
+* [Ignite UI CLI Wiki](https://github.com/IgniteUI/igniteui-cli/wiki)
 
 ### Components' Specifications
 
