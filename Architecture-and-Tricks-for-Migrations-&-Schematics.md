@@ -13,3 +13,7 @@ https://github.com/IgniteUI/igniteui-angular/pull/13712
 ### Migrations are failing, when `@angular-devkit/core` is not on root level in the `node_modules`
 
 https://github.com/IgniteUI/igniteui-angular/issues/13668
+
+### Add skipLibCheck on compile for schematics & migrations
+
+https://github.com/IgniteUI/igniteui-angular/pull/13883
