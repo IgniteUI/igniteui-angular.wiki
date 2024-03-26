@@ -109,7 +109,7 @@ You can nest splitter components to create a more complex layout inside a splitt
 
 The splitter can be vertical or horizontal, which is defined by the `type` Input. The default is `Vertical`.
 
-The splitter is initially collapsible and the default value of the `nonCollapsible` Input is `false`. You can make the splitter component nonCollapsible by setting the `nonCollapsible` Input to `true`:
+The splitter is initially collapsible and the default value of the `nonCollapsible` Input is `false`. You can make the splitter component noncollapsible by setting the `nonCollapsible` Input to `true`:
 
 ```html
     <igx-splitter [nonCollapsible]='true'>
@@ -118,8 +118,6 @@ The splitter is initially collapsible and the default value of the `nonCollapsib
         </igx-splitter-pane>
     </igx-splitter>
 ```
-
-The splitter can be vertical or horizontal, which is defined by the `type` Input. The default is `Vertical`.
 
 ## <a name='api'> API </a>
 
