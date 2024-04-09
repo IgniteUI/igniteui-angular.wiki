@@ -1,17 +1,36 @@
-# IgxIconService [Draft]
+# Icon Service Specification [Draft]
 
-The `IgxIconService` associates a specific resource, like an icon font or SVG, with a name and family that can later be used to reference the given resource. It is also responsible for mapping the name and family to the correct icon resource.
+### Contents
+1. [Overview](#overview)
+2. [Objectives](#objectives)
+3. [User Stories](#user-stories)
+4. [API](#api)
+5. [Test Scenarios](#test-scenarios)
+6. [Assumptions and Limitations](#assumptions-and-limitations)
+
+### Owned by
+**Team Name**: Design Team
+
+**Developer Name**: Simeon Simeonoff
+
+### Signed off by
+- [ ] Damyan Petev | Date: 
+- [ ] Radoslav Karaivanov | Date: 
 
 ## Revision History
 
 | Version | Users               | Date       | Notes         |
 | ------: | ------------------- | ---------- | ------------- |
 |       1 | Simeon Simeonoff    | 2024-04-02 | Initial Draft |
+|       2 | Simeon Simeonoff    | 2024-04-08 | Updated API   |
 
-## Objectives
+## <a name="overview">1. Overview</a>
+The `IgxIconService` associates a specific resource, like an icon font or SVG, with a name and family that can later be used to reference the given resource.
+
+## <a name="objectives">2. Objectives</a>
 Allow users to easily add and overwrite icons in their application.
 
-## User Stories 
+## <a name="user-stories">3. User Stories</a>
 
 ##### Background
 
@@ -72,7 +91,7 @@ This will resolve the `home` glyph in the material icon font to the code point `
     <igx-icon family="fa-solid" name="my-icon"></igx-icon>
     ```
 
-3. I want to be able to create a pseudo family map that combines icons added via either setting families or adding SVGs under a common umbrella so that it's easier to consume them.
+3. I want to be able to create a pseudo family map that combines icons added via either setting a family of font icons or adding SVGs under a common umbrella so that it's easier to reference them.
 
     ```ts
     // The `setIconRef` sets an icon reference in the icon map,
@@ -100,7 +119,7 @@ This will resolve the `home` glyph in the material icon font to the code point `
     console.log(name); // -> 'fa-car'
     console.log(type); // -> 'font'
 
-5. I want to be able to overwrite the icons encapulated by a given component with my own icon mappings.
+5. I want to be able to overwrite the icons encapsulated by a given component with my own icon mappings.
 
     What should we do here? Do we want to support overwriting icons per component instance? If not, doing the following should be enough:
 
@@ -132,7 +151,21 @@ This will resolve the `home` glyph in the material icon font to the code point `
     }
     ```
 
-### API
+6. I want to be able to provide a prefix when setting a font family, so that I can just call the icon by name without the given prefix. Providing the full name including the icon prefix should still work.
+
+    ```ts
+    setFamily(name: 'font-awesome', { className: 'fas', prefix: 'fa', type: 'font' }): IgxIconService;
+    ```
+
+    ```html
+    <!--You don't need to include the prefix in the icon name-->
+    <igx-icon family="font-awesome" name="car"></igx-icon>
+
+    <!--Providing the full name, including prefix, still works-->
+    <igx-icon family="font-awesome" name="fa-car"></igx-icon>
+    ```
+
+## <a name="api">4. API</a>
 
 #### Types
 
@@ -145,14 +178,13 @@ This will resolve the `home` glyph in the material icon font to the code point `
     interface IconMeta {
         name: string;
         family: string;
-        prefix?: string;
         type?: IconType;
     }
     ```
 
 - Icon Families are registered with the following metadata:
     ```ts
-    interface IconFamilyMeta {
+    interface FamilyMeta {
         className: string;
         type: IconType;
         prefix?: string;
@@ -249,3 +281,9 @@ The key is the name of the pseudo family collection, the value is the map of ico
     ```ts
     addSvgIconFromText(name: string, iconText: string, family: string, stripMeta = false): void;
     ```
+
+## <a name="assumptions-and-limitations">6. Assumptions and Limitations</a>
+
+1. The end user is responsible for linking and settings font families in their applications.
+2. Adding multiple icons and/or families with the same name is supported, but the last declaration will overwrite any previous icon/family. It is highly recommended to use unique names for icons and families.
+3. Providing a combination of non-existing (not previously set) icons and families will silently fail and nothing will be displayed by the `igx-icon` component.

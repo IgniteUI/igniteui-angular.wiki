@@ -77,7 +77,7 @@
 * [Badge](/IgniteUI/igniteui-angular/wiki/Badge-Specification)
 * [Dialog](/IgniteUI/igniteui-angular/wiki/Dialog-Specification)
 * [Icon](/IgniteUI/igniteui-angular/wiki/Icon-Specification)
-* [Icon Service](/IgniteUI/igniteui-angular/wiki/Icon-Service)
+* [Icon Service](/IgniteUI/igniteui-angular/wiki/Icon-Service-Specification)
 * [Switch](/IgniteUI/igniteui-angular/wiki/Switch-Specification)
 * [Radio](/IgniteUI/igniteui-angular/wiki/Radio-Specification)
 * [Checkbox](/IgniteUI/igniteui-angular/wiki/Checkbox-Specification)
