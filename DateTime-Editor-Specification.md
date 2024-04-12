@@ -41,6 +41,7 @@
 | 1.0     | Boris Penkov   | February 14, 2020 | Update tests |
 | 1.1     | Boris Penkov   | March 23, 2020 | API; User and Developer Stories |
 | 1.2     | Boris Penkov   | March 30, 2020 | Update API |
+| 1.3     | Bozhidara Pachilova   | April 12, 2024 | Update Custom input formats |
 
 ## <a name='overview'>1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -122,13 +123,33 @@ All user stories must be satisfied.
 - Date/Time input or selection
     - Property for input mask & display mask
 - Custom input format
-    - day - `dd` (21)
-    - month - `MM` (02, 12)
-    - year - `yy` (19); `yyyy` (2019)
-    - hours - `hh` (01, 12); `HH` (00, 23)
-    - minutes - `mm` (0, 60)
-    - seconds - `ss` (0, 60)
-    - AM/PM - `tt`
+
+| Format | Description |
+|:-------:|:-----------|
+| `d` | Date, will be coerced with a leading zero while editing. |
+| `dd` | Date with an explicitly set leading zero. |
+| `M` | Month, will be coerced with a leading zero while editing. |
+| `MM` | Month with an explicitly set leading zero. |
+| `yy` | Short year format. |
+| `yyyy` | Full year format. |
+| `h` | Hours in 12-hour format, will be coerced with a leading zero while editing. |
+| `hh` | Hours in 12-hour format with an explicitly set leading zero. |
+| `H` | Hours in 24-hour format, will be coerced with a leading zero while editing. |
+| `HH` | Hours in 24-hour format, with an explicitly set leading zero. |
+| `m` | Minutes, will be coerced with a leading zero while editing. |
+| `mm` | Minutes with an explicitly set leading zero. |
+| `s` | Seconds, will be coerced with a leading zero while editing. |
+| `ss` | Seconds with an explicitly set leading zero. |
+| `S` | Fractional seconds 1 digit, will be coerced with leading zero while editing. |
+| `SS` | Fractional seconds 2 digits, will be coerced with leading zero while editing. |
+| `SSS` | Fractional seconds 3 digits with explicitly set leading zero. |
+| `tt` | AM/PM section for 12-hour format. |
+| `a` | AM/PM section for 12-hour format. |
+| `aa` | AM/PM section for 12-hour format. |
+| `aaa` | AM/PM section for 12-hour format. |
+| `aaaa` | AM/PM section for 12-hour format. |
+| `aaaaa` | a/p section for 12-hour format. |
+
 - Custom date/time display format 
     - The `IgxDateTimeEditor` uses Angular's [DatePipe](https://angular.io/api/common/DatePipe) which allows it to support pre-defined format options, such as `shortDate` and `longDate`. It can also accept a constructed format string using characters supported by `DatePipe`, e.g. `EE/MM/yyyy`.
 
