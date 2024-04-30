@@ -77,12 +77,12 @@ Main purpose is to transform and display a flat array of data into a complex gro
 
 ## <a name='functionality'>3. Functionality</a>
 
-3.1 End-User Experience
+### 3.1 End-User Experience
 
 The `igxPivotGrid` provides means to configure the pivot state from the API and show it in dedicated grid header elements in the left and top part of the header area [prototype](https://xd.adobe.com/view/d1c21056-ac39-41af-9daf-ff46c1896956-8491/). `filters`, `rows`, `columns`, and `values` are shown as chips that can be moved to another area, changing their impact on the pivot configuration, or one may also remove them via the clear icon to the right of each chip.
 ![](https://i.ibb.co/bdh22Nk/pivot.png)
 
-3.1.1 Filtering
+#### 3.1.1 Filtering
 
 The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering interface for unique value filtering.
 ![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
@@ -94,12 +94,12 @@ When the chips can't fit into the filter area they are rendered in the dropdown.
 As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
 ![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
-3.1.2 Values
+#### 3.1.2 Values
 
 Users should be able to choose the aggregation function for a given `value` column from a list with some default values combined with custom values if such have been added by developers via the API. Selection is possible via a dropdown shown from the `values` chip prefix.
 ![](https://i.ibb.co/zGv4C4m/Screenshot-2021-11-11-at-11-30-05.png)
 
-3.1.3 Configuration through chips
+#### 3.1.3 Configuration through chips
 
 When you drag a chip from one of the four pivot entities, there should be indications in areas where there are already other chips from the pivot state that the dragged one can be dropped there and added to them.
 ![](https://i.ibb.co/QX5q4bP/Screenshot-2021-11-24-at-16-34-34.png)
@@ -112,7 +112,7 @@ It is possible to hide the configuration through chips as well, through the `piv
 
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/7cc02593-251c-41ce-92b1-33593608c5fa)
 
-3.1.4 Row Dimension Value Headers
+#### 3.1.4 Row Dimension Value Headers
 
 Through  `pivotUI` input also row dimension value headers can be enabled:
 
@@ -124,13 +124,13 @@ They are also visible when the configuration through chips is disabled, for more
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/3407e148-5a33-46f5-a007-05ddd7db7ea0)
 
 
-3.2 Developer experience
+### 3.2 Developer experience
 
 The `igxPivotGrid` inherits the igxBaseGrid and as such inherits most of its functionality and features. 
 
 Because the pivot grid is defined by the dimensions and values it produces for the data, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values." . The same result will be displayed if dimensions and values are defined but currently disabled via the `enabled` property. Developers can assign a Pivot Data Selector for such grids to allow their users to enabled or disable existing configurations of dimensions and values runtime via the pivot selector's UI.
 
-3.2.1 Features
+#### 3.2.1 Features
 
 However, the following features will not be supported as they do not make sense in the context of a pivot table:
 
@@ -148,7 +148,7 @@ Also, some features have slight different behavior:
  - Row Selection - Only single mode supported. A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
 
 
-3.2.2 Row Dimension Headers Templating
+#### 3.2.2 Row Dimension Headers Templating
 
 The `igxPivotGrid` provides also the ability for templating the row dimension headers. It is achieved using the `IgxPivotRowDimensionHeaderTemplateDirective` similar to how Base Grid headers are templated. The context provided is the column itself, which represents the top level row dimensions configured in the `pivotConfiguration`.
 
