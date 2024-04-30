@@ -32,6 +32,7 @@ Grinders
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Maya Kirova, Stefan Ivanov         | 28 Oct 2021       | Initial draft                             |
 | 2       | Stamen Stoychev                    | 9 Feb 2022        | Adding empty grid definition              |
+| 3       | Svetoslav Krastev                  | 30 April 2024     | Adding row dimension headers              |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -60,19 +61,19 @@ Main purpose is to transform and display a flat array of data into a complex gro
 
 **Developer stories:**
 
- - Story 1: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 2: As a developer, I want to…, so that I can…  [prototype](www.example.com)
- - Story 3: As a developer, I want to…, so that I can…  [prototype](www.example.com)
+ - Story 1: As a developer, I want to define the pivot `rows`, so that I can create row-based hierarchies.
+ - Story 2: As a developer, I want to define the pivot `columns`, so that I can create column-based hierarchies.
+ - Story 3: As a developer, I want to define the pivot `values`, so that I can show the relevant data for the `rows`/`columns` configuration.
+ - Story 4: As a developer, I want to define grid UI configuration visibility on/off so the end-user cannot change the pivot configuration.
 
 **End-user stories:**
 
  - Story 1: As an end-user, I want to filter the pivot data, so that I can show only relevant values.
- - Story 2: As an end-user, I want to define the pivot `rows`, so that I can create row-based hierarchies.
- - Story 3: As an end-user, I want to define the pivot `columns`, so that I can create column-based hierarchies.
- - Story 4: As an end-user, I want to define the pivot `values`, so that I can show the relevant data for the `rows`/`columns` configuration.
- - Story 5: As an end-user, I want to expand/collapse `rows` and `columns`, so that I can view data with more/less granularity.
- - Story 6: As an end-user, I want to remove some of the applied `filters`, `rows`, `columns`, and `values`, so that I can change the pivot configuration.
- - Story 7: As an end-user, I want to move an applied `filters`, `rows`, `columns` or `values` entity and change it to a different one, so that I can change the pivot configuration.
+ - Story 2: As an end-user, I want to expand/collapse `rows` and `columns`, so that I can view data with more/less granularity.
+ - Story 3: As an end-user, I want to remove some of the applied `filters`, `rows`, `columns`, and `values`, so that I can change the pivot configuration.
+ - Story 4: As an end-user, I want to move an applied `filters`, `rows`, `columns` or `values` entity and change it to a different one, so that I can change the pivot configuration.
+ - Story 5: As an end-user, I want to sort the `rows`, `columns` or `values` pivot values, so that I can show relevant values in a more convenient way for me.
+ - Story 6: As an end-user, I want to be able to have column headers matching with the row dimension values, so I can easily determine what type of value is displayed.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -80,6 +81,8 @@ Main purpose is to transform and display a flat array of data into a complex gro
 
 The `igxPivotGrid` provides means to configure the pivot state from the API and show it in dedicated grid header elements in the left and top part of the header area [prototype](https://xd.adobe.com/view/d1c21056-ac39-41af-9daf-ff46c1896956-8491/). `filters`, `rows`, `columns`, and `values` are shown as chips that can be moved to another area, changing their impact on the pivot configuration, or one may also remove them via the clear icon to the right of each chip.
 ![](https://i.ibb.co/bdh22Nk/pivot.png)
+
+3.1.1 Filtering
 
 The filtering on the pivot grid is shown in a dropdown akin to the ESF filtering interface for unique value filtering.
 ![](https://i.ibb.co/Pwxw3hD/pivot-filter.png)
@@ -91,8 +94,12 @@ When the chips can't fit into the filter area they are rendered in the dropdown.
 As more and more columns are added to the filtering it may happen that depending on the column names the area is insufficient for all the chips that need to be displayed and therefore we strive for behavior akin to the grid header cells of row filtering.
 ![](https://i.ibb.co/C7JfSZF/pivot-chips.png)
 
+3.1.2 Values
+
 Users should be able to choose the aggregation function for a given `value` column from a list with some default values combined with custom values if such have been added by developers via the API. Selection is possible via a dropdown shown from the `values` chip prefix.
 ![](https://i.ibb.co/zGv4C4m/Screenshot-2021-11-11-at-11-30-05.png)
+
+3.1.3 Configuration through chips
 
 When you drag a chip from one of the four pivot entities, there should be indications in areas where there are already other chips from the pivot state that the dragged one can be dropped there and added to them.
 ![](https://i.ibb.co/QX5q4bP/Screenshot-2021-11-24-at-16-34-34.png)
@@ -101,13 +108,31 @@ It is also possible to drag a chip between other chips.
 
 <img width="594" alt="Screenshot 2021-12-08 at 15 32 40" src="https://user-images.githubusercontent.com/1182001/145597679-eb5e5517-4b2e-451a-b851-412512b7beb2.png">
 
+It is possible to hide the configuration through chips as well, through the `pivotUI` input. It will hide all chip areas:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/7cc02593-251c-41ce-92b1-33593608c5fa)
+
+3.1.4 Row Dimension Value Headers
+
+Through  `pivotUI` input also row dimension value headers can be enabled:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/f4f43006-98d0-4eec-b124-cdf9264366b6)
+
+
+They are also visible when the configuration through chips is disabled, for more context:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/3407e148-5a33-46f5-a007-05ddd7db7ea0)
+
 
 3.2 Developer experience
 
 The `igxPivotGrid` inherits the igxBaseGrid and as such inherits most of its functionality and features. 
 
-However, the following features will not be supported as they do not make sense in the context of a pivot table:
+Because the pivot grid is defined by the dimensions and values it produces for the data, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values." . The same result will be displayed if dimensions and values are defined but currently disabled via the `enabled` property. Developers can assign a Pivot Data Selector for such grids to allow their users to enabled or disable existing configurations of dimensions and values runtime via the pivot selector's UI.
 
+3.2.1 Features
+
+However, the following features will not be supported as they do not make sense in the context of a pivot table:
 
 - Defining your own columns - With pivot data columns are generated runtime based on the specified pivot configuration, hence you cannot define your own custom columns.
 - CRUD - Pivot tables are meant to display aggregated information. Not to update the underlying data and as such CRUD does not make sense for them.
@@ -120,9 +145,24 @@ For the columns in the pivot grid the following features are not supported:
 - Hiding - if you wish you can instead remove the column from your pivot grid configuration.
 
 Also, some features have slight different behavior:
- - Row Selection - A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
+ - Row Selection - Only single mode supported. A row is selected when clicked on according dimension cell. If there are more than one row dimensions, selecting a parent dimension cause all related sibling rows to be selected.
 
-Because the pivot grid is defined by the dimensions and values it produces for the data, a pivot grid without these configured is undefined. Such grids load an empty template with the following message: "Pivot grid has no dimensions and values." . The same result will be displayed if dimensions and values are defined but currently disabled via the `enabled` property. Developers can assign a Pivot Data Selector for such grids to allow their users to enabled or disable existing configurations of dimensions and values runtime via the pivot selector's UI.
+
+3.2.2 Row Dimension Headers Templating
+
+The `igxPivotGrid` provides also the ability for templating the row dimension headers. It is achieved using the `IgxPivotRowDimensionHeaderTemplateDirective` similar to how Base Grid headers are templated. The context provided is the column itself, which represents the top level row dimensions configured in the `pivotConfiguration`.
+
+Field represend the dimension `memberName` value, while the `header` property represents the `displayName` dimension value or the `memberName`, if the previous is not provided.
+
+```html
+<igx-pivot-grid #grid1 [data]="origData" [width]="'100%'" [height]="'800px'" [pivotConfiguration]="pivotConfigHierarchy"
+    [pivotUI]="{ showConfiguration: true, showRowHeaders: true }" >
+    <ng-template igxPivotRowDimensionHeader let-col>
+        <span>{{col.header}}</span>
+    </ng-template>
+</igx-pivot-grid>
+```
+
 
 ### Pipes
 
@@ -387,7 +427,7 @@ The Pivot Grid exposes its model as IPivotConfiguration interface and it can be 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 | pivotConfiguration |  Gets/Sets the pivot configuration with all related dimensions and values. | IPivotConfiguration | | |
-| showPivotConfigurationUI | Gets/Sets whether to show the ui for the pivot grid configuration - chips and their corresponding containers for row, filter, column dimensions and values. | boolean | true | true or false |
+| pivotUI | Gets/Sets whether to show the ui for the pivot grid configuration - chips and their corresponding containers for row, filter, column dimensions and values. Also enables/disabled row dimension headers. | IPivotUISettings | { showConfiguration: true , showRowHeaders: false } |  |
 | superCompactMode | Enables a super compact theme for the component.| boolean | false | true or false |
 | defaultExpandState | Gets/Sets the default expand state for all row dimensions that have hierarchy.| boolean  | false | true or false.
 | emptyPivotGridTemplate | Gets/Sets a custom template when pivot grid is empty.|  TemplateRef<any> | | |
