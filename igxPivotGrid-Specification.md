@@ -370,6 +370,28 @@ Field that have numeric values will be created as a `IPivotValue` with the defau
 
 Other fields will be created as a `IPivotDimension` and will be disabled by default. Users can then enable them via the pivot data selector and this will add them to the columns collection by default. Users can then move them to the `rows` collection if they want.
 
+For example for a pivot bound to the following data:
+
+```
+DATA_TO_ANALYZE = [
+  {
+    Date: '1/6/08',
+    Region: 'Quebec',
+    Rep: 'Jones',
+    Item: 'Pencil',
+    Units: 95,
+    Cost: 1.99,
+    Total: 189.05,
+  },
+  //...
+];
+```
+
+The first 4 fields will become a dimension, while the last 3 will be values. The dimensions will be disabled until enabled via the pivot data selector.
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/10397980/123e8495-9704-469f-88c3-e1ed7fe9e02f)
+
+
 ### Filters
 
 Additional filters can be applied via the `filters` property. Note that the filter is applied for the `rows`/`column` and not for the aggregated value (`values`). It will remove those unique row/column values from the view and they will be excluded from further aggregations.
