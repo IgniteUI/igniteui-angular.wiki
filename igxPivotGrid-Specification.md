@@ -163,6 +163,27 @@ Field represend the dimension `memberName` value, while the `header` property re
 </igx-pivot-grid>
 ```
 
+#### 3.2.3 Row Dimension Expansion
+
+The grid can support two ways of row dimensions rendering.
+
+**Vertical**
+
+This is default way of rendering and displays the different children values of a row dimension vertically in the same column.
+
+Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independant expansions, that way the user could expand/collapse whichever sibling desires.
+
+**Horizontal**
+
+This is an alternative mode, where the children of a single row dimension when expanded are shown horizontally in the same parent multi row layout. When even a single value from a row dimension is expanded, a new column for the child value is displayed where it is rendered. The rest of the values that are not expanded are merged with the previous cell.
+
+Sibling dimensions are also shown in the same row, but in order for them to become visible, the user would need to expand fully the previous sibling row dimensions.
+
+This way any previous dimension configurations would also work with this mode interchangeably.
+
+If the user would want to expand a specific row dimension, he would need to use the configuration UI or API to move the desired row dimension to first place and then expand it. Using these techiques a more compact way of rendering row dimensions could be achieved.
+
+Due to limitations, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode.
 
 ### Pipes
 
@@ -244,6 +265,8 @@ export interface IPivotDimension {
     dataType?: GridColumnDataType;
     // The width of the dimension cells to be rendered.Can be pixel or %.
     width? : string;
+    // Enabled/Disabled the summary row for this dimension, which will be shown in horizontal rendering mode.
+    horizontalSummary? : boolean;
 }
 
 export interface IPivotValue {
@@ -428,6 +451,7 @@ The Pivot Grid exposes its model as IPivotConfiguration interface and it can be 
 |--|--|--|--|--|
 | pivotConfiguration |  Gets/Sets the pivot configuration with all related dimensions and values. | IPivotConfiguration | | |
 | pivotUI | Gets/Sets whether to show the ui for the pivot grid configuration - chips and their corresponding containers for row, filter, column dimensions and values. Also enables/disabled row dimension headers. | IPivotUISettings | { showConfiguration: true , showRowHeaders: false } |  |
+| rowExpandDirection | Gets/Sets the direction of expansion of row dimensions | RowExpandDirectionType | Vertical | Vertical or Horizontal |
 | superCompactMode | Enables a super compact theme for the component.| boolean | false | true or false |
 | defaultExpandState | Gets/Sets the default expand state for all row dimensions that have hierarchy.| boolean  | false | true or false.
 | emptyPivotGridTemplate | Gets/Sets a custom template when pivot grid is empty.|  TemplateRef<any> | | |
