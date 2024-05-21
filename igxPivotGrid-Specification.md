@@ -375,7 +375,7 @@ For example for a pivot bound to the following data:
 ```
 DATA_TO_ANALYZE = [
   {
-    Date: '1/6/08',
+    Date: new Date('1/6/08'),
     Region: 'Quebec',
     Rep: 'Jones',
     Item: 'Pencil',
@@ -387,9 +387,12 @@ DATA_TO_ANALYZE = [
 ];
 ```
 
-The first 4 fields will become a dimension, while the last 3 will be values. The dimensions will be disabled until enabled via the pivot data selector.
+The first 4 fields will become a dimension, while the last 3 will be values. 
+The `Date` field will be resolved as a `IgxPivotDateDimension` row dimension and will be enabled by default.
+The rest will be column dimensions, disabled by default:
 
-![image](https://github.com/IgniteUI/igniteui-angular/assets/10397980/123e8495-9704-469f-88c3-e1ed7fe9e02f)
+![image](https://github.com/IgniteUI/igniteui-angular/assets/10397980/9319501c-f835-404c-9480-1c1bc673bd9f)
+
 
 
 ### Filters
