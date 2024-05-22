@@ -180,7 +180,7 @@ The grid can support two ways of row dimensions rendering.
 
 This is default way of rendering and displays the different children values of a row dimension vertically in the same column.
 
-Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independant expansions, that way the user could expand/collapse whichever sibling desires.
+Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independent expansions, that way the user could expand/collapse whichever sibling desires.
 
 **Horizontal**
 
@@ -190,7 +190,7 @@ Sibling dimensions are also shown in the same row, but in order for them to beco
 
 This way any previous dimension configurations would also work with this mode interchangeably.
 
-If the user would want to expand a specific row dimension, he would need to use the configuration UI or API to move the desired row dimension to first place and then expand it. Using these techiques a more compact way of rendering row dimensions could be achieved.
+If the user would want to expand a specific row dimension, he would need to use the configuration UI or API to move the desired row dimension to first place and then expand it. Using these techniques a more compact way of rendering row dimensions could be achieved.
 
 Due to limitations, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode.
 
@@ -270,7 +270,15 @@ export interface IPivotDimension {
      * A predefined or defined via the `igxPivotDataSelector` filter expression tree for the current dimension to be applied in the filter pipe.
      * */
     filter?: FilteringExpressionsTree | null;
+    /** Enable/disable sorting for a particular dimension. True by default. */
+    sortable?: boolean;
+    /**
+     * The sorting direction of the current dimension. Determines the order in which the values will appear in the related dimension.
+     */
     sortDirection?: SortingDirection;
+    /**
+     * The dataType of the related data field.
+     */
     dataType?: GridColumnDataType;
     // The width of the dimension cells to be rendered.Can be pixel or %.
     width? : string;
