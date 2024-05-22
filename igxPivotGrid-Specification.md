@@ -112,16 +112,25 @@ It is possible to hide the configuration through chips as well, through the `piv
 
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/7cc02593-251c-41ce-92b1-33593608c5fa)
 
-#### 3.1.4 Row Dimension Value Headers
+#### 3.1.4 Row Dimensions Headers
 
 Through  `pivotUI` input also row dimension value headers can be enabled:
 
-![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/f4f43006-98d0-4eec-b124-cdf9264366b6)
-
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/fc95b07d-3167-4235-ae8e-584b120d9997)
 
 They are also visible when the configuration through chips is disabled, for more context:
 
-![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/3407e148-5a33-46f5-a007-05ddd7db7ea0)
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/fa08d7f8-2ae8-4817-a7c5-fdd9833d9b4f)
+
+**Resizing**
+
+When enabled they can also be resized, similar to the row headers. When enabled no matter from where you resize, the handle will go up to the top of the row dimension headers as well.
+
+**Sorting**
+
+Sorting is also supported and enabled by default for all columns. It can be disabled by setting `sortable` to `false` on the dimensions themselves. Sorting order takes into account the row dimension order, not which one is sorted first and the sorting index will update and indicate that.
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/bdbe23bb-a118-4f8b-a1c2-ea93aa791381)
 
 
 ### 3.2 Developer experience
