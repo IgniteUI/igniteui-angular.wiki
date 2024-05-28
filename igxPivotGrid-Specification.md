@@ -174,7 +174,7 @@ Field represend the dimension `memberName` value, while the `header` property re
 
 #### 3.2.3 Row Dimension Expansion
 
-The grid can support two ways of row dimensions rendering.
+The grid can support two ways of row dimensions rendering. This can be configured using the `pivotUI` `rowLayout` option. By default it is vertical.
 
 **Vertical**
 
