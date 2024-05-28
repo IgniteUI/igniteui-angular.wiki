@@ -186,11 +186,8 @@ Sibling dimensions are shown in the order of their configuration left to right. 
 
 This is an alternative mode, where the children of a single row dimension when expanded are shown horizontally in the same parent multi row layout. When even a single value from a row dimension is expanded, a new column for the child value is displayed where it is rendered. The rest of the values that are not expanded are merged with the previous cell.
 
-Sibling dimensions are also shown in the same row, but in order for them to become visible, the user would need to expand fully the previous sibling row dimensions.
-
-This way any previous dimension configurations would also work with this mode interchangeably.
-
-If the user would want to expand a specific row dimension, he would need to use the configuration UI or API to move the desired row dimension to first place and then expand it. Using these techniques a more compact way of rendering row dimensions could be achieved.
+Sibling dimensions are also shown in the same row and at least their root level is visible always.
+In the case where a used would want to be able to collapse all siblings as well, all siblings would need to put as children to the previous sibling row dimension.
 
 Due to limitations, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode.
 
