@@ -172,7 +172,7 @@ Field represend the dimension `memberName` value, while the `header` property re
 </igx-pivot-grid>
 ```
 
-#### 3.2.3 Row Dimension Expansion
+#### 3.2.3 Row Dimensions Layout
 
 The grid can support two ways of row dimensions rendering. This can be configured using the `pivotUI` `rowLayout` option. By default it is vertical.
 
@@ -182,14 +182,31 @@ This is default way of rendering and displays the different children values of a
 
 Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independent expansions, that way the user could expand/collapse whichever sibling desires.
 
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/122d222b-ec67-4000-918b-bb3e4335ee77)
+
+
 **Horizontal**
 
 This is an alternative mode, where the children of a single row dimension when expanded are shown horizontally in the same parent multi row layout. When even a single value from a row dimension is expanded, a new column for the child value is displayed where it is rendered. The rest of the values that are not expanded are merged with the previous cell.
 
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/5e55244b-a213-49d1-9627-43b8f00ee99e)
+
+
 Sibling dimensions are also shown in the same row and at least their root level is visible always.
 In the case where a used would want to be able to collapse all siblings as well, all siblings would need to put as children to the previous sibling row dimension.
 
-Due to limitations, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode.
+Collapsing a previous sibling would merge the cells right to where the next sibling starts. The next sibling would also merge depending on the situation and how many rows it has rendered for it as well. For example how would it look with all rows for the first dimension collapsed:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/ea09bf58-5dc0-4ac5-8d78-6fd4a982421f)
+
+Or with only one expanded value for a row dimension:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/a169fdc0-adee-44e1-b8f7-018f7f04a733)
+
+Due to the nature of the horizontal layout, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode. There the user can specify "None"(default), "Top" and "Bottom" position..
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/71e74d68-72b5-48aa-8416-d9b8c1d38da5)
+
 
 ### Pipes
 
@@ -280,7 +297,7 @@ export interface IPivotDimension {
     // The width of the dimension cells to be rendered.Can be pixel or %.
     width? : string;
     // Enabled/Disabled the summary row for this dimension, which will be shown in horizontal rendering mode.
-    horizontalSummary? : boolean;
+    horizontalSummary? : pivotSummarySetting;
 }
 
 export interface IPivotValue {
