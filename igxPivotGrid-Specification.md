@@ -209,12 +209,11 @@ With only one expanded value for a row dimension:
 
 Mixed with some of the sibling dimension collapsed:
 
-![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/8a45bf53-7c42-4954-a259-7217f8217f17)
-
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/bdc6af80-0df5-486f-b629-ef300259dc9f)
 
 Due to the nature of the horizontal layout, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode. There the user can specify "None"(default), "Top" and "Bottom" position..
 
-![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/71e74d68-72b5-48aa-8416-d9b8c1d38da5)
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/8a45bf53-7c42-4954-a259-7217f8217f17)
 
 
 ### Pipes
