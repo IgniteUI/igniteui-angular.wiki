@@ -180,9 +180,13 @@ The grid can support two ways of row dimensions rendering. This can be configure
 
 This is default way of rendering and displays the different children values of a row dimension vertically in the same column.
 
-Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independent expansions, that way the user could expand/collapse whichever sibling desires.
+Sibling dimensions are shown in the order of their configuration left to right. Each sibling has a separate independent expansions, that way the user could expand/collapse whichever sibling desires. For example how it would look with all row values expanded:
 
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/122d222b-ec67-4000-918b-bb3e4335ee77)
+
+Or with some collapsed:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/265fea3e-e83b-49ae-b2bf-f5515bbcc87b)
 
 
 **Horizontal**
@@ -199,9 +203,14 @@ Collapsing a previous sibling would merge the cells right to where the next sibl
 
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/ea09bf58-5dc0-4ac5-8d78-6fd4a982421f)
 
-Or with only one expanded value for a row dimension:
+With only one expanded value for a row dimension:
 
 ![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/a169fdc0-adee-44e1-b8f7-018f7f04a733)
+
+Mixed with some of the sibling dimension collapsed:
+
+![image](https://github.com/IgniteUI/igniteui-angular/assets/3768136/8a45bf53-7c42-4954-a259-7217f8217f17)
+
 
 Due to the nature of the horizontal layout, if a user wants to keep visible the parent dimension value aggregations in a separate row when expanded, he would need to enable the `horizontalSummary` option for each row dimension and their children in the `pivotConfiguration`. It is only applicable for the horizontal rendering mode. There the user can specify "None"(default), "Top" and "Bottom" position..
 
