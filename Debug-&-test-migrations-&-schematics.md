@@ -38,6 +38,7 @@ If you need to test schematics changes from both `igniteui-angular` and `igniteu
 Then you need to:
  - build the entire project `npm run build:lib`
  - build schematics with `npm run build:schematics`.
+ - build the migrations (in case you need to test them) with `npm run build:migrations`
  - cwd to ./dist/igniteui-angular
  - `npm pack`
  - copy the pack (igniteui-angular-0.0.1.tgz) to the project you want to test (need to be created beforehand with `ng new`)
