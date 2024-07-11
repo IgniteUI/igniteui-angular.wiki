@@ -30,6 +30,7 @@
 | 1.3       | Martin Dragnev | November 2, 2023    | Add search list keyboard navigation and aria support   |
 | 1.4       | Ivaylo Barakov | November 8, 2023    | Update aria support      |
 | 1.5       | Martin Dragnev | November 14, 2023    | Update handling for ArrowUp/ArrowDown when the current focused element is first/last      |
+| 1.6       | Georgi Anastasov | July 11, 2024     | Add Text filter behavior |
 
 - [ ] Stefan Ivanov | Date:
 - [ ] Simeon Simeonoff | Date:
@@ -186,6 +187,17 @@ If I, as an end user, reach the maximum width of the Pinned area, I cannot pin m
 <a href="https://ibb.co/5hX5pCb"><img src="https://i.ibb.co/5hX5pCb/Move-left-pinning-disabled.png" alt="Move-left-pinning-disabled" border="0"></a>
 
 In order to be able to Move a column to the left or Pin it, I, as an end user, first have to Unpin some of the pinned column to reduce the Pinned area width.
+
+**Text Filter Behavior**
+
+When selecting items in the filter:
+
+- When one list item is selected, the Text filter is displayed as `Text filter (1)` and "Equal" is selected from the filters.
+- When two list items are selected, the Text filter is displayed as `Text filter (2)` and the "Custom filter" is selected.
+- **For three or more items, the condition changes to 'IN' and the Text filter does not display the number of conditions, as 'IN' is treated as a single condition.**
+
+![text filter](https://github.com/IgniteUI/igniteui-angular/assets/48180072/84565380-e955-4322-b740-8657606b5e4e)
+
 
 #### Values formatting
 Values in the ESF list should be formatted in the same way as values in the column itself, according to the grid `locale` property and column `pipeArgs` property values, or according to the column `formatter`. If `formatter` is available, it takes precedence. If the `formatter` formats the blank values too, the label for blank values in the ESF should be formatted accordingly.
