@@ -98,21 +98,27 @@ Data grids can still keep the old interface which will be an extension over the 
 
 #### Filter expression
 
-```ts
+```diff
 interface IFilteringExpression {
   field: string
   condition: IFilteringOperation
-  searchVal?: any
+- searchVal?: any
++ searchVal: string | number | FilteringExpressionTree
   ignoreCase?: boolean
 }
 ```
 
 ---
 
-#### FilteringExpressionsTree
+#### FilteringExpressionTree
 
-```ts
-
+```diff
+class FilteringExpressionTree {
+  logic: FilteringLogic 
++ entity?: string
++ returnFields?: string[]
+  operands: Array<Operand | FilteringExpressionTree>
+}
 ```
 
 ### Examples
