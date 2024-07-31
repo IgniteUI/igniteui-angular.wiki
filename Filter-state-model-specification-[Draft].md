@@ -8,7 +8,7 @@
       - [Filter logic](#filter-logic)
       - [Filter operation](#filter-operation)
       - [Filter expression](#filter-expression)
-      - [FilteringExpressionsTree](#filteringexpressionstree)
+      - [FilteringExpressionTree](#filteringexpressiontree)
     - [Examples](#examples)
       - [Basic serialization](#basic-serialization)
       - [Serialization with additional filter tree](#serialization-with-additional-filter-tree)
@@ -74,36 +74,72 @@ interface IFilteringOperation {
 }
 ```
 
-The main use of this mishmash of an interface is client-side filtering. The main consumer is of course the data grid
+The main use of this mishmash of an interface is client-side filtering. The main consumer is of course the data grid,
 being evident in the additional intrinsic UI state embedded in the model.
 
-This is a proposal for a more generic object that can represent an state for both client/server operations and without
+This is a proposal for a more generic object that can represent state for both client/server operations and without
 major breaking changes:
 
-```diff
-+interface BaseFilterOperation {
--interface IFilteringOperation {
+```ts
+/**
+ * The following type is the actual serialization state that would be transferred
+ */
+interface BaseFilterOperation {
+  /**
+   * The serializable name of the operation which should
+   * take place either on the front-end/back-end.
+   */
   name: string
-  isUnary: boolean
-+ logic?: FilterOperation
-- iconName: string
-- hidden?: boolean
-- logic: FilterOperation
+
+  /**
+   * Whether the operation is takes only one operand
+   */
+  isUnary?: boolean
 }
 ```
 
-Data grids can still keep the old interface which will be an extension over the proposed one.
+Then for existing data grids and/or components that exhibit client-side filtering behavior the **IFilteringOperation** will be something along the lines of:
+
+```ts
+/**
+ * The following type is client-side only and is created
+ * based on a serialized BaseFilterOperation with additional handling by data grid(s)/query builder components.
+ */
+interface IFilteringOperation extends BaseFilterOperation {
+  /**
+   * Associate an icon name for the given operation for use in the UI of a given component.
+   * Currently used by the data grid and the query builder components.
+   */
+  iconName?: string
+  /**
+   * The client-side function which should do the actual filtering.
+   *
+   * Used by the data grid(s). Since functions in JavaScript are not serializable,
+   * the grid should implement additional logic to "hydrate" the functions
+   * when receiving a serialized filter state.
+   */
+  logic?: FilterOperation
+  /**
+   * Whether the operation should be hidden in the component UI.
+   * Used by the data grid(s)
+   */
+  hidden?: boolean
+}
+```
+
+Data grids can still keep the old interface which will be an extension over the proposed one, potentially minimizing
+the amount of API breaking changes.
 
 ---
 
 #### Filter expression
 
-```diff
+```ts
 interface IFilteringExpression {
   field: string
-  condition: IFilteringOperation
-- searchVal?: any
-+ searchVal: string | number | FilteringExpressionTree
+  conditionName: string
+  searchVal: Serializable | FilteringExpressionTree
+  condition?: IFilteringOperation
   ignoreCase?: boolean
 }
 ```
@@ -114,7 +150,7 @@ interface IFilteringExpression {
 
 ```diff
 class FilteringExpressionTree {
-  logic: FilteringLogic 
+  logic: FilteringLogic
 + entity?: string
 + returnFields?: string[]
   operands: Array<Operand | FilteringExpressionTree>
