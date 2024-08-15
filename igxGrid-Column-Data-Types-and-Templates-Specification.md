@@ -36,6 +36,7 @@
 | 2.0     | Zdravko Kolev, Yoanna Ivanova      | 04/09/2021        | Currency, Percent, Datetime               |
 | 2.1     | Zdravko Kolev                      | 04/20/2021        | Update test plan                          |
 | 3.0     | Konstantin Dinev                   | 11/15/2022        | Image                                     |
+| 4.0     | Bozhidara Pachilova                | 08/15/2024        | Column editorOptions property             |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -256,6 +257,27 @@ export interface IColumnPipeArgs {
 ```html
 <igx-column dataType="date" [pipeArgs]="pipeArgs"></igx-column> 
 ```
+
+- Story 8: As a developer, I want to be able to customize the input format of the built-in cell editors without having to retemplate the entire editor cell. The `IColumnEditorOptions` interface includes a `dateTimeFormat`, property that can define this format.
+```ts
+export interface IColumnEditorOptions {
+    /** A custom or a predefined format string used for the built-in editors of date/time columns */
+    dateTimeFormat?: string;
+}
+
+const editorOptions: IColumnEditorOptions = {
+    dateTimeFormat: 'MM/dd/YYYY',
+}
+```
+```html
+<igx-column field="sampleDate" dataType="date" [editorOptions]="editorOptions"></igx-column>
+```
+
+- Story 9: As a developer, I want the default cell editors' input format to be inferred from the column's `pipeArgs.displayFormat` in case I have not set the `editorOptions.dateTimeFormat` property. The condition for this is that the `displayFormat` contains only numeric date-time parts or such that can be handled by the editors.
+
+- Story 10: As a developer, I want the default cell editors' input format, if not set through the `editorOptions.dateTimeFormat` or `pipeArgs.displayFormat` properties, to fallback to the format based on the 'grid.locale' property, or the global Angular application `LOCALE_ID`.
+
+- Story 11: As a developer, I want the defined by me cell editors' input format to be applied to the different filter inputs (quick filter, ESF, Advanced filter) in addition to the grid cell. 
 
 **End-user stories:**
 
@@ -680,6 +702,10 @@ public formatOptions = this.options;
 2. Verify that the summary rows have applied formatting based on `pipeArgs`.
 3. Verify that while editing the DateTime, Date, or Time value, it would be incremented/decremented with up/down arrow keys.
 4. Verify that the value is submitted on enter press after updating it with arrow keys.
+5. Verify `editorOptions.dateTimeFormat` is applied as input format for the default cell editor.
+6. Verify `pipeArgs.format` is applied as input format for the default cell editor if numeric and `editorOptions.dateTimeFormat` is unset.
+7. Verify the default locale format is applied as input format for the default cell editor when `editorOptions/pipeArgs` formats are unset.
+8. Verify the `editorOptions.dateTimeFormat`/`pipeArgs.format` or a locale-based input format is applied for the filtering inputs (quick filter, ESF, advanced).
 
 #### Filtering
 1. [Exce-style filtering] Verify that the value input is not editable when any Unary operands are used.
