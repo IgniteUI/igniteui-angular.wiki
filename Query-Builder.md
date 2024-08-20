@@ -221,6 +221,7 @@ export interface IFilteringOperation {
 * Should add a new 'And' group when clicking the respective 'add and' button.
 * Should add a new 'Or' group when clicking the respective 'add or' button.
 * Newly added groups should have disabled adding buttons.
+* Newly added group should have disabled 'end group' button.
 * Newly added group should have an empty entity and field inputs.
 * Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button.
 * Newly added group should be discarded when clicking the 'cancel' button of its initial condition.
@@ -238,6 +239,7 @@ export interface IFilteringOperation {
 * Third condition field should open the calendar when the column is of 'date' type.
 * Third condition field should contain editable text when the column is not of type 'date'.
 * Condition should have enabled 'commit' button only when all fields are populated.
+* A group with a single condition should have disabled 'end group' button.
 * Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
 * ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
 * The ‘commit’ button in the parent Query Builder tree should be disabled if a ‘commit’ button in a child Query Builder tree is disabled.
@@ -246,6 +248,7 @@ export interface IFilteringOperation {
 * Should not commit currently edited condition when the 'close' button is clicked.
 * Should close the condition that is currently in edit mode when the 'close' button is clicked.
 * Should add a new condition or a group to an existing group by using add buttons.
+* Should end a group when clicking its 'end group' button.
 * Should remove a condition from an existing group by using the delete icon of the respective chip.
 * Should delete the newly added group when clicking the 'close' button of its only left condition.
 * Should select/unselect a condition when its respective chip is clicked.
