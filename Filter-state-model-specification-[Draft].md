@@ -138,7 +138,8 @@ the amount of API breaking changes.
 interface IFilteringExpression {
   field: string
   conditionName: string
-  searchVal: Serializable | FilteringExpressionTree
+  searchVal: Serializable
+  searchTree?: FilteringExpressionTree
   condition?: IFilteringOperation
   ignoreCase?: boolean
 }
