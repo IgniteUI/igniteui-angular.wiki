@@ -240,6 +240,7 @@ export interface IFilteringOperation {
 * Third condition field should contain editable text when the column is not of type 'date'.
 * Condition should have enabled 'commit' button only when all fields are populated.
 * A group with a single condition should have disabled 'end group' button.
+* Test ‘in’/’not-in’ conditions.
 * Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
 * ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
 * The ‘commit’ button in the parent Query Builder tree should be disabled if a ‘commit’ button in a child Query Builder tree is disabled.
@@ -253,6 +254,9 @@ export interface IFilteringOperation {
 * Should delete the newly added group when clicking the 'close' button of its only left condition.
 * Should select/unselect a condition when its respective chip is clicked.
 * Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group.
+* Should display the ‘expand’ button only for ‘in’/’not-in’ conditions/groups.
+* Clicking on the ‘expand’ button should expand/collapse the conditions and groups defined in the ‘in’/’not-in’ condition/group.
+* The root ‘in’/’not-in’ group should not be collapsible and should not have an ‘expand’ button.
 * Selecting multiple conditions should display the (create group)/(delete filters) context menu.
 * Unselecting conditions until one selected remains should hide the (create group)/(delete filters) context menu.
 * When a condition is selected, clicking its 'edit' button should put it in edit mode.
