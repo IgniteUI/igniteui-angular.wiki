@@ -244,7 +244,7 @@ export interface IFilteringOperation {
 * Test ‘in’/’not-in’ conditions.
 * Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
 * ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
-* The ‘commit’ button of the parent query should be disabled if a child query is currently added.
+* The ‘commit’ button of the parent query should be disabled if a child query is currently added and not committed.
 * The 'commit' button of the parent query should remain enabled if the child query is edited.
 * Clicking on the parent query 'commit' button should apply all child committed changes and discard all uncommitted changes.
 * Should commit currently edited condition when the 'commit' button is clicked.
