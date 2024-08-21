@@ -212,6 +212,7 @@ export interface IFilteringOperation {
 * Should display a message, 'and' and 'or' buttons and if there is no expression tree in Query Builder. 
 * Should show/hide initial adding buttons depending on the expression tree value.
 * Should display correct inputs according to the expression tree when it is set initially.
+* All nested queries initially should be displayed as collapsed.
 * Entity select should have correct items based on Query Builder entity input.
 * Fields drop-down should have correct items based on Query Builder entity input.
 * 'And' and 'Or' groups should have correct operator lines.
@@ -243,7 +244,9 @@ export interface IFilteringOperation {
 * Test ‘in’/’not-in’ conditions.
 * Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
 * ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
-* The ‘commit’ button in the parent Query Builder tree should be disabled if a ‘commit’ button in a child Query Builder tree is disabled.
+* The ‘commit’ button of the parent query should be disabled if a child query is currently added.
+* The 'commit' button of the parent query should remain enabled if the child query is edited.
+* Clicking on the parent query 'commit' button should apply all child committed changes and discard all uncommitted changes.
 * Should commit currently edited condition when the 'commit' button is clicked.
 * Should correctly filter by string, number, date and boolean columns through UI.
 * Should not commit currently edited condition when the 'close' button is clicked.
