@@ -290,4 +290,5 @@ export interface IFilteringOperation {
 #### Localization
 * Should correctly localize all Query Builder related strings.
 
-
+#### Overlay Settings
+* Should respect the overlay settings set in the component.
