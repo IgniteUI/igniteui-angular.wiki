@@ -235,7 +235,7 @@ export interface IFilteringOperation {
 * Should scroll to the expression when entering its edit mode.
 * Should keep the context menu in view when scrolling the expressions container.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators).
-* The first condition field/dropdown should contain only filterable columns.
+* The first condition field/dropdown should contain proper items based on the selected entity.
 * Second condition field/dropdown should contain operators based on the column's datatype.
 * Third condition field should open the calendar when the column is of 'date' type.
 * Third condition field should contain editable text when the column is not of type 'date'.
