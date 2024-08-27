@@ -94,7 +94,7 @@ Query Builder provides means for operating with complex filters by creating or e
 * As an end user, I want to be able to clear all created filters.
 * As an end user, I want to be able to apply all created filters. 
 * As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
-* (NEW) As an end user, I want to be able to select the entity on whose fields I want to apply filtering.
+* (NEW) As an end user, I want to be able to select the entity whose fields I want to apply filtering on.
 * (NEW) As an end user, I want to be able to select which fields the query should return.
 * (NEW) As an end user, I want to be able to easily select to return all fields.
 * (NEW) As an end user, I want to be warned that all conditions would be cleared on switching the selected entity and be provided with an option to cancel/confirm this change.
@@ -133,9 +133,9 @@ The developer could customize the header by specifying a different title and/or 
 </igx-query-builder>
 ```
 
-### Entities
+### Entities (NEW)
 
-The developer can define the entities whose fields all further operations would be applied on. An **entity** is represented by its _name_ and its collection of _fields_.
+The developer can define the entities whose fields all further operations would be applied on via the Query Builder's **entities** input. An **entity** is represented by its _name_ and its collection of _fields_.
 
 ```typescript
 export interface EntityType {
@@ -152,7 +152,7 @@ This can be done via the `fields` property with the following interface:
 
 ```typescript
 
-export interface FieldType {
+export interface FieldType { (UPDATED)
     /** The label of the data field */
     label?: string;
     /** The name of the data field */
@@ -173,7 +173,7 @@ export interface FieldType {
     formatter(value: any, rowData?: any): any;
 }
 ```
-### Expressions Tree
+### Expressions Tree (UPDATED)
 
 The developer can set the initial expressions tree, or get the one modified by the user, by the expressionsTree property with the following interface:
 
@@ -181,13 +181,17 @@ The developer can set the initial expressions tree, or get the one modified by t
 export interface IExpressionTree {
     filteringOperands: (IExpressionTree | IFilteringExpression)[];
     operator: FilteringLogic;
-    fieldName?: string;
+    field?: string;
+    entity?: string;
+    returnFields?: string[];
 }
 
-export declare interface IFilteringExpression {
-    fieldName: string;
-    condition: IFilteringOperation;
-    searchVal?: any;
+export declare interface IFilteringExpression { (UPDATED)
+    field: string;
+    condition?: IFilteringOperation;
+    conditionName: string;
+    searchVal?: Serializable;
+    searchTree?: IExpressionTree;
     ignoreCase?: boolean;
 }
 
@@ -215,20 +219,20 @@ export interface IFilteringOperation {
 
 ### IgxQueryBuilderComponent
 
-#### Options
+#### Options (UPDATED)
 
 |Name|Description|Type|
 |--|--|--|
+| entities | An array of entities to select fields from. Contains information about the entity's name and fields. | EntityType[] |
 | fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | FieldType[] |
 | expressionTree | Gets/Sets the displayed expressions tree. | IExpressionTree |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
-| displayDensity  | Gets\Sets the display density. | DisplayDensity \| string |
 | resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
 
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| expressionTreeChange | Emitted when condition, field, operand, value is changed. | no | - |
+| expressionTreeChange | Emitted when entity, condition, field, operand, value is changed. | no | - |
 
 ### IgxQueryBuilderHeaderComponent
 
@@ -239,6 +243,25 @@ export interface IFilteringOperation {
 | title | Sets the title displayed in the header. | string |
 | showLegend | Determines whether the legend items are displayed or not. Defaults to true. | boolean |
 | resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
+
+### IgxQueryBuilderTreeComponent
+
+#### Options (UPDATED)
+
+|Name|Description|Type|
+|--|--|--|
+| entities | An array of entities to select fields from. Contains information about the entity's name and fields. | EntityType[] |
+| parentExpression| | |
+| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | FieldType[] |
+| expressionTree | Gets/Sets the displayed tree. | IExpressionTree |
+| locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
+| resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
+
+#### Events
+|Name|Description|Cancelable|Parameters|
+|--|--|--|--|
+| expressionTreeChange | Emitted when entity, condition, field, operand, value is changed. | no | - |
+| inEditModeChange| Emitted when the expression item's inEditMode changes. | no | - |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
