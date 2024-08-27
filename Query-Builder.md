@@ -14,16 +14,25 @@
 **CodeX**
 
 **Developer Name**
+- Dimitar Dimitrov
+- Mike Cherkasov
+- Teodosia Hristodorova
+- Ivan Petrov
 
 **Designer Name**
+- Simeon Simeonov
+- Marin Popov
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
-- [ ] Design Manager Name | Date: 
+- [ ] Dimitar Dimitrov | Date:
+- [ ] Mike Cherkasov | Date:
+- [ ] Simeon Simeonov | Date: 
 
 ### Signed off by
-- [ ] Product Owner Name | Date: 
-- [ ] Platform Architect Name | Date: 
+- [ ] Radoslav Mirchev | Date: 
+- [ ] Damyan Petev | Date: 
+- [ ] Radoslav Karaivanov | Date: 
+- [ ] Stamen Stoychev | Date: 
 
 ## Revision History
 
@@ -31,6 +40,8 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Names of Developers and Designers  | Date              |                                           |
 |1.1      | Teodosia Hristodorova              | Aug 20, 2024      | Add test scenarios                        |
+|1.2      | Galina Edinakova                   | Aug 27, 2024      | Update spec to reflect the addition of 
+                                                                     features required to support queries and subqueries.|
 
 ## <a name='overview'>1. Overview</a>
 
