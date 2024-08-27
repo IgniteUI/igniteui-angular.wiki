@@ -112,7 +112,7 @@ Query Builder provides means for operating with complex filters by creating or e
 > ** End-to-end user experience[prototype](www.example.com)
 > ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
 
-3.2. Developer Experience 
+3.2. Developer Experience (UPDATED)
 
 The simple Query Builder component could be defined like this: 
 
@@ -173,12 +173,12 @@ export interface FieldType { (UPDATED)
     formatter(value: any, rowData?: any): any;
 }
 ```
-### Expressions Tree (UPDATED)
+### Expressions Tree
 
 The developer can set the initial expressions tree, or get the one modified by the user, by the expressionsTree property with the following interface:
 
 ```typescript
-export interface IExpressionTree {
+export interface IExpressionTree { (UPDATED)
     filteringOperands: (IExpressionTree | IFilteringExpression)[];
     operator: FilteringLogic;
     field?: string;
@@ -244,9 +244,9 @@ export interface IFilteringOperation {
 | showLegend | Determines whether the legend items are displayed or not. Defaults to true. | boolean |
 | resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
 
-### IgxQueryBuilderTreeComponent
+### IgxQueryBuilderTreeComponent (NEW)
 
-#### Options (UPDATED)
+#### Options
 
 |Name|Description|Type|
 |--|--|--|
