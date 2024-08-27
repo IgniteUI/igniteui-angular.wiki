@@ -56,6 +56,7 @@ Query Builder provides means for operating with complex filters by creating or e
 5. The filter operands must correspond to the type of data being filtered.
 6. The query builder must show whether AND or OR logic is applied to a group.
 7. The query builder must output an object representing the currently applied expression.
+8. The query builder should allow selecting an entity 
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -67,7 +68,9 @@ Query Builder provides means for operating with complex filters by creating or e
 * As a developer, I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
 * As a developer, I want to create custom filtering conditions.
 * As a developer, I want to be able to set display density for the Query Builder.
-* As a developer, I want to change the title and show/hide the legend, so that I can customize the header of the component
+* As a developer, I want to change the title and show/hide the legend, so that I can customize the header of the component.
+* (NEW) As a developer, I want to have the option to pass fields from different entities to the Query Builder.
+* (NEW) As a developer, I want to choose which fields from a selected entity should be returned by the query.
 
 **End-user stories:**
 
@@ -90,6 +93,13 @@ Query Builder provides means for operating with complex filters by creating or e
 * As an end user, I want to be able to clear all created filters.
 * As an end user, I want to be able to apply all created filters. 
 * As an end user, I want to be able to quickly remove a filter condition using a clear icon in the filter chip.
+* (NEW) As an end user, I want to be able to select the entity on whose fields I want to apply filtering.
+* (NEW) As an end user, I want to be able to select which fields the query should return.
+* (NEW) As an end user, I want to be able to easily select to return all fields.
+* (NEW) As an end user, I want to be warned that all conditions would be cleared on switching the selected entity and be provided with an option to cancel/confirm this change.
+* (NEW) As an end user, I want to be able to easily create sub-queries.
+* (NEW) As an end user, I want to be able to identify subqueries without having to put the condition in edit mode.
+
 
 ## <a name='functionality'>3. Functionality</a>
 
