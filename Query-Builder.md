@@ -104,15 +104,15 @@ Query Builder provides means for operating with complex filters by creating or e
 The simple Query Builder component could be defined like this: 
 
 ```html
-<igx-query-builder [displayDensity]="this.density"
-    [fields]="this.fields">
+<igx-query-builder
+    [entities]="this.entities">
 </igx-query-builder>
 ```
 
 The developer could customize the header by specifying a different title and/or hiding the legend using the IgxQueryBuilderHeaderComponent.
 
 ```html
-<igx-query-builder [fields]="this.fields">
+<igx-query-builder [entities]="this.entities">
     <!-- Custom header -->
     <igx-query-builder-header [title]="'Custom title'"
         [showLegend]="false">
