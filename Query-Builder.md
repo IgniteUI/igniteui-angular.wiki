@@ -56,7 +56,7 @@ Query Builder provides means for operating with complex filters by creating or e
 5. The filter operands must correspond to the type of data being filtered.
 6. The query builder must show whether AND or OR logic is applied to a group.
 7. The query builder must output an object representing the currently applied expression.
-8. The query builder should allow selecting an entity 
+8. (NEW) The query builder should allow selecting from multiple entities (tables).
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -71,6 +71,7 @@ Query Builder provides means for operating with complex filters by creating or e
 * As a developer, I want to change the title and show/hide the legend, so that I can customize the header of the component.
 * (NEW) As a developer, I want to have the option to pass fields from different entities to the Query Builder.
 * (NEW) As a developer, I want to choose which fields from a selected entity should be returned by the query.
+* (NEW) As a developer, I want to be able to customize/template the search value input.
 
 **End-user stories:**
 
@@ -99,6 +100,8 @@ Query Builder provides means for operating with complex filters by creating or e
 * (NEW) As an end user, I want to be warned that all conditions would be cleared on switching the selected entity and be provided with an option to cancel/confirm this change.
 * (NEW) As an end user, I want to be able to easily create sub-queries.
 * (NEW) As an end user, I want to be able to identify subqueries without having to put the condition in edit mode.
+* (NEW) As an end user, I want to be able to show & hide sub-queries' inner conditions.
+* (NEW) As an end user, I want to be able to
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -130,6 +133,17 @@ The developer could customize the header by specifying a different title and/or 
 </igx-query-builder>
 ```
 
+### Entities
+
+The developer can define the entities whose fields all further operations would be applied on. An **entity** is represented by its _name_ and its collection of _fields_.
+
+```typescript
+export interface EntityType {
+    name: string;
+    fields: FieldType[];
+}
+```
+
 ### Fields
 
 The developer can define the fields to be filtered as well as their data type, label, filtering operands. If not specified, default filtering operands are set based on the data type.
@@ -139,6 +153,8 @@ This can be done via the `fields` property with the following interface:
 ```typescript
 
 export interface FieldType {
+    /** The label of the data field */
+    label?: string;
     /** The name of the data field */
     field: string;
     /** The displayed text for the field. If not set, the field is used. */
