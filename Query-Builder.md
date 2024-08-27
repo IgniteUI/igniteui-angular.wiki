@@ -40,8 +40,8 @@
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Names of Developers and Designers  | Date              |                                           |
 |1.1      | Teodosia Hristodorova              | Aug 20, 2024      | Add test scenarios                        |
-|1.2      | Galina Edinakova                   | Aug 27, 2024      | Update spec to reflect the addition of 
-                                                                     features required to support queries and subqueries.|
+|1.2      | Galina Edinakova                   | Aug 27, 2024      | Update spec to reflect the addition of    |
+|         |                                    |                   | features required to support queries and subqueries.|
 
 ## <a name='overview'>1. Overview</a>
 
