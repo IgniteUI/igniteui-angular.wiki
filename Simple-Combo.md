@@ -56,6 +56,7 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
 6. The simple combo should support the three display densities.
 7. The simple combo should be themeable.
 8. The simple combo should work with form validation rules.
+9. The simple combo should handle initial states gracefully without showing the clear icon unless a value is selected.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -96,7 +97,12 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 
 > **Describe any special localization requirements such as the number of localizable strings, regional formats**
 
-3.4. Keyboard Navigation
+3.4 Specific Functional Behavior
+
+- Behavior in Required Forms: When the igx-simple-combo is part of a reactive form and marked as required, the clear icon will only appear once a value has been selected. Initial states will not show the icon, ensuring consistency with form validation.
+- Empty Objects as Values: If the value is set to an empty object ({}), the clear icon will be displayed. This indicates that an object (even if empty) is currently selected, aligning with the component’s design to provide a clear indication of the current state.
+
+3.5. Keyboard Navigation
 
 |Keys|Description|
 |----|-----------|
@@ -172,11 +178,11 @@ The dropdown item container has `aria-activedescendant` attribute to identify th
 
 ## <a name='assumptions-and-limitations'>7. Assumptions and Limitations</a>
 When the combo is bound to a remote service and there is a predefined selection, be aware of the following:
-
   - the input of the combo will remain blank until the requested data is not loaded.
 
 When the combo is used in template/reactive forms, be aware of the following:
   - if the simple combobox is bound via `ngModel` or `formControl` and the `required` validator is applied, `null, undefined, ''` values cannot be selected.
+  - in non-required scenarios or when used as a standalone component (not part of a form), the component will display the clear icon if there is not initially selected value.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
