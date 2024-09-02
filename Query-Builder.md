@@ -65,7 +65,7 @@ Query Builder provides means for operating with complex filters by creating or e
 * As a developer, I want to be able to define the initial state of the Query Builder expression tree.
 * As a developer, I want to be able to clear the applied filtering expression programmatically.
 * As a developer, I want to be able to specify the operands applicable for a field corresponding to the type of data of that field.
-* As a developer, I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean).
+* As a developer, I want to have preset option for the type of filters that I can apply on data (numeric, string, boolean, date).
 * As a developer, I want to create custom filtering conditions.
 * As a developer, I want to be able to set display density for the Query Builder.
 * As a developer, I want to change the title and show/hide the legend, so that I can customize the header of the component.
