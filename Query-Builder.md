@@ -101,7 +101,6 @@ Query Builder provides means for operating with complex filters by creating or e
 * (NEW) As an end user, I want to be able to easily create sub-queries.
 * (NEW) As an end user, I want to be able to identify subqueries without having to put the condition in edit mode.
 * (NEW) As an end user, I want to be able to show & hide sub-queries' inner conditions.
-* (NEW) As an end user, I want to be able to
 
 
 ## <a name='functionality'>3. Functionality</a>
