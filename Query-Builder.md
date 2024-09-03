@@ -132,6 +132,16 @@ The developer could customize the header by specifying a different title and/or 
 </igx-query-builder>
 ```
 
+The developer could customize the search value input using the IgxQueryBuilderSearchValueTemplateDirective.
+
+```html
+<igx-query-builder [entities]="this.entities">
+    <ng-template igxQueryBuilderSearchValue>
+        <span>Custom Search Value</span>
+    </ng-template>
+</igx-query-builder>
+```
+
 ### Entities (NEW)
 
 The developer can define the entities whose fields all further operations would be applied on via the Query Builder's **entities** input. An **entity** is represented by its _name_ and its collection of _fields_.
@@ -223,7 +233,6 @@ export interface IFilteringOperation {
 |Name|Description|Type|
 |--|--|--|
 | entities | An array of entities to select fields from. Contains information about the entity's name and fields. | EntityType[] |
-| fields  | An array of fields to be filtered. Contains information about  label, field, type, operands. | FieldType[] |
 | expressionTree | Gets/Sets the displayed expressions tree. | IExpressionTree |
 | locale | Locale settings for the component. If this locale is not set, its value to be determined based on the global Angular application LOCALE_ID. | string |
 | resourceStrings | Gets/sets the resource strings. | IQueryBuilderResourceStrings |
@@ -231,7 +240,7 @@ export interface IFilteringOperation {
 #### Events
 |Name|Description|Cancelable|Parameters|
 |--|--|--|--|
-| expressionTreeChange | Emitted when entity, condition, field, operand, value is changed. | no | - |
+| expressionTreeChange | Emitted when entity, return fields, condition, field, operand, value is changed. | no | - |
 
 ### IgxQueryBuilderHeaderComponent
 
