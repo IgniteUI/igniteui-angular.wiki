@@ -297,10 +297,6 @@ export interface IFilteringOperation {
 * Should display an alert dialog when the entity is changed.
 * Should reset all fields and conditions when the entity is changed.
 * Should have correct fields based on the selected entity.
-* Should scroll the adding buttons into view when the add icon of a chip is clicked.
-* Should scroll the newly added expression into view when the respective add button is clicked.
-* Should scroll to the expression when entering its edit mode.
-* Should keep the context menu in view when scrolling the expressions container.
 * Each condition field should be enabled only if the field on its left is populated. (except for unary operators).
 * The first condition field/dropdown should contain proper items based on the selected entity.
 * Second condition field/dropdown should contain operators based on the column's datatype.
