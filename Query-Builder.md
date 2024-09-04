@@ -109,7 +109,7 @@ Query Builder provides means for operating with complex filters by creating or e
 3.1. End-User Experience 
 > ** Integration scenarios or functionality with other features/components [prototype](www.example.com)
 > ** End-to-end user experience[prototype](www.example.com)
-> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](www.example.com)
+> ** Prepared design files for styling e.g. interplay with features and light/dark variants [design hand-off](https://www.figma.com/design/WoAgtVUe0C2dHN3W7xiG4k/branch/yITSB0vy2lgpaS6bHkyQQt/Query-Builder?node-id=2075-453&t=TJp32rvpOzjODkb6-0)
 
 3.2. Developer Experience (UPDATED)
 
