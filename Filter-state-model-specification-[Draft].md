@@ -154,7 +154,10 @@ class FilteringExpressionTree {
   logic: FilteringLogic
 + entity?: string
 + returnFields?: string[]
-  operands: Array<Operand | FilteringExpressionTree>
+- operands: Array<Operand | FilteringExpressionTree>
++ operands?: Array<Operand | FilteringExpressionTree>
++ operand?: Array<Operand>
++ tree?: Array<FilteringExpressionTree>
 }
 ```
 
