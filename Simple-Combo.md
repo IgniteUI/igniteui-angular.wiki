@@ -80,6 +80,7 @@ Check `igxCombo` [spec](https://github.com/IgniteUI/igniteui-angular/wiki/IgxCom
  - Story 7: As an end-user, I want to click a value, so that I can select it and close the dropdown to continue with the rest of the form.
  - Story 8: As an end-user, I expect that if I click the selected value, it will stay selected and the dropdown will close allowing me to continue with the rest of the form.
  - Story 9: As an end-user, I want the dropdown menu to open whenever I interact with the value in the editor, be it by typing, deleting characters or clearing the whole value using the clear icon.
+ - Story 10: As an end-user, I want the value I typed to be automatically selected if it matches an available value when I press the Tab key, so I can quickly move to the next form field without extra actions.
 
 ## <a name='functionality'>3. Functionality</a>
 
@@ -102,13 +103,16 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 - Behavior in Required Forms: When the igx-simple-combo is part of a reactive form and marked as required, the clear icon will only appear once a value has been selected. Initial states will not show the icon, ensuring consistency with form validation.
 - Empty Objects as Values: If the value is set to an empty object ({}), the clear icon will be displayed. This indicates that an object (even if empty) is currently selected, aligning with the component’s design to provide a clear indication of the current state.
 
+- Tab Key Value Selection: The combo allows users to select a valid value by pressing the Tab key. If the typed value matches an existing item in the combo's data source, it is automatically selected when the user presses Tab. If no match exists, the combo will close without selecting any value. This streamlines user experience by allowing them to proceed without additional input actions like pressing Enter or clicking outside the input field.
+
 3.5. Keyboard Navigation
 
 |Keys|Description|
 |----|-----------|
-|  Enter  | Select the focused value and close the dropdown  |
+|  Enter  |  Select the focused value and close the dropdown  |
 |  Enter  |  While the user is typing in the input select the first item in the list  |
-|  Space  | Select the focused value in the dropdown without closing it  |
+|  Space  |  Select the focused value in the dropdown without closing it  |
+|  Tab    |  If the typed value matches a combo item, it selects that item and closes the dropdown; otherwise, the dropdown closes without selecting a value  |
 
 ## <a name='public-api'>4. Public API</a>
 ### Properties
