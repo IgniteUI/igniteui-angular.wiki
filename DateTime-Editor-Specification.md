@@ -42,6 +42,7 @@
 | 1.1     | Boris Penkov   | March 23, 2020 | API; User and Developer Stories |
 | 1.2     | Boris Penkov   | March 30, 2020 | Update API |
 | 1.3     | Bozhidara Pachilova   | April 12, 2024 | Update Custom input formats |
+| 1.4     | Bozhidara Pachilova   | October 16, 2024 | Add defaultFormatType property |
 
 ## <a name='overview'>1. Overview</a>
 |GitHub|Milestone|Issue#|Name
@@ -216,7 +217,8 @@ Incrementing/decrementing the date/time section where the cursor currently is vi
 | maxValue | Sets the maximum value required for the editor to remain valid. | string / Date |
 | isSpinLoop | Loop over the currently spun segment. | boolean |
 | promptChar | Defines the empty characters in the mask. | string |
-| locale | Locale settings used in displayFormat. | string |  
+| locale | Locale settings used in displayFormat. | string |
+| defaultFormatType | Defines the date parts for editing in the default format. | `'date' \| 'time' \| 'dateTime'` |  
 
 ### Methods
 
