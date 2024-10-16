@@ -165,6 +165,9 @@ All user stories must be satisfied.
 - Custom date display format
     - The `IgxTimePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
+    - In case the `inputFormat` property is not set, the applied input format of the underlying editor is inferred from `displayFormat`, if set and if it contains only numeric date-time parts.
+    - The input and display formats are adjusted based on the locale. For instance, day period time part (AM/PM or a/p) would not be displayed for locales that do not require it.
+
 - Time Validation (min/max check) 
     - Min and max values can be set which can configure the validity of the picker. In that case the picker's UI will display only the time parts that are within the min-max range. If a time span that is outside of the specified range is written in the editable editor, the picker will become invalid after blurring (by default).
 
@@ -295,6 +298,9 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 15: Should spin over time portions with the spinDelta value.
 * Scenario 16: When setting the spinDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`.
 * Scenario 17: When spinLoop enabled in 12-hour format iterating over hours should loop from "11PM" to "12AM".
+* Scenario 18: Should apply an input format on the editor as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
+* Scenario 19: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
+
 
 **Rendering**
 
