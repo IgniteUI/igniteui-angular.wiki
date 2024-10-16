@@ -153,6 +153,7 @@ All user stories must be satisfied.
 
 - Custom date/time display format 
     - The `IgxDateTimeEditor` uses Angular's [DatePipe](https://angular.io/api/common/DatePipe) which allows it to support pre-defined format options, such as `shortDate` and `longDate`. It can also accept a constructed format string using characters supported by `DatePipe`, e.g. `EE/MM/yyyy`.
+- In case the `inputFormat` property is not set, the applied input format of the underlying editor is inferred from `displayFormat`, if set and if it contains only numeric date-time parts.
 
 3.1. End-User Experience 
 
@@ -254,6 +255,9 @@ Incrementing/decrementing the date/time section where the cursor currently is vi
     * Full month name – MMMM / January
     * Short day name – EEE / Mon
     * Full day name – EEEE / Monday
+* Scenario 2: Should apply an input format as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
+* Scenario 3: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
+* Scenario 4: Should set the default input format as per the `defaultFormatType` property and according to the locale.
 
 **Properties/attributes**
 
