@@ -298,9 +298,6 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 15: Should spin over time portions with the spinDelta value.
 * Scenario 16: When setting the spinDelta to an invalid value, it should default to `{hours: 1, minutes: 1, seconds: 1}`.
 * Scenario 17: When spinLoop enabled in 12-hour format iterating over hours should loop from "11PM" to "12AM".
-* Scenario 18: Should apply an input format on the editor as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
-* Scenario 19: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
-
 
 **Rendering**
 
@@ -310,6 +307,8 @@ The Time Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 4: When in dialog mode, the selected time should be displayed in the dialog header.
 * Scenario 5: When disabled the 'disabled' class is applied to the input.
 * Scenario 6: All aria attributes should be applied correctly.
+* Scenario 7: Should apply an input format on the editor as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
+* Scenario 8: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
 
 **API**
 
