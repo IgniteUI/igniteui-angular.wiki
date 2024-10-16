@@ -148,6 +148,8 @@ All user stories must be satisfied.
 - Custom date format
     - The `IgxDatePicker` makes use of [IgxDateTimeEditor](https://github.com/IgniteUI/igniteui-angular/wiki/DateTime-Editor-Specification) which allows passing in of display format based on Angular [DatePipe](https://angular.io/api/common/DatePipe)'s standards.
     - Custom formatting can be applied using the `inputFormat` property.
+    - In case the `inputFormat` property is not set, the applied input format of the underlying editor is inferred from `displayFormat`, if set and if it contains only numeric date-time parts.
+
 - Date Validation (min/max check) 
     - Min and max values can be set which can configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date that is outside of the specified range is written in the editable editor, the picker model (if bound), will become invalid after blurring (by default).
 
@@ -294,6 +296,8 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 7: When in dropdown mode an overlay with dropdown is shown/hidden on opening/closing.
 * Scenario 8: When in dropdown mode the dropdown opens below the input by default if there is enough space and above otherwise.
 * Scenario 9: All ARIA attributes should be applied correctly.
+* Scenario 10: Should apply an input format on the editor as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
+* Scenario 11: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
 
 **API**
 
