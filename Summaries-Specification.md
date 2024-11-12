@@ -54,6 +54,7 @@
 * be able to modify/edit/delete the "default summaries", so that they fit my specific needs.
 * provide UI to enable the user to see the summaries per column per type of summary. The UI is visible only if summaries are switched on.
 * provide UI to enable the user to **switch on and off summaries** per column per summary function.
+* specify which summaries are hidden per column using a simple property (`disabledSummaries`), so I can selectively control the display of summaries without extensive customization.
 * have global grid summaries UI **positioned** bottom fixed above the pager and above the horizontal scroll.
 ![](https://i.ibb.co/5hq6Hk8/Grid-with-Summaries.png)
 * have per-data-island summaries positioned within the **tree grid** / **grouped flat grid** body at the end of the data island.
@@ -68,12 +69,13 @@ As a user, I want to:
 
 * to toggle on and off specific summaries of a single column, or the entire grid.
 * summaries to be relevant to the type of data per column (numeric, string, data).
-* The summary of the column to be a function of all column values, even if paging is applied.
+* the summary of the column to be a function of all column values, even if paging is applied.
 * a summary result of a column shows a label and a value. And is positioned at the appropriate location below corresponding column data in a summary UI.
 * summaries to be displayed in a table layout.
 * that if a column is moving the summaries move accordingly.
 * that editing a cell will automatically update the total summaries.
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
+* ability to toggle the visibility of specific summaries (e.g., 'Min', 'Max', 'Count') for a single column directly without additional coding.
 * that sorting will not change the summaries values.
 * that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
@@ -115,6 +117,7 @@ As a user, I want to:
 * The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
 * Templated columns don’t have a summary result if enabled on the column.
 * When the rows are grouped the summary provides access only to the grouped data, not to the whole data
+* The `disabledSummaries` property in allows developers to exclude specific summary types (e.g., 'Min', 'Max', 'Count') from displaying within the grid’s summary row for a column.
 * Default column type pipes and locale should also apply to summary results, unless specifically specified by a custom summary by defining a `defaultFormatting: false` for the custom summary result.
 
 ![](https://i.ibb.co/N3xbRr2/Summaries-Defined.png)
@@ -191,7 +194,7 @@ Data Type | Function | Excel Function |
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-|  |  |  |  |  |
+| `disabledSummaries` | Excludes specified summary operands from display for a column. Accepts an array of strings representing summary types to hide (e.g., `['Min', 'Max']`). | `string[]` | `[]` | `['Min', 'Max', 'Count']`, etc. |
 
 ### Methods
 
@@ -230,7 +233,10 @@ Data Type | Function | Excel Function |
 	- Date – Count, Earliest, Latest
 	- Boolean – Count
 	- String – Count
+* Verify that setting disabledSummaries hides specified summaries for a column upon initialization.
+* Ensure that modifying disabledSummaries at runtime updates displayed summaries without a page reload.
 * Adding of custom Summary
+* Confirm that custom summary types in disabledSummaries are hidden as expected.
 * Summaries when there are empty values in the cells
 * Disable/Enable summary for only one column which has(Summary row should be hidden/shown)
 * Should be able to change 'hasSummary' property runtime and to recalculate grid sizes correctly
