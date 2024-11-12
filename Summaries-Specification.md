@@ -75,7 +75,7 @@ As a user, I want to:
 * that if a column is moving the summaries move accordingly.
 * that editing a cell will automatically update the total summaries.
 * that hiding/deleting/modifying a column will hide/delete/modify its total summaries accordingly.
-* ability to toggle the visibility of specific summaries (e.g., 'Min', 'Max', 'Count') for a single column directly without additional coding.
+* ability to toggle the visibility of specific summaries (e.g., 'min', 'max', 'count') for a single column directly without additional coding.
 * that sorting will not change the summaries values.
 * that when multiple summaries stack at the end of data island, there is a clear visual indication where one group of summaries ends and another one begins.
 ![](https://i.ibb.co/6yxXDdW/Tree-Grid-with-Summaries.png)
@@ -117,7 +117,7 @@ As a user, I want to:
 * The height of summary rows are defined below ordered from top to bottom by display densities: comfortable, cosy, compact (summaries width match the width of the column they belong to)
 * Templated columns don’t have a summary result if enabled on the column.
 * When the rows are grouped the summary provides access only to the grouped data, not to the whole data
-* The `disabledSummaries` property in allows developers to exclude specific summary types (e.g., 'Min', 'Max', 'Count') from displaying within the grid’s summary row for a column.
+* The `disabledSummaries` property in allows developers to exclude specific summary types (e.g., 'min', 'max', 'count') from displaying within the grid’s summary row for a column.
 * Default column type pipes and locale should also apply to summary results, unless specifically specified by a custom summary by defining a `defaultFormatting: false` for the custom summary result.
 
 ![](https://i.ibb.co/N3xbRr2/Summaries-Defined.png)
@@ -194,7 +194,7 @@ Data Type | Function | Excel Function |
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| `disabledSummaries` | Excludes specified summary operands from display for a column. Accepts an array of strings representing summary types to hide (e.g., `['Min', 'Max']`). | `string[]` | `[]` | `['Min', 'Max', 'Count']`, etc. |
+| `disabledSummaries` | Excludes specified summary operands from display for a column. Accepts an array of strings representing summary types to hide (e.g., `['min', 'max', 'count']`). | `string[]` | `[]` | `['min', 'max', 'count']`, etc. |
 
 ### Methods
 
