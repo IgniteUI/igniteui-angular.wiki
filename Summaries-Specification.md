@@ -194,7 +194,7 @@ Data Type | Function | Excel Function |
 
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
-| `disabledSummaries` | Excludes specified summary operands from display for a column. Accepts an array of strings representing summary types to hide (e.g., `['min', 'max', 'count']`). | `string[]` | `[]` | `['min', 'max', 'count']`, etc. |
+| `disabledSummaries` | Excludes specified summary operands from display for a column. Accepts an array of strings representing summary keys to hide (e.g., `['min', 'max', 'count']`). | `string[]` | `[]` | `['min', 'max', 'count']`, etc. |
 
 ### Methods
 
