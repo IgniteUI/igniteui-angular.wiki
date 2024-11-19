@@ -14,12 +14,13 @@
 
 ## <a name='revision-history'>1. Revision History</a>
 
-| Version   | User              | Date              | Notes                          |
-| --------: | ----------------- | ----------------- | ------------------------------ |
-| 0.1       | Stanka Bozalieva  | Oct 5, 2018       | Initial draft                  |
-| 0.2       | Stefan Ivanov     | Oct 9, 2019       | Update - in progress           |
-| 1.0       | Zdravko Kolev     | Nov 7, 2019       | Add Test plan                  |
-| 2.0       | Zdravko Kolev     | Feb 1, 2021       | Update Accessibility section   |
+| Version   | User              | Date               | Notes                                        |
+| --------: | ----------------- | ------------------ | -------------------------------------------- |
+| 0.1       | Stanka Bozalieva  | Oct 5, 2018        | Initial draft                                |
+| 0.2       | Stefan Ivanov     | Oct 9, 2019        | Update - in progress                         |
+| 1.0       | Zdravko Kolev     | Nov 7, 2019        | Add Test plan                                |
+| 2.0       | Zdravko Kolev     | Feb 1, 2021        | Update Accessibility section                 |
+| 3.0       | Riva Ivanova      | Nov 19, 2024       | Update Option, Events, Keyboard navigation   |
 
 
 A carousel component is used to browse a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
@@ -114,27 +115,32 @@ The end user interface consists of:
 * `pause` - Should the carousel stop playing on user interaction. Defaults to `true`.  
 * `interval` - The amount of time in milliseconds between slides transition. 
 * `navigation` - Controls should the carousel render the left/right navigation buttons. Defaults to `true`. 
+* `indicators` -  Controls whether the carousel should render the indicators. Defaults to `true`. 
+* `vertical` -  Controls whether the carousel has vertical alignment. Defaults to `false`. 
 * `total` - The number of slides the carousel currently has.  
 * `current` - The index of the slide currently showing. 
 * `isPlaying` - Returns whether the carousel is paused/playing. 
 * `isDestroyed` - If the carousel is destroyed (`ngOnDestroy` was called).
+* `maximumIndicatorsCount` - Controls the maximum indexes that can be shown. Default value is `10`.
+* `indicatorsOrientation` - Gets/sets the display mode of carousel indicators. Type `CarouselIndicatorsOrientation`. It can be `start` or `end`. Default value is `end`.
+* `animationType` - Gets/sets the animation type of carousel. Type `CarouselAnimationType`. Default value is `slide`.
 
 ### Events
-* `onSlideChanged` - Emitted on slide change.
-* `onSlideAdded` - Emitted when a slide is being added to the carousel.
-* `onSlideRemoved` - Emitted whe a slide is being removed from the carousel.
-* `onCarouselPaused` - Emitted when the carousel is pausing.
-* `onCarouselPlaying` - Emitted when the carousel starts/resumes playing.
+* `slideChanged` - Emitted on slide change.
+* `slideAdded` - Emitted when a slide is being added to the carousel.
+* `slideRemoved` - Emitted whe a slide is being removed from the carousel.
+* `carouselPaused` - Emitted when the carousel is pausing.
+* `carouselPlaying` - Emitted when the carousel starts/resumes playing.
 
 ### Methods
-* `play()` - Emits `onCarouselPlaying` event and starts the transition between slides.
-* `stop()` - Emits `onCarouselPaused` event and stops the transition between slides.
-* `prev()` - Switches to the previous slide. Emits `onSlideChanged` event.
-* `next()` - Switches to the next slide. Emits `onSlideChanged` event.
-* `add(slide: IgxSlide)` - Adds a slide to the carousel. Emits `onSlideAdded` event.
-* `remove(slide: IgxSlide)` - Removes an existing slide from the carousel. Emits `onSlideRemoved` event.
+* `play()` - Emits `carouselPlaying` event and starts the transition between slides.
+* `stop()` - Emits `carouselPaused` event and stops the transition between slides.
+* `prev()` - Switches to the previous slide. Emits `slideChanged` event.
+* `next()` - Switches to the next slide. Emits `slideChanged` event.
+* `add(slide: IgxSlide)` - Adds a slide to the carousel. Emits `slideAdded` event.
+* `remove(slide: IgxSlide)` - Removes an existing slide from the carousel. Emits `slideRemoved` event.
 * `get(index: Number)` - Returns the slide with the given index or null.
-* `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `onSlideChanged` event.
+* `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `slideChanged` event.
 
 ## <a name='accessibility'>7. Accessibility</a>
 ### WAI-ARIA Roles, States, and Properties
@@ -172,21 +178,34 @@ The end user interface consists of:
  * aria-labelledby="tab-${this.index}-${this.total}"
  * aria-selected="active" active slide - class.igx-slide--current
 ### <a name='keyboard'>7.2 Keyboard navigation</a>
-| Key        | Result           |
-| ---------- | ---------------- |
-| Arrow right| Next slide       |
-| Arrow left | Previous slide   |
-| Home       | First slide      |
-| End        | Last slide       |
+
+ * Navigation buttons
+
+| Key                               | Result                                |
+| --------------------------------- | ------------------------------------- |
+| <kbd>Space</kbd>/<kbd>Enter</kbd> | Navigates to the next/previous slide. |
+
+ * Indicators
+
+| Key                    | Result                                                                      |
+| ---------------------- | --------------------------------------------------------------------------- |
+| <kbd>Arrow Right</kbd> | Navigates to the next indicator and sets the active slide to its index.     |
+| <kbd>Arrow Left</kbd>  | Navigates to the previous indicator and sets the active slide to its index. |
+| <kbd>Home</kbd>        | Navigates to the first indicator and sets the the first slide to active.    |
+| <kbd>End</kbd>         | Navigates to the last indicator and sets the the last slide to active.      |
 
 ## <a name='i18n'>8. Internationalization</a>
 
 ### <a name='rtl-support'>8.1 RTL support</a>
 
-| Key        | Result           |
-| ---------- | ---------------- |
-| Arrow right| Previous slide   |
-| Arrow left | Next slide       |
+ * Indicators
+
+| Key                    | Result                                                                      |
+| ---------------------- | --------------------------------------------------------------------------- |
+| <kbd>Arrow Right</kbd> | Navigates to the previous indicator and sets the active slide to its index. |
+| <kbd>Arrow Left</kbd>  | Navigates to the next indicator and sets the active slide to its index.     |
+| <kbd>Home</kbd>        | Navigates to the lest indicator and sets the the first slide to active.     |
+| <kbd>End</kbd>         | Navigates to the first indicator and sets the the last slide to active.     |
 
 ### <a name='rtl-support'>8.2 Localizable strings</a>
 The informative text for the indication area that reads e.g. "3 of 6" should have a localizable string for the "of" text.
@@ -201,18 +220,18 @@ The informative text for the indication area that reads e.g. "3 of 6" should hav
 2.	If a slide element is set as [active]=”true”, it should be with the active state on initial load of the carousel
 3.	Test input [navigation]. When it set to false the arrow buttons should be hidden. When [navigation] is set to “true” the arrow buttons should be visible.
 4.	Test input [keyboardSupport]. When it’s set to “false” you cannot change slides with arrow keys.
-5.	Test slides changing with keyboard actions <kbd>arrowLeft</kbd>, <kbd>arrowRight</kbd>, <kbd>home</kbd> and <kbd>end</kbd> keys. Event `onSlideChanged` should be fired.
+5.	Test slides changing with keyboard actions <kbd>arrowLeft</kbd>, <kbd>arrowRight</kbd>, <kbd>home</kbd> and <kbd>end</kbd> keys. Event `slideChanged` should be fired.
 6.	Test slides changing with `indicators`. Event `onSlideChanged` should be fired.
-7.	Test slides changing with navigation keys (ui buttons). Event `onSlideChanged` should be fired.
+7.	Test slides changing with navigation keys (ui buttons). Event `slideChanged` should be fired.
 8.	Test input [loop]. Test navigation from the first and last slide.
 9.	Test input [maximumIndicatorsCount]. The indicators should be visible only when the slides count is less than the [maximumIndicatorsCount]. Test showing of indicators labels.
 10.	Test input [indicatorsOrientation]. When it is set to top/bottom the indicators should be previewed on top/bottom location of the slide.
 11.	Test setting of [indicatorTemplate].
-12.	Test that when slides collection is change and a slide is added/removed the Carousel slides collection should be changed and events `onSlideAdded` and `onSlideRemoved` should be fired.
+12.	Test that when slides collection is change and a slide is added/removed the Carousel slides collection should be changed and events `slideAdded` and `slideRemoved` should be fired.
 13.	Test that when all slides are removed the `navigation buttons` and `indicators` won’t be shown.
 14.	Test inputs [interval] and [pause].
 15.	Test setting of [animationType] (no visual testing)
-16.	Test that when [interval] is set and hover carousel the playing should be paused and then started on mouse unhover. Events `onCarouselPaused` and `onCarouselPlaying` should be fired.
+16.	Test that when [interval] is set and hover carousel the playing should be paused and then started on mouse unhover. Events `carouselPaused` and `carouselPlaying` should be fired.
 
 #### API
 1.	Test methods `select()`, `next()` and `prev()`
