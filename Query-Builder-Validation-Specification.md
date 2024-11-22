@@ -73,14 +73,14 @@ These should then be used for expression validation.
 IgxFieldValidators exposes the following validation methods:
  | Name            | Description                                       | Parameters | Returns |
  |-----------------|---------------------------------------------------|------------|---------|
- | Required | Marks the input of any type as required | None | `IFieldValidator ` |
- | Min | Sets min value of input of type `number` | `min: number` | `IFieldValidator ` |
- | Max | Sets max value of input of type `number`   | `max: number` | `IFieldValidator ` |
- | MinLength | Sets min length of input of type `string` | `length: number` | `IFieldValidator ` |
- | MaxLength | Sets max length of input of type `string` | `length: number` | `IFieldValidator ` |
- | MinDate | Sets min date to the calendar of input of type `date`, `time` and `dateTime` | `date: Date` | `IFieldValidator ` |
- | MaxDate | Sets max date to the calendar of input of type `date`, `time` and `dateTime`  | `date: Date` | `IFieldValidator ` |
- | Pattern | Sets pattern to the inputs of type `string` | `pattern: string \| RegExp` | `IFieldValidator `|
+ | Required | Marks the input of any type as required | None | `IFieldValidator` |
+ | Min | Sets min value of input of type `number` | `min: number` | `IFieldValidator` |
+ | Max | Sets max value of input of type `number`   | `max: number` | `IFieldValidator` |
+ | MinLength | Sets min length of input of type `string` | `length: number` | `IFieldValidator` |
+ | MaxLength | Sets max length of input of type `string` | `length: number` | `IFieldValidator` |
+ | MinDate | Sets min date to the calendar of input of type `date`, `time` and `dateTime` | `date: Date` | `IFieldValidator` |
+ | MaxDate | Sets max date to the calendar of input of type `date`, `time` and `dateTime`  | `date: Date` | `IFieldValidator` |
+ | Pattern | Sets pattern to the inputs of type `string` | `pattern: string \| RegExp` | `IFieldValidator`|
 
 Related public interfaces are as follows:
 ```ts
