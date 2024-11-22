@@ -1,4 +1,4 @@
-#  Grid Validation Specification
+#  Query Builder Validation Specification
 
 ### Contents
 
@@ -19,7 +19,7 @@ Teodosia Hristodorova
 **Designer Name**
 
 ### Requires approval from
-- [ ] Radoslav Karaivanov | Date: 10 August, 2022
+- [ ] Radoslav Karaivanov | Date:
 - [ ] Galina Edinakova | Date: 
 
 ### Signed off by
