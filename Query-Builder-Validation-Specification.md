@@ -78,9 +78,9 @@ IgxFieldValidators exposes the following validation methods:
  | Max | Sets max value of input of type `number`   | `max: number` | `IFieldValidator ` |
  | MinLength | Sets min length of input of type `string` | `length: number` | `IFieldValidator ` |
  | MaxLength | Sets max length of input of type `string` | `length: number` | `IFieldValidator ` |
- | MinDate | Sets min date to the calendar of input of type `date` | `date: Date` | `IFieldValidator ` |
- | MaxDate | Sets max date to the calendar of input of type `date`  | `date: Date` | `IFieldValidator ` |
- | Pattern | Sets pattern to the inputs of type `string` | `(pattern: string | RegExp` | `IFieldValidator `|
+ | MinDate | Sets min date to the calendar of input of type `date`, `time` and `dateTime` | `date: Date` | `IFieldValidator ` |
+ | MaxDate | Sets max date to the calendar of input of type `date`, `time` and `dateTime`  | `date: Date` | `IFieldValidator ` |
+ | Pattern | Sets pattern to the inputs of type `string` | `pattern: string \| RegExp` | `IFieldValidator `|
 
 Related public interfaces are as follows:
 ```ts
@@ -97,7 +97,7 @@ Validity is updated when editing expressions via the UI.
 3.2.1 Configuration
 
 - For expressions with field of type `string` and `number` you can apply all validators exposed for the native input i.e. required, min, max, minlength, maxlength, pattern.
-- For expression with field f type `date`, `time` and `dateTime` you can set minDate and maxDate which would set the corresponding properties in the calender, so all dates outside of this range would be disabled.
+- For expression with field of type `date`, `time` and `dateTime` you can set minDate and maxDate which would set the corresponding properties in the calender, so all dates outside of this range would be disabled.
 
 3.3. Globalization/Localization 
 
