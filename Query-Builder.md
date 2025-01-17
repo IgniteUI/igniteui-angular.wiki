@@ -355,3 +355,27 @@ export interface IFilteringOperation {
 
 #### Overlay Settings
 * Should respect the overlay settings set in the component.
+
+#### Mouse drag and drop
+* Should render drop ghost when mouse dragged.
+* Should position ghost at the appropriate place when mouse dragged along the tree. 
+* Should position drop ghost over/under chip.
+* Should drop condtion over chip.
+* Should drop condtion under chip.
+* Should position drop ghost over/under edited condition.
+* Should drop condtion over edited condition.
+* Should drop condtion under edited condition.
+* Should position drop ghost over/under child group's root.
+* Should position drop ghost over/under root group's root.
+* Should drop condtion over group's root.
+* Should drop condtion under group's root.
+* Should drop condtion over root group's root.
+* Should drop condtion under root group's root.
+* Should position drop ghost over 'Add Condition' button.
+* Should drop condtion over 'Add Condition' button.
+* Should cancel drop on Escape.
+* Should not be able to drag chip if child tree is in edit mode.
+
+#### Mouse drag and drop
+* Should render drop ghost when key dragged.
+* Should position ghost at the appropriate place when key dragged along the tree.
