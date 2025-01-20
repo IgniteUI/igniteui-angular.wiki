@@ -331,6 +331,15 @@ When the combo is bound to a remote service and there is a predefined selection,
 
 - the input of the combo will remain blank until the requested data is not loaded.
 
+When programmatically setting selected values:
+- The igx-combo does not filter or validate values against the bound data source. Developers must ensure only valid values are set. Invalid values will still appear in the combo's input as the component respects the provided model.
+ 
+When handling invalid values in the model:
+- The combo does not modify the model or form control to remove invalid values. This ensures consistency between the combo's UI and the model state, avoiding scenarios where the model is valid but the combo appears blank.
+ 
+When relying on remote or dynamic data:
+- Developers should filter out invalid values in their logic, especially if the data is dynamic or partially loaded. This prevents unintended values from being displayed or selected.
+
 ## <a name='references'>7. References</a>
 
 - [igxCombo Component Issue](https://github.com/IgniteUI/igniteui-angular/issues/1260)
