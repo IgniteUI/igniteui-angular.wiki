@@ -41,6 +41,7 @@
 | 1       | Names of Developers and Designers  | Date              |                                           |
 |1.1      | Teodosia Hristodorova              | Aug 20, 2024      | Add test scenarios                        |
 |1.2      | Galina Edinakova                   | Aug 27, 2024      | Update spec to reflect the addition of features required to support queries and subqueries.|
+|1.3      | Ivan Petrov     | Jan 17, 2025      | Updated test plan with drag & drop tests. |
 
 ## <a name='overview'>1. Overview</a>
 
