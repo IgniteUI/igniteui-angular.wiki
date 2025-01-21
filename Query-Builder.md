@@ -340,6 +340,7 @@ export interface IFilteringOperation {
 * Should remove a group from the expr tree when clicking 'delete' from the context menu.
 * Should return correct expressionTree with applied filtering. 
 * Should emit the expressionTreeChange event.
+* Should be able to switch group and ungroup from group context menu
 
 #### Keyboard Navigation
 * Should navigate with Tab/Shift+Tab through the entity and fields inputs, chips, their respective delete icons and the operator lines.
