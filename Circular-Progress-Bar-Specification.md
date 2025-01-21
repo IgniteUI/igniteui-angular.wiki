@@ -41,6 +41,7 @@ The circular progress bar component is a new Ignite UI for Angular component. It
 4. Value and Max must be configurable through the API.
 5. Text which shows the progress of the bar should be able to change its state to hidden.
 6. **NEW** The circular progress bar should provide an indeterminate mode to indicate an operation that is not clear how long will be needed until completion.
+7. When the progress mode is indeterminate and the value is updated, the progress bar should correctly display the updated value once the mode is switched to determinate.
 
 ## Functionality
 ### End User Experience 
