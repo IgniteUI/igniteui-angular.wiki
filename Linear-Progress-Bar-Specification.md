@@ -52,6 +52,7 @@ The progress bar aims at expanding the Ignite UI for Angular control set. It is 
 8. The text of the progress bar should be able to be hidden.
 9. The text of the linear bar must have the ability to change its alignment(start, center, end) and position(top, bottom).
 10. **NEW** The linear progress bar should provide an indeterminate mode to indicate an operation that is not clear how long will be needed until completion.
+11. When the progress mode is indeterminate and the value is updated, the progress bar should correctly display the updated value once the mode is switched to determinate.
 
 ## Functionality
 ### End User Experience 
