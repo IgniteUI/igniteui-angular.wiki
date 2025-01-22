@@ -42,6 +42,7 @@
 |1.1      | Teodosia Hristodorova              | Aug 20, 2024      | Add test scenarios                        |
 |1.2      | Galina Edinakova                   | Aug 27, 2024      | Update spec to reflect the addition of features required to support queries and subqueries.|
 |1.3      | Ivan Petrov     | Jan 17, 2025      | Updated test plan with drag & drop tests. |
+|1.4      |Teodosia Hristodorova | Jan 22, 2025| Remove selection and modify editing tests. |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -277,22 +278,17 @@ export interface IFilteringOperation {
 **Automation**
 #### Basic
 * Should render Query Builder with header and query-builder-tree.
-* Should display a message, 'and' and 'or' buttons and if there is no expression tree in Query Builder. 
-* Should show/hide initial adding buttons depending on the expression tree value.
+* Should display correct inputs when the expression tree is not set initially.
 * Should display correct inputs according to the expression tree when it is set initially.
-* All nested queries initially should be displayed as collapsed.
+* Should display 'And' group on root level when the expression tree is not set initially.
 * Entity select should have correct items based on Query Builder entity input.
 * Fields drop-down should have correct items based on Query Builder entity input.
 * 'And' and 'Or' groups should have correct operator lines.
 * Should display custom header correctly.
 
 #### Interaction
-* Should add a new 'And' group when clicking the respective 'add and' button.
-* Should add a new 'Or' group when clicking the respective 'add or' button.
-* Newly added groups should have disabled adding buttons.
-* Newly added group should have disabled 'end group' button.
+* Newly added groups should have disabled add group button and enabled add condition button.
 * Newly added group should have an empty entity and field inputs.
-* Newly added group should have a single empty condition, a disabled 'commit' button and an enabled 'cancel' button.
 * Newly added group should be discarded when clicking the 'cancel' button of its initial condition.
 * Newly added condition should be empty and have a disabled 'commit' button and an enabled 'cancel' button.
 * Should display an alert dialog when the entity is changed.
@@ -304,7 +300,6 @@ export interface IFilteringOperation {
 * Third condition field should open the calendar when the column is of 'date' type.
 * Third condition field should contain editable text when the column is not of type 'date'.
 * Condition should have enabled 'commit' button only when all fields are populated.
-* A group with a single condition should have disabled 'end group' button.
 * Test ‘in’/’not-in’ conditions.
 * Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
 * ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
@@ -316,40 +311,23 @@ export interface IFilteringOperation {
 * Should not commit currently edited condition when the 'close' button is clicked.
 * Should close the condition that is currently in edit mode when the 'close' button is clicked.
 * Should add a new condition or a group to an existing group by using add buttons.
-* Should end a group when clicking its 'end group' button.
 * Should remove a condition from an existing group by using the delete icon of the respective chip.
-* Should delete the newly added group when clicking the 'close' button of its only left condition.
-* Should select/unselect a condition when its respective chip is clicked.
-* Clicking/Hovering a single condition should display its 'edit' button and the '+' button for adding more conditions/groups to the group.
-* Should display the ‘expand’ button only for ‘in’/’not-in’ conditions/groups.
-* Clicking on the ‘expand’ button should expand/collapse the conditions and groups defined in the ‘in’/’not-in’ condition/group.
-* The root ‘in’/’not-in’ group should not be collapsible and should not have an ‘expand’ button.
-* Selecting multiple conditions should display the (create group)/(delete filters) context menu.
-* Unselecting conditions until one selected remains should hide the (create group)/(delete filters) context menu.
-* When a condition is selected, clicking its 'edit' button should put it in edit mode.
-* Double-clicking a condition (nested as well) should put it in edit mode.
-* Should create an 'and'/'or' group from multiple selected conditions when the respective context menu button is clicked.
-* Should delete all selected conditions when the 'delete filters' option from the context menu is clicked.
-* Should select/deselect all child conditions and groups when clicking a group's operator line.
-* Should show/hide the group's context menu when clicking its operator line.
-* Should close the context menu when clicking its close button.
-* Should discard the added group when clicking its operator line without having a single expression.
+* Hovering a single condition should display its '+' button for adding more conditions/groups to the group.
+* Clicking a condition (nested as well) should put it in edit mode.
+* Should exit edit mode on add expression, change group buttons, entity and fields select click.
 * Should change the group's operator when using its context menu buttons.
 * The Ungroup button of the root group's context menu should be disabled.
 * Should ungroup the group's children and append them to the next parent group when clicking 'ungroup' from the context menu.
-* Should remove a group from the expr tree when clicking 'delete' from the context menu.
 * Should return correct expressionTree with applied filtering. 
 * Should emit the expressionTreeChange event.
 * Should be able to switch group and ungroup from group context menu
 
 #### Keyboard Navigation
-* Should navigate with Tab/Shift+Tab through the entity and fields inputs, chips, their respective delete icons and the operator lines.
-* Should navigate with Tab/Shift+Tab through chips' 'edit', 'cancel' and 'adding' buttons.
+* Should navigate with Tab/Shift+Tab through the entity and fields inputs, chips, their respective drag and delete icons.
 * Should navigate with Tab/Shift+Tab through the buttons and fields of a condition in edit mode.
-* Should select/deselect a chip when pressing 'Enter'/’space’ on it.
+* Should enter edit mode when pressing 'Enter'/’space’ on chip.
 * Should add a condition/group by pressing 'Enter'/’space’ on its respective 'add' button.
-* Should select/deselect all child conditions and groups when pressing 'Enter'/’space’  on a group's operator line.
-* Should open the group's context menu when pressing 'Enter'/’space’  on its operator line.
+* Should open the group's button context menu when pressing 'Enter'/’space’  on it.
 
 
 #### Localization
@@ -381,3 +359,7 @@ export interface IFilteringOperation {
 #### Mouse drag and drop
 * Should render drop ghost when key dragged.
 * Should position ghost at the appropriate place when key dragged along the tree.
+
+**Manual testing**
+* Should navigate with Tab/Shift+Tab through chips' 'adding' button.
+* Should not exit edit mode Tab/Shift+Tab through chips.
