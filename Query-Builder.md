@@ -275,7 +275,7 @@ export interface IFilteringOperation {
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
-**Automation**
+4.1. Automation
 #### Basic
 * Should render Query Builder with header and query-builder-tree.
 * Should display correct inputs when the expression tree is not set initially.
@@ -360,6 +360,6 @@ export interface IFilteringOperation {
 * Should render drop ghost when key dragged.
 * Should position ghost at the appropriate place when key dragged along the tree.
 
-**Manual testing**
+4.2. Manual testing
 * Should navigate with Tab/Shift+Tab through chips' 'adding' button.
 * Should not exit edit mode Tab/Shift+Tab through chips.
