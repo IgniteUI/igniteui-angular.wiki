@@ -353,8 +353,13 @@ export interface IFilteringOperation {
 * Should drop condtion under root group's root.
 * Should position drop ghost over 'Add Condition' button.
 * Should drop condtion over 'Add Condition' button.
-* Should cancel drop on Escape.
-* Should not be able to drag chip if child tree is in edit mode.
+* Should not be able to drag top-level conditions if a child tree is in edit mode.
+* Should not be able drag a sub-query condition outside of the sub-query.
+* Should successfully rearrange conditions inside a sub-query.
+* Should remove inner group when last condition is dragged out.
+* Should successfully drop a condition inside a newly created group.
+
+* (Future release) Should cancel drop on Escape.
 
 #### Mouse drag and drop
 * Should render drop ghost when key dragged.
