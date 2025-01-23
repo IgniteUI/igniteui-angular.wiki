@@ -57,9 +57,12 @@ More Complex Layout
 ## Functionality
 
 ### End User Experience 
-The Banner must follow the material design guidelines, i.e. less transient information container that the Snackbar and less obtrusive than a Dialog, which pushes the rest of the application interface as it appears from the bottom or the top. The Banner appears to be inlined with the rest of the content and lies on the same plain as the main app content (no elevation is ever applied).
+The Banner must follow the material design guidelines, i.e. less transient information container that the Snackbar and less obtrusive than a Dialog, which pushes the rest of the application interface as it appears from the bottom or the top. The Banner appears to be inlined with the rest of the content and lies on the same plain as the main app content (no elevation is ever applied). 
 
 ### Developer Experience
+
+### Expand/Collapse
+The expanded property allows for programmatic control of the banner's visibility while preserving animations for runtime updates. No events are fired when the banner state changes programmatically. If the expanded property changes during an ongoing animation, the current animation will stop and the opposite animation will begin from the point where the previous animation left off.
 
 ### User Interface 
 The end user interface consists of:
@@ -69,6 +72,7 @@ The end user interface consists of:
 
 ### API
 You should be able to configure`igx-banner` by using next properties:
+- `expanded` - Gets/Sets whether the igx-banner is expanded (visible) or collapsed (hidden). Programmatic updates during runtime trigger animations, but the initial state does not.
 - `collapsed` - Gets whether `igx-banner` is collapsed
 
 You can also use next methods to interact with the `igx-banner`:
@@ -77,9 +81,9 @@ You can also use next methods to interact with the `igx-banner`:
 - `toggle` - Toggles the `igx-banner`
 
 While using `igx-banner` you can listen to next events:
-- `onOpening` - Fires before the `igx-banner` shows up
-- `onOpened` - Fires after the `igx-banner` shows up
-- `onClosing` - Fires before the `igx-banner` hides
-- `onClosed` - Fires after the `igx-banner` hides
+- `opening` - Fires before the `igx-banner` shows up (only for user interactions).
+- `opened` - Fires after the `igx-banner` shows up (only for user interactions).
+- `closing` - Fires before the `igx-banner` hides (only for user interactions).
+- `closed` - Fires after the `igx-banner` hides (only for user interactions).
 
 ### ARIA support
