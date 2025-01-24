@@ -358,7 +358,6 @@ export interface IFilteringOperation {
 * Should successfully rearrange conditions inside a sub-query.
 * Should remove inner group when last condition is dragged out.
 * Should successfully drop a condition inside a newly created group.
-
 * (Future release) Should cancel drop on Escape.
 
 #### Mouse drag and drop
