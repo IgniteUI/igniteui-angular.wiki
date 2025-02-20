@@ -277,92 +277,92 @@ export interface IFilteringOperation {
 
 4.1. Automation
 #### Basic
-* Should render Query Builder with header and query-builder-tree.
-* Should display correct inputs when the expression tree is not set initially.
-* Should display correct inputs according to the expression tree when it is set initially.
-* Should display 'And' group on root level when the expression tree is not set initially.
-* Entity select should have correct items based on Query Builder entity input.
-* Fields drop-down should have correct items based on Query Builder entity input.
-* 'And' and 'Or' groups should have correct operator lines.
-* Should display custom header correctly.
+* Should render empty Query Builder properly.
+* Should render Query Builder with initially set expression tree properly.
+* Should render combo for main entity return fields and select for nested entity return field.
 
-#### Interaction
-* Newly added groups should have disabled add group button and enabled add condition button.
-* Newly added group should have an empty entity and field inputs.
-* Newly added group should be discarded when clicking the 'cancel' button of its initial condition.
-* Newly added condition should be empty and have a disabled 'commit' button and an enabled 'cancel' button.
-* Should display an alert dialog when the entity is changed.
-* Should reset all fields and conditions when the entity is changed.
-* Should have correct fields based on the selected entity.
-* Each condition field should be enabled only if the field on its left is populated. (except for unary operators).
-* The first condition field/dropdown should contain proper items based on the selected entity.
-* Second condition field/dropdown should contain operators based on the column's datatype.
-* Third condition field should open the calendar when the column is of 'date' type.
-* Third condition field should contain editable text when the column is not of type 'date'.
-* Condition should have enabled 'commit' button only when all fields are populated.
-* Test ‘in’/’not-in’ conditions.
-* Choosing the ‘In’/’Not-In’ condition should render an empty QB-tree and the third condition field should be disabled.
-* ‘In’/’Not-In’ condition should have enabled ‘commit’ button when the QB-tree is committed.
-* The ‘commit’ button of the parent query should be disabled if a child query is currently added and not committed.
-* The 'commit' button of the parent query should remain enabled if the child query is edited.
-* Clicking on the parent query 'commit' button should apply all child committed changes and discard all uncommitted changes.
-* Should commit currently edited condition when the 'commit' button is clicked.
-* Should correctly filter by string, number, date and boolean columns through UI.
-* Should not commit currently edited condition when the 'close' button is clicked.
-* Should close the condition that is currently in edit mode when the 'close' button is clicked.
-* Should add a new condition or a group to an existing group by using add buttons.
-* Should remove a condition from an existing group by using the delete icon of the respective chip.
-* Hovering a single condition should display its '+' button for adding more conditions/groups to the group.
-* Clicking a condition (nested as well) should put it in edit mode.
-* Should exit edit mode on add expression, change group buttons, entity and fields select click.
-* Should change the group's operator when using its context menu buttons.
-* The Ungroup button of the root group's context menu should be disabled.
-* Should ungroup the group's children and append them to the next parent group when clicking 'ungroup' from the context menu.
-* Should return correct expressionTree with applied filtering. 
-* Should emit the expressionTreeChange event.
-* Should be able to switch group and ungroup from group context menu
+#### Interactions
+* Should correctly initialize a newly added
+* Should add a new condition to existing group by using add buttons.
+* Should be able to add and define a new group through initial adding button.
+* Value input should be disabled for unary operator.
+* Fields dropdown should contain proper fields based on the entity.
+* Column dropdown should contain proper fields based on the entity.
+* Operator dropdown should contain operators based on the column
+* Operator dropdown should contain operators based on the column
+* Should correctly apply a 'string' column condition through UI.
+* Should correctly apply a 'Greater Than' with 'number' column condition through UI
+* Should correctly apply a 'Equals' with 'number' column condition through UI.
+* Should correctly apply a 'boolean' column condition through UI.
+* Should correctly apply a 'date' column condition through UI with unary operator.
+* Should correctly apply a 'date' column condition through UI with value from calendar.
+* Should correctly apply an 'in' column condition through UI.
+* Should correctly apply a 'not-in' column condition through UI.
+* Should disable value fields when isNestedQuery condition is selected.
+* Should correctly focus the search value input when editing the filtering expression.
+* Should display add button when hovering a chip.
+* Should have disabled adding buttons when an expression is in edit mode.
+* Clicking a condition should put it in edit mode.
+* Should switch edit mode on click on chip on the same level.
+* Should exit edit mode on add, change group buttons, entity and fields select click.
+* Should show add expression button when there is an expression in add mode.
+* Should display an alert dialog when the entity is changed and showEntityChangeDialog is true.
+* Should not display an alert dialog when the entity changed once showEntityChangeDialog is disabled.
+* Initially should not display an alert dialog when the entity is changed if hideEntityChangeDialog is disabled through API.
+* Should reset all inputs when the entity is changed.
+* Should NOT reset all inputs when the entity is not changed.
+* Should collapse nested query when it is committed.
+* Should be able to open edit mode on click, close the edited condition on "close" button click and not commit it.
+* Should focus added through group add buttons expression chip if it is committed.
+* Should NOT focus an expression chip if added expression is discarded.
+* Should not make bug where existing inner query is leaking to a newly created one.
+* canCommit should return the correct validity state of currently edited condition.
+* canCommit should return the correct validity state of currently added condition.
+* Should be able to commit nested query without where condition.
+* Should disable changing a selected entity when "disableEntityChange"=true.
+* Should disable changing a selected entity when "disableEntityChange"=true only after initial selection.
 
-#### Keyboard Navigation
-* Should navigate with Tab/Shift+Tab through the entity and fields inputs, chips, their respective drag and delete icons.
-* Should navigate with Tab/Shift+Tab through the buttons and fields of a condition in edit mode.
-* Should enter edit mode when pressing 'Enter'/’space’ on chip.
-* Should add a condition/group by pressing 'Enter'/’space’ on its respective 'add' button.
-* Should open the group's button context menu when pressing 'Enter'/’space’  on it.
+#### API
+* Should properly commit/discard changes in nested query.
+* Should NOT throw errors when an invalid condition is committed through API.
 
+* #### Keyboard navigation
+* Should navigate with Tab/Shift+Tab through entity and fields inputs, chips, their respective drop & delete icons and operator drop-down button.
+* Should navigate with Tab/Shift+Tab through chips "edit", "cancel" buttons, fields of a condition in edit mode.
+* Should start editing a condition when pressing
+* Should remove a chip in when pressing
+
+#### Templates
+* Should render custom header properly.
+* Should render custom input template properly.
+* Should apply field formatter properly.
 
 #### Localization
-* Should correctly localize all Query Builder related strings.
+* Should correctly change resource strings for Query Builder.
 
-#### Overlay Settings
-* Should respect the overlay settings set in the component.
-
-#### Mouse drag and drop
-* Should render drop ghost when mouse dragged.
-* Should position ghost at the appropriate place when mouse dragged along the tree. 
-* Should position drop ghost over/under chip.
-* Should drop condtion over chip.
-* Should drop condtion under chip.
-* Should position drop ghost over/under edited condition.
-* Should drop condtion over edited condition.
-* Should drop condtion under edited condition.
-* Should position drop ghost over/under child group's root.
-* Should position drop ghost over/under root group's root.
-* Should drop condtion over group's root.
-* Should drop condtion under group's root.
-* Should drop condtion over root group's root.
-* Should drop condtion under root group's root.
-* Should position drop ghost over 'Add Condition' button.
-* Should drop condtion over 'Add Condition' button.
-* Should not be able to drag top-level conditions if a child tree is in edit mode.
-* Should not be able drag a sub-query condition outside of the sub-query.
-* Should successfully rearrange conditions inside a sub-query.
-* Should remove inner group when last condition is dragged out.
+#### Drag and drop
+* Should render ghost when mouse drag operation starts.
+* Should collapse the condition when mouse drag operation starts.
+* Should render drop ghost properly when mouse dragged.
+* Should position drop ghost below the target condition on dragging down.
+* Should position drop ghost above the target condition on dragging up.
+* Should position drop ghost at the top inside the inner group when dragged over the first inner level condition.
+* Should position drop ghost outside the inner group aligned with the outer level conditions when the top inner level condition is dragged up.
+* Should position drop ghost below the inner group aligned with the outer level conditions when the bottom inner level condition is dragged down.
+* Should hide drop ghost on dragging the mouse far down outside the query builder.
+* Should drop the condition above the target condition on dragging up.
+* Should drop the condition below the target condition on dragging down.
+* Should drop the condition inside the inner group when dropped over the group.
+* Should drop the condition outside the inner group aligned with the outer level conditions when dropped above the inner group.
+* Should drop the condition at the last position of the root group when dropped above the buttons.
+* Should remove the inner group when the last condition is dragged out.
+* Should drop the condition above the currently edited condition on dragging up.
+* Should be able to drag a top-level condition while a sub-query is expanded.
+* Should allow dragging a sub-query condition while a sub-query is expanded.
+* Should successfully rearrange sub-query conditions via mouse drag.
+* Should not allow dragging a sub-query condition outside the sub-query.
 * Should successfully drop a condition inside a newly created group.
-* (Future release) Should cancel drop on Escape.
-
-#### Mouse drag and drop
-* Should render drop ghost when key dragged.
-* Should position ghost at the appropriate place when key dragged along the tree.
+* Should render drop ghost properly when keyboard dragged.
 
 4.2. Manual testing
 * Should navigate with Tab/Shift+Tab through chips' 'adding' button.
