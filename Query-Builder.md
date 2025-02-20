@@ -282,16 +282,16 @@ export interface IFilteringOperation {
 * Should render combo for main entity return fields and select for nested entity return field.
 
 #### Interactions
-* Should correctly initialize a newly added
+* Should correctly initialize a newly added 'And' group.
 * Should add a new condition to existing group by using add buttons.
 * Should be able to add and define a new group through initial adding button.
 * Value input should be disabled for unary operator.
 * Fields dropdown should contain proper fields based on the entity.
 * Column dropdown should contain proper fields based on the entity.
-* Operator dropdown should contain operators based on the column
-* Operator dropdown should contain operators based on the column
+* Operator dropdown should contain operators based on the column's datatype ('string' or 'number' or 'date').
+* Operator dropdown should contain operators based on the column's datatype ('boolean').
 * Should correctly apply a 'string' column condition through UI.
-* Should correctly apply a 'Greater Than' with 'number' column condition through UI
+* Should correctly apply a 'Greater Than' with 'number' column condition through UI.
 * Should correctly apply a 'Equals' with 'number' column condition through UI.
 * Should correctly apply a 'boolean' column condition through UI.
 * Should correctly apply a 'date' column condition through UI with unary operator.
@@ -329,8 +329,8 @@ export interface IFilteringOperation {
 * #### Keyboard navigation
 * Should navigate with Tab/Shift+Tab through entity and fields inputs, chips, their respective drop & delete icons and operator drop-down button.
 * Should navigate with Tab/Shift+Tab through chips "edit", "cancel" buttons, fields of a condition in edit mode.
-* Should start editing a condition when pressing
-* Should remove a chip in when pressing
+* Should start editing a condition when pressing 'Enter' on its respective chip.
+* Should remove a chip in when pressing 'Enter' on its 'remove' icon.
 
 #### Templates
 * Should render custom header properly.
