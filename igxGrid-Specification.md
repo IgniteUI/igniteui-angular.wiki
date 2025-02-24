@@ -935,6 +935,57 @@ Define new defaults for grid width/height:
         -	Large data (data records more than 10) => grid renders with height of headers/footers +  10 * rowHeight for the content. 
 3)	Height is set to null => All records are rendered. Grid renders with height of headers/footers + the height all records for the content.
 
+
+### <a name='column-sizing'> Column sizing</a>
+
+Depending on the grid size, columns inside it can be sized differently. That could result in scenarios where the grid renders horizontal scrollbar or not. Columns can have width set in pixels, percentages, auto or default-sized when nothing is set.
+
+Size depends on the column's `width` property, which can be:
+
+- default size: width is null/undefined.
+
+Column will fill the available empty space, splitting it between any other columns that don't have size, but will not go below the minimum of 136px.
+
+- pixel width: width is fixed in pixels.
+
+Column will render with the fixed size in pixels. 
+
+- percentage width: size is set in percentage and is responsive to the grid width.
+
+Column will render with the specified size in % and will be responsive to the grid size changing.
+
+- auto - size of the longest rendered cell in the column.
+
+Column will be sized once, on the first render, to a fixed size that fits the texts from the column's headers and cells. 
+
+The size can be restricted via the `minWidth`/`maxWidth` properties as follows:
+
+- `minWidth`/`maxWidth` in pixels
+
+    - in a column with `no width`
+    
+        Column will calculate its default size and then apply the fixed pixel constrains from the min/max sizes, so that the calculated size does not exceed the bounds.
+
+        >**Note**: This means that it is possible it will no longer fill the available space if it exceeds either bounds.
+
+    - in a column with `pixel width`
+
+        Column will render with the specified fixed pixels, unless it goes outside the min/max bound in which case it will take the closer bound as its size (minWidth if it's smaller then minWidth, maxWidth if it's bigger than maxWidth).
+
+    - in a column with `percentage width`
+
+        On initial load as well as any resize of the grid, the percentage should be calculated to the related pixel size and compared with the constraints. If either min or max width is exceeded, width should take the closer bound as its new size.
+
+    - in a column with `auto width`
+
+        When calculating auto-width, if the size exceeds the min or max width it should take the closer bound as its new size.
+
+         >**Note**: This means that it is possible it will no longer fit the text correctly due to the applied bounds.
+
+- `minWidth`/`maxWidth` in percentage
+
+    > Same as above but since min/max are relative (%), bounds should be recalculated and re-applied on any grid size change.
+
 ### <a name='kb-navigation'>Keyboard navigation scenarios</a>
 
 #### Keyboard interactions
