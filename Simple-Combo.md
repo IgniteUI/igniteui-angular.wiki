@@ -188,7 +188,8 @@ When the combo is used in template/reactive forms, be aware of the following:
   - if the simple combobox is bound via `ngModel` or `formControl` and the `required` validator is applied, `null, undefined, ''` values cannot be selected.
   - in non-required scenarios or when used as a standalone component (not part of a form), the component will display the clear icon if there is not initially selected value.
 
-When the Tab key is pressed immediately during the closing animation of the dropdown, the combo may lose focus unexpectedly.
+When the Tab key is pressed immediately during the closing animation of the dropdown:
+ - Тhe combo may lose focus unexpectedly.
 
 ## <a name='references'>8. References</a>
 > **Specify all referenced external sources**
