@@ -58,6 +58,7 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 | tooltipDisabled | boolean | Specifies if the tooltip should not show when hovering its target with the mouse. (defaults to false) |
 | tooltipHidden | boolean | Indicates if the tooltip is currently hidden. |
 | nativeElement | any | Reference to the native element of the directive. |
+| tooltip | any | Allows specifying a plain text tooltip without adding a DOM element. |
 
 ### IgxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
@@ -95,7 +96,7 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 - Test the behavior of the tooltip with various overlaySettings.
 
 ## <a name='limit'>5. Limitations</a>
-Currently in order to set a simple text tooltip to an element, rather than setting a single input property for example, the developer has to create an additional DOM element that contains the tooltip text and mark the DOM element as an IgxTooltip.
+N/A
 
 ## <a name='design'>6. Design</a>
 defaults:
