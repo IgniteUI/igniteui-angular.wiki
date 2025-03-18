@@ -906,8 +906,13 @@ format `gridID_columnField`.
 
 Define new defaults for grid width/height:
 #### width 
- - 100% - the grid should, by default, be spanning the container it's placed in.
+ - pixel - grid should render with specified fixed size.
+ - 100% or no width set- the grid should, by default, be spanning the container it's placed in.
+    - In SSR scenario, where the actual browser size may differ from the size the server used for pre-render:
+        - Grid renders on the server with % size with no virtualization size constraints and renders **all** columns with **no** scrollbar. The actual virtualization of the columns will be applied after the component renders on the client. 
  - null - the grid should grow horizontally according to it's content, making all the content visible and not displaying a scrollbar in its container.
+
+
 
 #### columnWidth 
  - null by default. The grid should be inferring from the number of columns and the container it's placed in, what the default column width should be set to.
@@ -933,6 +938,9 @@ Define new defaults for grid width/height:
         -	Some data (data records less than 10) => Grid renders with height of headers/footers + number of records * rowHeight for the content.
 
         -	Large data (data records more than 10) => grid renders with height of headers/footers +  10 * rowHeight for the content. 
+
+    - In SSR scenario, where the actual browser size may differ from the size the server used for pre-render:
+        - Grid renders on the server with % size with none of the virtualization applied constraints and with **no** data. The actual data will be applied after the component renders on the client and virtualization can be applied. In the meantime the grid will show either the empty grid template or the loading indicator (if `isLoading` is true).
 3)	Height is set to null => All records are rendered. Grid renders with height of headers/footers + the height all records for the content.
 
 
