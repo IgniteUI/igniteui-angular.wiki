@@ -363,6 +363,8 @@ export interface IFilteringOperation {
 * Should not allow dragging a sub-query condition outside the sub-query.
 * Should successfully drop a condition inside a newly created group.
 * Should render drop ghost properly when keyboard dragged.
+* Should commit drop upon hitting 'Enter' when keyboard dragged.
+* Should cancel drop upon hitting 'Escape' when keyboard dragged.
 
 4.2. Manual testing
 * Should navigate with Tab/Shift+Tab through chips' 'adding' button.
