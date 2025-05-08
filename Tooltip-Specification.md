@@ -22,7 +22,7 @@ The igxTooltipTarget and the igxTooltip directives provide us with a way to disp
 ## <a name='user-stories'>2. User Stories</a>
 
 As a developer, I want to:
-* be able to display a tooltip for a specific element when hovered with the mouse or focused with the Tab key.
+* be able to display a tooltip for a specific element when hovered with the mouse.
 * be able to hide the tooltip of a specific element when no longer hovering it with the mouse.
 * be able to manually show the a tooltip for a specific element without interacting with the mouse (for example hovering the element).
 * be able to manually hide the tooltip of a specific element without interacting with the mouse.
@@ -36,7 +36,7 @@ As a developer, I want to:
 * be able to enable/disable the tooltip from showing.
 
 As an end user, I want to:
-* be able to display a tooltip for an element when hovering with the mouse or focusing with the Tab key.
+* be able to display a tooltip for an element when hovering with the mouse.
 * be able to hide the tooltip of an element when no longer hovering it with the mouse.
 * be able to interact with the content of the tooltip.
 
@@ -63,14 +63,14 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 ### IgxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
 | :--- |:--- | :--- | :--- |
-| showTooltip | void | N/A | Shows the tooltip after the amount of ms specified by the `showDelay` property. |
-| hideTooltip | void | N/A | Hides the tooltip after the amount of ms specified by the `hideDelay` property. |
+| showTooltip | void | N/A | Shows the tooltip. |
+| hideTooltip | void | N/A | Hides the tooltip. |
 
 ### IgxTooltipTargetDirective Events
 |Name|Description|Cancelable|Event arguments|
 |--|--|--|--|
-| onTooltipShow | Emitted when the tooltip starts showing. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipShowEventArgs |
-| onTooltipHide | Emitted when the tooltip starts hiding. (This event is fired before the start of the countdown to hiding the tooltip.) | True | ITooltipHideEventArgs |
+| tooltipShow | Emitted when the tooltip starts showing. (This event is fired before the start of the countdown to showing the tooltip.) | True | ITooltipShowEventArgs |
+| tooltipHide | Emitted when the tooltip starts hiding. (This event is fired before the start of the countdown to hiding the tooltip.) | True | ITooltipHideEventArgs |
 
 ## <a name='test'>4. Test Scenarios</a>
 
