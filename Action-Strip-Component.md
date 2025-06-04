@@ -145,9 +145,9 @@ It is recommended to change the context is using the `show(context)` API method.
 ### Context
 The Action Strip Component can be appended to the specified container using the `context` parameter `show` API method. The `context` should be an instance of a component and should have an accessible `element` property.
 Action Strip should be used in relative containers. When applying context, the context element should also be with relative position, because the Action Strip uses absolute positioning.
-The visibility of Action Strip can be controlled with `hidden` property, but in this case, `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially hidden.
+The visibility of Action Strip can be controlled with `hidden` property, but in this case, `context` will not be applied. The `hidden` property can also be used to make the Action Strip initially visible.
 ```html
-<igx-action-strip [context]="cell" [hidden]="true"></igx-action-strip>
+<igx-action-strip [context]="cell" [hidden]="false"></igx-action-strip>
 ```
 
 ### Grid Action Components
@@ -229,7 +229,7 @@ _Show/Hide column_
 
    | Name            | Description                                       | Type                        | Default value |
    |-----------------|---------------------------------------------------|-----------------------------|---------------|
-   | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `false` |
+   | hidden | An @Input property that sets the visibility of the Action Strip. | boolean | `true` |
    | context | Sets the context of an action strip. The context should be an instance of a @Component, that has element property. This element will be the placeholder of the action strip. | any | |
 
 
