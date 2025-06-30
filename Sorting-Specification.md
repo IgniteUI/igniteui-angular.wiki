@@ -171,6 +171,11 @@ export class AppComponent {
 ## <a name='accessibility'>5. Accessibility</a>
 
 > **ARIA Support**
+The Grid headers (elements with `role="columnheader"`) should also reflect sorted state using [`aria-sort`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-sort) with `ascending/descending` values where those are active respectively.
+For multiple sorted columns, despite the current description of the ARIA attribute, per https://github.com/w3c/aria/issues/283#issuecomment-2922899029 we'll still reflect the sorted state on each sorted column as the direction going forward is to lift that limitation and plenty SRs seem to not enforce it too.
+
+As to announcing multiple sort total state/order, that is currently not clearly specified - we might consider a live area or description either built-in or as an addon (extras) in the near future, but also definitely keep an eye on the issue above as it can affect our consideration.
+
 
 > **RTL Support**
 
