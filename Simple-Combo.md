@@ -140,6 +140,7 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 |  `valid`                 | gets if control is valid when used in a form     | `boolean`                     |
 |  `overlaySettings`       | controls how the dropdown is displayed            | `OverlaySettings`            |
 | `selected`                | Get current selection state                       | `Array<any>`         |
+| `disableFiltering`                | Enables/disables filtering in the list.                       | `boolean`         |
 
 ### Getters
 | Name                     | Description                                       | Type                        |
