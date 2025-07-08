@@ -137,14 +137,14 @@ Same as in multi-row layout grid.
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
     | cellMergeMode | Determines the mode for when to merging cells. | GridCellMergeMode  | onSort |   always, onSort |
-    | mergeStrategy | Allows setting a custom merge strategy to customize the conditions by which to merge cells. | IMergeStrategy | undefined | new MyMergeStrategy() that extends base MergeStrategy.|
+    | mergeStrategy | Allows setting a custom merge strategy to customize the conditions by which to merge cells. | IGridMergeStrategy| undefined | new MyMergeStrategy() that extends base DefaultMergeStrategy.|
 
 - Column:
 
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
     |merge | Whether or not to merge cells for this column. | boolean | false | true/false |
-    | mergeStrategy | Allows setting a custom merge strategy to customize the conditions by which to merge cells. | IMergeStrategy | undefined | new MyMergeStrategy() that extends base MergeStrategy.|
+    | mergingComparer| Sets a custom function to compare values for merging. | (prevRecord: any, record: any, field: string) => boolean | undefined | function |
 
 ### Events
 |Name|Description|Cancelable|Parameters|
