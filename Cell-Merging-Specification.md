@@ -91,6 +91,7 @@ Integration scenarios:
     Merged cells should remain merged when exported in excel.
 
 - Column pinning
+
    Cells should also merge when column is pinned and displayed in the pinned area.
 
 - Non-data rows (like Group rows, master-detail row, pinning ghost row etc.) 
