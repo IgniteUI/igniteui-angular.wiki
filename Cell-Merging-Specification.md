@@ -175,6 +175,7 @@ Same as in multi-row layout grid.
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
+| Cell merging is not supported in combination with MRL | Both span complex layouts that don't make sense when combined. |
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
