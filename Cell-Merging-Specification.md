@@ -62,7 +62,11 @@ The feature includes the following:
 
 ## <a name='functionality'>3. Functionality</a>
 
-Cells that have same data will be merged in a single cell that spans down:
+Cells that have same data will be merged in a single cell that spans down. Design specification [here](https://www.figma.com/design/9GkGSI9lpiHpJKJS0xB8FK/IgxGridCell-merging?m=auto&node-id=2034-34764&t=k1PZykoEkmHeTJpi-1).
+
+<img width="1192" height="505" alt="image" src="https://github.com/user-attachments/assets/2b40848c-b45b-4be0-b4db-0caf5d19b5bb" />
+
+
 
 
 3.1. End-User Experience 
@@ -134,7 +138,7 @@ A custom condition by which to merge cells can be set via a `mergeStrategy`.
 
 3.3. Keyboard Navigation
 
-Same as in multi-row layout grid.
+As activation breaks up the merge sequence, navigation will work like in the base grid.
 
 3.4. API
 
