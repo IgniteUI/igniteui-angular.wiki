@@ -78,10 +78,6 @@ Integration scenarios:
 
     If a feature (like master-detail, grouping etc.) generates a non-data row, then the cell merging is interrupted and group will be split in two.
 
-- Navigation
-
-    Merged cell is considered as a single cell that is part of all rows it spans through. Navigation should retain information for the current active row when moving through a merged cell, so that navigation can continue in the row when moving horizontally. 
-
 - Paging
 
     Only data on the current page will be merged.
@@ -94,21 +90,21 @@ Integration scenarios:
 
    Cells should also merge when column is pinned and displayed in the pinned area.
 
-- Non-data rows (like Group rows, master-detail row, pinning ghost row etc.) 
-
-    Should break merge sequence. Only actual data rows should be merged.
-
 - Row pinning
 
-   TBD
+   Adjacent rows with same values inside the pin area should merge. Also ghost rows should merge if adjаcent.
+
+- Navigation/Activation
+
+   When cell is activated, all merged cells in the row will become single cells (will break the merge sequence). This includes when activation is moved with navigation. If a merged cell is clicked, the closest cell from the merge sequence will become active.
 
 - Updating
 
-    TBD
+    Since activation breaks the merge sequence, only a single cell will be in edit mode.
 
 - Row Selection
 
-    TBD
+   If selected rows intersects merged cells, all related merged cells should be marked as part of the selection.
 
 
 3.2. Developer Experience 
