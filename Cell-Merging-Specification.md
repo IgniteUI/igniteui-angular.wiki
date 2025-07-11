@@ -86,6 +86,14 @@ Integration scenarios:
 
     Only data on the current page will be merged.
 
+- Excel export
+
+    Merged cells should remain merged when exported in excel.
+
+- Non-data rows (like Group rows, master-detail row, pinning ghost row etc.) 
+
+    Should break merge sequence. Only actual data rows should be merged.
+
 - Row pinning
 
    TBD
@@ -94,7 +102,7 @@ Integration scenarios:
 
     TBD
 
-- Selection
+- Row Selection
 
     TBD
 
