@@ -17,7 +17,7 @@
 
 **Developer Name**: Maya K.
 
-**Designer Name**
+**Designer Name**: Yordanka Petkova-Radoeva
 
 ### Requires approval from
 - [ ] Peer Developer Name | Date: 
