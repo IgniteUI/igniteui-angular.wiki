@@ -98,6 +98,8 @@ Integration scenarios:
 
    Adjacent rows with same values inside the pin area should merge. Also ghost rows should merge if adjаcent.
 
+> Note S.S. -> that's fine but there is this row pinned chip in the first column of a pinned row which will look weird if  repeated in a merged cell... maybe something for UX to decide but I have the feeling we should probably not merge ghost row cells 
+
 - Navigation/Activation
 
    When cell is activated, all merged cells in the row will become single cells (will break the merge sequence). This includes when activation is moved with navigation. If a merged cell is clicked, the closest cell from the merge sequence will become active.
@@ -134,6 +136,8 @@ Merging can be enabled/disabled via a boolean `merge` property on the column.
 ```
 
 A custom condition by which to merge cells can be set via a `mergeStrategy`.
+
+> Note S.S. please add the signature of the strategy function or the example default function .
 
 
 3.3. Keyboard Navigation
@@ -176,6 +180,8 @@ As activation breaks up the merge sequence, navigation will work like in the bas
 |--|--|
 |  |  |
 | Cell merging is not supported in combination with MRL | Both span complex layouts that don't make sense when combined. |
+
+> Note S.S. make sure to throw a console warn too if this configuration is detected
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
