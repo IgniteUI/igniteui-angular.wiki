@@ -135,10 +135,32 @@ Merging can be enabled/disabled via a boolean `merge` property on the column.
     </igx-column>
 ```
 
-A custom condition by which to merge cells can be set via a `mergeStrategy`.
+A custom condition by which to merge cells can be set via a `mergeStrategy` on the grid with the following signature:
 
 > Note S.S. please add the signature of the strategy function or the example default function .
 
+```ts
+export interface IGridMergeStrategy {
+    merge: (
+        data: any[],
+        field: string,
+        comparer: (prevRecord: any, currentRecord: any, field: string) => boolean,
+        result: any[],
+        activeRowIndex? : number,
+        grid?: GridType
+    ) => any[];
+    comparer: (prevRecord: any, record: any, field: string) => boolean;
+}
+```
+
+It can extend the `DefaultMergeStrategy` if you want to override only part of the implementation. For example, only the `comparer` function:
+
+```ts
+export class MyCustomStrategy extends DefaultMergeStrategy {
+    public override comparer(prevRecord: any, record: any, field: string): boolean {
+      //your implementation here
+    }
+```
 
 3.3. Keyboard Navigation
 
@@ -153,7 +175,7 @@ As activation breaks up the merge sequence, navigation will work like in the bas
     |Name|Description|Type|Default value|Valid values|
     |--|--|--|--|--|
     | cellMergeMode | Determines the mode for when to merging cells. | GridCellMergeMode  | onSort |   always, onSort |
-    | mergeStrategy | Allows setting a custom merge strategy to customize the conditions by which to merge cells. | IGridMergeStrategy| undefined | new MyMergeStrategy() that extends base DefaultMergeStrategy.|
+    | mergeStrategy | Allows setting a custom merge strategy to customize the conditions by which to merge cells. | IGridMergeStrategy| DefaultMergeStrategy| new MyMergeStrategy() that extends base DefaultMergeStrategy.|
 
 - Column:
 
