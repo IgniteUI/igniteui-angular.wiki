@@ -201,7 +201,7 @@ As activation breaks up the merge sequence, navigation will work like in the bas
 |Assumptions | Limitation Notes|
 |--|--|
 |  |  |
-| Cell merging is not supported in combination with MRL | Both span complex layouts that don't make sense when combined. |
+| Cell merging is not supported in combination with MRL | Both span complex layouts that don't make sense when combined. A warning will be thrown if such invalid configuration is detected. |
 
 > Note S.S. make sure to throw a console warn too if this configuration is detected
 
