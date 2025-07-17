@@ -96,7 +96,7 @@ Integration scenarios:
 
 - Row pinning
 
-   Adjacent rows with same values inside the pin area should merge. Also ghost rows should merge if adjаcent.
+   Rows will merge only within their containing area - pinned rows will merge only with other pinned that have same value and unpinned with other unpinned respectively. Ghost rows should merge with other ghost rows in the main area if adjаcent and with same value. They will **NOT** merge with other row types even if they have the same value.
 
 > Note S.S. -> that's fine but there is this row pinned chip in the first column of a pinned row which will look weird if  repeated in a merged cell... maybe something for UX to decide but I have the feeling we should probably not merge ghost row cells 
 
