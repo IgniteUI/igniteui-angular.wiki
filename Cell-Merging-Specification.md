@@ -20,7 +20,7 @@
 **Designer Name**: Yordanka Petkova-Radoeva
 
 ### Requires approval from
-- [ ] Peer Developer Name | Date: 
+- [x] Stamen Stoychev | Date: 21.07.2025
 - [ ] Design Manager Name | Date: 
 
 ### Signed off by
@@ -98,8 +98,6 @@ Integration scenarios:
 
    Rows will merge only within their containing area - pinned rows will merge only with other pinned that have same value and unpinned with other unpinned respectively. Ghost rows should merge with other ghost rows in the main area if adjаcent and with same value. They will **NOT** merge with other row types even if they have the same value.
 
-> Note S.S. -> that's fine but there is this row pinned chip in the first column of a pinned row which will look weird if  repeated in a merged cell... maybe something for UX to decide but I have the feeling we should probably not merge ghost row cells 
-
 - Navigation/Activation
 
    When cell is activated, all merged cells in the row will become single cells (will break the merge sequence). This includes when activation is moved with navigation. If a merged cell is clicked, the closest cell from the merge sequence will become active.
@@ -136,8 +134,6 @@ Merging can be enabled/disabled via a boolean `merge` property on the column.
 ```
 
 A custom condition by which to merge cells can be set via a `mergeStrategy` on the grid with the following signature:
-
-> Note S.S. please add the signature of the strategy function or the example default function .
 
 ```ts
 export interface IGridMergeStrategy {
@@ -268,8 +264,6 @@ As activation breaks up the merge sequence, navigation will work like in the bas
 |--|--|
 | Pivot grid does not allow cell merging.  | You cannot configure columns as they are generated based on data aggregations. Also merging of data does not make sense in a pivot grid scenario.  |
 | Cell merging is not supported in combination with MRL | Both span complex layouts that don't make sense when combined. A warning will be thrown if such invalid configuration is detected. |
-
-> Note S.S. make sure to throw a console warn too if this configuration is detected
 
 ## <a name='references'>7. References</a>
 > **Specify all referenced external sources**
