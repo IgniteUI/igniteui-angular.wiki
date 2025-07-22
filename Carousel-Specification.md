@@ -21,6 +21,7 @@
 | 1.0       | Zdravko Kolev     | Nov 7, 2019        | Add Test plan                                |
 | 2.0       | Zdravko Kolev     | Feb 1, 2021        | Update Accessibility section                 |
 | 3.0       | Riva Ivanova      | Nov 19, 2024       | Update Option, Events, Keyboard navigation   |
+| 4.0       | Riva Ivanova      | Jul 22, 2025       | Add `select` method with index overload      |
 
 
 A carousel component is used to browse a collection of slides like galleries of images, cards, on-boarding tutorials or page-based interfaces. It can be used as a separate full – screen element or inside another component
