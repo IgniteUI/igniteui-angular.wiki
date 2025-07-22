@@ -139,8 +139,9 @@ The end user interface consists of:
 * `next()` - Switches to the next slide. Emits `slideChanged` event.
 * `add(slide: IgxSlide)` - Adds a slide to the carousel. Emits `slideAdded` event.
 * `remove(slide: IgxSlide)` - Removes an existing slide from the carousel. Emits `slideRemoved` event.
-* `get(index: Number)` - Returns the slide with the given index or null.
-* `select(slide: IgxSlide, direction: Direction)` - Selects the slide and the direction to transition to. Emits `slideChanged` event.
+* `get(index: number)` - Returns the slide with the given index or null.
+* `select(slide: IgxSlide, direction?: Direction)` - Switches to the passed-in slide with a given direction. Emits `slideChanged` event.
+* `select(index: number, direction?: Direction)` - Switches to slide by index with a given direction. Emits `slideChanged` event.
 
 ## <a name='accessibility'>7. Accessibility</a>
 ### WAI-ARIA Roles, States, and Properties
