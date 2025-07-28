@@ -21,7 +21,7 @@
 
 ### Requires approval from
 - [x] Stamen Stoychev | Date: 21.07.2025
-- [ ] Design Manager Name | Date: 
+- [x] Svilen Dimchevski | Date: 28.07.2025
 
 ### Signed off by
 - [ ] Product Owner Name | Date: 
