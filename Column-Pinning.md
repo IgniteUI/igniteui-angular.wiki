@@ -23,6 +23,8 @@ Pinned Column are visible all the time. Horizontal scrolling is applied to the r
 | 0.5     | Stamen Stoychev  | October 25, 2019 | Removing pinning limitations              |
 | 0.6     | Petko Bozhinov   | February 17, 2020| Adds information about IPinningConfig     |
 | 0.7     | Deyan Kamburov   | February 19, 2020| Add right pinning and update spec         |
+| 0.8     |Maya Kirova   | August 8, 2025| Add column pinning from both sides and update spec         |
+
 ### Objectives
 Allow the developer the programmatically pin one or more columns to one of the sides(left or right) of the grid.
 
@@ -129,9 +131,12 @@ Pinning columns modifies their order and in turn requires that navigation takes 
 The initial pinning configuration uses the `IPinningConfig` interface. That interface allows the developer to choose a predefined pinning configuration, thanks to its properties, which are the following:
 
  - rows (either Top or Bottom)
- - columns (either Left or Right)
+ - columns (either Start or End)
+
+ You can also specify the `pinningPosition` for each individual column, so that when pinned it goes either to the `Start` or `End` pin area. 
+ This means that you can have columns pinned on both sides.
  
-**Note**: The pinning doesn't allow to apply a column pinning to the both opposite sides at a time, i.e. no left and right column pinning can occur at a time, as well as no top and bottom row pinning are allowed simultaneously.
+**Note**: The row pinning doesn't allow to apply pinning to the both opposite sides at a time i.e. no top and bottom row pinning are allowed simultaneously.
 
 
 ### Options
@@ -142,6 +147,7 @@ The initial pinning configuration uses the `IPinningConfig` interface. That inte
    |--------------|------------------------------------------------------------------------------------|---------------|---------------|-----------------|
    | pinned       | Whether the column is pinned or not                                                | bool          | false         | true\|false     |
    | ~~pinnable~~ | ~~Specifies if the column can be pinned by the end-user from the UI~~              | ~~bool~~      | ~~false~~     | ~~true\|false~~ |
+   | pinningPosition | Sets the pinning direction of the column. | ColumnPinningPosition | Start | Start/End |
 
 **Note**: `pinnable` should be used to enable UI for the feature. Without UI it should be skipped. Columns will always be pinnable from the API but it may disallow pinning based on grid configuration or other criteria.
 
@@ -156,6 +162,9 @@ The initial pinning configuration uses the `IPinningConfig` interface. That inte
    | pinnedWidth     | (Get) The total width of all pinned columns.      | number                      |
    | unpinnedWidth   | (Get) The total width of all unpinned columns.    | number                      |
    | pinning         | The pinning configuration specifying where to pin columns and rows | IPinningConfig |
+   | pinnedStartColumns |  (Get) The collection of *visible* pinned column to the start(left). | `Array<IgxColumnComponent>` |
+   | pinnedEndColumns |  (Get) The collection of *visible* pinned column to the end(right). | `Array<IgxColumnComponent>` |
+
 
 2. `IgxGridRowComponent`
 
@@ -176,14 +185,14 @@ The initial pinning configuration uses the `IPinningConfig` interface. That inte
 
    | Name        | Description                | Return type                                     | Parameters           |
    |-------------|----------------------------|-------------------------------------------------|----------------------|
-   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   | columnName: `string` |
-   | unpinColumn | Unpin the specified column | `bool` - whether the unpin is successful or not | columnName: `string` |
+   | pinColumn   | Pin the specified column   | `bool` - whether the pin is successful or not   | columnName: `string`, index?: `number`,pinningPosition?: ColumnPinningPosition |
+   | unpinColumn | Unpin the specified column | `bool` - whether the unpin is successful or not | columnName: `string`, index?: `number` |
 
 2. `IgxGridColumnComponent`
 
    | Name  | Description       | Return type                                     | Parameters |
    |-------|-------------------|-------------------------------------------------|------------|
-   | pin   | Pin this column   | `bool` - whether the pin is successful or not   |            |
+   | pin   | Pin this column   | `bool` - whether the pin is successful or not   |index - the index in the pin collection to pin at,pinningPosition - the position (Start or End) where the column will pin.|
    | unpin | Unpin this column | `bool` - whether the unpin is successful or not |            |
 
 Pinning and unpinning will be unsuccessful if the columns is already in the desired state.
