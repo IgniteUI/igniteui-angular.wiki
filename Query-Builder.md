@@ -58,7 +58,7 @@ Query Builder provides means for operating with complex filters by creating or e
 5. The filter operands must correspond to the type of data being filtered.
 6. The query builder must show whether AND or OR logic is applied to a group.
 7. The query builder must output an object representing the currently applied expression.
-8. (NEW) The query builder should allow selecting from multiple entities (tables).
+8. (NEW) The query builder should allow building nested queries (in / not in clauses)
 
 ## <a name='user-stories'>2. User Stories</a>
 
