@@ -59,6 +59,7 @@ Query Builder provides means for operating with complex filters by creating or e
 6. The query builder must show whether AND or OR logic is applied to a group.
 7. The query builder must output an object representing the currently applied expression.
 8. (NEW) The query builder should allow building nested queries (in / not in clauses)
+9. (NOT IMPLEMENTED) The query builder should allow selecting from multiple tables (joins)
 
 ## <a name='user-stories'>2. User Stories</a>
 
