@@ -225,11 +225,11 @@ Adding a combo-box:
 - Select an item - Space
 - Open/Close Drop Down - Arrow Up, Arrow Down, Esc, Enter
 
-#### Keyboard navigation when the list of options is not visible:
+  Keyboard navigation when the list of options is not visible:
 
-| Keys                | Description                |
-| ------------------- | -------------------------- |
-| `Esc`               | Clears the value(s). The Combo is still focused. |
+  | Keys                | Description                |
+  | ------------------- | -------------------------- |
+  | `Esc`               | Clears the value(s). The Combo is still focused. |
 
   5.5 API
 
