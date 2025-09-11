@@ -233,6 +233,8 @@ Adding a combo-box:
 
   Keyboard navigation when the list of options is visible:
 
+  | Keys                | Description                |
+  | ------------------- | -------------------------- |
   | `Esc`               | Closes the list of options. The Combo is still focused. |                                                                                    
   | `Tab / Shift + Tab` | Closes the list of options. Focuses the next focusable element. |                                                                                        
 
