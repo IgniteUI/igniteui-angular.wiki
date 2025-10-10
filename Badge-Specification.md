@@ -50,16 +50,16 @@ Here's the design handoff in Figma
 3. Have a badge that renders as a dot when no value, text, or icon is provided.
 4. The badge should adapt its width to fit the content
 5. The badge should have a type indicating its importance: default, info, success, warning, or error
-7. The badge should support an Outline option which is drawn outside of the badge so that it does not affect its content
-8. The badge should provide a way to set the roundedness
-9. The badge should be positioned in relation to another element e.g. in the top-right corner of the avatar
-10. The badge should be available in multiple sizes: Small, Medium, Large
+6. The badge should support an Outline option which is drawn outside of the badge so that it does not affect its content
+7. The badge should provide a way to set the roundedness
+8. The badge should be positioned in relation to another element e.g. in the top-right corner of the avatar
+9. The badge should be available in multiple sizes: Small, Medium, Large
 
 ## <a name='user-stories'>2. User Stories</a>
 
 **Developer stories:**
 
-- Story 1: As a developer, I want to use the badge with other components like avatar, navigation menus, list items etc.
+- Story 1: As a developer, I want to use the badge with other components like avatars, navigation menus, list items etc.
 - Story 2: As a developer, I want to manipulate the position of the badge.
 - Story 3: As a developer, I want to use different visual representation types like success badge or warning badge.
 - Story 4: As a developer, I want to set different values like text, number, or icon, or use a Dot badge with no content. Dot badges can be any type (default, info, success, warning, error).
@@ -80,6 +80,7 @@ Here's the design handoff in Figma
     <igx-badge type="success" position="bottom-right"></igx-badge>
 </igx-avatar>
 ```
+
 - Story 5: As a developer, I want to set the badge fill and outline color, with the outline drawn outside of the badge content.
 - Story 6: As a developer, I want to choose from Small, Medium, and Large badge sizes.
 
