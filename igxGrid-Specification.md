@@ -777,10 +777,12 @@ The list below provides details about what changes have been made to the Grid to
 - `tabindex` attribute allows access to the elements through the use of TAB and SHIFT + TAB keys.
 - The Grid is decorated with a grid `role`.
 - `aria-selected` attributes indicates when the selection feature is enabled. 
-- `aria-describedby` set attributes with a value set to the id of the corresponding grid and column field that belongs to.
-format `gridID_columnField`.
+- `aria-describedby` set information about invalid cells in he format `gridID_columnField_rowIndex_'error'`
+- cells are associated with the corresponsing header per the `aria-rowindex` and `aria-colindex` attributes
 - `aria-readonly` attribute is used when certain cells are not editable.
 - each grid header component has `id` attribute in format `gridID_columnField`.
+- `aria-activedescendant` of the gird header row element points to a focused header in the format `gridID_rowIndex_levelIndex_columnIndex`. Note `rowIndex` would always be 1, as the header is the first row. `levelIndex` indicates the nesting level for a multi-column-headers configuration.
+- `aria-sort` indicates the sorting state of a column
 
 ## <a name='assumptions-and-limitations'>5. Assumptions and Limitations</a>
 ## Known Limitations
