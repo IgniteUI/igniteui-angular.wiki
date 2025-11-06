@@ -56,18 +56,20 @@ As an end user, I want to:
 Since the **IgxTooltip** directive extends the **IgxToggle** directive and there is no specific functionality it adds apart from some styling classes and attributes in combination with the properties from above, you can refer to the [IgxToggle README](https://github.com/IgniteUI/igniteui-angular/blob/master/projects/igniteui-angular/src/lib/directives/toggle/README.md) for additional details.
 
 ### IgxTooltipTargetDirective Properties
-| Name             | Type             | Default | Description                                                                       |
-| :--------------- | :--------------- | :------ | :-------------------------------------------------------------------------------- |
-| showDelay        | number           | 200     | Specifies the number of milliseconds that should pass before showing the tooltip. |
-| hideDelay        | number           | 300     | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
-| tooltipDisabled  | boolean          | false   | Specifies if the tooltip should not show when hovering its target with the mouse. |
-| tooltipHidden    | boolean          | -       | Indicates if the tooltip is currently hidden.                                     |
-| nativeElement    | any              | -       | Reference to the native element of the directive.                                 |
-| tooltip          | any              | -       | Allows specifying a plain text tooltip without adding a DOM element.              |
-| hasArrow         | boolean          | false   | Whether to enable the rendering of the arrow indicator of the component.          |
-| sticky           | boolean          | false   | Specifies if the tooltip remains visible until the user closes it via the close button or `Esc` key. |
-| closeTemplate    | TemplateRef      | -       | Allows templating the default close icon `x`.                                     |
-| positionSettings | PositionSettings | -       | Controls the position and animation settings used by the tooltip.                 |
+| Name             | Type             | Default              | Description                                                                       |
+| :--------------- | :--------------- | :------------------- | :-------------------------------------------------------------------------------- |
+| showDelay        | number           | 200                  | Specifies the number of milliseconds that should pass before showing the tooltip. |
+| hideDelay        | number           | 300                  | Specifies the number of milliseconds that should pass before hiding the tooltip.  |
+| tooltipDisabled  | boolean          | false                | Specifies if the tooltip should not show when hovering its target with the mouse. |
+| tooltipHidden    | boolean          | -                    | Indicates if the tooltip is currently hidden.                                     |
+| nativeElement    | any              | -                    | Reference to the native element of the directive.                                 |
+| tooltip          | any              | -                    | Allows specifying a plain text tooltip without adding a DOM element.              |
+| hasArrow         | boolean          | false                | Whether to enable the rendering of the arrow indicator of the component.          |
+| sticky           | boolean          | false                | Specifies if the tooltip remains visible until the user closes it via the close button or `Esc` key. |
+| closeTemplate    | TemplateRef      | -                    | Allows templating the default close icon `x`.                                     |
+| positionSettings | PositionSettings | -                    | Controls the position and animation settings used by the tooltip.                 |
+| showTriggers     | string           | `pointerenter`       | Which event triggers will show the tooltip. Expects a comma-separated string of different event triggers. |
+| hideTriggers     | string           | `pointerleave,click` | Which event triggers will hide the tooltip. Expects a comma-separated string of different event triggers. |
 
 ### IgxTooltipTargetDirective Methods
 | Name | Type | Arguments | Description |
@@ -97,6 +99,7 @@ Since the **IgxTooltip** directive extends the **IgxToggle** directive and there
 - Any custom content added via the **closeButton** template is rendered only when the tooltip is in **sticky** mode.
 - The **showDelay/hideDelay** values affect only end-user interactions. Showing a tooltip through the API ignores them.
 - Clicking on the target before the tooltip is shown will prevent it from showing.
+- Setting `showTriggers` and `hideTriggers` only has effect when interacting with the target, not the tooltip itself. Default event triggers for the tooltip are `pointerenter` and `pointerleave`.
 
 ## <a name='test'>6. Test Scenarios</a>
 
