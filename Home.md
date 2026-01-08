@@ -100,7 +100,7 @@
 * [Date Range Picker](https://github.com/IgniteUI/igniteui-angular/wiki/Date-Range-Picker-Specification)
 * [Dock Manager](https://github.com/IgniteUI/igniteui-angular/wiki/Dock-Manager-Specification)
 * [Action Strip](https://github.com/IgniteUI/igniteui-angular/wiki/Action-Strip-Component)
-
+* [Breadcrumb](https://github.com/IgniteUI/igniteui-angular/wiki/Breadcrumb-Specification-(IgxBreadcrumb))
 
 ### Directives' Specifications
 * [IgxForOf Directive Specification](https://github.com/IgniteUI/igniteui-angular/wiki/IgxForOfDirective-specification)
