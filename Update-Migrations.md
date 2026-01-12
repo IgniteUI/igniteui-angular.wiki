@@ -141,7 +141,7 @@ In addition to running the automation test, you may want to manually verify that
 ```
 npm run build:lib
 npm run build:schematics
-npm run build:migration
+npm run build:migrations
 ```
 This will output the schematic and migration code needed in the dist folder, which is otherwise not outputted if building only with `npm run build:lib`.
 
