@@ -51,7 +51,8 @@
 |    1.10 | Nikolay Alipiev     | June 07, 2023 | API Updates - change what `value` and `selection` are doing. Introduce `displayValue`                                                                                                                                                                                                                      |
 |    1.11 | Nikolay Alipiev     | Nov 17, 2023  | API Updates. Changes - PRs: [1](https://github.com/IgniteUI/igniteui-angular/pull/13619/files), [2](https://github.com/IgniteUI/igniteui-angular/pull/13647/files), [3](https://github.com/IgniteUI/igniteui-angular/pull/13648/files), [4](https://github.com/IgniteUI/igniteui-angular/pull/13646/files) |
 |    1.12 | Radoslav Karaivanov | Jan 9, 2024   | Added groping section                                                                                                                                                                                                                                                                                      |
-| 1.13 | Radoslav Karaivanov | Jan 10, 2024 | Dropped items sort when grouping |
+|    1.13 | Radoslav Karaivanov | Jan 10, 2024 | Dropped items sort when grouping |
+|    1.14 | Georgi Anastasov | Mar 6, 2026 | Added `selectionChanged` event specification and updated selection event lifecycle |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -80,6 +81,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 - be able to clear any selected options from the dropdown by using my keyboard
 - be able to close the dropdown without selecting anything
 - be able to close the dropdown without selecting anything by using my keyboard
+- be notified before a selection change is committed and optionally cancel or alter it
+- be notified after a selection change has been committed and inspect the final applied state
 - to cut the item content/text and add ... so that it fits the available width when it is too long (ellipsis).
 
 ### Developer Stories
@@ -152,7 +155,8 @@ The `igx-combo` provides a powerful input, combining features of the basic HTML 
 - The SelectAll option selects/deselects all dropdown list items when checked/unchecked
 - When items are grouped user is able to select only list items, not the group headers
 - When using key navigation to move up and down the items list the current item is focused and movement starts from the last selected item if any or from the first item in the list if no list item is selected
-- onSelectionChange event is triggered when an item is being selected or deselected
+- selectionChanging event is triggered when an item is being selected or deselected
+- selectionChanged event is triggered after the selection completes and the component state has been updated if the selectionChanging is not canceled
 - Selected items and their checkboxes are highlighted in the dropdown list
 - Selecting an item using the ‘selectItems’ method will add the item to the selected collection or will override the selection according to its second parameter
 - Combo can be bound to an array of primitive data, array of objects or remote service
@@ -219,7 +223,7 @@ Adding a combo-box:
 - Cascading Combos
 - Forms support - Template Driven and Reactive Forms
 
-  4.4. Keyboard Interaction
+4.4. Keyboard Interaction
 
 - Navigate through open drop down items - Arrow Up, Arrow Down, Home, End
 - Select an item - Space
@@ -238,14 +242,26 @@ Adding a combo-box:
   | `Esc`               | Closes the list of options. The Combo is still focused. |                                                                                    
   | `Tab / Shift + Tab` | Closes the list of options. Focuses the next focusable element. |                                                                                        
 
-  5.5 API
+4.5. Selection event lifecycle
+
+The combo exposes two selection lifecycle events: `selectionChanging` and `selectionChanged`.
+
+`selectionChanging` is emitted before a new selection state is committed. It is cancelable. Handlers may cancel the operation or modify the pending committed value through `newValue` and optionally `displayText`.
+
+If `selectionChanging` is not canceled, the component commits the final selection state, updates its internal `selectionService`, `value`, `selection`, and `displayed text`, and then emits `selectionChanged`.
+
+`selectionChanged` is not cancelable. It always reports the final committed state after any modifications made during `selectionChanging` and after any internal normalization/validation logic has been applied.
+
+These events are emitted for component-driven selection operations, including end-user interaction and public selection APIs.
+
+4.6 API
 
 ### Properties
 
 1. `IgxComboComponent`
 
 | Name                  | Description                                                                                       | Type                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------- |
+| --------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | `id`                  | combo id                                                                                          | string                                                                   |
 | `data`                | combo data source                                                                                 | any[]                                                                    |
 | `allowCustomValue`    | enables/disables combo custom value                                                               | boolean                                                                  |
@@ -302,6 +318,7 @@ Adding a combo-box:
 | Name                | Description                                                             | Cancelable | Emitted with                       |
 | ------------------- | ----------------------------------------------------------------------- | ---------- | ---------------------------------- |
 | `selectionChanging` | Emitted when item selection is changing, before the selection completes | true       | `IComboSelectionChangingEventArgs` |
+| `selectionChanged`  | Emitted when the selection completes and the component state has been updated | false | `IComboSelectionChangedEventArgs` |
 | `searchInputUpdate` | Emitted when an the search input's input event is triggered             | true       | `IComboSearchInputEventArgs`       |
 | `addition`          | Emitted when an item is being added to the data collection              | true       | `IComboItemAdditionEvent`          |
 | `dataPreLoad`       | Emitted when new chunk of data is loaded from the virtualization        | false      | `IForOfState`                      |
