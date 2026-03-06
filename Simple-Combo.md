@@ -35,6 +35,7 @@
 | 0.1     | Boris Penkov, Stefan Ivanov | Oct 28, 2021   | Initial Draft                             |
 | 0.2     | Plamena Miteva              | July 08, 2022  | Updating the API                          |
 | 1.0     | Nikolay Alipiev             | Nov 17, 2023   | API Updates. Changes - PRs: [1](https://github.com/IgniteUI/igniteui-angular/pull/13619/files), [2](https://github.com/IgniteUI/igniteui-angular/pull/13647/files), [3](https://github.com/IgniteUI/igniteui-angular/pull/13648/files), [4](https://github.com/IgniteUI/igniteui-angular/pull/13646/files) |
+| 1.1 | Georgi Anastasov | Mar 6, 2026 | Added `selectionChanged` event specification and updated selection event lifecycle |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -105,6 +106,8 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 
 - Tab Key Value Selection: The combo allows users to select a valid value by pressing the Tab key. If the typed value matches an existing item in the combo's data source, it is automatically selected when the user presses Tab. If no match exists, the combo will close without selecting any value. This streamlines user experience by allowing them to proceed without additional input actions like pressing Enter or clicking outside the input field.
 
+- The simple combo follows the same selection event lifecycle as `igx-combo`. `selectionChanging` is emitted before a single selection is committed and is cancelable. If not canceled, the component commits the final selected item and then emits `selectionChanged`. `selectionChanged` is not cancelable and reports the final committed single selection.
+
 3.5. Keyboard Navigation
 
 |Keys|Description|
@@ -162,7 +165,8 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 ### Events
 | Name                | Description                                                             | Cancelable   | Parameters                              |
 |------------------   |-------------------------------------------------------------------------|------------- |-----------------------------------------|
-| `selectionChanging` | Emitted when item selection is changing, before the selection completes | true         | { oldSelection: `any`, newSelection: `any`,  displayText: `string`, owner: `IgxSimpleComboComponent` } |
+| `selectionChanging` | Emitted when item selection is changing, before the selection completes | true         | { oldValue: `any`, newValue: `any`, oldSelection: `any`, newSelection: `any`,  displayText: `string`, owner: `IgxSimpleComboComponent` } |
+| `selectionChanged` | Emitted after the selection completes and the component state has been updated | false | { oldValue: `any`, newValue: `any`, oldSelection: `any`, newSelection: `any`,  displayText: `string`, owner: `IgxSimpleComboComponent` } |
 | `searchInputUpdate`     | Emitted when an the search input's input event is triggered             | true         | `IComboSearchInputEventArgs`               |
 | `addition`        | Emitted when an item is being added to the data collection              | false        | { oldCollection: `Array<any>`, addedItem: `<any>`, newCollection: `Array<any>`, owner: `IgxSimpleComboComponent` }|
 | `onDataPreLoad`     | Emitted when new chunk of data is loaded from the virtualization        | false        |            `IForOfState`          |
