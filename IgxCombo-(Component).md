@@ -250,7 +250,9 @@ The combo exposes two selection lifecycle events: `selectionChanging` and `selec
 
 If `selectionChanging` is not canceled, the component commits the final selection state, updates its internal `selectionService`, `value`, `selection`, and `displayed text`, and then emits `selectionChanged`.
 
-`selectionChanged` is not cancelable. It always reports the final committed state after any modifications made during `selectionChanging` and after any internal normalization/validation logic has been applied.
+`selectionChanged` is not cancelable. It always reports the final committed state after any modifications made during `selectionChanging`, after ControlValueAccessor change propagation has completed, and after any internal normalization/validation logic has been applied.
+
+When the component is used as a ControlValueAccessor (for example with `ngModel`), the registered change callback is invoked before `selectionChanged` is emitted. As a result, application code executed in `ngModelChange` may further modify the model before `selectionChanged` fires. In such cases, `selectionChanged` reflects the final value/selection state after that model update. If application code mutates the model in `ngModelChange`, it is the application's responsibility to keep the updated event/model value consistent, because that final value is the one reported by `selectionChanged`.
 
 These events are emitted for component-driven selection operations, including end-user interaction and public selection APIs.
 
