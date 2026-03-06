@@ -246,7 +246,7 @@ Adding a combo-box:
 
 The combo exposes two selection lifecycle events: `selectionChanging` and `selectionChanged`.
 
-`selectionChanging` is emitted before a new selection state is committed. It is cancelable. Handlers may cancel the operation or modify the pending committed value through `newValue` and optionally `displayText`.
+`selectionChanging` is emitted before a new selection state is committed. It is cancelable. Handlers may cancel the operation or modify the event arguments before the selection is applied.
 
 If `selectionChanging` is not canceled, the component commits the final selection state, updates its internal `selectionService`, `value`, `selection`, and `displayed text`, and then emits `selectionChanged`.
 
