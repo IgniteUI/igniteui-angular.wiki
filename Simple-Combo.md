@@ -106,7 +106,7 @@ The simple combo should look and feel exactly as the [igx-combo](https://github.
 
 - Tab Key Value Selection: The combo allows users to select a valid value by pressing the Tab key. If the typed value matches an existing item in the combo's data source, it is automatically selected when the user presses Tab. If no match exists, the combo will close without selecting any value. This streamlines user experience by allowing them to proceed without additional input actions like pressing Enter or clicking outside the input field.
 
-- The simple combo follows the same selection event lifecycle as `igx-combo`. `selectionChanging` is emitted before a single selection is committed and is cancelable. If not canceled, the component commits the final selected item and then emits `selectionChanged`. `selectionChanged` is not cancelable and reports the final committed single selection.
+- The simple combo follows the same selection event lifecycle as `igx-combo`. `selectionChanging` is emitted before a single selection is committed and is cancelable. If not canceled, the component commits the final selected item, invokes its ControlValueAccessor change callback when used with `ngModel`/forms, and then emits `selectionChanged`. `selectionChanged` is not cancelable and reports the final committed single selection state. If application code changes the bound model in `ngModelChange`, that updated value becomes the final state reported by `selectionChanged`, and keeping the updated event/model value consistent is the application's responsibility.
 
 3.5. Keyboard Navigation
 
