@@ -35,6 +35,7 @@ Maya Kirova
 | 1       | Maya Kirova  | 11/07/2022| Initial Draft |
 | 2       | Svilen Dimchevski  | 21/07/2022| Updated Functionality section |
 | 3       | Maya Kirova  | 03/08/2022| Update and polish specification |
+| 4       | Martin Dragnev  | 28/10/2026| Added `validationTooltipTrigger` option to control error tooltip visibility (#17345) |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -76,6 +77,7 @@ As a developer, I want to be able to:
 - prevent users from leaving edit mode for a cell/row when there are errors.
 - get all invalid values before commit.
 - set the validation trigger that would start validation on my inputs - similar to [updateOn](https://angular.io/api/forms/AbstractControl#updateOn).
+- control when the validation error tooltip is displayed - automatically when an invalid cell becomes active, or only when hovering the error icon - so that the error indicator stays visible without the tooltip covering the grid content.
 
 **End-user stories:**
 
@@ -240,7 +242,7 @@ public cellEdit(evt) {
 
 In that case the cell will remain in edit mode until a valid value is set.
 
-3.2.3 Customizing the validation trigger.
+3.2.4 Customizing the validation trigger.
 
 The validation trigger can be set via the `validationTrigger` property:
 
@@ -249,6 +251,20 @@ The validation trigger can be set via the `validationTrigger` property:
 ```
 Valid values are `change`, `blur`.
 
+3.2.5 Customizing the validation tooltip trigger
+
+By default the error tooltip is shown when an invalid cell becomes active (including when it becomes invalid while active/in edit mode) and when the error icon is hovered.
+This can be changed via the `validationTooltipTrigger` property:
+
+```
+<igx-grid #grid validationTooltipTrigger='hover'></igx-grid>
+```
+Valid values are `active`, `hover`.
+
+- `active` (default) - the tooltip is shown when an invalid cell becomes active and on error icon hover.
+- `hover` - the tooltip is shown only while hovering the error icon. The invalid state, the error icon, and the invalid styles remain unchanged.
+
+The option affects only the tooltip's visibility. It does not affect when validation runs (see `validationTrigger`).
 
 3.3. Globalization/Localization 
 
@@ -271,6 +287,7 @@ Default error message strings will need to be localized.
 |Name|Description|Type|Default value|Valid values|
 |--|--|--|--|--|
 |validationTrigger |Gets/Sets the trigger for validators used when editing the grid.|GridValidationTrigger| `change` | 'change' , 'blur' |
+|validationTooltipTrigger |Gets/Sets when the validation error tooltip is displayed for invalid cells.|GridValidationTooltipTrigger| `active` | 'active' , 'hover' |
 
 
 #### Events
@@ -305,7 +322,11 @@ Default error message strings will need to be localized.
 - should allow setting validators on the exposed FormGroup object.
 - should allow setting validation triggers -  'change' , 'blur'.
 - should mark invalid cell with `igx-grid__td--invalid` class and show the related error cell template.
-- should show the error message on error icon hover and when the invalid cell becomes active.
+- should show the error message on error icon hover and when the invalid cell becomes active when `validationTooltipTrigger` is `auto` (default).
+- should show the error message only on error icon hover when `validationTooltipTrigger` is `hover`.
+- should not show the error message when an invalid cell becomes active (via click or keyboard navigation) when `validationTooltipTrigger` is `hover`.
+- should not show the error message when a cell becomes invalid while editing when `validationTooltipTrigger` is `hover`.
+- should keep the error icon and invalid styles when `validationTooltipTrigger` is `hover`.
 - should allow customizing the error message template.
 - should allow preventing edit mode for cell/row to end by canceling the related event if `isValid` event argument is false.
 - should trigger the `validationStatusChange` event on grid when validation status changes.
