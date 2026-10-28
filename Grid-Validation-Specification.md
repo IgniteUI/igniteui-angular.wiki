@@ -322,7 +322,7 @@ Default error message strings will need to be localized.
 - should allow setting validators on the exposed FormGroup object.
 - should allow setting validation triggers -  'change' , 'blur'.
 - should mark invalid cell with `igx-grid__td--invalid` class and show the related error cell template.
-- should show the error message on error icon hover and when the invalid cell becomes active when `validationTooltipTrigger` is `auto` (default).
+- should show the error message on error icon hover and when the invalid cell becomes active when `validationTooltipTrigger` is `active` (default).
 - should show the error message only on error icon hover when `validationTooltipTrigger` is `hover`.
 - should not show the error message when an invalid cell becomes active (via click or keyboard navigation) when `validationTooltipTrigger` is `hover`.
 - should not show the error message when a cell becomes invalid while editing when `validationTooltipTrigger` is `hover`.
