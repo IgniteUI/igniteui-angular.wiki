@@ -30,6 +30,7 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 2       | Boris Penkov, Plamena Miteva, Yoanna Ivanova  | Date    15 Feb 2021  |                             |
+| 2.1 | Teodosia Hristodorova | 29/10/2026 | Support for the calendar day template (`igxCalendarDay`). |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -119,6 +120,7 @@ All user stories must be satisfied.
  - Story 16: As a developer, I want to be able to change the header orientation to horizontal or vertical (dialog mode only).
  - Story 17: As a developer, I want to be able to customize the position and animation of the calendar.
  - Story 18: As a developer, I want to be able to set business, weekend, disabled, and special days.
+ - Story 19: As a developer, I want to customize the content of the day cells of the date picker's calendar, so that I can show additional per-day information.
 
 **End-user stories:**
 
@@ -152,6 +154,17 @@ All user stories must be satisfied.
 
 - Date Validation (min/max check) 
     - Min and max values can be set which can configure the validity of the picker. Additionally, the calendar will display all dates that are outside of the min-max range as grayed out and they will not be selectable from its UI. If a date that is outside of the specified range is written in the editable editor, the picker model (if bound), will become invalid after blurring (by default).
+
+- Calendar Day Template
+   - The date picker accepts a projected `igxCalendarDay` template and passes it to its calendar, in both `dropdown` and `dialog` modes. Adding, replacing or removing the template while the picker is open updates the open calendar.
+
+```html
+<igx-date-picker>
+    <ng-template igxCalendarDay let-date let-formattedDate="formattedDate">
+        <span>{{ formattedDate }}</span>
+    </ng-template>
+</igx-date-picker>
+```
 
 3.1. End-User Experience
 
@@ -239,6 +252,7 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 | cancelButtonLabel | The label of the `cancel` button. No button is rendered if there is no label provided. | string |
 | todayButtonLabel | The label of the `select today` button. No button is rendered if there is no label provided. | string |
 | headerOrientation | Determines whether the calendar's header renders in `vertical` or `horizontal` state. Applies only in `dialog` mode. | 'horizontal' \| 'vertical' |
+| IgxCalendarDayTemplateDirective | `[igxCalendarDay]` | Template for the content of the calendar day cells. Exported in `IGX_DATE_PICKER_DIRECTIVES`. |
 
 ### Methods
 
@@ -298,6 +312,8 @@ The Date Picker integrates with Angular's Form Control allowing `ngModel` and `f
 * Scenario 9: All ARIA attributes should be applied correctly.
 * Scenario 10: Should apply an input format on the editor as per the `displayFormat` property if it contains only numeric date/time parts and `inputFormat` is not set.
 * Scenario 11: Should resolve to the default locale-based input format for the editor in case `inputFormat` or `displayFromat` are not set.
+* Scenario 12: A projected `igxCalendarDay` template is rendered in the calendar when the picker is opened.
+* Scenario 13: Adding or removing the template while the picker is open updates the calendar.
 
 **API**
 
