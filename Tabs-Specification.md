@@ -213,6 +213,22 @@ With `headerPosition` set to `start` or `end`, the tab headers are placed in a c
 </igx-tabs>
 ```
 
+Start
+
+![Tab headers in a column at the start of the content](https://github.com/user-attachments/assets/281bb59c-68fc-42f8-bfbe-c6ccb7006106)
+
+End
+
+![Tab headers in a column at the end of the content](https://github.com/user-attachments/assets/ebe7f0c8-a027-4ebe-8b9b-0aa409288f23)
+
+Start in a right-to-left layout
+
+![Tab headers in a column at the start of the content in a right-to-left layout](https://github.com/user-attachments/assets/3ea632a8-51f9-4ad7-9197-33aaaef28eee)
+
+A column of tab headers that scrolls
+
+![A column of tab headers with scroll buttons above and below it](https://github.com/user-attachments/assets/eced78c3-a31a-4e1b-a74b-cb8aac71a190)
+
 Icons
 
 ![](https://i.ibb.co/mDRTmF4/Tabs-icon-only.png)
