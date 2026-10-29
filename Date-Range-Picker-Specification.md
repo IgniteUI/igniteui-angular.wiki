@@ -25,6 +25,7 @@
 |Version|User|Date|Notes
 |:---|:---|:---|:---|
 |2 |Bozhidara Pachilova |27.08.2025 |Add features and behaviors related to Alignment to WC DateRangePicker task|
+| 2.1 | Teodosia Hristodorova | 29.10.2026 | Support for the calendar day template (`igxCalendarDay`). |
 
 - [ ] Konstantin Dinev | Date:
 - [ ] Radoslav Mirchev | Date:
@@ -76,6 +77,7 @@ The default user experience includes a readonly input that holds a single date i
 - **Story 15**: I want to opt in to show chips allowing to choose among a predefined set of ranges, such as last week, last month, etc.
 - **Story 16**: I want to define additional custom actions.
 - **Story 17**: I want to be able to style parts of the component according to my prefereces.
+- **Story 18**: I want to customize the content of the day cells of the date range picker's calendar, so that I can show per-day information such as prices or availability while selecting a range.
 
 ### <a id='acceptance-criteria'>2.3 Acceptance criteria</a>
 All user stories must be satisfied.
@@ -224,6 +226,17 @@ The header, subheader and title parts of the calendar header can be customized w
 </igx-date--range-picker>
 ```
 
+The date range picker accepts a projected `igxCalendarDay` template and passes it to its calendar. The template is applied to all displayed months (`displayMonthsCount`). The context exposes `firstInRange`, `lastInRange`, `withinRange` and `withinPreviewRange`, so the content can reflect the selected and previewed range. Adding, replacing or removing the template while the picker is open updates the open calendar.
+
+```html
+<igx-date-range-picker [displayMonthsCount]="2">
+    <ng-template igxCalendarDay let-date let-formattedDate="formattedDate" let-disabled="disabled">
+        <span>{{ formattedDate }}</span>
+        <small>{{ getPrice(date) }}</small>
+    </ng-template>
+</igx-date-range-picker>
+```
+
 ### <a id='behaviors'>3.3 Behaviors</a>
 
 - General
@@ -306,6 +319,8 @@ The header, subheader and title parts of the calendar header can be customized w
 * Should render all predefined ranges and content in the target part of the dropdown/dialog.
 * Should emit `valueChange` when the chips are clicked.
 * Should render only custom chips, when `usePredefinedRanges` is false
+* Verify a projected `igxCalendarDay` template is rendered in every visible day of all displayed months.
+* Verify adding or removing the template while the picker is open updates the calendar.
 
 ### <a id='api-tests'>4.3 API tests</a>
 * The picker should update its value properly when bound with `ngModel`
@@ -349,6 +364,7 @@ The header, subheader and title parts of the calendar header can be customized w
 | headerOrientation      |   `'vertical' \| 'horizontal'`            | Whether to align the calendar header vertically or horizontally. Applicable only in **dialog** mode. 
 | orientation       |    `'vertical' \| 'horizontal'` | Whether to align multiple months horizontally or vertically                                          
 | activeDate | Date | Sets the active date of the calendar 
+| `IgxCalendarDayTemplateDirective` | `[igxCalendarDay]` | Template for the content of the calendar day cells. Exported in `IGX_DATE_RANGE_PICKER_DIRECTIVES`. |
 
 ### <a id='methods-api'>5.2 Methods </a>
 | Name | Type | Description |
