@@ -30,12 +30,13 @@
 | Version | Users                              | Date              | Notes                                     |
 |--------:|------------------------------------|-------------------|-------------------------------------------|
 | 1       | Names of Developers and Designers  | Date              |                                           |
+| 2       | Viktor Kombov                      | 2026-10-28        | Added `headerPosition`: the tab headers can be placed in a column at the start or end of the content. |
 
 ## <a name='overview'>1. Overview</a>
 
-`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-content` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxTabHeaderIcon` and `igxTabHeaderLabel` directives are exposed for styling the tab header icon and label. Tabs component places the tabs at the top and allows scrolling when there are multiple tab items. 
+`igx-tabs` component is used to organize or switch between similar data sets. It contains `igx-tab-item` components. The `igx-tab-item` component is a wrapper for `igx-tab-content` and `igx-tab-header` components that will represent respectively the container for the data and the tab header. The `igx-tab-header` may contain a label and/or icon or other custom content. The `igxTabHeaderIcon` and `igxTabHeaderLabel` directives are exposed for styling the tab header icon and label. Tabs component places the tabs at the top, or at the start or end of the content, and allows scrolling when there are multiple tab items. 
 
-Tabs are ordered in a single row above their associated content. 
+By default, tabs are ordered in a single row above their associated content. With `headerPosition` set to `start` or `end`, they are ordered in a single column before or after the content. 
 
 ```html
 <igx-tabs>
@@ -102,7 +103,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 - Selecting a tab header and viewing its content
 - Differentiation between tab items states (active, inactive, disabled)
 - Start (default), end, center and justify tab alignments
-- _Horizontal/Vertical tabs (Not supported)_
+- Horizontal tabs above the content (default) and vertical tabs at the start or end of the content
 - Templatable tab header - modifying by including icon/label, setting icon position (on application level), prefix/suffix support
 - Setting the number of tab items
 - Scrolling when there are multiple tab items
@@ -122,8 +123,9 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
 4. The developer should be able to customize the tab item by icon and label or custom template.
 5. The developer should be able to set random HTML content in a group.
 6. The developer should be able to specify explicitly the selected tab item through code.
-6. The end-user should be able to select a tab item.
-7. The tabs and their content should synchronize their states: selected/disabled.
+7. The end-user should be able to select a tab item.
+8. The tabs and their content should synchronize their states: selected/disabled.
+9. The developer should be able to place the tab headers above the content or in a column at its start or end.
 
 ## <a name='user-stories'>2. User Stories</a>
 
@@ -147,6 +149,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 7: As a developer, I want to be able to disable certain tabs.
  - Story 8: As a developer, I want to be able to set the number of displayed tab items.
  - Story 9: As a developer, I want to wrap long labels in the tab header to a second line. In case the text is too long it will overflow and it will not be fully visible (three points at the end).
+ - Story 10: As a developer, I want to place the tab headers in a column at the start or end of the content.
  <!-- This is currently not supported -->
  <!-- 
  - Story 6: As a developer, I want to have two options when the tabs overflow of their container:
@@ -154,7 +157,6 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
    * have a dropdown icon that shows the hidden content
  - Story 7: As a developer, I want to hide tabs programmatically.
  - Story 9: As a developer, I want to be able to change the tab highlight position.
- - Story 10: As a developer, I want to be able to change the orientation of the tabs to horizontal or vertical.
  - Story 11: As a developer, I want to be able to change the icon position in the tab header - above/before/after the label.
  - Story 12: As a developer, I want to set the active tab indication line to be positioned either at the top or at the bottom of the tab header item. -->
 
@@ -164,7 +166,7 @@ The `igx-tabs` component could also be used as a tab strip integrated with routi
  - Story 2: As an end-user, I want to navigate by scrolling to tabs that are out of view when they are too many to fit the parent container. 
  - Story 3: As an end-user, I want to have customized tab headers e.g. with a label, an icon, both, close button.
  - Story 4: As an end-user, I want to be able to visually differentiate active, inactive, and disabled tabs.
- - _Story 5: As an end-user, I want to be able to view tabs in a horizontal or vertical direction.(Not supported)_
+ - Story 5: As an end-user, I want to be able to view tabs in a horizontal or vertical direction.
  - Story 6: As an end-user, I want to be able to close tabs removing their header from the parent container (application logic).
 
 ## <a name='functionality'>3. Functionality</a>
@@ -198,9 +200,18 @@ Alignment
 **Scrollable Tabs**:
 As the tab headers overflow the tabs container, a designated area appears at the start and at the end of the tabs container. It has an arrow in disabled state pointing to the start and an arrow in enabled state pointing to the end. After scrolling by pressing the enabled arrow at the end, once you have tabs that are not fully visible in the left of the container the left arrow becomes enabled as well. After scrolling to the end of the container, the arrow at the end of the tabs container becomes disabled. 
 
-In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. 
+In case of a selection of a partially visible tabs item, the tabs pre-scroll so that the latter is seen fully visible. A tab header that is focused with the keyboard is scrolled into view the same way. A selected tab header that is wider than the visible area is scrolled so that its start is visible. When hidden tabs are shown, for example in a dialog, the selected tab header is scrolled into view. 
 
 The scroll's range is done in pixels.
+
+**Header position**:
+With `headerPosition` set to `start` or `end`, the tab headers are placed in a column before or after the content. The column is as wide as its widest header, within the minimum and maximum width of a header, and the content takes the rest of the width. When the tabs have a height and the headers do not fit, the scroll buttons are shown above and below the headers and scroll them up and down. `tabAlignment` aligns the headers along the column, and with `justify` they share the free height of the column. The active indicator is on the side of the column next to the content.
+
+```html
+<igx-tabs headerPosition="start" style="height: 320px">
+    ...
+</igx-tabs>
+```
 
 Icons
 
@@ -228,6 +239,7 @@ Wrapped long label to a second line
 
 - The developer should be able to add multiple tab items. 
 - The developer should be able to specify the tab header alignment (start, end, center, justify).  
+- The developer should be able to place the tab headers above the content or in a column at its start or end (top, start, end).
 - The developer should be able to set enable/disable state to tabs items.
 - Tabs component should provide its current selected tab item and its index.
 
@@ -243,10 +255,14 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 |Keys|Description|
 |----|-----------|
 | Tab | When the focus moves into the tab list, places focus on the active tab element. When the tab list contains the focus, moves focus to the next element in the tab sequence, which is the tab content element|
-| Right Arrow | Moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
-|Left Arrow| Moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
+| Right Arrow | In a row of tab headers, moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
+|Left Arrow| In a row of tab headers, moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
+| Down Arrow | In a column of tab headers, moves focus to the next tab. If focus is on the last tab, moves focus to the first tab. Activates the newly focused tab.|
+| Up Arrow | In a column of tab headers, moves focus to the previous tab. If focus is on the first tab, moves focus to the last tab. Activates the newly focused tab.|
 |Home| 	Moves focus to the first tab and activates it.|
 |End |	Moves focus to the last tab and activates it.|
+
+In right-to-left layouts, Right and Left Arrow are reversed in a row of tab headers. Up and Down Arrow are not reversed in a column.
 
 3.5. API
 
@@ -259,6 +275,7 @@ https://www.w3.org/TR/wai-aria-practices-1.1/examples/tabs/tabs-1/tabs.html
 | `selectedIndex` | Gets/sets the index of the selected tab. | `number` |  | 
 | `selectedItem` | Gets the selected tab item component. | `IgxTabItemDirective` |  |  
 | `tabAlignment` | Gets/sets the tab header alignment. By default, the it is `start` and the tab item width is sized to its content in the range of min/max width and is start aligned. When `justify` is set, all tabs have equal size to fit the view port. | `IgxTabsAlignment` | `start` | `start \| end \| center \| justify` |
+| `headerPosition` | Sets the side of the content on which the tab headers are placed. `start` and `end` place them in a column before or after the content in the text direction. A signal input, read as `headerPosition()`. | `IgxTabsHeaderPosition` | `top` | `top \| start \| end` |
 | `disableAnimation` | Enables/disables the animation for transition of the contents of the tabs. | `boolean` | `false` |
 
 #### Events
@@ -286,8 +303,10 @@ _(No public API)_
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
 **Automation**
-* Scenario 1:
-* scenario 2:
+* Scenario 1: With `headerPosition` set to `start` or `end`, the tab headers are in a column before or after the content, also in right-to-left layouts.
+* Scenario 2: In a column, Down and Up Arrow move the focus and the selection to the next and previous enabled tab and wrap at the ends.
+* Scenario 3: In a column with a limited height, the scroll buttons scroll the headers up and down, and the selected tab header is scrolled into view.
+* Scenario 4: Changing `headerPosition` at runtime keeps the selected tab and the focus, and does not emit selection events.
 
 ## <a name='accessibility'>5. Accessibility</a>
 
@@ -301,14 +320,20 @@ _(No public API)_
 	- Include `aria-controls` on the tab header to link it to its content.
     - Include `aria-labelledby` on the tab content to link it to its header.
 	- Include `aria-selected` on the tab header.
+	- Include `aria-orientation` on the tab headers container: `horizontal` in a row and `vertical` in a column.
 
 > **RTL Support**
+
+The row of tab headers is mirrored in right-to-left layouts. `start` and `end` follow the text direction, so `start` places the column of tab headers on the right.
 
 ## <a name='assumptions-and-limitations'>6. Assumptions and Limitations</a>
 |Assumptions | Limitation Notes|
 |--|--|
-|  |  |
+| A column of tab headers needs a height to scroll. | Without a height, set on `igx-tabs` or given by its container, the tabs are as tall as the headers or the selected content, whichever is taller. |
+| The content keeps its horizontal slide animation in every header position. | `disableAnimation` turns it off. |
+| A column of tab headers is placed beside the tab content only. | With routing, the `router-outlet` is outside `igx-tabs`, so the application has to place it beside the headers. |
 
 ## <a name='references'>7. References</a>
 - https://material.io/guidelines/components/tabs.html 
 - https://material.angular.io/components/tabs/overview 
+- https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
