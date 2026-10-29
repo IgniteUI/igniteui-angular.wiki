@@ -44,6 +44,7 @@
 | 2.0       | Yoanna Ivanova        | 26/08/2020   | Add stories and design for week number support |
 | 2.1       | Aleksandar Kamenov    | 31/08/2020   | Update Developer Stories and API Inputs regarding week numbers feature. |
 | 3.0       | Zdravko Kolev    | 10/12/2020   | Keyboard navigation section update. |
+| 3.1       | Teodosia Hristodorova | 29/10/2026 | Add day cell template (`igxCalendarDay` / `dayTemplate`). |
 
 ## <a name='overview'>1. Overview</a>
 
@@ -81,6 +82,9 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 9: As a developer, I want to configure the step used to shift to next/previous months displayed.
  - Story 10: As a developer, I want to implement "hidden" dates capability, so that I give users the option to hide the dates that do not belong to the current month.
  - Story 11: As a developer, I want to be able to show/hide week numbers via boolean property type.
+ - Story 12: As a developer, I want to customize the content of the day cells, so that I can show additional per-day information (event indicators, prices, availability).
+ - Story 12: As a developer, I want the day template to receive the date and its state (selected, disabled, special, today, weekend, current month, active, range state), so that I can style the content accordingly.
+ - Story 13: As a developer, I want to provide the day template either as projected content or through an input, so that I can share one template between several calendars.
 
 **End-user stories:**
 
@@ -111,6 +115,8 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
  - Story 7: As an end-user, I want the calendar to have different calendar views.
  - Story 8: As an end-user, I want the calendar to have "disabled" dates, e.g. past-dates, single dates, holidays.
  - Story 9: As an end-user, I want to be able to keep track of the number of the weeks, visualized as a first column in the days-view display.
+ - Story 10: As an end-user, I want to see additional information in the day cells, so that I can choose a date without opening another view.
+ - Story 11: As an end-user, I want selection, keyboard navigation and focus to work the same way when the days are customized.
 
 
 ## <a name='functionality'>3. Functionality</a>
@@ -128,6 +134,29 @@ Provide Ignite UI for Angular igx-calendar component that supports the following
 
 ### Week numbers in Calendar
 The first week is determined according to the [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date#First_week)
+
+he content of each day cell can be replaced with a custom template. The day cell itself (`igx-day-item`) keeps its styling, selection, focus, keyboard navigation and ARIA attributes; only the content of the cell is templated.
+
+The template can be provided in two ways:
+
+```html
+<!-- Projected template -->
+<igx-calendar>
+    <ng-template igxCalendarDay let-date let-formattedDate="formattedDate" let-selected="selected">
+        <span>{{ formattedDate }}</span>
+        @if (hasEvent(date)) { <span class="dot"></span> }
+    </ng-template>
+</igx-calendar>
+
+<!-- Template reference through the input -->
+<igx-calendar [dayTemplate]="dayTpl"></igx-calendar>
+<ng-template #dayTpl let-date>{{ date.getDate() }}</ng-template>
+```
+
+- When both are set, the `dayTemplate` input takes precedence over the projected `igxCalendarDay` template.
+- The template is applied to every days view when `monthsViewNumber` > 1.
+- The template is not rendered for hidden days (`hideOutsideDays`).
+- Only the days view is templated; the months and years views are not affected.
 
 3.3. Globalization/Localization 
 
@@ -151,6 +180,7 @@ The first week is determined according to the [ISO 8601](https://en.wikipedia.or
 | hideOutsideDays| boolean | Controls the visibility of the dates that do not belong to the current month. |
 | activeView| CalendarView enum | Sets the active view (CalendarView enum value (DEFAULT, YEAR, DECADE) |
 | showWeekNumber | boolean | Show/hide the week numbers in the days-view display |
+| dayTemplate | `TemplateRef<IgxCalendarDayTemplateContext> \| null` | Custom template for the content of the day cells. Takes precedence over a projected `igxCalendarDay` template. |
 
 ### Outputs
 
@@ -180,6 +210,24 @@ The first week is determined according to the [ISO 8601](https://en.wikipedia.or
 | day | object | The day date component (if applicable) formatted to the supplied locale. |
 | weekday | object | The weekday date component (if applicable) formatted to the supplied locale. |
 
+
+**Day Template Context** (`IgxCalendarDayTemplateContext`)
+
+| Name | Type | Description |
+|---|---|---|
+| `$implicit` / `date` | `Date` | The date of the day cell. |
+| `formattedDate` | `string` | The day number formatted according to `formatOptions`/`formatViews`. |
+| `selected` | `boolean` | Whether the date is selected. |
+| `disabled` | `boolean` | Whether the date is disabled. |
+| `special` | `boolean` | Whether the date is special. |
+| `today` | `boolean` | Whether the date is today. |
+| `weekend` | `boolean` | Whether the date is a weekend day. |
+| `currentMonth` | `boolean` | Whether the date belongs to the displayed month. |
+| `active` | `boolean` | Whether the date is the active (focused) date. |
+| `firstInRange` | `boolean` | Whether the date is the first date of the selected range. |
+| `lastInRange` | `boolean` | Whether the date is the last date of the selected range. |
+| `withinRange` | `boolean` | Whether the date is within the selected range. |
+| `withinPreviewRange` | `boolean` | Whether the date is within the range preview while selecting. |
 
 ## <a name='test-scenarios'>4. Test Scenarios</a>
 
@@ -305,6 +353,15 @@ Outside days should be applied igx-calendar-date--hidden when hideInactiveDays i
   - Multi-View Calendar Integration
     - Verify opening Multi-View Calendar from datepicker
     - Verify setting hideOutsideDays and monthsViewNumber from datepicker
+
+#### 10. Calendar Day Template
+  - Verify the `igxCalendarDay` template is rendered in every visible day cell with the date and the formatted date.
+  - Verify the `dayTemplate` input takes precedence over the projected template.
+  - Verify the template context reflects the selected, disabled, special, today, weekend, current month and range states.
+  - Verify the template is not rendered for hidden days.
+  - Verify selection by click and keyboard navigation work with a day template.
+  - Verify the template is applied to all days views when `monthsViewNumber` > 1.
+  - Verify the day cell is described by the template content (`aria-describedby`).
 
 ## <a name='keyboard-navigation'>5. Keyboard navigation</a>
 
